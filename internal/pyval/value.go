@@ -1,0 +1,265 @@
+// Package pyval implements the subset of Python's value semantics that Home
+// Assistant templates and configuration rely on: truthiness, equality,
+// ordering, arithmetic, repr/str formatting and the common methods of the
+// built-in types.
+//
+// Values are plain Go values held in an any:
+//
+//	None      nil
+//	bool      bool
+//	int       int64, or *big.Int when it does not fit
+//	float     float64
+//	str       string (UTF-8; indexed by code point)
+//	list      *List
+//	tuple     Tuple
+//	dict      *Dict
+//	set       *Set
+//
+// Other types take part by implementing the optional interfaces in this
+// package (Typer, Truther, Equaler, Orderer, Hasher, Stringer, Reprer,
+// Attrer, Itemer, Lener, Iterable, Callable, Container).
+package pyval
+
+import (
+	"fmt"
+	"math/big"
+)
+
+// List is a Python list.
+type List struct {
+	Items []any
+}
+
+// NewList returns a list holding items.
+func NewList(items ...any) *List { return &List{Items: items} }
+
+// Tuple is a Python tuple.
+type Tuple []any
+
+// Error is a Python exception: Kind is the exception class name.
+type Error struct {
+	Kind string
+	Msg  string
+}
+
+func (e *Error) Error() string { return e.Kind + ": " + e.Msg }
+
+// Errorf creates an Error of the given exception class.
+func Errorf(kind, format string, args ...any) *Error {
+	return &Error{Kind: kind, Msg: fmt.Sprintf(format, args...)}
+}
+
+// TypeError creates a TypeError.
+func TypeError(format string, args ...any) *Error {
+	return Errorf("TypeError", format, args...)
+}
+
+// ValueError creates a ValueError.
+func ValueError(format string, args ...any) *Error {
+	return Errorf("ValueError", format, args...)
+}
+
+// Optional interfaces for host types.
+type (
+	// Typer reports the Python type name of a value.
+	Typer interface{ PyType() string }
+	// Truther overrides truthiness.
+	Truther interface{ PyTruthy() bool }
+	// Equaler overrides equality. ok is false for NotImplemented.
+	Equaler interface{ PyEqual(other any) (eq, ok bool) }
+	// Orderer provides ordering. ok is false for NotImplemented.
+	Orderer interface {
+		PyCompare(other any) (cmp int, ok bool)
+	}
+	// Hasher returns a comparable Go value identifying the value as a dict key.
+	Hasher interface{ PyHash() (any, error) }
+	// Stringer overrides str().
+	Stringer interface{ PyStr() string }
+	// Reprer overrides repr().
+	Reprer interface{ PyRepr() string }
+	// Attrer provides attribute access.
+	Attrer interface {
+		PyGetAttr(name string) (v any, ok bool)
+	}
+	// Itemer provides subscription.
+	Itemer interface {
+		PyGetItem(key any) (any, error)
+	}
+	// Lener provides len().
+	Lener interface{ PyLen() int }
+	// Iterable provides iteration. The callback returns false to stop.
+	Iterable interface {
+		PyIter(yield func(any) bool) error
+	}
+	// Container provides the "in" operator.
+	Container interface {
+		PyContains(item any) (bool, error)
+	}
+	// Callable is a value that can be called.
+	Callable interface {
+		PyCall(args []any, kwargs []Kwarg) (any, error)
+	}
+)
+
+// Kwarg is a keyword argument.
+type Kwarg struct {
+	Name  string
+	Value any
+}
+
+// Func adapts a Go function to Callable.
+type Func struct {
+	Name string
+	Fn   func(args []any, kwargs []Kwarg) (any, error)
+}
+
+// PyCall implements Callable.
+func (f *Func) PyCall(args []any, kwargs []Kwarg) (any, error) { return f.Fn(args, kwargs) }
+
+// PyType implements Typer.
+func (f *Func) PyType() string { return "function" }
+
+// PyRepr implements Reprer.
+func (f *Func) PyRepr() string { return "<function " + f.Name + ">" }
+
+// TypeName returns the Python type name of v.
+func TypeName(v any) string {
+	switch v := v.(type) {
+	case nil:
+		return "NoneType"
+	case bool:
+		return "bool"
+	case int64, *big.Int:
+		return "int"
+	case float64:
+		return "float"
+	case string:
+		return "str"
+	case *List:
+		return "list"
+	case Tuple:
+		return "tuple"
+	case *Dict:
+		return "dict"
+	case *Set:
+		return "set"
+	case Typer:
+		return v.PyType()
+	}
+	return fmt.Sprintf("%T", v)
+}
+
+// Truthy reports Python truthiness of v.
+func Truthy(v any) bool {
+	switch v := v.(type) {
+	case nil:
+		return false
+	case bool:
+		return v
+	case int64:
+		return v != 0
+	case *big.Int:
+		return v.Sign() != 0
+	case float64:
+		return v != 0
+	case string:
+		return v != ""
+	case *List:
+		return len(v.Items) > 0
+	case Tuple:
+		return len(v) > 0
+	case *Dict:
+		return v.Len() > 0
+	case *Set:
+		return v.Len() > 0
+	case Truther:
+		return v.PyTruthy()
+	case Lener:
+		return v.PyLen() > 0
+	}
+	return true
+}
+
+// IsNumber reports whether v is a bool, int or float.
+func IsNumber(v any) bool {
+	switch v.(type) {
+	case bool, int64, *big.Int, float64:
+		return true
+	}
+	return false
+}
+
+// IsInt reports whether v is an int (bools excluded).
+func IsInt(v any) bool {
+	switch v.(type) {
+	case int64, *big.Int:
+		return true
+	}
+	return false
+}
+
+// normInt returns b as an int64 when it fits.
+func normInt(b *big.Int) any {
+	if b.IsInt64() {
+		return b.Int64()
+	}
+	return b
+}
+
+// asBig converts a bool or int to a big.Int; ok is false for other types.
+func asBig(v any) (*big.Int, bool) {
+	switch v := v.(type) {
+	case bool:
+		if v {
+			return big.NewInt(1), true
+		}
+		return new(big.Int), true
+	case int64:
+		return big.NewInt(v), true
+	case *big.Int:
+		return v, true
+	}
+	return nil, false
+}
+
+// asInt64 converts a bool or small int to int64.
+func asInt64(v any) (int64, bool) {
+	switch v := v.(type) {
+	case bool:
+		if v {
+			return 1, true
+		}
+		return 0, true
+	case int64:
+		return v, true
+	}
+	return 0, false
+}
+
+// AsFloat converts a bool, int or float to float64.
+func AsFloat(v any) (float64, bool) {
+	switch v := v.(type) {
+	case bool:
+		if v {
+			return 1, true
+		}
+		return 0, true
+	case int64:
+		return float64(v), true
+	case *big.Int:
+		f, _ := new(big.Float).SetInt(v).Float64()
+		return f, true
+	case float64:
+		return v, true
+	}
+	return 0, false
+}
+
+// AsIndex converts an int or bool to a Go int for indexing.
+func AsIndex(v any) (int, bool) {
+	i, ok := asInt64(v)
+	if !ok {
+		return 0, false
+	}
+	return int(i), true
+}

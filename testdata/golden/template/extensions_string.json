@@ -1,0 +1,909 @@
+{
+ "schema_version": 1,
+ "ha_version": "2026.12.0.dev0",
+ "source": "tests/helpers/template/extensions/test_string.py",
+ "fixtures": {
+  "f1": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  }
+ },
+ "cases": [
+  {
+   "id": "test_ordinal#1",
+   "test": "test_ordinal",
+   "op": "render",
+   "template": "{{ 1 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "1st",
+    "result_type": "str",
+    "rendered": "1st"
+   }
+  },
+  {
+   "id": "test_ordinal#2",
+   "test": "test_ordinal",
+   "op": "render",
+   "template": "{{ 2 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2nd",
+    "result_type": "str",
+    "rendered": "2nd"
+   }
+  },
+  {
+   "id": "test_ordinal#3",
+   "test": "test_ordinal",
+   "op": "render",
+   "template": "{{ 3 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "3rd",
+    "result_type": "str",
+    "rendered": "3rd"
+   }
+  },
+  {
+   "id": "test_ordinal#4",
+   "test": "test_ordinal",
+   "op": "render",
+   "template": "{{ 4 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "4th",
+    "result_type": "str",
+    "rendered": "4th"
+   }
+  },
+  {
+   "id": "test_ordinal#5",
+   "test": "test_ordinal",
+   "op": "render",
+   "template": "{{ 5 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "5th",
+    "result_type": "str",
+    "rendered": "5th"
+   }
+  },
+  {
+   "id": "test_ordinal#6",
+   "test": "test_ordinal",
+   "op": "render",
+   "template": "{{ 12 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "12th",
+    "result_type": "str",
+    "rendered": "12th"
+   }
+  },
+  {
+   "id": "test_ordinal#7",
+   "test": "test_ordinal",
+   "op": "render",
+   "template": "{{ 100 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "100th",
+    "result_type": "str",
+    "rendered": "100th"
+   }
+  },
+  {
+   "id": "test_ordinal#8",
+   "test": "test_ordinal",
+   "op": "render",
+   "template": "{{ 101 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "101st",
+    "result_type": "str",
+    "rendered": "101st"
+   }
+  },
+  {
+   "id": "test_slugify#1",
+   "test": "test_slugify",
+   "op": "render",
+   "template": "{{ slugify(\"Home Assistant\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "home_assistant",
+    "result_type": "str",
+    "rendered": "home_assistant"
+   }
+  },
+  {
+   "id": "test_slugify#2",
+   "test": "test_slugify",
+   "op": "render",
+   "template": "{{ \"Home Assistant\" | slugify }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "home_assistant",
+    "result_type": "str",
+    "rendered": "home_assistant"
+   }
+  },
+  {
+   "id": "test_slugify#3",
+   "test": "test_slugify",
+   "op": "render",
+   "template": "{{ slugify(\"Home Assistant\", \"-\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "home-assistant",
+    "result_type": "str",
+    "rendered": "home-assistant"
+   }
+  },
+  {
+   "id": "test_slugify#4",
+   "test": "test_slugify",
+   "op": "render",
+   "template": "{{ \"Home Assistant\" | slugify(\"-\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "home-assistant",
+    "result_type": "str",
+    "rendered": "home-assistant"
+   }
+  },
+  {
+   "id": "test_urlencode#1",
+   "test": "test_urlencode",
+   "op": "render",
+   "template": "{% set dict = {'foo': 'x&y', 'bar': 42} %}{{ dict | urlencode }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "foo=x%26y&bar=42",
+    "result_type": "str",
+    "rendered": "foo=x%26y&bar=42"
+   }
+  },
+  {
+   "id": "test_urlencode#2",
+   "test": "test_urlencode",
+   "op": "render",
+   "template": "{% set string = 'the quick brown fox = true' %}{{ string | urlencode }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "the%20quick%20brown%20fox%20%3D%20true",
+    "result_type": "str",
+    "rendered": "the%20quick%20brown%20fox%20%3D%20true"
+   }
+  },
+  {
+   "id": "test_urlencode_function[only_node]#1",
+   "test": "test_urlencode_function[only_node]",
+   "op": "render",
+   "template": "{{ urlencode({'a': 'b c'}) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": false,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "a=b+c",
+    "result_type": "str",
+    "rendered": "a=b+c"
+   }
+  },
+  {
+   "id": "test_urlencode_function[concatenated]#1",
+   "test": "test_urlencode_function[concatenated]",
+   "op": "render",
+   "template": "?{{ urlencode({'a': 'b c'}) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": false,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "?a=b+c",
+    "result_type": "str",
+    "rendered": "?a=b+c"
+   }
+  },
+  {
+   "id": "test_urlencode_function[special_characters]#1",
+   "test": "test_urlencode_function[special_characters]",
+   "op": "render",
+   "template": "{{ urlencode({'foo': 'x&y', 'bar': 42}) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": false,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "foo=x%26y&bar=42",
+    "result_type": "str",
+    "rendered": "foo=x%26y&bar=42"
+   }
+  },
+  {
+   "id": "test_urlencode_function_parse_result[only_node]#1",
+   "test": "test_urlencode_function_parse_result[only_node]",
+   "op": "render",
+   "template": "{{ urlencode({'a': 'b c'}) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "a=b+c",
+    "result_type": "str",
+    "rendered": "a=b+c"
+   }
+  },
+  {
+   "id": "test_urlencode_function_parse_result[special_characters]#1",
+   "test": "test_urlencode_function_parse_result[special_characters]",
+   "op": "render",
+   "template": "{{ urlencode({'foo': 'x&y', 'bar': 42}) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "foo=x%26y&bar=42",
+    "result_type": "str",
+    "rendered": "foo=x%26y&bar=42"
+   }
+  },
+  {
+   "id": "test_string_functions_with_non_string_input#1",
+   "test": "test_string_functions_with_non_string_input",
+   "op": "render",
+   "template": "{{ 42 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "42nd",
+    "result_type": "str",
+    "rendered": "42nd"
+   }
+  },
+  {
+   "id": "test_string_functions_with_non_string_input#2",
+   "test": "test_string_functions_with_non_string_input",
+   "op": "render",
+   "template": "{{ 123 | slugify }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 123,
+    "result_type": "int",
+    "rendered": "123"
+   }
+  },
+  {
+   "id": "test_ordinal_edge_cases#1",
+   "test": "test_ordinal_edge_cases",
+   "op": "render",
+   "template": "{{ 11 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "11th",
+    "result_type": "str",
+    "rendered": "11th"
+   }
+  },
+  {
+   "id": "test_ordinal_edge_cases#2",
+   "test": "test_ordinal_edge_cases",
+   "op": "render",
+   "template": "{{ 12 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "12th",
+    "result_type": "str",
+    "rendered": "12th"
+   }
+  },
+  {
+   "id": "test_ordinal_edge_cases#3",
+   "test": "test_ordinal_edge_cases",
+   "op": "render",
+   "template": "{{ 13 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "13th",
+    "result_type": "str",
+    "rendered": "13th"
+   }
+  },
+  {
+   "id": "test_ordinal_edge_cases#4",
+   "test": "test_ordinal_edge_cases",
+   "op": "render",
+   "template": "{{ 111 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "111th",
+    "result_type": "str",
+    "rendered": "111th"
+   }
+  },
+  {
+   "id": "test_ordinal_edge_cases#5",
+   "test": "test_ordinal_edge_cases",
+   "op": "render",
+   "template": "{{ 112 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "112th",
+    "result_type": "str",
+    "rendered": "112th"
+   }
+  },
+  {
+   "id": "test_ordinal_edge_cases#6",
+   "test": "test_ordinal_edge_cases",
+   "op": "render",
+   "template": "{{ 113 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "113th",
+    "result_type": "str",
+    "rendered": "113th"
+   }
+  },
+  {
+   "id": "test_ordinal_edge_cases#7",
+   "test": "test_ordinal_edge_cases",
+   "op": "render",
+   "template": "{{ 21 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "21st",
+    "result_type": "str",
+    "rendered": "21st"
+   }
+  },
+  {
+   "id": "test_ordinal_edge_cases#8",
+   "test": "test_ordinal_edge_cases",
+   "op": "render",
+   "template": "{{ 22 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "22nd",
+    "result_type": "str",
+    "rendered": "22nd"
+   }
+  },
+  {
+   "id": "test_ordinal_edge_cases#9",
+   "test": "test_ordinal_edge_cases",
+   "op": "render",
+   "template": "{{ 23 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "23rd",
+    "result_type": "str",
+    "rendered": "23rd"
+   }
+  },
+  {
+   "id": "test_ordinal_edge_cases#10",
+   "test": "test_ordinal_edge_cases",
+   "op": "render",
+   "template": "{{ 121 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "121st",
+    "result_type": "str",
+    "rendered": "121st"
+   }
+  },
+  {
+   "id": "test_ordinal_edge_cases#11",
+   "test": "test_ordinal_edge_cases",
+   "op": "render",
+   "template": "{{ 122 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "122nd",
+    "result_type": "str",
+    "rendered": "122nd"
+   }
+  },
+  {
+   "id": "test_ordinal_edge_cases#12",
+   "test": "test_ordinal_edge_cases",
+   "op": "render",
+   "template": "{{ 123 | ordinal }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "123rd",
+    "result_type": "str",
+    "rendered": "123rd"
+   }
+  },
+  {
+   "id": "test_slugify_various_separators#1",
+   "test": "test_slugify_various_separators",
+   "op": "render",
+   "template": "{{ slugify(\"Hello World\", \"_\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "hello_world",
+    "result_type": "str",
+    "rendered": "hello_world"
+   }
+  },
+  {
+   "id": "test_slugify_various_separators#2",
+   "test": "test_slugify_various_separators",
+   "op": "render",
+   "template": "{{ \"Hello World\" | slugify(\"_\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "hello_world",
+    "result_type": "str",
+    "rendered": "hello_world"
+   }
+  },
+  {
+   "id": "test_slugify_various_separators#3",
+   "test": "test_slugify_various_separators",
+   "op": "render",
+   "template": "{{ slugify(\"Hello World\", \"-\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "hello-world",
+    "result_type": "str",
+    "rendered": "hello-world"
+   }
+  },
+  {
+   "id": "test_slugify_various_separators#4",
+   "test": "test_slugify_various_separators",
+   "op": "render",
+   "template": "{{ \"Hello World\" | slugify(\"-\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "hello-world",
+    "result_type": "str",
+    "rendered": "hello-world"
+   }
+  },
+  {
+   "id": "test_slugify_various_separators#5",
+   "test": "test_slugify_various_separators",
+   "op": "render",
+   "template": "{{ slugify(\"Hello World\", \".\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "hello.world",
+    "result_type": "str",
+    "rendered": "hello.world"
+   }
+  },
+  {
+   "id": "test_slugify_various_separators#6",
+   "test": "test_slugify_various_separators",
+   "op": "render",
+   "template": "{{ \"Hello World\" | slugify(\".\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "hello.world",
+    "result_type": "str",
+    "rendered": "hello.world"
+   }
+  },
+  {
+   "id": "test_slugify_various_separators#7",
+   "test": "test_slugify_various_separators",
+   "op": "render",
+   "template": "{{ slugify(\"Hello-World_Test\", \"~\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "hello~world~test",
+    "result_type": "str",
+    "rendered": "hello~world~test"
+   }
+  },
+  {
+   "id": "test_slugify_various_separators#8",
+   "test": "test_slugify_various_separators",
+   "op": "render",
+   "template": "{{ \"Hello-World_Test\" | slugify(\"~\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "hello~world~test",
+    "result_type": "str",
+    "rendered": "hello~world~test"
+   }
+  },
+  {
+   "id": "test_urlencode_various_types#1",
+   "test": "test_urlencode_various_types",
+   "op": "render",
+   "template": "{% set data = {'key': 'value with spaces', 'num': 123} %}{{ data | urlencode }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "key=value+with+spaces&num=123",
+    "result_type": "str",
+    "rendered": "key=value+with+spaces&num=123"
+   }
+  },
+  {
+   "id": "test_urlencode_various_types#2",
+   "test": "test_urlencode_various_types",
+   "op": "render",
+   "template": "{% set data = {'special': 'a+b=c&d'} %}{{ data | urlencode }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "special=a%2Bb%3Dc%26d",
+    "result_type": "str",
+    "rendered": "special=a%2Bb%3Dc%26d"
+   }
+  }
+ ]
+}

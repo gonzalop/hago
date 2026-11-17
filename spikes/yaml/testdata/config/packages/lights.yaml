@@ -1,0 +1,7 @@
+light:
+  - platform: group
+    name: All
+    entities: [light.a, light.b]
+input_boolean:
+  guest_mode:
+    initial: off

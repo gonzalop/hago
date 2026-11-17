@@ -1,0 +1,4830 @@
+{
+ "schema_version": 1,
+ "ha_version": "2026.12.0.dev0",
+ "source": "tests/helpers/template/extensions/test_math.py",
+ "fixtures": {
+  "f1": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  },
+  "f2": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "test.object",
+     "state": "test",
+     "attributes": {
+      "objects": [
+       {
+        "a": 1,
+        "b": 2,
+        "c": 3
+       },
+       {
+        "a": 2,
+        "b": 1,
+        "c": 2
+       },
+       {
+        "a": 3,
+        "b": 3,
+        "c": 1
+       }
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f3": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "sensor.temperature",
+     "state": "12.78",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  }
+ },
+ "cases": [
+  {
+   "id": "test_math_constants#1",
+   "test": "test_math_constants",
+   "op": "render",
+   "template": "{{ e }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 2.718281828459045
+    },
+    "result_type": "float",
+    "rendered": "2.718281828459045"
+   }
+  },
+  {
+   "id": "test_math_constants#2",
+   "test": "test_math_constants",
+   "op": "render",
+   "template": "{{ pi }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 3.141592653589793
+    },
+    "result_type": "float",
+    "rendered": "3.141592653589793"
+   }
+  },
+  {
+   "id": "test_math_constants#3",
+   "test": "test_math_constants",
+   "op": "render",
+   "template": "{{ tau }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 6.283185307179586
+    },
+    "result_type": "float",
+    "rendered": "6.283185307179586"
+   }
+  },
+  {
+   "id": "test_logarithm#1",
+   "test": "test_logarithm",
+   "op": "render",
+   "template": "{{ 4 | log(2) | round(1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 2.0
+    },
+    "result_type": "float",
+    "rendered": "2.0"
+   }
+  },
+  {
+   "id": "test_logarithm#2",
+   "test": "test_logarithm",
+   "op": "render",
+   "template": "{{ log(4, 2) | round(1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 2.0
+    },
+    "result_type": "float",
+    "rendered": "2.0"
+   }
+  },
+  {
+   "id": "test_logarithm#3",
+   "test": "test_logarithm",
+   "op": "render",
+   "template": "{{ 1000 | log(10) | round(1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 3.0
+    },
+    "result_type": "float",
+    "rendered": "3.0"
+   }
+  },
+  {
+   "id": "test_logarithm#4",
+   "test": "test_logarithm",
+   "op": "render",
+   "template": "{{ log(1000, 10) | round(1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 3.0
+    },
+    "result_type": "float",
+    "rendered": "3.0"
+   }
+  },
+  {
+   "id": "test_logarithm#5",
+   "test": "test_logarithm",
+   "op": "render",
+   "template": "{{ 2.718281828459045 | log() | round(1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "result_type": "float",
+    "rendered": "1.0"
+   }
+  },
+  {
+   "id": "test_logarithm#6",
+   "test": "test_logarithm",
+   "op": "render",
+   "template": "{{ log(2.718281828459045, ) | round(1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "result_type": "float",
+    "rendered": "1.0"
+   }
+  },
+  {
+   "id": "test_logarithm#7",
+   "test": "test_logarithm",
+   "op": "render",
+   "template": "{{ invalid | log(_) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "UndefinedError: '_' is undefined",
+     "cause": {
+      "class": "UndefinedError",
+      "module": "jinja2.exceptions",
+      "message": "'_' is undefined"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_logarithm#8",
+   "test": "test_logarithm",
+   "op": "render",
+   "template": "{{ log(invalid, _) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "UndefinedError: '_' is undefined",
+     "cause": {
+      "class": "UndefinedError",
+      "module": "jinja2.exceptions",
+      "message": "'_' is undefined"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_logarithm#9",
+   "test": "test_logarithm",
+   "op": "render",
+   "template": "{{ 10 | log(invalid) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "UndefinedError: 'invalid' is undefined",
+     "cause": {
+      "class": "UndefinedError",
+      "module": "jinja2.exceptions",
+      "message": "'invalid' is undefined"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_logarithm#10",
+   "test": "test_logarithm",
+   "op": "render",
+   "template": "{{ log(10, invalid) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "UndefinedError: 'invalid' is undefined",
+     "cause": {
+      "class": "UndefinedError",
+      "module": "jinja2.exceptions",
+      "message": "'invalid' is undefined"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_logarithm#11",
+   "test": "test_logarithm",
+   "op": "render",
+   "template": "{{ 'no_number' | log(10, 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_logarithm#12",
+   "test": "test_logarithm",
+   "op": "render",
+   "template": "{{ 'no_number' | log(10, default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_logarithm#13",
+   "test": "test_logarithm",
+   "op": "render",
+   "template": "{{ log('no_number', 10, 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_logarithm#14",
+   "test": "test_logarithm",
+   "op": "render",
+   "template": "{{ log('no_number', 10, default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_logarithm#15",
+   "test": "test_logarithm",
+   "op": "render",
+   "template": "{{ log(0, 10, 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_logarithm#16",
+   "test": "test_logarithm",
+   "op": "render",
+   "template": "{{ log(0, 10, default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_sine#1",
+   "test": "test_sine",
+   "op": "render",
+   "template": "{{ 0 | sin | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.0
+    },
+    "result_type": "float",
+    "rendered": "0.0"
+   }
+  },
+  {
+   "id": "test_sine#2",
+   "test": "test_sine",
+   "op": "render",
+   "template": "{{ sin(0) | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.0
+    },
+    "result_type": "float",
+    "rendered": "0.0"
+   }
+  },
+  {
+   "id": "test_sine#3",
+   "test": "test_sine",
+   "op": "render",
+   "template": "{{ 1.5707963267948966 | sin | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "result_type": "float",
+    "rendered": "1.0"
+   }
+  },
+  {
+   "id": "test_sine#4",
+   "test": "test_sine",
+   "op": "render",
+   "template": "{{ sin(1.5707963267948966) | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "result_type": "float",
+    "rendered": "1.0"
+   }
+  },
+  {
+   "id": "test_sine#5",
+   "test": "test_sine",
+   "op": "render",
+   "template": "{{ 3.141592653589793 | sin | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.0
+    },
+    "result_type": "float",
+    "rendered": "0.0"
+   }
+  },
+  {
+   "id": "test_sine#6",
+   "test": "test_sine",
+   "op": "render",
+   "template": "{{ sin(3.141592653589793) | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.0
+    },
+    "result_type": "float",
+    "rendered": "0.0"
+   }
+  },
+  {
+   "id": "test_sine#7",
+   "test": "test_sine",
+   "op": "render",
+   "template": "{{ 4.71238898038469 | sin | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": -1.0
+    },
+    "result_type": "float",
+    "rendered": "-1.0"
+   }
+  },
+  {
+   "id": "test_sine#8",
+   "test": "test_sine",
+   "op": "render",
+   "template": "{{ sin(4.71238898038469) | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": -1.0
+    },
+    "result_type": "float",
+    "rendered": "-1.0"
+   }
+  },
+  {
+   "id": "test_sine#9",
+   "test": "test_sine",
+   "op": "render",
+   "template": "{{ 0.3141592653589793 | sin | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.309
+    },
+    "result_type": "float",
+    "rendered": "0.309"
+   }
+  },
+  {
+   "id": "test_sine#10",
+   "test": "test_sine",
+   "op": "render",
+   "template": "{{ sin(0.3141592653589793) | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.309
+    },
+    "result_type": "float",
+    "rendered": "0.309"
+   }
+  },
+  {
+   "id": "test_sine#11",
+   "test": "test_sine",
+   "op": "render",
+   "template": "{{ 'duck' | sin }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: sin got invalid input 'duck' when rendering template '{{ 'duck' | sin }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: sin got invalid input 'duck' when rendering template '{{ 'duck' | sin }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_sine#12",
+   "test": "test_sine",
+   "op": "render",
+   "template": "{{ invalid | sin('duck') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "UndefinedError: 'invalid' is undefined",
+     "cause": {
+      "class": "UndefinedError",
+      "module": "jinja2.exceptions",
+      "message": "'invalid' is undefined"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_sine#13",
+   "test": "test_sine",
+   "op": "render",
+   "template": "{{ 'no_number' | sin(1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_sine#14",
+   "test": "test_sine",
+   "op": "render",
+   "template": "{{ 'no_number' | sin(default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_sine#15",
+   "test": "test_sine",
+   "op": "render",
+   "template": "{{ sin('no_number', 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_sine#16",
+   "test": "test_sine",
+   "op": "render",
+   "template": "{{ sin('no_number', default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_cosine#1",
+   "test": "test_cosine",
+   "op": "render",
+   "template": "{{ 0 | cos | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "result_type": "float",
+    "rendered": "1.0"
+   }
+  },
+  {
+   "id": "test_cosine#2",
+   "test": "test_cosine",
+   "op": "render",
+   "template": "{{ cos(0) | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "result_type": "float",
+    "rendered": "1.0"
+   }
+  },
+  {
+   "id": "test_cosine#3",
+   "test": "test_cosine",
+   "op": "render",
+   "template": "{{ 1.5707963267948966 | cos | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.0
+    },
+    "result_type": "float",
+    "rendered": "0.0"
+   }
+  },
+  {
+   "id": "test_cosine#4",
+   "test": "test_cosine",
+   "op": "render",
+   "template": "{{ cos(1.5707963267948966) | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.0
+    },
+    "result_type": "float",
+    "rendered": "0.0"
+   }
+  },
+  {
+   "id": "test_cosine#5",
+   "test": "test_cosine",
+   "op": "render",
+   "template": "{{ 3.141592653589793 | cos | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": -1.0
+    },
+    "result_type": "float",
+    "rendered": "-1.0"
+   }
+  },
+  {
+   "id": "test_cosine#6",
+   "test": "test_cosine",
+   "op": "render",
+   "template": "{{ cos(3.141592653589793) | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": -1.0
+    },
+    "result_type": "float",
+    "rendered": "-1.0"
+   }
+  },
+  {
+   "id": "test_cosine#7",
+   "test": "test_cosine",
+   "op": "render",
+   "template": "{{ 4.71238898038469 | cos | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": -0.0
+    },
+    "result_type": "float",
+    "rendered": "-0.0"
+   }
+  },
+  {
+   "id": "test_cosine#8",
+   "test": "test_cosine",
+   "op": "render",
+   "template": "{{ cos(4.71238898038469) | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": -0.0
+    },
+    "result_type": "float",
+    "rendered": "-0.0"
+   }
+  },
+  {
+   "id": "test_cosine#9",
+   "test": "test_cosine",
+   "op": "render",
+   "template": "{{ 1.0471975511965976 | cos | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.5
+    },
+    "result_type": "float",
+    "rendered": "0.5"
+   }
+  },
+  {
+   "id": "test_cosine#10",
+   "test": "test_cosine",
+   "op": "render",
+   "template": "{{ cos(1.0471975511965976) | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.5
+    },
+    "result_type": "float",
+    "rendered": "0.5"
+   }
+  },
+  {
+   "id": "test_cosine#11",
+   "test": "test_cosine",
+   "op": "render",
+   "template": "{{ 'duck' | cos }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: cos got invalid input 'duck' when rendering template '{{ 'duck' | cos }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: cos got invalid input 'duck' when rendering template '{{ 'duck' | cos }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_cosine#12",
+   "test": "test_cosine",
+   "op": "render",
+   "template": "{{ 'no_number' | cos(1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_cosine#13",
+   "test": "test_cosine",
+   "op": "render",
+   "template": "{{ 'no_number' | cos(default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_cosine#14",
+   "test": "test_cosine",
+   "op": "render",
+   "template": "{{ cos('no_number', 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_cosine#15",
+   "test": "test_cosine",
+   "op": "render",
+   "template": "{{ cos('no_number', default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_tangent#1",
+   "test": "test_tangent",
+   "op": "render",
+   "template": "{{ 0 | tan | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.0
+    },
+    "result_type": "float",
+    "rendered": "0.0"
+   }
+  },
+  {
+   "id": "test_tangent#2",
+   "test": "test_tangent",
+   "op": "render",
+   "template": "{{ tan(0) | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.0
+    },
+    "result_type": "float",
+    "rendered": "0.0"
+   }
+  },
+  {
+   "id": "test_tangent#3",
+   "test": "test_tangent",
+   "op": "render",
+   "template": "{{ 0.7853981633974483 | tan | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "result_type": "float",
+    "rendered": "1.0"
+   }
+  },
+  {
+   "id": "test_tangent#4",
+   "test": "test_tangent",
+   "op": "render",
+   "template": "{{ tan(0.7853981633974483) | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "result_type": "float",
+    "rendered": "1.0"
+   }
+  },
+  {
+   "id": "test_tangent#5",
+   "test": "test_tangent",
+   "op": "render",
+   "template": "{{ 3.141592653589793 | tan | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": -0.0
+    },
+    "result_type": "float",
+    "rendered": "-0.0"
+   }
+  },
+  {
+   "id": "test_tangent#6",
+   "test": "test_tangent",
+   "op": "render",
+   "template": "{{ tan(3.141592653589793) | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": -0.0
+    },
+    "result_type": "float",
+    "rendered": "-0.0"
+   }
+  },
+  {
+   "id": "test_tangent#7",
+   "test": "test_tangent",
+   "op": "render",
+   "template": "{{ 0.5235987755982988 | tan | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.577
+    },
+    "result_type": "float",
+    "rendered": "0.577"
+   }
+  },
+  {
+   "id": "test_tangent#8",
+   "test": "test_tangent",
+   "op": "render",
+   "template": "{{ tan(0.5235987755982988) | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.577
+    },
+    "result_type": "float",
+    "rendered": "0.577"
+   }
+  },
+  {
+   "id": "test_tangent#9",
+   "test": "test_tangent",
+   "op": "render",
+   "template": "{{ 'duck' | tan }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: tan got invalid input 'duck' when rendering template '{{ 'duck' | tan }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: tan got invalid input 'duck' when rendering template '{{ 'duck' | tan }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_tangent#10",
+   "test": "test_tangent",
+   "op": "render",
+   "template": "{{ 'no_number' | tan(1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_tangent#11",
+   "test": "test_tangent",
+   "op": "render",
+   "template": "{{ 'no_number' | tan(default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_tangent#12",
+   "test": "test_tangent",
+   "op": "render",
+   "template": "{{ tan('no_number', 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_tangent#13",
+   "test": "test_tangent",
+   "op": "render",
+   "template": "{{ tan('no_number', default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_square_root#1",
+   "test": "test_square_root",
+   "op": "render",
+   "template": "{{ 0 | sqrt }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.0
+    },
+    "result_type": "float",
+    "rendered": "0.0"
+   }
+  },
+  {
+   "id": "test_square_root#2",
+   "test": "test_square_root",
+   "op": "render",
+   "template": "{{ sqrt(0) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.0
+    },
+    "result_type": "float",
+    "rendered": "0.0"
+   }
+  },
+  {
+   "id": "test_square_root#3",
+   "test": "test_square_root",
+   "op": "render",
+   "template": "{{ 1 | sqrt }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "result_type": "float",
+    "rendered": "1.0"
+   }
+  },
+  {
+   "id": "test_square_root#4",
+   "test": "test_square_root",
+   "op": "render",
+   "template": "{{ sqrt(1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "result_type": "float",
+    "rendered": "1.0"
+   }
+  },
+  {
+   "id": "test_square_root#5",
+   "test": "test_square_root",
+   "op": "render",
+   "template": "{{ 4 | sqrt }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 2.0
+    },
+    "result_type": "float",
+    "rendered": "2.0"
+   }
+  },
+  {
+   "id": "test_square_root#6",
+   "test": "test_square_root",
+   "op": "render",
+   "template": "{{ sqrt(4) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 2.0
+    },
+    "result_type": "float",
+    "rendered": "2.0"
+   }
+  },
+  {
+   "id": "test_square_root#7",
+   "test": "test_square_root",
+   "op": "render",
+   "template": "{{ 9 | sqrt }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 3.0
+    },
+    "result_type": "float",
+    "rendered": "3.0"
+   }
+  },
+  {
+   "id": "test_square_root#8",
+   "test": "test_square_root",
+   "op": "render",
+   "template": "{{ sqrt(9) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 3.0
+    },
+    "result_type": "float",
+    "rendered": "3.0"
+   }
+  },
+  {
+   "id": "test_square_root#9",
+   "test": "test_square_root",
+   "op": "render",
+   "template": "{{ 16 | sqrt }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 4.0
+    },
+    "result_type": "float",
+    "rendered": "4.0"
+   }
+  },
+  {
+   "id": "test_square_root#10",
+   "test": "test_square_root",
+   "op": "render",
+   "template": "{{ sqrt(16) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 4.0
+    },
+    "result_type": "float",
+    "rendered": "4.0"
+   }
+  },
+  {
+   "id": "test_square_root#11",
+   "test": "test_square_root",
+   "op": "render",
+   "template": "{{ 0.25 | sqrt }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.5
+    },
+    "result_type": "float",
+    "rendered": "0.5"
+   }
+  },
+  {
+   "id": "test_square_root#12",
+   "test": "test_square_root",
+   "op": "render",
+   "template": "{{ sqrt(0.25) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.5
+    },
+    "result_type": "float",
+    "rendered": "0.5"
+   }
+  },
+  {
+   "id": "test_square_root#13",
+   "test": "test_square_root",
+   "op": "render",
+   "template": "{{ 'duck' | sqrt }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: sqrt got invalid input 'duck' when rendering template '{{ 'duck' | sqrt }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: sqrt got invalid input 'duck' when rendering template '{{ 'duck' | sqrt }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_square_root#14",
+   "test": "test_square_root",
+   "op": "render",
+   "template": "{{ -1 | sqrt }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: sqrt got invalid input '-1' when rendering template '{{ -1 | sqrt }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: sqrt got invalid input '-1' when rendering template '{{ -1 | sqrt }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_square_root#15",
+   "test": "test_square_root",
+   "op": "render",
+   "template": "{{ 'no_number' | sqrt(1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_square_root#16",
+   "test": "test_square_root",
+   "op": "render",
+   "template": "{{ 'no_number' | sqrt(default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_square_root#17",
+   "test": "test_square_root",
+   "op": "render",
+   "template": "{{ sqrt('no_number', 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_square_root#18",
+   "test": "test_square_root",
+   "op": "render",
+   "template": "{{ sqrt('no_number', default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_square_root#19",
+   "test": "test_square_root",
+   "op": "render",
+   "template": "{{ sqrt(-1, 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_square_root#20",
+   "test": "test_square_root",
+   "op": "render",
+   "template": "{{ sqrt(-1, default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_arc_functions#1",
+   "test": "test_arc_functions",
+   "op": "render",
+   "template": "{{ asin(0.5) | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.524
+    },
+    "result_type": "float",
+    "rendered": "0.524"
+   }
+  },
+  {
+   "id": "test_arc_functions#2",
+   "test": "test_arc_functions",
+   "op": "render",
+   "template": "{{ 0.5 | asin | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.524
+    },
+    "result_type": "float",
+    "rendered": "0.524"
+   }
+  },
+  {
+   "id": "test_arc_functions#3",
+   "test": "test_arc_functions",
+   "op": "render",
+   "template": "{{ acos(0.5) | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 1.047
+    },
+    "result_type": "float",
+    "rendered": "1.047"
+   }
+  },
+  {
+   "id": "test_arc_functions#4",
+   "test": "test_arc_functions",
+   "op": "render",
+   "template": "{{ 0.5 | acos | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 1.047
+    },
+    "result_type": "float",
+    "rendered": "1.047"
+   }
+  },
+  {
+   "id": "test_arc_functions#5",
+   "test": "test_arc_functions",
+   "op": "render",
+   "template": "{{ atan(1) | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.785
+    },
+    "result_type": "float",
+    "rendered": "0.785"
+   }
+  },
+  {
+   "id": "test_arc_functions#6",
+   "test": "test_arc_functions",
+   "op": "render",
+   "template": "{{ 1 | atan | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.785
+    },
+    "result_type": "float",
+    "rendered": "0.785"
+   }
+  },
+  {
+   "id": "test_arc_functions#7",
+   "test": "test_arc_functions",
+   "op": "render",
+   "template": "{{ atan2(1, 1) | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.785
+    },
+    "result_type": "float",
+    "rendered": "0.785"
+   }
+  },
+  {
+   "id": "test_arc_functions#8",
+   "test": "test_arc_functions",
+   "op": "render",
+   "template": "{{ atan2([1, 1]) | round(3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.785
+    },
+    "result_type": "float",
+    "rendered": "0.785"
+   }
+  },
+  {
+   "id": "test_arc_functions#9",
+   "test": "test_arc_functions",
+   "op": "render",
+   "template": "{{ asin(2) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: asin got invalid input '2' when rendering template '{{ asin(2) }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: asin got invalid input '2' when rendering template '{{ asin(2) }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_arc_functions#10",
+   "test": "test_arc_functions",
+   "op": "render",
+   "template": "{{ asin(2, 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_arc_functions#11",
+   "test": "test_arc_functions",
+   "op": "render",
+   "template": "{{ acos(2, 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_arc_functions#12",
+   "test": "test_arc_functions",
+   "op": "render",
+   "template": "{{ atan('invalid', 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_arc_functions#13",
+   "test": "test_arc_functions",
+   "op": "render",
+   "template": "{{ atan2('invalid', 1, 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_average#1",
+   "test": "test_average",
+   "op": "render",
+   "template": "{{ average([1, 2, 3]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 2.0
+    },
+    "result_type": "float",
+    "rendered": "2.0"
+   }
+  },
+  {
+   "id": "test_average#2",
+   "test": "test_average",
+   "op": "render",
+   "template": "{{ average(1, 2, 3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 2.0
+    },
+    "result_type": "float",
+    "rendered": "2.0"
+   }
+  },
+  {
+   "id": "test_average#3",
+   "test": "test_average",
+   "op": "render",
+   "template": "{{ average([1, 2, 3], -1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 2.0
+    },
+    "result_type": "float",
+    "rendered": "2.0"
+   }
+  },
+  {
+   "id": "test_average#4",
+   "test": "test_average",
+   "op": "render",
+   "template": "{{ average([], -1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": -1,
+    "result_type": "int",
+    "rendered": "-1"
+   }
+  },
+  {
+   "id": "test_average#5",
+   "test": "test_average",
+   "op": "render",
+   "template": "{{ average([], default=-1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": -1,
+    "result_type": "int",
+    "rendered": "-1"
+   }
+  },
+  {
+   "id": "test_average#6",
+   "test": "test_average",
+   "op": "render",
+   "template": "{{ average([], 5, default=-1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": -1,
+    "result_type": "int",
+    "rendered": "-1"
+   }
+  },
+  {
+   "id": "test_average#7",
+   "test": "test_average",
+   "op": "render",
+   "template": "{{ average(1, 'a', 3, default=-1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": -1,
+    "result_type": "int",
+    "rendered": "-1"
+   }
+  },
+  {
+   "id": "test_average#8",
+   "test": "test_average",
+   "op": "render",
+   "template": "{{ average() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TypeError: average expected at least 1 argument, got 0",
+     "cause": {
+      "class": "TypeError",
+      "module": "builtins",
+      "message": "average expected at least 1 argument, got 0"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_average#9",
+   "test": "test_average",
+   "op": "render",
+   "template": "{{ average([]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: average got invalid input '([],)' when rendering template '{{ average([]) }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: average got invalid input '([],)' when rendering template '{{ average([]) }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_median#1",
+   "test": "test_median",
+   "op": "render",
+   "template": "{{ median([1, 2, 3]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 2,
+    "result_type": "int",
+    "rendered": "2"
+   }
+  },
+  {
+   "id": "test_median#2",
+   "test": "test_median",
+   "op": "render",
+   "template": "{{ median([1, 2, 3, 4]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 2.5
+    },
+    "result_type": "float",
+    "rendered": "2.5"
+   }
+  },
+  {
+   "id": "test_median#3",
+   "test": "test_median",
+   "op": "render",
+   "template": "{{ median(1, 2, 3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 2,
+    "result_type": "int",
+    "rendered": "2"
+   }
+  },
+  {
+   "id": "test_median#4",
+   "test": "test_median",
+   "op": "render",
+   "template": "{{ median([1, 2, 3], -1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 2,
+    "result_type": "int",
+    "rendered": "2"
+   }
+  },
+  {
+   "id": "test_median#5",
+   "test": "test_median",
+   "op": "render",
+   "template": "{{ median([], -1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": -1,
+    "result_type": "int",
+    "rendered": "-1"
+   }
+  },
+  {
+   "id": "test_median#6",
+   "test": "test_median",
+   "op": "render",
+   "template": "{{ median([], default=-1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": -1,
+    "result_type": "int",
+    "rendered": "-1"
+   }
+  },
+  {
+   "id": "test_median#7",
+   "test": "test_median",
+   "op": "render",
+   "template": "{{ median() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TypeError: median expected at least 1 argument, got 0",
+     "cause": {
+      "class": "TypeError",
+      "module": "builtins",
+      "message": "median expected at least 1 argument, got 0"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_median#8",
+   "test": "test_median",
+   "op": "render",
+   "template": "{{ median([]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: median got invalid input '([],)' when rendering template '{{ median([]) }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: median got invalid input '([],)' when rendering template '{{ median([]) }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_statistical_mode#1",
+   "test": "test_statistical_mode",
+   "op": "render",
+   "template": "{{ statistical_mode([1, 1, 2, 3]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_statistical_mode#2",
+   "test": "test_statistical_mode",
+   "op": "render",
+   "template": "{{ statistical_mode(1, 1, 2, 3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_statistical_mode#3",
+   "test": "test_statistical_mode",
+   "op": "render",
+   "template": "{{ statistical_mode([1, 1, 2], -1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_statistical_mode#4",
+   "test": "test_statistical_mode",
+   "op": "render",
+   "template": "{{ statistical_mode([], -1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": -1,
+    "result_type": "int",
+    "rendered": "-1"
+   }
+  },
+  {
+   "id": "test_statistical_mode#5",
+   "test": "test_statistical_mode",
+   "op": "render",
+   "template": "{{ statistical_mode([], default=-1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": -1,
+    "result_type": "int",
+    "rendered": "-1"
+   }
+  },
+  {
+   "id": "test_statistical_mode#6",
+   "test": "test_statistical_mode",
+   "op": "render",
+   "template": "{{ statistical_mode() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TypeError: statistical_mode expected at least 1 argument, got 0",
+     "cause": {
+      "class": "TypeError",
+      "module": "builtins",
+      "message": "statistical_mode expected at least 1 argument, got 0"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_statistical_mode#7",
+   "test": "test_statistical_mode",
+   "op": "render",
+   "template": "{{ statistical_mode([]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: statistical_mode got invalid input '([],)' when rendering template '{{ statistical_mode([]) }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: statistical_mode got invalid input '([],)' when rendering template '{{ statistical_mode([]) }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_min_max_functions#1",
+   "test": "test_min_max_functions",
+   "op": "render",
+   "template": "{{ min([1, 2, 3]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_min_max_functions#2",
+   "test": "test_min_max_functions",
+   "op": "render",
+   "template": "{{ min(1, 2, 3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_min_max_functions#3",
+   "test": "test_min_max_functions",
+   "op": "render",
+   "template": "{{ max([1, 2, 3]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 3,
+    "result_type": "int",
+    "rendered": "3"
+   }
+  },
+  {
+   "id": "test_min_max_functions#4",
+   "test": "test_min_max_functions",
+   "op": "render",
+   "template": "{{ max(1, 2, 3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 3,
+    "result_type": "int",
+    "rendered": "3"
+   }
+  },
+  {
+   "id": "test_min_max_functions#5",
+   "test": "test_min_max_functions",
+   "op": "render",
+   "template": "{{ min() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TypeError: min expected at least 1 argument, got 0",
+     "cause": {
+      "class": "TypeError",
+      "module": "builtins",
+      "message": "min expected at least 1 argument, got 0"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_min_max_functions#6",
+   "test": "test_min_max_functions",
+   "op": "render",
+   "template": "{{ max() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TypeError: max expected at least 1 argument, got 0",
+     "cause": {
+      "class": "TypeError",
+      "module": "builtins",
+      "message": "max expected at least 1 argument, got 0"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_bitwise_and#1",
+   "test": "test_bitwise_and",
+   "op": "render",
+   "template": "{{ bitwise_and(8, 2) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 0,
+    "result_type": "int",
+    "rendered": "0"
+   }
+  },
+  {
+   "id": "test_bitwise_and#2",
+   "test": "test_bitwise_and",
+   "op": "render",
+   "template": "{{ bitwise_and(10, 2) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 2,
+    "result_type": "int",
+    "rendered": "2"
+   }
+  },
+  {
+   "id": "test_bitwise_and#3",
+   "test": "test_bitwise_and",
+   "op": "render",
+   "template": "{{ bitwise_and(8, 8) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 8,
+    "result_type": "int",
+    "rendered": "8"
+   }
+  },
+  {
+   "id": "test_bitwise_or#1",
+   "test": "test_bitwise_or",
+   "op": "render",
+   "template": "{{ bitwise_or(8, 2) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 10,
+    "result_type": "int",
+    "rendered": "10"
+   }
+  },
+  {
+   "id": "test_bitwise_or#2",
+   "test": "test_bitwise_or",
+   "op": "render",
+   "template": "{{ bitwise_or(8, 8) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 8,
+    "result_type": "int",
+    "rendered": "8"
+   }
+  },
+  {
+   "id": "test_bitwise_or#3",
+   "test": "test_bitwise_or",
+   "op": "render",
+   "template": "{{ bitwise_or(10, 2) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 10,
+    "result_type": "int",
+    "rendered": "10"
+   }
+  },
+  {
+   "id": "test_bitwise_xor#1",
+   "test": "test_bitwise_xor",
+   "op": "render",
+   "template": "{{ bitwise_xor(8, 2) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 10,
+    "result_type": "int",
+    "rendered": "10"
+   }
+  },
+  {
+   "id": "test_bitwise_xor#2",
+   "test": "test_bitwise_xor",
+   "op": "render",
+   "template": "{{ bitwise_xor(8, 8) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 0,
+    "result_type": "int",
+    "rendered": "0"
+   }
+  },
+  {
+   "id": "test_bitwise_xor#3",
+   "test": "test_bitwise_xor",
+   "op": "render",
+   "template": "{{ bitwise_xor(10, 2) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 8,
+    "result_type": "int",
+    "rendered": "8"
+   }
+  },
+  {
+   "id": "test_min_max_attribute[a]#1",
+   "test": "test_min_max_attribute[a]",
+   "op": "render",
+   "template": "{{ (state_attr('test.object', 'objects') | min(attribute='a'))['a']}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_min_max_attribute[a]#2",
+   "test": "test_min_max_attribute[a]",
+   "op": "render",
+   "template": "{{ (min(state_attr('test.object', 'objects'), attribute='a'))['a']}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_min_max_attribute[a]#3",
+   "test": "test_min_max_attribute[a]",
+   "op": "render",
+   "template": "{{ (state_attr('test.object', 'objects') | max(attribute='a'))['a']}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 3,
+    "result_type": "int",
+    "rendered": "3"
+   }
+  },
+  {
+   "id": "test_min_max_attribute[a]#4",
+   "test": "test_min_max_attribute[a]",
+   "op": "render",
+   "template": "{{ (max(state_attr('test.object', 'objects'), attribute='a'))['a']}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 3,
+    "result_type": "int",
+    "rendered": "3"
+   }
+  },
+  {
+   "id": "test_min_max_attribute[b]#1",
+   "test": "test_min_max_attribute[b]",
+   "op": "render",
+   "template": "{{ (state_attr('test.object', 'objects') | min(attribute='b'))['b']}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_min_max_attribute[b]#2",
+   "test": "test_min_max_attribute[b]",
+   "op": "render",
+   "template": "{{ (min(state_attr('test.object', 'objects'), attribute='b'))['b']}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_min_max_attribute[b]#3",
+   "test": "test_min_max_attribute[b]",
+   "op": "render",
+   "template": "{{ (state_attr('test.object', 'objects') | max(attribute='b'))['b']}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 3,
+    "result_type": "int",
+    "rendered": "3"
+   }
+  },
+  {
+   "id": "test_min_max_attribute[b]#4",
+   "test": "test_min_max_attribute[b]",
+   "op": "render",
+   "template": "{{ (max(state_attr('test.object', 'objects'), attribute='b'))['b']}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 3,
+    "result_type": "int",
+    "rendered": "3"
+   }
+  },
+  {
+   "id": "test_min_max_attribute[c]#1",
+   "test": "test_min_max_attribute[c]",
+   "op": "render",
+   "template": "{{ (state_attr('test.object', 'objects') | min(attribute='c'))['c']}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_min_max_attribute[c]#2",
+   "test": "test_min_max_attribute[c]",
+   "op": "render",
+   "template": "{{ (min(state_attr('test.object', 'objects'), attribute='c'))['c']}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_min_max_attribute[c]#3",
+   "test": "test_min_max_attribute[c]",
+   "op": "render",
+   "template": "{{ (state_attr('test.object', 'objects') | max(attribute='c'))['c']}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 3,
+    "result_type": "int",
+    "rendered": "3"
+   }
+  },
+  {
+   "id": "test_min_max_attribute[c]#4",
+   "test": "test_min_max_attribute[c]",
+   "op": "render",
+   "template": "{{ (max(state_attr('test.object', 'objects'), attribute='c'))['c']}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 3,
+    "result_type": "int",
+    "rendered": "3"
+   }
+  },
+  {
+   "id": "test_clamp#1",
+   "test": "test_clamp",
+   "op": "render",
+   "template": "{{ clamp(15, 0, 10) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 10.0
+    },
+    "result_type": "float",
+    "rendered": "10.0"
+   }
+  },
+  {
+   "id": "test_clamp#2",
+   "test": "test_clamp",
+   "op": "render",
+   "template": "{{ -5 | clamp(0, 10) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 0.0
+    },
+    "result_type": "float",
+    "rendered": "0.0"
+   }
+  },
+  {
+   "id": "test_clamp#3",
+   "test": "test_clamp",
+   "op": "render",
+   "template": "{{ clamp('invalid', 0, 10) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: function requires numeric arguments, got value='invalid', min_value=0, max_value=10",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "function requires numeric arguments, got value='invalid', min_value=0, max_value=10",
+      "cause": {
+       "class": "ValueError",
+       "module": "builtins",
+       "message": "could not convert string to float: 'invalid'"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "test_clamp#4",
+   "test": "test_clamp",
+   "op": "render",
+   "template": "{{ clamp(5, 'invalid', 10) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: function requires numeric arguments, got value=5, min_value='invalid', max_value=10",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "function requires numeric arguments, got value=5, min_value='invalid', max_value=10",
+      "cause": {
+       "class": "ValueError",
+       "module": "builtins",
+       "message": "could not convert string to float: 'invalid'"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "test_clamp#5",
+   "test": "test_clamp",
+   "op": "render",
+   "template": "{{ clamp(5, 0, 'invalid') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: function requires numeric arguments, got value=5, min_value=0, max_value='invalid'",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "function requires numeric arguments, got value=5, min_value=0, max_value='invalid'",
+      "cause": {
+       "class": "ValueError",
+       "module": "builtins",
+       "message": "could not convert string to float: 'invalid'"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "test_wrap#1",
+   "test": "test_wrap",
+   "op": "render",
+   "template": "{{ wrap(15, 0, 10) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 5.0
+    },
+    "result_type": "float",
+    "rendered": "5.0"
+   }
+  },
+  {
+   "id": "test_wrap#2",
+   "test": "test_wrap",
+   "op": "render",
+   "template": "{{ -5 | wrap(0, 10) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 5.0
+    },
+    "result_type": "float",
+    "rendered": "5.0"
+   }
+  },
+  {
+   "id": "test_wrap#3",
+   "test": "test_wrap",
+   "op": "render",
+   "template": "{{ wrap('invalid', 0, 10) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: function requires numeric arguments, got value='invalid', min_value=0, max_value=10",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "function requires numeric arguments, got value='invalid', min_value=0, max_value=10",
+      "cause": {
+       "class": "ValueError",
+       "module": "builtins",
+       "message": "could not convert string to float: 'invalid'"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "test_wrap#4",
+   "test": "test_wrap",
+   "op": "render",
+   "template": "{{ wrap(5, 'invalid', 10) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: function requires numeric arguments, got value=5, min_value='invalid', max_value=10",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "function requires numeric arguments, got value=5, min_value='invalid', max_value=10",
+      "cause": {
+       "class": "ValueError",
+       "module": "builtins",
+       "message": "could not convert string to float: 'invalid'"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "test_wrap#5",
+   "test": "test_wrap",
+   "op": "render",
+   "template": "{{ wrap(5, 0, 'invalid') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: function requires numeric arguments, got value=5, min_value=0, max_value='invalid'",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "function requires numeric arguments, got value=5, min_value=0, max_value='invalid'",
+      "cause": {
+       "class": "ValueError",
+       "module": "builtins",
+       "message": "could not convert string to float: 'invalid'"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "test_remap#1",
+   "test": "test_remap",
+   "op": "render",
+   "template": "{{ remap(5, 0, 6, 0, 740, steps=10) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 592.0
+    },
+    "result_type": "float",
+    "rendered": "592.0"
+   }
+  },
+  {
+   "id": "test_remap#2",
+   "test": "test_remap",
+   "op": "render",
+   "template": "{{ 50 | remap(0, 100, 0, 10, steps=8) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 5.0
+    },
+    "result_type": "float",
+    "rendered": "5.0"
+   }
+  },
+  {
+   "id": "test_remap#3",
+   "test": "test_remap",
+   "op": "render",
+   "template": "{{ remap(5, 10, 10, 0, 100) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ZeroDivisionError: division by zero",
+     "cause": {
+      "class": "ZeroDivisionError",
+      "module": "builtins",
+      "message": "division by zero"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_remap#4",
+   "test": "test_remap",
+   "op": "render",
+   "template": "{{ remap('invalid', 0, 10, 0, 100) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: function requires numeric arguments, got value='invalid', in_min=0, in_max=10, out_min=0, out_max=100",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "function requires numeric arguments, got value='invalid', in_min=0, in_max=10, out_min=0, out_max=100",
+      "cause": {
+       "class": "ValueError",
+       "module": "builtins",
+       "message": "could not convert string to float: 'invalid'"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "test_remap#5",
+   "test": "test_remap",
+   "op": "render",
+   "template": "{{ remap(5, 'invalid', 10, 0, 100) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: function requires numeric arguments, got value=5, in_min='invalid', in_max=10, out_min=0, out_max=100",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "function requires numeric arguments, got value=5, in_min='invalid', in_max=10, out_min=0, out_max=100",
+      "cause": {
+       "class": "ValueError",
+       "module": "builtins",
+       "message": "could not convert string to float: 'invalid'"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "test_remap#6",
+   "test": "test_remap",
+   "op": "render",
+   "template": "{{ remap(5, 0, 'invalid', 0, 100) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: function requires numeric arguments, got value=5, in_min=0, in_max='invalid', out_min=0, out_max=100",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "function requires numeric arguments, got value=5, in_min=0, in_max='invalid', out_min=0, out_max=100",
+      "cause": {
+       "class": "ValueError",
+       "module": "builtins",
+       "message": "could not convert string to float: 'invalid'"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "test_remap#7",
+   "test": "test_remap",
+   "op": "render",
+   "template": "{{ remap(5, 0, 10, 'invalid', 100) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: function requires numeric arguments, got value=5, in_min=0, in_max=10, out_min='invalid', out_max=100",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "function requires numeric arguments, got value=5, in_min=0, in_max=10, out_min='invalid', out_max=100",
+      "cause": {
+       "class": "ValueError",
+       "module": "builtins",
+       "message": "could not convert string to float: 'invalid'"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "test_remap#8",
+   "test": "test_remap",
+   "op": "render",
+   "template": "{{ remap(5, 0, 10, 0, 'invalid') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: function requires numeric arguments, got value=5, in_min=0, in_max=10, out_min=0, out_max='invalid'",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "function requires numeric arguments, got value=5, in_min=0, in_max=10, out_min=0, out_max='invalid'",
+      "cause": {
+       "class": "ValueError",
+       "module": "builtins",
+       "message": "could not convert string to float: 'invalid'"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "test_rounding_value#1",
+   "test": "test_rounding_value",
+   "op": "render",
+   "template": "{{ states.sensor.temperature.state | round(1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 12.8
+    },
+    "result_type": "float",
+    "rendered": "12.8"
+   }
+  },
+  {
+   "id": "test_rounding_value#2",
+   "test": "test_rounding_value",
+   "op": "render",
+   "template": "{{ states.sensor.temperature.state | multiply(10) | round }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "outcome": {
+    "result": 128,
+    "result_type": "int",
+    "rendered": "128"
+   }
+  },
+  {
+   "id": "test_rounding_value#3",
+   "test": "test_rounding_value",
+   "op": "render",
+   "template": "{{ states.sensor.temperature.state | round(1, \"floor\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 12.7
+    },
+    "result_type": "float",
+    "rendered": "12.7"
+   }
+  },
+  {
+   "id": "test_rounding_value#4",
+   "test": "test_rounding_value",
+   "op": "render",
+   "template": "{{ states.sensor.temperature.state | round(1, \"ceil\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 12.8
+    },
+    "result_type": "float",
+    "rendered": "12.8"
+   }
+  },
+  {
+   "id": "test_rounding_value#5",
+   "test": "test_rounding_value",
+   "op": "render",
+   "template": "{{ states.sensor.temperature.state | round(1, \"half\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 13.0
+    },
+    "result_type": "float",
+    "rendered": "13.0"
+   }
+  },
+  {
+   "id": "test_rounding_value_on_error#1",
+   "test": "test_rounding_value_on_error",
+   "op": "render",
+   "template": "{{ None | round }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: round got invalid input 'None' when rendering template '{{ None | round }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: round got invalid input 'None' when rendering template '{{ None | round }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_rounding_value_on_error#2",
+   "test": "test_rounding_value_on_error",
+   "op": "render",
+   "template": "{{ \"no_number\" | round }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: round got invalid input 'no_number' when rendering template '{{ \"no_number\" | round }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: round got invalid input 'no_number' when rendering template '{{ \"no_number\" | round }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_rounding_value_on_error#3",
+   "test": "test_rounding_value_on_error",
+   "op": "render",
+   "template": "{{ 'no_number' | round(default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_multiply#1",
+   "test": "test_multiply",
+   "op": "render",
+   "template": "{{ 10 | multiply(10) | round }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 100,
+    "result_type": "int",
+    "rendered": "100"
+   }
+  },
+  {
+   "id": "test_multiply#2",
+   "test": "test_multiply",
+   "op": "render",
+   "template": "{{ abcd | multiply(10) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "UndefinedError: 'abcd' is undefined",
+     "cause": {
+      "class": "UndefinedError",
+      "module": "jinja2.exceptions",
+      "message": "'abcd' is undefined"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_multiply#3",
+   "test": "test_multiply",
+   "op": "render",
+   "template": "{{ 'no_number' | multiply(10, 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_multiply#4",
+   "test": "test_multiply",
+   "op": "render",
+   "template": "{{ 'no_number' | multiply(10, default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_add#1",
+   "test": "test_add",
+   "op": "render",
+   "template": "{{ 10 | add(32) | round }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 42,
+    "result_type": "int",
+    "rendered": "42"
+   }
+  },
+  {
+   "id": "test_add#2",
+   "test": "test_add",
+   "op": "render",
+   "template": "{{ abcd | add(10) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "UndefinedError: 'abcd' is undefined",
+     "cause": {
+      "class": "UndefinedError",
+      "module": "jinja2.exceptions",
+      "message": "'abcd' is undefined"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_add#3",
+   "test": "test_add",
+   "op": "render",
+   "template": "{{ 'no_number' | add(10, 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_add#4",
+   "test": "test_add",
+   "op": "render",
+   "template": "{{ 'no_number' | add(10, default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_math_functions_out_of_range_return_default[log]#1",
+   "test": "test_math_functions_out_of_range_return_default[log]",
+   "op": "render",
+   "template": "{{ log(value, default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inf": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_math_functions_out_of_range_return_default[log_base]#1",
+   "test": "test_math_functions_out_of_range_return_default[log_base]",
+   "op": "render",
+   "template": "{{ log(10, value, default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inf": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_math_functions_out_of_range_return_default[log_base_one]#1",
+   "test": "test_math_functions_out_of_range_return_default[log_base_one]",
+   "op": "render",
+   "template": "{{ log(10, 1, default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inf": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_math_functions_out_of_range_return_default[sin]#1",
+   "test": "test_math_functions_out_of_range_return_default[sin]",
+   "op": "render",
+   "template": "{{ sin(value, default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inf": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_math_functions_out_of_range_return_default[cos]#1",
+   "test": "test_math_functions_out_of_range_return_default[cos]",
+   "op": "render",
+   "template": "{{ cos(value, default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inf": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_math_functions_out_of_range_return_default[tan]#1",
+   "test": "test_math_functions_out_of_range_return_default[tan]",
+   "op": "render",
+   "template": "{{ tan(value, default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inf": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_math_functions_out_of_range_return_default[asin]#1",
+   "test": "test_math_functions_out_of_range_return_default[asin]",
+   "op": "render",
+   "template": "{{ asin(value, default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inf": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_math_functions_out_of_range_return_default[acos]#1",
+   "test": "test_math_functions_out_of_range_return_default[acos]",
+   "op": "render",
+   "template": "{{ acos(value, default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inf": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_math_functions_out_of_range_return_default[atan]#1",
+   "test": "test_math_functions_out_of_range_return_default[atan]",
+   "op": "render",
+   "template": "{{ atan(value, default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inf": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_math_functions_out_of_range_return_default[atan2]#1",
+   "test": "test_math_functions_out_of_range_return_default[atan2]",
+   "op": "render",
+   "template": "{{ atan2(value, 1, default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inf": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_math_functions_out_of_range_return_default[sqrt]#1",
+   "test": "test_math_functions_out_of_range_return_default[sqrt]",
+   "op": "render",
+   "template": "{{ sqrt(value, default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inf": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_math_functions_out_of_range_return_default[add]#1",
+   "test": "test_math_functions_out_of_range_return_default[add]",
+   "op": "render",
+   "template": "{{ value | add(1, default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inf": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_math_functions_out_of_range_return_default[multiply]#1",
+   "test": "test_math_functions_out_of_range_return_default[multiply]",
+   "op": "render",
+   "template": "{{ value | multiply(1, default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inf": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_math_functions_out_of_range_return_default[round]#1",
+   "test": "test_math_functions_out_of_range_return_default[round]",
+   "op": "render",
+   "template": "{{ value | round(default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inf": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_math_functions_out_of_range_return_default[round_inf]#1",
+   "test": "test_math_functions_out_of_range_return_default[round_inf]",
+   "op": "render",
+   "template": "{{ inf | round(default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inf": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_math_functions_out_of_range_return_default[round_inf_ceil]#1",
+   "test": "test_math_functions_out_of_range_return_default[round_inf_ceil]",
+   "op": "render",
+   "template": "{{ inf | round(1, 'ceil', default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inf": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_math_functions_out_of_range_return_default[round_inf_floor]#1",
+   "test": "test_math_functions_out_of_range_return_default[round_inf_floor]",
+   "op": "render",
+   "template": "{{ inf | round(1, 'floor', default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inf": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_math_functions_out_of_range_return_default[round_inf_half]#1",
+   "test": "test_math_functions_out_of_range_return_default[round_inf_half]",
+   "op": "render",
+   "template": "{{ inf | round(1, 'half', default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inf": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  }
+ ]
+}

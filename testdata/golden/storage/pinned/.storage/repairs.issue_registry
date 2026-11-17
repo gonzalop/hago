@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "minor_version": 4,
+  "key": "repairs.issue_registry",
+  "data": {
+    "issues": [
+      {
+        "config_entry_id": null,
+        "config_subentry_id": null,
+        "created": "2026-11-17T01:29:26.229186+00:00",
+        "dismissed_version": null,
+        "domain": "http",
+        "is_persistent": false,
+        "issue_id": "deprecated_yaml"
+      },
+      {
+        "config_entry_id": null,
+        "config_subentry_id": null,
+        "created": "2026-11-17T01:29:27.074107+00:00",
+        "dismissed_version": null,
+        "domain": "homeassistant",
+        "is_persistent": false,
+        "issue_id": "deprecated_method"
+      }
+    ]
+  }
+}

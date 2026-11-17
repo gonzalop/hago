@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "core.restore_state",
+  "data": [
+    {
+      "state": {"entity_id":"sensor.golden_yaml_setpoint_plus_one","state":"21.5","attributes":{"unit_of_measurement":"°C","friendly_name":"Golden YAML setpoint plus one"},"last_changed":"2026-11-17T01:29:27.287385+00:00","last_reported":"2026-11-17T01:29:27.287385+00:00","last_updated":"2026-11-17T01:29:27.287385+00:00","context":{"id":"01M7KHZ3FQW8YZ659RQDYRH5NN","parent_id":null,"user_id":null}},
+      "extra_data": {
+        "native_value": 21.5,
+        "native_unit_of_measurement": "°C"
+      },
+      "last_seen": "2026-11-17T01:29:28.399297+00:00",
+      "entity_registry_id": "58e9477abff93b0edcf8fe498d8bb66f"
+    },
+    {
+      "state": {"entity_id":"binary_sensor.golden_yaml_guest_mode","state":"off","attributes":{"friendly_name":"Golden YAML guest mode"},"last_changed":"2026-11-17T01:29:27.070931+00:00","last_reported":"2026-11-17T01:29:28.398811+00:00","last_updated":"2026-11-17T01:29:27.070931+00:00","context":{"id":"01M7KHZ38YZ7JDCP0YP8F5FS2R","parent_id":null,"user_id":null}},
+      "extra_data": null,
+      "last_seen": "2026-11-17T01:29:28.399297+00:00",
+      "entity_registry_id": "4ccbb425931b293ff8dddba3a53eb81c"
+    },
+    {
+      "state": {"entity_id":"conversation.home_assistant","state":"unknown","attributes":{"friendly_name":"Home Assistant","supported_features":1},"last_changed":"2026-11-17T01:29:26.967002+00:00","last_reported":"2026-11-17T01:29:26.967002+00:00","last_updated":"2026-11-17T01:29:26.967002+00:00","context":{"id":"01M7KHZ35QK2QTFS8V96SD6N2J","parent_id":null,"user_id":null}},
+      "extra_data": null,
+      "last_seen": "2026-11-17T01:29:28.399297+00:00",
+      "entity_registry_id": null
+    },
+    {
+      "state": {"entity_id":"event.backup","state":"unknown","attributes":{"event_types":["completed","failed","in_progress"],"event_type":null,"friendly_name":"Backup"},"last_changed":"2026-11-17T01:29:27.085776+00:00","last_reported":"2026-11-17T01:29:27.085865+00:00","last_updated":"2026-11-17T01:29:27.085776+00:00","context":{"id":"01M7KHZ39DH8W5FPD89SB9CPSH","parent_id":null,"user_id":null}},
+      "extra_data": {
+        "last_event_type": null,
+        "last_event_attributes": null
+      },
+      "last_seen": "2026-11-17T01:29:28.399297+00:00",
+      "entity_registry_id": "3c9abdac67a7e16f73c2a9c457f89264"
+    },
+    {
+      "state": {"entity_id":"person.golden_owner","state":"unknown","attributes":{"editable":true,"id":"golden_owner","device_trackers":[],"in_zones":[],"user_id":"0a52d22ca83c4dbfb8a535562fb184ce","friendly_name":"Golden Owner"},"last_changed":"2026-11-17T01:29:27.274997+00:00","last_reported":"2026-11-17T01:29:27.275270+00:00","last_updated":"2026-11-17T01:29:27.274997+00:00","context":{"id":"01M7KHZ3FAQQ6SXF5HHH5HX9P8","parent_id":null,"user_id":null}},
+      "extra_data": null,
+      "last_seen": "2026-11-17T01:29:28.399297+00:00",
+      "entity_registry_id": "80638874e03defbfc57e210a0129c780"
+    },
+    {
+      "state": {"entity_id":"input_boolean.guest_mode","state":"off","attributes":{"editable":true,"icon":"mdi:account-multiple","friendly_name":"Guest mode"},"last_changed":"2026-11-17T01:29:27.286330+00:00","last_reported":"2026-11-17T01:29:28.398570+00:00","last_updated":"2026-11-17T01:29:27.286330+00:00","context":{"id":"01M7KHZ3FPKZ21YY8WGWK8WN02","parent_id":null,"user_id":null}},
+      "extra_data": null,
+      "last_seen": "2026-11-17T01:29:28.399297+00:00",
+      "entity_registry_id": "5a94e3cf22d1ad1d5354dcde27362fe4"
+    },
+    {
+      "state": {"entity_id":"input_boolean.vacation","state":"off","attributes":{"editable":true,"friendly_name":"Vacation"},"last_changed":"2026-11-17T01:29:27.286793+00:00","last_reported":"2026-11-17T01:29:27.286847+00:00","last_updated":"2026-11-17T01:29:27.286793+00:00","context":{"id":"01M7KHZ3FPSTXJYCVW1ZZ2X2SD","parent_id":null,"user_id":null}},
+      "extra_data": null,
+      "last_seen": "2026-11-17T01:29:28.399297+00:00",
+      "entity_registry_id": "11b8b08961c69c58907cf8203ec9e5ae"
+    },
+    {
+      "state": {"entity_id":"input_number.target_temperature","state":"20.5","attributes":{"min":5.0,"max":30.0,"step":0.5,"mode":"slider","initial":20.5,"editable":true,"unit_of_measurement":"°C","icon":"mdi:thermometer","friendly_name":"Target temperature"},"last_changed":"2026-11-17T01:29:27.287252+00:00","last_reported":"2026-11-17T01:29:28.398669+00:00","last_updated":"2026-11-17T01:29:27.287252+00:00","context":{"id":"01M7KHZ3FQW8YZ659RQDYRH5NN","parent_id":null,"user_id":null}},
+      "extra_data": {
+        "native_max_value": 30.0,
+        "native_min_value": 5.0,
+        "native_step": 0.5,
+        "native_unit_of_measurement": "°C",
+        "native_value": 20.5
+      },
+      "last_seen": "2026-11-17T01:29:28.399297+00:00",
+      "entity_registry_id": "a9c48185249060184d54159922f54760"
+    },
+    {
+      "state": {"entity_id":"input_number.brightness_limit","state":"0.0","attributes":{"min":0.0,"max":255.0,"step":1.0,"mode":"box","initial":null,"editable":true,"friendly_name":"Brightness limit"},"last_changed":"2026-11-17T01:29:27.287664+00:00","last_reported":"2026-11-17T01:29:27.287712+00:00","last_updated":"2026-11-17T01:29:27.287664+00:00","context":{"id":"01M7KHZ3FQ8CMN2M007RERG89Y","parent_id":null,"user_id":null}},
+      "extra_data": {
+        "native_max_value": 255.0,
+        "native_min_value": 0.0,
+        "native_step": 1.0,
+        "native_unit_of_measurement": null,
+        "native_value": 0.0
+      },
+      "last_seen": "2026-11-17T01:29:28.399297+00:00",
+      "entity_registry_id": "886403eaf54627e510c28a14ff00d44c"
+    },
+    {
+      "state": {"entity_id":"sensor.golden_setpoint_doubled","state":"41.0","attributes":{"state_class":"measurement","unit_of_measurement":"°C","device_class":"temperature","friendly_name":"Golden setpoint doubled"},"last_changed":"2026-11-17T01:29:27.291718+00:00","last_reported":"2026-11-17T01:29:28.398761+00:00","last_updated":"2026-11-17T01:29:27.291718+00:00","context":{"id":"01M7KHZ3FV8QH6G7MSYMG4PF6R","parent_id":null,"user_id":null}},
+      "extra_data": {
+        "native_value": 41.0,
+        "native_unit_of_measurement": "°C"
+      },
+      "last_seen": "2026-11-17T01:29:28.399297+00:00",
+      "entity_registry_id": "e087403317179b2c8664ee3b781a52d5"
+    },
+    {
+      "state": {"entity_id":"binary_sensor.golden_anyone_away","state":"off","attributes":{"friendly_name":"Golden anyone away"},"last_changed":"2026-11-17T01:29:27.293939+00:00","last_reported":"2026-11-17T01:29:27.294011+00:00","last_updated":"2026-11-17T01:29:27.293939+00:00","context":{"id":"01M7KHZ3FXMAJP6727F50YQSS8","parent_id":null,"user_id":null}},
+      "extra_data": null,
+      "last_seen": "2026-11-17T01:29:28.399297+00:00",
+      "entity_registry_id": "90a169fb7e050a9f1828f97d901aa26b"
+    }
+  ]
+}

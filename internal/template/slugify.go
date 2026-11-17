@@ -1,0 +1,98 @@
+package template
+
+import (
+	"html"
+	"regexp"
+	"strconv"
+	"strings"
+
+	"golang.org/x/text/unicode/norm"
+)
+
+// Transliterate maps a non-ASCII rune to ASCII for Slugify, like
+// text_unidecode does for Home Assistant. The default keeps only what NFKD
+// decomposition leaves as ASCII (so "é" becomes "e") and drops the rest.
+//
+// TODO(decision): text_unidecode's table is Artistic/GPL licensed; whether
+// to embed it (or an equivalent) is an open decision. Until then names in
+// non-Latin scripts slugify differently from Home Assistant.
+var Transliterate = func(_ rune) string { return "" }
+
+var (
+	slugEntityRe   = regexp.MustCompile(`&([A-Za-z][A-Za-z0-9]*);`)
+	slugDecimalRe  = regexp.MustCompile(`&#(\d+);`)
+	slugHexRe      = regexp.MustCompile(`&#x([\da-fA-F]+);`)
+	slugQuoteRe    = regexp.MustCompile(`'+`)
+	slugDisallowed = regexp.MustCompile(`[^-a-zA-Z0-9]+`)
+	slugDupDash    = regexp.MustCompile(`-{2,}`)
+)
+
+// Slugify is homeassistant.util.slugify: python-slugify's legacy pipeline
+// with text-unidecode transliteration, returning "unknown" for an empty
+// slug of non-empty input.
+func Slugify(text, separator string) string {
+	if text == "" {
+		return ""
+	}
+	s := slugQuoteRe.ReplaceAllString(text, "-")
+	s = transliterate(norm.NFKD.String(s))
+	s = slugEntityRe.ReplaceAllStringFunc(s, func(m string) string {
+		if u := html.UnescapeString(m); u != m && len([]rune(u)) == 1 {
+			return u
+		}
+		return m
+	})
+	s = slugDecimalRe.ReplaceAllStringFunc(s, func(m string) string {
+		n, err := strconv.ParseInt(m[2:len(m)-1], 10, 32)
+		if err != nil || n > 0x10ffff {
+			return m
+		}
+		return string(rune(n))
+	})
+	s = slugHexRe.ReplaceAllStringFunc(s, func(m string) string {
+		n, err := strconv.ParseInt(m[3:len(m)-1], 16, 32)
+		if err != nil || n > 0x10ffff {
+			return m
+		}
+		return string(rune(n))
+	})
+	s = strings.ToLower(norm.NFKD.String(s))
+	s = slugQuoteRe.ReplaceAllString(s, "")
+	s = removeDigitCommas(s)
+	s = slugDisallowed.ReplaceAllString(s, "-")
+	s = strings.Trim(slugDupDash.ReplaceAllString(s, "-"), "-")
+	if separator != "-" {
+		s = strings.ReplaceAll(s, "-", separator)
+	}
+	if s == "" {
+		return "unknown"
+	}
+	return s
+}
+
+func transliterate(s string) string {
+	var b strings.Builder
+	for _, r := range s {
+		if r < 0x80 {
+			b.WriteRune(r)
+		} else {
+			b.WriteString(Transliterate(r))
+		}
+	}
+	return b.String()
+}
+
+// removeDigitCommas implements re.sub(r'(?<=\d),(?=\d)', ”, s).
+func removeDigitCommas(s string) string {
+	if !strings.Contains(s, ",") {
+		return s
+	}
+	var b strings.Builder
+	for i := 0; i < len(s); i++ {
+		if s[i] == ',' && i > 0 && i+1 < len(s) && isDigit(s[i-1]) && isDigit(s[i+1]) {
+			continue
+		}
+		b.WriteByte(s[i])
+	}
+	return b.String()
+}

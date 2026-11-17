@@ -1,0 +1,3 @@
+climate:
+  away_temp: 16.5
+  password: !secret shared

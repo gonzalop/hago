@@ -1,0 +1,211 @@
+{
+ "schema_version": 1,
+ "ha_version": "2026.12.0.dev0",
+ "source": "tests/helpers/template/test_render_info.py",
+ "fixtures": {
+  "f1": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": [
+     "system_log"
+    ]
+   },
+   "states": [
+    {
+     "entity_id": "sensor.test",
+     "state": "ok",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  }
+ },
+ "cases": [
+  {
+   "id": "test_render_info_does_not_escape_into_scheduled_work[render_to_info]#1",
+   "test": "test_render_info_does_not_escape_into_scheduled_work[render_to_info]",
+   "op": "render_to_info",
+   "template": "{{ nope.startswith('x') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": {
+     "$t": "float",
+     "v": 60.0
+    },
+    "has_time": false,
+    "is_static": false
+   },
+   "logs": [
+    {
+     "level": "ERROR",
+     "logger": "homeassistant.helpers.template",
+     "message": "Template variable error: 'nope' is undefined when rendering '{{ nope.startswith('x') }}'"
+    }
+   ],
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "UndefinedError: 'nope' is undefined",
+     "cause": {
+      "class": "UndefinedError",
+      "module": "jinja2.exceptions",
+      "message": "'nope' is undefined"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_render_info_does_not_escape_into_scheduled_work[render_to_info]#2",
+   "test": "test_render_info_does_not_escape_into_scheduled_work[render_to_info]",
+   "op": "render_to_info",
+   "template": "{{ states('sensor.test') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "ok",
+    "result_type": "str",
+    "rendered": "ok"
+   }
+  },
+  {
+   "id": "test_render_info_does_not_escape_into_scheduled_work[render]#1",
+   "test": "test_render_info_does_not_escape_into_scheduled_work[render]",
+   "op": "render_to_info",
+   "template": "{{ nope.startswith('x') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": {
+     "$t": "float",
+     "v": 60.0
+    },
+    "has_time": false,
+    "is_static": false
+   },
+   "logs": [
+    {
+     "level": "ERROR",
+     "logger": "homeassistant.helpers.template",
+     "message": "Template variable error: 'nope' is undefined when rendering '{{ nope.startswith('x') }}'"
+    }
+   ],
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "UndefinedError: 'nope' is undefined",
+     "cause": {
+      "class": "UndefinedError",
+      "module": "jinja2.exceptions",
+      "message": "'nope' is undefined"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_render_info_does_not_escape_into_scheduled_work[render]#2",
+   "test": "test_render_info_does_not_escape_into_scheduled_work[render]",
+   "op": "render",
+   "template": "{{ states('sensor.test') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "ok",
+    "result_type": "str",
+    "rendered": "ok"
+   }
+  }
+ ]
+}

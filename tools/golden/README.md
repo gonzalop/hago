@@ -1,0 +1,276 @@
+# tools/golden — golden files from real Home Assistant
+
+Runs the pinned Home Assistant Core checkout and writes JSON files that Go
+tests replay (overview decision P3). Nothing under `scratch/github.com` is
+modified: HA is used through `PYTHONPATH`, bytecode goes to
+`scratch/tmp-golden/pycache`, pytest's cache is disabled.
+
+```
+tools/golden/run.sh template   # -> testdata/golden/template/*.json
+tools/golden/run.sh storage    # -> testdata/golden/storage/pinned/
+tools/golden/run.sh all
+```
+
+The first run creates `scratch/venv` (`python3.14 -m venv`, then
+`pip install -r requirements.txt` from the checkout plus the pinned test
+packages; needs network). `storage` additionally installs the pinned
+`home-assistant-frontend` wheel. Overrides: `HA_CORE`, `VENV`, `PYTHON`.
+Logs: `scratch/tmp-golden/template-pytest.log`, `storage-seed.log`.
+
+Makefile hint (not added to the Makefile on purpose):
+
+```make
+golden:
+	tools/golden/run.sh all
+```
+
+| File | Purpose |
+| --- | --- |
+| `run.sh` | entry point |
+| `hago_golden/plugin.py` | pytest plugin: wraps the template entry points, freezes time, writes the JSON |
+| `hago_golden/encode.py` | value encoding (type tags) |
+| `template_nofreeze.txt` | tests that must run without the global time freeze |
+| `template_skip.txt` | tests whose renders are not recorded |
+| `summary.py` | prints the table from `_summary.json` |
+| `storage_seed.py` | seeds a throwaway HA instance for `.storage` fixtures |
+
+## Template goldens
+
+### How they are produced
+
+HA's own tests in `tests/helpers/template/` run unmodified under pytest with
+`-p hago_golden.plugin`. The plugin wraps
+
+- `Template.async_render` and `Template.render` (op `render`),
+- `Template.async_render_to_info` (op `render_to_info`),
+- `Template.async_render_with_possible_json_value` (op `render_with_possible_json_value`),
+- `Template.ensure_valid` (op `ensure_valid`, compile only),
+
+and records every **outermost** call (a render made from inside another
+recorded call is not recorded separately). The test helper `render()` goes
+through `async_render`. `render_complex` shows up as its individual renders.
+
+To make the output identical on every run the plugin also:
+
+- freezes time for the whole test (fixtures included) at
+  `2026-06-15T12:34:56.789012+00:00` with freezegun; tests that freeze or
+  move time themselves override this, and each case records the `now` it saw;
+- replaces ULID generation with a counter (reset per test) and seeds `random`
+  with 0 per test, so context ids, config-entry ids, device ids and registry
+  ids are stable but do **not** look like real ones;
+- runs with `PYTHONHASHSEED=0`.
+
+Renders from tests that fail or are skipped are dropped.
+
+### Files
+
+`testdata/golden/template/<name>.json`, one per test module:
+`test_init.py` -> `init.json`, `extensions/test_math.py` -> `extensions_math.json`.
+`_summary.json` holds per-file counts, the tests that did not pass, the tests
+skipped by the harness and the tests that passed without rendering anything.
+
+```jsonc
+{
+  "schema_version": 1,
+  "ha_version": "2026.12.0.dev0",
+  "source": "tests/helpers/template/extensions/test_math.py",
+  "fixtures": { "f1": { /* Fixture */ }, "f2": { } },
+  "cases": [ { /* Case */ } ]      // pytest collection order, then call order
+}
+```
+
+**JSON object key order is significant** wherever an object stands for a
+Python dict (variables, state attributes, dict results): Python dicts keep
+insertion order and print in it. Decode those with an order-preserving
+decoder (`json.Decoder.Token`), not into a Go `map`.
+
+### Case
+
+| Key | Type | Meaning |
+| --- | --- | --- |
+| `id` | string | `<test>#<n>`, n counts recorded calls in that test from 1. Unique per file. |
+| `test` | string | pytest node name without the file part, e.g. `test_logarithm` or `test_isnumber[1-True]`. |
+| `op` | string | `render`, `render_to_info`, `render_with_possible_json_value`, `ensure_valid`. |
+| `template` | string | Template source **after** `str.strip()` (HA strips on construction). |
+| `is_static` | bool | HA's `Template.is_static`: source contains none of `{%`, `{{`, `{#`. Static templates are never compiled. |
+| `variables` | Value object or null | Variables passed to the render (kwargs merged with the `variables` argument, the argument wins). Captured before rendering. `{}` and `null` are equivalent. |
+| `args` | object | `render`/`render_to_info`: `parse_result`, `limited`, `strict`, `log_fn` (bool: a custom log function was passed). `render_with_possible_json_value`: `parse_result`. `ensure_valid`: `limited`, `strict`. |
+| `fixture` | string | Key into the file's `fixtures`. |
+| `value` | Value | `render_with_possible_json_value` only: the payload. |
+| `error_value` | Value | same op; present only if the caller passed one. |
+| `value_json` | Value | same op; present only if the caller pre-parsed the JSON (`{"$t":"sentinel","name":"Undefined"}` means "known not to be JSON"). |
+| `render_info` | object | `render_to_info` only, see below. |
+| `logs` | array | Optional. Records at WARNING or above emitted on `homeassistant.helpers.template*` during the call, plus calls to a custom `log_fn` (logger `log_fn`): `{level, logger, message}`. |
+| `hints` | array of string | Optional. Reasons a replay may be unable to reproduce the case, see below. |
+| `outcome` | object | See below. |
+
+`outcome` is exactly one of:
+
+```jsonc
+{ "result": <Value>, "result_type": "int", "rendered": "5" }
+{ "error": { "class": "TemplateError", "module": "homeassistant.exceptions",
+             "message": "UndefinedError: 'x' is undefined",
+             "cause": { "class": "UndefinedError", "module": "jinja2.exceptions", "message": "'x' is undefined" } } }
+{ "valid": true }                       // ensure_valid only
+```
+
+- `result` is what HA returned, typed. `result_type` is the Python type name:
+  `str`, `int`, `float`, `bool`, `NoneType`, `list`, `dict`, `tuple`, `set`
+  (`bytes` appears for `render_with_possible_json_value` returning its input).
+- `rendered` is the string Jinja produced after `strip()`, i.e. the input of
+  HA's result parser. Present whenever a string was produced. With
+  `parse_result: false` it equals `result`. A Go engine can assert on
+  `rendered` first and on `result` once result parsing exists.
+- `error.cause` follows Python's `__cause__` chain (at most 4 deep).
+  `TemplateError.message` is always `"<CauseClass>: <cause message>"`.
+- For `render_to_info` the error is the exception stored on the RenderInfo;
+  the call itself did not raise.
+- For `render_with_possible_json_value` template errors do not raise: the
+  result is `error_value` if given, else `value` unchanged, and an entry in
+  `logs`.
+
+`render_info`:
+
+| Key | Type |
+| --- | --- |
+| `entities`, `domains`, `domains_lifecycle` | sorted arrays of strings |
+| `all_states`, `all_states_lifecycle`, `has_time`, `is_static` | bool |
+| `rate_limit` | null, or a float Value in seconds (HA: `timedelta`/float) |
+
+`hints` values:
+
+| Hint | Meaning |
+| --- | --- |
+| `random` | Template uses `random`/`shuffle`; the result depends on Python's Mersenne Twister seeded with 0 (or on a mock). |
+| `mock:is_safe_callable` | Test disabled the sandbox's callable check (`is_safe_callable` always true). Results are otherwise real. |
+| `mock:translations` | Test replaced the translation cache; translated strings come from the mock. |
+| `mock:random.choice`, `mock:json_loads`, `mock:compile` | That function was a `unittest.mock` object during the call. |
+| `opaque_values` | Some value could not be represented (tag `object`). |
+| `unfrozen_time` | Test is listed in `template_nofreeze.txt`; `now` is null and state timestamps are null. |
+
+### Fixture
+
+Everything the template could observe through `hass` at the moment of the
+call. Identical fixtures within a file are shared.
+
+```jsonc
+{
+  "now": "2026-06-15T12:34:56.789012+00:00",  // dt_util.utcnow(); null if time_frozen is false
+  "time_frozen": true,
+  "default_time_zone": "US/Pacific",          // dt_util default zone = what now()/as_local use
+  "hass": true,                               // false: Template was built with hass=None; no keys below
+  "config": {
+    "time_zone": "US/Pacific", "latitude": <Value>, "longitude": <Value>,
+    "elevation": <Value>, "radius": <Value>, "location_name": "test home",
+    "language": "en", "country": null, "currency": "EUR",
+    "internal_url": null, "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": { "length": "km", "temperature": "°C", ... },
+    "components": ["group", "sensor", ...]    // sorted hass.config.components
+  },
+  "states": [                                 // whole state machine, sorted by entity_id
+    { "entity_id": "sensor.x", "state": "12",
+      "attributes": <Value object>,
+      "last_changed": "<ISO 8601 UTC>", "last_reported": "...", "last_updated": "...",
+      "context": { "id": "...", "parent_id": null, "user_id": null } }
+  ],
+  "registries": {                             // only non-empty ones are present
+    "area": {...}, "category": {...}, "device": {...}, "entity": {...},
+    "floor": {...}, "issue": {...}, "label": {...},
+    "config_entries": [ {...} ]
+  }
+}
+```
+
+Each registry is the `data` member of the corresponding `.storage` file
+exactly as HA would save it at that moment (`core.area_registry`,
+`core.category_registry`, `core.device_registry`, `core.entity_registry`,
+`core.floor_registry`, `repairs.issue_registry`, `core.label_registry`), so
+the Go storage decoders can load it. `config_entries` is a list of
+`ConfigEntry.as_dict()`. Registry JSON is plain JSON, **not** Value-encoded.
+
+HA's test defaults: time zone `US/Pacific`, latitude 32.87336, longitude
+-117.22743, metric units, language `en`.
+
+### Value encoding
+
+Used for `variables`, `value`, `error_value`, `value_json`, `result`, state
+`attributes` and the numeric config fields. A JSON object containing the key
+`"$t"` is a tagged value; every other JSON value means itself.
+
+| JSON | Python value |
+| --- | --- |
+| `null`, `true`, `false` | `None`, `True`, `False` |
+| string | `str` |
+| integer number | `int` (always without fraction or exponent; magnitude <= 2^53) |
+| array | `list` |
+| object without `$t` | `dict` with `str` keys, in insertion order |
+| `{"$t":"float","v":2.0}` | `float`. `v` is a JSON number, or the string `"nan"`, `"inf"`, `"-inf"`. **Every float is tagged**, so `5` is an int and `{"$t":"float","v":5.0}` is `5.0`. |
+| `{"$t":"int","v":"123456789012345678901"}` | `int` beyond 2^53, decimal string |
+| `{"$t":"dict","v":[[k,v],...]}` | `dict` with a non-string key, or one that has a literal `"$t"` key; pairs in insertion order |
+| `{"$t":"tuple","v":[...]}` | `tuple`. Named tuples add `"class"` and `"fields"`. |
+| `{"$t":"set","v":[...]}`, `{"$t":"frozenset","v":[...]}` | set; elements sorted by their JSON text (Python iteration order is not recorded) |
+| `{"$t":"bytes","v":"<base64>"}` | `bytes` / `bytearray` |
+| `{"$t":"datetime","v":"<isoformat()>","tz":T}` | `datetime`. `T`: `null` = naive, IANA name for zoneinfo zones, `"UTC"`, or `"+HH:MM"` for a fixed offset. |
+| `{"$t":"date","v":"YYYY-MM-DD"}` | `date` |
+| `{"$t":"time","v":"<isoformat()>","tz":T}` | `time` |
+| `{"$t":"timedelta","days":d,"seconds":s,"microseconds":u}` | `timedelta`, Python's normalised fields |
+| `{"$t":"tzinfo","v":T}` | a tzinfo object |
+| `{"$t":"decimal","v":"1.50"}`, `{"$t":"fraction","v":"1/3"}`, `{"$t":"complex","v":"(1+2j)"}`, `{"$t":"uuid","v":"..."}` | `Decimal`, `Fraction`, `complex`, `UUID` |
+| `{"$t":"range","start":a,"stop":b,"step":c}` | `range` |
+| `{"$t":"enum","kind":K,"class":"Name","name":"MEMBER","v":<Value>}` | enum member. `K`: `StrEnum`, `IntEnum`, `IntFlag`, `Flag`, `Enum`. It matters: `StrEnum`/`IntEnum`/`IntFlag` render as their value, plain `Enum` renders as `Name.MEMBER`. |
+| `{"$t":"str","class":"Markup","v":"..."}` | `str` subclass |
+| `{"$t":"state", ...state fields...}` | `homeassistant.core.State` (same fields as a fixture state) |
+| `{"$t":"template_state","collect":bool,"state":{...}}` | `TemplateState` wrapping that state |
+| `{"$t":"template","template":"..."}` | a `Template` object |
+| `{"$t":"undefined","class":"Undefined","name":"x"}` | a `jinja2.Undefined` (or subclass) instance |
+| `{"$t":"sentinel","name":"Undefined"}` | a sentinel object such as `homeassistant.helpers.typing.Undefined` |
+| `{"$t":"object","class":"module.Qualname","repr":"..."}` | anything else (mocks, functions, registry entries). Not replayable; the case carries the hint `opaque_values`. |
+
+Memory addresses are removed from every `repr` and message. freezegun's
+class names (`HAFakeDatetime`) are rewritten to `datetime.datetime` /
+`datetime.date` in error and log messages, which is what unfrozen HA prints.
+
+### Replaying a case in Go
+
+1. Build a state machine, config and registries from `fixtures[case.fixture]`;
+   set the clock to `now` and the default zone to `default_time_zone`.
+2. Decode `variables` (order-preserving).
+3. Run the operation named by `op` with `args`.
+4. Compare with `outcome` (`rendered` and/or typed `result`, or error class
+   and message), and for `render_to_info` with `render_info`.
+5. Skip or special-case by `hints`.
+
+## Storage goldens
+
+`run.sh storage` starts HA in-process on an empty config directory with the
+minimal `configuration.yaml` embedded in `storage_seed.py` (no
+`default_config`; HTTP on 127.0.0.1 only), then seeds it:
+
+- owner user `owner` with a password, linked credentials, a person;
+- core config (location, metric, `Europe/Amsterdam`, NL, EUR) through the
+  `config/core/update` WebSocket command;
+- floors `ground_floor`, `first_floor`; labels `critical`, `energy`;
+  areas `living_room`, `kitchen`, `bedroom` (the onboarding defaults) and `office`;
+- `input_boolean` Guest mode, Vacation and `input_number` Target temperature,
+  Brightness limit through `input_*/create` WebSocket commands;
+- two template helpers through the config flow REST API, two more from YAML;
+- area and label assignments on some entities.
+
+It then stops HA cleanly (final-write flushes every store) and copies
+`.storage/`, `configuration.yaml`, `.HA_VERSION` and `seed-manifest.json`
+(what was created, final states, loaded components) to
+`testdata/golden/storage/pinned/`. Tokens, password hashes and ids are real
+and throwaway; they and all timestamps differ on every run, so regenerate
+only when the pin changes.
+
+Deviations from a UI-driven install:
+
+- The onboarding HTTP views are bypassed (they need generated translations,
+  which a source checkout lacks, and start cloud integrations). The same
+  objects are created in-process and `.storage/onboarding` is marked done.
+- `marketplace.*` store files are deleted from the copy (multi-megabyte
+  downloaded catalogue, hago non-goal).
+- No `core.uuid`, `core.analytics` or `frontend.*` files exist because nothing
+  asked for them during the run.

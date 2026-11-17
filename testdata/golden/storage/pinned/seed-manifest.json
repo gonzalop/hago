@@ -1,0 +1,253 @@
+{
+ "ha_version": "2026.12.0.dev0",
+ "owner": {
+  "name": "Golden Owner",
+  "username": "owner",
+  "password": "hago-golden-password"
+ },
+ "floors": [
+  "ground_floor",
+  "first_floor"
+ ],
+ "labels": [
+  "critical",
+  "energy"
+ ],
+ "areas": [
+  "living_room",
+  "kitchen",
+  "bedroom",
+  "office"
+ ],
+ "created": {
+  "input_boolean/create": [
+   {
+    "id": "guest_mode",
+    "name": "Guest mode",
+    "icon": "mdi:account-multiple"
+   },
+   {
+    "id": "vacation",
+    "name": "Vacation"
+   }
+  ],
+  "input_number/create": [
+   {
+    "id": "target_temperature",
+    "name": "Target temperature",
+    "min": 5.0,
+    "max": 30.0,
+    "step": 0.5,
+    "initial": 20.5,
+    "mode": "slider",
+    "unit_of_measurement": "°C",
+    "icon": "mdi:thermometer"
+   },
+   {
+    "id": "brightness_limit",
+    "name": "Brightness limit",
+    "min": 0.0,
+    "max": 255.0,
+    "step": 1.0,
+    "mode": "box"
+   }
+  ],
+  "template_config_entries": [
+   {
+    "platform": "sensor",
+    "title": "Golden setpoint doubled"
+   },
+   {
+    "platform": "binary_sensor",
+    "title": "Golden anyone away"
+   }
+  ]
+ },
+ "states": [
+  [
+   "binary_sensor.golden_anyone_away",
+   "off"
+  ],
+  [
+   "binary_sensor.golden_yaml_guest_mode",
+   "off"
+  ],
+  [
+   "conversation.home_assistant",
+   "unknown"
+  ],
+  [
+   "event.backup",
+   "unknown"
+  ],
+  [
+   "input_boolean.guest_mode",
+   "off"
+  ],
+  [
+   "input_boolean.vacation",
+   "off"
+  ],
+  [
+   "input_number.brightness_limit",
+   "0.0"
+  ],
+  [
+   "input_number.target_temperature",
+   "20.5"
+  ],
+  [
+   "person.golden_owner",
+   "unknown"
+  ],
+  [
+   "sensor.backup",
+   "idle"
+  ],
+  [
+   "sensor.backup_2",
+   "unknown"
+  ],
+  [
+   "sensor.backup_3",
+   "unknown"
+  ],
+  [
+   "sensor.backup_4",
+   "unknown"
+  ],
+  [
+   "sensor.backup_5",
+   "unknown"
+  ],
+  [
+   "sensor.golden_setpoint_doubled",
+   "41.0"
+  ],
+  [
+   "sensor.golden_yaml_setpoint_plus_one",
+   "21.5"
+  ],
+  [
+   "zone.home",
+   "0"
+  ]
+ ],
+ "components": [
+  "ai_task",
+  "air_quality",
+  "alarm_control_panel",
+  "analytics",
+  "api",
+  "application_credentials",
+  "assist_pipeline",
+  "assist_satellite",
+  "auth",
+  "automation",
+  "backup",
+  "backup.event",
+  "backup.sensor",
+  "battery",
+  "binary_sensor",
+  "blueprint",
+  "brands",
+  "button",
+  "camera",
+  "climate",
+  "config",
+  "conversation",
+  "counter",
+  "cover",
+  "date",
+  "datetime",
+  "device_automation",
+  "device_tracker",
+  "diagnostics",
+  "door",
+  "event",
+  "fan",
+  "ffmpeg",
+  "file_upload",
+  "frontend",
+  "garage_door",
+  "gate",
+  "geo_location",
+  "hardware",
+  "homeassistant",
+  "homeassistant.scene",
+  "http",
+  "humidifier",
+  "humidity",
+  "illuminance",
+  "image",
+  "image_processing",
+  "image_upload",
+  "infrared",
+  "input_boolean",
+  "input_button",
+  "input_datetime",
+  "input_number",
+  "input_select",
+  "input_text",
+  "intent",
+  "labs",
+  "lawn_mower",
+  "light",
+  "llm",
+  "lock",
+  "logger",
+  "lovelace",
+  "map_tiles",
+  "marketplace",
+  "marketplace.switch",
+  "marketplace.update",
+  "media_player",
+  "media_source",
+  "moisture",
+  "motion",
+  "network",
+  "notify",
+  "number",
+  "occupancy",
+  "onboarding",
+  "persistent_notification",
+  "person",
+  "power",
+  "radio_frequency",
+  "remote",
+  "repairs",
+  "scene",
+  "schedule",
+  "script",
+  "search",
+  "select",
+  "sensor",
+  "siren",
+  "stt",
+  "switch",
+  "system_health",
+  "system_log",
+  "tag",
+  "temperature",
+  "template",
+  "template.binary_sensor",
+  "template.sensor",
+  "text",
+  "time",
+  "timer",
+  "trace",
+  "tts",
+  "update",
+  "vacuum",
+  "valve",
+  "vibration",
+  "voice_support",
+  "wake_word",
+  "water_heater",
+  "weather",
+  "web_rtc",
+  "websocket_api",
+  "window",
+  "zone"
+ ]
+}

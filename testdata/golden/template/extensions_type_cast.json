@@ -1,0 +1,2530 @@
+{
+ "schema_version": 1,
+ "ha_version": "2026.12.0.dev0",
+ "source": "tests/helpers/template/extensions/test_type_cast.py",
+ "fixtures": {
+  "f1": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "sensor.temperature",
+     "state": "12",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f2": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "sensor.temperature",
+     "state": "12.2",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f3": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "sensor.temperature",
+     "state": "0x10",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f4": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  }
+ },
+ "cases": [
+  {
+   "id": "test_float_function#1",
+   "test": "test_float_function",
+   "op": "render",
+   "template": "{{ float(states.sensor.temperature.state) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 12.0
+    },
+    "result_type": "float",
+    "rendered": "12.0"
+   }
+  },
+  {
+   "id": "test_float_function#2",
+   "test": "test_float_function",
+   "op": "render",
+   "template": "{{ float(states.sensor.temperature.state) > 11 }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_float_function#3",
+   "test": "test_float_function",
+   "op": "render",
+   "template": "{{ float('forgiving') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: float got invalid input 'forgiving' when rendering template '{{ float('forgiving') }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: float got invalid input 'forgiving' when rendering template '{{ float('forgiving') }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_float_function#4",
+   "test": "test_float_function",
+   "op": "render",
+   "template": "{{ float('bad', 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_float_function#5",
+   "test": "test_float_function",
+   "op": "render",
+   "template": "{{ float('bad', default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_float_function#6",
+   "test": "test_float_function",
+   "op": "render",
+   "template": "{{ float(value, default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_float_filter#1",
+   "test": "test_float_filter",
+   "op": "render",
+   "template": "{{ states.sensor.temperature.state | float }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 12.0
+    },
+    "result_type": "float",
+    "rendered": "12.0"
+   }
+  },
+  {
+   "id": "test_float_filter#2",
+   "test": "test_float_filter",
+   "op": "render",
+   "template": "{{ states.sensor.temperature.state | float > 11 }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_float_filter#3",
+   "test": "test_float_filter",
+   "op": "render",
+   "template": "{{ 'bad' | float }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: float got invalid input 'bad' when rendering template '{{ 'bad' | float }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: float got invalid input 'bad' when rendering template '{{ 'bad' | float }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_float_filter#4",
+   "test": "test_float_filter",
+   "op": "render",
+   "template": "{{ 'bad' | float(1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_float_filter#5",
+   "test": "test_float_filter",
+   "op": "render",
+   "template": "{{ 'bad' | float(default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_int_filter#1",
+   "test": "test_int_filter",
+   "op": "render",
+   "template": "{{ states.sensor.temperature.state | int }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 12,
+    "result_type": "int",
+    "rendered": "12"
+   }
+  },
+  {
+   "id": "test_int_filter#2",
+   "test": "test_int_filter",
+   "op": "render",
+   "template": "{{ states.sensor.temperature.state | int > 11 }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_int_filter#3",
+   "test": "test_int_filter",
+   "op": "render",
+   "template": "{{ states.sensor.temperature.state | int(base=16) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "outcome": {
+    "result": 16,
+    "result_type": "int",
+    "rendered": "16"
+   }
+  },
+  {
+   "id": "test_int_filter#4",
+   "test": "test_int_filter",
+   "op": "render",
+   "template": "{{ 'bad' | int }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: int got invalid input 'bad' when rendering template '{{ 'bad' | int }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: int got invalid input 'bad' when rendering template '{{ 'bad' | int }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_int_filter#5",
+   "test": "test_int_filter",
+   "op": "render",
+   "template": "{{ 'bad' | int(1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_int_filter#6",
+   "test": "test_int_filter",
+   "op": "render",
+   "template": "{{ 'bad' | int(default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_int_function#1",
+   "test": "test_int_function",
+   "op": "render",
+   "template": "{{ int(states.sensor.temperature.state) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 12,
+    "result_type": "int",
+    "rendered": "12"
+   }
+  },
+  {
+   "id": "test_int_function#2",
+   "test": "test_int_function",
+   "op": "render",
+   "template": "{{ int(states.sensor.temperature.state) > 11 }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_int_function#3",
+   "test": "test_int_function",
+   "op": "render",
+   "template": "{{ int(states.sensor.temperature.state, base=16) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "outcome": {
+    "result": 16,
+    "result_type": "int",
+    "rendered": "16"
+   }
+  },
+  {
+   "id": "test_int_function#4",
+   "test": "test_int_function",
+   "op": "render",
+   "template": "{{ int('bad') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: int got invalid input 'bad' when rendering template '{{ int('bad') }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: int got invalid input 'bad' when rendering template '{{ int('bad') }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_int_function#5",
+   "test": "test_int_function",
+   "op": "render",
+   "template": "{{ int('bad', 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_int_function#6",
+   "test": "test_int_function",
+   "op": "render",
+   "template": "{{ int('bad', default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_int_infinite_float_returns_default[inf]#1",
+   "test": "test_int_infinite_float_returns_default[inf]",
+   "op": "render",
+   "template": "{{ int(value, default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_int_infinite_float_returns_default[inf]#2",
+   "test": "test_int_infinite_float_returns_default[inf]",
+   "op": "render",
+   "template": "{{ value | int(default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_int_infinite_float_returns_default[inf]#3",
+   "test": "test_int_infinite_float_returns_default[inf]",
+   "op": "render",
+   "template": "{{ int(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: int got invalid input 'inf' when rendering template '{{ int(value) }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: int got invalid input 'inf' when rendering template '{{ int(value) }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_int_infinite_float_returns_default[negative_inf]#1",
+   "test": "test_int_infinite_float_returns_default[negative_inf]",
+   "op": "render",
+   "template": "{{ int(value, default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "float",
+     "v": "-inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_int_infinite_float_returns_default[negative_inf]#2",
+   "test": "test_int_infinite_float_returns_default[negative_inf]",
+   "op": "render",
+   "template": "{{ value | int(default=1) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "float",
+     "v": "-inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_int_infinite_float_returns_default[negative_inf]#3",
+   "test": "test_int_infinite_float_returns_default[negative_inf]",
+   "op": "render",
+   "template": "{{ int(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "float",
+     "v": "-inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: int got invalid input '-inf' when rendering template '{{ int(value) }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: int got invalid input '-inf' when rendering template '{{ int(value) }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_bool_function#1",
+   "test": "test_bool_function",
+   "op": "render",
+   "template": "{{ bool(true) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_bool_function#2",
+   "test": "test_bool_function",
+   "op": "render",
+   "template": "{{ bool(false) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_bool_function#3",
+   "test": "test_bool_function",
+   "op": "render",
+   "template": "{{ bool('on') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_bool_function#4",
+   "test": "test_bool_function",
+   "op": "render",
+   "template": "{{ bool('off') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_bool_function#5",
+   "test": "test_bool_function",
+   "op": "render",
+   "template": "{{ bool('unknown') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: bool got invalid input 'unknown' when rendering template '{{ bool('unknown') }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: bool got invalid input 'unknown' when rendering template '{{ bool('unknown') }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_bool_function#6",
+   "test": "test_bool_function",
+   "op": "render",
+   "template": "{{ bool(none) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: bool got invalid input 'None' when rendering template '{{ bool(none) }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: bool got invalid input 'None' when rendering template '{{ bool(none) }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_bool_function#7",
+   "test": "test_bool_function",
+   "op": "render",
+   "template": "{{ bool('unavailable', none) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_bool_function#8",
+   "test": "test_bool_function",
+   "op": "render",
+   "template": "{{ bool('unavailable', default=none) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_bool_filter#1",
+   "test": "test_bool_filter",
+   "op": "render",
+   "template": "{{ true | bool }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_bool_filter#2",
+   "test": "test_bool_filter",
+   "op": "render",
+   "template": "{{ false | bool }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_bool_filter#3",
+   "test": "test_bool_filter",
+   "op": "render",
+   "template": "{{ 'on' | bool }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_bool_filter#4",
+   "test": "test_bool_filter",
+   "op": "render",
+   "template": "{{ 'off' | bool }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_bool_filter#5",
+   "test": "test_bool_filter",
+   "op": "render",
+   "template": "{{ 'unknown' | bool }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: bool got invalid input 'unknown' when rendering template '{{ 'unknown' | bool }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: bool got invalid input 'unknown' when rendering template '{{ 'unknown' | bool }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_bool_filter#6",
+   "test": "test_bool_filter",
+   "op": "render",
+   "template": "{{ none | bool }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: bool got invalid input 'None' when rendering template '{{ none | bool }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: bool got invalid input 'None' when rendering template '{{ none | bool }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_bool_filter#7",
+   "test": "test_bool_filter",
+   "op": "render",
+   "template": "{{ 'unavailable' | bool(none) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_bool_filter#8",
+   "test": "test_bool_filter",
+   "op": "render",
+   "template": "{{ 'unavailable' | bool(default=none) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_isnumber[0-True0]#1",
+   "test": "test_isnumber[0-True0]",
+   "op": "render",
+   "template": "{{ is_number(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": 0
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[0-True0]#2",
+   "test": "test_isnumber[0-True0]",
+   "op": "render",
+   "template": "{{ value | is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": 0
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[0-True0]#3",
+   "test": "test_isnumber[0-True0]",
+   "op": "render",
+   "template": "{{ value is is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": 0
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[0.0-True0]#1",
+   "test": "test_isnumber[0.0-True0]",
+   "op": "render",
+   "template": "{{ is_number(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "float",
+     "v": 0.0
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[0.0-True0]#2",
+   "test": "test_isnumber[0.0-True0]",
+   "op": "render",
+   "template": "{{ value | is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "float",
+     "v": 0.0
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[0.0-True0]#3",
+   "test": "test_isnumber[0.0-True0]",
+   "op": "render",
+   "template": "{{ value is is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "float",
+     "v": 0.0
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[0-True1]#1",
+   "test": "test_isnumber[0-True1]",
+   "op": "render",
+   "template": "{{ is_number(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": "0"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[0-True1]#2",
+   "test": "test_isnumber[0-True1]",
+   "op": "render",
+   "template": "{{ value | is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": "0"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[0-True1]#3",
+   "test": "test_isnumber[0-True1]",
+   "op": "render",
+   "template": "{{ value is is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": "0"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[0.0-True1]#1",
+   "test": "test_isnumber[0.0-True1]",
+   "op": "render",
+   "template": "{{ is_number(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": "0.0"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[0.0-True1]#2",
+   "test": "test_isnumber[0.0-True1]",
+   "op": "render",
+   "template": "{{ value | is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": "0.0"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[0.0-True1]#3",
+   "test": "test_isnumber[0.0-True1]",
+   "op": "render",
+   "template": "{{ value is is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": "0.0"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[True-True]#1",
+   "test": "test_isnumber[True-True]",
+   "op": "render",
+   "template": "{{ is_number(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": true
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[True-True]#2",
+   "test": "test_isnumber[True-True]",
+   "op": "render",
+   "template": "{{ value | is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": true
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[True-True]#3",
+   "test": "test_isnumber[True-True]",
+   "op": "render",
+   "template": "{{ value is is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": true
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[False-True]#1",
+   "test": "test_isnumber[False-True]",
+   "op": "render",
+   "template": "{{ is_number(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": false
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[False-True]#2",
+   "test": "test_isnumber[False-True]",
+   "op": "render",
+   "template": "{{ value | is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": false
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[False-True]#3",
+   "test": "test_isnumber[False-True]",
+   "op": "render",
+   "template": "{{ value is is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": false
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[True-False]#1",
+   "test": "test_isnumber[True-False]",
+   "op": "render",
+   "template": "{{ is_number(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": "True"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[True-False]#2",
+   "test": "test_isnumber[True-False]",
+   "op": "render",
+   "template": "{{ value | is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": "True"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[True-False]#3",
+   "test": "test_isnumber[True-False]",
+   "op": "render",
+   "template": "{{ value is is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": "True"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[False-False]#1",
+   "test": "test_isnumber[False-False]",
+   "op": "render",
+   "template": "{{ is_number(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": "False"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[False-False]#2",
+   "test": "test_isnumber[False-False]",
+   "op": "render",
+   "template": "{{ value | is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": "False"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[False-False]#3",
+   "test": "test_isnumber[False-False]",
+   "op": "render",
+   "template": "{{ value is is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": "False"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[None-False0]#1",
+   "test": "test_isnumber[None-False0]",
+   "op": "render",
+   "template": "{{ is_number(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": null
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[None-False0]#2",
+   "test": "test_isnumber[None-False0]",
+   "op": "render",
+   "template": "{{ value | is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": null
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[None-False0]#3",
+   "test": "test_isnumber[None-False0]",
+   "op": "render",
+   "template": "{{ value is is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": null
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[None-False1]#1",
+   "test": "test_isnumber[None-False1]",
+   "op": "render",
+   "template": "{{ is_number(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": "None"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[None-False1]#2",
+   "test": "test_isnumber[None-False1]",
+   "op": "render",
+   "template": "{{ value | is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": "None"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[None-False1]#3",
+   "test": "test_isnumber[None-False1]",
+   "op": "render",
+   "template": "{{ value is is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": "None"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[horse-False]#1",
+   "test": "test_isnumber[horse-False]",
+   "op": "render",
+   "template": "{{ is_number(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": "horse"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[horse-False]#2",
+   "test": "test_isnumber[horse-False]",
+   "op": "render",
+   "template": "{{ value | is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": "horse"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[horse-False]#3",
+   "test": "test_isnumber[horse-False]",
+   "op": "render",
+   "template": "{{ value is is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": "horse"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[3.141592653589793-True]#1",
+   "test": "test_isnumber[3.141592653589793-True]",
+   "op": "render",
+   "template": "{{ is_number(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "float",
+     "v": 3.141592653589793
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[3.141592653589793-True]#2",
+   "test": "test_isnumber[3.141592653589793-True]",
+   "op": "render",
+   "template": "{{ value | is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "float",
+     "v": 3.141592653589793
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[3.141592653589793-True]#3",
+   "test": "test_isnumber[3.141592653589793-True]",
+   "op": "render",
+   "template": "{{ value is is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "float",
+     "v": 3.141592653589793
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_isnumber[nan-False0]#1",
+   "test": "test_isnumber[nan-False0]",
+   "op": "render",
+   "template": "{{ is_number(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "float",
+     "v": "nan"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[nan-False0]#2",
+   "test": "test_isnumber[nan-False0]",
+   "op": "render",
+   "template": "{{ value | is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "float",
+     "v": "nan"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[nan-False0]#3",
+   "test": "test_isnumber[nan-False0]",
+   "op": "render",
+   "template": "{{ value is is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "float",
+     "v": "nan"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[inf-False0]#1",
+   "test": "test_isnumber[inf-False0]",
+   "op": "render",
+   "template": "{{ is_number(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[inf-False0]#2",
+   "test": "test_isnumber[inf-False0]",
+   "op": "render",
+   "template": "{{ value | is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[inf-False0]#3",
+   "test": "test_isnumber[inf-False0]",
+   "op": "render",
+   "template": "{{ value is is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "float",
+     "v": "inf"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[nan-False1]#1",
+   "test": "test_isnumber[nan-False1]",
+   "op": "render",
+   "template": "{{ is_number(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": "nan"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[nan-False1]#2",
+   "test": "test_isnumber[nan-False1]",
+   "op": "render",
+   "template": "{{ value | is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": "nan"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[nan-False1]#3",
+   "test": "test_isnumber[nan-False1]",
+   "op": "render",
+   "template": "{{ value is is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": "nan"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[inf-False1]#1",
+   "test": "test_isnumber[inf-False1]",
+   "op": "render",
+   "template": "{{ is_number(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": "inf"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[inf-False1]#2",
+   "test": "test_isnumber[inf-False1]",
+   "op": "render",
+   "template": "{{ value | is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": "inf"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[inf-False1]#3",
+   "test": "test_isnumber[inf-False1]",
+   "op": "render",
+   "template": "{{ value is is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": "inf"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[int_out_of_float_range]#1",
+   "test": "test_isnumber[int_out_of_float_range]",
+   "op": "render",
+   "template": "{{ is_number(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[int_out_of_float_range]#2",
+   "test": "test_isnumber[int_out_of_float_range]",
+   "op": "render",
+   "template": "{{ value | is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_isnumber[int_out_of_float_range]#3",
+   "test": "test_isnumber[int_out_of_float_range]",
+   "op": "render",
+   "template": "{{ value is is_number }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "int",
+     "v": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_string_like[hello-True0]#1",
+   "test": "test_string_like[hello-True0]",
+   "op": "render",
+   "template": "{{ value is string_like }}",
+   "is_static": false,
+   "variables": {
+    "value": "hello"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_string_like[hello-True1]#1",
+   "test": "test_string_like[hello-True1]",
+   "op": "render",
+   "template": "{{ value is string_like }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "bytes",
+     "v": "aGVsbG8="
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_string_like[value2-True]#1",
+   "test": "test_string_like[value2-True]",
+   "op": "render",
+   "template": "{{ value is string_like }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "bytes",
+     "v": "aGVsbG8="
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_string_like[42-False]#1",
+   "test": "test_string_like[42-False]",
+   "op": "render",
+   "template": "{{ value is string_like }}",
+   "is_static": false,
+   "variables": {
+    "value": 42
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_string_like[value4-False]#1",
+   "test": "test_string_like[value4-False]",
+   "op": "render",
+   "template": "{{ value is string_like }}",
+   "is_static": false,
+   "variables": {
+    "value": [
+     1,
+     2
+    ]
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_string_like[None-False]#1",
+   "test": "test_string_like[None-False]",
+   "op": "render",
+   "template": "{{ value is string_like }}",
+   "is_static": false,
+   "variables": {
+    "value": null
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "meta": {
+  "pyyaml": "6.0.3",
+  "c_loader": true
+ },
+ "cases": [
+  {
+   "name": "automations",
+   "data": [
+    {
+     "id": "1700000000000",
+     "alias": "Morning lights",
+     "description": "",
+     "triggers": [
+      {
+       "trigger": "time",
+       "at": "07:30:00"
+      },
+      {
+       "trigger": "sun",
+       "event": "sunrise",
+       "offset": "-0:30:00"
+      }
+     ],
+     "conditions": [],
+     "actions": [
+      {
+       "action": "light.turn_on",
+       "target": {
+        "entity_id": "light.kitchen"
+       },
+       "data": {
+        "brightness_pct": 80,
+        "transition": 2.5
+       }
+      }
+     ],
+     "mode": "single"
+    }
+   ],
+   "yaml": "- id: '1700000000000'\n  alias: Morning lights\n  description: ''\n  triggers:\n  - trigger: time\n    at: 07:30:00\n  - trigger: sun\n    event: sunrise\n    offset: -0:30:00\n  conditions: []\n  actions:\n  - action: light.turn_on\n    target:\n      entity_id: light.kitchen\n    data:\n      brightness_pct: 80\n      transition: 2.5\n  mode: single\n"
+  },
+  {
+   "name": "scripts",
+   "data": {
+    "hello": {
+     "alias": "Hello: world",
+     "sequence": [
+      {
+       "delay": {
+        "hours": 0,
+        "minutes": 1
+       }
+      },
+      {
+       "stop": null
+      }
+     ],
+     "variables": {}
+    }
+   },
+   "yaml": "hello:\n  alias: 'Hello: world'\n  sequence:\n  - delay:\n      hours: 0\n      minutes: 1\n  - stop:\n  variables: {}\n"
+  },
+  {
+   "name": "strings",
+   "data": {
+    "on": "on",
+    "yes": "Yes",
+    "y": "y",
+    "null": "null",
+    "tilde": "~",
+    "empty": "",
+    "int": "123",
+    "octal": "010",
+    "octal8": "08",
+    "hex": "0x10",
+    "float": "1.5",
+    "exp": "1e3",
+    "exp2": "1.e+3",
+    "sexa": "1:30",
+    "time": "07:30:00",
+    "date": "2024-01-02",
+    "ts": "2024-01-02 03:04:05",
+    "merge": "<<",
+    "eq": "=",
+    "colon": "a: b",
+    "hash": "a #b",
+    "lead_hash": "#b",
+    "dash": "- a",
+    "lead_space": " a",
+    "trail_space": "a ",
+    "quote": "it's",
+    "dquote": "say \"hi\"",
+    "star": "*a",
+    "amp": "&a",
+    "bang": "!a",
+    "pct": "%a",
+    "at": "@a",
+    "backtick": "`a",
+    "brace": "{a}",
+    "bracket": "[a]",
+    "comma": "a, b",
+    "question": "? a",
+    "pipe": "|a",
+    "gt": ">a",
+    "template": "{{ states('sensor.x') }}",
+    "template2": "{% if is_state('a.b', 'on') %}yes{% endif %}",
+    "unicode": "café ☃ 😀",
+    "nbsp": "a b",
+    "tab": "a\tb",
+    "cr": "a\rb",
+    "bell": "a\u0007b",
+    "nl": "line one\nline two\n",
+    "nl_no_trail": "line one\nline two",
+    "nl_blank": "one\n\ntwo\n",
+    "nl_indent": "one\n  two\n",
+    "nl_lead": "\none",
+    "nl_trail_space": "one \ntwo",
+    "nl_template": "{% set x = 1 %}\n{{ x }}\n",
+    "nl_special": "a: b\n# c\n",
+    "long": "This is a deliberately long description that goes past the eighty column default width of the emitter, to see where it folds",
+    "long_quoted": "note: This is a deliberately long description that goes past the eighty column default width of the emitter, to see where it folds",
+    "long_nl": "This is a deliberately long description that goes past the eighty column default width of the emitter, to see where it folds\nThis is a deliberately long description that goes past the eighty column default width of the emitter, to see where it folds\n",
+    "long_word": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "long_url": "https://example.com/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/"
+   },
+   "yaml": "'on': 'on'\n'yes': 'Yes'\ny: y\n'null': 'null'\ntilde: '~'\nempty: ''\nint: '123'\noctal: '010'\noctal8: 08\nhex: '0x10'\nfloat: '1.5'\nexp: 1e3\nexp2: '1.e+3'\nsexa: '1:30'\ntime: 07:30:00\ndate: '2024-01-02'\nts: '2024-01-02 03:04:05'\nmerge: '<<'\neq: '='\ncolon: 'a: b'\nhash: 'a #b'\nlead_hash: '#b'\ndash: '- a'\nlead_space: ' a'\ntrail_space: 'a '\nquote: it's\ndquote: say \"hi\"\nstar: '*a'\namp: '&a'\nbang: '!a'\npct: '%a'\nat: '@a'\nbacktick: '`a'\nbrace: '{a}'\nbracket: '[a]'\ncomma: a, b\nquestion: '? a'\npipe: '|a'\ngt: '>a'\ntemplate: '{{ states(''sensor.x'') }}'\ntemplate2: '{% if is_state(''a.b'', ''on'') %}yes{% endif %}'\nunicode: \"café ☃ \\U0001F600\"\nnbsp: a b\ntab: \"a\\tb\"\ncr: \"a\\rb\"\nbell: \"a\\ab\"\nnl: 'line one\n\n  line two\n\n  '\nnl_no_trail: 'line one\n\n  line two'\nnl_blank: 'one\n\n\n  two\n\n  '\nnl_indent: \"one\\n  two\\n\"\nnl_lead: '\n\n  one'\nnl_trail_space: \"one \\ntwo\"\nnl_template: '{% set x = 1 %}\n\n  {{ x }}\n\n  '\nnl_special: 'a: b\n\n  # c\n\n  '\nlong: This is a deliberately long description that goes past the eighty column default\n  width of the emitter, to see where it folds\nlong_quoted: 'note: This is a deliberately long description that goes past the eighty\n  column default width of the emitter, to see where it folds'\nlong_nl: 'This is a deliberately long description that goes past the eighty column\n  default width of the emitter, to see where it folds\n\n  This is a deliberately long description that goes past the eighty column default\n  width of the emitter, to see where it folds\n\n  '\nlong_word: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nlong_url: https://example.com/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/\n"
+  },
+  {
+   "name": "numbers",
+   "data": {
+    "int": 1,
+    "neg": -1,
+    "big": 123456789012345678901234567890,
+    "float": 1.5,
+    "whole": 1.0,
+    "exp": 1e+20,
+    "small": 1e-07,
+    "exp_frac": 1.5e-10,
+    "big_exp": 1.7976931348623157e+308,
+    "neg0": -0.0,
+    "tenth": 0.1,
+    "third": 0.3333333333333333,
+    "t": true,
+    "f": false,
+    "n": null
+   },
+   "yaml": "int: 1\nneg: -1\nbig: 123456789012345678901234567890\nfloat: 1.5\nwhole: 1.0\nexp: 1.0e+20\nsmall: 1.0e-07\nexp_frac: 1.5e-10\nbig_exp: 1.7976931348623157e+308\nneg0: -0.0\ntenth: 0.1\nthird: 0.3333333333333333\nt: true\nf: false\nn:\n"
+  },
+  {
+   "name": "keys",
+   "data": {
+    "on": 1,
+    "123": 2,
+    "a b": 3,
+    "": 4,
+    "a: b": 5,
+    "null": 6,
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx": 7,
+    "nl\nkey": 8
+   },
+   "yaml": "'on': 1\n'123': 2\na b: 3\n'': 4\n'a: b': 5\n'null': 6\n? xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n: 7\n? 'nl\n\n  key'\n: 8\n"
+  },
+  {
+   "name": "nesting",
+   "data": {
+    "empty_list": [],
+    "empty_map": {},
+    "list_of_lists": [
+     [
+      1,
+      2
+     ],
+     [],
+     [
+      [
+       3
+      ]
+     ]
+    ],
+    "list_of_maps": [
+     {
+      "a": 1,
+      "b": [
+       1,
+       {
+        "c": null
+       }
+      ]
+     },
+     {}
+    ],
+    "null_in_list": [
+     null,
+     "x"
+    ],
+    "null_value": null,
+    "null_last": null
+   },
+   "yaml": "empty_list: []\nempty_map: {}\nlist_of_lists:\n- - 1\n  - 2\n- []\n- - - 3\nlist_of_maps:\n- a: 1\n  b:\n  - 1\n  - c:\n- {}\nnull_in_list:\n- null\n- x\nnull_value:\nnull_last:\n"
+  },
+  {
+   "name": "top_null_string",
+   "data": "null",
+   "yaml": "'null'\n"
+  },
+  {
+   "name": "top_scalar",
+   "data": "hello",
+   "yaml": "hello\n"
+  },
+  {
+   "name": "top_empty_list",
+   "data": [],
+   "yaml": "[]\n"
+  },
+  {
+   "name": "top_empty_map",
+   "data": {},
+   "yaml": "{}\n"
+  },
+  {
+   "name": "null_replace_quirk",
+   "data": {
+    "a": "x: null\ny",
+    "b": [
+     "k: null\n"
+    ]
+   },
+   "yaml": "a: 'x:\n\n  y'\nb:\n- 'k:\n\n  '\n"
+  }
+ ]
+}

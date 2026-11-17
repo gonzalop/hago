@@ -1,0 +1,4 @@
+input_number:
+  deep:
+    min: 0
+    max: 0x10

@@ -1,0 +1,5 @@
+# Test node-id prefixes whose renders are NOT recorded: they exercise Python
+# cache machinery with hundreds of generated one-off templates and say nothing
+# about template semantics.
+tests/helpers/template/test_init.py::test_compiled_code_cache_alive_templates
+tests/helpers/template/test_init.py::test_compiled_code_cache_is_bounded

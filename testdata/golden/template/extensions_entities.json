@@ -1,0 +1,1911 @@
+{
+ "schema_version": 1,
+ "ha_version": "2026.12.0.dev0",
+ "source": "tests/helpers/template/extensions/test_entities.py",
+ "fixtures": {
+  "f1": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  },
+  "f2": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {
+    "entity": {
+     "entities": [
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": null,
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": null,
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.test_unique_1",
+       "hidden_by": null,
+       "icon": null,
+       "id": "e3e70682c2094cac629f6fbed82c07cd",
+       "has_entity_name": false,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": "Registry Sensor",
+       "platform": "test",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "unique_1",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      }
+     ],
+     "deleted_entities": [],
+     "settings": {
+      "entity_id_parts": null
+     }
+    }
+   }
+  },
+  "f3": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {
+    "entity": {
+     "entities": [
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": null,
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": null,
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.test_unique_1",
+       "hidden_by": null,
+       "icon": null,
+       "id": "e3e70682c2094cac629f6fbed82c07cd",
+       "has_entity_name": false,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": "My Custom Sensor",
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": "Registry Sensor",
+       "platform": "test",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "unique_1",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      }
+     ],
+     "deleted_entities": [],
+     "settings": {
+      "entity_id_parts": null
+     }
+    }
+   }
+  },
+  "f4": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "light.no_unique_id",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "No Unique ID Light"
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {
+    "entity": {
+     "entities": [
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": null,
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": null,
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.test_unique_1",
+       "hidden_by": null,
+       "icon": null,
+       "id": "e3e70682c2094cac629f6fbed82c07cd",
+       "has_entity_name": false,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": "My Custom Sensor",
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": "Registry Sensor",
+       "platform": "test",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "unique_1",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      }
+     ],
+     "deleted_entities": [],
+     "settings": {
+      "entity_id_parts": null
+     }
+    }
+   }
+  },
+  "f5": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "light.no_unique_id",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "No Unique ID Light"
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {
+    "device": {
+     "devices": [
+      {
+       "area_id": null,
+       "config_entry_id": "01KV5ME84N0000000000000004",
+       "config_subentry_id": null,
+       "configuration_url": null,
+       "connections": [
+        [
+         "mac",
+         "12:34:56:ab:cd:ef"
+        ]
+       ],
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "disabled_by": null,
+       "entry_type": null,
+       "hw_version": null,
+       "id": "f728b4fa42485e3a0a5d2f346baa9455",
+       "identifiers": [],
+       "labels": [],
+       "composite_device_id": null,
+       "composite_primary_config_entry": null,
+       "split_at": null,
+       "manufacturer": null,
+       "model": null,
+       "model_id": null,
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name_by_user": null,
+       "name": "My Device",
+       "has_composite_identifiers": false,
+       "primary_config_entry": "01KV5ME84N0000000000000004",
+       "serial_number": null,
+       "sw_version": null,
+       "via_device_id": null
+      }
+     ],
+     "child_devices": [],
+     "deleted_devices": []
+    },
+    "entity": {
+     "entities": [
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": null,
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": null,
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.test_unique_1",
+       "hidden_by": null,
+       "icon": null,
+       "id": "e3e70682c2094cac629f6fbed82c07cd",
+       "has_entity_name": false,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": "My Custom Sensor",
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": "Registry Sensor",
+       "platform": "test",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "unique_1",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      },
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": "01KV5ME84N0000000000000004",
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": "f728b4fa42485e3a0a5d2f346baa9455",
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.my_device",
+       "hidden_by": null,
+       "icon": null,
+       "id": "eb1167b367a9c3787c65c1e582e2e662",
+       "has_entity_name": true,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": "Temperature",
+       "platform": "test",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "unique_2",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      }
+     ],
+     "deleted_entities": [],
+     "settings": {
+      "entity_id_parts": null
+     }
+    },
+    "config_entries": [
+     {
+      "created_at": "2026-06-15T12:34:56.789012+00:00",
+      "data": {},
+      "discovery_keys": {},
+      "disabled_by": null,
+      "domain": "test",
+      "entry_id": "01KV5ME84N0000000000000004",
+      "minor_version": 1,
+      "modified_at": "2026-06-15T12:34:56.789012+00:00",
+      "options": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "source": "user",
+      "subentries": [],
+      "title": "Mock Title",
+      "unique_id": null,
+      "version": 1
+     }
+    ]
+   }
+  },
+  "f6": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "light.no_unique_id",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "No Unique ID Light"
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {
+    "device": {
+     "devices": [
+      {
+       "area_id": null,
+       "config_entry_id": "01KV5ME84N0000000000000004",
+       "config_subentry_id": null,
+       "configuration_url": null,
+       "connections": [
+        [
+         "mac",
+         "12:34:56:ab:cd:ef"
+        ]
+       ],
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "disabled_by": null,
+       "entry_type": null,
+       "hw_version": null,
+       "id": "f728b4fa42485e3a0a5d2f346baa9455",
+       "identifiers": [],
+       "labels": [],
+       "composite_device_id": null,
+       "composite_primary_config_entry": null,
+       "split_at": null,
+       "manufacturer": null,
+       "model": null,
+       "model_id": null,
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name_by_user": null,
+       "name": "My Device",
+       "has_composite_identifiers": false,
+       "primary_config_entry": "01KV5ME84N0000000000000004",
+       "serial_number": null,
+       "sw_version": null,
+       "via_device_id": null
+      }
+     ],
+     "child_devices": [],
+     "deleted_devices": []
+    },
+    "entity": {
+     "entities": [
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": null,
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": null,
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.test_unique_1",
+       "hidden_by": null,
+       "icon": null,
+       "id": "e3e70682c2094cac629f6fbed82c07cd",
+       "has_entity_name": false,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": "My Custom Sensor",
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": "Registry Sensor",
+       "platform": "test",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "unique_1",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      },
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": "01KV5ME84N0000000000000004",
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": "f728b4fa42485e3a0a5d2f346baa9455",
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.my_device",
+       "hidden_by": null,
+       "icon": null,
+       "id": "eb1167b367a9c3787c65c1e582e2e662",
+       "has_entity_name": true,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": "Temperature",
+       "platform": "test",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "unique_2",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      },
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": "01KV5ME84N0000000000000004",
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": "f728b4fa42485e3a0a5d2f346baa9455",
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.my_device_2",
+       "hidden_by": null,
+       "icon": null,
+       "id": "f7c1bd874da5e709d4713d60c8a70639",
+       "has_entity_name": true,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": null,
+       "platform": "test",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "unique_3",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      }
+     ],
+     "deleted_entities": [],
+     "settings": {
+      "entity_id_parts": null
+     }
+    },
+    "config_entries": [
+     {
+      "created_at": "2026-06-15T12:34:56.789012+00:00",
+      "data": {},
+      "discovery_keys": {},
+      "disabled_by": null,
+      "domain": "test",
+      "entry_id": "01KV5ME84N0000000000000004",
+      "minor_version": 1,
+      "modified_at": "2026-06-15T12:34:56.789012+00:00",
+      "options": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "source": "user",
+      "subentries": [],
+      "title": "Mock Title",
+      "unique_id": null,
+      "version": 1
+     }
+    ]
+   }
+  },
+  "f7": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "light.no_unique_id",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "No Unique ID Light"
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {
+    "device": {
+     "devices": [
+      {
+       "area_id": null,
+       "config_entry_id": "01KV5ME84N0000000000000004",
+       "config_subentry_id": null,
+       "configuration_url": null,
+       "connections": [
+        [
+         "mac",
+         "12:34:56:ab:cd:ef"
+        ]
+       ],
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "disabled_by": null,
+       "entry_type": null,
+       "hw_version": null,
+       "id": "f728b4fa42485e3a0a5d2f346baa9455",
+       "identifiers": [],
+       "labels": [],
+       "composite_device_id": null,
+       "composite_primary_config_entry": null,
+       "split_at": null,
+       "manufacturer": null,
+       "model": null,
+       "model_id": null,
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name_by_user": "User Device",
+       "name": "My Device",
+       "has_composite_identifiers": false,
+       "primary_config_entry": "01KV5ME84N0000000000000004",
+       "serial_number": null,
+       "sw_version": null,
+       "via_device_id": null
+      }
+     ],
+     "child_devices": [],
+     "deleted_devices": []
+    },
+    "entity": {
+     "entities": [
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": null,
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": null,
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.test_unique_1",
+       "hidden_by": null,
+       "icon": null,
+       "id": "e3e70682c2094cac629f6fbed82c07cd",
+       "has_entity_name": false,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": "My Custom Sensor",
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": "Registry Sensor",
+       "platform": "test",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "unique_1",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      },
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": "01KV5ME84N0000000000000004",
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": "f728b4fa42485e3a0a5d2f346baa9455",
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.my_device",
+       "hidden_by": null,
+       "icon": null,
+       "id": "eb1167b367a9c3787c65c1e582e2e662",
+       "has_entity_name": true,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": "Temperature",
+       "platform": "test",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "unique_2",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      },
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": "01KV5ME84N0000000000000004",
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": "f728b4fa42485e3a0a5d2f346baa9455",
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.my_device_2",
+       "hidden_by": null,
+       "icon": null,
+       "id": "f7c1bd874da5e709d4713d60c8a70639",
+       "has_entity_name": true,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": null,
+       "platform": "test",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "unique_3",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      }
+     ],
+     "deleted_entities": [],
+     "settings": {
+      "entity_id_parts": null
+     }
+    },
+    "config_entries": [
+     {
+      "created_at": "2026-06-15T12:34:56.789012+00:00",
+      "data": {},
+      "discovery_keys": {},
+      "disabled_by": null,
+      "domain": "test",
+      "entry_id": "01KV5ME84N0000000000000004",
+      "minor_version": 1,
+      "modified_at": "2026-06-15T12:34:56.789012+00:00",
+      "options": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "source": "user",
+      "subentries": [],
+      "title": "Mock Title",
+      "unique_id": null,
+      "version": 1
+     }
+    ]
+   }
+  },
+  "f8": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "light.no_unique_id",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "No Unique ID Light"
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {
+    "device": {
+     "devices": [
+      {
+       "area_id": null,
+       "config_entry_id": "01KV5ME84N0000000000000004",
+       "config_subentry_id": null,
+       "configuration_url": null,
+       "connections": [
+        [
+         "mac",
+         "12:34:56:ab:cd:ef"
+        ]
+       ],
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "disabled_by": null,
+       "entry_type": null,
+       "hw_version": null,
+       "id": "f728b4fa42485e3a0a5d2f346baa9455",
+       "identifiers": [],
+       "labels": [],
+       "composite_device_id": null,
+       "composite_primary_config_entry": null,
+       "split_at": null,
+       "manufacturer": null,
+       "model": null,
+       "model_id": null,
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name_by_user": "User Device",
+       "name": "My Device",
+       "has_composite_identifiers": false,
+       "primary_config_entry": "01KV5ME84N0000000000000004",
+       "serial_number": null,
+       "sw_version": null,
+       "via_device_id": null
+      }
+     ],
+     "child_devices": [],
+     "deleted_devices": []
+    },
+    "entity": {
+     "entities": [
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": null,
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": null,
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.test_unique_1",
+       "hidden_by": null,
+       "icon": null,
+       "id": "e3e70682c2094cac629f6fbed82c07cd",
+       "has_entity_name": false,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": "My Custom Sensor",
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": "Registry Sensor",
+       "platform": "test",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "unique_1",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      },
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": "01KV5ME84N0000000000000004",
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": "f728b4fa42485e3a0a5d2f346baa9455",
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.my_device",
+       "hidden_by": null,
+       "icon": null,
+       "id": "eb1167b367a9c3787c65c1e582e2e662",
+       "has_entity_name": true,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": "Temperature",
+       "platform": "test",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "unique_2",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      },
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": "01KV5ME84N0000000000000004",
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": "f728b4fa42485e3a0a5d2f346baa9455",
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.my_device_2",
+       "hidden_by": null,
+       "icon": null,
+       "id": "f7c1bd874da5e709d4713d60c8a70639",
+       "has_entity_name": true,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": "",
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": null,
+       "platform": "test",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "unique_3",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      }
+     ],
+     "deleted_entities": [],
+     "settings": {
+      "entity_id_parts": null
+     }
+    },
+    "config_entries": [
+     {
+      "created_at": "2026-06-15T12:34:56.789012+00:00",
+      "data": {},
+      "discovery_keys": {},
+      "disabled_by": null,
+      "domain": "test",
+      "entry_id": "01KV5ME84N0000000000000004",
+      "minor_version": 1,
+      "modified_at": "2026-06-15T12:34:56.789012+00:00",
+      "options": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "source": "user",
+      "subentries": [],
+      "title": "Mock Title",
+      "unique_id": null,
+      "version": 1
+     }
+    ]
+   }
+  },
+  "f9": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "light.no_unique_id",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "No Unique ID Light"
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {
+    "device": {
+     "devices": [
+      {
+       "area_id": null,
+       "config_entry_id": "01KV5ME84N0000000000000004",
+       "config_subentry_id": null,
+       "configuration_url": null,
+       "connections": [
+        [
+         "mac",
+         "12:34:56:ab:cd:ef"
+        ]
+       ],
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "disabled_by": null,
+       "entry_type": null,
+       "hw_version": null,
+       "id": "f728b4fa42485e3a0a5d2f346baa9455",
+       "identifiers": [],
+       "labels": [],
+       "composite_device_id": null,
+       "composite_primary_config_entry": null,
+       "split_at": null,
+       "manufacturer": null,
+       "model": null,
+       "model_id": null,
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name_by_user": "User Device",
+       "name": "My Device",
+       "has_composite_identifiers": false,
+       "primary_config_entry": "01KV5ME84N0000000000000004",
+       "serial_number": null,
+       "sw_version": null,
+       "via_device_id": null
+      }
+     ],
+     "child_devices": [],
+     "deleted_devices": []
+    },
+    "entity": {
+     "entities": [
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": null,
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": null,
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.test_unique_1",
+       "hidden_by": null,
+       "icon": null,
+       "id": "e3e70682c2094cac629f6fbed82c07cd",
+       "has_entity_name": false,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": "My Custom Sensor",
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": "Registry Sensor",
+       "platform": "test",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "unique_1",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      },
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": "01KV5ME84N0000000000000004",
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": "f728b4fa42485e3a0a5d2f346baa9455",
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.my_device",
+       "hidden_by": null,
+       "icon": null,
+       "id": "eb1167b367a9c3787c65c1e582e2e662",
+       "has_entity_name": true,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": "Temperature",
+       "platform": "test",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "unique_2",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      },
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": "01KV5ME84N0000000000000004",
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": "f728b4fa42485e3a0a5d2f346baa9455",
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.my_device_2",
+       "hidden_by": null,
+       "icon": null,
+       "id": "f7c1bd874da5e709d4713d60c8a70639",
+       "has_entity_name": true,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": "Own Name",
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": null,
+       "platform": "test",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "unique_3",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      }
+     ],
+     "deleted_entities": [],
+     "settings": {
+      "entity_id_parts": null
+     }
+    },
+    "config_entries": [
+     {
+      "created_at": "2026-06-15T12:34:56.789012+00:00",
+      "data": {},
+      "discovery_keys": {},
+      "disabled_by": null,
+      "domain": "test",
+      "entry_id": "01KV5ME84N0000000000000004",
+      "minor_version": 1,
+      "modified_at": "2026-06-15T12:34:56.789012+00:00",
+      "options": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "source": "user",
+      "subentries": [],
+      "title": "Mock Title",
+      "unique_id": null,
+      "version": 1
+     }
+    ]
+   }
+  },
+  "f10": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {
+    "entity": {
+     "entities": [
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": null,
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": null,
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.mock_hidden",
+       "hidden_by": "user",
+       "icon": null,
+       "id": "e3e70682c2094cac629f6fbed82c07cd",
+       "has_entity_name": false,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": null,
+       "platform": "mock",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "hidden",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      },
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": null,
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": null,
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.mock_visible",
+       "hidden_by": null,
+       "icon": null,
+       "id": "f728b4fa42485e3a0a5d2f346baa9455",
+       "has_entity_name": false,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": null,
+       "platform": "mock",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "visible",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      }
+     ],
+     "deleted_entities": [],
+     "settings": {
+      "entity_id_parts": null
+     }
+    }
+   }
+  }
+ },
+ "cases": [
+  {
+   "id": "test_entity_name#1",
+   "test": "test_entity_name",
+   "op": "render",
+   "template": "{{ entity_name('sensor.fake') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_entity_name#2",
+   "test": "test_entity_name",
+   "op": "render",
+   "template": "{{ entity_name('sensor.test_unique_1') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": "Registry Sensor",
+    "result_type": "str",
+    "rendered": "Registry Sensor"
+   }
+  },
+  {
+   "id": "test_entity_name#3",
+   "test": "test_entity_name",
+   "op": "render",
+   "template": "{{ 'sensor.test_unique_1' | entity_name }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": "Registry Sensor",
+    "result_type": "str",
+    "rendered": "Registry Sensor"
+   }
+  },
+  {
+   "id": "test_entity_name#4",
+   "test": "test_entity_name",
+   "op": "render",
+   "template": "{{ entity_name('sensor.test_unique_1') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "outcome": {
+    "result": "My Custom Sensor",
+    "result_type": "str",
+    "rendered": "My Custom Sensor"
+   }
+  },
+  {
+   "id": "test_entity_name#5",
+   "test": "test_entity_name",
+   "op": "render",
+   "template": "{{ entity_name('light.no_unique_id') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": "No Unique ID Light",
+    "result_type": "str",
+    "rendered": "No Unique ID Light"
+   }
+  },
+  {
+   "id": "test_entity_name#6",
+   "test": "test_entity_name",
+   "op": "render",
+   "template": "{{ entity_name('sensor.my_device') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f5",
+   "outcome": {
+    "result": "Temperature",
+    "result_type": "str",
+    "rendered": "Temperature"
+   }
+  },
+  {
+   "id": "test_entity_name#7",
+   "test": "test_entity_name",
+   "op": "render",
+   "template": "{{ entity_name('sensor.my_device', fallback=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f5",
+   "outcome": {
+    "result": "Temperature",
+    "result_type": "str",
+    "rendered": "Temperature"
+   }
+  },
+  {
+   "id": "test_entity_name#8",
+   "test": "test_entity_name",
+   "op": "render",
+   "template": "{{ entity_name('sensor.my_device_2') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f6",
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_entity_name#9",
+   "test": "test_entity_name",
+   "op": "render",
+   "template": "{{ entity_name('sensor.my_device_2', fallback=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f6",
+   "outcome": {
+    "result": "My Device",
+    "result_type": "str",
+    "rendered": "My Device"
+   }
+  },
+  {
+   "id": "test_entity_name#10",
+   "test": "test_entity_name",
+   "op": "render",
+   "template": "{{ 'sensor.my_device_2' | entity_name(fallback=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f6",
+   "outcome": {
+    "result": "My Device",
+    "result_type": "str",
+    "rendered": "My Device"
+   }
+  },
+  {
+   "id": "test_entity_name#11",
+   "test": "test_entity_name",
+   "op": "render",
+   "template": "{{ entity_name('sensor.my_device_2', fallback=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "outcome": {
+    "result": "User Device",
+    "result_type": "str",
+    "rendered": "User Device"
+   }
+  },
+  {
+   "id": "test_entity_name#12",
+   "test": "test_entity_name",
+   "op": "render",
+   "template": "{{ entity_name('sensor.my_device_2', fallback=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f8",
+   "outcome": {
+    "result": "User Device",
+    "result_type": "str",
+    "rendered": "User Device"
+   }
+  },
+  {
+   "id": "test_entity_name#13",
+   "test": "test_entity_name",
+   "op": "render",
+   "template": "{{ entity_name('sensor.my_device_2', fallback=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f9",
+   "outcome": {
+    "result": "Own Name",
+    "result_type": "str",
+    "rendered": "Own Name"
+   }
+  },
+  {
+   "id": "test_is_hidden_entity#1",
+   "test": "test_is_hidden_entity",
+   "op": "render",
+   "template": "{{ is_hidden_entity('sensor.mock_hidden') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f10",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_is_hidden_entity#2",
+   "test": "test_is_hidden_entity",
+   "op": "render",
+   "template": "{{ is_hidden_entity('sensor.mock_visible') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f10",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_hidden_entity#3",
+   "test": "test_is_hidden_entity",
+   "op": "render",
+   "template": "{{ ['sensor.mock_visible'] | select('is_hidden_entity') | first }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f10",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template",
+     "message": "Template variable warning: No first item, sequence was empty. when rendering '{{ ['sensor.mock_visible'] | select('is_hidden_entity') | first }}'"
+    }
+   ],
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+hello:
+  sequence:
+    - delay: 0:00:05

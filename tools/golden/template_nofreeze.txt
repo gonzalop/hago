@@ -1,0 +1,10 @@
+# Test node-id prefixes that must NOT run under the harness' global time
+# freeze (freezegun changes behaviour or the test needs real time).
+# Renders captured from these tests carry "time_frozen": false, "now": null
+# and the hint "unfrozen_time".
+
+# as_datetime() does not recognise real datetime/date objects while freezegun
+# has replaced the datetime classes.
+tests/helpers/template/extensions/test_datetime.py::test_as_datetime_from_datetime
+# Uses a real thread and a wall-clock timeout.
+tests/helpers/template/test_init.py::test_template_timeout

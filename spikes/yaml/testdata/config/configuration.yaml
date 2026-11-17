@@ -1,0 +1,80 @@
+# hago YAML spike fixture: exercises every HA tag and the YAML 1.1 corner cases.
+homeassistant:
+  name: Spike Home
+  latitude: 52.3731
+  elevation: 010
+  packages: !include_dir_named packages
+  customize: !include customize.yaml
+  allowlist_external_dirs:
+    - !env_var HAGO_SPIKE_HOME
+    - !env_var HAGO_SPIKE_UNSET /tmp/default dir
+
+http:
+  server_port: !secret http_port
+  ssl_key: !secret ssl_key
+
+mqtt:
+  broker: 192.168.1.10
+  username: !secret mqtt_user
+  password: !secret mqtt_password
+
+automation: !include automations.yaml
+automation manual: !include_dir_merge_list sensors
+script: !include_dir_merge_named scripts
+group: !include_dir_list groups
+sub: !include sub/inner.yaml
+empty: !include empty.yaml
+scalar_include: !include scalar.yaml
+
+defaults: &defaults
+  platform: template
+  scan_interval: 1:30
+  enabled: yes
+
+override: &override
+  enabled: off
+  extra: ~
+
+sensor:
+  - <<: *defaults
+    name: merged one
+  - <<: [*override, *defaults]
+    name: merged list
+    platform: mqtt
+  - name: no merge
+    "<<": quoted merge key is a plain string
+
+switch 2:
+  on: 1
+  off: 2
+  y: plain y stays a string
+  12: int key
+  1.5: float key
+  ~: null key
+  2024-01-02: date key
+
+duplicate:
+  a: first
+  b: 2
+  a: second
+
+blueprint_like:
+  entity: !input target_entity
+  flow: {brightness: !input level, list: [1, two, on]}
+
+text:
+  literal: |
+    line one
+    line two
+  folded: >-
+    folded
+    text
+  quoted_bool: "on"
+  single: 'it''s'
+  template: "{{ states('sensor.x') | float(0) > 1e3 }}"
+  empty:
+  tagged_str: !!str 010
+  tagged_int: !!int "12"
+  tagged_float: !!float 3
+  binary: !!binary aGFnbw==
+  when: 2024-02-29 13:14:15.5 +02:00

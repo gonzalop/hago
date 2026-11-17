@@ -1,0 +1,196 @@
+{
+ "schema_version": 1,
+ "ha_version": "2026.12.0.dev0",
+ "source": "tests/helpers/template/extensions/test_version.py",
+ "fixtures": {
+  "f1": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  }
+ },
+ "cases": [
+  {
+   "id": "test_version#1",
+   "test": "test_version",
+   "op": "render",
+   "template": "{{ '2099.9.9' | version}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2099.9.9",
+    "result_type": "str",
+    "rendered": "2099.9.9"
+   }
+  },
+  {
+   "id": "test_version#2",
+   "test": "test_version",
+   "op": "render",
+   "template": "{{ version('2099.9.9')}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2099.9.9",
+    "result_type": "str",
+    "rendered": "2099.9.9"
+   }
+  },
+  {
+   "id": "test_version#3",
+   "test": "test_version",
+   "op": "render",
+   "template": "{{ '2099.9.9' | version < '2099.9.10' }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_version#4",
+   "test": "test_version",
+   "op": "render",
+   "template": "{{ version('2099.9.9') < '2099.9.10' }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_version#5",
+   "test": "test_version",
+   "op": "render",
+   "template": "{{ '2099.9.9' | version == '2099.9.9' }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_version#6",
+   "test": "test_version",
+   "op": "render",
+   "template": "{{ version('2099.9.9') == '2099.9.9' }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_version#7",
+   "test": "test_version",
+   "op": "render",
+   "template": "{{ version(None) < '2099.9.10' }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "AwesomeVersionCompareException: Can't compare <unknown None> and <CalVer 2099.9.10>",
+     "cause": {
+      "class": "AwesomeVersionCompareException",
+      "module": "awesomeversion.exceptions",
+      "message": "Can't compare <unknown None> and <CalVer 2099.9.10>"
+     }
+    }
+   }
+  }
+ ]
+}

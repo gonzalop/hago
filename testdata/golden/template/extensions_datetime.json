@@ -1,0 +1,3783 @@
+{
+ "schema_version": 1,
+ "ha_version": "2026.12.0.dev0",
+ "source": "tests/helpers/template/extensions/test_datetime.py",
+ "fixtures": {
+  "f1": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  },
+  "f2": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "UTC",
+   "hass": true,
+   "config": {
+    "time_zone": "UTC",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  },
+  "f3": {
+   "now": null,
+   "time_frozen": false,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  },
+  "f4": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "test.object",
+     "state": "available",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f5": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "test.object",
+     "state": "None",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f6": {
+   "now": "2021-11-24T03:00:00+00:00",
+   "time_frozen": true,
+   "default_time_zone": "America/Los_Angeles",
+   "hass": true,
+   "config": {
+    "time_zone": "America/Los_Angeles",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  },
+  "f7": {
+   "now": "2000-01-01T10:00:00+00:00",
+   "time_frozen": true,
+   "default_time_zone": "UTC",
+   "hass": true,
+   "config": {
+    "time_zone": "UTC",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  }
+ },
+ "cases": [
+  {
+   "id": "test_is_datetime[value0-False]#1",
+   "test": "test_is_datetime[value0-False]",
+   "op": "render",
+   "template": "{{ value is datetime }}",
+   "is_static": false,
+   "variables": {
+    "value": [
+     1,
+     2
+    ]
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_datetime[value1-False]#1",
+   "test": "test_is_datetime[value1-False]",
+   "op": "render",
+   "template": "{{ value is datetime }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "set",
+     "v": [
+      1,
+      2
+     ]
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_datetime[value2-False]#1",
+   "test": "test_is_datetime[value2-False]",
+   "op": "render",
+   "template": "{{ value is datetime }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "a": 1,
+     "b": 2
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_datetime[value3-False]#1",
+   "test": "test_is_datetime[value3-False]",
+   "op": "render",
+   "template": "{{ value is datetime }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "a": 1,
+     "b": 2
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_datetime[value4-False]#1",
+   "test": "test_is_datetime[value4-False]",
+   "op": "render",
+   "template": "{{ value is datetime }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "a": 1,
+     "b": 2
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_datetime[abc-False0]#1",
+   "test": "test_is_datetime[abc-False0]",
+   "op": "render",
+   "template": "{{ value is datetime }}",
+   "is_static": false,
+   "variables": {
+    "value": "abc"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_datetime[abc-False1]#1",
+   "test": "test_is_datetime[abc-False1]",
+   "op": "render",
+   "template": "{{ value is datetime }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "bytes",
+     "v": "YWJj"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_datetime[value7-False]#1",
+   "test": "test_is_datetime[value7-False]",
+   "op": "render",
+   "template": "{{ value is datetime }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "tuple",
+     "v": [
+      1,
+      2
+     ]
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_datetime[value8-True]#1",
+   "test": "test_is_datetime[value8-True]",
+   "op": "render",
+   "template": "{{ value is datetime }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "datetime",
+     "v": "2024-01-01T00:00:00",
+     "tz": null
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_is_timedelta[value0-False]#1",
+   "test": "test_is_timedelta[value0-False]",
+   "op": "render",
+   "template": "{{ value is timedelta }}",
+   "is_static": false,
+   "variables": {
+    "value": [
+     1,
+     2
+    ]
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_timedelta[value1-False]#1",
+   "test": "test_is_timedelta[value1-False]",
+   "op": "render",
+   "template": "{{ value is timedelta }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "set",
+     "v": [
+      1,
+      2
+     ]
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_timedelta[value2-False]#1",
+   "test": "test_is_timedelta[value2-False]",
+   "op": "render",
+   "template": "{{ value is timedelta }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "a": 1,
+     "b": 2
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_timedelta[value3-False]#1",
+   "test": "test_is_timedelta[value3-False]",
+   "op": "render",
+   "template": "{{ value is timedelta }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "a": 1,
+     "b": 2
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_timedelta[value4-False]#1",
+   "test": "test_is_timedelta[value4-False]",
+   "op": "render",
+   "template": "{{ value is timedelta }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "a": 1,
+     "b": 2
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_timedelta[abc-False0]#1",
+   "test": "test_is_timedelta[abc-False0]",
+   "op": "render",
+   "template": "{{ value is timedelta }}",
+   "is_static": false,
+   "variables": {
+    "value": "abc"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_timedelta[PT10M-False]#1",
+   "test": "test_is_timedelta[PT10M-False]",
+   "op": "render",
+   "template": "{{ value is timedelta }}",
+   "is_static": false,
+   "variables": {
+    "value": "PT10M"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_timedelta[abc-False1]#1",
+   "test": "test_is_timedelta[abc-False1]",
+   "op": "render",
+   "template": "{{ value is timedelta }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "bytes",
+     "v": "YWJj"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_timedelta[value8-False]#1",
+   "test": "test_is_timedelta[value8-False]",
+   "op": "render",
+   "template": "{{ value is timedelta }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "tuple",
+     "v": [
+      1,
+      2
+     ]
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_timedelta[10-False]#1",
+   "test": "test_is_timedelta[10-False]",
+   "op": "render",
+   "template": "{{ value is timedelta }}",
+   "is_static": false,
+   "variables": {
+    "value": 10
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_timedelta[value10-False]#1",
+   "test": "test_is_timedelta[value10-False]",
+   "op": "render",
+   "template": "{{ value is timedelta }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "datetime",
+     "v": "2024-01-01T00:00:00",
+     "tz": null
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_timedelta[value11-True]#1",
+   "test": "test_is_timedelta[value11-True]",
+   "op": "render",
+   "template": "{{ value is timedelta }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "timedelta",
+     "days": 0,
+     "seconds": 0,
+     "microseconds": 0
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_is_timedelta[value12-True]#1",
+   "test": "test_is_timedelta[value12-True]",
+   "op": "render",
+   "template": "{{ value is timedelta }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "timedelta",
+     "days": 0,
+     "seconds": 5400,
+     "microseconds": 0
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_strptime#1",
+   "test": "test_strptime",
+   "op": "render",
+   "template": "{{ strptime('2016-10-19 15:22:05.588122 UTC', '%Y-%m-%d %H:%M:%S.%f %Z') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2016-10-19 15:22:05.588122",
+    "result_type": "str",
+    "rendered": "2016-10-19 15:22:05.588122"
+   }
+  },
+  {
+   "id": "test_strptime#2",
+   "test": "test_strptime",
+   "op": "render",
+   "template": "{{ strptime('2016-10-19 15:22:05.588122+0100', '%Y-%m-%d %H:%M:%S.%f%z') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2016-10-19 15:22:05.588122+01:00",
+    "result_type": "str",
+    "rendered": "2016-10-19 15:22:05.588122+01:00"
+   }
+  },
+  {
+   "id": "test_strptime#3",
+   "test": "test_strptime",
+   "op": "render",
+   "template": "{{ strptime('2016-10-19 15:22:05.588122', '%Y-%m-%d %H:%M:%S.%f') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2016-10-19 15:22:05.588122",
+    "result_type": "str",
+    "rendered": "2016-10-19 15:22:05.588122"
+   }
+  },
+  {
+   "id": "test_strptime#4",
+   "test": "test_strptime",
+   "op": "render",
+   "template": "{{ strptime('2016-10-19', '%Y-%m-%d') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2016-10-19 00:00:00",
+    "result_type": "str",
+    "rendered": "2016-10-19 00:00:00"
+   }
+  },
+  {
+   "id": "test_strptime#5",
+   "test": "test_strptime",
+   "op": "render",
+   "template": "{{ strptime('2016', '%Y') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2016-01-01 00:00:00",
+    "result_type": "str",
+    "rendered": "2016-01-01 00:00:00"
+   }
+  },
+  {
+   "id": "test_strptime#6",
+   "test": "test_strptime",
+   "op": "render",
+   "template": "{{ strptime('15:22:05', '%H:%M:%S') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "1900-01-01 15:22:05",
+    "result_type": "str",
+    "rendered": "1900-01-01 15:22:05"
+   }
+  },
+  {
+   "id": "test_strptime#7",
+   "test": "test_strptime",
+   "op": "render",
+   "template": "{{ strptime('1469119144', '%Y') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: strptime got invalid input '1469119144' when rendering template '{{ strptime('1469119144', '%Y') }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: strptime got invalid input '1469119144' when rendering template '{{ strptime('1469119144', '%Y') }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_strptime#8",
+   "test": "test_strptime",
+   "op": "render",
+   "template": "{{ strptime('invalid', '%Y') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: strptime got invalid input 'invalid' when rendering template '{{ strptime('invalid', '%Y') }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: strptime got invalid input 'invalid' when rendering template '{{ strptime('invalid', '%Y') }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_strptime#9",
+   "test": "test_strptime",
+   "op": "render",
+   "template": "{{ strptime('invalid', '%Y', 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_strptime#10",
+   "test": "test_strptime",
+   "op": "render",
+   "template": "{{ strptime('invalid', '%Y', default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_timestamp_custom#1",
+   "test": "test_timestamp_custom",
+   "op": "render",
+   "template": "{{ 1469119144 | timestamp_custom }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": "2016-07-21 16:39:04",
+    "result_type": "str",
+    "rendered": "2016-07-21 16:39:04"
+   }
+  },
+  {
+   "id": "test_timestamp_custom#2",
+   "test": "test_timestamp_custom",
+   "op": "render",
+   "template": "{{ 1469119144 | timestamp_custom('%Y') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 2016,
+    "result_type": "int",
+    "rendered": "2016"
+   }
+  },
+  {
+   "id": "test_timestamp_custom#3",
+   "test": "test_timestamp_custom",
+   "op": "render",
+   "template": "{{ 1469119144 | timestamp_custom('invalid') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": "invalid",
+    "result_type": "str",
+    "rendered": "invalid"
+   }
+  },
+  {
+   "id": "test_timestamp_custom#4",
+   "test": "test_timestamp_custom",
+   "op": "render",
+   "template": "{{ 1781526896.789012 | timestamp_custom }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": "2026-06-15 12:34:56",
+    "result_type": "str",
+    "rendered": "2026-06-15 12:34:56"
+   }
+  },
+  {
+   "id": "test_timestamp_custom#5",
+   "test": "test_timestamp_custom",
+   "op": "render",
+   "template": "{{ None | timestamp_custom }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: timestamp_custom got invalid input 'None' when rendering template '{{ None | timestamp_custom }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: timestamp_custom got invalid input 'None' when rendering template '{{ None | timestamp_custom }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_timestamp_custom#6",
+   "test": "test_timestamp_custom",
+   "op": "render",
+   "template": "{{ None | timestamp_custom('invalid', True, 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_timestamp_custom#7",
+   "test": "test_timestamp_custom",
+   "op": "render",
+   "template": "{{ None | timestamp_custom(default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_timestamp_local#1",
+   "test": "test_timestamp_local",
+   "op": "render",
+   "template": "{{ 1469119144 | timestamp_local }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": "2016-07-21T16:39:04+00:00",
+    "result_type": "str",
+    "rendered": "2016-07-21T16:39:04+00:00"
+   }
+  },
+  {
+   "id": "test_timestamp_local#2",
+   "test": "test_timestamp_local",
+   "op": "render",
+   "template": "{{ None | timestamp_local }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: timestamp_local got invalid input 'None' when rendering template '{{ None | timestamp_local }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: timestamp_local got invalid input 'None' when rendering template '{{ None | timestamp_local }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_timestamp_local#3",
+   "test": "test_timestamp_local",
+   "op": "render",
+   "template": "{{ None | timestamp_local(1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_timestamp_local#4",
+   "test": "test_timestamp_local",
+   "op": "render",
+   "template": "{{ None | timestamp_local(default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_as_datetime[2021-06-03 13:00:00.000000+00:00]#1",
+   "test": "test_as_datetime[2021-06-03 13:00:00.000000+00:00]",
+   "op": "render",
+   "template": "{{ as_datetime('2021-06-03 13:00:00.000000+00:00') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2021-06-03 13:00:00+00:00",
+    "result_type": "str",
+    "rendered": "2021-06-03 13:00:00+00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime[2021-06-03 13:00:00.000000+00:00]#2",
+   "test": "test_as_datetime[2021-06-03 13:00:00.000000+00:00]",
+   "op": "render",
+   "template": "{{ '2021-06-03 13:00:00.000000+00:00' | as_datetime }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2021-06-03 13:00:00+00:00",
+    "result_type": "str",
+    "rendered": "2021-06-03 13:00:00+00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime[1986-07-09T12:00:00Z]#1",
+   "test": "test_as_datetime[1986-07-09T12:00:00Z]",
+   "op": "render",
+   "template": "{{ as_datetime('1986-07-09T12:00:00Z') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "1986-07-09 12:00:00+00:00",
+    "result_type": "str",
+    "rendered": "1986-07-09 12:00:00+00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime[1986-07-09T12:00:00Z]#2",
+   "test": "test_as_datetime[1986-07-09T12:00:00Z]",
+   "op": "render",
+   "template": "{{ '1986-07-09T12:00:00Z' | as_datetime }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "1986-07-09 12:00:00+00:00",
+    "result_type": "str",
+    "rendered": "1986-07-09 12:00:00+00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime[2016-10-19 15:22:05.588122+0100]#1",
+   "test": "test_as_datetime[2016-10-19 15:22:05.588122+0100]",
+   "op": "render",
+   "template": "{{ as_datetime('2016-10-19 15:22:05.588122+0100') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2016-10-19 15:22:05.588122+01:00",
+    "result_type": "str",
+    "rendered": "2016-10-19 15:22:05.588122+01:00"
+   }
+  },
+  {
+   "id": "test_as_datetime[2016-10-19 15:22:05.588122+0100]#2",
+   "test": "test_as_datetime[2016-10-19 15:22:05.588122+0100]",
+   "op": "render",
+   "template": "{{ '2016-10-19 15:22:05.588122+0100' | as_datetime }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2016-10-19 15:22:05.588122+01:00",
+    "result_type": "str",
+    "rendered": "2016-10-19 15:22:05.588122+01:00"
+   }
+  },
+  {
+   "id": "test_as_datetime[2016-10-19]#1",
+   "test": "test_as_datetime[2016-10-19]",
+   "op": "render",
+   "template": "{{ as_datetime('2016-10-19') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2016-10-19 00:00:00",
+    "result_type": "str",
+    "rendered": "2016-10-19 00:00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime[2016-10-19]#2",
+   "test": "test_as_datetime[2016-10-19]",
+   "op": "render",
+   "template": "{{ '2016-10-19' | as_datetime }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2016-10-19 00:00:00",
+    "result_type": "str",
+    "rendered": "2016-10-19 00:00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime[2021-01-01 00:00:01]#1",
+   "test": "test_as_datetime[2021-01-01 00:00:01]",
+   "op": "render",
+   "template": "{{ as_datetime('2021-01-01 00:00:01') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2021-01-01 00:00:01",
+    "result_type": "str",
+    "rendered": "2021-01-01 00:00:01"
+   }
+  },
+  {
+   "id": "test_as_datetime[2021-01-01 00:00:01]#2",
+   "test": "test_as_datetime[2021-01-01 00:00:01]",
+   "op": "render",
+   "template": "{{ '2021-01-01 00:00:01' | as_datetime }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2021-01-01 00:00:01",
+    "result_type": "str",
+    "rendered": "2021-01-01 00:00:01"
+   }
+  },
+  {
+   "id": "test_as_datetime[invalid]#1",
+   "test": "test_as_datetime[invalid]",
+   "op": "render",
+   "template": "{{ as_datetime('invalid') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_as_datetime[invalid]#2",
+   "test": "test_as_datetime[invalid]",
+   "op": "render",
+   "template": "{{ 'invalid' | as_datetime }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_as_datetime_from_timestamp[1469119144-2016-07-21 16:39:04+00:00]#1",
+   "test": "test_as_datetime_from_timestamp[1469119144-2016-07-21 16:39:04+00:00]",
+   "op": "render",
+   "template": "{{ as_datetime(1469119144) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2016-07-21 16:39:04+00:00",
+    "result_type": "str",
+    "rendered": "2016-07-21 16:39:04+00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime_from_timestamp[1469119144-2016-07-21 16:39:04+00:00]#2",
+   "test": "test_as_datetime_from_timestamp[1469119144-2016-07-21 16:39:04+00:00]",
+   "op": "render",
+   "template": "{{ 1469119144 | as_datetime }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2016-07-21 16:39:04+00:00",
+    "result_type": "str",
+    "rendered": "2016-07-21 16:39:04+00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime_from_timestamp[1469119144-2016-07-21 16:39:04+00:00]#3",
+   "test": "test_as_datetime_from_timestamp[1469119144-2016-07-21 16:39:04+00:00]",
+   "op": "render",
+   "template": "{{ as_datetime('1469119144') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2016-07-21 16:39:04+00:00",
+    "result_type": "str",
+    "rendered": "2016-07-21 16:39:04+00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime_from_timestamp[1469119144-2016-07-21 16:39:04+00:00]#4",
+   "test": "test_as_datetime_from_timestamp[1469119144-2016-07-21 16:39:04+00:00]",
+   "op": "render",
+   "template": "{{ '1469119144' | as_datetime }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2016-07-21 16:39:04+00:00",
+    "result_type": "str",
+    "rendered": "2016-07-21 16:39:04+00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime_from_timestamp[1469119144.0-2016-07-21 16:39:04+00:00]#1",
+   "test": "test_as_datetime_from_timestamp[1469119144.0-2016-07-21 16:39:04+00:00]",
+   "op": "render",
+   "template": "{{ as_datetime(1469119144.0) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2016-07-21 16:39:04+00:00",
+    "result_type": "str",
+    "rendered": "2016-07-21 16:39:04+00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime_from_timestamp[1469119144.0-2016-07-21 16:39:04+00:00]#2",
+   "test": "test_as_datetime_from_timestamp[1469119144.0-2016-07-21 16:39:04+00:00]",
+   "op": "render",
+   "template": "{{ 1469119144.0 | as_datetime }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2016-07-21 16:39:04+00:00",
+    "result_type": "str",
+    "rendered": "2016-07-21 16:39:04+00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime_from_timestamp[1469119144.0-2016-07-21 16:39:04+00:00]#3",
+   "test": "test_as_datetime_from_timestamp[1469119144.0-2016-07-21 16:39:04+00:00]",
+   "op": "render",
+   "template": "{{ as_datetime('1469119144.0') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2016-07-21 16:39:04+00:00",
+    "result_type": "str",
+    "rendered": "2016-07-21 16:39:04+00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime_from_timestamp[1469119144.0-2016-07-21 16:39:04+00:00]#4",
+   "test": "test_as_datetime_from_timestamp[1469119144.0-2016-07-21 16:39:04+00:00]",
+   "op": "render",
+   "template": "{{ '1469119144.0' | as_datetime }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2016-07-21 16:39:04+00:00",
+    "result_type": "str",
+    "rendered": "2016-07-21 16:39:04+00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime_from_timestamp[-1-1969-12-31 23:59:59+00:00]#1",
+   "test": "test_as_datetime_from_timestamp[-1-1969-12-31 23:59:59+00:00]",
+   "op": "render",
+   "template": "{{ as_datetime(-1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "1969-12-31 23:59:59+00:00",
+    "result_type": "str",
+    "rendered": "1969-12-31 23:59:59+00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime_from_timestamp[-1-1969-12-31 23:59:59+00:00]#2",
+   "test": "test_as_datetime_from_timestamp[-1-1969-12-31 23:59:59+00:00]",
+   "op": "render",
+   "template": "{{ -1 | as_datetime }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "1969-12-31 23:59:59+00:00",
+    "result_type": "str",
+    "rendered": "1969-12-31 23:59:59+00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime_from_timestamp[-1-1969-12-31 23:59:59+00:00]#3",
+   "test": "test_as_datetime_from_timestamp[-1-1969-12-31 23:59:59+00:00]",
+   "op": "render",
+   "template": "{{ as_datetime('-1') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "1969-12-31 23:59:59+00:00",
+    "result_type": "str",
+    "rendered": "1969-12-31 23:59:59+00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime_from_timestamp[-1-1969-12-31 23:59:59+00:00]#4",
+   "test": "test_as_datetime_from_timestamp[-1-1969-12-31 23:59:59+00:00]",
+   "op": "render",
+   "template": "{{ '-1' | as_datetime }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "1969-12-31 23:59:59+00:00",
+    "result_type": "str",
+    "rendered": "1969-12-31 23:59:59+00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime_from_datetime[{% set dt = as_datetime('2024-01-01 16:00:00-08:00') %}-2024-01-01 16:00:00-08:00]#1",
+   "test": "test_as_datetime_from_datetime[{% set dt = as_datetime('2024-01-01 16:00:00-08:00') %}-2024-01-01 16:00:00-08:00]",
+   "op": "render",
+   "template": "{% set dt = as_datetime('2024-01-01 16:00:00-08:00') %}{{ dt | as_datetime }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "hints": [
+    "unfrozen_time"
+   ],
+   "outcome": {
+    "result": "2024-01-01 16:00:00-08:00",
+    "result_type": "str",
+    "rendered": "2024-01-01 16:00:00-08:00"
+   }
+  },
+  {
+   "id": "test_as_datetime_from_datetime[{% set dt = as_datetime('2024-01-01 16:00:00-08:00') %}-2024-01-01 16:00:00-08:00]#2",
+   "test": "test_as_datetime_from_datetime[{% set dt = as_datetime('2024-01-01 16:00:00-08:00') %}-2024-01-01 16:00:00-08:00]",
+   "op": "render",
+   "template": "{% set dt = as_datetime('2024-01-01 16:00:00-08:00') %}{{ as_datetime(dt) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "hints": [
+    "unfrozen_time"
+   ],
+   "outcome": {
+    "result": "2024-01-01 16:00:00-08:00",
+    "result_type": "str",
+    "rendered": "2024-01-01 16:00:00-08:00"
+   }
+  },
+  {
+   "id": "test_as_datetime_from_datetime[{% set dt = as_datetime('2024-01-29').date() %}-2024-01-29 00:00:00]#1",
+   "test": "test_as_datetime_from_datetime[{% set dt = as_datetime('2024-01-29').date() %}-2024-01-29 00:00:00]",
+   "op": "render",
+   "template": "{% set dt = as_datetime('2024-01-29').date() %}{{ dt | as_datetime }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "hints": [
+    "unfrozen_time"
+   ],
+   "outcome": {
+    "result": "2024-01-29 00:00:00",
+    "result_type": "str",
+    "rendered": "2024-01-29 00:00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime_from_datetime[{% set dt = as_datetime('2024-01-29').date() %}-2024-01-29 00:00:00]#2",
+   "test": "test_as_datetime_from_datetime[{% set dt = as_datetime('2024-01-29').date() %}-2024-01-29 00:00:00]",
+   "op": "render",
+   "template": "{% set dt = as_datetime('2024-01-29').date() %}{{ as_datetime(dt) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "hints": [
+    "unfrozen_time"
+   ],
+   "outcome": {
+    "result": "2024-01-29 00:00:00",
+    "result_type": "str",
+    "rendered": "2024-01-29 00:00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime_default[1469119144-123-2016-07-21 16:39:04+00:00]#1",
+   "test": "test_as_datetime_default[1469119144-123-2016-07-21 16:39:04+00:00]",
+   "op": "render",
+   "template": "{{ as_datetime(1469119144, default=123) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2016-07-21 16:39:04+00:00",
+    "result_type": "str",
+    "rendered": "2016-07-21 16:39:04+00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime_default[1469119144-123-2016-07-21 16:39:04+00:00]#2",
+   "test": "test_as_datetime_default[1469119144-123-2016-07-21 16:39:04+00:00]",
+   "op": "render",
+   "template": "{{ 1469119144 | as_datetime(123) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2016-07-21 16:39:04+00:00",
+    "result_type": "str",
+    "rendered": "2016-07-21 16:39:04+00:00"
+   }
+  },
+  {
+   "id": "test_as_datetime_default[\"invalid\"-default1-output1]#1",
+   "test": "test_as_datetime_default[\"invalid\"-default1-output1]",
+   "op": "render",
+   "template": "{{ as_datetime(\"invalid\", default=['default output']) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     "default output"
+    ],
+    "result_type": "list",
+    "rendered": "['default output']"
+   }
+  },
+  {
+   "id": "test_as_datetime_default[\"invalid\"-default1-output1]#2",
+   "test": "test_as_datetime_default[\"invalid\"-default1-output1]",
+   "op": "render",
+   "template": "{{ \"invalid\" | as_datetime(['default output']) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     "default output"
+    ],
+    "result_type": "list",
+    "rendered": "['default output']"
+   }
+  },
+  {
+   "id": "test_as_datetime_default[input2-0-0]#1",
+   "test": "test_as_datetime_default[input2-0-0]",
+   "op": "render",
+   "template": "{{ as_datetime(['a', 'list'], default=0) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 0,
+    "result_type": "int",
+    "rendered": "0"
+   }
+  },
+  {
+   "id": "test_as_datetime_default[input2-0-0]#2",
+   "test": "test_as_datetime_default[input2-0-0]",
+   "op": "render",
+   "template": "{{ ['a', 'list'] | as_datetime(0) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 0,
+    "result_type": "int",
+    "rendered": "0"
+   }
+  },
+  {
+   "id": "test_as_datetime_default[input3-None-None]#1",
+   "test": "test_as_datetime_default[input3-None-None]",
+   "op": "render",
+   "template": "{{ as_datetime({'a': 'dict'}, default=None) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_as_datetime_default[input3-None-None]#2",
+   "test": "test_as_datetime_default[input3-None-None]",
+   "op": "render",
+   "template": "{{ {'a': 'dict'} | as_datetime(None) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_as_local#1",
+   "test": "test_as_local",
+   "op": "render",
+   "template": "{{ as_local(states.test.object.last_updated) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": "2026-06-15 05:34:56.789012-07:00",
+    "result_type": "str",
+    "rendered": "2026-06-15 05:34:56.789012-07:00"
+   }
+  },
+  {
+   "id": "test_as_local#2",
+   "test": "test_as_local",
+   "op": "render",
+   "template": "{{ states.test.object.last_updated | as_local }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": "2026-06-15 05:34:56.789012-07:00",
+    "result_type": "str",
+    "rendered": "2026-06-15 05:34:56.789012-07:00"
+   }
+  },
+  {
+   "id": "test_timestamp_utc#1",
+   "test": "test_timestamp_utc",
+   "op": "render",
+   "template": "{{ 1469119144 | timestamp_utc }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2016-07-21T16:39:04+00:00",
+    "result_type": "str",
+    "rendered": "2016-07-21T16:39:04+00:00"
+   }
+  },
+  {
+   "id": "test_timestamp_utc#2",
+   "test": "test_timestamp_utc",
+   "op": "render",
+   "template": "{{ 1781526896.789012 | timestamp_utc }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2026-06-15T12:34:56.789012+00:00",
+    "result_type": "str",
+    "rendered": "2026-06-15T12:34:56.789012+00:00"
+   }
+  },
+  {
+   "id": "test_timestamp_utc#3",
+   "test": "test_timestamp_utc",
+   "op": "render",
+   "template": "{{ None | timestamp_utc }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: timestamp_utc got invalid input 'None' when rendering template '{{ None | timestamp_utc }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: timestamp_utc got invalid input 'None' when rendering template '{{ None | timestamp_utc }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_timestamp_utc#4",
+   "test": "test_timestamp_utc",
+   "op": "render",
+   "template": "{{ None | timestamp_utc(1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_timestamp_utc#5",
+   "test": "test_timestamp_utc",
+   "op": "render",
+   "template": "{{ None | timestamp_utc(default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_as_timestamp#1",
+   "test": "test_as_timestamp",
+   "op": "render",
+   "template": "{{ as_timestamp(\"invalid\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: as_timestamp got invalid input 'invalid' when rendering template '{{ as_timestamp(\"invalid\") }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: as_timestamp got invalid input 'invalid' when rendering template '{{ as_timestamp(\"invalid\") }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_as_timestamp#2",
+   "test": "test_as_timestamp",
+   "op": "render",
+   "template": "{{ as_timestamp(states.test.object) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f5",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: as_timestamp got invalid input '<template TemplateState(<state test.object=None @ 2026-06-15T05:34:56.789012-07:00>)>' when rendering template '{{ as_timestamp(states.test.object) }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: as_timestamp got invalid input '<template TemplateState(<state test.object=None @ 2026-06-15T05:34:56.789012-07:00>)>' when rendering template '{{ as_timestamp(states.test.object) }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_as_timestamp#3",
+   "test": "test_as_timestamp",
+   "op": "render",
+   "template": "{{ as_timestamp(strptime(\"2024-02-03T09:10:24+0000\", \"%Y-%m-%dT%H:%M:%S%z\")) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f5",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 1706951424.0
+    },
+    "result_type": "float",
+    "rendered": "1706951424.0"
+   }
+  },
+  {
+   "id": "test_as_timestamp#4",
+   "test": "test_as_timestamp",
+   "op": "render",
+   "template": "{{ 'invalid' | as_timestamp(1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f5",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_as_timestamp#5",
+   "test": "test_as_timestamp",
+   "op": "render",
+   "template": "{{ 'invalid' | as_timestamp(default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f5",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_as_timestamp#6",
+   "test": "test_as_timestamp",
+   "op": "render",
+   "template": "{{ as_timestamp('invalid', 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f5",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_as_timestamp#7",
+   "test": "test_as_timestamp",
+   "op": "render",
+   "template": "{{ as_timestamp('invalid', default=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f5",
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_as_timedelta#1",
+   "test": "test_as_timedelta",
+   "op": "render",
+   "template": "{{ as_timedelta('PT10M') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "0:10:00",
+    "result_type": "str",
+    "rendered": "0:10:00"
+   }
+  },
+  {
+   "id": "test_as_timedelta#2",
+   "test": "test_as_timedelta",
+   "op": "render",
+   "template": "{{ 'PT10M' | as_timedelta }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "0:10:00",
+    "result_type": "str",
+    "rendered": "0:10:00"
+   }
+  },
+  {
+   "id": "test_as_timedelta#3",
+   "test": "test_as_timedelta",
+   "op": "render",
+   "template": "{{ 'T10M' | as_timedelta }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_now#1",
+   "test": "test_now",
+   "op": "render_to_info",
+   "template": "{{ now().isoformat() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": true,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "2026-06-15T05:34:56.789012-07:00",
+    "result_type": "str",
+    "rendered": "2026-06-15T05:34:56.789012-07:00"
+   }
+  },
+  {
+   "id": "test_utcnow#1",
+   "test": "test_utcnow",
+   "op": "render_to_info",
+   "template": "{{ utcnow().isoformat() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": true,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "2026-06-15T12:34:56.789012+00:00",
+    "result_type": "str",
+    "rendered": "2026-06-15T12:34:56.789012+00:00"
+   }
+  },
+  {
+   "id": "test_today_at[2021-11-24 03:00:00+00:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]#1",
+   "test": "test_today_at[2021-11-24 03:00:00+00:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]",
+   "op": "render",
+   "template": "{{ today_at('10:00').isoformat() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f6",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "2021-11-23T10:00:00-08:00",
+    "result_type": "str",
+    "rendered": "2021-11-23T10:00:00-08:00"
+   }
+  },
+  {
+   "id": "test_today_at[2021-11-24 03:00:00+00:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]#2",
+   "test": "test_today_at[2021-11-24 03:00:00+00:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]",
+   "op": "render",
+   "template": "{{ today_at('10:00:00').isoformat() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f6",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "2021-11-23T10:00:00-08:00",
+    "result_type": "str",
+    "rendered": "2021-11-23T10:00:00-08:00"
+   }
+  },
+  {
+   "id": "test_today_at[2021-11-24 03:00:00+00:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]#3",
+   "test": "test_today_at[2021-11-24 03:00:00+00:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]",
+   "op": "render",
+   "template": "{{ ('10:00:00' | today_at).isoformat() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f6",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "2021-11-23T10:00:00-08:00",
+    "result_type": "str",
+    "rendered": "2021-11-23T10:00:00-08:00"
+   }
+  },
+  {
+   "id": "test_today_at[2021-11-24 03:00:00+00:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]#4",
+   "test": "test_today_at[2021-11-24 03:00:00+00:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]",
+   "op": "render",
+   "template": "{{ today_at().isoformat() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f6",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "2021-11-23T00:00:00-08:00",
+    "result_type": "str",
+    "rendered": "2021-11-23T00:00:00-08:00"
+   }
+  },
+  {
+   "id": "test_today_at[2021-11-24 03:00:00+00:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]#5",
+   "test": "test_today_at[2021-11-24 03:00:00+00:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]",
+   "op": "render",
+   "template": "{{ today_at('bad') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f6",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: could not convert str to datetime: 'bad'",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "could not convert str to datetime: 'bad'"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_today_at[2021-11-24 03:00:00+00:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]#6",
+   "test": "test_today_at[2021-11-24 03:00:00+00:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]",
+   "op": "render_to_info",
+   "template": "{{ today_at('10:00').isoformat() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f6",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": true,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "2021-11-23T10:00:00-08:00",
+    "result_type": "str",
+    "rendered": "2021-11-23T10:00:00-08:00"
+   }
+  },
+  {
+   "id": "test_today_at[2021-11-23 19:00:00-08:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]#1",
+   "test": "test_today_at[2021-11-23 19:00:00-08:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]",
+   "op": "render",
+   "template": "{{ today_at('10:00').isoformat() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f6",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "2021-11-23T10:00:00-08:00",
+    "result_type": "str",
+    "rendered": "2021-11-23T10:00:00-08:00"
+   }
+  },
+  {
+   "id": "test_today_at[2021-11-23 19:00:00-08:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]#2",
+   "test": "test_today_at[2021-11-23 19:00:00-08:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]",
+   "op": "render",
+   "template": "{{ today_at('10:00:00').isoformat() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f6",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "2021-11-23T10:00:00-08:00",
+    "result_type": "str",
+    "rendered": "2021-11-23T10:00:00-08:00"
+   }
+  },
+  {
+   "id": "test_today_at[2021-11-23 19:00:00-08:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]#3",
+   "test": "test_today_at[2021-11-23 19:00:00-08:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]",
+   "op": "render",
+   "template": "{{ ('10:00:00' | today_at).isoformat() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f6",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "2021-11-23T10:00:00-08:00",
+    "result_type": "str",
+    "rendered": "2021-11-23T10:00:00-08:00"
+   }
+  },
+  {
+   "id": "test_today_at[2021-11-23 19:00:00-08:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]#4",
+   "test": "test_today_at[2021-11-23 19:00:00-08:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]",
+   "op": "render",
+   "template": "{{ today_at().isoformat() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f6",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "2021-11-23T00:00:00-08:00",
+    "result_type": "str",
+    "rendered": "2021-11-23T00:00:00-08:00"
+   }
+  },
+  {
+   "id": "test_today_at[2021-11-23 19:00:00-08:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]#5",
+   "test": "test_today_at[2021-11-23 19:00:00-08:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]",
+   "op": "render",
+   "template": "{{ today_at('bad') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f6",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: could not convert str to datetime: 'bad'",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "could not convert str to datetime: 'bad'"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_today_at[2021-11-23 19:00:00-08:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]#6",
+   "test": "test_today_at[2021-11-23 19:00:00-08:00-2021-11-23T10:00:00-08:00-2021-11-23T00:00:00-08:00-America/Los_Angeles]",
+   "op": "render_to_info",
+   "template": "{{ today_at('10:00').isoformat() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f6",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": true,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "2021-11-23T10:00:00-08:00",
+    "result_type": "str",
+    "rendered": "2021-11-23T10:00:00-08:00"
+   }
+  },
+  {
+   "id": "test_relative_time#1",
+   "test": "test_relative_time",
+   "op": "render",
+   "template": "{{relative_time(strptime(\"2000-01-01 09:00:00\", \"%Y-%m-%d %H:%M:%S\"))}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "1 hour",
+    "result_type": "str",
+    "rendered": "1 hour"
+   }
+  },
+  {
+   "id": "test_relative_time#2",
+   "test": "test_relative_time",
+   "op": "render",
+   "template": "{{  relative_time(    strptime(        \"2000-01-01 09:00:00 +01:00\",        \"%Y-%m-%d %H:%M:%S %z\"    )  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "2 hours",
+    "result_type": "str",
+    "rendered": "2 hours"
+   }
+  },
+  {
+   "id": "test_relative_time#3",
+   "test": "test_relative_time",
+   "op": "render",
+   "template": "{{  relative_time(    strptime(       \"2000-01-01 03:00:00 -06:00\",       \"%Y-%m-%d %H:%M:%S %z\"    )  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "1 hour",
+    "result_type": "str",
+    "rendered": "1 hour"
+   }
+  },
+  {
+   "id": "test_relative_time#4",
+   "test": "test_relative_time",
+   "op": "render",
+   "template": "{{  relative_time(    strptime(       \"2000-01-01 11:00:00 +00:00\",       \"%Y-%m-%d %H:%M:%S %z\"    )  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "2000-01-01 11:00:00+00:00",
+    "result_type": "str",
+    "rendered": "2000-01-01 11:00:00+00:00"
+   }
+  },
+  {
+   "id": "test_relative_time#5",
+   "test": "test_relative_time",
+   "op": "render",
+   "template": "{{relative_time(\"string\")}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "string",
+    "result_type": "str",
+    "rendered": "string"
+   }
+  },
+  {
+   "id": "test_relative_time#6",
+   "test": "test_relative_time",
+   "op": "render",
+   "template": "{{  relative_time(    strptime(        \"2000-01-01 10:00:00 +00:00\",        \"%Y-%m-%d %H:%M:%S %z\"    )  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "0 seconds",
+    "result_type": "str",
+    "rendered": "0 seconds"
+   }
+  },
+  {
+   "id": "test_relative_time#7",
+   "test": "test_relative_time",
+   "op": "render",
+   "template": "{{  relative_time(    strptime(        \"2000-01-01 11:00:00 +00:00\",        \"%Y-%m-%d %H:%M:%S %z\"    )  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "2000-01-01 11:00:00+00:00",
+    "result_type": "str",
+    "rendered": "2000-01-01 11:00:00+00:00"
+   }
+  },
+  {
+   "id": "test_relative_time#8",
+   "test": "test_relative_time",
+   "op": "render_to_info",
+   "template": "{{relative_time(strptime(\"2000-01-01 09:00:00\", \"%Y-%m-%d %H:%M:%S\"))}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": true,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "1 hour",
+    "result_type": "str",
+    "rendered": "1 hour"
+   }
+  },
+  {
+   "id": "test_time_since#1",
+   "test": "test_time_since",
+   "op": "render",
+   "template": "{{time_since(strptime(\"2000-01-01 09:00:00\", \"%Y-%m-%d %H:%M:%S\"))}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "1 hour",
+    "result_type": "str",
+    "rendered": "1 hour"
+   }
+  },
+  {
+   "id": "test_time_since#2",
+   "test": "test_time_since",
+   "op": "render",
+   "template": "{{  time_since(    strptime(        \"2000-01-01 09:00:00 +01:00\",        \"%Y-%m-%d %H:%M:%S %z\"    )  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "2 hours",
+    "result_type": "str",
+    "rendered": "2 hours"
+   }
+  },
+  {
+   "id": "test_time_since#3",
+   "test": "test_time_since",
+   "op": "render",
+   "template": "{{  time_since(    strptime(       \"2000-01-01 03:00:00 -06:00\",       \"%Y-%m-%d %H:%M:%S %z\"    )  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "1 hour",
+    "result_type": "str",
+    "rendered": "1 hour"
+   }
+  },
+  {
+   "id": "test_time_since#4",
+   "test": "test_time_since",
+   "op": "render",
+   "template": "{{  time_since(    strptime(       \"2000-01-01 11:00:00 +00:00\",       \"%Y-%m-%d %H:%M:%S %z\"),    precision = 2  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "2000-01-01 11:00:00+00:00",
+    "result_type": "str",
+    "rendered": "2000-01-01 11:00:00+00:00"
+   }
+  },
+  {
+   "id": "test_time_since#5",
+   "test": "test_time_since",
+   "op": "render",
+   "template": "{{  time_since(    strptime(        \"2000-01-01 09:05:00 +01:00\",        \"%Y-%m-%d %H:%M:%S %z\"),       precision=2  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "1 hour 55 minutes",
+    "result_type": "str",
+    "rendered": "1 hour 55 minutes"
+   }
+  },
+  {
+   "id": "test_time_since#6",
+   "test": "test_time_since",
+   "op": "render",
+   "template": "{{  time_since(    strptime(       \"2000-01-01 02:05:27 -06:00\",       \"%Y-%m-%d %H:%M:%S %z\"),       precision = 3  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "1 hour 54 minutes 33 seconds",
+    "result_type": "str",
+    "rendered": "1 hour 54 minutes 33 seconds"
+   }
+  },
+  {
+   "id": "test_time_since#7",
+   "test": "test_time_since",
+   "op": "render",
+   "template": "{{  time_since(    strptime(       \"2000-01-01 02:05:27 -06:00\",       \"%Y-%m-%d %H:%M:%S %z\")  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "2 hours",
+    "result_type": "str",
+    "rendered": "2 hours"
+   }
+  },
+  {
+   "id": "test_time_since#8",
+   "test": "test_time_since",
+   "op": "render",
+   "template": "{{  time_since(    strptime(       \"1999-02-01 02:05:27 -06:00\",       \"%Y-%m-%d %H:%M:%S %z\"),       precision = 0  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "11 months 4 days 1 hour 54 minutes 33 seconds",
+    "result_type": "str",
+    "rendered": "11 months 4 days 1 hour 54 minutes 33 seconds"
+   }
+  },
+  {
+   "id": "test_time_since#9",
+   "test": "test_time_since",
+   "op": "render",
+   "template": "{{  time_since(    strptime(       \"1999-02-01 02:05:27 -06:00\",       \"%Y-%m-%d %H:%M:%S %z\")  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "11 months",
+    "result_type": "str",
+    "rendered": "11 months"
+   }
+  },
+  {
+   "id": "test_time_since#10",
+   "test": "test_time_since",
+   "op": "render",
+   "template": "{{  time_since(    strptime(       \"2000-01-01 11:00:00 +00:00\",       \"%Y-%m-%d %H:%M:%S %z\"),       precision=3  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "2000-01-01 11:00:00+00:00",
+    "result_type": "str",
+    "rendered": "2000-01-01 11:00:00+00:00"
+   }
+  },
+  {
+   "id": "test_time_since#11",
+   "test": "test_time_since",
+   "op": "render",
+   "template": "{{time_since(\"string\")}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "string",
+    "result_type": "str",
+    "rendered": "string"
+   }
+  },
+  {
+   "id": "test_time_since#12",
+   "test": "test_time_since",
+   "op": "render_to_info",
+   "template": "{{time_since(strptime(\"2000-01-01 09:00:00\", \"%Y-%m-%d %H:%M:%S\"))}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": true,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "1 hour",
+    "result_type": "str",
+    "rendered": "1 hour"
+   }
+  },
+  {
+   "id": "test_time_until#1",
+   "test": "test_time_until",
+   "op": "render",
+   "template": "{{time_until(strptime(\"2000-01-01 11:00:00\", \"%Y-%m-%d %H:%M:%S\"))}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "1 hour",
+    "result_type": "str",
+    "rendered": "1 hour"
+   }
+  },
+  {
+   "id": "test_time_until#2",
+   "test": "test_time_until",
+   "op": "render",
+   "template": "{{  time_until(    strptime(        \"2000-01-01 13:00:00 +01:00\",        \"%Y-%m-%d %H:%M:%S %z\"    )  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "2 hours",
+    "result_type": "str",
+    "rendered": "2 hours"
+   }
+  },
+  {
+   "id": "test_time_until#3",
+   "test": "test_time_until",
+   "op": "render",
+   "template": "{{  time_until(    strptime(       \"2000-01-01 05:00:00 -06:00\",       \"%Y-%m-%d %H:%M:%S %z\"    )  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "1 hour",
+    "result_type": "str",
+    "rendered": "1 hour"
+   }
+  },
+  {
+   "id": "test_time_until#4",
+   "test": "test_time_until",
+   "op": "render",
+   "template": "{{  time_until(    strptime(       \"2000-01-01 09:00:00 +00:00\",       \"%Y-%m-%d %H:%M:%S %z\"),    precision = 2  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "2000-01-01 09:00:00+00:00",
+    "result_type": "str",
+    "rendered": "2000-01-01 09:00:00+00:00"
+   }
+  },
+  {
+   "id": "test_time_until#5",
+   "test": "test_time_until",
+   "op": "render",
+   "template": "{{  time_until(    strptime(        \"2000-01-01 12:05:00 +01:00\",        \"%Y-%m-%d %H:%M:%S %z\"),       precision=2  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "1 hour 5 minutes",
+    "result_type": "str",
+    "rendered": "1 hour 5 minutes"
+   }
+  },
+  {
+   "id": "test_time_until#6",
+   "test": "test_time_until",
+   "op": "render",
+   "template": "{{  time_until(    strptime(       \"2000-01-01 05:54:33 -06:00\",       \"%Y-%m-%d %H:%M:%S %z\"),       precision = 3  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "1 hour 54 minutes 33 seconds",
+    "result_type": "str",
+    "rendered": "1 hour 54 minutes 33 seconds"
+   }
+  },
+  {
+   "id": "test_time_until#7",
+   "test": "test_time_until",
+   "op": "render",
+   "template": "{{  time_until(    strptime(       \"2000-01-01 05:54:33 -06:00\",       \"%Y-%m-%d %H:%M:%S %z\")  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "2 hours",
+    "result_type": "str",
+    "rendered": "2 hours"
+   }
+  },
+  {
+   "id": "test_time_until#8",
+   "test": "test_time_until",
+   "op": "render",
+   "template": "{{  time_until(    strptime(       \"2001-02-01 05:54:33 -06:00\",       \"%Y-%m-%d %H:%M:%S %z\"),       precision = 0  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "1 year 1 month 2 days 1 hour 54 minutes 33 seconds",
+    "result_type": "str",
+    "rendered": "1 year 1 month 2 days 1 hour 54 minutes 33 seconds"
+   }
+  },
+  {
+   "id": "test_time_until#9",
+   "test": "test_time_until",
+   "op": "render",
+   "template": "{{  time_until(    strptime(       \"2001-02-01 05:54:33 -06:00\",       \"%Y-%m-%d %H:%M:%S %z\"),       precision = 4  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "1 year 1 month 2 days 2 hours",
+    "result_type": "str",
+    "rendered": "1 year 1 month 2 days 2 hours"
+   }
+  },
+  {
+   "id": "test_time_until#10",
+   "test": "test_time_until",
+   "op": "render",
+   "template": "{{  time_until(    strptime(       \"2000-01-01 09:00:00 +00:00\",       \"%Y-%m-%d %H:%M:%S %z\"),       precision=3  )}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "2000-01-01 09:00:00+00:00",
+    "result_type": "str",
+    "rendered": "2000-01-01 09:00:00+00:00"
+   }
+  },
+  {
+   "id": "test_time_until#11",
+   "test": "test_time_until",
+   "op": "render",
+   "template": "{{time_until(\"string\")}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "outcome": {
+    "result": "string",
+    "result_type": "str",
+    "rendered": "string"
+   }
+  },
+  {
+   "id": "test_time_until#12",
+   "test": "test_time_until",
+   "op": "render_to_info",
+   "template": "{{time_until(strptime(\"2000-01-01 11:00:00\", \"%Y-%m-%d %H:%M:%S\"))}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "hints": [
+    "mock:is_safe_callable"
+   ],
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": true,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "1 hour",
+    "result_type": "str",
+    "rendered": "1 hour"
+   }
+  },
+  {
+   "id": "test_timedelta_string[{{ timedelta(seconds=0) | timedelta_string }}-0 seconds]#1",
+   "test": "test_timedelta_string[{{ timedelta(seconds=0) | timedelta_string }}-0 seconds]",
+   "op": "render",
+   "template": "{{ timedelta(seconds=0) | timedelta_string }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "0 seconds",
+    "result_type": "str",
+    "rendered": "0 seconds"
+   }
+  },
+  {
+   "id": "test_timedelta_string[{{ timedelta(seconds=1) | timedelta_string }}-1 second]#1",
+   "test": "test_timedelta_string[{{ timedelta(seconds=1) | timedelta_string }}-1 second]",
+   "op": "render",
+   "template": "{{ timedelta(seconds=1) | timedelta_string }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "1 second",
+    "result_type": "str",
+    "rendered": "1 second"
+   }
+  },
+  {
+   "id": "test_timedelta_string[{{ timedelta(hours=1) | timedelta_string }}-1 hour]#1",
+   "test": "test_timedelta_string[{{ timedelta(hours=1) | timedelta_string }}-1 hour]",
+   "op": "render",
+   "template": "{{ timedelta(hours=1) | timedelta_string }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "1 hour",
+    "result_type": "str",
+    "rendered": "1 hour"
+   }
+  },
+  {
+   "id": "test_timedelta_string[{{ timedelta(hours=2) | timedelta_string }}-2 hours]#1",
+   "test": "test_timedelta_string[{{ timedelta(hours=2) | timedelta_string }}-2 hours]",
+   "op": "render",
+   "template": "{{ timedelta(hours=2) | timedelta_string }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2 hours",
+    "result_type": "str",
+    "rendered": "2 hours"
+   }
+  },
+  {
+   "id": "test_timedelta_string[{{ timedelta(hours=1, minutes=30) | timedelta_string }}-2 hours]#1",
+   "test": "test_timedelta_string[{{ timedelta(hours=1, minutes=30) | timedelta_string }}-2 hours]",
+   "op": "render",
+   "template": "{{ timedelta(hours=1, minutes=30) | timedelta_string }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2 hours",
+    "result_type": "str",
+    "rendered": "2 hours"
+   }
+  },
+  {
+   "id": "test_timedelta_string[{{ timedelta(hours=1, minutes=30) | timedelta_string(precision=2) }}-1 hour 30 minutes]#1",
+   "test": "test_timedelta_string[{{ timedelta(hours=1, minutes=30) | timedelta_string(precision=2) }}-1 hour 30 minutes]",
+   "op": "render",
+   "template": "{{ timedelta(hours=1, minutes=30) | timedelta_string(precision=2) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "1 hour 30 minutes",
+    "result_type": "str",
+    "rendered": "1 hour 30 minutes"
+   }
+  },
+  {
+   "id": "test_timedelta_string[{{ timedelta(hours=1, minutes=54, seconds=33) | timedelta_string(precision=3) }}-1 hour 54 minutes 33 seconds]#1",
+   "test": "test_timedelta_string[{{ timedelta(hours=1, minutes=54, seconds=33) | timedelta_string(precision=3) }}-1 hour 54 minutes 33 seconds]",
+   "op": "render",
+   "template": "{{ timedelta(hours=1, minutes=54, seconds=33) | timedelta_string(precision=3) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "1 hour 54 minutes 33 seconds",
+    "result_type": "str",
+    "rendered": "1 hour 54 minutes 33 seconds"
+   }
+  },
+  {
+   "id": "test_timedelta_string[{{ timedelta(hours=1, minutes=54, seconds=33) | timedelta_string(precision=0) }}-1 hour 54 minutes 33 seconds]#1",
+   "test": "test_timedelta_string[{{ timedelta(hours=1, minutes=54, seconds=33) | timedelta_string(precision=0) }}-1 hour 54 minutes 33 seconds]",
+   "op": "render",
+   "template": "{{ timedelta(hours=1, minutes=54, seconds=33) | timedelta_string(precision=0) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "1 hour 54 minutes 33 seconds",
+    "result_type": "str",
+    "rendered": "1 hour 54 minutes 33 seconds"
+   }
+  },
+  {
+   "id": "test_timedelta_string[{{ timedelta_string(timedelta(hours=1), precision=2) }}-1 hour]#1",
+   "test": "test_timedelta_string[{{ timedelta_string(timedelta(hours=1), precision=2) }}-1 hour]",
+   "op": "render",
+   "template": "{{ timedelta_string(timedelta(hours=1), precision=2) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "1 hour",
+    "result_type": "str",
+    "rendered": "1 hour"
+   }
+  },
+  {
+   "id": "test_timedelta_string[{{ timedelta_string('string') }}-string]#1",
+   "test": "test_timedelta_string[{{ timedelta_string('string') }}-string]",
+   "op": "render",
+   "template": "{{ timedelta_string('string') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "string",
+    "result_type": "str",
+    "rendered": "string"
+   }
+  },
+  {
+   "id": "test_timedelta_string[{{ timedelta_string(42) }}-42]#1",
+   "test": "test_timedelta_string[{{ timedelta_string(42) }}-42]",
+   "op": "render",
+   "template": "{{ timedelta_string(42) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 42,
+    "result_type": "int",
+    "rendered": "42"
+   }
+  }
+ ]
+}

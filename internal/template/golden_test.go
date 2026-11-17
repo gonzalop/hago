@@ -1,0 +1,405 @@
+package template
+
+import (
+	"bytes"
+	"encoding/base64"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"math"
+	"math/big"
+	"os"
+	"path/filepath"
+	"slices"
+	"sort"
+	"strconv"
+	"strings"
+	"testing"
+
+	"github.com/gonzalop/hago/internal/pyval"
+)
+
+var goldenFilter = flag.String("golden-show", "", "print failures of golden files whose name contains this")
+
+var updateGolden = flag.Bool("update-golden", false, "record newly passing Home Assistant golden cases in the baseline")
+
+const (
+	goldenDir    = "../../testdata/golden/template"
+	baselineFile = "../../testdata/golden/template/_hago_pass.txt"
+)
+
+type goldenFile struct {
+	Source   string                     `json:"source"`
+	Fixtures map[string]json.RawMessage `json:"fixtures"`
+	Cases    []goldenCase               `json:"cases"`
+}
+
+type goldenCase struct {
+	ID         string          `json:"id"`
+	Op         string          `json:"op"`
+	Template   string          `json:"template"`
+	Variables  json.RawMessage `json:"variables"`
+	Args       map[string]any  `json:"args"`
+	Fixture    string          `json:"fixture"`
+	Value      json.RawMessage `json:"value"`
+	ErrorValue json.RawMessage `json:"error_value"`
+	Hints      []string        `json:"hints"`
+	Outcome    struct {
+		Result     json.RawMessage `json:"result"`
+		ResultType string          `json:"result_type"`
+		Rendered   *string         `json:"rendered"`
+		Valid      bool            `json:"valid"`
+		Error      *struct {
+			Class   string `json:"class"`
+			Message string `json:"message"`
+		} `json:"error"`
+	} `json:"outcome"`
+}
+
+// errUnsupportedValue marks golden values the Go side cannot represent yet.
+type errUnsupportedValue struct{ tag string }
+
+func (e errUnsupportedValue) Error() string { return "unsupported value tag " + e.tag }
+
+// decodeGoldenValue decodes the tagged value encoding of tools/golden.
+func decodeGoldenValue(raw json.RawMessage) (any, error) {
+	if len(raw) == 0 {
+		return nil, nil
+	}
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.UseNumber()
+	return decodeGoldenToken(dec)
+}
+
+func decodeGoldenToken(dec *json.Decoder) (any, error) {
+	tok, err := dec.Token()
+	if err != nil {
+		return nil, err
+	}
+	switch t := tok.(type) {
+	case json.Number:
+		b, ok := new(big.Int).SetString(string(t), 10)
+		if !ok {
+			return nil, fmt.Errorf("untagged non-integer number %s", t)
+		}
+		if b.IsInt64() {
+			return b.Int64(), nil
+		}
+		return b, nil
+	case string, bool, nil:
+		return t, nil
+	case json.Delim:
+		if t == '[' {
+			l := &pyval.List{}
+			for dec.More() {
+				v, err := decodeGoldenToken(dec)
+				if err != nil {
+					return nil, err
+				}
+				l.Items = append(l.Items, v)
+			}
+			_, err := dec.Token()
+			return l, err
+		}
+		// Object: collect raw members in order, then interpret.
+		var keys []string
+		var vals []json.RawMessage
+		for dec.More() {
+			kt, err := dec.Token()
+			if err != nil {
+				return nil, err
+			}
+			var v json.RawMessage
+			if err := dec.Decode(&v); err != nil {
+				return nil, err
+			}
+			keys = append(keys, kt.(string))
+			vals = append(vals, v)
+		}
+		if _, err := dec.Token(); err != nil {
+			return nil, err
+		}
+		if i := slices.Index(keys, "$t"); i >= 0 {
+			return decodeTagged(keys, vals)
+		}
+		d := pyval.NewDict()
+		for i, k := range keys {
+			v, err := decodeGoldenValue(vals[i])
+			if err != nil {
+				return nil, err
+			}
+			_ = d.Set(k, v)
+		}
+		return d, nil
+	}
+	return nil, fmt.Errorf("unexpected token %v", tok)
+}
+
+func decodeTagged(keys []string, vals []json.RawMessage) (any, error) {
+	field := func(name string) json.RawMessage {
+		if i := slices.Index(keys, name); i >= 0 {
+			return vals[i]
+		}
+		return nil
+	}
+	var tag string
+	_ = json.Unmarshal(field("$t"), &tag)
+	items := func() ([]any, error) {
+		v, err := decodeGoldenValue(field("v"))
+		if err != nil {
+			return nil, err
+		}
+		l, ok := v.(*pyval.List)
+		if !ok {
+			return nil, fmt.Errorf("%s: v is not a list", tag)
+		}
+		return l.Items, nil
+	}
+	switch tag {
+	case "float":
+		var s string
+		if json.Unmarshal(field("v"), &s) == nil {
+			switch s {
+			case "nan":
+				return math.NaN(), nil
+			case "inf":
+				return math.Inf(1), nil
+			case "-inf":
+				return math.Inf(-1), nil
+			}
+		}
+		return strconv.ParseFloat(string(field("v")), 64)
+	case "int":
+		var s string
+		_ = json.Unmarshal(field("v"), &s)
+		b, _ := new(big.Int).SetString(s, 10)
+		return b, nil
+	case "tuple":
+		if field("class") != nil {
+			return nil, errUnsupportedValue{"namedtuple"}
+		}
+		it, err := items()
+		return pyval.Tuple(it), err
+	case "set", "frozenset":
+		it, err := items()
+		if err != nil {
+			return nil, err
+		}
+		return pyval.NewSet(it...)
+	case "dict":
+		it, err := items()
+		if err != nil {
+			return nil, err
+		}
+		d := pyval.NewDict()
+		for _, pair := range it {
+			p := pair.(*pyval.List).Items
+			if err := d.Set(p[0], p[1]); err != nil {
+				return nil, err
+			}
+		}
+		return d, nil
+	case "bytes":
+		var s string
+		_ = json.Unmarshal(field("v"), &s)
+		b, err := base64.StdEncoding.DecodeString(s)
+		return pyval.Bytes(b), err
+	case "range":
+		var start, stop, step int64
+		_ = json.Unmarshal(field("start"), &start)
+		_ = json.Unmarshal(field("stop"), &stop)
+		_ = json.Unmarshal(field("step"), &step)
+		return Range{start, stop, step}, nil
+	case "str":
+		var s string
+		_ = json.Unmarshal(field("v"), &s)
+		return s, nil
+	}
+	return nil, errUnsupportedValue{tag}
+}
+
+// goldenOutcome runs one case and returns "" when it matches, else a
+// description of the difference.
+func runGoldenCase(env *Env, c *goldenCase) string {
+	if c.Op == "ensure_valid" {
+		_, err := env.Compile(c.Template)
+		switch {
+		case c.Outcome.Valid && err != nil:
+			return fmt.Sprintf("want valid, got %v", AsError(err))
+		case !c.Outcome.Valid && err == nil:
+			return "want compile error " + c.Outcome.Error.Message + ", got valid"
+		case err != nil && AsError(err).Error() != c.Outcome.Error.Message:
+			return fmt.Sprintf("want %s\n   got %s", c.Outcome.Error.Message, AsError(err))
+		}
+		return ""
+	}
+	varsV, err := decodeGoldenValue(c.Variables)
+	if err != nil {
+		return "decode variables: " + err.Error()
+	}
+	vars := map[string]any{}
+	if d, ok := varsV.(*pyval.Dict); ok {
+		for i := range d.Len() {
+			k, v := d.At(i)
+			vars[k.(string)] = v
+		}
+	}
+	parse, _ := c.Args["parse_result"].(bool)
+	strict, _ := c.Args["strict"].(bool)
+	limited, _ := c.Args["limited"].(bool)
+	var result any
+	var rendered string
+	switch c.Op {
+	case "render", "render_to_info":
+		result, rendered, err = env.RenderHA(c.Template, vars, RenderOptions{ParseResult: parse, Strict: strict, Limited: limited})
+	case "render_with_possible_json_value":
+		result, rendered, err = renderWithPossibleJSON(env, c, parse)
+	default:
+		return "unsupported op " + c.Op
+	}
+	if e := c.Outcome.Error; e != nil {
+		if err == nil {
+			return fmt.Sprintf("want error %s\n   got %q", e.Message, rendered)
+		}
+		if got := AsError(err).Error(); got != e.Message {
+			return fmt.Sprintf("want error %s\n   got error %s", e.Message, got)
+		}
+		return ""
+	}
+	if err != nil {
+		want := ""
+		if c.Outcome.Rendered != nil {
+			want = *c.Outcome.Rendered
+		}
+		return fmt.Sprintf("want %q\n   got error %v", want, err)
+	}
+	if c.Outcome.Rendered != nil && c.Outcome.ResultType != "set" && rendered != *c.Outcome.Rendered {
+		return fmt.Sprintf("want rendered %q\n   got rendered %q", *c.Outcome.Rendered, rendered)
+	}
+	want, err := decodeGoldenValue(c.Outcome.Result)
+	if err != nil {
+		return "decode result: " + err.Error()
+	}
+	if pyval.TypeName(result) != c.Outcome.ResultType || !pyval.Equal(result, want) {
+		return fmt.Sprintf("want result %s (%s)\n   got result %s (%s)", pyval.Repr(want), c.Outcome.ResultType, pyval.Repr(result), pyval.TypeName(result))
+	}
+	return ""
+}
+
+func renderWithPossibleJSON(env *Env, c *goldenCase, parse bool) (any, string, error) {
+	value, err := decodeGoldenValue(c.Value)
+	if err != nil {
+		return nil, "", err
+	}
+	vars := map[string]any{"value": value}
+	if s, ok := value.(string); ok {
+		if v, err := pyval.FromJSON([]byte(s)); err == nil {
+			vars["value_json"] = v
+		}
+	}
+	result, rendered, err := env.RenderHA(c.Template, vars, RenderOptions{ParseResult: parse})
+	if err != nil {
+		if c.ErrorValue != nil {
+			ev, derr := decodeGoldenValue(c.ErrorValue)
+			return ev, "", derr
+		}
+		return value, "", nil
+	}
+	return result, rendered, nil
+}
+
+// TestHAGoldens replays templates recorded from Home Assistant's own test
+// suite (tools/golden). It is a ratchet: every case listed in the baseline
+// must keep passing; run with -update-golden to record new passes.
+func TestHAGoldens(t *testing.T) {
+	files, err := filepath.Glob(filepath.Join(goldenDir, "*.json"))
+	if err != nil || len(files) == 0 {
+		t.Skip("no golden files")
+	}
+	baseline := map[string]bool{}
+	if b, err := os.ReadFile(baselineFile); err == nil {
+		for line := range strings.SplitSeq(string(b), "\n") {
+			if line = strings.TrimSpace(line); line != "" {
+				baseline[line] = true
+			}
+		}
+	}
+	env := NewHAEnv()
+	var passing []string
+	perFile := map[string][2]int{}
+	reasons := map[string]int{}
+	for _, f := range files {
+		if strings.HasPrefix(filepath.Base(f), "_") {
+			continue
+		}
+		raw, err := os.ReadFile(f)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var gf goldenFile
+		if err := json.Unmarshal(raw, &gf); err != nil {
+			t.Fatalf("%s: %v", f, err)
+		}
+		name := strings.TrimSuffix(filepath.Base(f), ".json")
+		for i := range gf.Cases {
+			c := &gf.Cases[i]
+			key := name + ":" + c.ID
+			diff := runGoldenCase(env, c)
+			counts := perFile[name]
+			counts[1]++
+			if diff == "" {
+				counts[0]++
+				passing = append(passing, key)
+			} else {
+				reasons[firstLine(diff)]++
+				if *goldenFilter != "" && strings.Contains(name, *goldenFilter) {
+					t.Logf("%s\n  template: %s\n  %s", key, c.Template, diff)
+				}
+				if baseline[key] {
+					t.Errorf("%s regressed: %s\n  template: %s\n  %s", key, c.Template, c.Template, diff)
+				}
+			}
+			perFile[name] = counts
+		}
+	}
+	names := make([]string, 0, len(perFile))
+	total := [2]int{}
+	for n, c := range perFile {
+		names = append(names, n)
+		total[0] += c[0]
+		total[1] += c[1]
+	}
+	sort.Strings(names)
+	for _, n := range names {
+		t.Logf("%-32s %4d/%4d", n, perFile[n][0], perFile[n][1])
+	}
+	t.Logf("%-32s %4d/%4d", "TOTAL", total[0], total[1])
+	if testing.Verbose() {
+		type kv struct {
+			k string
+			v int
+		}
+		var top []kv
+		for k, v := range reasons {
+			top = append(top, kv{k, v})
+		}
+		sort.Slice(top, func(i, j int) bool { return top[i].v > top[j].v })
+		for _, r := range top[:min(len(top), 40)] {
+			t.Logf("%4d  %s", r.v, r.k)
+		}
+	}
+	if *updateGolden {
+		sort.Strings(passing)
+		if err := os.WriteFile(baselineFile, []byte(strings.Join(passing, "\n")+"\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+func firstLine(s string) string {
+	s, _, _ = strings.Cut(s, "\n")
+	if len(s) > 110 {
+		s = s[:110]
+	}
+	return s
+}

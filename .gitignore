@@ -1,0 +1,8 @@
+scratch/
+
+/hago
+coverage.out
+coverage.html
+.venv/
+__pycache__/
+spikes/*/bin/

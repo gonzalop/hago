@@ -1,0 +1,1865 @@
+{
+ "meta": {
+  "pyyaml": "6.0.3",
+  "c_loader": true
+ },
+ "cases": {
+  "file": "configuration.yaml",
+  "line": 2,
+  "t": "map",
+  "items": [
+   [
+    {
+     "file": "configuration.yaml",
+     "line": 2,
+     "t": "str",
+     "v": "homeassistant"
+    },
+    {
+     "file": "configuration.yaml",
+     "line": 3,
+     "t": "map",
+     "items": [
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 3,
+        "t": "str",
+        "v": "name"
+       },
+       {
+        "file": "configuration.yaml",
+        "line": 3,
+        "t": "str",
+        "v": "Spike Home"
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 4,
+        "t": "str",
+        "v": "latitude"
+       },
+       {
+        "t": "float",
+        "v": "52.3731"
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 5,
+        "t": "str",
+        "v": "elevation"
+       },
+       {
+        "t": "int",
+        "v": "8"
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 6,
+        "t": "str",
+        "v": "packages"
+       },
+       {
+        "file": "configuration.yaml",
+        "line": 6,
+        "t": "map",
+        "items": [
+         [
+          {
+           "t": "str",
+           "v": "climate"
+          },
+          {
+           "file": "packages/climate.yaml",
+           "line": 1,
+           "t": "map",
+           "items": [
+            [
+             {
+              "file": "packages/climate.yaml",
+              "line": 1,
+              "t": "str",
+              "v": "climate"
+             },
+             {
+              "file": "packages/climate.yaml",
+              "line": 2,
+              "t": "map",
+              "items": [
+               [
+                {
+                 "file": "packages/climate.yaml",
+                 "line": 2,
+                 "t": "str",
+                 "v": "away_temp"
+                },
+                {
+                 "t": "float",
+                 "v": "16.5"
+                }
+               ],
+               [
+                {
+                 "file": "packages/climate.yaml",
+                 "line": 3,
+                 "t": "str",
+                 "v": "password"
+                },
+                {
+                 "file": "secrets.yaml",
+                 "line": 9,
+                 "t": "str",
+                 "v": "from root"
+                }
+               ]
+              ]
+             }
+            ]
+           ]
+          }
+         ],
+         [
+          {
+           "t": "str",
+           "v": "lights"
+          },
+          {
+           "file": "packages/lights.yaml",
+           "line": 1,
+           "t": "map",
+           "items": [
+            [
+             {
+              "file": "packages/lights.yaml",
+              "line": 1,
+              "t": "str",
+              "v": "light"
+             },
+             {
+              "file": "packages/lights.yaml",
+              "line": 2,
+              "t": "seq",
+              "items": [
+               {
+                "file": "packages/lights.yaml",
+                "line": 2,
+                "t": "map",
+                "items": [
+                 [
+                  {
+                   "file": "packages/lights.yaml",
+                   "line": 2,
+                   "t": "str",
+                   "v": "platform"
+                  },
+                  {
+                   "file": "packages/lights.yaml",
+                   "line": 2,
+                   "t": "str",
+                   "v": "group"
+                  }
+                 ],
+                 [
+                  {
+                   "file": "packages/lights.yaml",
+                   "line": 3,
+                   "t": "str",
+                   "v": "name"
+                  },
+                  {
+                   "file": "packages/lights.yaml",
+                   "line": 3,
+                   "t": "str",
+                   "v": "All"
+                  }
+                 ],
+                 [
+                  {
+                   "file": "packages/lights.yaml",
+                   "line": 4,
+                   "t": "str",
+                   "v": "entities"
+                  },
+                  {
+                   "file": "packages/lights.yaml",
+                   "line": 4,
+                   "t": "seq",
+                   "items": [
+                    {
+                     "file": "packages/lights.yaml",
+                     "line": 4,
+                     "t": "str",
+                     "v": "light.a"
+                    },
+                    {
+                     "file": "packages/lights.yaml",
+                     "line": 4,
+                     "t": "str",
+                     "v": "light.b"
+                    }
+                   ]
+                  }
+                 ]
+                ]
+               }
+              ]
+             }
+            ],
+            [
+             {
+              "file": "packages/lights.yaml",
+              "line": 5,
+              "t": "str",
+              "v": "input_boolean"
+             },
+             {
+              "file": "packages/lights.yaml",
+              "line": 6,
+              "t": "map",
+              "items": [
+               [
+                {
+                 "file": "packages/lights.yaml",
+                 "line": 6,
+                 "t": "str",
+                 "v": "guest_mode"
+                },
+                {
+                 "file": "packages/lights.yaml",
+                 "line": 7,
+                 "t": "map",
+                 "items": [
+                  [
+                   {
+                    "file": "packages/lights.yaml",
+                    "line": 7,
+                    "t": "str",
+                    "v": "initial"
+                   },
+                   {
+                    "t": "bool",
+                    "v": false
+                   }
+                  ]
+                 ]
+                }
+               ]
+              ]
+             }
+            ]
+           ]
+          }
+         ],
+         [
+          {
+           "t": "str",
+           "v": "deep"
+          },
+          {
+           "file": "packages/nested/deep.yaml",
+           "line": 1,
+           "t": "map",
+           "items": [
+            [
+             {
+              "file": "packages/nested/deep.yaml",
+              "line": 1,
+              "t": "str",
+              "v": "input_number"
+             },
+             {
+              "file": "packages/nested/deep.yaml",
+              "line": 2,
+              "t": "map",
+              "items": [
+               [
+                {
+                 "file": "packages/nested/deep.yaml",
+                 "line": 2,
+                 "t": "str",
+                 "v": "deep"
+                },
+                {
+                 "file": "packages/nested/deep.yaml",
+                 "line": 3,
+                 "t": "map",
+                 "items": [
+                  [
+                   {
+                    "file": "packages/nested/deep.yaml",
+                    "line": 3,
+                    "t": "str",
+                    "v": "min"
+                   },
+                   {
+                    "t": "int",
+                    "v": "0"
+                   }
+                  ],
+                  [
+                   {
+                    "file": "packages/nested/deep.yaml",
+                    "line": 4,
+                    "t": "str",
+                    "v": "max"
+                   },
+                   {
+                    "t": "int",
+                    "v": "16"
+                   }
+                  ]
+                 ]
+                }
+               ]
+              ]
+             }
+            ]
+           ]
+          }
+         ]
+        ]
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 7,
+        "t": "str",
+        "v": "customize"
+       },
+       {
+        "file": "configuration.yaml",
+        "line": 7,
+        "t": "map",
+        "items": [
+         [
+          {
+           "file": "customize.yaml",
+           "line": 1,
+           "t": "str",
+           "v": "light.kitchen"
+          },
+          {
+           "file": "customize.yaml",
+           "line": 2,
+           "t": "map",
+           "items": [
+            [
+             {
+              "file": "customize.yaml",
+              "line": 2,
+              "t": "str",
+              "v": "friendly_name"
+             },
+             {
+              "file": "customize.yaml",
+              "line": 2,
+              "t": "str",
+              "v": "Kitchen"
+             }
+            ],
+            [
+             {
+              "file": "customize.yaml",
+              "line": 3,
+              "t": "str",
+              "v": "hidden"
+             },
+             {
+              "t": "bool",
+              "v": false
+             }
+            ]
+           ]
+          }
+         ]
+        ]
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 8,
+        "t": "str",
+        "v": "allowlist_external_dirs"
+       },
+       {
+        "file": "configuration.yaml",
+        "line": 9,
+        "t": "seq",
+        "items": [
+         {
+          "t": "str",
+          "v": "/home/spike"
+         },
+         {
+          "t": "str",
+          "v": "/tmp/default dir"
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "file": "configuration.yaml",
+     "line": 12,
+     "t": "str",
+     "v": "http"
+    },
+    {
+     "file": "configuration.yaml",
+     "line": 13,
+     "t": "map",
+     "items": [
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 13,
+        "t": "str",
+        "v": "server_port"
+       },
+       {
+        "t": "int",
+        "v": "8123"
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 14,
+        "t": "str",
+        "v": "ssl_key"
+       },
+       {
+        "file": "secrets.yaml",
+        "line": 5,
+        "t": "str",
+        "v": "-----BEGIN KEY-----\nabc\n-----END KEY-----\n"
+       }
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "file": "configuration.yaml",
+     "line": 16,
+     "t": "str",
+     "v": "mqtt"
+    },
+    {
+     "file": "configuration.yaml",
+     "line": 17,
+     "t": "map",
+     "items": [
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 17,
+        "t": "str",
+        "v": "broker"
+       },
+       {
+        "file": "configuration.yaml",
+        "line": 17,
+        "t": "str",
+        "v": "192.168.1.10"
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 18,
+        "t": "str",
+        "v": "username"
+       },
+       {
+        "file": "secrets.yaml",
+        "line": 3,
+        "t": "str",
+        "v": "hago"
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 19,
+        "t": "str",
+        "v": "password"
+       },
+       {
+        "file": "secrets.yaml",
+        "line": 4,
+        "t": "str",
+        "v": "0123"
+       }
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "file": "configuration.yaml",
+     "line": 21,
+     "t": "str",
+     "v": "automation"
+    },
+    {
+     "file": "configuration.yaml",
+     "line": 21,
+     "t": "seq",
+     "items": [
+      {
+       "file": "automations.yaml",
+       "line": 1,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "automations.yaml",
+          "line": 1,
+          "t": "str",
+          "v": "id"
+         },
+         {
+          "file": "automations.yaml",
+          "line": 1,
+          "t": "str",
+          "v": "1700000000000"
+         }
+        ],
+        [
+         {
+          "file": "automations.yaml",
+          "line": 2,
+          "t": "str",
+          "v": "alias"
+         },
+         {
+          "file": "automations.yaml",
+          "line": 2,
+          "t": "str",
+          "v": "Morning lights"
+         }
+        ],
+        [
+         {
+          "file": "automations.yaml",
+          "line": 3,
+          "t": "str",
+          "v": "description"
+         },
+         {
+          "file": "automations.yaml",
+          "line": 3,
+          "t": "str",
+          "v": ""
+         }
+        ],
+        [
+         {
+          "file": "automations.yaml",
+          "line": 4,
+          "t": "str",
+          "v": "triggers"
+         },
+         {
+          "file": "automations.yaml",
+          "line": 5,
+          "t": "seq",
+          "items": [
+           {
+            "file": "automations.yaml",
+            "line": 5,
+            "t": "map",
+            "items": [
+             [
+              {
+               "file": "automations.yaml",
+               "line": 5,
+               "t": "str",
+               "v": "trigger"
+              },
+              {
+               "file": "automations.yaml",
+               "line": 5,
+               "t": "str",
+               "v": "time"
+              }
+             ],
+             [
+              {
+               "file": "automations.yaml",
+               "line": 6,
+               "t": "str",
+               "v": "at"
+              },
+              {
+               "file": "automations.yaml",
+               "line": 6,
+               "t": "str",
+               "v": "07:30:00"
+              }
+             ]
+            ]
+           },
+           {
+            "file": "automations.yaml",
+            "line": 7,
+            "t": "map",
+            "items": [
+             [
+              {
+               "file": "automations.yaml",
+               "line": 7,
+               "t": "str",
+               "v": "trigger"
+              },
+              {
+               "file": "automations.yaml",
+               "line": 7,
+               "t": "str",
+               "v": "sun"
+              }
+             ],
+             [
+              {
+               "file": "automations.yaml",
+               "line": 8,
+               "t": "str",
+               "v": "event"
+              },
+              {
+               "file": "automations.yaml",
+               "line": 8,
+               "t": "str",
+               "v": "sunrise"
+              }
+             ],
+             [
+              {
+               "file": "automations.yaml",
+               "line": 9,
+               "t": "str",
+               "v": "offset"
+              },
+              {
+               "file": "automations.yaml",
+               "line": 9,
+               "t": "str",
+               "v": "-0:30:00"
+              }
+             ]
+            ]
+           }
+          ]
+         }
+        ],
+        [
+         {
+          "file": "automations.yaml",
+          "line": 10,
+          "t": "str",
+          "v": "conditions"
+         },
+         {
+          "file": "automations.yaml",
+          "line": 10,
+          "t": "seq",
+          "items": []
+         }
+        ],
+        [
+         {
+          "file": "automations.yaml",
+          "line": 11,
+          "t": "str",
+          "v": "actions"
+         },
+         {
+          "file": "automations.yaml",
+          "line": 12,
+          "t": "seq",
+          "items": [
+           {
+            "file": "automations.yaml",
+            "line": 12,
+            "t": "map",
+            "items": [
+             [
+              {
+               "file": "automations.yaml",
+               "line": 12,
+               "t": "str",
+               "v": "action"
+              },
+              {
+               "file": "automations.yaml",
+               "line": 12,
+               "t": "str",
+               "v": "light.turn_on"
+              }
+             ],
+             [
+              {
+               "file": "automations.yaml",
+               "line": 13,
+               "t": "str",
+               "v": "target"
+              },
+              {
+               "file": "automations.yaml",
+               "line": 14,
+               "t": "map",
+               "items": [
+                [
+                 {
+                  "file": "automations.yaml",
+                  "line": 14,
+                  "t": "str",
+                  "v": "entity_id"
+                 },
+                 {
+                  "file": "automations.yaml",
+                  "line": 14,
+                  "t": "str",
+                  "v": "light.kitchen"
+                 }
+                ]
+               ]
+              }
+             ],
+             [
+              {
+               "file": "automations.yaml",
+               "line": 15,
+               "t": "str",
+               "v": "data"
+              },
+              {
+               "file": "automations.yaml",
+               "line": 16,
+               "t": "map",
+               "items": [
+                [
+                 {
+                  "file": "automations.yaml",
+                  "line": 16,
+                  "t": "str",
+                  "v": "brightness_pct"
+                 },
+                 {
+                  "t": "int",
+                  "v": "80"
+                 }
+                ],
+                [
+                 {
+                  "file": "automations.yaml",
+                  "line": 17,
+                  "t": "str",
+                  "v": "transition"
+                 },
+                 {
+                  "t": "float",
+                  "v": "2.5"
+                 }
+                ]
+               ]
+              }
+             ]
+            ]
+           }
+          ]
+         }
+        ],
+        [
+         {
+          "file": "automations.yaml",
+          "line": 18,
+          "t": "str",
+          "v": "mode"
+         },
+         {
+          "file": "automations.yaml",
+          "line": 18,
+          "t": "str",
+          "v": "single"
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "file": "configuration.yaml",
+     "line": 22,
+     "t": "str",
+     "v": "automation manual"
+    },
+    {
+     "file": "configuration.yaml",
+     "line": 22,
+     "t": "seq",
+     "items": [
+      {
+       "file": "sensors/one.yaml",
+       "line": 1,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "sensors/one.yaml",
+          "line": 1,
+          "t": "str",
+          "v": "alias"
+         },
+         {
+          "file": "sensors/one.yaml",
+          "line": 1,
+          "t": "str",
+          "v": "one"
+         }
+        ],
+        [
+         {
+          "file": "sensors/one.yaml",
+          "line": 2,
+          "t": "str",
+          "v": "trigger"
+         },
+         {
+          "file": "sensors/one.yaml",
+          "line": 2,
+          "t": "seq",
+          "items": []
+         }
+        ]
+       ]
+      },
+      {
+       "file": "sensors/two.yaml",
+       "line": 1,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "sensors/two.yaml",
+          "line": 1,
+          "t": "str",
+          "v": "alias"
+         },
+         {
+          "file": "sensors/two.yaml",
+          "line": 1,
+          "t": "str",
+          "v": "two"
+         }
+        ]
+       ]
+      },
+      {
+       "file": "sensors/two.yaml",
+       "line": 2,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "sensors/two.yaml",
+          "line": 2,
+          "t": "str",
+          "v": "alias"
+         },
+         {
+          "file": "sensors/two.yaml",
+          "line": 2,
+          "t": "str",
+          "v": "three"
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "file": "configuration.yaml",
+     "line": 23,
+     "t": "str",
+     "v": "script"
+    },
+    {
+     "file": "configuration.yaml",
+     "line": 23,
+     "t": "map",
+     "items": [
+      [
+       {
+        "file": "scripts/a.yaml",
+        "line": 1,
+        "t": "str",
+        "v": "hello"
+       },
+       {
+        "file": "scripts/a.yaml",
+        "line": 2,
+        "t": "map",
+        "items": [
+         [
+          {
+           "file": "scripts/a.yaml",
+           "line": 2,
+           "t": "str",
+           "v": "sequence"
+          },
+          {
+           "file": "scripts/a.yaml",
+           "line": 3,
+           "t": "seq",
+           "items": [
+            {
+             "file": "scripts/a.yaml",
+             "line": 3,
+             "t": "map",
+             "items": [
+              [
+               {
+                "file": "scripts/a.yaml",
+                "line": 3,
+                "t": "str",
+                "v": "delay"
+               },
+               {
+                "file": "scripts/a.yaml",
+                "line": 3,
+                "t": "str",
+                "v": "0:00:05"
+               }
+              ]
+             ]
+            }
+           ]
+          }
+         ]
+        ]
+       }
+      ],
+      [
+       {
+        "file": "scripts/b.yaml",
+        "line": 1,
+        "t": "str",
+        "v": "bye"
+       },
+       {
+        "file": "scripts/b.yaml",
+        "line": 2,
+        "t": "map",
+        "items": [
+         [
+          {
+           "file": "scripts/b.yaml",
+           "line": 2,
+           "t": "str",
+           "v": "sequence"
+          },
+          {
+           "file": "scripts/b.yaml",
+           "line": 2,
+           "t": "seq",
+           "items": []
+          }
+         ]
+        ]
+       }
+      ],
+      [
+       {
+        "file": "scripts/b.yaml",
+        "line": 3,
+        "t": "str",
+        "v": "hello_again"
+       },
+       {
+        "file": "scripts/b.yaml",
+        "line": 4,
+        "t": "map",
+        "items": [
+         [
+          {
+           "file": "scripts/b.yaml",
+           "line": 4,
+           "t": "str",
+           "v": "alias"
+          },
+          {
+           "file": "scripts/b.yaml",
+           "line": 4,
+           "t": "str",
+           "v": "Again"
+          }
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "file": "configuration.yaml",
+     "line": 24,
+     "t": "str",
+     "v": "group"
+    },
+    {
+     "t": "seq",
+     "items": [
+      {
+       "file": "groups/kitchen.yaml",
+       "line": 1,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "groups/kitchen.yaml",
+          "line": 1,
+          "t": "str",
+          "v": "name"
+         },
+         {
+          "file": "groups/kitchen.yaml",
+          "line": 1,
+          "t": "str",
+          "v": "Kitchen"
+         }
+        ],
+        [
+         {
+          "file": "groups/kitchen.yaml",
+          "line": 2,
+          "t": "str",
+          "v": "entities"
+         },
+         {
+          "file": "groups/kitchen.yaml",
+          "line": 3,
+          "t": "seq",
+          "items": [
+           {
+            "file": "groups/kitchen.yaml",
+            "line": 3,
+            "t": "str",
+            "v": "light.kitchen"
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "file": "groups/list.yaml",
+       "line": 1,
+       "t": "seq",
+       "items": [
+        {
+         "file": "groups/list.yaml",
+         "line": 1,
+         "t": "str",
+         "v": "a list entry"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "file": "configuration.yaml",
+     "line": 25,
+     "t": "str",
+     "v": "sub"
+    },
+    {
+     "file": "configuration.yaml",
+     "line": 25,
+     "t": "map",
+     "items": [
+      [
+       {
+        "file": "sub/inner.yaml",
+        "line": 1,
+        "t": "str",
+        "v": "local"
+       },
+       {
+        "file": "sub/secrets.yaml",
+        "line": 1,
+        "t": "str",
+        "v": "from sub"
+       }
+      ],
+      [
+       {
+        "file": "sub/inner.yaml",
+        "line": 2,
+        "t": "str",
+        "v": "parent"
+       },
+       {
+        "file": "secrets.yaml",
+        "line": 3,
+        "t": "str",
+        "v": "hago"
+       }
+      ],
+      [
+       {
+        "file": "sub/inner.yaml",
+        "line": 3,
+        "t": "str",
+        "v": "nested"
+       },
+       {
+        "file": "sub/inner.yaml",
+        "line": 3,
+        "t": "map",
+        "items": [
+         [
+          {
+           "file": "customize.yaml",
+           "line": 1,
+           "t": "str",
+           "v": "light.kitchen"
+          },
+          {
+           "file": "customize.yaml",
+           "line": 2,
+           "t": "map",
+           "items": [
+            [
+             {
+              "file": "customize.yaml",
+              "line": 2,
+              "t": "str",
+              "v": "friendly_name"
+             },
+             {
+              "file": "customize.yaml",
+              "line": 2,
+              "t": "str",
+              "v": "Kitchen"
+             }
+            ],
+            [
+             {
+              "file": "customize.yaml",
+              "line": 3,
+              "t": "str",
+              "v": "hidden"
+             },
+             {
+              "t": "bool",
+              "v": false
+             }
+            ]
+           ]
+          }
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "file": "configuration.yaml",
+     "line": 26,
+     "t": "str",
+     "v": "empty"
+    },
+    {
+     "file": "configuration.yaml",
+     "line": 26,
+     "t": "map",
+     "items": []
+    }
+   ],
+   [
+    {
+     "file": "configuration.yaml",
+     "line": 27,
+     "t": "str",
+     "v": "scalar_include"
+    },
+    {
+     "file": "configuration.yaml",
+     "line": 27,
+     "t": "str",
+     "v": "just a string"
+    }
+   ],
+   [
+    {
+     "file": "configuration.yaml",
+     "line": 29,
+     "t": "str",
+     "v": "defaults"
+    },
+    {
+     "file": "configuration.yaml",
+     "line": 29,
+     "t": "map",
+     "items": [
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 30,
+        "t": "str",
+        "v": "platform"
+       },
+       {
+        "file": "configuration.yaml",
+        "line": 30,
+        "t": "str",
+        "v": "template"
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 31,
+        "t": "str",
+        "v": "scan_interval"
+       },
+       {
+        "t": "int",
+        "v": "90"
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 32,
+        "t": "str",
+        "v": "enabled"
+       },
+       {
+        "t": "bool",
+        "v": true
+       }
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "file": "configuration.yaml",
+     "line": 34,
+     "t": "str",
+     "v": "override"
+    },
+    {
+     "file": "configuration.yaml",
+     "line": 34,
+     "t": "map",
+     "items": [
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 35,
+        "t": "str",
+        "v": "enabled"
+       },
+       {
+        "t": "bool",
+        "v": false
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 36,
+        "t": "str",
+        "v": "extra"
+       },
+       {
+        "t": "null"
+       }
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "file": "configuration.yaml",
+     "line": 38,
+     "t": "str",
+     "v": "sensor"
+    },
+    {
+     "file": "configuration.yaml",
+     "line": 39,
+     "t": "seq",
+     "items": [
+      {
+       "file": "configuration.yaml",
+       "line": 39,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "configuration.yaml",
+          "line": 30,
+          "t": "str",
+          "v": "platform"
+         },
+         {
+          "file": "configuration.yaml",
+          "line": 30,
+          "t": "str",
+          "v": "template"
+         }
+        ],
+        [
+         {
+          "file": "configuration.yaml",
+          "line": 31,
+          "t": "str",
+          "v": "scan_interval"
+         },
+         {
+          "t": "int",
+          "v": "90"
+         }
+        ],
+        [
+         {
+          "file": "configuration.yaml",
+          "line": 32,
+          "t": "str",
+          "v": "enabled"
+         },
+         {
+          "t": "bool",
+          "v": true
+         }
+        ],
+        [
+         {
+          "file": "configuration.yaml",
+          "line": 40,
+          "t": "str",
+          "v": "name"
+         },
+         {
+          "file": "configuration.yaml",
+          "line": 40,
+          "t": "str",
+          "v": "merged one"
+         }
+        ]
+       ]
+      },
+      {
+       "file": "configuration.yaml",
+       "line": 41,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "configuration.yaml",
+          "line": 30,
+          "t": "str",
+          "v": "platform"
+         },
+         {
+          "file": "configuration.yaml",
+          "line": 43,
+          "t": "str",
+          "v": "mqtt"
+         }
+        ],
+        [
+         {
+          "file": "configuration.yaml",
+          "line": 31,
+          "t": "str",
+          "v": "scan_interval"
+         },
+         {
+          "t": "int",
+          "v": "90"
+         }
+        ],
+        [
+         {
+          "file": "configuration.yaml",
+          "line": 32,
+          "t": "str",
+          "v": "enabled"
+         },
+         {
+          "t": "bool",
+          "v": false
+         }
+        ],
+        [
+         {
+          "file": "configuration.yaml",
+          "line": 36,
+          "t": "str",
+          "v": "extra"
+         },
+         {
+          "t": "null"
+         }
+        ],
+        [
+         {
+          "file": "configuration.yaml",
+          "line": 42,
+          "t": "str",
+          "v": "name"
+         },
+         {
+          "file": "configuration.yaml",
+          "line": 42,
+          "t": "str",
+          "v": "merged list"
+         }
+        ]
+       ]
+      },
+      {
+       "file": "configuration.yaml",
+       "line": 44,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "configuration.yaml",
+          "line": 44,
+          "t": "str",
+          "v": "name"
+         },
+         {
+          "file": "configuration.yaml",
+          "line": 44,
+          "t": "str",
+          "v": "no merge"
+         }
+        ],
+        [
+         {
+          "file": "configuration.yaml",
+          "line": 45,
+          "t": "str",
+          "v": "<<"
+         },
+         {
+          "file": "configuration.yaml",
+          "line": 45,
+          "t": "str",
+          "v": "quoted merge key is a plain string"
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "file": "configuration.yaml",
+     "line": 47,
+     "t": "str",
+     "v": "switch 2"
+    },
+    {
+     "file": "configuration.yaml",
+     "line": 48,
+     "t": "map",
+     "items": [
+      [
+       {
+        "t": "bool",
+        "v": true
+       },
+       {
+        "t": "int",
+        "v": "1"
+       }
+      ],
+      [
+       {
+        "t": "bool",
+        "v": false
+       },
+       {
+        "t": "int",
+        "v": "2"
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 50,
+        "t": "str",
+        "v": "y"
+       },
+       {
+        "file": "configuration.yaml",
+        "line": 50,
+        "t": "str",
+        "v": "plain y stays a string"
+       }
+      ],
+      [
+       {
+        "t": "int",
+        "v": "12"
+       },
+       {
+        "file": "configuration.yaml",
+        "line": 51,
+        "t": "str",
+        "v": "int key"
+       }
+      ],
+      [
+       {
+        "t": "float",
+        "v": "1.5"
+       },
+       {
+        "file": "configuration.yaml",
+        "line": 52,
+        "t": "str",
+        "v": "float key"
+       }
+      ],
+      [
+       {
+        "t": "null"
+       },
+       {
+        "file": "configuration.yaml",
+        "line": 53,
+        "t": "str",
+        "v": "null key"
+       }
+      ],
+      [
+       {
+        "t": "date",
+        "v": "2024-01-02"
+       },
+       {
+        "file": "configuration.yaml",
+        "line": 54,
+        "t": "str",
+        "v": "date key"
+       }
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "file": "configuration.yaml",
+     "line": 56,
+     "t": "str",
+     "v": "duplicate"
+    },
+    {
+     "file": "configuration.yaml",
+     "line": 57,
+     "t": "map",
+     "items": [
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 57,
+        "t": "str",
+        "v": "a"
+       },
+       {
+        "file": "configuration.yaml",
+        "line": 59,
+        "t": "str",
+        "v": "second"
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 58,
+        "t": "str",
+        "v": "b"
+       },
+       {
+        "t": "int",
+        "v": "2"
+       }
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "file": "configuration.yaml",
+     "line": 61,
+     "t": "str",
+     "v": "blueprint_like"
+    },
+    {
+     "file": "configuration.yaml",
+     "line": 62,
+     "t": "map",
+     "items": [
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 62,
+        "t": "str",
+        "v": "entity"
+       },
+       {
+        "t": "input",
+        "v": "target_entity"
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 63,
+        "t": "str",
+        "v": "flow"
+       },
+       {
+        "file": "configuration.yaml",
+        "line": 63,
+        "t": "map",
+        "items": [
+         [
+          {
+           "file": "configuration.yaml",
+           "line": 63,
+           "t": "str",
+           "v": "brightness"
+          },
+          {
+           "t": "input",
+           "v": "level"
+          }
+         ],
+         [
+          {
+           "file": "configuration.yaml",
+           "line": 63,
+           "t": "str",
+           "v": "list"
+          },
+          {
+           "file": "configuration.yaml",
+           "line": 63,
+           "t": "seq",
+           "items": [
+            {
+             "t": "int",
+             "v": "1"
+            },
+            {
+             "file": "configuration.yaml",
+             "line": 63,
+             "t": "str",
+             "v": "two"
+            },
+            {
+             "t": "bool",
+             "v": true
+            }
+           ]
+          }
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "file": "configuration.yaml",
+     "line": 65,
+     "t": "str",
+     "v": "text"
+    },
+    {
+     "file": "configuration.yaml",
+     "line": 66,
+     "t": "map",
+     "items": [
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 66,
+        "t": "str",
+        "v": "literal"
+       },
+       {
+        "file": "configuration.yaml",
+        "line": 66,
+        "t": "str",
+        "v": "line one\nline two\n"
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 69,
+        "t": "str",
+        "v": "folded"
+       },
+       {
+        "file": "configuration.yaml",
+        "line": 69,
+        "t": "str",
+        "v": "folded text"
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 72,
+        "t": "str",
+        "v": "quoted_bool"
+       },
+       {
+        "file": "configuration.yaml",
+        "line": 72,
+        "t": "str",
+        "v": "on"
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 73,
+        "t": "str",
+        "v": "single"
+       },
+       {
+        "file": "configuration.yaml",
+        "line": 73,
+        "t": "str",
+        "v": "it's"
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 74,
+        "t": "str",
+        "v": "template"
+       },
+       {
+        "file": "configuration.yaml",
+        "line": 74,
+        "t": "str",
+        "v": "{{ states('sensor.x') | float(0) > 1e3 }}"
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 75,
+        "t": "str",
+        "v": "empty"
+       },
+       {
+        "t": "null"
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 76,
+        "t": "str",
+        "v": "tagged_str"
+       },
+       {
+        "file": "configuration.yaml",
+        "line": 76,
+        "t": "str",
+        "v": "010"
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 77,
+        "t": "str",
+        "v": "tagged_int"
+       },
+       {
+        "t": "int",
+        "v": "12"
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 78,
+        "t": "str",
+        "v": "tagged_float"
+       },
+       {
+        "t": "float",
+        "v": "3.0"
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 79,
+        "t": "str",
+        "v": "binary"
+       },
+       {
+        "t": "bytes",
+        "v": "aGFnbw=="
+       }
+      ],
+      [
+       {
+        "file": "configuration.yaml",
+        "line": 80,
+        "t": "str",
+        "v": "when"
+       },
+       {
+        "t": "datetime",
+        "v": "2024-02-29T13:14:15.500000+02:00"
+       }
+      ]
+     ]
+    }
+   ]
+  ]
+ }
+}

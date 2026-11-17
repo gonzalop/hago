@@ -1,0 +1,735 @@
+{
+ "schema_version": 1,
+ "ha_version": "2026.12.0.dev0",
+ "source": "tests/helpers/template/test_states.py",
+ "fixtures": {
+  "f1": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  },
+  "f2": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "climate.test2",
+     "state": "cooling",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.test",
+     "state": "23",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.test2",
+     "state": "wow",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f3": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "sensor.test",
+     "state": "23",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f4": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "light.none",
+     "state": "none",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000D",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.sensor0",
+     "state": "on",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.sensor1",
+     "state": "on",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.sensor2",
+     "state": "on",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.sensor3",
+     "state": "on",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000004",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.sensor4",
+     "state": "on",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000005",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.sensor5",
+     "state": "on",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000006",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.sensor6",
+     "state": "on",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000007",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.sensor7",
+     "state": "on",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000008",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.sensor8",
+     "state": "on",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000009",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.sensor9",
+     "state": "on",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000A",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.unavailable",
+     "state": "unavailable",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000B",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.unknown",
+     "state": "unknown",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000C",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  }
+ },
+ "cases": [
+  {
+   "id": "test_invalid_entity_id#1",
+   "test": "test_invalid_entity_id",
+   "op": "render",
+   "template": "{{ states[\"big.fat...\"] }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TemplateError: Invalid entity ID 'big.fat...'",
+     "cause": {
+      "class": "TemplateError",
+      "module": "homeassistant.exceptions",
+      "message": "Invalid entity ID 'big.fat...'"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_invalid_entity_id#2",
+   "test": "test_invalid_entity_id",
+   "op": "render",
+   "template": "{{ states.test[\"big.fat...\"] }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TemplateError: Invalid entity ID 'test.big.fat...'",
+     "cause": {
+      "class": "TemplateError",
+      "module": "homeassistant.exceptions",
+      "message": "Invalid entity ID 'test.big.fat...'"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_invalid_entity_id#3",
+   "test": "test_invalid_entity_id",
+   "op": "render",
+   "template": "{{ states[\"invalid/domain\"] }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TemplateError: Invalid domain name 'invalid/domain'",
+     "cause": {
+      "class": "TemplateError",
+      "module": "homeassistant.exceptions",
+      "message": "Invalid domain name 'invalid/domain'"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_length_of_states#1",
+   "test": "test_length_of_states",
+   "op": "render",
+   "template": "{{ states | length }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 3,
+    "result_type": "int",
+    "rendered": "3"
+   }
+  },
+  {
+   "id": "test_length_of_states#2",
+   "test": "test_length_of_states",
+   "op": "render",
+   "template": "{{ states.sensor | length }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "outcome": {
+    "result": 2,
+    "result_type": "int",
+    "rendered": "2"
+   }
+  },
+  {
+   "id": "test_slice_states#1",
+   "test": "test_slice_states",
+   "op": "render",
+   "template": "{% for states in states | slice(1) -%}{% set state = states | first %}{{ state.entity_id }}{%- endfor %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "outcome": {
+    "result": "sensor.test",
+    "result_type": "str",
+    "rendered": "sensor.test"
+   }
+  },
+  {
+   "id": "test_state_attributes#1",
+   "test": "test_state_attributes",
+   "op": "render",
+   "template": "{{ states.sensor.test.last_changed }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "outcome": {
+    "result": "2026-06-15 12:34:56.789012+00:00",
+    "result_type": "str",
+    "rendered": "2026-06-15 12:34:56.789012+00:00"
+   }
+  },
+  {
+   "id": "test_state_attributes#2",
+   "test": "test_state_attributes",
+   "op": "render",
+   "template": "{{ states.sensor.test.object_id }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "outcome": {
+    "result": "test",
+    "result_type": "str",
+    "rendered": "test"
+   }
+  },
+  {
+   "id": "test_state_attributes#3",
+   "test": "test_state_attributes",
+   "op": "render",
+   "template": "{{ states.sensor.test.domain }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "outcome": {
+    "result": "sensor",
+    "result_type": "str",
+    "rendered": "sensor"
+   }
+  },
+  {
+   "id": "test_state_attributes#4",
+   "test": "test_state_attributes",
+   "op": "render",
+   "template": "{{ states.sensor.test.context.id }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "outcome": {
+    "result": "01KV5ME84N0000000000000001",
+    "result_type": "str",
+    "rendered": "01KV5ME84N0000000000000001"
+   }
+  },
+  {
+   "id": "test_state_attributes#5",
+   "test": "test_state_attributes",
+   "op": "render",
+   "template": "{{ states.sensor.test.state_with_unit }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "outcome": {
+    "result": 23,
+    "result_type": "int",
+    "rendered": "23"
+   }
+  },
+  {
+   "id": "test_state_attributes#6",
+   "test": "test_state_attributes",
+   "op": "render",
+   "template": "{{ states.sensor.test.invalid_prop }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template",
+     "message": "Template variable warning: 'homeassistant.helpers.template.states.TemplateState object' has no attribute 'invalid_prop' when rendering '{{ states.sensor.test.invalid_prop }}'"
+    }
+   ],
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_state_attributes#7",
+   "test": "test_state_attributes",
+   "op": "render",
+   "template": "{{ states.sensor.test.invalid_prop.xx }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "logs": [
+    {
+     "level": "ERROR",
+     "logger": "homeassistant.helpers.template",
+     "message": "Template variable error: 'homeassistant.helpers.template.states.TemplateState object' has no attribute 'invalid_prop' when rendering '{{ states.sensor.test.invalid_prop.xx }}'"
+    }
+   ],
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "UndefinedError: 'homeassistant.helpers.template.states.TemplateState object' has no attribute 'invalid_prop'",
+     "cause": {
+      "class": "UndefinedError",
+      "module": "jinja2.exceptions",
+      "message": "'homeassistant.helpers.template.states.TemplateState object' has no attribute 'invalid_prop'"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_unavailable_states#1",
+   "test": "test_unavailable_states",
+   "op": "render",
+   "template": "{{ states | selectattr('state', 'in', ['unavailable','unknown','none']) | sort(attribute='entity_id') | map(attribute='entity_id') | list | join(', ') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": "light.none, light.unavailable, light.unknown",
+    "result_type": "str",
+    "rendered": "light.none, light.unavailable, light.unknown"
+   }
+  },
+  {
+   "id": "test_unavailable_states#2",
+   "test": "test_unavailable_states",
+   "op": "render",
+   "template": "{{ states.light | selectattr('state', 'in', ['unavailable','unknown','none']) | sort(attribute='entity_id') | map(attribute='entity_id') | list | join(', ') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "outcome": {
+    "result": "light.none, light.unavailable, light.unknown",
+    "result_type": "str",
+    "rendered": "light.none, light.unavailable, light.unknown"
+   }
+  }
+ ]
+}

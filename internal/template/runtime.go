@@ -1,0 +1,386 @@
+package template
+
+import (
+	"fmt"
+	"math/big"
+	"strings"
+
+	"github.com/gonzalop/hago/internal/pyval"
+)
+
+// Undefined is Jinja's undefined value. Rendering, iterating or testing its
+// truth succeeds (and is reported through the environment's warning hook);
+// any other use raises UndefinedError.
+type Undefined struct {
+	// Hint is the message used when the undefined value is misused.
+	Hint string
+	// Name is the missing variable or attribute name.
+	Name string
+	// Obj is the object the attribute was looked up on, if any.
+	Obj      any
+	hasObj   bool
+	errKind  string // exception raised on misuse; UndefinedError when empty
+	cls      string // Python class name: Undefined, LoggingUndefined, StrictUndefined
+	warnHook func(string)
+	strict   bool
+}
+
+// Message returns the UndefinedError message Jinja produces.
+func (u *Undefined) Message() string {
+	switch {
+	case u.Hint != "":
+		return u.Hint
+	case !u.hasObj:
+		return fmt.Sprintf("'%s' is undefined", u.Name)
+	}
+	return fmt.Sprintf("%s has no attribute %s", pyval.Repr(objectTypeRepr(u.Obj)), pyval.Repr(u.Name))
+}
+
+func (u *Undefined) fail() error {
+	kind := u.errKind
+	if kind == "" {
+		kind = "UndefinedError"
+	}
+	return pyval.Errorf(kind, "%s", u.Message())
+}
+
+func (u *Undefined) warn() error {
+	if u.strict {
+		return u.fail()
+	}
+	if u.warnHook != nil {
+		u.warnHook(u.Message())
+	}
+	return nil
+}
+
+// PyType implements pyval.Typer.
+func (u *Undefined) PyType() string {
+	switch {
+	case u.strict:
+		return "StrictUndefined"
+	case u.cls != "":
+		return u.cls
+	}
+	return "Undefined"
+}
+
+// PyStr implements pyval.Stringer: str(undefined) is "".
+func (u *Undefined) PyStr() string { return "" }
+
+// PyRepr implements pyval.Reprer.
+func (u *Undefined) PyRepr() string { return "Undefined" }
+
+// PyEqual implements pyval.Equaler: undefined values only equal each other.
+func (u *Undefined) PyEqual(other any) (eq, ok bool) {
+	_, isUndef := other.(*Undefined)
+	return isUndef, true
+}
+
+// PyHash implements pyval.Hasher.
+func (u *Undefined) PyHash() (any, error) { return undefinedKey{}, nil }
+
+type undefinedKey struct{}
+
+// objectTypeRepr mirrors jinja2.utils.object_type_repr.
+func objectTypeRepr(v any) string {
+	switch v.(type) {
+	case nil:
+		return "None"
+	case *Undefined:
+		return "jinja2.runtime.Undefined object"
+	}
+	return pyval.TypeName(v) + " object"
+}
+
+// Namespace is the object created by namespace(); attributes can be assigned
+// with {% set ns.attr = ... %}.
+type Namespace struct {
+	attrs *pyval.Dict
+}
+
+// PyType implements pyval.Typer.
+func (n *Namespace) PyType() string { return "Namespace" }
+
+// PyGetAttr implements pyval.Attrer.
+func (n *Namespace) PyGetAttr(name string) (any, bool) { return n.attrs.GetStr(name) }
+
+// PyGetItem implements pyval.Itemer.
+func (n *Namespace) PyGetItem(key any) (any, error) {
+	if s, ok := key.(string); ok {
+		if v, ok := n.attrs.GetStr(s); ok {
+			return v, nil
+		}
+	}
+	return nil, pyval.Errorf("KeyError", "%s", pyval.Repr(key))
+}
+
+// PyRepr implements pyval.Reprer.
+func (n *Namespace) PyRepr() string {
+	var b strings.Builder
+	b.WriteString("<Namespace {")
+	for i, k := range n.attrs.Keys() {
+		if i > 0 {
+			b.WriteString(", ")
+		}
+		_, v := n.attrs.At(i)
+		b.WriteString(pyval.Repr(k) + ": " + pyval.Repr(v))
+	}
+	b.WriteString("}>")
+	return b.String()
+}
+
+// Range is Python's range object.
+type Range struct{ Start, Stop, Step int64 }
+
+// maxRange is jinja2.sandbox.MAX_RANGE.
+const maxRange = 100000
+
+// Len returns the number of elements.
+func (r Range) Len() int {
+	if r.Step > 0 && r.Start < r.Stop {
+		return int((r.Stop - r.Start + r.Step - 1) / r.Step)
+	}
+	if r.Step < 0 && r.Start > r.Stop {
+		return int((r.Start - r.Stop - r.Step - 1) / -r.Step)
+	}
+	return 0
+}
+
+// PyType implements pyval.Typer.
+func (r Range) PyType() string { return "range" }
+
+// PyLen implements pyval.Lener.
+func (r Range) PyLen() int { return r.Len() }
+
+// PyIter implements pyval.Iterable.
+func (r Range) PyIter(yield func(any) bool) error {
+	n := r.Len()
+	for i := range n {
+		if !yield(r.Start + int64(i)*r.Step) {
+			break
+		}
+	}
+	return nil
+}
+
+// PyContains implements pyval.Container.
+func (r Range) PyContains(item any) (bool, error) {
+	found := false
+	_ = r.PyIter(func(v any) bool {
+		found = pyval.Equal(v, item)
+		return !found
+	})
+	return found, nil
+}
+
+// PyGetItem implements pyval.Itemer.
+func (r Range) PyGetItem(key any) (any, error) {
+	items := make([]any, 0, r.Len())
+	_ = r.PyIter(func(v any) bool { items = append(items, v); return true })
+	return pyval.GetItem(pyval.Tuple(items), key)
+}
+
+// PyEqual implements pyval.Equaler.
+func (r Range) PyEqual(other any) (eq, ok bool) {
+	o, isRange := other.(Range)
+	if !isRange {
+		return false, true
+	}
+	n := r.Len()
+	if n != o.Len() {
+		return false, true
+	}
+	return n == 0 || (r.Start == o.Start && (n == 1 || r.Step == o.Step)), true
+}
+
+// PyRepr implements pyval.Reprer.
+func (r Range) PyRepr() string {
+	if r.Step == 1 {
+		return fmt.Sprintf("range(%d, %d)", r.Start, r.Stop)
+	}
+	return fmt.Sprintf("range(%d, %d, %d)", r.Start, r.Stop, r.Step)
+}
+
+// Generator is a one-shot iterator, as returned by filters such as map and
+// select. Iterating it a second time yields nothing, as in Python.
+type Generator struct {
+	Name  string
+	items []any
+	used  bool
+}
+
+func newGenerator(name string, items []any) *Generator {
+	return &Generator{Name: name, items: items}
+}
+
+// PyType implements pyval.Typer.
+func (g *Generator) PyType() string { return "generator" }
+
+// PyTruthy implements pyval.Truther: generators are always true.
+func (g *Generator) PyTruthy() bool { return true }
+
+// PyIter implements pyval.Iterable.
+func (g *Generator) PyIter(yield func(any) bool) error {
+	if g.used {
+		return nil
+	}
+	g.used = true
+	for i, item := range g.items {
+		if !yield(item) {
+			g.items = g.items[i+1:]
+			g.used = false
+			return nil
+		}
+	}
+	g.items = nil
+	return nil
+}
+
+// PyRepr implements pyval.Reprer. Python prints an address here; templates
+// that render a generator directly are already non-deterministic.
+func (g *Generator) PyRepr() string {
+	if strings.HasSuffix(g.Name, " object") {
+		return "<" + g.Name + ">"
+	}
+	return "<generator object " + g.Name + ">"
+}
+
+// loopContext is the "loop" variable inside for loops.
+type loopContext struct {
+	index0  int
+	length  int
+	items   []any
+	depth0  int
+	last    any
+	changed bool
+	recurse func(iter any) (string, error)
+}
+
+func (l *loopContext) PyType() string { return "LoopContext" }
+
+func (l *loopContext) PyRepr() string {
+	return fmt.Sprintf("<LoopContext %d/%d>", l.index0+1, l.length)
+}
+
+func (l *loopContext) PyGetAttr(name string) (any, bool) {
+	i, n := l.index0, l.length
+	switch name {
+	case "index0":
+		return int64(i), true
+	case "index":
+		return int64(i + 1), true
+	case "revindex0":
+		return int64(n - i - 1), true
+	case "revindex":
+		return int64(n - i), true
+	case "first":
+		return i == 0, true
+	case "last":
+		return i == n-1, true
+	case "length":
+		return int64(n), true
+	case "depth0":
+		return int64(l.depth0), true
+	case "depth":
+		return int64(l.depth0 + 1), true
+	case "previtem":
+		if i == 0 {
+			return &Undefined{Hint: "there is no previous item"}, true
+		}
+		return l.items[i-1], true
+	case "nextitem":
+		if i == n-1 {
+			return &Undefined{Hint: "there is no next item"}, true
+		}
+		return l.items[i+1], true
+	case "cycle":
+		return &pyval.Func{Name: "cycle", Fn: func(args []any, _ []pyval.Kwarg) (any, error) {
+			if len(args) == 0 {
+				return nil, pyval.TypeError("no items for cycling given")
+			}
+			return args[i%len(args)], nil
+		}}, true
+	case "changed":
+		return &pyval.Func{Name: "changed", Fn: func(args []any, _ []pyval.Kwarg) (any, error) {
+			v := pyval.Tuple(args)
+			if l.changed && pyval.Equal(v, l.last) {
+				return false, nil
+			}
+			l.last, l.changed = v, true
+			return true, nil
+		}}, true
+	}
+	return nil, false
+}
+
+func (l *loopContext) PyCall(args []any, _ []pyval.Kwarg) (any, error) {
+	if l.recurse == nil {
+		return nil, pyval.TypeError("The loop must have the 'recursive' marker to be called recursively.")
+	}
+	if len(args) != 1 {
+		return nil, pyval.TypeError("loop() takes exactly one argument")
+	}
+	return l.recurse(args[0])
+}
+
+// cycler implements the cycler() global.
+type cycler struct {
+	items []any
+	pos   int
+}
+
+func (c *cycler) PyType() string { return "Cycler" }
+
+func (c *cycler) PyGetAttr(name string) (any, bool) {
+	switch name {
+	case "current":
+		return c.items[c.pos], true
+	case "next":
+		return &pyval.Func{Name: "next", Fn: func([]any, []pyval.Kwarg) (any, error) {
+			v := c.items[c.pos]
+			c.pos = (c.pos + 1) % len(c.items)
+			return v, nil
+		}}, true
+	case "reset":
+		return &pyval.Func{Name: "reset", Fn: func([]any, []pyval.Kwarg) (any, error) {
+			c.pos = 0
+			return nil, nil
+		}}, true
+	}
+	return nil, false
+}
+
+// joiner implements the joiner() global.
+type joiner struct {
+	sep  string
+	used bool
+}
+
+func (j *joiner) PyType() string { return "Joiner" }
+
+func (j *joiner) PyCall([]any, []pyval.Kwarg) (any, error) {
+	if !j.used {
+		j.used = true
+		return "", nil
+	}
+	return j.sep, nil
+}
+
+// toInt64 converts a Python int argument to int64.
+func toInt64(v any) (int64, bool) {
+	switch v := v.(type) {
+	case bool:
+		if v {
+			return 1, true
+		}
+		return 0, true
+	case int64:
+		return v, true
+	case *big.Int:
+		if v.IsInt64() {
+			return v.Int64(), true
+		}
+	}
+	return 0, false
+}

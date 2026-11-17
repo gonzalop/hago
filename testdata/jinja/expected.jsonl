@@ -1,0 +1,157 @@
+{"line": 2, "out": "plain text", "t": "plain text"}
+{"line": 3, "out": "1|-3|2.0|1000.0|0.30000000000000004|2.5|2|-4|2|1024|0.5", "t": "{{ 1 }}|{{ -3 }}|{{ 2.0 }}|{{ 1e3 }}|{{ 0.1 + 0.2 }}|{{ 10 / 4 }}|{{ 10 // 4 }}|{{ -7 // 2 }}|{{ -7 % 3 }}|{{ 2 ** 10 }}|{{ 2 ** -1 }}"}
+{"err": "ZeroDivisionError", "line": 4, "msg": "division by zero", "t": "{{ 7 / 0 }}"}
+{"err": "ZeroDivisionError", "line": 5, "msg": "division by zero", "t": "{{ 7 // 0 }}"}
+{"line": 6, "out": "1267650600228229401496703205376|12345678901234567891|152415787532388367501905199875019052100", "t": "{{ 2 ** 100 }}|{{ big + 1 }}|{{ big * big }}"}
+{"line": 7, "out": "2.5|2|ababab|[1, 1, 1]|a1NoneTrue", "t": "{{ 1 + 1.5 }}|{{ True + 1 }}|{{ 3 * 'ab' }}|{{ [1] * 3 }}|{{ 'a' ~ 1 ~ none ~ True }}"}
+{"err": "TypeError", "line": 8, "msg": "can only concatenate str (not \"int\") to str", "t": "{{ 'a' + 1 }}"}
+{"line": 9, "out": "[1, 2, 3]|(1, 2, 3)|(1,)|()|{}|{'a': 1, 2: [None, True, 1.0]}", "t": "{{ [1, 2] + [3] }}|{{ (1, 2) + (3,) }}|{{ (1,) }}|{{ () }}|{{ {} }}|{{ {'a': 1, 2: [None, true, 1.0]} }}"}
+{"line": 10, "out": "it's|[\"it's\", 'say \"x\"', 'both \\'\"']|tab\there|['\\n', '\\x00', 'é', '☃']", "t": "{{ \"it's\" }}|{{ [\"it's\", 'say \"x\"', 'both \\'\"'] }}|{{ 'tab\\there' }}|{{ ['\\n', '\\x00', 'é', '☃'] }}"}
+{"line": 11, "out": "True|True|True|True|True|True", "t": "{{ n > 3 }}|{{ 1 < n <= 5 }}|{{ 1 == 1.0 }}|{{ 'a' < 'b' }}|{{ [1, 2] < [1, 3] }}|{{ (1, 'a') >= (1, 'a') }}"}
+{"err": "TypeError", "line": 12, "msg": "'<' not supported between instances of 'str' and 'int'", "t": "{{ 'a' < 1 }}"}
+{"err": "TypeError", "line": 13, "msg": "'<' not supported between instances of 'NoneType' and 'int'", "t": "{{ none < 1 }}"}
+{"line": 14, "out": "True|True|True|True|True", "t": "{{ 2 in l }}|{{ 'a' in d }}|{{ 'ell' in s }}|{{ 4 not in l }}|{{ 'x' in 'xyz' }}"}
+{"err": "TypeError", "line": 15, "msg": "'in <string>' requires string as left operand, not int", "t": "{{ 1 in 'abc' }}"}
+{"line": 16, "out": "Hello World|fallback|True|None|0", "t": "{{ n and s }}|{{ z or 'fallback' }}|{{ not z }}|{{ e or none }}|{{ z and 1 }}"}
+{"line": 17, "out": "yes|no|[]", "t": "{{ 'yes' if t else 'no' }}|{{ 'yes' if z else 'no' }}|[{{ 'yes' if z }}]"}
+{"line": 18, "out": "H|d|ell|dlroW olleH|[1, 2]|[3, 2]|é|☃|", "t": "{{ s[0] }}|{{ s[-1] }}|{{ s[1:4] }}|{{ s[::-1] }}|{{ l[1:] }}|{{ l[::2] }}|{{ u[1] }}|{{ u[-1] }}|{{ s[100:] }}"}
+{"line": 19, "out": "|after", "t": "{{ l[10] }}|after"}
+{"line": 20, "out": "1|2|||bob|30", "t": "{{ d.a }}|{{ d['b'] }}|{{ d.missing }}|{{ d['missing'] }}|{{ users[0].name }}|{{ users.0.age }}"}
+{"line": 21, "out": "|False|True|dflt|None|x", "t": "{{ missing }}|{{ missing is defined }}|{{ missing is undefined }}|{{ missing|default('dflt') }}|{{ none|default('x') }}|{{ ''|default('x', true) }}"}
+{"err": "UndefinedError", "line": 22, "msg": "'missing' is undefined", "t": "{{ missing.attr }}"}
+{"err": "UndefinedError", "line": 23, "msg": "'missing' is undefined", "t": "{{ missing + 1 }}"}
+{"line": 24, "out": "x|empty|n", "t": "{{ missing ~ 'x' }}|{% for x in missing %}{{ x }}{% else %}empty{% endfor %}|{% if missing %}y{% else %}n{% endif %}"}
+{"line": 25, "out": "True|True|0", "t": "{{ missing == missing }}|{{ missing != 1 }}|{{ missing|length }}"}
+{"err": "UndefinedError", "line": 26, "msg": "'missing' is undefined", "t": "{{ missing() }}"}
+{"line": 27, "out": "dict_keys(['b', 'a', 'c'])|dict_values([2, 1, None])|dict_items([('b', 2), ('a', 1), ('c', None)])|1|9|None", "t": "{{ d.keys() }}|{{ d.values() }}|{{ d.items() }}|{{ d.get('a') }}|{{ d.get('q', 9) }}|{{ d.get('q') }}"}
+{"err": "SecurityError", "line": 28, "msg": "access to attribute 'append' of 'list' object is unsafe.", "t": "{{ l.append(4) }}"}
+{"line": 29, "out": "hello world|HELLO WORLD|['Hello', 'World']|['Hell', ' W', 'rld']|HeLLo World|True|True|4|3|x|a|a,b|['a-b', 'c']|000ab|**x**|A B|It'S Ok|True|True|['line1', 'line2']", "t": "{{ s.lower() }}|{{ s.upper() }}|{{ s.split() }}|{{ s.split('o') }}|{{ s.replace('l', 'L', 2) }}|{{ s.startswith('He') }}|{{ s.endswith(('x', 'ld')) }}|{{ s.find('o') }}|{{ s.count('l') }}|{{ '  x '.strip() }}|{{ 'xxaxx'.strip('x') }}|{{ ','.join(['a', 'b']) }}|{{ 'a-b-c'.rsplit('-', 1) }}|{{ 'ab'.zfill(5) }}|{{ 'x'.center(5, '*') }}|{{ 'a b'.title() }}|{{ \"it's ok\".title() }}|{{ '12'.isdigit() }}|{{ 'ab'.isalpha() }}|{{ 'line1\\nline2'.splitlines() }}"}
+{"line": 30, "out": "bob is 30 years|03.14|1-2|ff 10 1.234568e+04 1.234e-05 'q'|a    |    b|+5 -5|Ab|%", "t": "{{ '%s is %d years' % ('bob', 30) }}|{{ '%05.2f' % 3.14159 }}|{{ '%(a)s-%(b)s' % {'a': 1, 'b': 2} }}|{{ '%x %o %e %g %r' % (255, 8, 12345.678, 0.00001234, 'q') }}|{{ '%-5s|%5s' % ('a', 'b') }}|{{ '%+d %+d' % (5, -5) }}|{{ '%c%c' % (65, 'b') }}|{{ '%%' % () }}"}
+{"err": "TypeError", "line": 31, "msg": "%d format: a real number is required, not str", "t": "{{ '%d' % 'x' }}"}
+{"line": 32, "out": "a and 2|  3.14|1,234,567|'q'|00000101|0xff|   mid   |1.234500e+03|0.000123|25.000000%", "t": "{{ '{} and {}'.format('a', 2) }}|{{ '{0:>6.2f}|{1:,}|{x!r}'.format(3.14159, 1234567, x='q') }}|{{ '{:08b}|{:#x}|{:^9}|{:e}|{:.3g}|{:%}'.format(5, 255, 'mid', 1234.5, 0.000123456, 0.25) }}"}
+{"line": 33, "out": "5|5|2.5|2|42|4|0|7|26|3|1000|0", "t": "{{ n|abs }}|{{ -5|abs }}|{{ -2.5|abs }}|{{ f|int }}|{{ '42'|int }}|{{ '4.7'|int }}|{{ 'x'|int }}|{{ 'x'|int(7) }}|{{ '0x1A'|int(0, 16) }}|{{ '0b11'|int(base=0) }}|{{ '1_000'|int }}|{{ 'nan'|int }}"}
+{"line": 34, "out": "3.5|0.0|1.5|3.0|2.0|10.5|inf|-inf|nan", "t": "{{ '3.5'|float }}|{{ 'x'|float }}|{{ 'x'|float(1.5) }}|{{ 3|float }}|{{ ' 2 '|float }}|{{ '1_0.5'|float }}|{{ 'inf'|float }}|{{ '-Infinity'|float }}|{{ 'nan'|float }}"}
+{"line": 35, "out": "2.0|4.0|2.67|1.1|7|3.0|2.0|1200.0|-0.0", "t": "{{ 2.5|round }}|{{ 3.5|round }}|{{ 2.675|round(2) }}|{{ 1.15|round(1) }}|{{ 7|round }}|{{ 2.1|round(0, 'ceil') }}|{{ 2.9|round(0, 'floor') }}|{{ 1234.5|round(-2) }}|{{ -0.4|round }}"}
+{"err": "FilterArgumentError", "line": 36, "msg": "method must be common, ceil or floor", "t": "{{ 1|round(1, 'x') }}"}
+{"line": 37, "out": "[1, 2, 3]|[3, 2, 1]|['A', 'a', 'b', 'c']|['A', 'a', 'b', 'c']|['Al', 'bob', 'cy']|bob,cy,Al", "t": "{{ l|sort }}|{{ l|sort(reverse=true) }}|{{ words|sort }}|{{ words|sort(case_sensitive=true) }}|{{ users|sort(attribute='age')|map(attribute='name')|list }}|{{ users|sort(attribute='grp,age')|map(attribute='name')|join(',') }}"}
+{"err": "TypeError", "line": 38, "msg": "'<' not supported between instances of 'str' and 'int'", "t": "{{ [1, 'a']|sort }}"}
+{"line": 39, "out": "1|3|A|c|{'name': 'cy', 'age': 35, 'grp': 'x', 'x': {'y': [7, 8]}}||6|90|0.30000000000000004|16", "t": "{{ l|min }}|{{ l|max }}|{{ words|min }}|{{ words|max(case_sensitive=true) }}|{{ users|max(attribute='age') }}|{{ e|max }}|{{ l|sum }}|{{ users|sum(attribute='age') }}|{{ [0.1, 0.2]|sum }}|{{ l|sum(start=10) }}"}
+{"line": 40, "out": "3|2||H|3|11|3", "t": "{{ l|first }}|{{ l|last }}|{{ e|first }}|{{ s|first }}|{{ l|length }}|{{ s|count }}|{{ d|length }}"}
+{"line": 41, "out": "312|3, 1, 2|bob, Al, cy|[3, 1, 2]|['H', 'e', 'l', 'l', 'o', ' ', 'W', 'o', 'r', 'l', 'd']|['b', 'a', 'c']|[1, 2]|[2, 1, 3]|dlroW olleH", "t": "{{ l|join }}|{{ l|join(', ') }}|{{ users|join(', ', attribute='name') }}|{{ l|list }}|{{ s|list }}|{{ d|list }}|{{ (1, 2)|list }}|{{ l|reverse|list }}|{{ s|reverse }}"}
+{"line": 42, "out": "<list_reverseiterator object at 0x7f90900c3430>", "t": "{{ l|reverse }}"}
+{"line": 43, "out": "['bob', 'Al', 'cy']|['-', '-', 8]|['B', 'A', 'C', 'A']|3|3+1+2", "t": "{{ users|map(attribute='name')|list }}|{{ users|map(attribute='x.y.1', default='-')|list }}|{{ words|map('upper')|list }}|{{ ['1', '2']|map('int')|sum }}|{{ l|map('string')|join('+') }}"}
+{"line": 44, "out": "[3, 1]|[2]|[3, 2]|['bob', 'cy']|['Al']|[1, 'a']|1", "t": "{{ l|select('odd')|list }}|{{ l|reject('odd')|list }}|{{ l|select('gt', 1)|list }}|{{ users|selectattr('grp', 'eq', 'x')|map(attribute='name')|list }}|{{ users|rejectattr('age', '>', 28)|map(attribute='name')|list }}|{{ [0, 1, '', 'a', none]|select|list }}|{{ users|selectattr('x', 'defined')|list|length }}"}
+{"err": "TemplateRuntimeError", "line": 45, "msg": "No test named 'nosuchtest'.", "t": "{{ l|select('nosuchtest')|list }}"}
+{"line": 46, "out": "['b', 'A', 'c']|['b', 'A', 'c', 'a']|[1, 2]|['bob', 'Al']", "t": "{{ words|unique|list }}|{{ words|unique(case_sensitive=true)|list }}|{{ [1, 1.0, true, 2]|unique|list }}|{{ users|unique(attribute='grp')|map(attribute='name')|list }}"}
+{"line": 47, "out": "[('x', [{'name': 'bob', 'age': 30, 'grp': 'x'}, {'name': 'cy', 'age': 35, 'grp': 'x', 'x': {'y': [7, 8]}}]), ('y', [{'name': 'Al', 'age': 25, 'grp': 'y'}])]|x=bob/cy;y=Al;|x:2 y:1 ", "t": "{{ users|groupby('grp') }}|{% for g, items in users|groupby('grp') %}{{ g }}={{ items|map(attribute='name')|join('/') }};{% endfor %}|{% for g in users|groupby('grp') %}{{ g.grouper }}:{{ g.list|length }} {% endfor %}"}
+{"line": 48, "out": "[('a', 1), ('b', 2), ('c', None)]|[('c', None), ('b', 2), ('a', 1)]|[('A', 2), ('a', 3), ('b', 1)]|[('y', 1), ('x', 2)]|[('b', 2), ('a', 1), ('c', None)]", "t": "{{ d|dictsort }}|{{ d|dictsort(reverse=true) }}|{{ {'b': 1, 'A': 2, 'a': 3}|dictsort }}|{{ {'x': 2, 'y': 1}|dictsort(by='value') }}|{{ d|items|list }}"}
+{"line": 49, "out": "[[3, 1], [2]]|[[3, 1], [2, 'X']]|[[1, 2, 3], [4, 5]]|[[1, 2], [3, 4], [5, 0]]", "t": "{{ l|batch(2)|list }}|{{ l|batch(2, 'X')|list }}|{{ [1, 2, 3, 4, 5]|slice(2)|list }}|{{ [1, 2, 3, 4, 5]|slice(3, 0)|list }}"}
+{"line": 50, "out": "hello world|HELLO WORLD|Hello world|It's A-Test (X)|x|y|Hell0 W0rld|  Hello World  |11|2", "t": "{{ s|lower }}|{{ s|upper }}|{{ 'hELLO wORLD'|capitalize }}|{{ \"it's a-test (x)\"|title }}|{{ ' x '|trim }}|{{ 'xxyxx'|trim('x') }}|{{ s|replace('o', '0') }}|{{ s|center(15) }}|{{ s|length }}|{{ s|wordcount }}"}
+{"line": 51, "out": "a\n    b\n\n    c|  a\n  b|a\n  \n  b|a\n> b", "t": "{{ 'a\\nb\\n\\nc'|indent }}|{{ 'a\\nb'|indent(2, true) }}|{{ 'a\\n\\nb'|indent(2, blank=true) }}|{{ 'a\\nb'|indent('> ') }}"}
+{"line": 52, "out": "The...|The quick...|The quick..|short", "t": "{{ 'The quick brown fox jumps'|truncate(12) }}|{{ 'The quick brown fox jumps'|truncate(12, true) }}|{{ 'The quick brown fox jumps'|truncate(12, false, '..', 0) }}|{{ 'short'|truncate(10) }}"}
+{"line": 53, "out": "The quick\nbrown fox\njumps over\nthe lazy\ndog|abcde\nfghij\nkl mn", "t": "{{ 'The quick brown fox jumps over the lazy dog'|wordwrap(10) }}|{{ 'abcdefghijkl mn'|wordwrap(5) }}"}
+{"line": 54, "out": "bold & x|&lt;a href=&#34;x&#34;&gt;&amp;&lt;/a&gt;|it&#39;s", "t": "{{ '<b>bold</b> &amp; <i>x</i>'|striptags }}|{{ '<a href=\"x\">&</a>'|e }}|{{ \"it's\"|escape }}"}
+{"line": 55, "out": "1.0 kB|1 Byte|999 Bytes|123.5 MB|2.0 KiB|1000000.0 YB", "t": "{{ 1000|filesizeformat }}|{{ 1|filesizeformat }}|{{ 999|filesizeformat }}|{{ 123456789|filesizeformat }}|{{ 2048|filesizeformat(true) }}|{{ 1e30|filesizeformat }}"}
+{"line": 56, "out": "{\"a\": 1, \"b\": 2, \"c\": null}|{\"age\": 30, \"grp\": \"x\", \"name\": \"bob\"}|[\"\\u003c\\u0026\\u003e\", \"\\u0027\", \"\\u00e9\", 1.0, null, true]|{\n  \"b\": [\n    1,\n    {\n      \"c\": 2\n    }\n  ]\n}", "t": "{{ d|tojson }}|{{ users[0]|tojson }}|{{ ['<&>', \"'\", 'é', 1.0, none, true]|tojson }}|{{ {'b': [1, {'c': 2}]}|tojson(2) }}"}
+{"line": 57, "out": "a%20b%26c/d|a=x+y&b=1|k=v", "t": "{{ 'a b&c/d'|urlencode }}|{{ {'a': 'x y', 'b': 1}|urlencode }}|{{ [('k', 'v')]|urlencode }}"}
+{"line": 58, "out": "Hello x|1-2|kw", "t": "{{ 'Hello %s'|format('x') }}|{{ '%s-%s'|format(1, 2) }}|{{ '%(a)s'|format(a='kw') }}"}
+{"line": 59, "out": " class=\"x\" data=\"a&#34;b\"||", "t": "{{ {'class': 'x', 'id': none, 'data': 'a\"b'}|xmlattr }}|{{ users[0]|attr('name') }}|{{ users[0]|attr('nope') }}"}
+{"line": 60, "out": "[0, 1, 2]|[1, 4, 7]|[5, 3, 1]|range(0, 3)|range(0, 0)|3|True", "t": "{{ range(3)|list }}|{{ range(1, 10, 3)|list }}|{{ range(5, 0, -2)|list }}|{{ range(3) }}|{{ range(0) }}|{{ range(3)|length }}|{{ 2 in range(3) }}"}
+{"err": "OverflowError", "line": 61, "msg": "Range too big. The sandbox blocks ranges larger than MAX_RANGE (100000).", "t": "{{ range(1000000)|list|length }}"}
+{"line": 62, "out": "{'a': 1, 'b': 2}|{'x': 1}|{'a': 1, 'b': 2}", "t": "{{ dict(a=1, b=2) }}|{{ dict([('x', 1)]) }}|{{ dict({'a': 1}, b=2) }}"}
+{"line": 63, "out": "6|[]", "t": "{% set ns = namespace(count=0, items=[]) %}{% for x in l %}{% set ns.count = ns.count + x %}{% endfor %}{{ ns.count }}|{{ ns.items }}"}
+{"line": 64, "out": "odd even odd even", "t": "{% set c = cycler('odd', 'even') %}{% for x in range(3) %}{{ c.next() }} {% endfor %}{{ c.current }}"}
+{"line": 65, "out": "3|1|2", "t": "{% set j = joiner('|') %}{% for x in l %}{{ j() }}{{ x }}{% endfor %}"}
+{"line": 66, "out": "1/0/3/2/True/False/3 2/1/2/1/False/False/3 3/2/1/0/False/True/3 ", "t": "{% for x in l %}{{ loop.index }}/{{ loop.index0 }}/{{ loop.revindex }}/{{ loop.revindex0 }}/{{ loop.first }}/{{ loop.last }}/{{ loop.length }} {% endfor %}"}
+{"line": 67, "out": "a^1 b32 a1$ ", "t": "{% for x in l %}{{ loop.cycle('a', 'b') }}{{ loop.previtem|default('^') }}{{ loop.nextitem|default('$') }} {% endfor %}"}
+{"line": 68, "out": "123", "t": "{% for x in [1, 1, 2, 2, 3] %}{% if loop.changed(x) %}{{ x }}{% endif %}{% endfor %}"}
+{"line": 69, "out": "3:1 2:2 ", "t": "{% for x in l if x > 1 %}{{ x }}:{{ loop.index }} {% endfor %}"}
+{"line": 70, "out": "3", "t": "{% for x in l %}{% if x == 1 %}{% continue %}{% endif %}{% if x == 2 %}{% break %}{% endif %}{{ x }}{% endfor %}"}
+{"line": 71, "out": "b=2;a=1;c=None;", "t": "{% for k, v in d.items() %}{{ k }}={{ v }};{% endfor %}"}
+{"line": 72, "out": "3 7 ", "t": "{% for a, b in [(1, 2), (3, 4)] %}{{ a + b }} {% endfor %}"}
+{"err": "ValueError", "line": 73, "msg": "too many values to unpack (expected 2, got 3)", "t": "{% for a, b in [(1, 2, 3)] %}{{ a }}{% endfor %}"}
+{"line": 74, "out": "no items", "t": "{% for x in e %}{{ x }}{% else %}no items{% endfor %}"}
+{"line": 75, "out": "1122|13|", "t": "{% for row in [[1, 2], [3]] %}{% for c in row %}{{ loop.index }}{{ c }}{% endfor %}|{% endfor %}"}
+{"line": 76, "out": "a@1(b@2)", "t": "{% for item in [{'n': 'a', 'c': [{'n': 'b', 'c': []}]}] recursive %}{{ item.n }}@{{ loop.depth }}{% if item.c %}({{ loop(item.c) }}){% endif %}{% endfor %}"}
+{"line": 77, "out": "1", "t": "{% set x = 1 %}{% for i in l %}{% set x = i %}{% endfor %}{{ x }}"}
+{"line": 78, "out": "12|(1, 2)", "t": "{% set a, b = 1, 2 %}{{ a }}{{ b }}|{% set t = (1, 2) %}{{ t }}"}
+{"line": 79, "out": "[inner 5]|SHOUT", "t": "{% set block %}inner {{ n }}{% endset %}[{{ block }}]|{% set up | upper %}shout{% endset %}{{ up }}"}
+{"line": 80, "out": "Hi, bob!|Yo, al!|Hi, cy!", "t": "{% macro greet(name, greeting='Hi') %}{{ greeting }}, {{ name }}!{% endmacro %}{{ greet('bob') }}|{{ greet('al', greeting='Yo') }}|{{ greet(name='cy') }}"}
+{"line": 81, "out": "1|(2, 3)|{'k': 4}", "t": "{% macro m(a) %}{{ a }}|{{ varargs }}|{{ kwargs }}{% endmacro %}{{ m(1, 2, 3, k=4) }}"}
+{"err": "TypeError", "line": 82, "msg": "macro 'm' takes not more than 1 argument(s)", "t": "{% macro m(a) %}{{ a }}{% endmacro %}{{ m(1, 2) }}"}
+{"line": 83, "out": "[1][]", "t": "{% macro m(a, b) %}[{{ a }}][{{ b }}]{% endmacro %}{{ m(1) }}"}
+{"line": 84, "out": "<inside 5>", "t": "{% macro wrap() %}<{{ caller() }}>{% endmacro %}{% call wrap() %}inside {{ n }}{% endcall %}"}
+{"line": 85, "out": "[6][2][4]", "t": "{% macro each(items) %}{% for i in items %}{{ caller(i) }}{% endfor %}{% endmacro %}{% call(x) each(l) %}[{{ x * 2 }}]{% endcall %}"}
+{"line": 86, "out": "SHOUT HELLO WORLD|BBNBNB", "t": "{% filter upper %}shout {{ s }}{% endfilter %}|{% filter replace('a', 'b')|upper %}banana{% endfilter %}"}
+{"line": 87, "out": "6gone", "t": "{% with a = 1, b = n %}{{ a + b }}{% endwith %}{{ a|default('gone') }}"}
+{"err": "SecurityError", "line": 88, "msg": "access to attribute 'update' of 'dict' object is unsafe.", "t": "{% do d.update({'x': 1}) %}"}
+{"line": 89, "out": "mid", "t": "{% if n > 10 %}big{% elif n > 3 %}mid{% else %}small{% endif %}"}
+{"line": 90, "out": "trimmed|", "t": "{%- if t -%}   trimmed   {%- endif -%}|"}
+{"line": 91, "out": "left|right|", "t": "  {{- 'left' }}|{{ 'right' -}}  |"}
+{"line": 92, "out": "ab", "t": "{# comment #}a{#- trimmed -#} b"}
+{"line": 93, "out": "{{ not rendered }}", "t": "{% raw %}{{ not rendered }}{% endraw %}"}
+{"line": 94, "out": "True|False|True|True|True|True|True|True|True|True|True|False|True|True|True|False|False|True|True|True|True|True|False|True|True|True|True|True|True", "t": "{{ n is odd }}|{{ n is even }}|{{ n is divisibleby 5 }}|{{ n is number }}|{{ f is float }}|{{ n is integer }}|{{ t is boolean }}|{{ s is string }}|{{ d is mapping }}|{{ l is sequence }}|{{ s is sequence }}|{{ n is sequence }}|{{ l is iterable }}|{{ none is none }}|{{ t is true }}|{{ 1 is true }}|{{ z is false }}|{{ n is eq 5 }}|{{ n is gt 3 }}|{{ n is ne 4 }}|{{ 2 is in l }}|{{ 'lower' is lower }}|{{ 'Up' is upper }}|{{ range is callable }}|{{ 'upper' is filter }}|{{ 'odd' is test }}|{{ n is not none }}|{{ n is sameas 5 }}|{{ none is sameas none }}"}
+{"err": "TemplateAssertionError", "line": 95, "msg": "No test named 'nosuch'.", "t": "{{ n is nosuch }}"}
+{"err": "TemplateSyntaxError", "line": 96, "msg": "unexpected 'end of print statement'", "t": "{{ 1 if }}"}
+{"err": "TemplateSyntaxError", "line": 97, "msg": "unexpected end of template, expected 'end of print statement'.", "t": "{{ unclosed"}
+{"err": "TemplateSyntaxError", "line": 98, "msg": "Expected an expression, got 'end of statement block'", "t": "{% if %}{% endif %}"}
+{"err": "TemplateSyntaxError", "line": 99, "msg": "Unexpected end of template. Jinja was looking for the following tags: 'endfor' or 'else'. The innermost block that needs to be closed is 'for'.", "t": "{% for x in l %}"}
+{"err": "TemplateSyntaxError", "line": 100, "msg": "Encountered unknown tag 'endfor'.", "t": "{% endfor %}"}
+{"err": "TemplateSyntaxError", "line": 101, "msg": "Encountered unknown tag 'endfor'. Jinja was looking for the following tags: 'elif' or 'else' or 'endif'. The innermost block that needs to be closed is 'if'.", "t": "{% if t %}{% endfor %}"}
+{"err": "TemplateAssertionError", "line": 102, "msg": "No filter named 'nosuchfilter'.", "t": "{{ x|nosuchfilter }}"}
+{"line": 103, "out": "||", "t": "{{ s.__class__ }}|{{ s._private }}|{{ l.__len__ }}"}
+{"line": 104, "out": "<function generate_lorem_ipsum at 0x7f908f5cce00>", "t": "{{ lipsum }}"}
+{"line": 105, "out": "hi x|42|", "t": "{% import 'macros.jinja' as mac %}{{ mac.hi('x') }}|{{ mac.answer }}|{{ mac._private }}"}
+{"line": 106, "out": "hi 42", "t": "{% from 'macros.jinja' import hi, answer as a %}{{ hi(a) }}"}
+{"line": 107, "out": "", "t": "{% from 'macros.jinja' import nothere %}{{ nothere }}"}
+{"line": 108, "out": "[X]||end", "t": "{% set x = 'X' %}{% include 'part.jinja' %}|{% include 'missing.jinja' ignore missing %}|end"}
+{"err": "TemplateNotFound", "line": 109, "msg": "missing.jinja", "t": "{% include 'missing.jinja' %}"}
+{"line": 110, "out": "[2, 3]|deep|bob|35", "t": "{{ [1, 2, 3][1:] }}|{{ {'a': {'b': {'c': 'deep'}}}.a.b.c }}|{{ (users|first).name }}|{{ users|map(attribute='age')|max }}"}
+{"line": 111, "out": "1.0|1e+16|1e-05|123456789.123|0.30000000000000004|0.3333333333333333|1.4142135623730951|14.285714285714286|-0.0|inf", "t": "{{ 1.0 }}|{{ 1e16 }}|{{ 1e-5 }}|{{ 123456789.123 }}|{{ 0.1 * 3 }}|{{ 1 / 3 }}|{{ 2.0 ** 0.5 }}|{{ 100.0 / 7 }}|{{ -0.0 }}|{{ 1e300 * 1e300 }}"}
+{"line": 112, "out": "3.0|0.5|2.0|-3.0|-2", "t": "{{ 10 % 3.5 }}|{{ -10 % 3.5 }}|{{ 5.0 // 2 }}|{{ -5.5 // 2 }}|{{ 7 % -3 }}"}
+{"line": 113, "out": "0.7999999999999999|3.3000000000000003|3.3000000000000003|434.99999999999994|1e+22|1.5e-07", "t": "{{ 0.1 + 0.7 }}|{{ 3 * 1.1 }}|{{ 1.1 + 2.2 }}|{{ 4.35 * 100 }}|{{ 1e22 }}|{{ 1.5e-7 }}"}
+{"err": "UndefinedError", "line": 115, "msg": "'x' is undefined", "t": "{{ x|int }}"}
+{"err": "UndefinedError", "line": 116, "msg": "'x' is undefined", "t": "{{ x|float }}"}
+{"err": "TypeError", "line": 117, "msg": "bad operand type for abs(): 'Undefined'", "t": "{{ x|abs }}"}
+{"err": "TypeError", "line": 118, "msg": "type Undefined doesn't define __round__ method", "t": "{{ x|round }}"}
+{"line": 119, "out": "", "t": "{{ x|string }}"}
+{"line": 120, "out": "0", "t": "{{ x|length }}"}
+{"line": 121, "out": "[]", "t": "{{ x|list }}"}
+{"line": 122, "out": "0", "t": "{{ x|sum }}"}
+{"line": 123, "out": "", "t": "{{ x|first }}"}
+{"line": 124, "out": "", "t": "{{ x|join }}"}
+{"line": 125, "out": "", "t": "{{ x|lower }}"}
+{"line": 126, "out": "[]", "t": "{{ x|sort }}"}
+{"line": 127, "out": "1", "t": "{{ x|default(1) }}"}
+{"err": "TypeError", "line": 128, "msg": "Object of type Undefined is not JSON serializable", "t": "{{ x|tojson }}"}
+{"line": 129, "out": "Undefined", "t": "{{ x|pprint }}"}
+{"line": 130, "out": "False", "t": "{{ x is number }}"}
+{"line": 131, "out": "[]", "t": "{{ x|unique|list }}"}
+{"line": 132, "out": "[]", "t": "{{ x|batch(2)|list }}"}
+{"err": "UndefinedError", "line": 133, "msg": "'x' is undefined", "t": "{{ x|dictsort }}"}
+{"line": 134, "out": "[]", "t": "{{ x|items|list }}"}
+{"line": 135, "out": "", "t": "{{ x|max }}"}
+{"line": 136, "out": "[]", "t": "{{ x|map(\"upper\")|list }}"}
+{"line": 137, "out": "[]", "t": "{{ x|select|list }}"}
+{"line": 138, "out": "                                                                                ", "t": "{{ x|center }}"}
+{"line": 139, "out": "", "t": "{{ x|replace(\"a\",\"b\") }}"}
+{"line": 140, "out": "", "t": "{{ x|truncate }}"}
+{"line": 141, "out": "0", "t": "{{ x|wordcount }}"}
+{"line": 142, "out": "", "t": "{{ x|urlencode }}"}
+{"line": 143, "out": "", "t": "{{ x|e }}"}
+{"err": "UndefinedError", "line": 144, "msg": "'x' is undefined", "t": "{{ x|attr(\"a\") }}"}
+{"line": 145, "out": "0", "t": "{{ x|count }}"}
+{"line": 146, "out": "[[], []]", "t": "{{ x|slice(2)|list }}"}
+{"line": 147, "out": "[]", "t": "{{ x|groupby(\"a\") }}"}
+{"err": "TypeError", "line": 148, "msg": "not all arguments converted during string formatting", "t": "{{ x|format(1) }}"}
+{"err": "UndefinedError", "line": 149, "msg": "'x' is undefined", "t": "{{ x|indent }}"}
+{"line": 150, "out": "", "t": "{{ x|trim }}"}
+{"line": 151, "out": "", "t": "{{ \"%s\"|format(x) }}"}
+{"line": 152, "out": "False", "t": "{{ x in [1] }}"}
+{"line": 153, "out": "False", "t": "{{ 1 in x }}"}
+{"err": "UndefinedError", "line": 154, "msg": "'x' is undefined", "t": "{{ x[0] }}"}
+{"err": "UndefinedError", "line": 155, "msg": "'x' is undefined", "t": "{{ -x }}"}
+{"line": 156, "out": "True", "t": "{{ not x }}"}
+{"line": 157, "out": "True", "t": "{{ x == x }}"}
+{"err": "UndefinedError", "line": 158, "msg": "'x' is undefined", "t": "{{ x < 1 }}"}
+{"err": "TemplateAssertionError", "line": 159, "msg": "No filter named 'bool'.", "t": "{{ x|bool }}"}

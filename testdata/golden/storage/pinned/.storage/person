@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "minor_version": 1,
+  "key": "person",
+  "data": {
+    "items": [
+      {
+        "id": "golden_owner",
+        "name": "Golden Owner",
+        "user_id": "0a52d22ca83c4dbfb8a535562fb184ce",
+        "device_trackers": []
+      }
+    ]
+  }
+}

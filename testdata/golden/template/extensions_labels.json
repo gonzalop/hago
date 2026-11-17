@@ -1,0 +1,3227 @@
+{
+ "schema_version": 1,
+ "ha_version": "2026.12.0.dev0",
+ "source": "tests/helpers/template/extensions/test_labels.py",
+ "fixtures": {
+  "f1": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  },
+  "f2": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {
+    "label": {
+     "labels": [
+      {
+       "color": null,
+       "description": null,
+       "icon": null,
+       "label_id": "label1",
+       "name": "label1",
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "modified_at": "2026-06-15T12:34:56.789012+00:00"
+      }
+     ]
+    }
+   }
+  },
+  "f3": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {
+    "label": {
+     "labels": [
+      {
+       "color": null,
+       "description": null,
+       "icon": null,
+       "label_id": "label1",
+       "name": "label1",
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "modified_at": "2026-06-15T12:34:56.789012+00:00"
+      },
+      {
+       "color": null,
+       "description": null,
+       "icon": null,
+       "label_id": "label2",
+       "name": "label2",
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "modified_at": "2026-06-15T12:34:56.789012+00:00"
+      }
+     ]
+    }
+   }
+  },
+  "f4": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {
+    "device": {
+     "devices": [
+      {
+       "area_id": null,
+       "config_entry_id": "01KV5ME84N0000000000000001",
+       "config_subentry_id": null,
+       "configuration_url": null,
+       "connections": [
+        [
+         "mac",
+         "12:34:56:ab:cd:ef"
+        ]
+       ],
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "disabled_by": null,
+       "entry_type": null,
+       "hw_version": null,
+       "id": "e3e70682c2094cac629f6fbed82c07cd",
+       "identifiers": [],
+       "labels": [],
+       "composite_device_id": null,
+       "composite_primary_config_entry": null,
+       "split_at": null,
+       "manufacturer": null,
+       "model": null,
+       "model_id": null,
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name_by_user": null,
+       "name": "Mock Title",
+       "has_composite_identifiers": false,
+       "primary_config_entry": "01KV5ME84N0000000000000001",
+       "serial_number": null,
+       "sw_version": null,
+       "via_device_id": null
+      }
+     ],
+     "child_devices": [],
+     "deleted_devices": []
+    },
+    "entity": {
+     "entities": [
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": "01KV5ME84N0000000000000001",
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": "e3e70682c2094cac629f6fbed82c07cd",
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "light.mock_title",
+       "hidden_by": null,
+       "icon": null,
+       "id": "f728b4fa42485e3a0a5d2f346baa9455",
+       "has_entity_name": false,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": null,
+       "platform": "hue",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "5678",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      }
+     ],
+     "deleted_entities": [],
+     "settings": {
+      "entity_id_parts": null
+     }
+    },
+    "label": {
+     "labels": [
+      {
+       "color": null,
+       "description": null,
+       "icon": null,
+       "label_id": "label1",
+       "name": "label1",
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "modified_at": "2026-06-15T12:34:56.789012+00:00"
+      },
+      {
+       "color": null,
+       "description": null,
+       "icon": null,
+       "label_id": "label2",
+       "name": "label2",
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "modified_at": "2026-06-15T12:34:56.789012+00:00"
+      }
+     ]
+    },
+    "config_entries": [
+     {
+      "created_at": "2026-06-15T12:34:56.789012+00:00",
+      "data": {},
+      "discovery_keys": {},
+      "disabled_by": null,
+      "domain": "light",
+      "entry_id": "01KV5ME84N0000000000000001",
+      "minor_version": 1,
+      "modified_at": "2026-06-15T12:34:56.789012+00:00",
+      "options": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "source": "user",
+      "subentries": [],
+      "title": "Mock Title",
+      "unique_id": null,
+      "version": 1
+     }
+    ]
+   }
+  },
+  "f5": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {
+    "device": {
+     "devices": [
+      {
+       "area_id": null,
+       "config_entry_id": "01KV5ME84N0000000000000001",
+       "config_subentry_id": null,
+       "configuration_url": null,
+       "connections": [
+        [
+         "mac",
+         "12:34:56:ab:cd:ef"
+        ]
+       ],
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "disabled_by": null,
+       "entry_type": null,
+       "hw_version": null,
+       "id": "e3e70682c2094cac629f6fbed82c07cd",
+       "identifiers": [],
+       "labels": [
+        "label1"
+       ],
+       "composite_device_id": null,
+       "composite_primary_config_entry": null,
+       "split_at": null,
+       "manufacturer": null,
+       "model": null,
+       "model_id": null,
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name_by_user": null,
+       "name": "Mock Title",
+       "has_composite_identifiers": false,
+       "primary_config_entry": "01KV5ME84N0000000000000001",
+       "serial_number": null,
+       "sw_version": null,
+       "via_device_id": null
+      }
+     ],
+     "child_devices": [],
+     "deleted_devices": []
+    },
+    "entity": {
+     "entities": [
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": "01KV5ME84N0000000000000001",
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": "e3e70682c2094cac629f6fbed82c07cd",
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "light.mock_title",
+       "hidden_by": null,
+       "icon": null,
+       "id": "f728b4fa42485e3a0a5d2f346baa9455",
+       "has_entity_name": false,
+       "labels": [
+        "label2"
+       ],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": null,
+       "platform": "hue",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "5678",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      }
+     ],
+     "deleted_entities": [],
+     "settings": {
+      "entity_id_parts": null
+     }
+    },
+    "label": {
+     "labels": [
+      {
+       "color": null,
+       "description": null,
+       "icon": null,
+       "label_id": "label1",
+       "name": "label1",
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "modified_at": "2026-06-15T12:34:56.789012+00:00"
+      },
+      {
+       "color": null,
+       "description": null,
+       "icon": null,
+       "label_id": "label2",
+       "name": "label2",
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "modified_at": "2026-06-15T12:34:56.789012+00:00"
+      }
+     ]
+    },
+    "config_entries": [
+     {
+      "created_at": "2026-06-15T12:34:56.789012+00:00",
+      "data": {},
+      "discovery_keys": {},
+      "disabled_by": null,
+      "domain": "light",
+      "entry_id": "01KV5ME84N0000000000000001",
+      "minor_version": 1,
+      "modified_at": "2026-06-15T12:34:56.789012+00:00",
+      "options": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "source": "user",
+      "subentries": [],
+      "title": "Mock Title",
+      "unique_id": null,
+      "version": 1
+     }
+    ]
+   }
+  },
+  "f6": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {
+    "area": {
+     "areas": [
+      {
+       "aliases": [],
+       "floor_id": null,
+       "humidity_entity_id": null,
+       "icon": null,
+       "id": "living_room",
+       "labels": [],
+       "name": "living room",
+       "picture": null,
+       "temperature_entity_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "modified_at": "2026-06-15T12:34:56.789012+00:00"
+      }
+     ]
+    },
+    "device": {
+     "devices": [
+      {
+       "area_id": null,
+       "config_entry_id": "01KV5ME84N0000000000000001",
+       "config_subentry_id": null,
+       "configuration_url": null,
+       "connections": [
+        [
+         "mac",
+         "12:34:56:ab:cd:ef"
+        ]
+       ],
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "disabled_by": null,
+       "entry_type": null,
+       "hw_version": null,
+       "id": "e3e70682c2094cac629f6fbed82c07cd",
+       "identifiers": [],
+       "labels": [
+        "label1"
+       ],
+       "composite_device_id": null,
+       "composite_primary_config_entry": null,
+       "split_at": null,
+       "manufacturer": null,
+       "model": null,
+       "model_id": null,
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name_by_user": null,
+       "name": "Mock Title",
+       "has_composite_identifiers": false,
+       "primary_config_entry": "01KV5ME84N0000000000000001",
+       "serial_number": null,
+       "sw_version": null,
+       "via_device_id": null
+      }
+     ],
+     "child_devices": [],
+     "deleted_devices": []
+    },
+    "entity": {
+     "entities": [
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": "01KV5ME84N0000000000000001",
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": "e3e70682c2094cac629f6fbed82c07cd",
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "light.mock_title",
+       "hidden_by": null,
+       "icon": null,
+       "id": "f728b4fa42485e3a0a5d2f346baa9455",
+       "has_entity_name": false,
+       "labels": [
+        "label2"
+       ],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": null,
+       "platform": "hue",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "5678",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      }
+     ],
+     "deleted_entities": [],
+     "settings": {
+      "entity_id_parts": null
+     }
+    },
+    "label": {
+     "labels": [
+      {
+       "color": null,
+       "description": null,
+       "icon": null,
+       "label_id": "label1",
+       "name": "label1",
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "modified_at": "2026-06-15T12:34:56.789012+00:00"
+      },
+      {
+       "color": null,
+       "description": null,
+       "icon": null,
+       "label_id": "label2",
+       "name": "label2",
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "modified_at": "2026-06-15T12:34:56.789012+00:00"
+      }
+     ]
+    },
+    "config_entries": [
+     {
+      "created_at": "2026-06-15T12:34:56.789012+00:00",
+      "data": {},
+      "discovery_keys": {},
+      "disabled_by": null,
+      "domain": "light",
+      "entry_id": "01KV5ME84N0000000000000001",
+      "minor_version": 1,
+      "modified_at": "2026-06-15T12:34:56.789012+00:00",
+      "options": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "source": "user",
+      "subentries": [],
+      "title": "Mock Title",
+      "unique_id": null,
+      "version": 1
+     }
+    ]
+   }
+  },
+  "f7": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {
+    "area": {
+     "areas": [
+      {
+       "aliases": [],
+       "floor_id": null,
+       "humidity_entity_id": null,
+       "icon": null,
+       "id": "living_room",
+       "labels": [
+        "label1",
+        "label2"
+       ],
+       "name": "living room",
+       "picture": null,
+       "temperature_entity_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "modified_at": "2026-06-15T12:34:56.789012+00:00"
+      }
+     ]
+    },
+    "device": {
+     "devices": [
+      {
+       "area_id": null,
+       "config_entry_id": "01KV5ME84N0000000000000001",
+       "config_subentry_id": null,
+       "configuration_url": null,
+       "connections": [
+        [
+         "mac",
+         "12:34:56:ab:cd:ef"
+        ]
+       ],
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "disabled_by": null,
+       "entry_type": null,
+       "hw_version": null,
+       "id": "e3e70682c2094cac629f6fbed82c07cd",
+       "identifiers": [],
+       "labels": [
+        "label1"
+       ],
+       "composite_device_id": null,
+       "composite_primary_config_entry": null,
+       "split_at": null,
+       "manufacturer": null,
+       "model": null,
+       "model_id": null,
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name_by_user": null,
+       "name": "Mock Title",
+       "has_composite_identifiers": false,
+       "primary_config_entry": "01KV5ME84N0000000000000001",
+       "serial_number": null,
+       "sw_version": null,
+       "via_device_id": null
+      }
+     ],
+     "child_devices": [],
+     "deleted_devices": []
+    },
+    "entity": {
+     "entities": [
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": "01KV5ME84N0000000000000001",
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": "e3e70682c2094cac629f6fbed82c07cd",
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "light.mock_title",
+       "hidden_by": null,
+       "icon": null,
+       "id": "f728b4fa42485e3a0a5d2f346baa9455",
+       "has_entity_name": false,
+       "labels": [
+        "label2"
+       ],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": null,
+       "platform": "hue",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "5678",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      }
+     ],
+     "deleted_entities": [],
+     "settings": {
+      "entity_id_parts": null
+     }
+    },
+    "label": {
+     "labels": [
+      {
+       "color": null,
+       "description": null,
+       "icon": null,
+       "label_id": "label1",
+       "name": "label1",
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "modified_at": "2026-06-15T12:34:56.789012+00:00"
+      },
+      {
+       "color": null,
+       "description": null,
+       "icon": null,
+       "label_id": "label2",
+       "name": "label2",
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "modified_at": "2026-06-15T12:34:56.789012+00:00"
+      }
+     ]
+    },
+    "config_entries": [
+     {
+      "created_at": "2026-06-15T12:34:56.789012+00:00",
+      "data": {},
+      "discovery_keys": {},
+      "disabled_by": null,
+      "domain": "light",
+      "entry_id": "01KV5ME84N0000000000000001",
+      "minor_version": 1,
+      "modified_at": "2026-06-15T12:34:56.789012+00:00",
+      "options": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "source": "user",
+      "subentries": [],
+      "title": "Mock Title",
+      "unique_id": null,
+      "version": 1
+     }
+    ]
+   }
+  },
+  "f8": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {
+    "label": {
+     "labels": [
+      {
+       "color": null,
+       "description": null,
+       "icon": null,
+       "label_id": "existing_label",
+       "name": "existing label",
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "modified_at": "2026-06-15T12:34:56.789012+00:00"
+      }
+     ]
+    }
+   }
+  },
+  "f9": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {
+    "label": {
+     "labels": [
+      {
+       "color": null,
+       "description": null,
+       "icon": null,
+       "label_id": "choo_choo",
+       "name": "choo choo",
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "modified_at": "2026-06-15T12:34:56.789012+00:00"
+      }
+     ]
+    }
+   }
+  },
+  "f10": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {
+    "label": {
+     "labels": [
+      {
+       "color": null,
+       "description": "chugga chugga",
+       "icon": null,
+       "label_id": "choo_choo",
+       "name": "choo choo",
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "modified_at": "2026-06-15T12:34:56.789012+00:00"
+      }
+     ]
+    }
+   }
+  },
+  "f11": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {
+    "entity": {
+     "entities": [
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": "01KV5ME84N0000000000000001",
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": null,
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "light.hue_5678",
+       "hidden_by": null,
+       "icon": null,
+       "id": "e3e70682c2094cac629f6fbed82c07cd",
+       "has_entity_name": false,
+       "labels": [
+        "romantic_lights"
+       ],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": null,
+       "platform": "hue",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "5678",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      }
+     ],
+     "deleted_entities": [],
+     "settings": {
+      "entity_id_parts": null
+     }
+    },
+    "label": {
+     "labels": [
+      {
+       "color": null,
+       "description": null,
+       "icon": null,
+       "label_id": "romantic_lights",
+       "name": "Romantic Lights",
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "modified_at": "2026-06-15T12:34:56.789012+00:00"
+      }
+     ]
+    },
+    "config_entries": [
+     {
+      "created_at": "2026-06-15T12:34:56.789012+00:00",
+      "data": {},
+      "discovery_keys": {},
+      "disabled_by": null,
+      "domain": "light",
+      "entry_id": "01KV5ME84N0000000000000001",
+      "minor_version": 1,
+      "modified_at": "2026-06-15T12:34:56.789012+00:00",
+      "options": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "source": "user",
+      "subentries": [],
+      "title": "Mock Title",
+      "unique_id": null,
+      "version": 1
+     }
+    ]
+   }
+  },
+  "f12": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {
+    "device": {
+     "devices": [
+      {
+       "area_id": null,
+       "config_entry_id": "01KV5ME84N0000000000000001",
+       "config_subentry_id": null,
+       "configuration_url": null,
+       "connections": [
+        [
+         "mac",
+         "12:34:56:ab:cd:ef"
+        ]
+       ],
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "disabled_by": null,
+       "entry_type": null,
+       "hw_version": null,
+       "id": "e3e70682c2094cac629f6fbed82c07cd",
+       "identifiers": [],
+       "labels": [
+        "romantic_lights"
+       ],
+       "composite_device_id": null,
+       "composite_primary_config_entry": null,
+       "split_at": null,
+       "manufacturer": null,
+       "model": null,
+       "model_id": null,
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name_by_user": null,
+       "name": "Mock Title",
+       "has_composite_identifiers": false,
+       "primary_config_entry": "01KV5ME84N0000000000000001",
+       "serial_number": null,
+       "sw_version": null,
+       "via_device_id": null
+      }
+     ],
+     "child_devices": [],
+     "deleted_devices": []
+    },
+    "label": {
+     "labels": [
+      {
+       "color": null,
+       "description": null,
+       "icon": null,
+       "label_id": "romantic_lights",
+       "name": "Romantic Lights",
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "modified_at": "2026-06-15T12:34:56.789012+00:00"
+      }
+     ]
+    },
+    "config_entries": [
+     {
+      "created_at": "2026-06-15T12:34:56.789012+00:00",
+      "data": {},
+      "discovery_keys": {},
+      "disabled_by": null,
+      "domain": "light",
+      "entry_id": "01KV5ME84N0000000000000001",
+      "minor_version": 1,
+      "modified_at": "2026-06-15T12:34:56.789012+00:00",
+      "options": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "source": "user",
+      "subentries": [],
+      "title": "Mock Title",
+      "unique_id": null,
+      "version": 1
+     }
+    ]
+   }
+  },
+  "f13": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {
+    "area": {
+     "areas": [
+      {
+       "aliases": [],
+       "floor_id": null,
+       "humidity_entity_id": null,
+       "icon": null,
+       "id": "master_bedroom",
+       "labels": [
+        "upstairs"
+       ],
+       "name": "Master Bedroom",
+       "picture": null,
+       "temperature_entity_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "modified_at": "2026-06-15T12:34:56.789012+00:00"
+      }
+     ]
+    },
+    "label": {
+     "labels": [
+      {
+       "color": null,
+       "description": null,
+       "icon": null,
+       "label_id": "upstairs",
+       "name": "Upstairs",
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "modified_at": "2026-06-15T12:34:56.789012+00:00"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "cases": [
+  {
+   "id": "test_labels#1",
+   "test": "test_labels",
+   "op": "render_to_info",
+   "template": "{{ labels() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_labels#2",
+   "test": "test_labels",
+   "op": "render_to_info",
+   "template": "{{ labels() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [
+     "label1"
+    ],
+    "result_type": "list",
+    "rendered": "['label1']"
+   }
+  },
+  {
+   "id": "test_labels#3",
+   "test": "test_labels",
+   "op": "render_to_info",
+   "template": "{{ labels() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [
+     "label1",
+     "label2"
+    ],
+    "result_type": "list",
+    "rendered": "['label1', 'label2']"
+   }
+  },
+  {
+   "id": "test_labels#4",
+   "test": "test_labels",
+   "op": "render_to_info",
+   "template": "{{ labels('sensor.fake') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_labels#5",
+   "test": "test_labels",
+   "op": "render_to_info",
+   "template": "{{ 'sensor.fake' | labels }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_labels#6",
+   "test": "test_labels",
+   "op": "render_to_info",
+   "template": "{{ labels('123abc') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_labels#7",
+   "test": "test_labels",
+   "op": "render_to_info",
+   "template": "{{ '123abc' | labels }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_labels#8",
+   "test": "test_labels",
+   "op": "render_to_info",
+   "template": "{{ labels('light.mock_title') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_labels#9",
+   "test": "test_labels",
+   "op": "render_to_info",
+   "template": "{{ 'light.mock_title' | labels }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_labels#10",
+   "test": "test_labels",
+   "op": "render_to_info",
+   "template": "{{ labels('e3e70682c2094cac629f6fbed82c07cd') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_labels#11",
+   "test": "test_labels",
+   "op": "render_to_info",
+   "template": "{{ 'e3e70682c2094cac629f6fbed82c07cd' | labels }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_labels#12",
+   "test": "test_labels",
+   "op": "render_to_info",
+   "template": "{{ 'light.mock_title' | labels }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f5",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [
+     "label2"
+    ],
+    "result_type": "list",
+    "rendered": "['label2']"
+   }
+  },
+  {
+   "id": "test_labels#13",
+   "test": "test_labels",
+   "op": "render_to_info",
+   "template": "{{ labels('light.mock_title') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f5",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [
+     "label2"
+    ],
+    "result_type": "list",
+    "rendered": "['label2']"
+   }
+  },
+  {
+   "id": "test_labels#14",
+   "test": "test_labels",
+   "op": "render_to_info",
+   "template": "{{ 'e3e70682c2094cac629f6fbed82c07cd' | labels }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f5",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [
+     "label1"
+    ],
+    "result_type": "list",
+    "rendered": "['label1']"
+   }
+  },
+  {
+   "id": "test_labels#15",
+   "test": "test_labels",
+   "op": "render_to_info",
+   "template": "{{ labels('e3e70682c2094cac629f6fbed82c07cd') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f5",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [
+     "label1"
+    ],
+    "result_type": "list",
+    "rendered": "['label1']"
+   }
+  },
+  {
+   "id": "test_labels#16",
+   "test": "test_labels",
+   "op": "render_to_info",
+   "template": "{{ 'living_room' | labels }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f6",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_labels#17",
+   "test": "test_labels",
+   "op": "render_to_info",
+   "template": "{{ labels('living_room') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f6",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_labels#18",
+   "test": "test_labels",
+   "op": "render_to_info",
+   "template": "{{ 'living_room' | labels }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [
+     "label1",
+     "label2"
+    ],
+    "result_type": "list",
+    "rendered": "['label1', 'label2']"
+   }
+  },
+  {
+   "id": "test_labels#19",
+   "test": "test_labels",
+   "op": "render_to_info",
+   "template": "{{ labels('living_room') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [
+     "label1",
+     "label2"
+    ],
+    "result_type": "list",
+    "rendered": "['label1', 'label2']"
+   }
+  },
+  {
+   "id": "test_label_id#1",
+   "test": "test_label_id",
+   "op": "render_to_info",
+   "template": "{{ label_id('non-existing label') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_label_id#2",
+   "test": "test_label_id",
+   "op": "render_to_info",
+   "template": "{{ 'non-existing label' | label_id }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_label_id#3",
+   "test": "test_label_id",
+   "op": "render_to_info",
+   "template": "{{ label_id(42) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_label_id#4",
+   "test": "test_label_id",
+   "op": "render_to_info",
+   "template": "{{ 42 | label_id }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_label_id#5",
+   "test": "test_label_id",
+   "op": "render_to_info",
+   "template": "{{ label_id('existing label') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f8",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "existing_label",
+    "result_type": "str",
+    "rendered": "existing_label"
+   }
+  },
+  {
+   "id": "test_label_id#6",
+   "test": "test_label_id",
+   "op": "render_to_info",
+   "template": "{{ 'existing label' | label_id }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f8",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "existing_label",
+    "result_type": "str",
+    "rendered": "existing_label"
+   }
+  },
+  {
+   "id": "test_label_name#1",
+   "test": "test_label_name",
+   "op": "render_to_info",
+   "template": "{{ label_name('1234567890') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_label_name#2",
+   "test": "test_label_name",
+   "op": "render_to_info",
+   "template": "{{ '1234567890' | label_name }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_label_name#3",
+   "test": "test_label_name",
+   "op": "render_to_info",
+   "template": "{{ label_name(42) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_label_name#4",
+   "test": "test_label_name",
+   "op": "render_to_info",
+   "template": "{{ 42 | label_name }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_label_name#5",
+   "test": "test_label_name",
+   "op": "render_to_info",
+   "template": "{{ label_name('choo_choo') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f9",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "choo choo",
+    "result_type": "str",
+    "rendered": "choo choo"
+   }
+  },
+  {
+   "id": "test_label_name#6",
+   "test": "test_label_name",
+   "op": "render_to_info",
+   "template": "{{ 'choo_choo' | label_name }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f9",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "choo choo",
+    "result_type": "str",
+    "rendered": "choo choo"
+   }
+  },
+  {
+   "id": "test_label_description#1",
+   "test": "test_label_description",
+   "op": "render_to_info",
+   "template": "{{ label_description('1234567890') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_label_description#2",
+   "test": "test_label_description",
+   "op": "render_to_info",
+   "template": "{{ '1234567890' | label_description }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_label_description#3",
+   "test": "test_label_description",
+   "op": "render_to_info",
+   "template": "{{ label_description(42) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_label_description#4",
+   "test": "test_label_description",
+   "op": "render_to_info",
+   "template": "{{ 42 | label_description }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_label_description#5",
+   "test": "test_label_description",
+   "op": "render_to_info",
+   "template": "{{ label_description('choo_choo') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f10",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "chugga chugga",
+    "result_type": "str",
+    "rendered": "chugga chugga"
+   }
+  },
+  {
+   "id": "test_label_description#6",
+   "test": "test_label_description",
+   "op": "render_to_info",
+   "template": "{{ 'choo_choo' | label_description }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f10",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "chugga chugga",
+    "result_type": "str",
+    "rendered": "chugga chugga"
+   }
+  },
+  {
+   "id": "test_label_entities#1",
+   "test": "test_label_entities",
+   "op": "render_to_info",
+   "template": "{{ label_entities('deadbeef') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_label_entities#2",
+   "test": "test_label_entities",
+   "op": "render_to_info",
+   "template": "{{ 'deadbeef' | label_entities }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_label_entities#3",
+   "test": "test_label_entities",
+   "op": "render_to_info",
+   "template": "{{ label_entities(42) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_label_entities#4",
+   "test": "test_label_entities",
+   "op": "render_to_info",
+   "template": "{{ 42 | label_entities }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_label_entities#5",
+   "test": "test_label_entities",
+   "op": "render_to_info",
+   "template": "{{ label_entities('romantic_lights') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f11",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [
+     "light.hue_5678"
+    ],
+    "result_type": "list",
+    "rendered": "['light.hue_5678']"
+   }
+  },
+  {
+   "id": "test_label_entities#6",
+   "test": "test_label_entities",
+   "op": "render_to_info",
+   "template": "{{ 'romantic_lights' | label_entities }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f11",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [
+     "light.hue_5678"
+    ],
+    "result_type": "list",
+    "rendered": "['light.hue_5678']"
+   }
+  },
+  {
+   "id": "test_label_entities#7",
+   "test": "test_label_entities",
+   "op": "render_to_info",
+   "template": "{{ label_entities('Romantic Lights') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f11",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [
+     "light.hue_5678"
+    ],
+    "result_type": "list",
+    "rendered": "['light.hue_5678']"
+   }
+  },
+  {
+   "id": "test_label_entities#8",
+   "test": "test_label_entities",
+   "op": "render_to_info",
+   "template": "{{ 'Romantic Lights' | label_entities }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f11",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [
+     "light.hue_5678"
+    ],
+    "result_type": "list",
+    "rendered": "['light.hue_5678']"
+   }
+  },
+  {
+   "id": "test_label_devices#1",
+   "test": "test_label_devices",
+   "op": "render_to_info",
+   "template": "{{ label_devices('deadbeef') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_label_devices#2",
+   "test": "test_label_devices",
+   "op": "render_to_info",
+   "template": "{{ 'deadbeef' | label_devices }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_label_devices#3",
+   "test": "test_label_devices",
+   "op": "render_to_info",
+   "template": "{{ label_devices(42) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_label_devices#4",
+   "test": "test_label_devices",
+   "op": "render_to_info",
+   "template": "{{ 42 | label_devices }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_label_devices#5",
+   "test": "test_label_devices",
+   "op": "render_to_info",
+   "template": "{{ label_devices('romantic_lights') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f12",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [
+     "e3e70682c2094cac629f6fbed82c07cd"
+    ],
+    "result_type": "list",
+    "rendered": "['e3e70682c2094cac629f6fbed82c07cd']"
+   }
+  },
+  {
+   "id": "test_label_devices#6",
+   "test": "test_label_devices",
+   "op": "render_to_info",
+   "template": "{{ 'romantic_lights' | label_devices }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f12",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [
+     "e3e70682c2094cac629f6fbed82c07cd"
+    ],
+    "result_type": "list",
+    "rendered": "['e3e70682c2094cac629f6fbed82c07cd']"
+   }
+  },
+  {
+   "id": "test_label_devices#7",
+   "test": "test_label_devices",
+   "op": "render_to_info",
+   "template": "{{ label_devices('Romantic Lights') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f12",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [
+     "e3e70682c2094cac629f6fbed82c07cd"
+    ],
+    "result_type": "list",
+    "rendered": "['e3e70682c2094cac629f6fbed82c07cd']"
+   }
+  },
+  {
+   "id": "test_label_devices#8",
+   "test": "test_label_devices",
+   "op": "render_to_info",
+   "template": "{{ 'Romantic Lights' | label_devices }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f12",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [
+     "e3e70682c2094cac629f6fbed82c07cd"
+    ],
+    "result_type": "list",
+    "rendered": "['e3e70682c2094cac629f6fbed82c07cd']"
+   }
+  },
+  {
+   "id": "test_label_areas#1",
+   "test": "test_label_areas",
+   "op": "render_to_info",
+   "template": "{{ label_areas('deadbeef') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_label_areas#2",
+   "test": "test_label_areas",
+   "op": "render_to_info",
+   "template": "{{ 'deadbeef' | label_areas }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_label_areas#3",
+   "test": "test_label_areas",
+   "op": "render_to_info",
+   "template": "{{ label_areas(42) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_label_areas#4",
+   "test": "test_label_areas",
+   "op": "render_to_info",
+   "template": "{{ 42 | label_areas }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_label_areas#5",
+   "test": "test_label_areas",
+   "op": "render_to_info",
+   "template": "{{ label_areas('upstairs') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f13",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [
+     "master_bedroom"
+    ],
+    "result_type": "list",
+    "rendered": "['master_bedroom']"
+   }
+  },
+  {
+   "id": "test_label_areas#6",
+   "test": "test_label_areas",
+   "op": "render_to_info",
+   "template": "{{ 'upstairs' | label_areas }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f13",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [
+     "master_bedroom"
+    ],
+    "result_type": "list",
+    "rendered": "['master_bedroom']"
+   }
+  },
+  {
+   "id": "test_label_areas#7",
+   "test": "test_label_areas",
+   "op": "render_to_info",
+   "template": "{{ label_areas('Upstairs') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f13",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [
+     "master_bedroom"
+    ],
+    "result_type": "list",
+    "rendered": "['master_bedroom']"
+   }
+  },
+  {
+   "id": "test_label_areas#8",
+   "test": "test_label_areas",
+   "op": "render_to_info",
+   "template": "{{ 'Upstairs' | label_areas }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f13",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [
+     "master_bedroom"
+    ],
+    "result_type": "list",
+    "rendered": "['master_bedroom']"
+   }
+  }
+ ]
+}

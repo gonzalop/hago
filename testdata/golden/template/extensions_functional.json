@@ -1,0 +1,1908 @@
+{
+ "schema_version": 1,
+ "ha_version": "2026.12.0.dev0",
+ "source": "tests/helpers/template/extensions/test_functional.py",
+ "fixtures": {
+  "f1": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  }
+ },
+ "cases": [
+  {
+   "id": "test_apply#1",
+   "test": "test_apply",
+   "op": "render",
+   "template": "{%- macro add_foo(arg) -%}\n    {{arg}}foo\n    {%- endmacro -%}\n    {{ [\"a\", \"b\", \"c\"] | map('apply', add_foo) | list }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     "afoo",
+     "bfoo",
+     "cfoo"
+    ],
+    "result_type": "list",
+    "rendered": "['afoo', 'bfoo', 'cfoo']"
+   }
+  },
+  {
+   "id": "test_apply#2",
+   "test": "test_apply",
+   "op": "render",
+   "template": "{{ ['1', '2', '3', '4', '5'] | map('apply', int) | list }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "result_type": "list",
+    "rendered": "[1, 2, 3, 4, 5]"
+   }
+  },
+  {
+   "id": "test_apply_macro_with_arguments#1",
+   "test": "test_apply_macro_with_arguments",
+   "op": "render",
+   "template": "{%- macro add_numbers(a, b, c) -%}\n                {{ a + b + c }}\n                {%- endmacro -%}\n                {{ apply(5, add_numbers, 10, 15) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 30,
+    "result_type": "int",
+    "rendered": "30"
+   }
+  },
+  {
+   "id": "test_apply_macro_with_arguments#2",
+   "test": "test_apply_macro_with_arguments",
+   "op": "render",
+   "template": "{%- macro greet(name, greeting=\"Hello\") -%}\n                {{ greeting }}, {{ name }}!\n                {%- endmacro -%}\n                {{ apply(\"World\", greet, greeting=\"Hi\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "Hi, World!",
+    "result_type": "str",
+    "rendered": "Hi, World!"
+   }
+  },
+  {
+   "id": "test_apply_macro_with_arguments#3",
+   "test": "test_apply_macro_with_arguments",
+   "op": "render",
+   "template": "{%- macro format_message(prefix, name, suffix=\"!\") -%}\n                {{ prefix }} {{ name }}{{ suffix }}\n                {%- endmacro -%}\n                {{ apply(\"Welcome\", format_message, \"John\", suffix=\"...\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "Welcome John...",
+    "result_type": "str",
+    "rendered": "Welcome John..."
+   }
+  },
+  {
+   "id": "test_as_function#1",
+   "test": "test_as_function",
+   "op": "render",
+   "template": "{%- macro macro_double(num, returns) -%}\n        {%- do returns(num * 2) -%}\n        {%- endmacro -%}\n        {%- set double = macro_double | as_function -%}\n        {{ double(5) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 10,
+    "result_type": "int",
+    "rendered": "10"
+   }
+  },
+  {
+   "id": "test_as_function_no_arguments#1",
+   "test": "test_as_function_no_arguments",
+   "op": "render",
+   "template": "{%- macro macro_get_hello(returns) -%}\n        {%- do returns(\"Hello\") -%}\n        {%- endmacro -%}\n        {%- set get_hello = macro_get_hello | as_function -%}\n        {{ get_hello() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "Hello",
+    "result_type": "str",
+    "rendered": "Hello"
+   }
+  },
+  {
+   "id": "test_ord#1",
+   "test": "test_ord",
+   "op": "render",
+   "template": "{{ \"d\" | ord }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 100,
+    "result_type": "int",
+    "rendered": "100"
+   }
+  },
+  {
+   "id": "test_random_every_time#1",
+   "test": "test_random_every_time",
+   "op": "render",
+   "template": "{{ [1,2] | random }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "hints": [
+    "mock:random.choice",
+    "random"
+   ],
+   "outcome": {
+    "result": "foo",
+    "result_type": "str",
+    "rendered": "foo"
+   }
+  },
+  {
+   "id": "test_random_every_time#2",
+   "test": "test_random_every_time",
+   "op": "render",
+   "template": "{{ [1,2] | random }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "hints": [
+    "mock:random.choice",
+    "random"
+   ],
+   "outcome": {
+    "result": "bar",
+    "result_type": "str",
+    "rendered": "bar"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_valid_with_is_defined#1",
+   "test": "test_render_with_possible_json_value_valid_with_is_defined",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.hello|is_defined }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f1",
+   "value": "{\"hello\": \"world\"}",
+   "outcome": {
+    "result": "world",
+    "result_type": "str",
+    "rendered": "world"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_undefined_json#1",
+   "test": "test_render_with_possible_json_value_undefined_json",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.bye|is_defined }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f1",
+   "value": "{\"hello\": \"world\"}",
+   "logs": [
+    {
+     "level": "ERROR",
+     "logger": "homeassistant.helpers.template",
+     "message": "Error parsing value: 'dict object' has no attribute 'bye' (value: {\"hello\": \"world\"}, template: {{ value_json.bye|is_defined }})"
+    }
+   ],
+   "outcome": {
+    "result": "{\"hello\": \"world\"}",
+    "result_type": "str",
+    "rendered": "{\"hello\": \"world\"}"
+   }
+  },
+  {
+   "id": "test_render_with_possible_json_value_undefined_json_error_value#1",
+   "test": "test_render_with_possible_json_value_undefined_json_error_value",
+   "op": "render_with_possible_json_value",
+   "template": "{{ value_json.bye|is_defined }}",
+   "is_static": false,
+   "variables": null,
+   "args": {
+    "parse_result": false
+   },
+   "fixture": "f1",
+   "value": "{\"hello\": \"world\"}",
+   "error_value": "",
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_iif#1",
+   "test": "test_iif",
+   "op": "render",
+   "template": "{{ (1 == 1) | iif }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_iif#2",
+   "test": "test_iif",
+   "op": "render",
+   "template": "{{ (1 == 2) | iif }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_iif#3",
+   "test": "test_iif",
+   "op": "render",
+   "template": "{{ (1 == 1) | iif('yes') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "yes",
+    "result_type": "str",
+    "rendered": "yes"
+   }
+  },
+  {
+   "id": "test_iif#4",
+   "test": "test_iif",
+   "op": "render",
+   "template": "{{ (1 == 2) | iif('yes') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_iif#5",
+   "test": "test_iif",
+   "op": "render",
+   "template": "{{ (1 == 2) | iif('yes', 'no') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "no",
+    "result_type": "str",
+    "rendered": "no"
+   }
+  },
+  {
+   "id": "test_iif#6",
+   "test": "test_iif",
+   "op": "render",
+   "template": "{{ not_exists | default(None) | iif('yes', 'no') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "no",
+    "result_type": "str",
+    "rendered": "no"
+   }
+  },
+  {
+   "id": "test_iif#7",
+   "test": "test_iif",
+   "op": "render",
+   "template": "{{ not_exists | default(None) | iif('yes', 'no', 'unknown') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "unknown",
+    "result_type": "str",
+    "rendered": "unknown"
+   }
+  },
+  {
+   "id": "test_iif#8",
+   "test": "test_iif",
+   "op": "render",
+   "template": "{{ iif(1 == 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_iif#9",
+   "test": "test_iif",
+   "op": "render",
+   "template": "{{ iif(1 == 2, 'yes', 'no') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "no",
+    "result_type": "str",
+    "rendered": "no"
+   }
+  },
+  {
+   "id": "test_contains[seq0-0-True]#1",
+   "test": "test_contains[seq0-0-True]",
+   "op": "render",
+   "template": "{{ seq | contains(value) }}",
+   "is_static": false,
+   "variables": {
+    "seq": [
+     0
+    ],
+    "value": 0
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_contains[seq0-0-True]#2",
+   "test": "test_contains[seq0-0-True]",
+   "op": "render",
+   "template": "{{ seq is contains(value) }}",
+   "is_static": false,
+   "variables": {
+    "seq": [
+     0
+    ],
+    "value": 0
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_contains[seq1-0-False]#1",
+   "test": "test_contains[seq1-0-False]",
+   "op": "render",
+   "template": "{{ seq | contains(value) }}",
+   "is_static": false,
+   "variables": {
+    "seq": [
+     1
+    ],
+    "value": 0
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_contains[seq1-0-False]#2",
+   "test": "test_contains[seq1-0-False]",
+   "op": "render",
+   "template": "{{ seq is contains(value) }}",
+   "is_static": false,
+   "variables": {
+    "seq": [
+     1
+    ],
+    "value": 0
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_contains[seq2-0-True]#1",
+   "test": "test_contains[seq2-0-True]",
+   "op": "render",
+   "template": "{{ seq | contains(value) }}",
+   "is_static": false,
+   "variables": {
+    "seq": [
+     false
+    ],
+    "value": 0
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_contains[seq2-0-True]#2",
+   "test": "test_contains[seq2-0-True]",
+   "op": "render",
+   "template": "{{ seq is contains(value) }}",
+   "is_static": false,
+   "variables": {
+    "seq": [
+     false
+    ],
+    "value": 0
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_contains[seq3-0-False]#1",
+   "test": "test_contains[seq3-0-False]",
+   "op": "render",
+   "template": "{{ seq | contains(value) }}",
+   "is_static": false,
+   "variables": {
+    "seq": [
+     true
+    ],
+    "value": 0
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_contains[seq3-0-False]#2",
+   "test": "test_contains[seq3-0-False]",
+   "op": "render",
+   "template": "{{ seq is contains(value) }}",
+   "is_static": false,
+   "variables": {
+    "seq": [
+     true
+    ],
+    "value": 0
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_contains[seq4-value4-False]#1",
+   "test": "test_contains[seq4-value4-False]",
+   "op": "render",
+   "template": "{{ seq | contains(value) }}",
+   "is_static": false,
+   "variables": {
+    "seq": [
+     0
+    ],
+    "value": [
+     0
+    ]
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_contains[seq4-value4-False]#2",
+   "test": "test_contains[seq4-value4-False]",
+   "op": "render",
+   "template": "{{ seq is contains(value) }}",
+   "is_static": false,
+   "variables": {
+    "seq": [
+     0
+    ],
+    "value": [
+     0
+    ]
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_contains[seq5-toto-True]#1",
+   "test": "test_contains[seq5-toto-True]",
+   "op": "render",
+   "template": "{{ seq | contains(value) }}",
+   "is_static": false,
+   "variables": {
+    "seq": [
+     "toto",
+     1
+    ],
+    "value": "toto"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_contains[seq5-toto-True]#2",
+   "test": "test_contains[seq5-toto-True]",
+   "op": "render",
+   "template": "{{ seq is contains(value) }}",
+   "is_static": false,
+   "variables": {
+    "seq": [
+     "toto",
+     1
+    ],
+    "value": "toto"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_contains[seq6-tata-False]#1",
+   "test": "test_contains[seq6-tata-False]",
+   "op": "render",
+   "template": "{{ seq | contains(value) }}",
+   "is_static": false,
+   "variables": {
+    "seq": [
+     "toto",
+     1
+    ],
+    "value": "tata"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_contains[seq6-tata-False]#2",
+   "test": "test_contains[seq6-tata-False]",
+   "op": "render",
+   "template": "{{ seq is contains(value) }}",
+   "is_static": false,
+   "variables": {
+    "seq": [
+     "toto",
+     1
+    ],
+    "value": "tata"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_contains[seq7-0-False]#1",
+   "test": "test_contains[seq7-0-False]",
+   "op": "render",
+   "template": "{{ seq | contains(value) }}",
+   "is_static": false,
+   "variables": {
+    "seq": [],
+    "value": 0
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_contains[seq7-0-False]#2",
+   "test": "test_contains[seq7-0-False]",
+   "op": "render",
+   "template": "{{ seq is contains(value) }}",
+   "is_static": false,
+   "variables": {
+    "seq": [],
+    "value": 0
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_contains[seq8-None-False]#1",
+   "test": "test_contains[seq8-None-False]",
+   "op": "render",
+   "template": "{{ seq | contains(value) }}",
+   "is_static": false,
+   "variables": {
+    "seq": [],
+    "value": null
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_contains[seq8-None-False]#2",
+   "test": "test_contains[seq8-None-False]",
+   "op": "render",
+   "template": "{{ seq is contains(value) }}",
+   "is_static": false,
+   "variables": {
+    "seq": [],
+    "value": null
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_merge_response[calendar]#1",
+   "test": "test_merge_response[calendar]",
+   "op": "render",
+   "template": "{{ merge_response({'calendar.sports': {'events': [{'start': '2024-02-27T17:00:00-06:00', 'end': '2024-02-27T18:00:00-06:00', 'summary': 'Basketball vs. Rockets', 'description': ''}]}, 'calendar.local_furry_events': {'events': []}, 'calendar.yap_house_schedules': {'events': [{'start': '2024-02-26T08:00:00-06:00', 'end': '2024-02-26T09:00:00-06:00', 'summary': 'Dr. Appt', 'description': ''}, {'start': '2024-02-28T20:00:00-06:00', 'end': '2024-02-28T21:00:00-06:00', 'summary': 'Bake a cake', 'description': 'something good'}]}}) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     {
+      "start": "2024-02-27T17:00:00-06:00",
+      "end": "2024-02-27T18:00:00-06:00",
+      "summary": "Basketball vs. Rockets",
+      "description": "",
+      "entity_id": "calendar.sports",
+      "value_key": "events"
+     },
+     {
+      "start": "2024-02-26T08:00:00-06:00",
+      "end": "2024-02-26T09:00:00-06:00",
+      "summary": "Dr. Appt",
+      "description": "",
+      "entity_id": "calendar.yap_house_schedules",
+      "value_key": "events"
+     },
+     {
+      "start": "2024-02-28T20:00:00-06:00",
+      "end": "2024-02-28T21:00:00-06:00",
+      "summary": "Bake a cake",
+      "description": "something good",
+      "entity_id": "calendar.yap_house_schedules",
+      "value_key": "events"
+     }
+    ],
+    "result_type": "list",
+    "rendered": "[{'start': '2024-02-27T17:00:00-06:00', 'end': '2024-02-27T18:00:00-06:00', 'summary': 'Basketball vs. Rockets', 'description': '', 'entity_id': 'calendar.sports', 'value_key': 'events'}, {'start': '2024-02-26T08:00:00-06:00', 'end': '2024-02-26T09:00:00-06:00', 'summary': 'Dr. Appt', 'description': '', 'entity_id': 'calendar.yap_house_schedules', 'value_key': 'events'}, {'start': '2024-02-28T20:00:00-06:00', 'end': '2024-02-28T21:00:00-06:00', 'summary': 'Bake a cake', 'description': 'something good', 'entity_id': 'calendar.yap_house_schedules', 'value_key': 'events'}]"
+   }
+  },
+  {
+   "id": "test_merge_response[workday]#1",
+   "test": "test_merge_response[workday]",
+   "op": "render",
+   "template": "{{ merge_response({'binary_sensor.workday': {'workday': True}, 'binary_sensor.workday2': {'workday': False}}) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     {
+      "workday": true,
+      "entity_id": "binary_sensor.workday"
+     },
+     {
+      "workday": false,
+      "entity_id": "binary_sensor.workday2"
+     }
+    ],
+    "result_type": "list",
+    "rendered": "[{'workday': True, 'entity_id': 'binary_sensor.workday'}, {'workday': False, 'entity_id': 'binary_sensor.workday2'}]"
+   }
+  },
+  {
+   "id": "test_merge_response[weather]#1",
+   "test": "test_merge_response[weather]",
+   "op": "render",
+   "template": "{{ merge_response({'weather.smhi_home': {'forecast': [{'datetime': '2024-03-31T16:00:00', 'condition': 'cloudy', 'wind_bearing': 79, 'cloud_coverage': 100, 'temperature': 10, 'templow': 4, 'pressure': 998, 'wind_gust_speed': 21.6, 'wind_speed': 11.88, 'precipitation': 0.2, 'humidity': 87}, {'datetime': '2024-04-01T12:00:00', 'condition': 'rainy', 'wind_bearing': 17, 'cloud_coverage': 100, 'temperature': 6, 'templow': 1, 'pressure': 999, 'wind_gust_speed': 20.52, 'wind_speed': 8.64, 'precipitation': 2.2, 'humidity': 88}, {'datetime': '2024-04-02T12:00:00', 'condition': 'cloudy', 'wind_bearing': 17, 'cloud_coverage': 100, 'temperature': 0, 'templow': -3, 'pressure': 1003, 'wind_gust_speed': 57.24, 'wind_speed': 30.6, 'precipitation': 1.3, 'humidity': 71}]}, 'weather.forecast_home': {'forecast': [{'condition': 'cloudy', 'precipitation_probability': 6.6, 'datetime': '2024-03-31T10:00:00+00:00', 'wind_bearing': 71.8, 'temperature': 10.9, 'templow': 6.5, 'wind_gust_speed': 24.1, 'wind_speed': 13.7, 'precipitation': 0, 'humidity': 71}, {'condition': 'cloudy', 'precipitation_probability': 8, 'datetime': '2024-04-01T10:00:00+00:00', 'wind_bearing': 350.6, 'temperature': 10.2, 'templow': 3.4, 'wind_gust_speed': 38.2, 'wind_speed': 21.6, 'precipitation': 0, 'humidity': 79}, {'condition': 'snowy', 'precipitation_probability': 67.4, 'datetime': '2024-04-02T10:00:00+00:00', 'wind_bearing': 24.5, 'temperature': 3, 'templow': 0, 'wind_gust_speed': 64.8, 'wind_speed': 37.4, 'precipitation': 2.3, 'humidity': 77}]}}) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     {
+      "datetime": "2024-03-31T16:00:00",
+      "condition": "cloudy",
+      "wind_bearing": 79,
+      "cloud_coverage": 100,
+      "temperature": 10,
+      "templow": 4,
+      "pressure": 998,
+      "wind_gust_speed": {
+       "$t": "float",
+       "v": 21.6
+      },
+      "wind_speed": {
+       "$t": "float",
+       "v": 11.88
+      },
+      "precipitation": {
+       "$t": "float",
+       "v": 0.2
+      },
+      "humidity": 87,
+      "entity_id": "weather.smhi_home",
+      "value_key": "forecast"
+     },
+     {
+      "datetime": "2024-04-01T12:00:00",
+      "condition": "rainy",
+      "wind_bearing": 17,
+      "cloud_coverage": 100,
+      "temperature": 6,
+      "templow": 1,
+      "pressure": 999,
+      "wind_gust_speed": {
+       "$t": "float",
+       "v": 20.52
+      },
+      "wind_speed": {
+       "$t": "float",
+       "v": 8.64
+      },
+      "precipitation": {
+       "$t": "float",
+       "v": 2.2
+      },
+      "humidity": 88,
+      "entity_id": "weather.smhi_home",
+      "value_key": "forecast"
+     },
+     {
+      "datetime": "2024-04-02T12:00:00",
+      "condition": "cloudy",
+      "wind_bearing": 17,
+      "cloud_coverage": 100,
+      "temperature": 0,
+      "templow": -3,
+      "pressure": 1003,
+      "wind_gust_speed": {
+       "$t": "float",
+       "v": 57.24
+      },
+      "wind_speed": {
+       "$t": "float",
+       "v": 30.6
+      },
+      "precipitation": {
+       "$t": "float",
+       "v": 1.3
+      },
+      "humidity": 71,
+      "entity_id": "weather.smhi_home",
+      "value_key": "forecast"
+     },
+     {
+      "condition": "cloudy",
+      "precipitation_probability": {
+       "$t": "float",
+       "v": 6.6
+      },
+      "datetime": "2024-03-31T10:00:00+00:00",
+      "wind_bearing": {
+       "$t": "float",
+       "v": 71.8
+      },
+      "temperature": {
+       "$t": "float",
+       "v": 10.9
+      },
+      "templow": {
+       "$t": "float",
+       "v": 6.5
+      },
+      "wind_gust_speed": {
+       "$t": "float",
+       "v": 24.1
+      },
+      "wind_speed": {
+       "$t": "float",
+       "v": 13.7
+      },
+      "precipitation": 0,
+      "humidity": 71,
+      "entity_id": "weather.forecast_home",
+      "value_key": "forecast"
+     },
+     {
+      "condition": "cloudy",
+      "precipitation_probability": 8,
+      "datetime": "2024-04-01T10:00:00+00:00",
+      "wind_bearing": {
+       "$t": "float",
+       "v": 350.6
+      },
+      "temperature": {
+       "$t": "float",
+       "v": 10.2
+      },
+      "templow": {
+       "$t": "float",
+       "v": 3.4
+      },
+      "wind_gust_speed": {
+       "$t": "float",
+       "v": 38.2
+      },
+      "wind_speed": {
+       "$t": "float",
+       "v": 21.6
+      },
+      "precipitation": 0,
+      "humidity": 79,
+      "entity_id": "weather.forecast_home",
+      "value_key": "forecast"
+     },
+     {
+      "condition": "snowy",
+      "precipitation_probability": {
+       "$t": "float",
+       "v": 67.4
+      },
+      "datetime": "2024-04-02T10:00:00+00:00",
+      "wind_bearing": {
+       "$t": "float",
+       "v": 24.5
+      },
+      "temperature": 3,
+      "templow": 0,
+      "wind_gust_speed": {
+       "$t": "float",
+       "v": 64.8
+      },
+      "wind_speed": {
+       "$t": "float",
+       "v": 37.4
+      },
+      "precipitation": {
+       "$t": "float",
+       "v": 2.3
+      },
+      "humidity": 77,
+      "entity_id": "weather.forecast_home",
+      "value_key": "forecast"
+     }
+    ],
+    "result_type": "list",
+    "rendered": "[{'datetime': '2024-03-31T16:00:00', 'condition': 'cloudy', 'wind_bearing': 79, 'cloud_coverage': 100, 'temperature': 10, 'templow': 4, 'pressure': 998, 'wind_gust_speed': 21.6, 'wind_speed': 11.88, 'precipitation': 0.2, 'humidity': 87, 'entity_id': 'weather.smhi_home', 'value_key': 'forecast'}, {'datetime': '2024-04-01T12:00:00', 'condition': 'rainy', 'wind_bearing': 17, 'cloud_coverage': 100, 'temperature': 6, 'templow': 1, 'pressure': 999, 'wind_gust_speed': 20.52, 'wind_speed': 8.64, 'precipitation': 2.2, 'humidity': 88, 'entity_id': 'weather.smhi_home', 'value_key': 'forecast'}, {'datetime': '2024-04-02T12:00:00', 'condition': 'cloudy', 'wind_bearing': 17, 'cloud_coverage': 100, 'temperature': 0, 'templow': -3, 'pressure': 1003, 'wind_gust_speed': 57.24, 'wind_speed': 30.6, 'precipitation': 1.3, 'humidity': 71, 'entity_id': 'weather.smhi_home', 'value_key': 'forecast'}, {'condition': 'cloudy', 'precipitation_probability': 6.6, 'datetime': '2024-03-31T10:00:00+00:00', 'wind_bearing': 71.8, 'temperature': 10.9, 'templow': 6.5, 'wind_gust_speed': 24.1, 'wind_speed': 13.7, 'precipitation': 0, 'humidity': 71, 'entity_id': 'weather.forecast_home', 'value_key': 'forecast'}, {'condition': 'cloudy', 'precipitation_probability': 8, 'datetime': '2024-04-01T10:00:00+00:00', 'wind_bearing': 350.6, 'temperature': 10.2, 'templow': 3.4, 'wind_gust_speed': 38.2, 'wind_speed': 21.6, 'precipitation': 0, 'humidity': 79, 'entity_id': 'weather.forecast_home', 'value_key': 'forecast'}, {'condition': 'snowy', 'precipitation_probability': 67.4, 'datetime': '2024-04-02T10:00:00+00:00', 'wind_bearing': 24.5, 'temperature': 3, 'templow': 0, 'wind_gust_speed': 64.8, 'wind_speed': 37.4, 'precipitation': 2.3, 'humidity': 77, 'entity_id': 'weather.forecast_home', 'value_key': 'forecast'}]"
+   }
+  },
+  {
+   "id": "test_merge_response[vacuum]#1",
+   "test": "test_merge_response[vacuum]",
+   "op": "render",
+   "template": "{{ merge_response({'vacuum.deebot_n8_plus_1': {'payloadType': 'j', 'resp': {'body': {'msg': 'ok'}}, 'header': {'ver': '0.0.1'}}, 'vacuum.deebot_n8_plus_2': {'payloadType': 'j', 'resp': {'body': {'msg': 'ok'}}, 'header': {'ver': '0.0.1'}}}) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     {
+      "payloadType": "j",
+      "resp": {
+       "body": {
+        "msg": "ok"
+       }
+      },
+      "header": {
+       "ver": "0.0.1"
+      },
+      "entity_id": "vacuum.deebot_n8_plus_1"
+     },
+     {
+      "payloadType": "j",
+      "resp": {
+       "body": {
+        "msg": "ok"
+       }
+      },
+      "header": {
+       "ver": "0.0.1"
+      },
+      "entity_id": "vacuum.deebot_n8_plus_2"
+     }
+    ],
+    "result_type": "list",
+    "rendered": "[{'payloadType': 'j', 'resp': {'body': {'msg': 'ok'}}, 'header': {'ver': '0.0.1'}, 'entity_id': 'vacuum.deebot_n8_plus_1'}, {'payloadType': 'j', 'resp': {'body': {'msg': 'ok'}}, 'header': {'ver': '0.0.1'}, 'entity_id': 'vacuum.deebot_n8_plus_2'}]"
+   }
+  },
+  {
+   "id": "test_merge_response_with_entity_id_in_response#1",
+   "test": "test_merge_response_with_entity_id_in_response",
+   "op": "render",
+   "template": "{{ merge_response({'test.response': {'some_key': True, 'entity_id': 'test.response'}, 'test.response2': {'some_key': False, 'entity_id': 'test.response2'}}) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Response dictionary already contains key 'entity_id'",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Response dictionary already contains key 'entity_id'"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_merge_response_with_entity_id_in_response#2",
+   "test": "test_merge_response_with_entity_id_in_response",
+   "op": "render",
+   "template": "{{ merge_response({'test.response': {'happening': [{'start': '2024-02-27T17:00:00-06:00', 'end': '2024-02-27T18:00:00-06:00', 'summary': 'Magic day', 'entity_id': 'test.response'}]}}) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Response dictionary already contains key 'entity_id'",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Response dictionary already contains key 'entity_id'"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_merge_response_with_empty_response#1",
+   "test": "test_merge_response_with_empty_response",
+   "op": "render",
+   "template": "{{ merge_response({'calendar.sports': {'events': []}, 'calendar.local_furry_events': {'events': []}, 'calendar.yap_house_schedules': {'events': []}}) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_merge_response_dict_after_single_list#1",
+   "test": "test_merge_response_dict_after_single_list",
+   "op": "render",
+   "template": "{{ merge_response({'calendar.sports': {'events': [{'summary': 'Match'}]}, 'weather.home': {'temperature': 20, 'condition': 'sunny'}}) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     {
+      "summary": "Match",
+      "entity_id": "calendar.sports",
+      "value_key": "events"
+     },
+     {
+      "temperature": 20,
+      "condition": "sunny",
+      "entity_id": "weather.home"
+     }
+    ],
+    "result_type": "list",
+    "rendered": "[{'summary': 'Match', 'entity_id': 'calendar.sports', 'value_key': 'events'}, {'temperature': 20, 'condition': 'sunny', 'entity_id': 'weather.home'}]"
+   }
+  },
+  {
+   "id": "test_response_empty_dict#1",
+   "test": "test_response_empty_dict",
+   "op": "render",
+   "template": "{{ merge_response({}) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_response_incorrect_value#1",
+   "test": "test_response_incorrect_value",
+   "op": "render",
+   "template": "{{ merge_response(incorrect) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TypeError: Response is not a dictionary",
+     "cause": {
+      "class": "TypeError",
+      "module": "builtins",
+      "message": "Response is not a dictionary"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_merge_response_with_incorrect_response#1",
+   "test": "test_merge_response_with_incorrect_response",
+   "op": "render",
+   "template": "{{ merge_response({'calendar.sports': []}) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TypeError: Response is not a dictionary",
+     "cause": {
+      "class": "TypeError",
+      "module": "builtins",
+      "message": "Response is not a dictionary"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_merge_response_with_incorrect_response#2",
+   "test": "test_merge_response_with_incorrect_response",
+   "op": "render",
+   "template": "{{ merge_response({'binary_sensor.workday': []}) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TypeError: Response is not a dictionary",
+     "cause": {
+      "class": "TypeError",
+      "module": "builtins",
+      "message": "Response is not a dictionary"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_merge_response_not_mutate_original_object#1",
+   "test": "test_merge_response_not_mutate_original_object",
+   "op": "render",
+   "template": "{% set calendar_response = {\"calendar.family\": {\"events\": [{\"summary\": \"An event\"}]}} %}{{ merge_response(calendar_response) }}{{ merge_response(calendar_response) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "[{'summary': 'An event', 'entity_id': 'calendar.family', 'value_key': 'events'}][{'summary': 'An event', 'entity_id': 'calendar.family', 'value_key': 'events'}]",
+    "result_type": "str",
+    "rendered": "[{'summary': 'An event', 'entity_id': 'calendar.family', 'value_key': 'events'}][{'summary': 'An event', 'entity_id': 'calendar.family', 'value_key': 'events'}]"
+   }
+  },
+  {
+   "id": "test_typeof#1",
+   "test": "test_typeof",
+   "op": "render",
+   "template": "{{ True | typeof }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "bool",
+    "result_type": "str",
+    "rendered": "bool"
+   }
+  },
+  {
+   "id": "test_typeof#2",
+   "test": "test_typeof",
+   "op": "render",
+   "template": "{{ typeof(True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "bool",
+    "result_type": "str",
+    "rendered": "bool"
+   }
+  },
+  {
+   "id": "test_typeof#3",
+   "test": "test_typeof",
+   "op": "render",
+   "template": "{{ [1, 2, 3] | typeof }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "list",
+    "result_type": "str",
+    "rendered": "list"
+   }
+  },
+  {
+   "id": "test_typeof#4",
+   "test": "test_typeof",
+   "op": "render",
+   "template": "{{ typeof([1, 2, 3]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "list",
+    "result_type": "str",
+    "rendered": "list"
+   }
+  },
+  {
+   "id": "test_typeof#5",
+   "test": "test_typeof",
+   "op": "render",
+   "template": "{{ 1 | typeof }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "int",
+    "result_type": "str",
+    "rendered": "int"
+   }
+  },
+  {
+   "id": "test_typeof#6",
+   "test": "test_typeof",
+   "op": "render",
+   "template": "{{ typeof(1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "int",
+    "result_type": "str",
+    "rendered": "int"
+   }
+  },
+  {
+   "id": "test_typeof#7",
+   "test": "test_typeof",
+   "op": "render",
+   "template": "{{ 1.1 | typeof }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "float",
+    "result_type": "str",
+    "rendered": "float"
+   }
+  },
+  {
+   "id": "test_typeof#8",
+   "test": "test_typeof",
+   "op": "render",
+   "template": "{{ typeof(1.1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "float",
+    "result_type": "str",
+    "rendered": "float"
+   }
+  },
+  {
+   "id": "test_typeof#9",
+   "test": "test_typeof",
+   "op": "render",
+   "template": "{{ None | typeof }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "NoneType",
+    "result_type": "str",
+    "rendered": "NoneType"
+   }
+  },
+  {
+   "id": "test_typeof#10",
+   "test": "test_typeof",
+   "op": "render",
+   "template": "{{ typeof(None) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "NoneType",
+    "result_type": "str",
+    "rendered": "NoneType"
+   }
+  },
+  {
+   "id": "test_typeof#11",
+   "test": "test_typeof",
+   "op": "render",
+   "template": "{{ 'Home Assistant' | typeof }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "str",
+    "result_type": "str",
+    "rendered": "str"
+   }
+  },
+  {
+   "id": "test_typeof#12",
+   "test": "test_typeof",
+   "op": "render",
+   "template": "{{ typeof('Home Assistant') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "str",
+    "result_type": "str",
+    "rendered": "str"
+   }
+  },
+  {
+   "id": "test_combine#1",
+   "test": "test_combine",
+   "op": "render",
+   "template": "{{ {'a': 1, 'b': 2} | combine({'b': 3, 'c': 4}) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "a": 1,
+     "b": 3,
+     "c": 4
+    },
+    "result_type": "dict",
+    "rendered": "{'a': 1, 'b': 3, 'c': 4}"
+   }
+  },
+  {
+   "id": "test_combine#2",
+   "test": "test_combine",
+   "op": "render",
+   "template": "{{ combine({'a': 1, 'b': 2}, {'b': 3, 'c': 4}) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "a": 1,
+     "b": 3,
+     "c": 4
+    },
+    "result_type": "dict",
+    "rendered": "{'a': 1, 'b': 3, 'c': 4}"
+   }
+  },
+  {
+   "id": "test_combine#3",
+   "test": "test_combine",
+   "op": "render",
+   "template": "{{ combine({'a': 1, 'b': {'x': 1}}, {'b': {'y': 2}, 'c': 4}, recursive=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "a": 1,
+     "b": {
+      "x": 1,
+      "y": 2
+     },
+     "c": 4
+    },
+    "result_type": "dict",
+    "rendered": "{'a': 1, 'b': {'x': 1, 'y': 2}, 'c': 4}"
+   }
+  },
+  {
+   "id": "test_combine#4",
+   "test": "test_combine",
+   "op": "render",
+   "template": "{{ combine({'a': 1, 'b': {'x': 1}}, {'b': {'y': 2}, 'c': 4}, recursive=False) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "a": 1,
+     "b": {
+      "y": 2
+     },
+     "c": 4
+    },
+    "result_type": "dict",
+    "rendered": "{'a': 1, 'b': {'y': 2}, 'c': 4}"
+   }
+  },
+  {
+   "id": "test_combine#5",
+   "test": "test_combine",
+   "op": "render",
+   "template": "{{ combine({'a': 1, 'b': none}, {'b': {'y': 2}, 'c': 4}, recursive=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "a": 1,
+     "b": {
+      "y": 2
+     },
+     "c": 4
+    },
+    "result_type": "dict",
+    "rendered": "{'a': 1, 'b': {'y': 2}, 'c': 4}"
+   }
+  },
+  {
+   "id": "test_combine#6",
+   "test": "test_combine",
+   "op": "render",
+   "template": "{{ combine() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TypeError: combine expected at least 1 argument, got 0",
+     "cause": {
+      "class": "TypeError",
+      "module": "builtins",
+      "message": "combine expected at least 1 argument, got 0"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_combine#7",
+   "test": "test_combine",
+   "op": "render",
+   "template": "{{ {'a': 1} | combine('not a dict') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TypeError: combine expected a dict, got str",
+     "cause": {
+      "class": "TypeError",
+      "module": "builtins",
+      "message": "combine expected a dict, got str"
+     }
+    }
+   }
+  }
+ ]
+}

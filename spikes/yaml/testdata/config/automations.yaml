@@ -1,0 +1,18 @@
+- id: '1700000000000'
+  alias: Morning lights
+  description: ''
+  triggers:
+  - trigger: time
+    at: 07:30:00
+  - trigger: sun
+    event: sunrise
+    offset: -0:30:00
+  conditions: []
+  actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.kitchen
+    data:
+      brightness_pct: 80
+      transition: 2.5
+  mode: single

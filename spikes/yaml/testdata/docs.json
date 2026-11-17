@@ -1,0 +1,1200 @@
+{
+ "meta": {
+  "pyyaml": "6.0.3",
+  "c_loader": true
+ },
+ "cases": [
+  {
+   "name": "dup_keys",
+   "in": "a: 1\nb: 2\na: 3\n",
+   "value": {
+    "file": "<unicode string>",
+    "line": 1,
+    "t": "map",
+    "items": [
+     [
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "int",
+       "v": "3"
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 2,
+       "t": "str",
+       "v": "b"
+      },
+      {
+       "t": "int",
+       "v": "2"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "dup_numeric_keys",
+   "in": "1: int\n1.0: float\ntrue: bool\n",
+   "value": {
+    "file": "<unicode string>",
+    "line": 1,
+    "t": "map",
+    "items": [
+     [
+      {
+       "t": "int",
+       "v": "1"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 3,
+       "t": "str",
+       "v": "bool"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "dup_bool_keys",
+   "in": "on: a\nyes: b\nTrue: c\n",
+   "value": {
+    "file": "<unicode string>",
+    "line": 1,
+    "t": "map",
+    "items": [
+     [
+      {
+       "t": "bool",
+       "v": true
+      },
+      {
+       "file": "<unicode string>",
+       "line": 3,
+       "t": "str",
+       "v": "c"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "merge_override",
+   "in": "base: &b {x: 1, y: 2}\nm:\n  y: 20\n  <<: *b\n  z: 3\n",
+   "value": {
+    "file": "<unicode string>",
+    "line": 1,
+    "t": "map",
+    "items": [
+     [
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "str",
+       "v": "base"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "<unicode string>",
+          "line": 1,
+          "t": "str",
+          "v": "x"
+         },
+         {
+          "t": "int",
+          "v": "1"
+         }
+        ],
+        [
+         {
+          "file": "<unicode string>",
+          "line": 1,
+          "t": "str",
+          "v": "y"
+         },
+         {
+          "t": "int",
+          "v": "2"
+         }
+        ]
+       ]
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 2,
+       "t": "str",
+       "v": "m"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 3,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "<unicode string>",
+          "line": 1,
+          "t": "str",
+          "v": "x"
+         },
+         {
+          "t": "int",
+          "v": "1"
+         }
+        ],
+        [
+         {
+          "file": "<unicode string>",
+          "line": 1,
+          "t": "str",
+          "v": "y"
+         },
+         {
+          "t": "int",
+          "v": "20"
+         }
+        ],
+        [
+         {
+          "file": "<unicode string>",
+          "line": 5,
+          "t": "str",
+          "v": "z"
+         },
+         {
+          "t": "int",
+          "v": "3"
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "merge_list_order",
+   "in": "a: &a {k: a, only_a: 1}\nb: &b {k: b, only_b: 1}\nm:\n  <<: [*a, *b]\n  own: 1\n",
+   "value": {
+    "file": "<unicode string>",
+    "line": 1,
+    "t": "map",
+    "items": [
+     [
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "<unicode string>",
+          "line": 1,
+          "t": "str",
+          "v": "k"
+         },
+         {
+          "file": "<unicode string>",
+          "line": 1,
+          "t": "str",
+          "v": "a"
+         }
+        ],
+        [
+         {
+          "file": "<unicode string>",
+          "line": 1,
+          "t": "str",
+          "v": "only_a"
+         },
+         {
+          "t": "int",
+          "v": "1"
+         }
+        ]
+       ]
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 2,
+       "t": "str",
+       "v": "b"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 2,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "<unicode string>",
+          "line": 2,
+          "t": "str",
+          "v": "k"
+         },
+         {
+          "file": "<unicode string>",
+          "line": 2,
+          "t": "str",
+          "v": "b"
+         }
+        ],
+        [
+         {
+          "file": "<unicode string>",
+          "line": 2,
+          "t": "str",
+          "v": "only_b"
+         },
+         {
+          "t": "int",
+          "v": "1"
+         }
+        ]
+       ]
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 3,
+       "t": "str",
+       "v": "m"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 4,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "<unicode string>",
+          "line": 2,
+          "t": "str",
+          "v": "k"
+         },
+         {
+          "file": "<unicode string>",
+          "line": 1,
+          "t": "str",
+          "v": "a"
+         }
+        ],
+        [
+         {
+          "file": "<unicode string>",
+          "line": 2,
+          "t": "str",
+          "v": "only_b"
+         },
+         {
+          "t": "int",
+          "v": "1"
+         }
+        ],
+        [
+         {
+          "file": "<unicode string>",
+          "line": 1,
+          "t": "str",
+          "v": "only_a"
+         },
+         {
+          "t": "int",
+          "v": "1"
+         }
+        ],
+        [
+         {
+          "file": "<unicode string>",
+          "line": 5,
+          "t": "str",
+          "v": "own"
+         },
+         {
+          "t": "int",
+          "v": "1"
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "merge_nested",
+   "in": "a: &a {k: a}\nb: &b {<<: *a, j: b}\nm: {<<: *b, i: m}\n",
+   "value": {
+    "file": "<unicode string>",
+    "line": 1,
+    "t": "map",
+    "items": [
+     [
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "<unicode string>",
+          "line": 1,
+          "t": "str",
+          "v": "k"
+         },
+         {
+          "file": "<unicode string>",
+          "line": 1,
+          "t": "str",
+          "v": "a"
+         }
+        ]
+       ]
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 2,
+       "t": "str",
+       "v": "b"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 2,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "<unicode string>",
+          "line": 1,
+          "t": "str",
+          "v": "k"
+         },
+         {
+          "file": "<unicode string>",
+          "line": 1,
+          "t": "str",
+          "v": "a"
+         }
+        ],
+        [
+         {
+          "file": "<unicode string>",
+          "line": 2,
+          "t": "str",
+          "v": "j"
+         },
+         {
+          "file": "<unicode string>",
+          "line": 2,
+          "t": "str",
+          "v": "b"
+         }
+        ]
+       ]
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 3,
+       "t": "str",
+       "v": "m"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 3,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "<unicode string>",
+          "line": 1,
+          "t": "str",
+          "v": "k"
+         },
+         {
+          "file": "<unicode string>",
+          "line": 1,
+          "t": "str",
+          "v": "a"
+         }
+        ],
+        [
+         {
+          "file": "<unicode string>",
+          "line": 2,
+          "t": "str",
+          "v": "j"
+         },
+         {
+          "file": "<unicode string>",
+          "line": 2,
+          "t": "str",
+          "v": "b"
+         }
+        ],
+        [
+         {
+          "file": "<unicode string>",
+          "line": 3,
+          "t": "str",
+          "v": "i"
+         },
+         {
+          "file": "<unicode string>",
+          "line": 3,
+          "t": "str",
+          "v": "m"
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "merge_scalar_error",
+   "in": "m:\n  <<: 1\n",
+   "value": {
+    "t": "error",
+    "v": "YAMLException: while constructing a mapping\n  in \"<unicode string>\", line 2, column 3:\n      <<: 1\n      ^\nexpected a mapping or list of mappings for merging, but found scalar\n  in \"<unicode string>\", line 2, column 7:\n      <<: 1\n          ^"
+   }
+  },
+  {
+   "name": "merge_twice",
+   "in": "a: &a {k: a}\nb: &b {k: b}\nm:\n  <<: *a\n  <<: *b\n",
+   "value": {
+    "file": "<unicode string>",
+    "line": 1,
+    "t": "map",
+    "items": [
+     [
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "<unicode string>",
+          "line": 1,
+          "t": "str",
+          "v": "k"
+         },
+         {
+          "file": "<unicode string>",
+          "line": 1,
+          "t": "str",
+          "v": "a"
+         }
+        ]
+       ]
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 2,
+       "t": "str",
+       "v": "b"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 2,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "<unicode string>",
+          "line": 2,
+          "t": "str",
+          "v": "k"
+         },
+         {
+          "file": "<unicode string>",
+          "line": 2,
+          "t": "str",
+          "v": "b"
+         }
+        ]
+       ]
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 3,
+       "t": "str",
+       "v": "m"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 4,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "<unicode string>",
+          "line": 1,
+          "t": "str",
+          "v": "k"
+         },
+         {
+          "file": "<unicode string>",
+          "line": 2,
+          "t": "str",
+          "v": "b"
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "list_key_error",
+   "in": "? [a, b]\n: 1\n",
+   "value": {
+    "t": "error",
+    "v": "YAMLException: invalid key: \"['a', 'b']\"\n  in \"\", line 1, column 0"
+   }
+  },
+  {
+   "name": "anchors",
+   "in": "a: &x [1, 2]\nb: *x\nc: &s on\nd: *s\n",
+   "value": {
+    "file": "<unicode string>",
+    "line": 1,
+    "t": "map",
+    "items": [
+     [
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "seq",
+       "items": [
+        {
+         "t": "int",
+         "v": "1"
+        },
+        {
+         "t": "int",
+         "v": "2"
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 2,
+       "t": "str",
+       "v": "b"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "seq",
+       "items": [
+        {
+         "t": "int",
+         "v": "1"
+        },
+        {
+         "t": "int",
+         "v": "2"
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 3,
+       "t": "str",
+       "v": "c"
+      },
+      {
+       "t": "bool",
+       "v": true
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 4,
+       "t": "str",
+       "v": "d"
+      },
+      {
+       "t": "bool",
+       "v": true
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "multi_doc",
+   "in": "a: 1\n---\nb: 2\n",
+   "value": {
+    "t": "error",
+    "v": "YAMLException: expected a single document in the stream\n  in \"<unicode string>\", line 1, column 1:\n    a: 1\n    ^\nbut found another document\n  in \"<unicode string>\", line 2, column 1:\n    ---\n    ^"
+   }
+  },
+  {
+   "name": "empty_doc",
+   "in": "",
+   "value": {
+    "t": "null"
+   }
+  },
+  {
+   "name": "comment_only",
+   "in": "# nothing\n",
+   "value": {
+    "t": "null"
+   }
+  },
+  {
+   "name": "top_scalar",
+   "in": "010\n",
+   "value": {
+    "t": "int",
+    "v": "8"
+   }
+  },
+  {
+   "name": "top_list",
+   "in": "- 1:30\n- 1.e+3\n",
+   "value": {
+    "file": "<unicode string>",
+    "line": 1,
+    "t": "seq",
+    "items": [
+     {
+      "t": "int",
+      "v": "90"
+     },
+     {
+      "t": "float",
+      "v": "1000.0"
+     }
+    ]
+   }
+  },
+  {
+   "name": "flow",
+   "in": "{a: on, b: [off, ~, 0x10], c: {d: 1:00}}\n",
+   "value": {
+    "file": "<unicode string>",
+    "line": 1,
+    "t": "map",
+    "items": [
+     [
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "bool",
+       "v": true
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "str",
+       "v": "b"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "seq",
+       "items": [
+        {
+         "t": "bool",
+         "v": false
+        },
+        {
+         "t": "null"
+        },
+        {
+         "t": "int",
+         "v": "16"
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "str",
+       "v": "c"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "<unicode string>",
+          "line": 1,
+          "t": "str",
+          "v": "d"
+         },
+         {
+          "t": "int",
+          "v": "60"
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "block_scalars",
+   "in": "a: |\n  one\n  two\nb: >\n  one\n  two\nc: |-\n  010\n",
+   "value": {
+    "file": "<unicode string>",
+    "line": 1,
+    "t": "map",
+    "items": [
+     [
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "str",
+       "v": "one\ntwo\n"
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 4,
+       "t": "str",
+       "v": "b"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 4,
+       "t": "str",
+       "v": "one two\n"
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 7,
+       "t": "str",
+       "v": "c"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 7,
+       "t": "str",
+       "v": "010"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "positions",
+   "in": "a:\n  - x\n  -   y\n  - {k: v}\nb:\n\n  c: \"q\"\n  d: &anc tagged\n  e: !!str 1\n",
+   "value": {
+    "file": "<unicode string>",
+    "line": 1,
+    "t": "map",
+    "items": [
+     [
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 2,
+       "t": "seq",
+       "items": [
+        {
+         "file": "<unicode string>",
+         "line": 2,
+         "t": "str",
+         "v": "x"
+        },
+        {
+         "file": "<unicode string>",
+         "line": 3,
+         "t": "str",
+         "v": "y"
+        },
+        {
+         "file": "<unicode string>",
+         "line": 4,
+         "t": "map",
+         "items": [
+          [
+           {
+            "file": "<unicode string>",
+            "line": 4,
+            "t": "str",
+            "v": "k"
+           },
+           {
+            "file": "<unicode string>",
+            "line": 4,
+            "t": "str",
+            "v": "v"
+           }
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 5,
+       "t": "str",
+       "v": "b"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 7,
+       "t": "map",
+       "items": [
+        [
+         {
+          "file": "<unicode string>",
+          "line": 7,
+          "t": "str",
+          "v": "c"
+         },
+         {
+          "file": "<unicode string>",
+          "line": 7,
+          "t": "str",
+          "v": "q"
+         }
+        ],
+        [
+         {
+          "file": "<unicode string>",
+          "line": 8,
+          "t": "str",
+          "v": "d"
+         },
+         {
+          "file": "<unicode string>",
+          "line": 8,
+          "t": "str",
+          "v": "tagged"
+         }
+        ],
+        [
+         {
+          "file": "<unicode string>",
+          "line": 9,
+          "t": "str",
+          "v": "e"
+         },
+         {
+          "file": "<unicode string>",
+          "line": 9,
+          "t": "str",
+          "v": "1"
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "tab_indent_error",
+   "in": "a:\n\tb: 1\n",
+   "value": {
+    "t": "error",
+    "v": "YAMLException: while scanning for the next token\nfound character '\\t' that cannot start any token\n  in \"<unicode string>\", line 2, column 1:\n    \tb: 1\n    ^"
+   }
+  },
+  {
+   "name": "include_no_arg",
+   "in": "a: !include\n",
+   "value": {
+    "t": "error",
+    "v": "YAMLException:   in \"<unicode string>\", line 1, column 4: !include needs an argument."
+   }
+  },
+  {
+   "name": "secret_unsupported",
+   "in": "a: !secret foo\n",
+   "value": {
+    "t": "error",
+    "v": "YAMLException: Secrets not supported in this YAML file"
+   }
+  },
+  {
+   "name": "value_tag",
+   "in": "a: =\n",
+   "value": {
+    "t": "error",
+    "v": "YAMLException: could not determine a constructor for the tag 'tag:yaml.org,2002:value'\n  in \"<unicode string>\", line 1, column 4:\n    a: =\n       ^"
+   }
+  },
+  {
+   "name": "null_forms",
+   "in": "a:\nb: ~\nc: null\nd: [~, null, '']\n",
+   "value": {
+    "file": "<unicode string>",
+    "line": 1,
+    "t": "map",
+    "items": [
+     [
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "null"
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 2,
+       "t": "str",
+       "v": "b"
+      },
+      {
+       "t": "null"
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 3,
+       "t": "str",
+       "v": "c"
+      },
+      {
+       "t": "null"
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 4,
+       "t": "str",
+       "v": "d"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 4,
+       "t": "seq",
+       "items": [
+        {
+         "t": "null"
+        },
+        {
+         "t": "null"
+        },
+        {
+         "file": "<unicode string>",
+         "line": 4,
+         "t": "str",
+         "v": ""
+        }
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "long_int",
+   "in": "a: 123456789012345678901234567890\nb: -0x1_0000_0000_0000_0000\n",
+   "value": {
+    "file": "<unicode string>",
+    "line": 1,
+    "t": "map",
+    "items": [
+     [
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "int",
+       "v": "123456789012345678901234567890"
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 2,
+       "t": "str",
+       "v": "b"
+      },
+      {
+       "t": "int",
+       "v": "-18446744073709551616"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "env_default",
+   "in": "a: !env_var HAGO_SPIKE_UNSET some default  value\nb: !env_var HAGO_SPIKE_HOME ignored\n",
+   "value": {
+    "file": "<unicode string>",
+    "line": 1,
+    "t": "map",
+    "items": [
+     [
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "str",
+       "v": "some default value"
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 2,
+       "t": "str",
+       "v": "b"
+      },
+      {
+       "t": "str",
+       "v": "/home/spike"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "env_missing",
+   "in": "a: !env_var HAGO_SPIKE_UNSET\n",
+   "value": {
+    "t": "error",
+    "v": "YAMLException: HAGO_SPIKE_UNSET"
+   }
+  },
+  {
+   "name": "input_tag",
+   "in": "a: !input foo\nb: [!input bar]\n",
+   "value": {
+    "file": "<unicode string>",
+    "line": 1,
+    "t": "map",
+    "items": [
+     [
+      {
+       "file": "<unicode string>",
+       "line": 1,
+       "t": "str",
+       "v": "a"
+      },
+      {
+       "t": "input",
+       "v": "foo"
+      }
+     ],
+     [
+      {
+       "file": "<unicode string>",
+       "line": 2,
+       "t": "str",
+       "v": "b"
+      },
+      {
+       "file": "<unicode string>",
+       "line": 2,
+       "t": "seq",
+       "items": [
+        {
+         "t": "input",
+         "v": "bar"
+        }
+       ]
+      }
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+# Domains whose declarative metadata is embedded in hago.
+# Add a domain here when a Go package starts implementing it, then run:
+#   go run ./tools/hagen
+homeassistant
+persistent_notification
+
+# Stage 1 base platforms
+binary_sensor
+button
+light
+number
+select
+sensor
+switch
+text

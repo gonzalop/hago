@@ -1,0 +1,209 @@
+{
+ "schema_version": 1,
+ "ha_version": "2026.12.0.dev0",
+ "source": "tests/helpers/template/extensions/test_crypto.py",
+ "fixtures": {
+  "f1": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  }
+ },
+ "cases": [
+  {
+   "id": "test_md5#1",
+   "test": "test_md5",
+   "op": "render",
+   "template": "{{ md5('Home Assistant') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "3d15e5c102c3413d0337393c3287e006",
+    "result_type": "str",
+    "rendered": "3d15e5c102c3413d0337393c3287e006"
+   }
+  },
+  {
+   "id": "test_md5#2",
+   "test": "test_md5",
+   "op": "render",
+   "template": "{{ 'Home Assistant' | md5 }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "3d15e5c102c3413d0337393c3287e006",
+    "result_type": "str",
+    "rendered": "3d15e5c102c3413d0337393c3287e006"
+   }
+  },
+  {
+   "id": "test_sha1#1",
+   "test": "test_sha1",
+   "op": "render",
+   "template": "{{ sha1('Home Assistant') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "c8fd3bb19b94312664faa619af7729bdbf6e9f8a",
+    "result_type": "str",
+    "rendered": "c8fd3bb19b94312664faa619af7729bdbf6e9f8a"
+   }
+  },
+  {
+   "id": "test_sha1#2",
+   "test": "test_sha1",
+   "op": "render",
+   "template": "{{ 'Home Assistant' | sha1 }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "c8fd3bb19b94312664faa619af7729bdbf6e9f8a",
+    "result_type": "str",
+    "rendered": "c8fd3bb19b94312664faa619af7729bdbf6e9f8a"
+   }
+  },
+  {
+   "id": "test_sha256#1",
+   "test": "test_sha256",
+   "op": "render",
+   "template": "{{ sha256('Home Assistant') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2a366abb0cd47f51f3725bf0fb7ebcb4fefa6e20f4971e25fe2bb8da8145ce2b",
+    "result_type": "str",
+    "rendered": "2a366abb0cd47f51f3725bf0fb7ebcb4fefa6e20f4971e25fe2bb8da8145ce2b"
+   }
+  },
+  {
+   "id": "test_sha256#2",
+   "test": "test_sha256",
+   "op": "render",
+   "template": "{{ 'Home Assistant' | sha256 }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "2a366abb0cd47f51f3725bf0fb7ebcb4fefa6e20f4971e25fe2bb8da8145ce2b",
+    "result_type": "str",
+    "rendered": "2a366abb0cd47f51f3725bf0fb7ebcb4fefa6e20f4971e25fe2bb8da8145ce2b"
+   }
+  },
+  {
+   "id": "test_sha512#1",
+   "test": "test_sha512",
+   "op": "render",
+   "template": "{{ sha512('Home Assistant') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "9e3c2cdd1fbab0037378d37e1baf8a3a4bf92c54b56ad1d459deee30ccbb2acbebd7a3614552ea08992ad27dedeb7b4c5473525ba90cb73dbe8b9ec5f69295bb",
+    "result_type": "str",
+    "rendered": "9e3c2cdd1fbab0037378d37e1baf8a3a4bf92c54b56ad1d459deee30ccbb2acbebd7a3614552ea08992ad27dedeb7b4c5473525ba90cb73dbe8b9ec5f69295bb"
+   }
+  },
+  {
+   "id": "test_sha512#2",
+   "test": "test_sha512",
+   "op": "render",
+   "template": "{{ 'Home Assistant' | sha512 }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "9e3c2cdd1fbab0037378d37e1baf8a3a4bf92c54b56ad1d459deee30ccbb2acbebd7a3614552ea08992ad27dedeb7b4c5473525ba90cb73dbe8b9ec5f69295bb",
+    "result_type": "str",
+    "rendered": "9e3c2cdd1fbab0037378d37e1baf8a3a4bf92c54b56ad1d459deee30ccbb2acbebd7a3614552ea08992ad27dedeb7b4c5473525ba90cb73dbe8b9ec5f69295bb"
+   }
+  }
+ ]
+}

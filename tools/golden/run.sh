@@ -1,0 +1,126 @@
+#!/usr/bin/env bash
+# Regenerate golden files from the pinned real Home Assistant checkout.
+#
+#   tools/golden/run.sh template   # testdata/golden/template/*.json
+#   tools/golden/run.sh storage    # testdata/golden/storage/pinned/*
+#   tools/golden/run.sh all
+#
+# Environment overrides:
+#   HA_CORE   Home Assistant core checkout (default scratch/github.com/home-assistant/core)
+#   VENV      virtualenv location           (default scratch/venv)
+#   PYTHON    interpreter used to create it (default python3.14)
+set -euo pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO="$(cd "$HERE/../.." && pwd)"
+HA_CORE="${HA_CORE:-$REPO/scratch/github.com/home-assistant/core}"
+VENV="${VENV:-$REPO/scratch/venv}"
+PYTHON="${PYTHON:-python3.14}"
+TMP="$REPO/scratch/tmp-golden"
+
+# Test-only packages, pinned as in the checkout's requirements_test.txt /
+# packages/pytest-homeassistant/pyproject.toml.
+TEST_REQS=(
+	freezegun==1.5.5 pytest==9.2.0 pytest-aiohttp==1.1.1
+	pytest-asyncio==1.4.1.post1 pytest-freezer==0.4.9 pytest-socket==0.8.1
+	pytest-xdist==3.8.0 pytest-timeout==2.4.0 pytest-unordered==0.8.0
+	requests-mock==1.12.1 respx==0.23.1 syrupy==6.1.1 mock-open==1.4.0
+	paho-mqtt==2.1.0 bleak-retry-connector==4.7.1
+)
+
+ensure_venv() {
+	if [[ ! -d "$HA_CORE/homeassistant" ]]; then
+		echo "Home Assistant checkout not found at $HA_CORE" >&2
+		exit 1
+	fi
+	if [[ -x "$VENV/bin/python" && -f "$VENV/.hago-golden-ok" ]]; then
+		return
+	fi
+	echo ">> creating venv at $VENV" >&2
+	"$PYTHON" -m venv "$VENV"
+	# Not `pip install -e`: that would write egg-info into the checkout.
+	# Home Assistant is used straight from the checkout through PYTHONPATH.
+	"$VENV/bin/pip" install -q --disable-pip-version-check \
+		-r "$HA_CORE/requirements.txt" \
+		-c "$HA_CORE/homeassistant/package_constraints.txt" \
+		"${TEST_REQS[@]}"
+	touch "$VENV/.hago-golden-ok"
+}
+
+# Keep the checkout pristine (no __pycache__, no .pytest_cache) and make
+# str hashing, hence set iteration order, identical between runs.
+common_env() {
+	mkdir -p "$TMP"
+	export PYTHONPYCACHEPREFIX="$TMP/pycache"
+	export PYTHONHASHSEED=0
+	export PYTHONPATH="$HERE:$HA_CORE:$HA_CORE/packages/pytest-homeassistant"
+}
+
+run_template() {
+	local out="$REPO/testdata/golden/template"
+	common_env
+	rm -rf "$out"
+	mkdir -p "$out"
+	export HAGO_GOLDEN_OUT="$out"
+	export HAGO_GOLDEN_ROOT="tests/helpers/template/"
+	export HAGO_GOLDEN_NOFREEZE="$HERE/template_nofreeze.txt"
+	export HAGO_GOLDEN_SKIP="$HERE/template_skip.txt"
+	echo ">> running Home Assistant template tests under the recorder" >&2
+	# hago_golden.plugin must come first: it replaces the id generators before
+	# Home Assistant is imported. A non-zero pytest exit is tolerated; tests
+	# that did not pass are listed in _summary.json and their renders dropped.
+	(cd "$HA_CORE" && "$VENV/bin/python" -m pytest \
+		-p hago_golden.plugin -p pytest_homeassistant.bootstrap \
+		-p no:cacheprovider -q --show-capture=no --tb=line \
+		tests/helpers/template) >"$TMP/template-pytest.log" 2>&1 || true
+	tail -n 3 "$TMP/template-pytest.log" >&2
+	if [[ ! -f "$out/_summary.json" ]]; then
+		echo "no goldens written; see $TMP/template-pytest.log" >&2
+		exit 1
+	fi
+	"$VENV/bin/python" "$HERE/summary.py" "$out/_summary.json"
+}
+
+run_storage() {
+	local out="$REPO/testdata/golden/storage/pinned"
+	common_env
+	# The frontend is one of Home Assistant's always-on integrations; without
+	# its package `frontend` (and what depends on it) fails to set up.
+	if ! "$VENV/bin/python" -c 'import hass_frontend' 2>/dev/null; then
+		local pin
+		pin="$(sed -n 's/^\(home-assistant-frontend==.*\)$/\1/p' "$HA_CORE/requirements_all.txt")"
+		echo ">> installing $pin" >&2
+		"$VENV/bin/pip" install -q --disable-pip-version-check \
+			-c "$HA_CORE/homeassistant/package_constraints.txt" "$pin"
+	fi
+	rm -rf "$TMP/storage-config"
+	mkdir -p "$TMP/storage-config"
+	echo ">> seeding a throwaway Home Assistant instance" >&2
+	"$VENV/bin/python" "$HERE/storage_seed.py" "$TMP/storage-config" \
+		>"$TMP/storage-seed.log" 2>&1 || {
+		tail -n 30 "$TMP/storage-seed.log" >&2
+		echo "storage seeding failed; see $TMP/storage-seed.log" >&2
+		exit 1
+	}
+	rm -rf "$out"
+	mkdir -p "$out"
+	cp -a "$TMP/storage-config/.storage" "$out/.storage"
+	# The always-on `marketplace` integration downloads a multi-megabyte
+	# catalogue; it is a hago non-goal and not reproducible, so leave it out.
+	rm -f "$out"/.storage/marketplace.*
+	cp "$TMP/storage-config/configuration.yaml" "$out/configuration.yaml"
+	cp "$TMP/storage-config/.HA_VERSION" "$out/.HA_VERSION"
+	cp "$TMP/storage-config/seed-manifest.json" "$out/seed-manifest.json"
+	echo ">> wrote $out" >&2
+	ls "$out/.storage" >&2
+}
+
+case "${1:-}" in
+template) ensure_venv && run_template ;;
+storage) ensure_venv && run_storage ;;
+all) ensure_venv && run_template && run_storage ;;
+*)
+	echo "usage: $0 {template|storage|all}" >&2
+	exit 2
+	;;
+esac

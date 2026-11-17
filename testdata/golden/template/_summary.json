@@ -1,0 +1,274 @@
+{
+ "schema_version": 1,
+ "ha_version": "2026.12.0.dev0",
+ "frozen_now": "2026-06-15 12:34:56.789012+00:00",
+ "files": {
+  "extensions_areas.json": {
+   "source": "tests/helpers/template/extensions/test_areas.py",
+   "cases": 42,
+   "errors": 0,
+   "fixtures": 14,
+   "ops": {
+    "render_to_info": 42
+   }
+  },
+  "extensions_base64.json": {
+   "source": "tests/helpers/template/extensions/test_base64.py",
+   "cases": 6,
+   "errors": 0,
+   "fixtures": 1,
+   "ops": {
+    "render": 6
+   }
+  },
+  "extensions_collection.json": {
+   "source": "tests/helpers/template/extensions/test_collection.py",
+   "cases": 90,
+   "errors": 4,
+   "fixtures": 1,
+   "ops": {
+    "render": 90
+   }
+  },
+  "extensions_config_entries.json": {
+   "source": "tests/helpers/template/extensions/test_config_entries.py",
+   "cases": 18,
+   "errors": 2,
+   "fixtures": 5,
+   "ops": {
+    "render": 9,
+    "render_to_info": 9
+   }
+  },
+  "extensions_crypto.json": {
+   "source": "tests/helpers/template/extensions/test_crypto.py",
+   "cases": 8,
+   "errors": 0,
+   "fixtures": 1,
+   "ops": {
+    "render": 8
+   }
+  },
+  "extensions_datetime.json": {
+   "source": "tests/helpers/template/extensions/test_datetime.py",
+   "cases": 153,
+   "errors": 9,
+   "fixtures": 7,
+   "ops": {
+    "render": 146,
+    "render_to_info": 7
+   }
+  },
+  "extensions_devices.json": {
+   "source": "tests/helpers/template/extensions/test_devices.py",
+   "cases": 62,
+   "errors": 2,
+   "fixtures": 12,
+   "ops": {
+    "render": 3,
+    "render_to_info": 59
+   }
+  },
+  "extensions_entities.json": {
+   "source": "tests/helpers/template/extensions/test_entities.py",
+   "cases": 16,
+   "errors": 0,
+   "fixtures": 10,
+   "ops": {
+    "render": 16
+   }
+  },
+  "extensions_floors.json": {
+   "source": "tests/helpers/template/extensions/test_floors.py",
+   "cases": 55,
+   "errors": 0,
+   "fixtures": 7,
+   "ops": {
+    "render_to_info": 55
+   }
+  },
+  "extensions_functional.json": {
+   "source": "tests/helpers/template/extensions/test_functional.py",
+   "cases": 72,
+   "errors": 7,
+   "fixtures": 1,
+   "ops": {
+    "render": 69,
+    "render_with_possible_json_value": 3
+   }
+  },
+  "extensions_issues.json": {
+   "source": "tests/helpers/template/extensions/test_issues.py",
+   "cases": 11,
+   "errors": 0,
+   "fixtures": 5,
+   "ops": {
+    "render_to_info": 11
+   }
+  },
+  "extensions_labels.json": {
+   "source": "tests/helpers/template/extensions/test_labels.py",
+   "cases": 61,
+   "errors": 0,
+   "fixtures": 13,
+   "ops": {
+    "render_to_info": 61
+   }
+  },
+  "extensions_math.json": {
+   "source": "tests/helpers/template/extensions/test_math.py",
+   "cases": 199,
+   "errors": 35,
+   "fixtures": 3,
+   "ops": {
+    "render": 199
+   }
+  },
+  "extensions_regex.json": {
+   "source": "tests/helpers/template/extensions/test_regex.py",
+   "cases": 26,
+   "errors": 2,
+   "fixtures": 1,
+   "ops": {
+    "render": 26
+   }
+  },
+  "extensions_serialization.json": {
+   "source": "tests/helpers/template/extensions/test_serialization.py",
+   "cases": 28,
+   "errors": 2,
+   "fixtures": 1,
+   "ops": {
+    "render": 27,
+    "render_to_info": 1
+   }
+  },
+  "extensions_state.json": {
+   "source": "tests/helpers/template/extensions/test_state.py",
+   "cases": 129,
+   "errors": 3,
+   "fixtures": 38,
+   "ops": {
+    "render": 85,
+    "render_to_info": 44
+   }
+  },
+  "extensions_string.json": {
+   "source": "tests/helpers/template/extensions/test_string.py",
+   "cases": 43,
+   "errors": 0,
+   "fixtures": 1,
+   "ops": {
+    "render": 43
+   }
+  },
+  "extensions_type_cast.json": {
+   "source": "tests/helpers/template/extensions/test_type_cast.py",
+   "cases": 102,
+   "errors": 10,
+   "fixtures": 4,
+   "ops": {
+    "render": 102
+   }
+  },
+  "extensions_version.json": {
+   "source": "tests/helpers/template/extensions/test_version.py",
+   "cases": 7,
+   "errors": 1,
+   "fixtures": 1,
+   "ops": {
+    "render": 7
+   }
+  },
+  "init.json": {
+   "source": "tests/helpers/template/test_init.py",
+   "cases": 177,
+   "errors": 20,
+   "fixtures": 24,
+   "ops": {
+    "ensure_valid": 9,
+    "render": 139,
+    "render_to_info": 18,
+    "render_with_possible_json_value": 11
+   }
+  },
+  "render_info.json": {
+   "source": "tests/helpers/template/test_render_info.py",
+   "cases": 4,
+   "errors": 2,
+   "fixtures": 1,
+   "ops": {
+    "render": 1,
+    "render_to_info": 3
+   }
+  },
+  "states.json": {
+   "source": "tests/helpers/template/test_states.py",
+   "cases": 15,
+   "errors": 4,
+   "fixtures": 4,
+   "ops": {
+    "render": 15
+   }
+  }
+ },
+ "total_cases": 1324,
+ "tests_collected": 494,
+ "tests_not_passed": [
+  "tests/helpers/template/extensions/test_state.py::test_state_translated"
+ ],
+ "tests_skipped_by_harness": [
+  "tests/helpers/template/test_init.py::test_compiled_code_cache_is_bounded",
+  "tests/helpers/template/test_init.py::test_compiled_code_cache_alive_templates"
+ ],
+ "tests_without_captures": [
+  "tests/helpers/template/extensions/test_base.py::test_hass_property_raises_when_hass_is_none",
+  "tests/helpers/template/extensions/test_base.py::test_requires_hass_functions_not_registered_without_hass",
+  "tests/helpers/template/extensions/test_base.py::test_requires_hass_false_functions_registered_without_hass",
+  "tests/helpers/template/extensions/test_base.py::test_limited_ok_functions_not_registered_in_limited_env",
+  "tests/helpers/template/extensions/test_base.py::test_limited_ok_true_functions_registered_in_limited_env",
+  "tests/helpers/template/extensions/test_base.py::test_function_registered_as_global",
+  "tests/helpers/template/extensions/test_base.py::test_function_registered_as_filter",
+  "tests/helpers/template/extensions/test_base.py::test_function_registered_as_test",
+  "tests/helpers/template/extensions/test_base.py::test_function_registered_as_multiple_types",
+  "tests/helpers/template/extensions/test_base.py::test_multiple_functions_registered",
+  "tests/helpers/template/extensions/test_math.py::test_wrap_never_returns_max[tiny_negative]",
+  "tests/helpers/template/extensions/test_math.py::test_wrap_never_returns_max[tiny_negative_angle]",
+  "tests/helpers/template/extensions/test_math.py::test_wrap_never_returns_max[tiny_below_offset_min]",
+  "tests/helpers/template/extensions/test_math.py::test_wrap_never_returns_max[small_negative_representable]",
+  "tests/helpers/template/extensions/test_math.py::test_remap_clamp_stays_within_output_range[above_range]",
+  "tests/helpers/template/extensions/test_math.py::test_remap_clamp_stays_within_output_range[above_range_inverted_output]",
+  "tests/helpers/template/extensions/test_math.py::test_remap_clamp_stays_within_output_range[above_range_mixed_sign_output]",
+  "tests/helpers/template/extensions/test_math.py::test_remap_clamp_stays_within_output_range[below_range]",
+  "tests/helpers/template/extensions/test_math.py::test_remap_with_steps",
+  "tests/helpers/template/extensions/test_math.py::test_remap_with_mirror",
+  "tests/helpers/template/extensions/test_math.py::test_remap_with_mirror_far_below_range[second_period_below]",
+  "tests/helpers/template/extensions/test_math.py::test_remap_with_mirror_far_below_range[second_period_below_near_end]",
+  "tests/helpers/template/extensions/test_math.py::test_remap_with_mirror_far_below_range[two_widths_below]",
+  "tests/helpers/template/extensions/test_math.py::test_remap_with_mirror_far_below_range[third_period_below]",
+  "tests/helpers/template/extensions/test_math.py::test_remap_with_mirror_far_below_range[fourth_period_below]",
+  "tests/helpers/template/test_context.py::test_template_context_manager",
+  "tests/helpers/template/test_context.py::test_template_context_manager_context",
+  "tests/helpers/template/test_context.py::test_global_template_context_manager",
+  "tests/helpers/template/test_context.py::test_render_with_context",
+  "tests/helpers/template/test_context.py::test_render_with_context_sets_context",
+  "tests/helpers/template/test_helpers.py::test_raise_no_default",
+  "tests/helpers/template/test_helpers.py::test_resolve_area_id",
+  "tests/helpers/template/test_init.py::test_template_equality",
+  "tests/helpers/template/test_init.py::test_result_as_boolean",
+  "tests/helpers/template/test_init.py::test_is_template_string",
+  "tests/helpers/template/test_render_info.py::test_render_info_initialization",
+  "tests/helpers/template/test_render_info.py::test_render_info_repr",
+  "tests/helpers/template/test_render_info.py::test_render_info_result",
+  "tests/helpers/template/test_render_info.py::test_render_info_filter_domains_and_entities",
+  "tests/helpers/template/test_render_info.py::test_render_info_filter_entities",
+  "tests/helpers/template/test_render_info.py::test_render_info_filter_lifecycle_domains",
+  "tests/helpers/template/test_render_info.py::test_render_info_freeze_static",
+  "tests/helpers/template/test_render_info.py::test_render_info_freeze",
+  "tests/helpers/template/test_render_info.py::test_render_info_freeze_filters",
+  "tests/helpers/template/test_render_info.py::test_render_info_context_var",
+  "tests/helpers/template/test_states.py::test_template_states_blocks_setitem",
+  "tests/helpers/template/test_states.py::test_template_states_can_serialize",
+  "tests/helpers/template/test_states.py::test_lru_increases_with_many_entities"
+ ]
+}

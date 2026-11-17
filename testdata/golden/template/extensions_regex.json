@@ -1,0 +1,607 @@
+{
+ "schema_version": 1,
+ "ha_version": "2026.12.0.dev0",
+ "source": "tests/helpers/template/extensions/test_regex.py",
+ "fixtures": {
+  "f1": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  }
+ },
+ "cases": [
+  {
+   "id": "test_regex_match#1",
+   "test": "test_regex_match",
+   "op": "render",
+   "template": "{{ '123-456-7890' | regex_match('(\\\\d{3})-(\\\\d{3})-(\\\\d{4})') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_regex_match#2",
+   "test": "test_regex_match",
+   "op": "render",
+   "template": "{{ 'Home Assistant test' | regex_match('home', True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_regex_match#3",
+   "test": "test_regex_match",
+   "op": "render",
+   "template": "{{ 'Another Home Assistant test'|regex_match('Home') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_regex_match#4",
+   "test": "test_regex_match",
+   "op": "render",
+   "template": "{{ ['Home Assistant test'] | regex_match('.*Assist') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_match_test#1",
+   "test": "test_match_test",
+   "op": "render",
+   "template": "{{ '123-456-7890' is match('(\\\\d{3})-(\\\\d{3})-(\\\\d{4})') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_regex_search#1",
+   "test": "test_regex_search",
+   "op": "render",
+   "template": "{{ '123-456-7890' | regex_search('(\\\\d{3})-(\\\\d{3})-(\\\\d{4})') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_regex_search#2",
+   "test": "test_regex_search",
+   "op": "render",
+   "template": "{{ 'Home Assistant test' | regex_search('home', True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_regex_search#3",
+   "test": "test_regex_search",
+   "op": "render",
+   "template": "{{ 'Another Home Assistant test' | regex_search('Home') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_regex_search#4",
+   "test": "test_regex_search",
+   "op": "render",
+   "template": "{{ ['Home Assistant test'] | regex_search('Assist') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_search_test#1",
+   "test": "test_search_test",
+   "op": "render",
+   "template": "{{ '123-456-7890' is search('(\\\\d{3})-(\\\\d{3})-(\\\\d{4})') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_regex_replace#1",
+   "test": "test_regex_replace",
+   "op": "render",
+   "template": "{{ 'Hello World' | regex_replace('(Hello\\\\s)',) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "World",
+    "result_type": "str",
+    "rendered": "World"
+   }
+  },
+  {
+   "id": "test_regex_replace#2",
+   "test": "test_regex_replace",
+   "op": "render",
+   "template": "{{ ['Home hinderant test'] | regex_replace('hinder', 'Assist') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     "Home Assistant test"
+    ],
+    "result_type": "list",
+    "rendered": "['Home Assistant test']"
+   }
+  },
+  {
+   "id": "test_regex_findall#1",
+   "test": "test_regex_findall",
+   "op": "render",
+   "template": "{{ 'Flight from JFK to LHR' | regex_findall('([A-Z]{3})') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     "JFK",
+     "LHR"
+    ],
+    "result_type": "list",
+    "rendered": "['JFK', 'LHR']"
+   }
+  },
+  {
+   "id": "test_regex_findall_index#1",
+   "test": "test_regex_findall_index",
+   "op": "render",
+   "template": "{{ 'Flight from JFK to LHR' | regex_findall_index('([A-Z]{3})', 0) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "JFK",
+    "result_type": "str",
+    "rendered": "JFK"
+   }
+  },
+  {
+   "id": "test_regex_findall_index#2",
+   "test": "test_regex_findall_index",
+   "op": "render",
+   "template": "{{ 'Flight from JFK to LHR' | regex_findall_index('([A-Z]{3})', 1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "LHR",
+    "result_type": "str",
+    "rendered": "LHR"
+   }
+  },
+  {
+   "id": "test_regex_ignorecase_parameter#1",
+   "test": "test_regex_ignorecase_parameter",
+   "op": "render",
+   "template": "{{ 'TEST' | regex_match('test', True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_regex_ignorecase_parameter#2",
+   "test": "test_regex_ignorecase_parameter",
+   "op": "render",
+   "template": "{{ 'TEST STRING' | regex_search('test', True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_regex_ignorecase_parameter#3",
+   "test": "test_regex_ignorecase_parameter",
+   "op": "render",
+   "template": "{{ 'TEST' | regex_replace('test', 'replaced', True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "replaced",
+    "result_type": "str",
+    "rendered": "replaced"
+   }
+  },
+  {
+   "id": "test_regex_ignorecase_parameter#4",
+   "test": "test_regex_ignorecase_parameter",
+   "op": "render",
+   "template": "{{ 'TEST test Test' | regex_findall('test', True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     "TEST",
+     "test",
+     "Test"
+    ],
+    "result_type": "list",
+    "rendered": "['TEST', 'test', 'Test']"
+   }
+  },
+  {
+   "id": "test_regex_with_non_string_input#1",
+   "test": "test_regex_with_non_string_input",
+   "op": "render",
+   "template": "{{ 12345 | regex_match('\\\\d+') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_regex_with_non_string_input#2",
+   "test": "test_regex_with_non_string_input",
+   "op": "render",
+   "template": "{{ [1, 2, 3] | regex_search('\\\\d') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_regex_edge_cases#1",
+   "test": "test_regex_edge_cases",
+   "op": "render",
+   "template": "{{ '' | regex_match('.*') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_regex_edge_cases#2",
+   "test": "test_regex_edge_cases",
+   "op": "render",
+   "template": "{{ 'test' | regex_findall_index('t', 5) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "IndexError: list index out of range",
+     "cause": {
+      "class": "IndexError",
+      "module": "builtins",
+      "message": "list index out of range"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_regex_edge_cases#3",
+   "test": "test_regex_edge_cases",
+   "op": "render",
+   "template": "{{ 'test' | regex_match('[') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "PatternError: unterminated character set at position 0",
+     "cause": {
+      "class": "PatternError",
+      "module": "re",
+      "message": "unterminated character set at position 0"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_regex_groups_and_replacement_patterns#1",
+   "test": "test_regex_groups_and_replacement_patterns",
+   "op": "render",
+   "template": "{{ 'John Doe' | regex_replace('(\\\\w+) (\\\\w+)', '\\\\2, \\\\1') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "Doe, John",
+    "result_type": "str",
+    "rendered": "Doe, John"
+   }
+  },
+  {
+   "id": "test_regex_groups_and_replacement_patterns#2",
+   "test": "test_regex_groups_and_replacement_patterns",
+   "op": "render",
+   "template": "{{ 'Email: test@example.com, Phone: 123-456-7890' | regex_findall('(\\\\w+@\\\\w+\\\\.\\\\w+)|(\\\\d{3}-\\\\d{3}-\\\\d{4})') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     {
+      "$t": "tuple",
+      "v": [
+       "test@example.com",
+       ""
+      ]
+     },
+     {
+      "$t": "tuple",
+      "v": [
+       "",
+       "123-456-7890"
+      ]
+     }
+    ],
+    "result_type": "list",
+    "rendered": "[('test@example.com', ''), ('', '123-456-7890')]"
+   }
+  }
+ ]
+}

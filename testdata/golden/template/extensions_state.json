@@ -1,0 +1,8116 @@
+{
+ "schema_version": 1,
+ "ha_version": "2026.12.0.dev0",
+ "source": "tests/helpers/template/extensions/test_state.py",
+ "fixtures": {
+  "f1": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "test.object",
+     "state": "happy",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f2": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  },
+  "f3": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "sensor.temperature",
+     "state": "10",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "test.object",
+     "state": "happy",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f4": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "test.object",
+     "state": "on",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f5": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "sensor.temperature",
+     "state": "10",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "test.object",
+     "state": "unknown",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f6": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "sensor.back_door",
+     "state": "open",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.temperature",
+     "state": "10",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "test.object",
+     "state": "happy",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f7": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "test.object",
+     "state": "available",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f8": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "test.object",
+     "state": "available",
+     "attributes": {
+      "mode": "on",
+      "exists": null
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f9": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "test.object",
+     "state": "available",
+     "attributes": {
+      "effect": "action",
+      "mode": "on"
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f10": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "sensor.test",
+     "state": "first",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f11": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "sensor.test",
+     "state": "second",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f12": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "climate.living_room",
+     "state": "heat",
+     "attributes": {
+      "fan_mode": "auto",
+      "hvac_action": "heating"
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "switch.test",
+     "state": "on",
+     "attributes": {
+      "some_attr": "some_value",
+      "numeric_attr": 42,
+      "bool_attr": true
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f13": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "climate.living_room",
+     "state": "heat",
+     "attributes": {
+      "fan_mode": "auto",
+      "hvac_action": "heating"
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "climate.test_platform_5678",
+     "state": "heat",
+     "attributes": {
+      "fan_mode": "auto"
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000004",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {
+    "entity": {
+     "entities": [
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": "01KV5ME84N0000000000000002",
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": null,
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "climate.test_platform_5678",
+       "hidden_by": null,
+       "icon": null,
+       "id": "e3e70682c2094cac629f6fbed82c07cd",
+       "has_entity_name": false,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": null,
+       "platform": "test_platform",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": "my_climate",
+       "unique_id": "5678",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      }
+     ],
+     "deleted_entities": [],
+     "settings": {
+      "entity_id_parts": null
+     }
+    },
+    "config_entries": [
+     {
+      "created_at": "2026-06-15T12:34:56.789012+00:00",
+      "data": {},
+      "discovery_keys": {},
+      "disabled_by": null,
+      "domain": "climate",
+      "entry_id": "01KV5ME84N0000000000000002",
+      "minor_version": 1,
+      "modified_at": "2026-06-15T12:34:56.789012+00:00",
+      "options": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "source": "user",
+      "subentries": [],
+      "title": "Mock Title",
+      "unique_id": null,
+      "version": 1
+     }
+    ]
+   }
+  },
+  "f14": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "test.unavailable",
+     "state": "unavailable",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "test.value1",
+     "state": "1",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f15": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "custom",
+    "unit_system": {
+     "length": "m",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "km/h"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "test.object",
+     "state": "happy",
+     "attributes": {
+      "latitude": {
+       "$t": "float",
+       "v": 32.87336
+      },
+      "longitude": {
+       "$t": "float",
+       "v": -117.22943
+      }
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f16": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "custom",
+    "unit_system": {
+     "length": "m",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "km/h"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "test.object",
+     "state": "happy",
+     "attributes": {
+      "latitude": {
+       "$t": "float",
+       "v": 32.87336
+      },
+      "longitude": {
+       "$t": "float",
+       "v": -117.22943
+      }
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "test.object_2",
+     "state": "happy",
+     "attributes": {
+      "latitude": {
+       "$t": "float",
+       "v": 32.87336
+      },
+      "longitude": {
+       "$t": "float",
+       "v": -117.22743
+      }
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f17": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "custom",
+    "unit_system": {
+     "length": "m",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "km/h"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  },
+  "f18": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "custom",
+    "unit_system": {
+     "length": "m",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "km/h"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "test.object_2",
+     "state": "happy",
+     "attributes": {
+      "latitude": {
+       "$t": "float",
+       "v": 32.87336
+      },
+      "longitude": {
+       "$t": "float",
+       "v": -117.22743
+      }
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f19": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "test.object_2",
+     "state": "happy",
+     "attributes": {
+      "latitude": 10
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f20": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "test.object_2",
+     "state": "happy",
+     "attributes": {
+      "latitude": {
+       "$t": "float",
+       "v": 32.87336
+      },
+      "longitude": {
+       "$t": "float",
+       "v": -117.22743
+      }
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f21": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "custom",
+    "unit_system": {
+     "length": "m",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "km/h"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "test.object",
+     "state": "happy",
+     "attributes": {
+      "latitude": {
+       "$t": "float",
+       "v": 32.87336
+      },
+      "longitude": {
+       "$t": "float",
+       "v": -117.22743
+      }
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f22": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "not_test_domain.but_closer",
+     "state": "happy",
+     "attributes": {
+      "latitude": {
+       "$t": "float",
+       "v": 32.87336
+      },
+      "longitude": {
+       "$t": "float",
+       "v": -117.22743
+      }
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "test_domain.object",
+     "state": "happy",
+     "attributes": {
+      "latitude": {
+       "$t": "float",
+       "v": 32.97336
+      },
+      "longitude": {
+       "$t": "float",
+       "v": -117.12743
+      }
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f23": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "test_domain.object",
+     "state": "happy",
+     "attributes": {
+      "latitude": {
+       "$t": "float",
+       "v": 32.97336
+      },
+      "longitude": {
+       "$t": "float",
+       "v": -117.12743
+      }
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "test_domain_2.and_closer",
+     "state": "happy",
+     "attributes": {
+      "latitude": {
+       "$t": "float",
+       "v": 32.87336
+      },
+      "longitude": {
+       "$t": "float",
+       "v": -117.22743
+      }
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f24": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": [
+     "group"
+    ]
+   },
+   "states": [
+    {
+     "entity_id": "group.new_group",
+     "state": "unknown",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ENTITY_ID",
+         "v": "entity_id"
+        },
+        {
+         "$t": "tuple",
+         "v": [
+          "test.object"
+         ]
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ORDER",
+         "v": "order"
+        },
+        0
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "new group"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "test.object",
+     "state": "happy",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f25": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": [
+     "group"
+    ]
+   },
+   "states": [
+    {
+     "entity_id": "group.new_group",
+     "state": "unknown",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ENTITY_ID",
+         "v": "entity_id"
+        },
+        {
+         "$t": "tuple",
+         "v": [
+          "test.object"
+         ]
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ORDER",
+         "v": "order"
+        },
+        0
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "new group"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "group.power_sensors",
+     "state": "unknown",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ENTITY_ID",
+         "v": "entity_id"
+        },
+        {
+         "$t": "tuple",
+         "v": [
+          "sensor.power_1",
+          "sensor.power_2",
+          "sensor.power_3"
+         ]
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ORDER",
+         "v": "order"
+        },
+        1
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "power sensors"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000007",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_1",
+     "state": "0",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000004",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_2",
+     "state": "200.2",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000005",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_3",
+     "state": "400.4",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000006",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "test.object",
+     "state": "happy",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f26": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": [
+     "group",
+     "group.light",
+     "light"
+    ]
+   },
+   "states": [
+    {
+     "entity_id": "group.new_group",
+     "state": "unknown",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ENTITY_ID",
+         "v": "entity_id"
+        },
+        {
+         "$t": "tuple",
+         "v": [
+          "test.object"
+         ]
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ORDER",
+         "v": "order"
+        },
+        0
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "new group"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "group.power_sensors",
+     "state": "unknown",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ENTITY_ID",
+         "v": "entity_id"
+        },
+        {
+         "$t": "tuple",
+         "v": [
+          "sensor.power_1",
+          "sensor.power_2",
+          "sensor.power_3"
+         ]
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ORDER",
+         "v": "order"
+        },
+        1
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "power sensors"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000007",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.first",
+     "state": "on",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000008",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.grouped",
+     "state": "on",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "LightEntityCapabilityAttribute",
+         "name": "SUPPORTED_COLOR_MODES",
+         "v": "supported_color_modes"
+        },
+        [
+         {
+          "$t": "enum",
+          "kind": "StrEnum",
+          "class": "ColorMode",
+          "name": "ONOFF",
+          "v": "onoff"
+         }
+        ]
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "LightEntityStateAttribute",
+         "name": "COLOR_MODE",
+         "v": "color_mode"
+        },
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ColorMode",
+         "name": "UNKNOWN",
+         "v": "unknown"
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ENTITY_ID",
+         "v": "entity_id"
+        },
+        [
+         "light.first",
+         "light.second"
+        ]
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "Grouped"
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "SUPPORTED_FEATURES",
+         "v": "supported_features"
+        },
+        {
+         "$t": "enum",
+         "kind": "IntFlag",
+         "class": "LightEntityFeature",
+         "name": null,
+         "v": 0
+        }
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000A",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.second",
+     "state": "off",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000009",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_1",
+     "state": "0",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000004",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_2",
+     "state": "200.2",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000005",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_3",
+     "state": "400.4",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000006",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "test.object",
+     "state": "happy",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f27": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": [
+     "group",
+     "group.light",
+     "light",
+     "zone"
+    ]
+   },
+   "states": [
+    {
+     "entity_id": "group.new_group",
+     "state": "unknown",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ENTITY_ID",
+         "v": "entity_id"
+        },
+        {
+         "$t": "tuple",
+         "v": [
+          "test.object"
+         ]
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ORDER",
+         "v": "order"
+        },
+        0
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "new group"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "group.power_sensors",
+     "state": "unknown",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ENTITY_ID",
+         "v": "entity_id"
+        },
+        {
+         "$t": "tuple",
+         "v": [
+          "sensor.power_1",
+          "sensor.power_2",
+          "sensor.power_3"
+         ]
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ORDER",
+         "v": "order"
+        },
+        1
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "power sensors"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000007",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.first",
+     "state": "on",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000008",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.grouped",
+     "state": "on",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "LightEntityCapabilityAttribute",
+         "name": "SUPPORTED_COLOR_MODES",
+         "v": "supported_color_modes"
+        },
+        [
+         {
+          "$t": "enum",
+          "kind": "StrEnum",
+          "class": "ColorMode",
+          "name": "ONOFF",
+          "v": "onoff"
+         }
+        ]
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "LightEntityStateAttribute",
+         "name": "COLOR_MODE",
+         "v": "color_mode"
+        },
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ColorMode",
+         "name": "UNKNOWN",
+         "v": "unknown"
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ENTITY_ID",
+         "v": "entity_id"
+        },
+        [
+         "light.first",
+         "light.second"
+        ]
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "Grouped"
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "SUPPORTED_FEATURES",
+         "v": "supported_features"
+        },
+        {
+         "$t": "enum",
+         "kind": "IntFlag",
+         "class": "LightEntityFeature",
+         "name": null,
+         "v": 0
+        }
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000A",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.second",
+     "state": "off",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000009",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_1",
+     "state": "0",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000004",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_2",
+     "state": "200.2",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000005",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_3",
+     "state": "400.4",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000006",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "test.object",
+     "state": "happy",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "zone.home",
+     "state": "0",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "LATITUDE",
+         "v": "latitude"
+        },
+        {
+         "$t": "float",
+         "v": 32.87336
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "LONGITUDE",
+         "v": "longitude"
+        },
+        {
+         "$t": "float",
+         "v": -117.22743
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "RADIUS",
+         "v": "radius"
+        },
+        100
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "PASSIVE",
+         "v": "passive"
+        },
+        false
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "PERSONS",
+         "v": "persons"
+        },
+        []
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "DEVICE_TRACKERS",
+         "v": "device_trackers"
+        },
+        []
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "EDITABLE",
+         "v": "editable"
+        },
+        true
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "ICON",
+         "v": "icon"
+        },
+        "mdi:home"
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "test home"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000D",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "zone.test",
+     "state": "0",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "LATITUDE",
+         "v": "latitude"
+        },
+        {
+         "$t": "float",
+         "v": 32.880837
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "LONGITUDE",
+         "v": "longitude"
+        },
+        {
+         "$t": "float",
+         "v": -117.237561
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "RADIUS",
+         "v": "radius"
+        },
+        {
+         "$t": "float",
+         "v": 250.0
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "PASSIVE",
+         "v": "passive"
+        },
+        false
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "PERSONS",
+         "v": "persons"
+        },
+        []
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "DEVICE_TRACKERS",
+         "v": "device_trackers"
+        },
+        []
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "EDITABLE",
+         "v": "editable"
+        },
+        false
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "Test"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000C",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f28": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": [
+     "group",
+     "group.light",
+     "light",
+     "zone"
+    ]
+   },
+   "states": [
+    {
+     "entity_id": "group.new_group",
+     "state": "unknown",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ENTITY_ID",
+         "v": "entity_id"
+        },
+        {
+         "$t": "tuple",
+         "v": [
+          "test.object"
+         ]
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ORDER",
+         "v": "order"
+        },
+        0
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "new group"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "group.power_sensors",
+     "state": "unknown",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ENTITY_ID",
+         "v": "entity_id"
+        },
+        {
+         "$t": "tuple",
+         "v": [
+          "sensor.power_1",
+          "sensor.power_2",
+          "sensor.power_3"
+         ]
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ORDER",
+         "v": "order"
+        },
+        1
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "power sensors"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000007",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.first",
+     "state": "on",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000008",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.grouped",
+     "state": "on",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "LightEntityCapabilityAttribute",
+         "name": "SUPPORTED_COLOR_MODES",
+         "v": "supported_color_modes"
+        },
+        [
+         {
+          "$t": "enum",
+          "kind": "StrEnum",
+          "class": "ColorMode",
+          "name": "ONOFF",
+          "v": "onoff"
+         }
+        ]
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "LightEntityStateAttribute",
+         "name": "COLOR_MODE",
+         "v": "color_mode"
+        },
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ColorMode",
+         "name": "UNKNOWN",
+         "v": "unknown"
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ENTITY_ID",
+         "v": "entity_id"
+        },
+        [
+         "light.first",
+         "light.second"
+        ]
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "Grouped"
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "SUPPORTED_FEATURES",
+         "v": "supported_features"
+        },
+        {
+         "$t": "enum",
+         "kind": "IntFlag",
+         "class": "LightEntityFeature",
+         "name": null,
+         "v": 0
+        }
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000A",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.second",
+     "state": "off",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000009",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "person.person1",
+     "state": "test",
+     "attributes": {
+      "in_zones": [
+       "zone.test"
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000F",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_1",
+     "state": "0",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000004",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_2",
+     "state": "200.2",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000005",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_3",
+     "state": "400.4",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000006",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "test.object",
+     "state": "happy",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "zone.home",
+     "state": "0",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "LATITUDE",
+         "v": "latitude"
+        },
+        {
+         "$t": "float",
+         "v": 32.87336
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "LONGITUDE",
+         "v": "longitude"
+        },
+        {
+         "$t": "float",
+         "v": -117.22743
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "RADIUS",
+         "v": "radius"
+        },
+        100
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "PASSIVE",
+         "v": "passive"
+        },
+        false
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "PERSONS",
+         "v": "persons"
+        },
+        []
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "DEVICE_TRACKERS",
+         "v": "device_trackers"
+        },
+        []
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "EDITABLE",
+         "v": "editable"
+        },
+        true
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "ICON",
+         "v": "icon"
+        },
+        "mdi:home"
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "test home"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000D",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "zone.test",
+     "state": "1",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "LATITUDE",
+         "v": "latitude"
+        },
+        {
+         "$t": "float",
+         "v": 32.880837
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "LONGITUDE",
+         "v": "longitude"
+        },
+        {
+         "$t": "float",
+         "v": -117.237561
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "RADIUS",
+         "v": "radius"
+        },
+        {
+         "$t": "float",
+         "v": 250.0
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "PASSIVE",
+         "v": "passive"
+        },
+        false
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "PERSONS",
+         "v": "persons"
+        },
+        [
+         "person.person1"
+        ]
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "DEVICE_TRACKERS",
+         "v": "device_trackers"
+        },
+        []
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "EDITABLE",
+         "v": "editable"
+        },
+        false
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "Test"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000G",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f29": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": [
+     "group",
+     "group.light",
+     "light",
+     "zone"
+    ]
+   },
+   "states": [
+    {
+     "entity_id": "group.new_group",
+     "state": "unknown",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ENTITY_ID",
+         "v": "entity_id"
+        },
+        {
+         "$t": "tuple",
+         "v": [
+          "test.object"
+         ]
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ORDER",
+         "v": "order"
+        },
+        0
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "new group"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "group.power_sensors",
+     "state": "unknown",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ENTITY_ID",
+         "v": "entity_id"
+        },
+        {
+         "$t": "tuple",
+         "v": [
+          "sensor.power_1",
+          "sensor.power_2",
+          "sensor.power_3"
+         ]
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ORDER",
+         "v": "order"
+        },
+        1
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "power sensors"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000007",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.first",
+     "state": "on",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000008",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.grouped",
+     "state": "on",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "LightEntityCapabilityAttribute",
+         "name": "SUPPORTED_COLOR_MODES",
+         "v": "supported_color_modes"
+        },
+        [
+         {
+          "$t": "enum",
+          "kind": "StrEnum",
+          "class": "ColorMode",
+          "name": "ONOFF",
+          "v": "onoff"
+         }
+        ]
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "LightEntityStateAttribute",
+         "name": "COLOR_MODE",
+         "v": "color_mode"
+        },
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ColorMode",
+         "name": "UNKNOWN",
+         "v": "unknown"
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ENTITY_ID",
+         "v": "entity_id"
+        },
+        [
+         "light.first",
+         "light.second"
+        ]
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "Grouped"
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "SUPPORTED_FEATURES",
+         "v": "supported_features"
+        },
+        {
+         "$t": "enum",
+         "kind": "IntFlag",
+         "class": "LightEntityFeature",
+         "name": null,
+         "v": 0
+        }
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000A",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.second",
+     "state": "off",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000009",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "person.person1",
+     "state": "test",
+     "attributes": {
+      "in_zones": [
+       "zone.test"
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000F",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "person.person2",
+     "state": "test",
+     "attributes": {
+      "in_zones": [
+       "zone.test"
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000H",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_1",
+     "state": "0",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000004",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_2",
+     "state": "200.2",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000005",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_3",
+     "state": "400.4",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000006",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "test.object",
+     "state": "happy",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "zone.home",
+     "state": "0",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "LATITUDE",
+         "v": "latitude"
+        },
+        {
+         "$t": "float",
+         "v": 32.87336
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "LONGITUDE",
+         "v": "longitude"
+        },
+        {
+         "$t": "float",
+         "v": -117.22743
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "RADIUS",
+         "v": "radius"
+        },
+        100
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "PASSIVE",
+         "v": "passive"
+        },
+        false
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "PERSONS",
+         "v": "persons"
+        },
+        []
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "DEVICE_TRACKERS",
+         "v": "device_trackers"
+        },
+        []
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "EDITABLE",
+         "v": "editable"
+        },
+        true
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "ICON",
+         "v": "icon"
+        },
+        "mdi:home"
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "test home"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000D",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "zone.test",
+     "state": "2",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "LATITUDE",
+         "v": "latitude"
+        },
+        {
+         "$t": "float",
+         "v": 32.880837
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "LONGITUDE",
+         "v": "longitude"
+        },
+        {
+         "$t": "float",
+         "v": -117.237561
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "RADIUS",
+         "v": "radius"
+        },
+        {
+         "$t": "float",
+         "v": 250.0
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "PASSIVE",
+         "v": "passive"
+        },
+        false
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "PERSONS",
+         "v": "persons"
+        },
+        [
+         "person.person1",
+         "person.person2"
+        ]
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "DEVICE_TRACKERS",
+         "v": "device_trackers"
+        },
+        []
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "EDITABLE",
+         "v": "editable"
+        },
+        false
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "Test"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000J",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f30": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "test_domain.closest_home",
+     "state": "happy",
+     "attributes": {
+      "latitude": {
+       "$t": "float",
+       "v": 32.97336
+      },
+      "longitude": {
+       "$t": "float",
+       "v": -117.12743
+      }
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "test_domain.closest_zone",
+     "state": "happy",
+     "attributes": {
+      "latitude": {
+       "$t": "float",
+       "v": 33.07336
+      },
+      "longitude": {
+       "$t": "float",
+       "v": -117.02743
+      }
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "zone.far_away",
+     "state": "zoning",
+     "attributes": {
+      "latitude": {
+       "$t": "float",
+       "v": 33.173359999999995
+      },
+      "longitude": {
+       "$t": "float",
+       "v": -116.92743
+      }
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f31": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "test_domain.closest_home",
+     "state": "happy",
+     "attributes": {
+      "latitude": {
+       "$t": "float",
+       "v": 32.97336
+      },
+      "longitude": {
+       "$t": "float",
+       "v": -117.12743
+      }
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f32": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "test_domain.closest_home",
+     "state": "happy",
+     "attributes": {
+      "latitude": "invalid latitude",
+      "longitude": {
+       "$t": "float",
+       "v": -117.12743
+      }
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f33": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "sensor.test_sensor",
+     "state": "off",
+     "attributes": {
+      "attr": "value"
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f34": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "sensor.test_sensor",
+     "state": "off",
+     "attributes": {
+      "attr": "value"
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.test_sensor_on",
+     "state": "on",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f35": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "sensor.test",
+     "state": "23",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "UNIT_OF_MEASUREMENT",
+         "v": "unit_of_measurement"
+        },
+        "beers"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.test2",
+     "state": "wow",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f36": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "sensor.test",
+     "state": "23",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "UNIT_OF_MEASUREMENT",
+         "v": "unit_of_measurement"
+        },
+        "beers"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.test2",
+     "state": "23",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "UNIT_OF_MEASUREMENT",
+         "v": "unit_of_measurement"
+        },
+        "beers"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.test3",
+     "state": "-0.0",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "UNIT_OF_MEASUREMENT",
+         "v": "unit_of_measurement"
+        },
+        "beers"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000004",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.test4",
+     "state": "-0",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "UNIT_OF_MEASUREMENT",
+         "v": "unit_of_measurement"
+        },
+        "beers"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000005",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {
+    "entity": {
+     "entities": [
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": null,
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": null,
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.test",
+       "hidden_by": null,
+       "icon": null,
+       "id": "e3e70682c2094cac629f6fbed82c07cd",
+       "has_entity_name": false,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {
+        "sensor": {
+         "suggested_display_precision": 2
+        }
+       },
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": null,
+       "platform": "test",
+       "suggested_object_id": "test",
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "very_unique",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      }
+     ],
+     "deleted_entities": [],
+     "settings": {
+      "entity_id_parts": null
+     }
+    }
+   }
+  },
+  "f37": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "sensor.test",
+     "state": "23.015",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "UNIT_OF_MEASUREMENT",
+         "v": "unit_of_measurement"
+        },
+        "beers"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000006",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.test2",
+     "state": "23.015",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "UNIT_OF_MEASUREMENT",
+         "v": "unit_of_measurement"
+        },
+        "beers"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000007",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.test3",
+     "state": "-0.0",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "UNIT_OF_MEASUREMENT",
+         "v": "unit_of_measurement"
+        },
+        "beers"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000004",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.test4",
+     "state": "-0",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "UNIT_OF_MEASUREMENT",
+         "v": "unit_of_measurement"
+        },
+        "beers"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000005",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {
+    "entity": {
+     "entities": [
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": null,
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": null,
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.test",
+       "hidden_by": null,
+       "icon": null,
+       "id": "e3e70682c2094cac629f6fbed82c07cd",
+       "has_entity_name": false,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {
+        "sensor": {
+         "suggested_display_precision": 2
+        }
+       },
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": null,
+       "platform": "test",
+       "suggested_object_id": "test",
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "very_unique",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      }
+     ],
+     "deleted_entities": [],
+     "settings": {
+      "entity_id_parts": null
+     }
+    }
+   }
+  },
+  "f38": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": [
+     "group"
+    ]
+   },
+   "states": [
+    {
+     "entity_id": "group.location_group",
+     "state": "unknown",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ENTITY_ID",
+         "v": "entity_id"
+        },
+        {
+         "$t": "tuple",
+         "v": [
+          "test_domain.object"
+         ]
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ORDER",
+         "v": "order"
+        },
+        0
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "location group"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000004",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "not_in_group.but_closer",
+     "state": "happy",
+     "attributes": {
+      "latitude": {
+       "$t": "float",
+       "v": 32.87336
+      },
+      "longitude": {
+       "$t": "float",
+       "v": -117.22743
+      }
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "test_domain.object",
+     "state": "happy",
+     "attributes": {
+      "latitude": {
+       "$t": "float",
+       "v": 32.97336
+      },
+      "longitude": {
+       "$t": "float",
+       "v": -117.12743
+      }
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  }
+ },
+ "cases": [
+  {
+   "id": "test_referring_states_by_entity_id#1",
+   "test": "test_referring_states_by_entity_id",
+   "op": "render",
+   "template": "{{ states.test.object.state }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "happy",
+    "result_type": "str",
+    "rendered": "happy"
+   }
+  },
+  {
+   "id": "test_referring_states_by_entity_id#2",
+   "test": "test_referring_states_by_entity_id",
+   "op": "render",
+   "template": "{{ states[\"test.object\"].state }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "happy",
+    "result_type": "str",
+    "rendered": "happy"
+   }
+  },
+  {
+   "id": "test_referring_states_by_entity_id#3",
+   "test": "test_referring_states_by_entity_id",
+   "op": "render",
+   "template": "{{ states(\"test.object\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "happy",
+    "result_type": "str",
+    "rendered": "happy"
+   }
+  },
+  {
+   "id": "test_iterating_all_states#1",
+   "test": "test_iterating_all_states",
+   "op": "render_to_info",
+   "template": "{% for state in states | sort(attribute='entity_id') %}{{ state.state }}{% endfor %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": true,
+    "all_states_lifecycle": true,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": {
+     "$t": "float",
+     "v": 60.0
+    },
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_iterating_all_states#2",
+   "test": "test_iterating_all_states",
+   "op": "render_to_info",
+   "template": "{% for state in states | sort(attribute='entity_id') %}{{ state.state }}{% endfor %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "render_info": {
+    "all_states": true,
+    "all_states_lifecycle": true,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": {
+     "$t": "float",
+     "v": 60.0
+    },
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "10happy",
+    "result_type": "str",
+    "rendered": "10happy"
+   }
+  },
+  {
+   "id": "test_iterating_all_states_unavailable#1",
+   "test": "test_iterating_all_states_unavailable",
+   "op": "render_to_info",
+   "template": "{{  states  | selectattr('state', 'in', ['unavailable', 'unknown', 'none'])  | list  | count}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "render_info": {
+    "all_states": true,
+    "all_states_lifecycle": true,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": {
+     "$t": "float",
+     "v": 60.0
+    },
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": 0,
+    "result_type": "int",
+    "rendered": "0"
+   }
+  },
+  {
+   "id": "test_iterating_all_states_unavailable#2",
+   "test": "test_iterating_all_states_unavailable",
+   "op": "render_to_info",
+   "template": "{{  states  | selectattr('state', 'in', ['unavailable', 'unknown', 'none'])  | list  | count}}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f5",
+   "render_info": {
+    "all_states": true,
+    "all_states_lifecycle": true,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": {
+     "$t": "float",
+     "v": 60.0
+    },
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": 1,
+    "result_type": "int",
+    "rendered": "1"
+   }
+  },
+  {
+   "id": "test_iterating_domain_states#1",
+   "test": "test_iterating_domain_states",
+   "op": "render_to_info",
+   "template": "{% for state in states.sensor %}{{ state.state }}{% endfor %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [
+     "sensor"
+    ],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_iterating_domain_states#2",
+   "test": "test_iterating_domain_states",
+   "op": "render_to_info",
+   "template": "{% for state in states.sensor %}{{ state.state }}{% endfor %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f6",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [
+     "sensor"
+    ],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "open10",
+    "result_type": "str",
+    "rendered": "open10"
+   }
+  },
+  {
+   "id": "test_if_state_exists#1",
+   "test": "test_if_state_exists",
+   "op": "render",
+   "template": "{% if states.test.object %}exists{% else %}not exists{% endif %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "outcome": {
+    "result": "exists",
+    "result_type": "str",
+    "rendered": "exists"
+   }
+  },
+  {
+   "id": "test_is_state#1",
+   "test": "test_is_state",
+   "op": "render",
+   "template": "{% if is_state(\"test.object\", \"available\") %}yes{% else %}no{% endif %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "outcome": {
+    "result": "yes",
+    "result_type": "str",
+    "rendered": "yes"
+   }
+  },
+  {
+   "id": "test_is_state#2",
+   "test": "test_is_state",
+   "op": "render",
+   "template": "{{ is_state(\"test.noobject\", \"available\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_state#3",
+   "test": "test_is_state",
+   "op": "render",
+   "template": "{% if \"test.object\" is is_state(\"available\") %}yes{% else %}no{% endif %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "outcome": {
+    "result": "yes",
+    "result_type": "str",
+    "rendered": "yes"
+   }
+  },
+  {
+   "id": "test_is_state#4",
+   "test": "test_is_state",
+   "op": "render",
+   "template": "{{ ['test.object'] | select(\"is_state\", \"available\") | first | default }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "outcome": {
+    "result": "test.object",
+    "result_type": "str",
+    "rendered": "test.object"
+   }
+  },
+  {
+   "id": "test_is_state#5",
+   "test": "test_is_state",
+   "op": "render",
+   "template": "{{ is_state(\"test.object\", [\"on\", \"off\", \"available\"]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_is_state_attr#1",
+   "test": "test_is_state_attr",
+   "op": "render",
+   "template": "{% if is_state_attr(\"test.object\", \"mode\", \"on\") %}yes{% else %}no{% endif %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f8",
+   "outcome": {
+    "result": "yes",
+    "result_type": "str",
+    "rendered": "yes"
+   }
+  },
+  {
+   "id": "test_is_state_attr#2",
+   "test": "test_is_state_attr",
+   "op": "render",
+   "template": "{{ is_state_attr(\"test.noobject\", \"mode\", \"on\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f8",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_state_attr#3",
+   "test": "test_is_state_attr",
+   "op": "render",
+   "template": "{% if \"test.object\" is is_state_attr(\"mode\", \"on\") %}yes{% else %}no{% endif %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f8",
+   "outcome": {
+    "result": "yes",
+    "result_type": "str",
+    "rendered": "yes"
+   }
+  },
+  {
+   "id": "test_is_state_attr#4",
+   "test": "test_is_state_attr",
+   "op": "render",
+   "template": "{{ ['test.object'] | select(\"is_state_attr\", \"mode\", \"on\") | first | default }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f8",
+   "outcome": {
+    "result": "test.object",
+    "result_type": "str",
+    "rendered": "test.object"
+   }
+  },
+  {
+   "id": "test_is_state_attr#5",
+   "test": "test_is_state_attr",
+   "op": "render",
+   "template": "{% if is_state_attr(\"test.object\", \"exists\", None) %}yes{% else %}no{% endif %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f8",
+   "outcome": {
+    "result": "yes",
+    "result_type": "str",
+    "rendered": "yes"
+   }
+  },
+  {
+   "id": "test_is_state_attr#6",
+   "test": "test_is_state_attr",
+   "op": "render",
+   "template": "{% if is_state_attr(\"test.object\", \"noexist\", None) %}yes{% else %}no{% endif %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f8",
+   "outcome": {
+    "result": "no",
+    "result_type": "str",
+    "rendered": "no"
+   }
+  },
+  {
+   "id": "test_state_attr#1",
+   "test": "test_state_attr",
+   "op": "render",
+   "template": "{% if state_attr(\"test.object\", \"mode\") == \"on\" %}yes{% else %}no{% endif %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f9",
+   "outcome": {
+    "result": "yes",
+    "result_type": "str",
+    "rendered": "yes"
+   }
+  },
+  {
+   "id": "test_state_attr#2",
+   "test": "test_state_attr",
+   "op": "render",
+   "template": "{{ state_attr(\"test.noobject\", \"mode\") == None }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f9",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_state_attr#3",
+   "test": "test_state_attr",
+   "op": "render",
+   "template": "{% if \"test.object\" | state_attr(\"mode\") == \"on\" %}yes{% else %}no{% endif %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f9",
+   "outcome": {
+    "result": "yes",
+    "result_type": "str",
+    "rendered": "yes"
+   }
+  },
+  {
+   "id": "test_state_attr#4",
+   "test": "test_state_attr",
+   "op": "render",
+   "template": "{{ ['test.object'] | map(\"state_attr\", \"effect\") | first | default }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f9",
+   "outcome": {
+    "result": "action",
+    "result_type": "str",
+    "rendered": "action"
+   }
+  },
+  {
+   "id": "test_states_function#1",
+   "test": "test_states_function",
+   "op": "render",
+   "template": "{{ states(\"test.object\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "outcome": {
+    "result": "available",
+    "result_type": "str",
+    "rendered": "available"
+   }
+  },
+  {
+   "id": "test_states_function#2",
+   "test": "test_states_function",
+   "op": "render",
+   "template": "{{ states(\"test.object2\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "outcome": {
+    "result": "unknown",
+    "result_type": "str",
+    "rendered": "unknown"
+   }
+  },
+  {
+   "id": "test_states_function#3",
+   "test": "test_states_function",
+   "op": "render",
+   "template": "{% if \"test.object\" | states == \"available\" %}yes{% else %}no{% endif %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "outcome": {
+    "result": "yes",
+    "result_type": "str",
+    "rendered": "yes"
+   }
+  },
+  {
+   "id": "test_states_function#4",
+   "test": "test_states_function",
+   "op": "render",
+   "template": "{{ ['test.object'] | map(\"states\") | first | default }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f7",
+   "outcome": {
+    "result": "available",
+    "result_type": "str",
+    "rendered": "available"
+   }
+  },
+  {
+   "id": "test_states_tracks_changes[function]#1",
+   "test": "test_states_tracks_changes[function]",
+   "op": "render_to_info",
+   "template": "{{ states('sensor.test') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "unknown",
+    "result_type": "str",
+    "rendered": "unknown"
+   }
+  },
+  {
+   "id": "test_states_tracks_changes[function]#2",
+   "test": "test_states_tracks_changes[function]",
+   "op": "render_to_info",
+   "template": "{{ states('sensor.test') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f10",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "first",
+    "result_type": "str",
+    "rendered": "first"
+   }
+  },
+  {
+   "id": "test_states_tracks_changes[function]#3",
+   "test": "test_states_tracks_changes[function]",
+   "op": "render_to_info",
+   "template": "{{ states('sensor.test') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f11",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "second",
+    "result_type": "str",
+    "rendered": "second"
+   }
+  },
+  {
+   "id": "test_states_tracks_changes[function]#4",
+   "test": "test_states_tracks_changes[function]",
+   "op": "render_to_info",
+   "template": "{{ states('sensor.test') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "unknown",
+    "result_type": "str",
+    "rendered": "unknown"
+   }
+  },
+  {
+   "id": "test_states_tracks_changes[filter]#1",
+   "test": "test_states_tracks_changes[filter]",
+   "op": "render_to_info",
+   "template": "{{ 'sensor.test' | states }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "unknown",
+    "result_type": "str",
+    "rendered": "unknown"
+   }
+  },
+  {
+   "id": "test_states_tracks_changes[filter]#2",
+   "test": "test_states_tracks_changes[filter]",
+   "op": "render_to_info",
+   "template": "{{ 'sensor.test' | states }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f10",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "first",
+    "result_type": "str",
+    "rendered": "first"
+   }
+  },
+  {
+   "id": "test_states_tracks_changes[filter]#3",
+   "test": "test_states_tracks_changes[filter]",
+   "op": "render_to_info",
+   "template": "{{ 'sensor.test' | states }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f11",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "second",
+    "result_type": "str",
+    "rendered": "second"
+   }
+  },
+  {
+   "id": "test_states_tracks_changes[filter]#4",
+   "test": "test_states_tracks_changes[filter]",
+   "op": "render_to_info",
+   "template": "{{ 'sensor.test' | states }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "unknown",
+    "result_type": "str",
+    "rendered": "unknown"
+   }
+  },
+  {
+   "id": "test_states_tracks_changes[map]#1",
+   "test": "test_states_tracks_changes[map]",
+   "op": "render_to_info",
+   "template": "{{ ['sensor.test'] | map('states') | first }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "unknown",
+    "result_type": "str",
+    "rendered": "unknown"
+   }
+  },
+  {
+   "id": "test_states_tracks_changes[map]#2",
+   "test": "test_states_tracks_changes[map]",
+   "op": "render_to_info",
+   "template": "{{ ['sensor.test'] | map('states') | first }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f10",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "first",
+    "result_type": "str",
+    "rendered": "first"
+   }
+  },
+  {
+   "id": "test_states_tracks_changes[map]#3",
+   "test": "test_states_tracks_changes[map]",
+   "op": "render_to_info",
+   "template": "{{ ['sensor.test'] | map('states') | first }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f11",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "second",
+    "result_type": "str",
+    "rendered": "second"
+   }
+  },
+  {
+   "id": "test_states_tracks_changes[map]#4",
+   "test": "test_states_tracks_changes[map]",
+   "op": "render_to_info",
+   "template": "{{ ['sensor.test'] | map('states') | first }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "sensor.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "unknown",
+    "result_type": "str",
+    "rendered": "unknown"
+   }
+  },
+  {
+   "id": "test_states_filter_limited#1",
+   "test": "test_states_filter_limited",
+   "op": "render",
+   "template": "{{ 'sensor.test' | states }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f10",
+   "outcome": {
+    "result": "first",
+    "result_type": "str",
+    "rendered": "first"
+   }
+  },
+  {
+   "id": "test_states_filter_limited#2",
+   "test": "test_states_filter_limited",
+   "op": "render",
+   "template": "{{ 'sensor.test' | states }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": true,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f10",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TemplateError: Use of 'states' is not supported in limited templates",
+     "cause": {
+      "class": "TemplateError",
+      "module": "homeassistant.exceptions",
+      "message": "Use of 'states' is not supported in limited templates"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_state_attr_translated#1",
+   "test": "test_state_attr_translated",
+   "op": "render",
+   "template": "{{ state_attr_translated(\"switch.test\", \"some_attr\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f12",
+   "outcome": {
+    "result": "some_value",
+    "result_type": "str",
+    "rendered": "some_value"
+   }
+  },
+  {
+   "id": "test_state_attr_translated#2",
+   "test": "test_state_attr_translated",
+   "op": "render",
+   "template": "{{ state_attr_translated(\"switch.test\", \"numeric_attr\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f12",
+   "outcome": {
+    "result": 42,
+    "result_type": "int",
+    "rendered": "42"
+   }
+  },
+  {
+   "id": "test_state_attr_translated#3",
+   "test": "test_state_attr_translated",
+   "op": "render",
+   "template": "{{ state_attr_translated(\"switch.test\", \"bool_attr\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f12",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_state_attr_translated#4",
+   "test": "test_state_attr_translated",
+   "op": "render",
+   "template": "{{ state_attr_translated(\"climate.non_existent\", \"fan_mode\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f12",
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_state_attr_translated#5",
+   "test": "test_state_attr_translated",
+   "op": "render",
+   "template": "{{ state_attr_translated(\"-invalid\", \"fan_mode\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f12",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TemplateError: Invalid entity ID '-invalid'",
+     "cause": {
+      "class": "TemplateError",
+      "module": "homeassistant.exceptions",
+      "message": "Invalid entity ID '-invalid'"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_state_attr_translated#6",
+   "test": "test_state_attr_translated",
+   "op": "render",
+   "template": "{{ state_attr_translated(\"climate.living_room\", \"non_existent\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f12",
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_state_attr_translated_translation_lookups[climate.test_platform_5678-fan_mode-translations0-Platform Automatic]#1",
+   "test": "test_state_attr_translated_translation_lookups[climate.test_platform_5678-fan_mode-translations0-Platform Automatic]",
+   "op": "render",
+   "template": "{{ state_attr_translated(\"climate.test_platform_5678\", \"fan_mode\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f13",
+   "hints": [
+    "mock:translations"
+   ],
+   "outcome": {
+    "result": "Platform Automatic",
+    "result_type": "str",
+    "rendered": "Platform Automatic"
+   }
+  },
+  {
+   "id": "test_state_attr_translated_translation_lookups[climate.living_room-fan_mode-translations1-Automatic]#1",
+   "test": "test_state_attr_translated_translation_lookups[climate.living_room-fan_mode-translations1-Automatic]",
+   "op": "render",
+   "template": "{{ state_attr_translated(\"climate.living_room\", \"fan_mode\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f13",
+   "hints": [
+    "mock:translations"
+   ],
+   "outcome": {
+    "result": "Automatic",
+    "result_type": "str",
+    "rendered": "Automatic"
+   }
+  },
+  {
+   "id": "test_state_attr_translated_translation_lookups[climate.living_room-hvac_action-translations2-Heating]#1",
+   "test": "test_state_attr_translated_translation_lookups[climate.living_room-hvac_action-translations2-Heating]",
+   "op": "render",
+   "template": "{{ state_attr_translated(\"climate.living_room\", \"hvac_action\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f13",
+   "hints": [
+    "mock:translations"
+   ],
+   "outcome": {
+    "result": "Heating",
+    "result_type": "str",
+    "rendered": "Heating"
+   }
+  },
+  {
+   "id": "test_has_value#1",
+   "test": "test_has_value",
+   "op": "render",
+   "template": "{{ has_value(\"test.value1\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f14",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_has_value#2",
+   "test": "test_has_value",
+   "op": "render",
+   "template": "{{ has_value(\"test.unavailable\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f14",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_has_value#3",
+   "test": "test_has_value",
+   "op": "render",
+   "template": "{{ has_value(\"test.unknown\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f14",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_has_value#4",
+   "test": "test_has_value",
+   "op": "render",
+   "template": "{% if \"test.value1\" is has_value %}yes{% else %}no{% endif %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f14",
+   "outcome": {
+    "result": "yes",
+    "result_type": "str",
+    "rendered": "yes"
+   }
+  },
+  {
+   "id": "test_distance_function_with_1_state#1",
+   "test": "test_distance_function_with_1_state",
+   "op": "render",
+   "template": "{{ distance(states.test.object) | round }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f15",
+   "outcome": {
+    "result": 187,
+    "result_type": "int",
+    "rendered": "187"
+   }
+  },
+  {
+   "id": "test_distance_function_with_2_states#1",
+   "test": "test_distance_function_with_2_states",
+   "op": "render",
+   "template": "{{ distance(states.test.object, states.test.object_2) | round }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f16",
+   "outcome": {
+    "result": 187,
+    "result_type": "int",
+    "rendered": "187"
+   }
+  },
+  {
+   "id": "test_distance_function_with_1_coord#1",
+   "test": "test_distance_function_with_1_coord",
+   "op": "render",
+   "template": "{{ distance(\"32.87336\", \"-117.22943\") | round }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f17",
+   "outcome": {
+    "result": 187,
+    "result_type": "int",
+    "rendered": "187"
+   }
+  },
+  {
+   "id": "test_distance_function_with_2_coords#1",
+   "test": "test_distance_function_with_2_coords",
+   "op": "render",
+   "template": "{{ distance(\"32.87336\", \"-117.22943\", 32.87336, -117.22743) | round }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f17",
+   "outcome": {
+    "result": 187,
+    "result_type": "int",
+    "rendered": "187"
+   }
+  },
+  {
+   "id": "test_distance_function_with_1_state_1_coord#1",
+   "test": "test_distance_function_with_1_state_1_coord",
+   "op": "render",
+   "template": "{{ distance(\"32.87336\", \"-117.22943\", states.test.object_2) | round }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f18",
+   "outcome": {
+    "result": 187,
+    "result_type": "int",
+    "rendered": "187"
+   }
+  },
+  {
+   "id": "test_distance_function_with_1_state_1_coord#2",
+   "test": "test_distance_function_with_1_state_1_coord",
+   "op": "render",
+   "template": "{{ distance(states.test.object_2, \"32.87336\", \"-117.22943\") | round }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f18",
+   "outcome": {
+    "result": 187,
+    "result_type": "int",
+    "rendered": "187"
+   }
+  },
+  {
+   "id": "test_distance_function_return_none_if_invalid_state#1",
+   "test": "test_distance_function_return_none_if_invalid_state",
+   "op": "render",
+   "template": "{{ distance(states.test.object_2) | round }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f19",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template.extensions.state",
+     "message": "Distance:State does not contain valid location: <template TemplateState(<state test.object_2=happy; latitude=10 @ 2026-06-15T05:34:56.789012-07:00>)>"
+    }
+   ],
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: round got invalid input 'None' when rendering template '{{ distance(states.test.object_2) | round }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: round got invalid input 'None' when rendering template '{{ distance(states.test.object_2) | round }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_distance_function_return_none_if_invalid_coord#1",
+   "test": "test_distance_function_return_none_if_invalid_coord",
+   "op": "render",
+   "template": "{{ distance(\"123\", \"abc\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template.extensions.state",
+     "message": "Distance:Unable to process latitude and longitude: 123, abc"
+    }
+   ],
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_distance_function_return_none_if_invalid_coord#2",
+   "test": "test_distance_function_return_none_if_invalid_coord",
+   "op": "render",
+   "template": "{{ distance(\"123\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template.extensions.state",
+     "message": "Distance:Expected latitude and longitude, got 123"
+    }
+   ],
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_distance_function_return_none_if_invalid_coord#3",
+   "test": "test_distance_function_return_none_if_invalid_coord",
+   "op": "render",
+   "template": "{{ distance(\"123\", states.test_object_2) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f20",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template.extensions.state",
+     "message": "Distance:Unable to process latitude and longitude: 123, <template DomainStates('test_object_2')>"
+    }
+   ],
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_distance_function_with_2_entity_ids#1",
+   "test": "test_distance_function_with_2_entity_ids",
+   "op": "render",
+   "template": "{{ distance(\"test.object\", \"test.object_2\") | round }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f16",
+   "outcome": {
+    "result": 187,
+    "result_type": "int",
+    "rendered": "187"
+   }
+  },
+  {
+   "id": "test_distance_function_with_1_entity_1_coord#1",
+   "test": "test_distance_function_with_1_entity_1_coord",
+   "op": "render",
+   "template": "{{ distance(\"test.object\", \"32.87336\", \"-117.22943\") | round }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f21",
+   "outcome": {
+    "result": 187,
+    "result_type": "int",
+    "rendered": "187"
+   }
+  },
+  {
+   "id": "test_closest_function_home_vs_domain#1",
+   "test": "test_closest_function_home_vs_domain",
+   "op": "render",
+   "template": "{{ closest(states.test_domain).entity_id }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f22",
+   "outcome": {
+    "result": "test_domain.object",
+    "result_type": "str",
+    "rendered": "test_domain.object"
+   }
+  },
+  {
+   "id": "test_closest_function_home_vs_domain#2",
+   "test": "test_closest_function_home_vs_domain",
+   "op": "render",
+   "template": "{{ (states.test_domain | closest).entity_id }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f22",
+   "outcome": {
+    "result": "test_domain.object",
+    "result_type": "str",
+    "rendered": "test_domain.object"
+   }
+  },
+  {
+   "id": "test_closest_function_home_vs_all_states#1",
+   "test": "test_closest_function_home_vs_all_states",
+   "op": "render",
+   "template": "{{ closest(states).entity_id }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f23",
+   "outcome": {
+    "result": "test_domain_2.and_closer",
+    "result_type": "str",
+    "rendered": "test_domain_2.and_closer"
+   }
+  },
+  {
+   "id": "test_closest_function_home_vs_all_states#2",
+   "test": "test_closest_function_home_vs_all_states",
+   "op": "render",
+   "template": "{{ (states | closest).entity_id }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f23",
+   "outcome": {
+    "result": "test_domain_2.and_closer",
+    "result_type": "str",
+    "rendered": "test_domain_2.and_closer"
+   }
+  },
+  {
+   "id": "test_expand#1",
+   "test": "test_expand",
+   "op": "render_to_info",
+   "template": "{{ expand('test.object') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "test.object"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_expand#2",
+   "test": "test_expand",
+   "op": "render_to_info",
+   "template": "{{ expand(56) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_expand#3",
+   "test": "test_expand",
+   "op": "render_to_info",
+   "template": "{{ expand('test.object') | sort(attribute='entity_id') | map(attribute='entity_id') | join(', ') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "test.object"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "test.object",
+    "result_type": "str",
+    "rendered": "test.object"
+   }
+  },
+  {
+   "id": "test_expand#4",
+   "test": "test_expand",
+   "op": "render_to_info",
+   "template": "{{ expand('group.new_group') | sort(attribute='entity_id') | map(attribute='entity_id') | join(', ') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "group.new_group"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_expand#5",
+   "test": "test_expand",
+   "op": "render_to_info",
+   "template": "{{ expand(states.group) | sort(attribute='entity_id') | map(attribute='entity_id') | join(', ') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [
+     "group"
+    ],
+    "domains_lifecycle": [
+     "group"
+    ],
+    "entities": [],
+    "rate_limit": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_expand#6",
+   "test": "test_expand",
+   "op": "render_to_info",
+   "template": "{{ expand('group.new_group') | sort(attribute='entity_id') | map(attribute='entity_id') | join(', ') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f24",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "group.new_group",
+     "test.object"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "test.object",
+    "result_type": "str",
+    "rendered": "test.object"
+   }
+  },
+  {
+   "id": "test_expand#7",
+   "test": "test_expand",
+   "op": "render_to_info",
+   "template": "{{ expand(states.group) | sort(attribute='entity_id') | map(attribute='entity_id') | join(', ') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f24",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [
+     "group"
+    ],
+    "domains_lifecycle": [
+     "group"
+    ],
+    "entities": [
+     "test.object"
+    ],
+    "rate_limit": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "test.object",
+    "result_type": "str",
+    "rendered": "test.object"
+   }
+  },
+  {
+   "id": "test_expand#8",
+   "test": "test_expand",
+   "op": "render_to_info",
+   "template": "{{ expand('group.new_group', 'test.object') | sort(attribute='entity_id') | map(attribute='entity_id') | join(', ') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f24",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "group.new_group",
+     "test.object"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "test.object",
+    "result_type": "str",
+    "rendered": "test.object"
+   }
+  },
+  {
+   "id": "test_expand#9",
+   "test": "test_expand",
+   "op": "render_to_info",
+   "template": "{{ ['group.new_group', 'test.object'] | expand | sort(attribute='entity_id') | map(attribute='entity_id') | join(', ') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f24",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "group.new_group",
+     "test.object"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "test.object",
+    "result_type": "str",
+    "rendered": "test.object"
+   }
+  },
+  {
+   "id": "test_expand#10",
+   "test": "test_expand",
+   "op": "render_to_info",
+   "template": "{{ states.group.power_sensors.attributes.entity_id | expand | sort(attribute='entity_id') | map(attribute='state')|map('float')|sum  }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f25",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "group.power_sensors",
+     "sensor.power_1",
+     "sensor.power_2",
+     "sensor.power_3"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 600.5999999999999
+    },
+    "result_type": "float",
+    "rendered": "600.5999999999999"
+   }
+  },
+  {
+   "id": "test_expand#11",
+   "test": "test_expand",
+   "op": "render_to_info",
+   "template": "{{ expand('light.grouped') | sort(attribute='entity_id') | map(attribute='entity_id') | join(', ') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f26",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "light.first",
+     "light.grouped",
+     "light.second"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "light.first, light.second",
+    "result_type": "str",
+    "rendered": "light.first, light.second"
+   }
+  },
+  {
+   "id": "test_expand#12",
+   "test": "test_expand",
+   "op": "render_to_info",
+   "template": "{{ expand('zone.test') | sort(attribute='entity_id') | map(attribute='entity_id') | join(', ') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f27",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "zone.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_expand#13",
+   "test": "test_expand",
+   "op": "render_to_info",
+   "template": "{{ expand('zone.test') | sort(attribute='entity_id') | map(attribute='entity_id') | join(', ') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f28",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "person.person1",
+     "zone.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "person.person1",
+    "result_type": "str",
+    "rendered": "person.person1"
+   }
+  },
+  {
+   "id": "test_expand#14",
+   "test": "test_expand",
+   "op": "render_to_info",
+   "template": "{{ expand('zone.test') | sort(attribute='entity_id') | map(attribute='entity_id') | join(', ') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f29",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "person.person1",
+     "person.person2",
+     "zone.test"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "person.person1, person.person2",
+    "result_type": "str",
+    "rendered": "person.person1, person.person2"
+   }
+  },
+  {
+   "id": "test_closest_function_to_coord#1",
+   "test": "test_closest_function_to_coord",
+   "op": "render",
+   "template": "{{ closest(\"33.173359999999995\", -116.92743, states.test_domain).entity_id }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f30",
+   "outcome": {
+    "result": "test_domain.closest_zone",
+    "result_type": "str",
+    "rendered": "test_domain.closest_zone"
+   }
+  },
+  {
+   "id": "test_closest_function_to_coord#2",
+   "test": "test_closest_function_to_coord",
+   "op": "render",
+   "template": "{{ (states.test_domain | closest(\"33.173359999999995\", -116.92743)).entity_id }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f30",
+   "outcome": {
+    "result": "test_domain.closest_zone",
+    "result_type": "str",
+    "rendered": "test_domain.closest_zone"
+   }
+  },
+  {
+   "id": "test_closest_function_to_entity_id#1",
+   "test": "test_closest_function_to_entity_id",
+   "op": "render_to_info",
+   "template": "{{ closest(zone, states.test_domain).entity_id }}",
+   "is_static": false,
+   "variables": {
+    "zone": "zone.far_away"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f30",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [
+     "test_domain"
+    ],
+    "domains_lifecycle": [
+     "test_domain"
+    ],
+    "entities": [
+     "test_domain.closest_home",
+     "test_domain.closest_zone",
+     "zone.far_away"
+    ],
+    "rate_limit": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "test_domain.closest_zone",
+    "result_type": "str",
+    "rendered": "test_domain.closest_zone"
+   }
+  },
+  {
+   "id": "test_closest_function_to_entity_id#2",
+   "test": "test_closest_function_to_entity_id",
+   "op": "render_to_info",
+   "template": "{{ ([states.test_domain, 'test_domain.closest_zone'] | closest(zone)).entity_id }}",
+   "is_static": false,
+   "variables": {
+    "zone": "zone.far_away"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f30",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [
+     "test_domain"
+    ],
+    "domains_lifecycle": [
+     "test_domain"
+    ],
+    "entities": [
+     "test_domain.closest_home",
+     "test_domain.closest_zone",
+     "zone.far_away"
+    ],
+    "rate_limit": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "test_domain.closest_zone",
+    "result_type": "str",
+    "rendered": "test_domain.closest_zone"
+   }
+  },
+  {
+   "id": "test_closest_function_to_state#1",
+   "test": "test_closest_function_to_state",
+   "op": "render",
+   "template": "{{ closest(states.zone.far_away, states.test_domain).entity_id }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f30",
+   "outcome": {
+    "result": "test_domain.closest_zone",
+    "result_type": "str",
+    "rendered": "test_domain.closest_zone"
+   }
+  },
+  {
+   "id": "test_closest_function_invalid_state#1",
+   "test": "test_closest_function_invalid_state",
+   "op": "render",
+   "template": "{{ closest(states.zone.non_existing, states) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f31",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template.extensions.state",
+     "message": "Closest:Unable to find state None"
+    }
+   ],
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_closest_function_invalid_state#2",
+   "test": "test_closest_function_invalid_state",
+   "op": "render",
+   "template": "{{ closest(\"zone.non_existing\", states) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f31",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template.extensions.state",
+     "message": "Closest:Unable to find state zone.non_existing"
+    }
+   ],
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_closest_function_state_with_invalid_location#1",
+   "test": "test_closest_function_state_with_invalid_location",
+   "op": "render",
+   "template": "{{ closest(states.test_domain.closest_home, states) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f32",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template.extensions.state",
+     "message": "Closest:State does not contain valid location: <template TemplateState(<state test_domain.closest_home=happy; latitude=invalid latitude, longitude=-117.12743 @ 2026-06-15T05:34:56.789012-07:00>)>"
+    }
+   ],
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_closest_function_invalid_coordinates#1",
+   "test": "test_closest_function_invalid_coordinates",
+   "op": "render",
+   "template": "{{ closest(\"invalid\", \"coord\", states) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f31",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template.extensions.state",
+     "message": "Closest:Received invalid coordinates: invalid, coord"
+    }
+   ],
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_closest_function_invalid_coordinates#2",
+   "test": "test_closest_function_invalid_coordinates",
+   "op": "render",
+   "template": "{{ states | closest(\"invalid\", \"coord\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f31",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template.extensions.state",
+     "message": "Closest:Received invalid coordinates: invalid, coord"
+    }
+   ],
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_closest_function_no_location_states#1",
+   "test": "test_closest_function_no_location_states",
+   "op": "render",
+   "template": "{{ closest(states).entity_id }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template",
+     "message": "Template variable warning: 'None' has no attribute 'entity_id' when rendering '{{ closest(states).entity_id }}'"
+    }
+   ],
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_generate_filter_iterators#1",
+   "test": "test_generate_filter_iterators",
+   "op": "render_to_info",
+   "template": "{% for state in states %}\n        {{ state.entity_id }}\n        {% endfor %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": true,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": {
+     "$t": "float",
+     "v": 60.0
+    },
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_generate_filter_iterators#2",
+   "test": "test_generate_filter_iterators",
+   "op": "render_to_info",
+   "template": "{% for state in states.sensor %}\n        {{ state.entity_id }}\n        {% endfor %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [
+     "sensor"
+    ],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_generate_filter_iterators#3",
+   "test": "test_generate_filter_iterators",
+   "op": "render_to_info",
+   "template": "{% for state in states.sensor %}\n        {{ state.entity_id }}\n        {% endfor %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f33",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [
+     "sensor"
+    ],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "sensor.test_sensor",
+    "result_type": "str",
+    "rendered": "sensor.test_sensor"
+   }
+  },
+  {
+   "id": "test_generate_filter_iterators#4",
+   "test": "test_generate_filter_iterators",
+   "op": "render_to_info",
+   "template": "{% for state in states.sensor %}\n        {{ state.entity_id }}={{ state.state }},\n        {% endfor %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f33",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [
+     "sensor"
+    ],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "sensor.test_sensor=off,",
+    "result_type": "str",
+    "rendered": "sensor.test_sensor=off,"
+   }
+  },
+  {
+   "id": "test_generate_filter_iterators#5",
+   "test": "test_generate_filter_iterators",
+   "op": "render_to_info",
+   "template": "{% for state in states.sensor %}\n        {{ state.entity_id }}={{ state.attributes.attr }},\n        {% endfor %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f33",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [
+     "sensor"
+    ],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "sensor.test_sensor=value,",
+    "result_type": "str",
+    "rendered": "sensor.test_sensor=value,"
+   }
+  },
+  {
+   "id": "test_generate_select#1",
+   "test": "test_generate_select",
+   "op": "render_to_info",
+   "template": "{{ states.sensor|selectattr(\"state\",\"equalto\",\"off\")\n|join(\",\", attribute=\"entity_id\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [
+     "sensor"
+    ],
+    "entities": [],
+    "rate_limit": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_generate_select#2",
+   "test": "test_generate_select",
+   "op": "render_to_info",
+   "template": "{{ states.sensor|selectattr(\"state\",\"equalto\",\"off\")\n|join(\",\", attribute=\"entity_id\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f34",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [
+     "sensor"
+    ],
+    "domains_lifecycle": [
+     "sensor"
+    ],
+    "entities": [],
+    "rate_limit": {
+     "$t": "float",
+     "v": 1.0
+    },
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "sensor.test_sensor",
+    "result_type": "str",
+    "rendered": "sensor.test_sensor"
+   }
+  },
+  {
+   "id": "test_state_with_unit#1",
+   "test": "test_state_with_unit",
+   "op": "render",
+   "template": "{{ states.sensor.test.state_with_unit }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f35",
+   "outcome": {
+    "result": "23 beers",
+    "result_type": "str",
+    "rendered": "23 beers"
+   }
+  },
+  {
+   "id": "test_state_with_unit#2",
+   "test": "test_state_with_unit",
+   "op": "render",
+   "template": "{{ states.sensor.test2.state_with_unit }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f35",
+   "outcome": {
+    "result": "wow",
+    "result_type": "str",
+    "rendered": "wow"
+   }
+  },
+  {
+   "id": "test_state_with_unit#3",
+   "test": "test_state_with_unit",
+   "op": "render",
+   "template": "{% for state in states %}{{ state.state_with_unit }} {% endfor %}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f35",
+   "outcome": {
+    "result": "23 beers wow",
+    "result_type": "str",
+    "rendered": "23 beers wow"
+   }
+  },
+  {
+   "id": "test_state_with_unit#4",
+   "test": "test_state_with_unit",
+   "op": "render",
+   "template": "{{ states.sensor.non_existing.state_with_unit }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f35",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template",
+     "message": "Template variable warning: 'None' has no attribute 'state_with_unit' when rendering '{{ states.sensor.non_existing.state_with_unit }}'"
+    }
+   ],
+   "outcome": {
+    "result": "",
+    "result_type": "str",
+    "rendered": ""
+   }
+  },
+  {
+   "id": "test_state_with_unit_and_rounding#1",
+   "test": "test_state_with_unit_and_rounding",
+   "op": "render",
+   "template": "{{ states.sensor.test.state_with_unit }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f36",
+   "outcome": {
+    "result": "23.00 beers",
+    "result_type": "str",
+    "rendered": "23.00 beers"
+   }
+  },
+  {
+   "id": "test_state_with_unit_and_rounding#2",
+   "test": "test_state_with_unit_and_rounding",
+   "op": "render",
+   "template": "{{ states.sensor.test2.state_with_unit }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f36",
+   "outcome": {
+    "result": "23 beers",
+    "result_type": "str",
+    "rendered": "23 beers"
+   }
+  },
+  {
+   "id": "test_state_with_unit_and_rounding#3",
+   "test": "test_state_with_unit_and_rounding",
+   "op": "render",
+   "template": "{{ states('sensor.test') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f36",
+   "outcome": {
+    "result": 23,
+    "result_type": "int",
+    "rendered": "23"
+   }
+  },
+  {
+   "id": "test_state_with_unit_and_rounding#4",
+   "test": "test_state_with_unit_and_rounding",
+   "op": "render",
+   "template": "{{ states('sensor.test2') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f36",
+   "outcome": {
+    "result": 23,
+    "result_type": "int",
+    "rendered": "23"
+   }
+  },
+  {
+   "id": "test_state_with_unit_and_rounding#5",
+   "test": "test_state_with_unit_and_rounding",
+   "op": "render",
+   "template": "{{ states('sensor.test', with_unit=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f36",
+   "outcome": {
+    "result": "23.00 beers",
+    "result_type": "str",
+    "rendered": "23.00 beers"
+   }
+  },
+  {
+   "id": "test_state_with_unit_and_rounding#6",
+   "test": "test_state_with_unit_and_rounding",
+   "op": "render",
+   "template": "{{ states('sensor.test2', with_unit=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f36",
+   "outcome": {
+    "result": "23 beers",
+    "result_type": "str",
+    "rendered": "23 beers"
+   }
+  },
+  {
+   "id": "test_state_with_unit_and_rounding#7",
+   "test": "test_state_with_unit_and_rounding",
+   "op": "render",
+   "template": "{{ states('sensor.test', rounded=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f36",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 23.0
+    },
+    "result_type": "float",
+    "rendered": "23.00"
+   }
+  },
+  {
+   "id": "test_state_with_unit_and_rounding#8",
+   "test": "test_state_with_unit_and_rounding",
+   "op": "render",
+   "template": "{{ states('sensor.test2', rounded=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f36",
+   "outcome": {
+    "result": 23,
+    "result_type": "int",
+    "rendered": "23"
+   }
+  },
+  {
+   "id": "test_state_with_unit_and_rounding#9",
+   "test": "test_state_with_unit_and_rounding",
+   "op": "render",
+   "template": "{{ states('sensor.test3', rounded=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f36",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": -0.0
+    },
+    "result_type": "float",
+    "rendered": "-0.0"
+   }
+  },
+  {
+   "id": "test_state_with_unit_and_rounding#10",
+   "test": "test_state_with_unit_and_rounding",
+   "op": "render",
+   "template": "{{ states('sensor.test4', rounded=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f36",
+   "outcome": {
+    "result": 0,
+    "result_type": "int",
+    "rendered": "-0"
+   }
+  },
+  {
+   "id": "test_state_with_unit_and_rounding#11",
+   "test": "test_state_with_unit_and_rounding",
+   "op": "render",
+   "template": "{{ states.sensor.test.state_with_unit }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f37",
+   "outcome": {
+    "result": "23.02 beers",
+    "result_type": "str",
+    "rendered": "23.02 beers"
+   }
+  },
+  {
+   "id": "test_state_with_unit_and_rounding#12",
+   "test": "test_state_with_unit_and_rounding",
+   "op": "render",
+   "template": "{{ states.sensor.test2.state_with_unit }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f37",
+   "outcome": {
+    "result": "23.015 beers",
+    "result_type": "str",
+    "rendered": "23.015 beers"
+   }
+  },
+  {
+   "id": "test_state_with_unit_and_rounding#13",
+   "test": "test_state_with_unit_and_rounding",
+   "op": "render",
+   "template": "{{ states('sensor.test') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f37",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 23.015
+    },
+    "result_type": "float",
+    "rendered": "23.015"
+   }
+  },
+  {
+   "id": "test_state_with_unit_and_rounding#14",
+   "test": "test_state_with_unit_and_rounding",
+   "op": "render",
+   "template": "{{ states('sensor.test2') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f37",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 23.015
+    },
+    "result_type": "float",
+    "rendered": "23.015"
+   }
+  },
+  {
+   "id": "test_state_with_unit_and_rounding#15",
+   "test": "test_state_with_unit_and_rounding",
+   "op": "render",
+   "template": "{{ states('sensor.test', with_unit=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f37",
+   "outcome": {
+    "result": "23.02 beers",
+    "result_type": "str",
+    "rendered": "23.02 beers"
+   }
+  },
+  {
+   "id": "test_state_with_unit_and_rounding#16",
+   "test": "test_state_with_unit_and_rounding",
+   "op": "render",
+   "template": "{{ states('sensor.test2', with_unit=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f37",
+   "outcome": {
+    "result": "23.015 beers",
+    "result_type": "str",
+    "rendered": "23.015 beers"
+   }
+  },
+  {
+   "id": "test_state_with_unit_and_rounding#17",
+   "test": "test_state_with_unit_and_rounding",
+   "op": "render",
+   "template": "{{ states('sensor.test', rounded=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f37",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 23.02
+    },
+    "result_type": "float",
+    "rendered": "23.02"
+   }
+  },
+  {
+   "id": "test_state_with_unit_and_rounding#18",
+   "test": "test_state_with_unit_and_rounding",
+   "op": "render",
+   "template": "{{ states('sensor.test2', rounded=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f37",
+   "outcome": {
+    "result": {
+     "$t": "float",
+     "v": 23.015
+    },
+    "result_type": "float",
+    "rendered": "23.015"
+   }
+  },
+  {
+   "id": "test_closest_function_home_vs_group_entity_id#1",
+   "test": "test_closest_function_home_vs_group_entity_id",
+   "op": "render_to_info",
+   "template": "{{ closest(\"group.location_group\").entity_id }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f38",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "group.location_group",
+     "test_domain.object"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "test_domain.object",
+    "result_type": "str",
+    "rendered": "test_domain.object"
+   }
+  },
+  {
+   "id": "test_closest_function_home_vs_group_state#1",
+   "test": "test_closest_function_home_vs_group_state",
+   "op": "render_to_info",
+   "template": "{{ closest(\"group.location_group\").entity_id }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f38",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "group.location_group",
+     "test_domain.object"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "test_domain.object",
+    "result_type": "str",
+    "rendered": "test_domain.object"
+   }
+  },
+  {
+   "id": "test_closest_function_home_vs_group_state#2",
+   "test": "test_closest_function_home_vs_group_state",
+   "op": "render_to_info",
+   "template": "{{ closest(states.group.location_group).entity_id }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f38",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [
+     "group.location_group",
+     "test_domain.object"
+    ],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": "test_domain.object",
+    "result_type": "str",
+    "rendered": "test_domain.object"
+   }
+  }
+ ]
+}

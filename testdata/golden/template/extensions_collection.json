@@ -1,0 +1,2622 @@
+{
+ "schema_version": 1,
+ "ha_version": "2026.12.0.dev0",
+ "source": "tests/helpers/template/extensions/test_collection.py",
+ "fixtures": {
+  "f1": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  }
+ },
+ "cases": [
+  {
+   "id": "test_is_list[value0-True]#1",
+   "test": "test_is_list[value0-True]",
+   "op": "render",
+   "template": "{{ value is list }}",
+   "is_static": false,
+   "variables": {
+    "value": [
+     1,
+     2,
+     3
+    ]
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_is_list[value1-False]#1",
+   "test": "test_is_list[value1-False]",
+   "op": "render",
+   "template": "{{ value is list }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "a": 1
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_list[value2-False]#1",
+   "test": "test_is_list[value2-False]",
+   "op": "render",
+   "template": "{{ value is list }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "set",
+     "v": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_list[value3-False]#1",
+   "test": "test_is_list[value3-False]",
+   "op": "render",
+   "template": "{{ value is list }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "tuple",
+     "v": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_list[abc-False]#1",
+   "test": "test_is_list[abc-False]",
+   "op": "render",
+   "template": "{{ value is list }}",
+   "is_static": false,
+   "variables": {
+    "value": "abc"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_list[-False]#1",
+   "test": "test_is_list[-False]",
+   "op": "render",
+   "template": "{{ value is list }}",
+   "is_static": false,
+   "variables": {
+    "value": ""
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_list[5-False]#1",
+   "test": "test_is_list[5-False]",
+   "op": "render",
+   "template": "{{ value is list }}",
+   "is_static": false,
+   "variables": {
+    "value": 5
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_list[None-False]#1",
+   "test": "test_is_list[None-False]",
+   "op": "render",
+   "template": "{{ value is list }}",
+   "is_static": false,
+   "variables": {
+    "value": null
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_list[value8-False]#1",
+   "test": "test_is_list[value8-False]",
+   "op": "render",
+   "template": "{{ value is list }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "foo": "bar",
+     "baz": "qux"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_set[value0-False]#1",
+   "test": "test_is_set[value0-False]",
+   "op": "render",
+   "template": "{{ value is set }}",
+   "is_static": false,
+   "variables": {
+    "value": [
+     1,
+     2,
+     3
+    ]
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_set[value1-False]#1",
+   "test": "test_is_set[value1-False]",
+   "op": "render",
+   "template": "{{ value is set }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "a": 1
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_set[value2-True]#1",
+   "test": "test_is_set[value2-True]",
+   "op": "render",
+   "template": "{{ value is set }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "set",
+     "v": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_is_set[value3-False]#1",
+   "test": "test_is_set[value3-False]",
+   "op": "render",
+   "template": "{{ value is set }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "tuple",
+     "v": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_set[abc-False]#1",
+   "test": "test_is_set[abc-False]",
+   "op": "render",
+   "template": "{{ value is set }}",
+   "is_static": false,
+   "variables": {
+    "value": "abc"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_set[-False]#1",
+   "test": "test_is_set[-False]",
+   "op": "render",
+   "template": "{{ value is set }}",
+   "is_static": false,
+   "variables": {
+    "value": ""
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_set[5-False]#1",
+   "test": "test_is_set[5-False]",
+   "op": "render",
+   "template": "{{ value is set }}",
+   "is_static": false,
+   "variables": {
+    "value": 5
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_set[None-False]#1",
+   "test": "test_is_set[None-False]",
+   "op": "render",
+   "template": "{{ value is set }}",
+   "is_static": false,
+   "variables": {
+    "value": null
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_set[value8-False]#1",
+   "test": "test_is_set[value8-False]",
+   "op": "render",
+   "template": "{{ value is set }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "foo": "bar",
+     "baz": "qux"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_tuple[value0-False]#1",
+   "test": "test_is_tuple[value0-False]",
+   "op": "render",
+   "template": "{{ value is tuple }}",
+   "is_static": false,
+   "variables": {
+    "value": [
+     1,
+     2,
+     3
+    ]
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_tuple[value1-False]#1",
+   "test": "test_is_tuple[value1-False]",
+   "op": "render",
+   "template": "{{ value is tuple }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "a": 1
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_tuple[value2-False]#1",
+   "test": "test_is_tuple[value2-False]",
+   "op": "render",
+   "template": "{{ value is tuple }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "set",
+     "v": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_tuple[value3-True]#1",
+   "test": "test_is_tuple[value3-True]",
+   "op": "render",
+   "template": "{{ value is tuple }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "tuple",
+     "v": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_is_tuple[abc-False]#1",
+   "test": "test_is_tuple[abc-False]",
+   "op": "render",
+   "template": "{{ value is tuple }}",
+   "is_static": false,
+   "variables": {
+    "value": "abc"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_tuple[-False]#1",
+   "test": "test_is_tuple[-False]",
+   "op": "render",
+   "template": "{{ value is tuple }}",
+   "is_static": false,
+   "variables": {
+    "value": ""
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_tuple[5-False]#1",
+   "test": "test_is_tuple[5-False]",
+   "op": "render",
+   "template": "{{ value is tuple }}",
+   "is_static": false,
+   "variables": {
+    "value": 5
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_tuple[None-False]#1",
+   "test": "test_is_tuple[None-False]",
+   "op": "render",
+   "template": "{{ value is tuple }}",
+   "is_static": false,
+   "variables": {
+    "value": null
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_is_tuple[value8-False]#1",
+   "test": "test_is_tuple[value8-False]",
+   "op": "render",
+   "template": "{{ value is tuple }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "foo": "bar",
+     "baz": "qux"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": false,
+    "result_type": "bool",
+    "rendered": "False"
+   }
+  },
+  {
+   "id": "test_set[value0-expected0]#1",
+   "test": "test_set[value0-expected0]",
+   "op": "render",
+   "template": "{{ set(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": [
+     1,
+     2,
+     3
+    ]
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "set",
+     "v": [
+      1,
+      2,
+      3
+     ]
+    },
+    "result_type": "set",
+    "rendered": "{1, 2, 3}"
+   }
+  },
+  {
+   "id": "test_set[value1-expected1]#1",
+   "test": "test_set[value1-expected1]",
+   "op": "render",
+   "template": "{{ set(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "a": 1
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "set",
+     "v": [
+      "a"
+     ]
+    },
+    "result_type": "set",
+    "rendered": "{'a'}"
+   }
+  },
+  {
+   "id": "test_set[value2-expected2]#1",
+   "test": "test_set[value2-expected2]",
+   "op": "render",
+   "template": "{{ set(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "set",
+     "v": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "set",
+     "v": [
+      1,
+      2,
+      3
+     ]
+    },
+    "result_type": "set",
+    "rendered": "{1, 2, 3}"
+   }
+  },
+  {
+   "id": "test_set[value3-expected3]#1",
+   "test": "test_set[value3-expected3]",
+   "op": "render",
+   "template": "{{ set(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "tuple",
+     "v": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "set",
+     "v": [
+      1,
+      2,
+      3
+     ]
+    },
+    "result_type": "set",
+    "rendered": "{1, 2, 3}"
+   }
+  },
+  {
+   "id": "test_set[abc-expected4]#1",
+   "test": "test_set[abc-expected4]",
+   "op": "render",
+   "template": "{{ set(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": "abc"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "set",
+     "v": [
+      "a",
+      "b",
+      "c"
+     ]
+    },
+    "result_type": "set",
+    "rendered": "{'c', 'a', 'b'}"
+   }
+  },
+  {
+   "id": "test_set[-expected5]#1",
+   "test": "test_set[-expected5]",
+   "op": "render",
+   "template": "{{ set(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": ""
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "set",
+     "v": []
+    },
+    "result_type": "set",
+    "rendered": "set()"
+   }
+  },
+  {
+   "id": "test_set[value6-expected6]#1",
+   "test": "test_set[value6-expected6]",
+   "op": "render",
+   "template": "{{ set(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "range",
+     "start": 0,
+     "stop": 3,
+     "step": 1
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "set",
+     "v": [
+      0,
+      1,
+      2
+     ]
+    },
+    "result_type": "set",
+    "rendered": "{0, 1, 2}"
+   }
+  },
+  {
+   "id": "test_set[value7-expected7]#1",
+   "test": "test_set[value7-expected7]",
+   "op": "render",
+   "template": "{{ set(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "foo": "bar",
+     "baz": "qux"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "set",
+     "v": [
+      "baz",
+      "foo"
+     ]
+    },
+    "result_type": "set",
+    "rendered": "{'foo', 'baz'}"
+   }
+  },
+  {
+   "id": "test_tuple[value0-expected0]#1",
+   "test": "test_tuple[value0-expected0]",
+   "op": "render",
+   "template": "{{ tuple(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": [
+     1,
+     2,
+     3
+    ]
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "tuple",
+     "v": [
+      1,
+      2,
+      3
+     ]
+    },
+    "result_type": "tuple",
+    "rendered": "(1, 2, 3)"
+   }
+  },
+  {
+   "id": "test_tuple[value1-expected1]#1",
+   "test": "test_tuple[value1-expected1]",
+   "op": "render",
+   "template": "{{ tuple(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "a": 1
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "tuple",
+     "v": [
+      "a"
+     ]
+    },
+    "result_type": "tuple",
+    "rendered": "('a',)"
+   }
+  },
+  {
+   "id": "test_tuple[value2-expected2]#1",
+   "test": "test_tuple[value2-expected2]",
+   "op": "render",
+   "template": "{{ tuple(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "set",
+     "v": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "tuple",
+     "v": [
+      1,
+      2,
+      3
+     ]
+    },
+    "result_type": "tuple",
+    "rendered": "(1, 2, 3)"
+   }
+  },
+  {
+   "id": "test_tuple[value3-expected3]#1",
+   "test": "test_tuple[value3-expected3]",
+   "op": "render",
+   "template": "{{ tuple(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "tuple",
+     "v": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "tuple",
+     "v": [
+      1,
+      2,
+      3
+     ]
+    },
+    "result_type": "tuple",
+    "rendered": "(1, 2, 3)"
+   }
+  },
+  {
+   "id": "test_tuple[abc-expected4]#1",
+   "test": "test_tuple[abc-expected4]",
+   "op": "render",
+   "template": "{{ tuple(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": "abc"
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "tuple",
+     "v": [
+      "a",
+      "b",
+      "c"
+     ]
+    },
+    "result_type": "tuple",
+    "rendered": "('a', 'b', 'c')"
+   }
+  },
+  {
+   "id": "test_tuple[-expected5]#1",
+   "test": "test_tuple[-expected5]",
+   "op": "render",
+   "template": "{{ tuple(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": ""
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "tuple",
+     "v": []
+    },
+    "result_type": "tuple",
+    "rendered": "()"
+   }
+  },
+  {
+   "id": "test_tuple[value6-expected6]#1",
+   "test": "test_tuple[value6-expected6]",
+   "op": "render",
+   "template": "{{ tuple(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "range",
+     "start": 0,
+     "stop": 3,
+     "step": 1
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "tuple",
+     "v": [
+      0,
+      1,
+      2
+     ]
+    },
+    "result_type": "tuple",
+    "rendered": "(0, 1, 2)"
+   }
+  },
+  {
+   "id": "test_tuple[value7-expected7]#1",
+   "test": "test_tuple[value7-expected7]",
+   "op": "render",
+   "template": "{{ tuple(value) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "foo": "bar",
+     "baz": "qux"
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "tuple",
+     "v": [
+      "foo",
+      "baz"
+     ]
+    },
+    "result_type": "tuple",
+    "rendered": "('foo', 'baz')"
+   }
+  },
+  {
+   "id": "test_zip[cola0-colb0-expected0]#1",
+   "test": "test_zip[cola0-colb0-expected0]",
+   "op": "render",
+   "template": "{{ zip(cola, colb) | list }}",
+   "is_static": false,
+   "variables": {
+    "cola": [
+     1,
+     2
+    ],
+    "colb": [
+     3,
+     4
+    ]
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     {
+      "$t": "tuple",
+      "v": [
+       1,
+       3
+      ]
+     },
+     {
+      "$t": "tuple",
+      "v": [
+       2,
+       4
+      ]
+     }
+    ],
+    "result_type": "list",
+    "rendered": "[(1, 3), (2, 4)]"
+   }
+  },
+  {
+   "id": "test_zip[cola0-colb0-expected0]#2",
+   "test": "test_zip[cola0-colb0-expected0]",
+   "op": "render",
+   "template": "[{% for a, b in zip(cola, colb) %}({{a}}, {{b}}), {% endfor %}]",
+   "is_static": false,
+   "variables": {
+    "cola": [
+     1,
+     2
+    ],
+    "colb": [
+     3,
+     4
+    ]
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     {
+      "$t": "tuple",
+      "v": [
+       1,
+       3
+      ]
+     },
+     {
+      "$t": "tuple",
+      "v": [
+       2,
+       4
+      ]
+     }
+    ],
+    "result_type": "list",
+    "rendered": "[(1, 3), (2, 4), ]"
+   }
+  },
+  {
+   "id": "test_zip[cola1-colb1-expected1]#1",
+   "test": "test_zip[cola1-colb1-expected1]",
+   "op": "render",
+   "template": "{{ zip(cola, colb) | list }}",
+   "is_static": false,
+   "variables": {
+    "cola": [
+     1,
+     2
+    ],
+    "colb": [
+     3,
+     4,
+     5
+    ]
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     {
+      "$t": "tuple",
+      "v": [
+       1,
+       3
+      ]
+     },
+     {
+      "$t": "tuple",
+      "v": [
+       2,
+       4
+      ]
+     }
+    ],
+    "result_type": "list",
+    "rendered": "[(1, 3), (2, 4)]"
+   }
+  },
+  {
+   "id": "test_zip[cola1-colb1-expected1]#2",
+   "test": "test_zip[cola1-colb1-expected1]",
+   "op": "render",
+   "template": "[{% for a, b in zip(cola, colb) %}({{a}}, {{b}}), {% endfor %}]",
+   "is_static": false,
+   "variables": {
+    "cola": [
+     1,
+     2
+    ],
+    "colb": [
+     3,
+     4,
+     5
+    ]
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     {
+      "$t": "tuple",
+      "v": [
+       1,
+       3
+      ]
+     },
+     {
+      "$t": "tuple",
+      "v": [
+       2,
+       4
+      ]
+     }
+    ],
+    "result_type": "list",
+    "rendered": "[(1, 3), (2, 4), ]"
+   }
+  },
+  {
+   "id": "test_zip[cola2-colb2-expected2]#1",
+   "test": "test_zip[cola2-colb2-expected2]",
+   "op": "render",
+   "template": "{{ zip(cola, colb) | list }}",
+   "is_static": false,
+   "variables": {
+    "cola": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "colb": [
+     3,
+     4
+    ]
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     {
+      "$t": "tuple",
+      "v": [
+       1,
+       3
+      ]
+     },
+     {
+      "$t": "tuple",
+      "v": [
+       2,
+       4
+      ]
+     }
+    ],
+    "result_type": "list",
+    "rendered": "[(1, 3), (2, 4)]"
+   }
+  },
+  {
+   "id": "test_zip[cola2-colb2-expected2]#2",
+   "test": "test_zip[cola2-colb2-expected2]",
+   "op": "render",
+   "template": "[{% for a, b in zip(cola, colb) %}({{a}}, {{b}}), {% endfor %}]",
+   "is_static": false,
+   "variables": {
+    "cola": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "colb": [
+     3,
+     4
+    ]
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     {
+      "$t": "tuple",
+      "v": [
+       1,
+       3
+      ]
+     },
+     {
+      "$t": "tuple",
+      "v": [
+       2,
+       4
+      ]
+     }
+    ],
+    "result_type": "list",
+    "rendered": "[(1, 3), (2, 4), ]"
+   }
+  },
+  {
+   "id": "test_unzip[col0-expected0]#1",
+   "test": "test_unzip[col0-expected0]",
+   "op": "render",
+   "template": "{{ zip(*col) | list }}",
+   "is_static": false,
+   "variables": {
+    "col": [
+     {
+      "$t": "tuple",
+      "v": [
+       1,
+       3
+      ]
+     },
+     {
+      "$t": "tuple",
+      "v": [
+       2,
+       4
+      ]
+     }
+    ]
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     {
+      "$t": "tuple",
+      "v": [
+       1,
+       2
+      ]
+     },
+     {
+      "$t": "tuple",
+      "v": [
+       3,
+       4
+      ]
+     }
+    ],
+    "result_type": "list",
+    "rendered": "[(1, 2), (3, 4)]"
+   }
+  },
+  {
+   "id": "test_unzip[col0-expected0]#2",
+   "test": "test_unzip[col0-expected0]",
+   "op": "render",
+   "template": "{% set a, b = zip(*col) %}[{{a}}, {{b}}]",
+   "is_static": false,
+   "variables": {
+    "col": [
+     {
+      "$t": "tuple",
+      "v": [
+       1,
+       3
+      ]
+     },
+     {
+      "$t": "tuple",
+      "v": [
+       2,
+       4
+      ]
+     }
+    ]
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     {
+      "$t": "tuple",
+      "v": [
+       1,
+       2
+      ]
+     },
+     {
+      "$t": "tuple",
+      "v": [
+       3,
+       4
+      ]
+     }
+    ],
+    "result_type": "list",
+    "rendered": "[(1, 2), (3, 4)]"
+   }
+  },
+  {
+   "id": "test_unzip[col1-expected1]#1",
+   "test": "test_unzip[col1-expected1]",
+   "op": "render",
+   "template": "{{ zip(*col) | list }}",
+   "is_static": false,
+   "variables": {
+    "col": [
+     "ax",
+     "by",
+     "cz"
+    ]
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     {
+      "$t": "tuple",
+      "v": [
+       "a",
+       "b",
+       "c"
+      ]
+     },
+     {
+      "$t": "tuple",
+      "v": [
+       "x",
+       "y",
+       "z"
+      ]
+     }
+    ],
+    "result_type": "list",
+    "rendered": "[('a', 'b', 'c'), ('x', 'y', 'z')]"
+   }
+  },
+  {
+   "id": "test_unzip[col1-expected1]#2",
+   "test": "test_unzip[col1-expected1]",
+   "op": "render",
+   "template": "{% set a, b = zip(*col) %}[{{a}}, {{b}}]",
+   "is_static": false,
+   "variables": {
+    "col": [
+     "ax",
+     "by",
+     "cz"
+    ]
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     {
+      "$t": "tuple",
+      "v": [
+       "a",
+       "b",
+       "c"
+      ]
+     },
+     {
+      "$t": "tuple",
+      "v": [
+       "x",
+       "y",
+       "z"
+      ]
+     }
+    ],
+    "result_type": "list",
+    "rendered": "[('a', 'b', 'c'), ('x', 'y', 'z')]"
+   }
+  },
+  {
+   "id": "test_shuffle#1",
+   "test": "test_shuffle",
+   "op": "render",
+   "template": "{{ shuffle([1, 2, 3, 4, 5]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "hints": [
+    "random"
+   ],
+   "outcome": {
+    "result": [
+     3,
+     2,
+     1,
+     5,
+     4
+    ],
+    "result_type": "list",
+    "rendered": "[3, 2, 1, 5, 4]"
+   }
+  },
+  {
+   "id": "test_shuffle#2",
+   "test": "test_shuffle",
+   "op": "render",
+   "template": "{{ shuffle([1, 2, 3, 4, 5], seed=42) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "hints": [
+    "random"
+   ],
+   "outcome": {
+    "result": [
+     4,
+     2,
+     3,
+     5,
+     1
+    ],
+    "result_type": "list",
+    "rendered": "[4, 2, 3, 5, 1]"
+   }
+  },
+  {
+   "id": "test_shuffle#3",
+   "test": "test_shuffle",
+   "op": "render",
+   "template": "{{ shuffle([1, 2, 3, 4, 5], seed=42) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "hints": [
+    "random"
+   ],
+   "outcome": {
+    "result": [
+     4,
+     2,
+     3,
+     5,
+     1
+    ],
+    "result_type": "list",
+    "rendered": "[4, 2, 3, 5, 1]"
+   }
+  },
+  {
+   "id": "test_shuffle#4",
+   "test": "test_shuffle",
+   "op": "render",
+   "template": "{{ shuffle([1, 2, 3, 4, 5], seed=123) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "hints": [
+    "random"
+   ],
+   "outcome": {
+    "result": [
+     4,
+     2,
+     5,
+     3,
+     1
+    ],
+    "result_type": "list",
+    "rendered": "[4, 2, 5, 3, 1]"
+   }
+  },
+  {
+   "id": "test_shuffle_falsy_seed_is_deterministic[keyword_zero]#1",
+   "test": "test_shuffle_falsy_seed_is_deterministic[keyword_zero]",
+   "op": "render",
+   "template": "{{ shuffle(range(10) | list, seed=0) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "hints": [
+    "random"
+   ],
+   "outcome": {
+    "result": [
+     7,
+     8,
+     1,
+     5,
+     3,
+     4,
+     2,
+     0,
+     9,
+     6
+    ],
+    "result_type": "list",
+    "rendered": "[7, 8, 1, 5, 3, 4, 2, 0, 9, 6]"
+   }
+  },
+  {
+   "id": "test_shuffle_falsy_seed_is_deterministic[positional_zero]#1",
+   "test": "test_shuffle_falsy_seed_is_deterministic[positional_zero]",
+   "op": "render",
+   "template": "{{ shuffle(range(10) | list, 0) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "hints": [
+    "random"
+   ],
+   "outcome": {
+    "result": [
+     7,
+     8,
+     1,
+     5,
+     3,
+     4,
+     2,
+     0,
+     9,
+     6
+    ],
+    "result_type": "list",
+    "rendered": "[7, 8, 1, 5, 3, 4, 2, 0, 9, 6]"
+   }
+  },
+  {
+   "id": "test_shuffle_falsy_seed_is_deterministic[empty_string]#1",
+   "test": "test_shuffle_falsy_seed_is_deterministic[empty_string]",
+   "op": "render",
+   "template": "{{ shuffle(range(10) | list, seed='') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "hints": [
+    "random"
+   ],
+   "outcome": {
+    "result": [
+     4,
+     0,
+     8,
+     2,
+     1,
+     5,
+     9,
+     6,
+     3,
+     7
+    ],
+    "result_type": "list",
+    "rendered": "[4, 0, 8, 2, 1, 5, 9, 6, 3, 7]"
+   }
+  },
+  {
+   "id": "test_shuffle_falsy_seed_is_deterministic[nonzero]#1",
+   "test": "test_shuffle_falsy_seed_is_deterministic[nonzero]",
+   "op": "render",
+   "template": "{{ shuffle(range(10) | list, seed=42) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "hints": [
+    "random"
+   ],
+   "outcome": {
+    "result": [
+     7,
+     3,
+     2,
+     8,
+     5,
+     6,
+     9,
+     4,
+     0,
+     1
+    ],
+    "result_type": "list",
+    "rendered": "[7, 3, 2, 8, 5, 6, 9, 4, 0, 1]"
+   }
+  },
+  {
+   "id": "test_flatten#1",
+   "test": "test_flatten",
+   "op": "render",
+   "template": "{{ flatten([[1, 2], [3, 4]]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "result_type": "list",
+    "rendered": "[1, 2, 3, 4]"
+   }
+  },
+  {
+   "id": "test_flatten#2",
+   "test": "test_flatten",
+   "op": "render",
+   "template": "{{ flatten([[[1, 2], [3, 4]], [[5, 6], [7, 8]]]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "result_type": "list",
+    "rendered": "[1, 2, 3, 4, 5, 6, 7, 8]"
+   }
+  },
+  {
+   "id": "test_flatten#3",
+   "test": "test_flatten",
+   "op": "render",
+   "template": "{{ flatten([[[1, 2], [3, 4]], [[5, 6], [7, 8]]], levels=1) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      7,
+      8
+     ]
+    ],
+    "result_type": "list",
+    "rendered": "[[1, 2], [3, 4], [5, 6], [7, 8]]"
+   }
+  },
+  {
+   "id": "test_flatten#4",
+   "test": "test_flatten",
+   "op": "render",
+   "template": "{{ flatten([[1, 'a'], [2, 'b']]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     1,
+     "a",
+     2,
+     "b"
+    ],
+    "result_type": "list",
+    "rendered": "[1, 'a', 2, 'b']"
+   }
+  },
+  {
+   "id": "test_flatten#5",
+   "test": "test_flatten",
+   "op": "render",
+   "template": "{{ flatten([]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_flatten#6",
+   "test": "test_flatten",
+   "op": "render",
+   "template": "{{ flatten([1, 2, 3]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     1,
+     2,
+     3
+    ],
+    "result_type": "list",
+    "rendered": "[1, 2, 3]"
+   }
+  },
+  {
+   "id": "test_intersect#1",
+   "test": "test_intersect",
+   "op": "render",
+   "template": "{{ [1, 2, 3, 4] | intersect([3, 4, 5, 6]) | sort }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     3,
+     4
+    ],
+    "result_type": "list",
+    "rendered": "[3, 4]"
+   }
+  },
+  {
+   "id": "test_intersect#2",
+   "test": "test_intersect",
+   "op": "render",
+   "template": "{{ [1, 2] | intersect([3, 4]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_intersect#3",
+   "test": "test_intersect",
+   "op": "render",
+   "template": "{{ ['a', 'b', 'c'] | intersect(['b', 'c', 'd']) | sort }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     "b",
+     "c"
+    ],
+    "result_type": "list",
+    "rendered": "['b', 'c']"
+   }
+  },
+  {
+   "id": "test_intersect#4",
+   "test": "test_intersect",
+   "op": "render",
+   "template": "{{ [] | intersect([1, 2, 3]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_difference#1",
+   "test": "test_difference",
+   "op": "render",
+   "template": "{{ [1, 2, 3, 4] | difference([3, 4, 5, 6]) | sort }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     1,
+     2
+    ],
+    "result_type": "list",
+    "rendered": "[1, 2]"
+   }
+  },
+  {
+   "id": "test_difference#2",
+   "test": "test_difference",
+   "op": "render",
+   "template": "{{ [1, 2] | difference([1, 2, 3, 4]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_difference#3",
+   "test": "test_difference",
+   "op": "render",
+   "template": "{{ ['a', 'b', 'c'] | difference(['b', 'c', 'd']) | sort }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     "a"
+    ],
+    "result_type": "list",
+    "rendered": "['a']"
+   }
+  },
+  {
+   "id": "test_difference#4",
+   "test": "test_difference",
+   "op": "render",
+   "template": "{{ [] | difference([1, 2, 3]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_union#1",
+   "test": "test_union",
+   "op": "render",
+   "template": "{{ [1, 2, 3] | union([3, 4, 5]) | sort }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "result_type": "list",
+    "rendered": "[1, 2, 3, 4, 5]"
+   }
+  },
+  {
+   "id": "test_union#2",
+   "test": "test_union",
+   "op": "render",
+   "template": "{{ ['a', 'b'] | union(['b', 'c']) | sort }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     "a",
+     "b",
+     "c"
+    ],
+    "result_type": "list",
+    "rendered": "['a', 'b', 'c']"
+   }
+  },
+  {
+   "id": "test_union#3",
+   "test": "test_union",
+   "op": "render",
+   "template": "{{ [] | union([1, 2, 3]) | sort }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     1,
+     2,
+     3
+    ],
+    "result_type": "list",
+    "rendered": "[1, 2, 3]"
+   }
+  },
+  {
+   "id": "test_union#4",
+   "test": "test_union",
+   "op": "render",
+   "template": "{{ [1, 1, 2, 2] | union([2, 2, 3, 3]) | sort }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     1,
+     2,
+     3
+    ],
+    "result_type": "list",
+    "rendered": "[1, 2, 3]"
+   }
+  },
+  {
+   "id": "test_symmetric_difference#1",
+   "test": "test_symmetric_difference",
+   "op": "render",
+   "template": "{{ [1, 2, 3, 4] | symmetric_difference([3, 4, 5, 6]) | sort }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     1,
+     2,
+     5,
+     6
+    ],
+    "result_type": "list",
+    "rendered": "[1, 2, 5, 6]"
+   }
+  },
+  {
+   "id": "test_symmetric_difference#2",
+   "test": "test_symmetric_difference",
+   "op": "render",
+   "template": "{{ [1, 2, 3] | symmetric_difference([1, 2, 3]) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [],
+    "result_type": "list",
+    "rendered": "[]"
+   }
+  },
+  {
+   "id": "test_symmetric_difference#3",
+   "test": "test_symmetric_difference",
+   "op": "render",
+   "template": "{{ ['a', 'b', 'c'] | symmetric_difference(['b', 'c', 'd']) | sort }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     "a",
+     "d"
+    ],
+    "result_type": "list",
+    "rendered": "['a', 'd']"
+   }
+  },
+  {
+   "id": "test_symmetric_difference#4",
+   "test": "test_symmetric_difference",
+   "op": "render",
+   "template": "{{ [] | symmetric_difference([1, 2, 3]) | sort }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": [
+     1,
+     2,
+     3
+    ],
+    "result_type": "list",
+    "rendered": "[1, 2, 3]"
+   }
+  },
+  {
+   "id": "test_collection_functions_as_tests#1",
+   "test": "test_collection_functions_as_tests",
+   "op": "render",
+   "template": "{{ [1,2,3] is list }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_collection_functions_as_tests#2",
+   "test": "test_collection_functions_as_tests",
+   "op": "render",
+   "template": "{{ set([1,2,3]) is set }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_collection_functions_as_tests#3",
+   "test": "test_collection_functions_as_tests",
+   "op": "render",
+   "template": "{{ (1,2,3) is tuple }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": true,
+    "result_type": "bool",
+    "rendered": "True"
+   }
+  },
+  {
+   "id": "test_collection_error_handling#1",
+   "test": "test_collection_error_handling",
+   "op": "render",
+   "template": "{{ flatten(123) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TypeError: flatten expected a list, got int",
+     "cause": {
+      "class": "TypeError",
+      "module": "builtins",
+      "message": "flatten expected a list, got int"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_collection_error_handling#2",
+   "test": "test_collection_error_handling",
+   "op": "render",
+   "template": "{{ [1, 2] | intersect(123) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TypeError: intersect expected a list, got int",
+     "cause": {
+      "class": "TypeError",
+      "module": "builtins",
+      "message": "intersect expected a list, got int"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_collection_error_handling#3",
+   "test": "test_collection_error_handling",
+   "op": "render",
+   "template": "{{ [1, 2] | difference(123) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TypeError: difference expected a list, got int",
+     "cause": {
+      "class": "TypeError",
+      "module": "builtins",
+      "message": "difference expected a list, got int"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_collection_error_handling#4",
+   "test": "test_collection_error_handling",
+   "op": "render",
+   "template": "{{ shuffle() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "hints": [
+    "random"
+   ],
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TypeError: shuffle expected at least 1 argument, got 0",
+     "cause": {
+      "class": "TypeError",
+      "module": "builtins",
+      "message": "shuffle expected at least 1 argument, got 0"
+     }
+    }
+   }
+  }
+ ]
+}

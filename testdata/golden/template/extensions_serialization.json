@@ -1,0 +1,861 @@
+{
+ "schema_version": 1,
+ "ha_version": "2026.12.0.dev0",
+ "source": "tests/helpers/template/extensions/test_serialization.py",
+ "fixtures": {
+  "f1": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  }
+ },
+ "cases": [
+  {
+   "id": "test_to_json#1",
+   "test": "test_to_json",
+   "op": "render",
+   "template": "{{ {'Foo': 'Bar'} | to_json }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "Foo": "Bar"
+    },
+    "result_type": "dict",
+    "rendered": "{\"Foo\":\"Bar\"}"
+   }
+  },
+  {
+   "id": "test_to_json#2",
+   "test": "test_to_json",
+   "op": "render",
+   "template": "{{ {'Foo': 'Bar'} | to_json(pretty_print=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": false,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "{\n  \"Foo\": \"Bar\"\n}",
+    "result_type": "str",
+    "rendered": "{\n  \"Foo\": \"Bar\"\n}"
+   }
+  },
+  {
+   "id": "test_to_json#3",
+   "test": "test_to_json",
+   "op": "render",
+   "template": "{{ {'Z': 26, 'A': 1, 'M': 13} | to_json(sort_keys=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": false,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "{\"A\":1,\"M\":13,\"Z\":26}",
+    "result_type": "str",
+    "rendered": "{\"A\":1,\"M\":13,\"Z\":26}"
+   }
+  },
+  {
+   "id": "test_to_json#4",
+   "test": "test_to_json",
+   "op": "render",
+   "template": "{{ {'Foo': now()} | to_json }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "TypeError: Type is not JSON serializable: datetime.datetime",
+     "cause": {
+      "class": "TypeError",
+      "module": "builtins",
+      "message": "Type is not JSON serializable: datetime.datetime",
+      "cause": {
+       "class": "TypeError",
+       "module": "builtins",
+       "message": "Object of type datetime.datetime is not JSON serializable"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "test_to_json#5",
+   "test": "test_to_json",
+   "op": "render",
+   "template": "{{ test_dict | to_json(sort_keys=True) }}",
+   "is_static": false,
+   "variables": {
+    "test_dict": {
+     "$t": "dict",
+     "v": [
+      [
+       {
+        "$t": "str",
+        "class": "test_to_json.<locals>.MyStr",
+        "v": "mykey2"
+       },
+       "myvalue2"
+      ],
+      [
+       {
+        "$t": "str",
+        "class": "test_to_json.<locals>.MyStr",
+        "v": "mykey1"
+       },
+       {
+        "$t": "float",
+        "v": 11.0
+       }
+      ],
+      [
+       {
+        "$t": "str",
+        "class": "test_to_json.<locals>.MyStr",
+        "v": "mykey3"
+       },
+       [
+        "opt3b",
+        "opt3a"
+       ]
+      ]
+     ]
+    }
+   },
+   "args": {
+    "parse_result": false,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "{\"mykey1\":11.0,\"mykey2\":\"myvalue2\",\"mykey3\":[\"opt3b\",\"opt3a\"]}",
+    "result_type": "str",
+    "rendered": "{\"mykey1\":11.0,\"mykey2\":\"myvalue2\",\"mykey3\":[\"opt3b\",\"opt3a\"]}"
+   }
+  },
+  {
+   "id": "test_to_json_ensure_ascii#1",
+   "test": "test_to_json_ensure_ascii",
+   "op": "render",
+   "template": "{{ 'Bar ҝ éèà' | to_json(ensure_ascii=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "\"Bar \\u049d \\u00e9\\u00e8\\u00e0\"",
+    "result_type": "str",
+    "rendered": "\"Bar \\u049d \\u00e9\\u00e8\\u00e0\""
+   }
+  },
+  {
+   "id": "test_to_json_ensure_ascii#2",
+   "test": "test_to_json_ensure_ascii",
+   "op": "render",
+   "template": "{{ 'Bar ҝ éèà' | to_json(ensure_ascii=False) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "\"Bar ҝ éèà\"",
+    "result_type": "str",
+    "rendered": "\"Bar ҝ éèà\""
+   }
+  },
+  {
+   "id": "test_to_json_ensure_ascii#3",
+   "test": "test_to_json_ensure_ascii",
+   "op": "render",
+   "template": "{{ {'Foo': 'Bar'} | to_json(pretty_print=True, ensure_ascii=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": false,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "{\n  \"Foo\": \"Bar\"\n}",
+    "result_type": "str",
+    "rendered": "{\n  \"Foo\": \"Bar\"\n}"
+   }
+  },
+  {
+   "id": "test_to_json_ensure_ascii#4",
+   "test": "test_to_json_ensure_ascii",
+   "op": "render",
+   "template": "{{ {'Z': 26, 'A': 1, 'M': 13} | to_json(sort_keys=True, ensure_ascii=True) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": false,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "{\"A\": 1, \"M\": 13, \"Z\": 26}",
+    "result_type": "str",
+    "rendered": "{\"A\": 1, \"M\": 13, \"Z\": 26}"
+   }
+  },
+  {
+   "id": "test_to_json_ensure_ascii_sort_keys_non_str_keys#1",
+   "test": "test_to_json_ensure_ascii_sort_keys_non_str_keys",
+   "op": "render",
+   "template": "{{ value | to_json(sort_keys=True, ensure_ascii=True) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "dict",
+     "v": [
+      [
+       "b",
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       null,
+       3
+      ],
+      [
+       "a",
+       {
+        "$t": "dict",
+        "v": [
+         [
+          1,
+          4
+         ],
+         [
+          "x",
+          5
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   "args": {
+    "parse_result": false,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "{\"2\": 2, \"a\": {\"1\": 4, \"x\": 5}, \"b\": 1, \"null\": 3}",
+    "result_type": "str",
+    "rendered": "{\"2\": 2, \"a\": {\"1\": 4, \"x\": 5}, \"b\": 1, \"null\": 3}"
+   }
+  },
+  {
+   "id": "test_to_json_ensure_ascii_sort_keys_non_str_keys#2",
+   "test": "test_to_json_ensure_ascii_sort_keys_non_str_keys",
+   "op": "render",
+   "template": "{{ value | to_json(sort_keys=True) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "dict",
+     "v": [
+      [
+       "b",
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       null,
+       3
+      ],
+      [
+       "a",
+       {
+        "$t": "dict",
+        "v": [
+         [
+          1,
+          4
+         ],
+         [
+          "x",
+          5
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   "args": {
+    "parse_result": false,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "{\"2\":2,\"a\":{\"1\":4,\"x\":5},\"b\":1,\"null\":3}",
+    "result_type": "str",
+    "rendered": "{\"2\":2,\"a\":{\"1\":4,\"x\":5},\"b\":1,\"null\":3}"
+   }
+  },
+  {
+   "id": "test_to_json_ensure_ascii_non_finite_floats[nan]#1",
+   "test": "test_to_json_ensure_ascii_non_finite_floats[nan]",
+   "op": "render",
+   "template": "{{ value | to_json(ensure_ascii=True) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "float",
+     "v": "nan"
+    }
+   },
+   "args": {
+    "parse_result": false,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "null",
+    "result_type": "str",
+    "rendered": "null"
+   }
+  },
+  {
+   "id": "test_to_json_ensure_ascii_non_finite_floats[nan]#2",
+   "test": "test_to_json_ensure_ascii_non_finite_floats[nan]",
+   "op": "render",
+   "template": "{{ value | to_json }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "float",
+     "v": "nan"
+    }
+   },
+   "args": {
+    "parse_result": false,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "null",
+    "result_type": "str",
+    "rendered": "null"
+   }
+  },
+  {
+   "id": "test_to_json_ensure_ascii_non_finite_floats[nested]#1",
+   "test": "test_to_json_ensure_ascii_non_finite_floats[nested]",
+   "op": "render",
+   "template": "{{ value | to_json(ensure_ascii=True) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "a": {
+      "$t": "float",
+      "v": "inf"
+     },
+     "b": [
+      {
+       "$t": "float",
+       "v": "-inf"
+      },
+      {
+       "$t": "float",
+       "v": 1.5
+      }
+     ]
+    }
+   },
+   "args": {
+    "parse_result": false,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "{\"a\": null, \"b\": [null, 1.5]}",
+    "result_type": "str",
+    "rendered": "{\"a\": null, \"b\": [null, 1.5]}"
+   }
+  },
+  {
+   "id": "test_to_json_ensure_ascii_non_finite_floats[nested]#2",
+   "test": "test_to_json_ensure_ascii_non_finite_floats[nested]",
+   "op": "render",
+   "template": "{{ value | to_json }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "a": {
+      "$t": "float",
+      "v": "inf"
+     },
+     "b": [
+      {
+       "$t": "float",
+       "v": "-inf"
+      },
+      {
+       "$t": "float",
+       "v": 1.5
+      }
+     ]
+    }
+   },
+   "args": {
+    "parse_result": false,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "{\"a\":null,\"b\":[null,1.5]}",
+    "result_type": "str",
+    "rendered": "{\"a\":null,\"b\":[null,1.5]}"
+   }
+  },
+  {
+   "id": "test_from_json#1",
+   "test": "test_from_json",
+   "op": "render",
+   "template": "{{ ('{\"Foo\": \"Bar\"}' | from_json).Foo }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "Bar",
+    "result_type": "str",
+    "rendered": "Bar"
+   }
+  },
+  {
+   "id": "test_from_json#2",
+   "test": "test_from_json",
+   "op": "render_to_info",
+   "template": "{{ 'garbage string' | from_json }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": {
+     "$t": "float",
+     "v": 60.0
+    },
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "error": {
+     "class": "TemplateError",
+     "module": "homeassistant.exceptions",
+     "message": "ValueError: Template error: from_json got invalid input 'garbage string' when rendering template '{{ 'garbage string' | from_json }}' but no default was specified",
+     "cause": {
+      "class": "ValueError",
+      "module": "builtins",
+      "message": "Template error: from_json got invalid input 'garbage string' when rendering template '{{ 'garbage string' | from_json }}' but no default was specified"
+     }
+    }
+   }
+  },
+  {
+   "id": "test_from_json#3",
+   "test": "test_from_json",
+   "op": "render",
+   "template": "{{ 'garbage string' | from_json('Bar') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "Bar",
+    "result_type": "str",
+    "rendered": "Bar"
+   }
+  },
+  {
+   "id": "test_from_hex#1",
+   "test": "test_from_hex",
+   "op": "render",
+   "template": "{{ '0F010003' | from_hex }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "bytes",
+     "v": "DwEAAw=="
+    },
+    "result_type": "bytes",
+    "rendered": "b'\\x0f\\x01\\x00\\x03'"
+   }
+  },
+  {
+   "id": "test_pack#1",
+   "test": "test_pack",
+   "op": "render",
+   "template": "{{ value | pack('>I') }}",
+   "is_static": false,
+   "variables": {
+    "value": 3735928559
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "bytes",
+     "v": "3q2+7w=="
+    },
+    "result_type": "bytes",
+    "rendered": "b'\\xde\\xad\\xbe\\xef'"
+   }
+  },
+  {
+   "id": "test_pack#2",
+   "test": "test_pack",
+   "op": "render",
+   "template": "{{ pack(value, '>I') }}",
+   "is_static": false,
+   "variables": {
+    "value": 3735928559
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "bytes",
+     "v": "3q2+7w=="
+    },
+    "result_type": "bytes",
+    "rendered": "b'\\xde\\xad\\xbe\\xef'"
+   }
+  },
+  {
+   "id": "test_pack#3",
+   "test": "test_pack",
+   "op": "render",
+   "template": "{{ pack(value, '>I') }}",
+   "is_static": false,
+   "variables": {
+    "value": null
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template.extensions.serialization",
+     "message": "Template warning: 'pack' unable to pack object 'None' with type 'NoneType' and format_string '>I' see https://docs.python.org/3/library/struct.html for more information"
+    }
+   ],
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_pack#4",
+   "test": "test_pack",
+   "op": "render",
+   "template": "{{ pack(value, 'invalid filter') }}",
+   "is_static": false,
+   "variables": {
+    "value": 3735928559
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template.extensions.serialization",
+     "message": "Template warning: 'pack' unable to pack object '3735928559' with type 'int' and format_string 'invalid filter' see https://docs.python.org/3/library/struct.html for more information"
+    }
+   ],
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_unpack#1",
+   "test": "test_unpack",
+   "op": "render",
+   "template": "{{ value | unpack('>I') }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "bytes",
+     "v": "3q2+7w=="
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 3735928559,
+    "result_type": "int",
+    "rendered": "3735928559"
+   }
+  },
+  {
+   "id": "test_unpack#2",
+   "test": "test_unpack",
+   "op": "render",
+   "template": "{{ unpack(value, '>I') }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "bytes",
+     "v": "3q2+7w=="
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 3735928559,
+    "result_type": "int",
+    "rendered": "3735928559"
+   }
+  },
+  {
+   "id": "test_unpack#3",
+   "test": "test_unpack",
+   "op": "render",
+   "template": "{{ unpack(value, '>H', offset=2) }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "bytes",
+     "v": "3q2+7w=="
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": 48879,
+    "result_type": "int",
+    "rendered": "48879"
+   }
+  },
+  {
+   "id": "test_unpack#4",
+   "test": "test_unpack",
+   "op": "render",
+   "template": "{{ unpack(value, '>I') }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "bytes",
+     "v": ""
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template.extensions.serialization",
+     "message": "Template warning: 'unpack' unable to unpack object 'b''' with format_string '>I' and offset 0 see https://docs.python.org/3/library/struct.html for more information"
+    }
+   ],
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_unpack#5",
+   "test": "test_unpack",
+   "op": "render",
+   "template": "{{ unpack(value, 'invalid filter') }}",
+   "is_static": false,
+   "variables": {
+    "value": {
+     "$t": "bytes",
+     "v": ""
+    }
+   },
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "logs": [
+    {
+     "level": "WARNING",
+     "logger": "homeassistant.helpers.template.extensions.serialization",
+     "message": "Template warning: 'unpack' unable to unpack object 'b''' with format_string 'invalid filter' and offset 0 see https://docs.python.org/3/library/struct.html for more information"
+    }
+   ],
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  }
+ ]
+}

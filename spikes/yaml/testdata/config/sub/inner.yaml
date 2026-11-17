@@ -1,0 +1,3 @@
+local: !secret shared
+parent: !secret mqtt_user
+nested: !include ../customize.yaml

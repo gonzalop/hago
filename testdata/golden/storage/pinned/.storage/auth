@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "auth",
+  "data": {
+    "users": [
+      {
+        "id": "ad967037cffe472e83a9c69032afc830",
+        "group_ids": [
+          "system-read-only"
+        ],
+        "is_owner": false,
+        "is_active": true,
+        "name": "Home Assistant Content",
+        "system_generated": true,
+        "local_only": false
+      },
+      {
+        "id": "0a52d22ca83c4dbfb8a535562fb184ce",
+        "group_ids": [
+          "system-admin"
+        ],
+        "is_owner": true,
+        "is_active": true,
+        "name": "Golden Owner",
+        "system_generated": false,
+        "local_only": false
+      }
+    ],
+    "groups": [
+      {
+        "id": "system-admin",
+        "name": "Administrators"
+      },
+      {
+        "id": "system-users",
+        "name": "Users"
+      },
+      {
+        "id": "system-read-only",
+        "name": "Read Only"
+      }
+    ],
+    "credentials": [
+      {
+        "id": "366f81e28a21443390a52ad143480c69",
+        "user_id": "0a52d22ca83c4dbfb8a535562fb184ce",
+        "auth_provider_type": "homeassistant",
+        "auth_provider_id": null,
+        "data": {
+          "username": "owner"
+        }
+      }
+    ],
+    "refresh_tokens": [
+      {
+        "id": "0e2106a9ea094efdaab6180742abbf87",
+        "user_id": "ad967037cffe472e83a9c69032afc830",
+        "client_id": null,
+        "client_name": null,
+        "client_icon": null,
+        "token_type": "system",
+        "created_at": "2026-11-17T01:29:26.230103+00:00",
+        "access_token_expiration": 1800.0,
+        "token": "82370de784aef7de707918b3d6c12963f64ee26bf37aeb9a8d06da98a5e2b709b300e13073774ef17818abaf501475f99b519a202cf9598dc1841ce2447cce8a",
+        "jwt_key": "97901dae505ed0f0b0220a9caf87e47c355775ca8db4a205d2d94ff4e16115b9df2d70aee112041e2dc24f847c32e32dc49d1e9ffa6a17da7c22d7a668d161a7",
+        "last_used_at": null,
+        "last_used_ip": null,
+        "expire_at": null,
+        "credential_id": null,
+        "version": "2026.12.0.dev0"
+      },
+      {
+        "id": "328139cde3eb4728874c70c825f41aac",
+        "user_id": "0a52d22ca83c4dbfb8a535562fb184ce",
+        "client_id": "http://127.0.0.1:8123/",
+        "client_name": null,
+        "client_icon": null,
+        "token_type": "normal",
+        "created_at": "2026-11-17T01:29:27.277469+00:00",
+        "access_token_expiration": 1800.0,
+        "token": "3e38813a5622254efe15ce7385c780ee1101189267b2092eced243eeec78a61b00348fbc4e706714d2808c7150f7ae7019af113373af6412977bfc51ece77063",
+        "jwt_key": "c32448d8664ad3de1b1fbd8f40f31243563f8d2cb92b5f1345fcf7768974c6d55560d31e361a4af39b4ac7e323649f0dd73a426e48628f54e2d02bfbba6645b3",
+        "last_used_at": "2026-11-17T01:29:27.277506+00:00",
+        "last_used_ip": null,
+        "expire_at": 1802654967.277506,
+        "credential_id": null,
+        "version": "2026.12.0.dev0"
+      }
+    ]
+  }
+}

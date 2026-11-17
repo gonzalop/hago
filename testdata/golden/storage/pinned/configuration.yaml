@@ -1,0 +1,27 @@
+# Written by hago tools/golden/storage_seed.py. No default_config: only what
+# the seed needs, nothing that talks to the network.
+# Location, units, time zone etc. are set through the API (as the onboarding
+# UI does) so that they land in .storage/core.config.
+http:
+  server_host: 127.0.0.1
+  server_port: 8123
+
+api:
+websocket_api:
+auth:
+config:
+onboarding:
+person:
+input_boolean:
+input_number:
+
+template:
+  - sensor:
+      - name: Golden YAML setpoint plus one
+        unique_id: golden_yaml_setpoint_plus_one
+        unit_of_measurement: "°C"
+        state: "{{ states('input_number.target_temperature') | float(0) + 1 }}"
+  - binary_sensor:
+      - name: Golden YAML guest mode
+        unique_id: golden_yaml_guest_mode
+        state: "{{ is_state('input_boolean.guest_mode', 'on') }}"

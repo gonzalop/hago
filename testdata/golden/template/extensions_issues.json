@@ -1,0 +1,785 @@
+{
+ "schema_version": 1,
+ "ha_version": "2026.12.0.dev0",
+ "source": "tests/helpers/template/extensions/test_issues.py",
+ "fixtures": {
+  "f1": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  },
+  "f2": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {
+    "issue": {
+     "issues": [
+      {
+       "config_entry_id": null,
+       "config_subentry_id": null,
+       "created": "2026-06-15T12:34:56.789012+00:00",
+       "dismissed_version": null,
+       "domain": "test",
+       "is_persistent": true,
+       "issue_id": "issue 1",
+       "breaks_in_ha_version": "2023.7",
+       "data": null,
+       "is_fixable": true,
+       "issue_domain": null,
+       "learn_more_url": "https://theuselessweb.com",
+       "severity": "error",
+       "translation_key": "abc_1234",
+       "translation_placeholders": {
+        "abc": "123"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "f3": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {
+    "issue": {
+     "issues": [
+      {
+       "config_entry_id": null,
+       "config_subentry_id": null,
+       "created": "2026-06-15T12:34:56.789012+00:00",
+       "dismissed_version": null,
+       "domain": "test",
+       "is_persistent": false,
+       "issue_id": "issue 2"
+      }
+     ]
+    }
+   }
+  },
+  "f4": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {
+    "issue": {
+     "issues": [
+      {
+       "config_entry_id": "01KV5ME84N0000000000000001",
+       "config_subentry_id": null,
+       "created": "2026-06-15T12:34:56.789012+00:00",
+       "dismissed_version": null,
+       "domain": "test",
+       "is_persistent": false,
+       "issue_id": "entry_issue"
+      },
+      {
+       "config_entry_id": null,
+       "config_subentry_id": null,
+       "created": "2026-06-15T12:34:56.789012+00:00",
+       "dismissed_version": null,
+       "domain": "test",
+       "is_persistent": false,
+       "issue_id": "other_issue"
+      }
+     ]
+    },
+    "config_entries": [
+     {
+      "created_at": "2026-06-15T12:34:56.789012+00:00",
+      "data": {},
+      "discovery_keys": {},
+      "disabled_by": null,
+      "domain": "test",
+      "entry_id": "01KV5ME84N0000000000000001",
+      "minor_version": 1,
+      "modified_at": "2026-06-15T12:34:56.789012+00:00",
+      "options": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "source": "user",
+      "subentries": [],
+      "title": "Mock Title",
+      "unique_id": null,
+      "version": 1
+     }
+    ]
+   }
+  },
+  "f5": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {
+    "issue": {
+     "issues": [
+      {
+       "config_entry_id": "01KV5ME84N0000000000000001",
+       "config_subentry_id": null,
+       "created": "2026-06-15T12:34:56.789012+00:00",
+       "dismissed_version": null,
+       "domain": "test",
+       "is_persistent": false,
+       "issue_id": "entry_issue"
+      },
+      {
+       "config_entry_id": null,
+       "config_subentry_id": null,
+       "created": "2026-06-15T12:34:56.789012+00:00",
+       "dismissed_version": null,
+       "domain": "test",
+       "is_persistent": false,
+       "issue_id": "other_issue"
+      }
+     ]
+    },
+    "config_entries": [
+     {
+      "created_at": "2026-06-15T12:34:56.789012+00:00",
+      "data": {},
+      "discovery_keys": {},
+      "disabled_by": "user",
+      "domain": "test",
+      "entry_id": "01KV5ME84N0000000000000001",
+      "minor_version": 1,
+      "modified_at": "2026-06-15T12:34:56.789012+00:00",
+      "options": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "source": "user",
+      "subentries": [],
+      "title": "Mock Title",
+      "unique_id": null,
+      "version": 1
+     }
+    ]
+   }
+  }
+ },
+ "cases": [
+  {
+   "id": "test_issues#1",
+   "test": "test_issues",
+   "op": "render_to_info",
+   "template": "{{ issues() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": {},
+    "result_type": "dict",
+    "rendered": "{}"
+   }
+  },
+  {
+   "id": "test_issues#2",
+   "test": "test_issues",
+   "op": "render_to_info",
+   "template": "{{ issues()['test', 'issue 1'] }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": {
+     "config_entry_id": null,
+     "config_subentry_id": null,
+     "created": "2026-06-15T12:34:56.789012+00:00",
+     "dismissed_version": null,
+     "domain": "test",
+     "is_persistent": true,
+     "issue_id": "issue 1",
+     "breaks_in_ha_version": "2023.7",
+     "data": null,
+     "is_fixable": true,
+     "issue_domain": null,
+     "learn_more_url": "https://theuselessweb.com",
+     "severity": "error",
+     "translation_key": "abc_1234",
+     "translation_placeholders": {
+      "abc": "123"
+     }
+    },
+    "result_type": "dict",
+    "rendered": "{'config_entry_id': None, 'config_subentry_id': None, 'created': '2026-06-15T12:34:56.789012+00:00', 'dismissed_version': None, 'domain': 'test', 'is_persistent': True, 'issue_id': 'issue 1', 'breaks_in_ha_version': '2023.7', 'data': None, 'is_fixable': True, 'issue_domain': None, 'learn_more_url': 'https://theuselessweb.com', 'severity': 'error', 'translation_key': 'abc_1234', 'translation_placeholders': {'abc': '123'}}"
+   }
+  },
+  {
+   "id": "test_issues#3",
+   "test": "test_issues",
+   "op": "render_to_info",
+   "template": "{{ issues() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": {},
+    "result_type": "dict",
+    "rendered": "{}"
+   }
+  },
+  {
+   "id": "test_issues#4",
+   "test": "test_issues",
+   "op": "render_to_info",
+   "template": "{{ issues() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": {},
+    "result_type": "dict",
+    "rendered": "{}"
+   }
+  },
+  {
+   "id": "test_issues#5",
+   "test": "test_issues",
+   "op": "render_to_info",
+   "template": "{{ issues()['test', 'issue 2'] }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f3",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": {
+     "config_entry_id": null,
+     "config_subentry_id": null,
+     "created": "2026-06-15T12:34:56.789012+00:00",
+     "dismissed_version": null,
+     "domain": "test",
+     "is_persistent": false,
+     "issue_id": "issue 2"
+    },
+    "result_type": "dict",
+    "rendered": "{'config_entry_id': None, 'config_subentry_id': None, 'created': '2026-06-15T12:34:56.789012+00:00', 'dismissed_version': None, 'domain': 'test', 'is_persistent': False, 'issue_id': 'issue 2'}"
+   }
+  },
+  {
+   "id": "test_issue#1",
+   "test": "test_issue",
+   "op": "render_to_info",
+   "template": "{{ issue('non_existent', 'issue') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": null,
+    "result_type": "NoneType",
+    "rendered": "None"
+   }
+  },
+  {
+   "id": "test_issue#2",
+   "test": "test_issue",
+   "op": "render_to_info",
+   "template": "{{ issue('test', 'issue 1') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f2",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": {
+     "config_entry_id": null,
+     "config_subentry_id": null,
+     "created": "2026-06-15T12:34:56.789012+00:00",
+     "dismissed_version": null,
+     "domain": "test",
+     "is_persistent": true,
+     "issue_id": "issue 1",
+     "breaks_in_ha_version": "2023.7",
+     "data": null,
+     "is_fixable": true,
+     "issue_domain": null,
+     "learn_more_url": "https://theuselessweb.com",
+     "severity": "error",
+     "translation_key": "abc_1234",
+     "translation_placeholders": {
+      "abc": "123"
+     }
+    },
+    "result_type": "dict",
+    "rendered": "{'config_entry_id': None, 'config_subentry_id': None, 'created': '2026-06-15T12:34:56.789012+00:00', 'dismissed_version': None, 'domain': 'test', 'is_persistent': True, 'issue_id': 'issue 1', 'breaks_in_ha_version': '2023.7', 'data': None, 'is_fixable': True, 'issue_domain': None, 'learn_more_url': 'https://theuselessweb.com', 'severity': 'error', 'translation_key': 'abc_1234', 'translation_placeholders': {'abc': '123'}}"
+   }
+  },
+  {
+   "id": "test_issues_of_config_entry[enabled]#1",
+   "test": "test_issues_of_config_entry[enabled]",
+   "op": "render_to_info",
+   "template": "{{ issues() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": {
+     "$t": "dict",
+     "v": [
+      [
+       {
+        "$t": "tuple",
+        "v": [
+         "test",
+         "entry_issue"
+        ]
+       },
+       {
+        "config_entry_id": "01KV5ME84N0000000000000001",
+        "config_subentry_id": null,
+        "created": "2026-06-15T12:34:56.789012+00:00",
+        "dismissed_version": null,
+        "domain": "test",
+        "is_persistent": false,
+        "issue_id": "entry_issue"
+       }
+      ],
+      [
+       {
+        "$t": "tuple",
+        "v": [
+         "test",
+         "other_issue"
+        ]
+       },
+       {
+        "config_entry_id": null,
+        "config_subentry_id": null,
+        "created": "2026-06-15T12:34:56.789012+00:00",
+        "dismissed_version": null,
+        "domain": "test",
+        "is_persistent": false,
+        "issue_id": "other_issue"
+       }
+      ]
+     ]
+    },
+    "result_type": "dict",
+    "rendered": "{('test', 'entry_issue'): {'config_entry_id': '01KV5ME84N0000000000000001', 'config_subentry_id': None, 'created': '2026-06-15T12:34:56.789012+00:00', 'dismissed_version': None, 'domain': 'test', 'is_persistent': False, 'issue_id': 'entry_issue'}, ('test', 'other_issue'): {'config_entry_id': None, 'config_subentry_id': None, 'created': '2026-06-15T12:34:56.789012+00:00', 'dismissed_version': None, 'domain': 'test', 'is_persistent': False, 'issue_id': 'other_issue'}}"
+   }
+  },
+  {
+   "id": "test_issues_of_config_entry[enabled]#2",
+   "test": "test_issues_of_config_entry[enabled]",
+   "op": "render_to_info",
+   "template": "{{ issue('test', 'entry_issue') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f4",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": {
+     "config_entry_id": "01KV5ME84N0000000000000001",
+     "config_subentry_id": null,
+     "created": "2026-06-15T12:34:56.789012+00:00",
+     "dismissed_version": null,
+     "domain": "test",
+     "is_persistent": false,
+     "issue_id": "entry_issue"
+    },
+    "result_type": "dict",
+    "rendered": "{'config_entry_id': '01KV5ME84N0000000000000001', 'config_subentry_id': None, 'created': '2026-06-15T12:34:56.789012+00:00', 'dismissed_version': None, 'domain': 'test', 'is_persistent': False, 'issue_id': 'entry_issue'}"
+   }
+  },
+  {
+   "id": "test_issues_of_config_entry[disabled]#1",
+   "test": "test_issues_of_config_entry[disabled]",
+   "op": "render_to_info",
+   "template": "{{ issues() }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f5",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": {
+     "$t": "dict",
+     "v": [
+      [
+       {
+        "$t": "tuple",
+        "v": [
+         "test",
+         "other_issue"
+        ]
+       },
+       {
+        "config_entry_id": null,
+        "config_subentry_id": null,
+        "created": "2026-06-15T12:34:56.789012+00:00",
+        "dismissed_version": null,
+        "domain": "test",
+        "is_persistent": false,
+        "issue_id": "other_issue"
+       }
+      ]
+     ]
+    },
+    "result_type": "dict",
+    "rendered": "{('test', 'other_issue'): {'config_entry_id': None, 'config_subentry_id': None, 'created': '2026-06-15T12:34:56.789012+00:00', 'dismissed_version': None, 'domain': 'test', 'is_persistent': False, 'issue_id': 'other_issue'}}"
+   }
+  },
+  {
+   "id": "test_issues_of_config_entry[disabled]#2",
+   "test": "test_issues_of_config_entry[disabled]",
+   "op": "render_to_info",
+   "template": "{{ issue('test', 'entry_issue') }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f5",
+   "render_info": {
+    "all_states": false,
+    "all_states_lifecycle": false,
+    "domains": [],
+    "domains_lifecycle": [],
+    "entities": [],
+    "rate_limit": null,
+    "has_time": false,
+    "is_static": false
+   },
+   "outcome": {
+    "result": {
+     "config_entry_id": "01KV5ME84N0000000000000001",
+     "config_subentry_id": null,
+     "created": "2026-06-15T12:34:56.789012+00:00",
+     "dismissed_version": null,
+     "domain": "test",
+     "is_persistent": false,
+     "issue_id": "entry_issue"
+    },
+    "result_type": "dict",
+    "rendered": "{'config_entry_id': '01KV5ME84N0000000000000001', 'config_subentry_id': None, 'created': '2026-06-15T12:34:56.789012+00:00', 'dismissed_version': None, 'domain': 'test', 'is_persistent': False, 'issue_id': 'entry_issue'}"
+   }
+  }
+ ]
+}

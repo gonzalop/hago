@@ -1,0 +1,172 @@
+{
+ "schema_version": 1,
+ "ha_version": "2026.12.0.dev0",
+ "source": "tests/helpers/template/extensions/test_base64.py",
+ "fixtures": {
+  "f1": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {}
+  }
+ },
+ "cases": [
+  {
+   "id": "test_base64_encode[{{ \"homeassistant\" | base64_encode }}-aG9tZWFzc2lzdGFudA==]#1",
+   "test": "test_base64_encode[{{ \"homeassistant\" | base64_encode }}-aG9tZWFzc2lzdGFudA==]",
+   "op": "render",
+   "template": "{{ \"homeassistant\" | base64_encode }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "aG9tZWFzc2lzdGFudA==",
+    "result_type": "str",
+    "rendered": "aG9tZWFzc2lzdGFudA=="
+   }
+  },
+  {
+   "id": "test_base64_encode[{{ int('0F010003', base=16) | pack('>I') | base64_encode }}-DwEAAw==]#1",
+   "test": "test_base64_encode[{{ int('0F010003', base=16) | pack('>I') | base64_encode }}-DwEAAw==]",
+   "op": "render",
+   "template": "{{ int('0F010003', base=16) | pack('>I') | base64_encode }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "DwEAAw==",
+    "result_type": "str",
+    "rendered": "DwEAAw=="
+   }
+  },
+  {
+   "id": "test_base64_encode[{{ 'AA01000200150020' | from_hex | base64_encode }}-qgEAAgAVACA=]#1",
+   "test": "test_base64_encode[{{ 'AA01000200150020' | from_hex | base64_encode }}-qgEAAgAVACA=]",
+   "op": "render",
+   "template": "{{ 'AA01000200150020' | from_hex | base64_encode }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "qgEAAgAVACA=",
+    "result_type": "str",
+    "rendered": "qgEAAgAVACA="
+   }
+  },
+  {
+   "id": "test_base64_decode#1",
+   "test": "test_base64_decode",
+   "op": "render",
+   "template": "{{ \"aG9tZWFzc2lzdGFudA==\" | base64_decode }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "homeassistant",
+    "result_type": "str",
+    "rendered": "homeassistant"
+   }
+  },
+  {
+   "id": "test_base64_decode#2",
+   "test": "test_base64_decode",
+   "op": "render",
+   "template": "{{ \"aG9tZWFzc2lzdGFudA==\" | base64_decode(None) }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": {
+     "$t": "bytes",
+     "v": "aG9tZWFzc2lzdGFudA=="
+    },
+    "result_type": "bytes",
+    "rendered": "b'homeassistant'"
+   }
+  },
+  {
+   "id": "test_base64_decode#3",
+   "test": "test_base64_decode",
+   "op": "render",
+   "template": "{{ \"aG9tZWFzc2lzdGFudA==\" | base64_decode(\"ascii\") }}",
+   "is_static": false,
+   "variables": {},
+   "args": {
+    "parse_result": true,
+    "limited": false,
+    "strict": false,
+    "log_fn": false
+   },
+   "fixture": "f1",
+   "outcome": {
+    "result": "homeassistant",
+    "result_type": "str",
+    "rendered": "homeassistant"
+   }
+  }
+ ]
+}

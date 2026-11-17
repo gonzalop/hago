@@ -1,0 +1,2120 @@
+{
+ "meta": {
+  "pyyaml": "6.0.3",
+  "c_loader": true
+ },
+ "cases": [
+  {
+   "in": "yes",
+   "value": {
+    "t": "bool",
+    "v": true
+   },
+   "key": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  {
+   "in": "Yes",
+   "value": {
+    "t": "bool",
+    "v": true
+   },
+   "key": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  {
+   "in": "YES",
+   "value": {
+    "t": "bool",
+    "v": true
+   },
+   "key": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  {
+   "in": "no",
+   "value": {
+    "t": "bool",
+    "v": false
+   },
+   "key": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  {
+   "in": "No",
+   "value": {
+    "t": "bool",
+    "v": false
+   },
+   "key": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  {
+   "in": "NO",
+   "value": {
+    "t": "bool",
+    "v": false
+   },
+   "key": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  {
+   "in": "true",
+   "value": {
+    "t": "bool",
+    "v": true
+   },
+   "key": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  {
+   "in": "True",
+   "value": {
+    "t": "bool",
+    "v": true
+   },
+   "key": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  {
+   "in": "TRUE",
+   "value": {
+    "t": "bool",
+    "v": true
+   },
+   "key": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  {
+   "in": "false",
+   "value": {
+    "t": "bool",
+    "v": false
+   },
+   "key": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  {
+   "in": "False",
+   "value": {
+    "t": "bool",
+    "v": false
+   },
+   "key": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  {
+   "in": "FALSE",
+   "value": {
+    "t": "bool",
+    "v": false
+   },
+   "key": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  {
+   "in": "on",
+   "value": {
+    "t": "bool",
+    "v": true
+   },
+   "key": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  {
+   "in": "On",
+   "value": {
+    "t": "bool",
+    "v": true
+   },
+   "key": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  {
+   "in": "ON",
+   "value": {
+    "t": "bool",
+    "v": true
+   },
+   "key": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  {
+   "in": "off",
+   "value": {
+    "t": "bool",
+    "v": false
+   },
+   "key": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  {
+   "in": "Off",
+   "value": {
+    "t": "bool",
+    "v": false
+   },
+   "key": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  {
+   "in": "OFF",
+   "value": {
+    "t": "bool",
+    "v": false
+   },
+   "key": {
+    "t": "bool",
+    "v": false
+   }
+  },
+  {
+   "in": "y",
+   "value": {
+    "t": "str",
+    "v": "y"
+   },
+   "key": {
+    "t": "str",
+    "v": "y"
+   }
+  },
+  {
+   "in": "Y",
+   "value": {
+    "t": "str",
+    "v": "Y"
+   },
+   "key": {
+    "t": "str",
+    "v": "Y"
+   }
+  },
+  {
+   "in": "n",
+   "value": {
+    "t": "str",
+    "v": "n"
+   },
+   "key": {
+    "t": "str",
+    "v": "n"
+   }
+  },
+  {
+   "in": "N",
+   "value": {
+    "t": "str",
+    "v": "N"
+   },
+   "key": {
+    "t": "str",
+    "v": "N"
+   }
+  },
+  {
+   "in": "yEs",
+   "value": {
+    "t": "str",
+    "v": "yEs"
+   },
+   "key": {
+    "t": "str",
+    "v": "yEs"
+   }
+  },
+  {
+   "in": "oN",
+   "value": {
+    "t": "str",
+    "v": "oN"
+   },
+   "key": {
+    "t": "str",
+    "v": "oN"
+   }
+  },
+  {
+   "in": "tRUE",
+   "value": {
+    "t": "str",
+    "v": "tRUE"
+   },
+   "key": {
+    "t": "str",
+    "v": "tRUE"
+   }
+  },
+  {
+   "in": "t",
+   "value": {
+    "t": "str",
+    "v": "t"
+   },
+   "key": {
+    "t": "str",
+    "v": "t"
+   }
+  },
+  {
+   "in": "f",
+   "value": {
+    "t": "str",
+    "v": "f"
+   },
+   "key": {
+    "t": "str",
+    "v": "f"
+   }
+  },
+  {
+   "in": "~",
+   "value": {
+    "t": "null"
+   },
+   "key": {
+    "t": "null"
+   }
+  },
+  {
+   "in": "null",
+   "value": {
+    "t": "null"
+   },
+   "key": {
+    "t": "null"
+   }
+  },
+  {
+   "in": "Null",
+   "value": {
+    "t": "null"
+   },
+   "key": {
+    "t": "null"
+   }
+  },
+  {
+   "in": "NULL",
+   "value": {
+    "t": "null"
+   },
+   "key": {
+    "t": "null"
+   }
+  },
+  {
+   "in": "nULL",
+   "value": {
+    "t": "str",
+    "v": "nULL"
+   },
+   "key": {
+    "t": "str",
+    "v": "nULL"
+   }
+  },
+  {
+   "in": "None",
+   "value": {
+    "t": "str",
+    "v": "None"
+   },
+   "key": {
+    "t": "str",
+    "v": "None"
+   }
+  },
+  {
+   "in": "nil",
+   "value": {
+    "t": "str",
+    "v": "nil"
+   },
+   "key": {
+    "t": "str",
+    "v": "nil"
+   }
+  },
+  {
+   "in": "0",
+   "value": {
+    "t": "int",
+    "v": "0"
+   },
+   "key": {
+    "t": "int",
+    "v": "0"
+   }
+  },
+  {
+   "in": "00",
+   "value": {
+    "t": "int",
+    "v": "0"
+   },
+   "key": {
+    "t": "int",
+    "v": "0"
+   }
+  },
+  {
+   "in": "010",
+   "value": {
+    "t": "int",
+    "v": "8"
+   },
+   "key": {
+    "t": "int",
+    "v": "8"
+   }
+  },
+  {
+   "in": "0777",
+   "value": {
+    "t": "int",
+    "v": "511"
+   },
+   "key": {
+    "t": "int",
+    "v": "511"
+   }
+  },
+  {
+   "in": "08",
+   "value": {
+    "t": "str",
+    "v": "08"
+   },
+   "key": {
+    "t": "str",
+    "v": "08"
+   }
+  },
+  {
+   "in": "09",
+   "value": {
+    "t": "str",
+    "v": "09"
+   },
+   "key": {
+    "t": "str",
+    "v": "09"
+   }
+  },
+  {
+   "in": "0o10",
+   "value": {
+    "t": "str",
+    "v": "0o10"
+   },
+   "key": {
+    "t": "str",
+    "v": "0o10"
+   }
+  },
+  {
+   "in": "0O10",
+   "value": {
+    "t": "str",
+    "v": "0O10"
+   },
+   "key": {
+    "t": "str",
+    "v": "0O10"
+   }
+  },
+  {
+   "in": "-010",
+   "value": {
+    "t": "int",
+    "v": "-8"
+   },
+   "key": {
+    "t": "int",
+    "v": "-8"
+   }
+  },
+  {
+   "in": "+010",
+   "value": {
+    "t": "int",
+    "v": "8"
+   },
+   "key": {
+    "t": "int",
+    "v": "8"
+   }
+  },
+  {
+   "in": "0_7",
+   "value": {
+    "t": "int",
+    "v": "7"
+   },
+   "key": {
+    "t": "int",
+    "v": "7"
+   }
+  },
+  {
+   "in": "0_",
+   "value": {
+    "t": "int",
+    "v": "0"
+   },
+   "key": {
+    "t": "int",
+    "v": "0"
+   }
+  },
+  {
+   "in": "1_000",
+   "value": {
+    "t": "int",
+    "v": "1000"
+   },
+   "key": {
+    "t": "int",
+    "v": "1000"
+   }
+  },
+  {
+   "in": "1__0",
+   "value": {
+    "t": "int",
+    "v": "10"
+   },
+   "key": {
+    "t": "int",
+    "v": "10"
+   }
+  },
+  {
+   "in": "_1",
+   "value": {
+    "t": "str",
+    "v": "_1"
+   },
+   "key": {
+    "t": "str",
+    "v": "_1"
+   }
+  },
+  {
+   "in": "1_",
+   "value": {
+    "t": "int",
+    "v": "1"
+   },
+   "key": {
+    "t": "int",
+    "v": "1"
+   }
+  },
+  {
+   "in": "+1",
+   "value": {
+    "t": "int",
+    "v": "1"
+   },
+   "key": {
+    "t": "int",
+    "v": "1"
+   }
+  },
+  {
+   "in": "-1",
+   "value": {
+    "t": "int",
+    "v": "-1"
+   },
+   "key": {
+    "t": "int",
+    "v": "-1"
+   }
+  },
+  {
+   "in": "+0",
+   "value": {
+    "t": "int",
+    "v": "0"
+   },
+   "key": {
+    "t": "int",
+    "v": "0"
+   }
+  },
+  {
+   "in": "-0",
+   "value": {
+    "t": "int",
+    "v": "0"
+   },
+   "key": {
+    "t": "int",
+    "v": "0"
+   }
+  },
+  {
+   "in": "12345678901234567890123",
+   "value": {
+    "t": "int",
+    "v": "12345678901234567890123"
+   },
+   "key": {
+    "t": "int",
+    "v": "12345678901234567890123"
+   }
+  },
+  {
+   "in": "0x1F",
+   "value": {
+    "t": "int",
+    "v": "31"
+   },
+   "key": {
+    "t": "int",
+    "v": "31"
+   }
+  },
+  {
+   "in": "0X1F",
+   "value": {
+    "t": "str",
+    "v": "0X1F"
+   },
+   "key": {
+    "t": "str",
+    "v": "0X1F"
+   }
+  },
+  {
+   "in": "0x1f",
+   "value": {
+    "t": "int",
+    "v": "31"
+   },
+   "key": {
+    "t": "int",
+    "v": "31"
+   }
+  },
+  {
+   "in": "-0x10",
+   "value": {
+    "t": "int",
+    "v": "-16"
+   },
+   "key": {
+    "t": "int",
+    "v": "-16"
+   }
+  },
+  {
+   "in": "0x_1",
+   "value": {
+    "t": "int",
+    "v": "1"
+   },
+   "key": {
+    "t": "int",
+    "v": "1"
+   }
+  },
+  {
+   "in": "0xg",
+   "value": {
+    "t": "str",
+    "v": "0xg"
+   },
+   "key": {
+    "t": "str",
+    "v": "0xg"
+   }
+  },
+  {
+   "in": "0b101",
+   "value": {
+    "t": "int",
+    "v": "5"
+   },
+   "key": {
+    "t": "int",
+    "v": "5"
+   }
+  },
+  {
+   "in": "0B101",
+   "value": {
+    "t": "str",
+    "v": "0B101"
+   },
+   "key": {
+    "t": "str",
+    "v": "0B101"
+   }
+  },
+  {
+   "in": "-0b11",
+   "value": {
+    "t": "int",
+    "v": "-3"
+   },
+   "key": {
+    "t": "int",
+    "v": "-3"
+   }
+  },
+  {
+   "in": "0b2",
+   "value": {
+    "t": "str",
+    "v": "0b2"
+   },
+   "key": {
+    "t": "str",
+    "v": "0b2"
+   }
+  },
+  {
+   "in": "0b1_0",
+   "value": {
+    "t": "int",
+    "v": "2"
+   },
+   "key": {
+    "t": "int",
+    "v": "2"
+   }
+  },
+  {
+   "in": "1:30",
+   "value": {
+    "t": "int",
+    "v": "90"
+   },
+   "key": {
+    "t": "int",
+    "v": "90"
+   }
+  },
+  {
+   "in": "01:30",
+   "value": {
+    "t": "str",
+    "v": "01:30"
+   },
+   "key": {
+    "t": "str",
+    "v": "01:30"
+   }
+  },
+  {
+   "in": "0:30",
+   "value": {
+    "t": "str",
+    "v": "0:30"
+   },
+   "key": {
+    "t": "str",
+    "v": "0:30"
+   }
+  },
+  {
+   "in": "1:30:00",
+   "value": {
+    "t": "int",
+    "v": "5400"
+   },
+   "key": {
+    "t": "int",
+    "v": "5400"
+   }
+  },
+  {
+   "in": "-1:30",
+   "value": {
+    "t": "int",
+    "v": "-90"
+   },
+   "key": {
+    "t": "int",
+    "v": "-90"
+   }
+  },
+  {
+   "in": "+1:30",
+   "value": {
+    "t": "int",
+    "v": "90"
+   },
+   "key": {
+    "t": "int",
+    "v": "90"
+   }
+  },
+  {
+   "in": "12:30:45",
+   "value": {
+    "t": "int",
+    "v": "45045"
+   },
+   "key": {
+    "t": "int",
+    "v": "45045"
+   }
+  },
+  {
+   "in": "1:60",
+   "value": {
+    "t": "str",
+    "v": "1:60"
+   },
+   "key": {
+    "t": "str",
+    "v": "1:60"
+   }
+  },
+  {
+   "in": "1:5",
+   "value": {
+    "t": "int",
+    "v": "65"
+   },
+   "key": {
+    "t": "int",
+    "v": "65"
+   }
+  },
+  {
+   "in": "1:05",
+   "value": {
+    "t": "int",
+    "v": "65"
+   },
+   "key": {
+    "t": "int",
+    "v": "65"
+   }
+  },
+  {
+   "in": "100:00",
+   "value": {
+    "t": "int",
+    "v": "6000"
+   },
+   "key": {
+    "t": "int",
+    "v": "6000"
+   }
+  },
+  {
+   "in": "24:00",
+   "value": {
+    "t": "int",
+    "v": "1440"
+   },
+   "key": {
+    "t": "int",
+    "v": "1440"
+   }
+  },
+  {
+   "in": "07:30:00",
+   "value": {
+    "t": "str",
+    "v": "07:30:00"
+   },
+   "key": {
+    "t": "str",
+    "v": "07:30:00"
+   }
+  },
+  {
+   "in": "190:20:30",
+   "value": {
+    "t": "int",
+    "v": "685230"
+   },
+   "key": {
+    "t": "int",
+    "v": "685230"
+   }
+  },
+  {
+   "in": "1:30.5",
+   "value": {
+    "t": "float",
+    "v": "90.5"
+   },
+   "key": {
+    "t": "float",
+    "v": "90.5"
+   }
+  },
+  {
+   "in": "0:30.5",
+   "value": {
+    "t": "float",
+    "v": "30.5"
+   },
+   "key": {
+    "t": "float",
+    "v": "30.5"
+   }
+  },
+  {
+   "in": "1:30.",
+   "value": {
+    "t": "float",
+    "v": "90.0"
+   },
+   "key": {
+    "t": "float",
+    "v": "90.0"
+   }
+  },
+  {
+   "in": "01:30:00.0",
+   "value": {
+    "t": "float",
+    "v": "5400.0"
+   },
+   "key": {
+    "t": "float",
+    "v": "5400.0"
+   }
+  },
+  {
+   "in": "-0:30.0",
+   "value": {
+    "t": "float",
+    "v": "-30.0"
+   },
+   "key": {
+    "t": "float",
+    "v": "-30.0"
+   }
+  },
+  {
+   "in": "1:2:3.4",
+   "value": {
+    "t": "float",
+    "v": "3723.4"
+   },
+   "key": {
+    "t": "float",
+    "v": "3723.4"
+   }
+  },
+  {
+   "in": "1.0",
+   "value": {
+    "t": "float",
+    "v": "1.0"
+   },
+   "key": {
+    "t": "float",
+    "v": "1.0"
+   }
+  },
+  {
+   "in": "1.",
+   "value": {
+    "t": "float",
+    "v": "1.0"
+   },
+   "key": {
+    "t": "float",
+    "v": "1.0"
+   }
+  },
+  {
+   "in": ".5",
+   "value": {
+    "t": "float",
+    "v": "0.5"
+   },
+   "key": {
+    "t": "float",
+    "v": "0.5"
+   }
+  },
+  {
+   "in": "-.5",
+   "value": {
+    "t": "str",
+    "v": "-.5"
+   },
+   "key": {
+    "t": "str",
+    "v": "-.5"
+   }
+  },
+  {
+   "in": "+.5",
+   "value": {
+    "t": "str",
+    "v": "+.5"
+   },
+   "key": {
+    "t": "str",
+    "v": "+.5"
+   }
+  },
+  {
+   "in": "1.5e3",
+   "value": {
+    "t": "str",
+    "v": "1.5e3"
+   },
+   "key": {
+    "t": "str",
+    "v": "1.5e3"
+   }
+  },
+  {
+   "in": "1.5e+3",
+   "value": {
+    "t": "float",
+    "v": "1500.0"
+   },
+   "key": {
+    "t": "float",
+    "v": "1500.0"
+   }
+  },
+  {
+   "in": "1.5E-3",
+   "value": {
+    "t": "float",
+    "v": "0.0015"
+   },
+   "key": {
+    "t": "float",
+    "v": "0.0015"
+   }
+  },
+  {
+   "in": "1e3",
+   "value": {
+    "t": "str",
+    "v": "1e3"
+   },
+   "key": {
+    "t": "str",
+    "v": "1e3"
+   }
+  },
+  {
+   "in": "1e+3",
+   "value": {
+    "t": "str",
+    "v": "1e+3"
+   },
+   "key": {
+    "t": "str",
+    "v": "1e+3"
+   }
+  },
+  {
+   "in": "1E3",
+   "value": {
+    "t": "str",
+    "v": "1E3"
+   },
+   "key": {
+    "t": "str",
+    "v": "1E3"
+   }
+  },
+  {
+   "in": "1.e+3",
+   "value": {
+    "t": "float",
+    "v": "1000.0"
+   },
+   "key": {
+    "t": "float",
+    "v": "1000.0"
+   }
+  },
+  {
+   "in": "1.e3",
+   "value": {
+    "t": "str",
+    "v": "1.e3"
+   },
+   "key": {
+    "t": "str",
+    "v": "1.e3"
+   }
+  },
+  {
+   "in": ".5e+2",
+   "value": {
+    "t": "float",
+    "v": "50.0"
+   },
+   "key": {
+    "t": "float",
+    "v": "50.0"
+   }
+  },
+  {
+   "in": ".e+2",
+   "value": {
+    "t": "str",
+    "v": ".e+2"
+   },
+   "key": {
+    "t": "str",
+    "v": ".e+2"
+   }
+  },
+  {
+   "in": "1_0.5",
+   "value": {
+    "t": "float",
+    "v": "10.5"
+   },
+   "key": {
+    "t": "float",
+    "v": "10.5"
+   }
+  },
+  {
+   "in": "1._",
+   "value": {
+    "t": "float",
+    "v": "1.0"
+   },
+   "key": {
+    "t": "float",
+    "v": "1.0"
+   }
+  },
+  {
+   "in": "1.5_",
+   "value": {
+    "t": "float",
+    "v": "1.5"
+   },
+   "key": {
+    "t": "float",
+    "v": "1.5"
+   }
+  },
+  {
+   "in": "0.0",
+   "value": {
+    "t": "float",
+    "v": "0.0"
+   },
+   "key": {
+    "t": "float",
+    "v": "0.0"
+   }
+  },
+  {
+   "in": "-0.0",
+   "value": {
+    "t": "float",
+    "v": "-0.0"
+   },
+   "key": {
+    "t": "float",
+    "v": "-0.0"
+   }
+  },
+  {
+   "in": "00.5",
+   "value": {
+    "t": "float",
+    "v": "0.5"
+   },
+   "key": {
+    "t": "float",
+    "v": "0.5"
+   }
+  },
+  {
+   "in": "1.2.3",
+   "value": {
+    "t": "str",
+    "v": "1.2.3"
+   },
+   "key": {
+    "t": "str",
+    "v": "1.2.3"
+   }
+  },
+  {
+   "in": ".inf",
+   "value": {
+    "t": "float",
+    "v": "inf"
+   },
+   "key": {
+    "t": "float",
+    "v": "inf"
+   }
+  },
+  {
+   "in": ".Inf",
+   "value": {
+    "t": "float",
+    "v": "inf"
+   },
+   "key": {
+    "t": "float",
+    "v": "inf"
+   }
+  },
+  {
+   "in": ".INF",
+   "value": {
+    "t": "float",
+    "v": "inf"
+   },
+   "key": {
+    "t": "float",
+    "v": "inf"
+   }
+  },
+  {
+   "in": "+.inf",
+   "value": {
+    "t": "float",
+    "v": "inf"
+   },
+   "key": {
+    "t": "float",
+    "v": "inf"
+   }
+  },
+  {
+   "in": "-.inf",
+   "value": {
+    "t": "float",
+    "v": "-inf"
+   },
+   "key": {
+    "t": "float",
+    "v": "-inf"
+   }
+  },
+  {
+   "in": "-.INF",
+   "value": {
+    "t": "float",
+    "v": "-inf"
+   },
+   "key": {
+    "t": "float",
+    "v": "-inf"
+   }
+  },
+  {
+   "in": ".iNf",
+   "value": {
+    "t": "str",
+    "v": ".iNf"
+   },
+   "key": {
+    "t": "str",
+    "v": ".iNf"
+   }
+  },
+  {
+   "in": ".nan",
+   "value": {
+    "t": "float",
+    "v": "nan"
+   },
+   "key": {
+    "t": "float",
+    "v": "nan"
+   }
+  },
+  {
+   "in": ".NaN",
+   "value": {
+    "t": "float",
+    "v": "nan"
+   },
+   "key": {
+    "t": "float",
+    "v": "nan"
+   }
+  },
+  {
+   "in": ".NAN",
+   "value": {
+    "t": "float",
+    "v": "nan"
+   },
+   "key": {
+    "t": "float",
+    "v": "nan"
+   }
+  },
+  {
+   "in": "-.nan",
+   "value": {
+    "t": "str",
+    "v": "-.nan"
+   },
+   "key": {
+    "t": "str",
+    "v": "-.nan"
+   }
+  },
+  {
+   "in": "+.nan",
+   "value": {
+    "t": "str",
+    "v": "+.nan"
+   },
+   "key": {
+    "t": "str",
+    "v": "+.nan"
+   }
+  },
+  {
+   "in": "inf",
+   "value": {
+    "t": "str",
+    "v": "inf"
+   },
+   "key": {
+    "t": "str",
+    "v": "inf"
+   }
+  },
+  {
+   "in": "nan",
+   "value": {
+    "t": "str",
+    "v": "nan"
+   },
+   "key": {
+    "t": "str",
+    "v": "nan"
+   }
+  },
+  {
+   "in": "Infinity",
+   "value": {
+    "t": "str",
+    "v": "Infinity"
+   },
+   "key": {
+    "t": "str",
+    "v": "Infinity"
+   }
+  },
+  {
+   "in": "NaN",
+   "value": {
+    "t": "str",
+    "v": "NaN"
+   },
+   "key": {
+    "t": "str",
+    "v": "NaN"
+   }
+  },
+  {
+   "in": "2001-12-14",
+   "value": {
+    "t": "date",
+    "v": "2001-12-14"
+   },
+   "key": {
+    "t": "date",
+    "v": "2001-12-14"
+   }
+  },
+  {
+   "in": "2001-1-1",
+   "value": {
+    "t": "str",
+    "v": "2001-1-1"
+   },
+   "key": {
+    "t": "str",
+    "v": "2001-1-1"
+   }
+  },
+  {
+   "in": "2001-12-14t21:59:43.10-05:00",
+   "value": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43.100000-05:00"
+   },
+   "key": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43.100000-05:00"
+   }
+  },
+  {
+   "in": "2001-12-14T21:59:43Z",
+   "value": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43+00:00"
+   },
+   "key": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43+00:00"
+   }
+  },
+  {
+   "in": "2001-12-14T21:59:43.1234567Z",
+   "value": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43.123456+00:00"
+   },
+   "key": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43.123456+00:00"
+   }
+  },
+  {
+   "in": "2001-12-14T21:59:43",
+   "value": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43"
+   },
+   "key": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43"
+   }
+  },
+  {
+   "in": "2001-12-14T21:59:43.",
+   "value": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43"
+   },
+   "key": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43"
+   }
+  },
+  {
+   "in": "2001-12-14T21:59:43+5",
+   "value": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43+05:00"
+   },
+   "key": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43+05:00"
+   }
+  },
+  {
+   "in": "2001-12-14T21:59:43-05:30",
+   "value": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43-05:30"
+   },
+   "key": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43-05:30"
+   }
+  },
+  {
+   "in": "20011214",
+   "value": {
+    "t": "int",
+    "v": "20011214"
+   },
+   "key": {
+    "t": "int",
+    "v": "20011214"
+   }
+  },
+  {
+   "in": "2001-12-1T1:02:03",
+   "value": {
+    "t": "datetime",
+    "v": "2001-12-01T01:02:03"
+   },
+   "key": {
+    "t": "datetime",
+    "v": "2001-12-01T01:02:03"
+   }
+  },
+  {
+   "in": "2001-13-45",
+   "value": {
+    "t": "error",
+    "v": "ValueError: month must be in 1..12, not 13"
+   },
+   "key": {
+    "t": "error",
+    "v": "ValueError: month must be in 1..12, not 13"
+   }
+  },
+  {
+   "in": "2001-12-14T25:00:00",
+   "value": {
+    "t": "error",
+    "v": "ValueError: hour must be in 0..23, not 25"
+   },
+   "key": {
+    "t": "error",
+    "v": "ValueError: hour must be in 0..23, not 25"
+   }
+  },
+  {
+   "in": "2024-02-30",
+   "value": {
+    "t": "error",
+    "v": "ValueError: day 30 must be in range 1..29 for month 2 in year 2024"
+   },
+   "key": {
+    "t": "error",
+    "v": "ValueError: day 30 must be in range 1..29 for month 2 in year 2024"
+   }
+  },
+  {
+   "in": "<<",
+   "value": {
+    "t": "error",
+    "v": "YAMLException: could not determine a constructor for the tag 'tag:yaml.org,2002:merge'\n  in \"<unicode string>\", line 1, column 4:\n    v: <<\n       ^"
+   },
+   "key": {
+    "t": "error",
+    "v": "YAMLException: while constructing a mapping\n  in \"<unicode string>\", line 1, column 1:\n    <<: 1\n    ^\nexpected a mapping or list of mappings for merging, but found scalar\n  in \"<unicode string>\", line 1, column 5:\n    <<: 1\n        ^"
+   }
+  },
+  {
+   "in": "=",
+   "value": {
+    "t": "error",
+    "v": "YAMLException: could not determine a constructor for the tag 'tag:yaml.org,2002:value'\n  in \"<unicode string>\", line 1, column 4:\n    v: =\n       ^"
+   },
+   "key": {
+    "t": "str",
+    "v": "="
+   }
+  },
+  {
+   "in": "!",
+   "value": {
+    "t": "str",
+    "v": ""
+   },
+   "key": {
+    "t": "error",
+    "v": "YAMLException: could not determine a constructor for the tag '!:'\n  in \"<unicode string>\", line 1, column 1:\n    !: 1\n    ^"
+   }
+  },
+  {
+   "in": "&",
+   "value": {
+    "t": "error",
+    "v": "YAMLException: while scanning an anchor\n  in \"<unicode string>\", line 1, column 4:\n    v: &\n       ^\nexpected alphabetic or numeric character, but found '\\n'\n  in \"<unicode string>\", line 1, column 5:\n    v: &\n        ^"
+   },
+   "key": {
+    "t": "error",
+    "v": "YAMLException: while scanning an anchor\n  in \"<unicode string>\", line 1, column 1:\n    &: 1\n    ^\nexpected alphabetic or numeric character, but found ':'\n  in \"<unicode string>\", line 1, column 2:\n    &: 1\n     ^"
+   }
+  },
+  {
+   "in": "*",
+   "value": {
+    "t": "error",
+    "v": "YAMLException: while scanning an alias\n  in \"<unicode string>\", line 1, column 4:\n    v: *\n       ^\nexpected alphabetic or numeric character, but found '\\n'\n  in \"<unicode string>\", line 1, column 5:\n    v: *\n        ^"
+   },
+   "key": {
+    "t": "error",
+    "v": "YAMLException: while scanning an alias\n  in \"<unicode string>\", line 1, column 1:\n    *: 1\n    ^\nexpected alphabetic or numeric character, but found ':'\n  in \"<unicode string>\", line 1, column 2:\n    *: 1\n     ^"
+   }
+  },
+  {
+   "in": "-",
+   "value": {
+    "t": "error",
+    "v": "YAMLException: sequence entries are not allowed here\n  in \"<unicode string>\", line 1, column 4:\n    v: -\n       ^"
+   },
+   "key": {
+    "t": "str",
+    "v": "-"
+   }
+  },
+  {
+   "in": "--",
+   "value": {
+    "t": "str",
+    "v": "--"
+   },
+   "key": {
+    "t": "str",
+    "v": "--"
+   }
+  },
+  {
+   "in": "---",
+   "value": {
+    "t": "str",
+    "v": "---"
+   },
+   "key": {
+    "t": "str",
+    "v": "---"
+   }
+  },
+  {
+   "in": ".",
+   "value": {
+    "t": "str",
+    "v": "."
+   },
+   "key": {
+    "t": "str",
+    "v": "."
+   }
+  },
+  {
+   "in": "..",
+   "value": {
+    "t": "str",
+    "v": ".."
+   },
+   "key": {
+    "t": "str",
+    "v": ".."
+   }
+  },
+  {
+   "in": "...",
+   "value": {
+    "t": "str",
+    "v": "..."
+   },
+   "key": {
+    "t": "str",
+    "v": "..."
+   }
+  },
+  {
+   "in": "+",
+   "value": {
+    "t": "str",
+    "v": "+"
+   },
+   "key": {
+    "t": "str",
+    "v": "+"
+   }
+  },
+  {
+   "in": "++",
+   "value": {
+    "t": "str",
+    "v": "++"
+   },
+   "key": {
+    "t": "str",
+    "v": "++"
+   }
+  },
+  {
+   "in": ":",
+   "value": {
+    "t": "error",
+    "v": "YAMLException: mapping values are not allowed here\n  in \"<unicode string>\", line 1, column 4:\n    v: :\n       ^"
+   },
+   "key": {
+    "t": "str",
+    "v": ":"
+   }
+  },
+  {
+   "in": "a:b",
+   "value": {
+    "t": "str",
+    "v": "a:b"
+   },
+   "key": {
+    "t": "str",
+    "v": "a:b"
+   }
+  },
+  {
+   "in": "192.168.1.10",
+   "value": {
+    "t": "str",
+    "v": "192.168.1.10"
+   },
+   "key": {
+    "t": "str",
+    "v": "192.168.1.10"
+   }
+  },
+  {
+   "in": "1.2.3.4",
+   "value": {
+    "t": "str",
+    "v": "1.2.3.4"
+   },
+   "key": {
+    "t": "str",
+    "v": "1.2.3.4"
+   }
+  },
+  {
+   "in": "12:34:56:78:9a:bc",
+   "value": {
+    "t": "str",
+    "v": "12:34:56:78:9a:bc"
+   },
+   "key": {
+    "t": "str",
+    "v": "12:34:56:78:9a:bc"
+   }
+  },
+  {
+   "in": "00:11:22:33:44:55",
+   "value": {
+    "t": "str",
+    "v": "00:11:22:33:44:55"
+   },
+   "key": {
+    "t": "str",
+    "v": "00:11:22:33:44:55"
+   }
+  },
+  {
+   "in": "1,000",
+   "value": {
+    "t": "str",
+    "v": "1,000"
+   },
+   "key": {
+    "t": "str",
+    "v": "1,000"
+   }
+  },
+  {
+   "in": "1.000,5",
+   "value": {
+    "t": "str",
+    "v": "1.000,5"
+   },
+   "key": {
+    "t": "str",
+    "v": "1.000,5"
+   }
+  },
+  {
+   "in": "12e",
+   "value": {
+    "t": "str",
+    "v": "12e"
+   },
+   "key": {
+    "t": "str",
+    "v": "12e"
+   }
+  },
+  {
+   "in": "0e0",
+   "value": {
+    "t": "str",
+    "v": "0e0"
+   },
+   "key": {
+    "t": "str",
+    "v": "0e0"
+   }
+  },
+  {
+   "in": "0.1.2",
+   "value": {
+    "t": "str",
+    "v": "0.1.2"
+   },
+   "key": {
+    "t": "str",
+    "v": "0.1.2"
+   }
+  },
+  {
+   "in": "1-2",
+   "value": {
+    "t": "str",
+    "v": "1-2"
+   },
+   "key": {
+    "t": "str",
+    "v": "1-2"
+   }
+  },
+  {
+   "in": "+12:30",
+   "value": {
+    "t": "int",
+    "v": "750"
+   },
+   "key": {
+    "t": "int",
+    "v": "750"
+   }
+  },
+  {
+   "in": "07",
+   "value": {
+    "t": "int",
+    "v": "7"
+   },
+   "key": {
+    "t": "int",
+    "v": "7"
+   }
+  },
+  {
+   "in": "007",
+   "value": {
+    "t": "int",
+    "v": "7"
+   },
+   "key": {
+    "t": "int",
+    "v": "7"
+   }
+  },
+  {
+   "in": "08:30",
+   "value": {
+    "t": "str",
+    "v": "08:30"
+   },
+   "key": {
+    "t": "str",
+    "v": "08:30"
+   }
+  },
+  {
+   "in": "8:30",
+   "value": {
+    "t": "int",
+    "v": "510"
+   },
+   "key": {
+    "t": "int",
+    "v": "510"
+   }
+  },
+  {
+   "in": "08:30:00",
+   "value": {
+    "t": "str",
+    "v": "08:30:00"
+   },
+   "key": {
+    "t": "str",
+    "v": "08:30:00"
+   }
+  },
+  {
+   "in": "£",
+   "value": {
+    "t": "str",
+    "v": "£"
+   },
+   "key": {
+    "t": "str",
+    "v": "£"
+   }
+  },
+  {
+   "in": "100%",
+   "value": {
+    "t": "str",
+    "v": "100%"
+   },
+   "key": {
+    "t": "str",
+    "v": "100%"
+   }
+  },
+  {
+   "in": "#fff",
+   "value": {
+    "t": "null"
+   },
+   "key": {
+    "t": "error",
+    "v": "AttributeError: 'NoneType' object has no attribute 'keys'"
+   }
+  },
+  {
+   "in": "abc",
+   "value": {
+    "t": "str",
+    "v": "abc"
+   },
+   "key": {
+    "t": "str",
+    "v": "abc"
+   }
+  },
+  {
+   "in": "0abc",
+   "value": {
+    "t": "str",
+    "v": "0abc"
+   },
+   "key": {
+    "t": "str",
+    "v": "0abc"
+   }
+  },
+  {
+   "in": "1d",
+   "value": {
+    "t": "str",
+    "v": "1d"
+   },
+   "key": {
+    "t": "str",
+    "v": "1d"
+   }
+  },
+  {
+   "in": "5m",
+   "value": {
+    "t": "str",
+    "v": "5m"
+   },
+   "key": {
+    "t": "str",
+    "v": "5m"
+   }
+  },
+  {
+   "in": "",
+   "value": {
+    "t": "null"
+   }
+  },
+  {
+   "in": "2001-12-14 21:59:43",
+   "value": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43"
+   },
+   "key": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43"
+   }
+  },
+  {
+   "in": "2001-12-14 21:59:43.5 +02:00",
+   "value": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43.500000+02:00"
+   },
+   "key": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43.500000+02:00"
+   }
+  },
+  {
+   "in": "2001-12-14  21:59:43   Z",
+   "value": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43+00:00"
+   },
+   "key": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43+00:00"
+   }
+  },
+  {
+   "in": "2001-12-14 21:59:43 -8",
+   "value": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43-08:00"
+   },
+   "key": {
+    "t": "datetime",
+    "v": "2001-12-14T21:59:43-08:00"
+   }
+  },
+  {
+   "in": "hello world",
+   "value": {
+    "t": "str",
+    "v": "hello world"
+   },
+   "key": {
+    "t": "str",
+    "v": "hello world"
+   }
+  },
+  {
+   "in": "'on'",
+   "value": {
+    "t": "str",
+    "v": "on"
+   }
+  },
+  {
+   "in": "\"010\"",
+   "value": {
+    "t": "str",
+    "v": "010"
+   }
+  },
+  {
+   "in": "'~'",
+   "value": {
+    "t": "str",
+    "v": "~"
+   }
+  },
+  {
+   "in": "\"\"",
+   "value": {
+    "t": "str",
+    "v": ""
+   }
+  },
+  {
+   "in": "!!str yes",
+   "value": {
+    "t": "str",
+    "v": "yes"
+   }
+  },
+  {
+   "in": "!!str 1.5",
+   "value": {
+    "t": "str",
+    "v": "1.5"
+   }
+  },
+  {
+   "in": "!!int '0x10'",
+   "value": {
+    "t": "int",
+    "v": "16"
+   }
+  },
+  {
+   "in": "!!int 1:30",
+   "value": {
+    "t": "int",
+    "v": "90"
+   }
+  },
+  {
+   "in": "!!float 1",
+   "value": {
+    "t": "float",
+    "v": "1.0"
+   }
+  },
+  {
+   "in": "!!float 1e3",
+   "value": {
+    "t": "float",
+    "v": "1000.0"
+   }
+  },
+  {
+   "in": "!!bool 'on'",
+   "value": {
+    "t": "bool",
+    "v": true
+   }
+  },
+  {
+   "in": "!!bool y",
+   "value": {
+    "t": "error",
+    "v": "KeyError: 'y'"
+   }
+  },
+  {
+   "in": "!!null ''",
+   "value": {
+    "t": "null"
+   }
+  },
+  {
+   "in": "!!null foo",
+   "value": {
+    "t": "null"
+   }
+  },
+  {
+   "in": "!!timestamp '2001-12-14'",
+   "value": {
+    "t": "date",
+    "v": "2001-12-14"
+   }
+  },
+  {
+   "in": "!!binary aGFnbw==",
+   "value": {
+    "t": "bytes",
+    "v": "aGFnbw=="
+   }
+  },
+  {
+   "in": "!unknown foo",
+   "value": {
+    "t": "error",
+    "v": "YAMLException: could not determine a constructor for the tag '!unknown'\n  in \"<unicode string>\", line 1, column 4:\n    v: !unknown foo\n       ^"
+   }
+  },
+  {
+   "in": "!!python/name:os.system x",
+   "value": {
+    "t": "error",
+    "v": "YAMLException: could not determine a constructor for the tag 'tag:yaml.org,2002:python/name:os.system'\n  in \"<unicode string>\", line 1, column 4:\n    v: !!python/name:os.system x\n       ^"
+   }
+  }
+ ]
+}
