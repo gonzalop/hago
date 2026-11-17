@@ -1,0 +1,2901 @@
+{
+ "no_unique_id": {
+  "scenario": {
+   "platforms": [
+    {
+     "domain": "light"
+    }
+   ],
+   "steps": [
+    {
+     "op": "add",
+     "entities": [
+      {
+       "name": "Living Lamp",
+       "state": "on"
+      },
+      {
+       "name": "Living Lamp",
+       "state": "off"
+      },
+      {
+       "state": "on"
+      },
+      {
+       "name": null,
+       "state": "on"
+      }
+     ]
+    },
+    {
+     "op": "add",
+     "entities": [
+      {
+       "entity_id": "light.preset",
+       "name": "X",
+       "state": "on"
+      }
+     ]
+    },
+    {
+     "op": "add",
+     "entities": [
+      {
+       "entity_id": "light.preset",
+       "name": "Y",
+       "state": "on"
+      }
+     ]
+    }
+   ]
+  },
+  "records": [
+   {
+    "step": {
+     "op": "add",
+     "entities": [
+      {
+       "name": "Living Lamp",
+       "state": "on"
+      },
+      {
+       "name": "Living Lamp",
+       "state": "off"
+      },
+      {
+       "state": "on"
+      },
+      {
+       "name": null,
+       "state": "on"
+      }
+     ]
+    },
+    "events": [
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "light.living_lamp",
+       "old_state": null,
+       "new_state": {
+        "state": "on",
+        "attributes": {
+         "friendly_name": "Living Lamp"
+        }
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "light.living_lamp_2",
+       "old_state": null,
+       "new_state": {
+        "state": "off",
+        "attributes": {
+         "friendly_name": "Living Lamp"
+        }
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "light.unnamed_device",
+       "old_state": null,
+       "new_state": {
+        "state": "on",
+        "attributes": {}
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "light.unnamed_device_2",
+       "old_state": null,
+       "new_state": {
+        "state": "on",
+        "attributes": {}
+       }
+      }
+     }
+    ],
+    "states": {
+     "light.living_lamp": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Living Lamp"
+      }
+     },
+     "light.living_lamp_2": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Living Lamp"
+      }
+     },
+     "light.unnamed_device": {
+      "state": "on",
+      "attributes": {}
+     },
+     "light.unnamed_device_2": {
+      "state": "on",
+      "attributes": {}
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "add",
+     "entities": [
+      {
+       "entity_id": "light.preset",
+       "name": "X",
+       "state": "on"
+      }
+     ]
+    },
+    "events": [
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "light.preset",
+       "old_state": null,
+       "new_state": {
+        "state": "on",
+        "attributes": {
+         "friendly_name": "X"
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "light.living_lamp": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Living Lamp"
+      }
+     },
+     "light.living_lamp_2": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Living Lamp"
+      }
+     },
+     "light.preset": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "X"
+      }
+     },
+     "light.unnamed_device": {
+      "state": "on",
+      "attributes": {}
+     },
+     "light.unnamed_device_2": {
+      "state": "on",
+      "attributes": {}
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "add",
+     "entities": [
+      {
+       "entity_id": "light.preset",
+       "name": "Y",
+       "state": "on"
+      }
+     ]
+    },
+    "events": [],
+    "states": {
+     "light.living_lamp": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Living Lamp"
+      }
+     },
+     "light.living_lamp_2": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Living Lamp"
+      }
+     },
+     "light.preset": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "X"
+      }
+     },
+     "light.unnamed_device": {
+      "state": "on",
+      "attributes": {}
+     },
+     "light.unnamed_device_2": {
+      "state": "on",
+      "attributes": {}
+     }
+    }
+   }
+  ]
+ },
+ "state_formatting": {
+  "scenario": {
+   "platforms": [
+    {
+     "domain": "sensor"
+    }
+   ],
+   "steps": [
+    {
+     "op": "add",
+     "entities": [
+      {
+       "name": "f",
+       "state": 0.30000000000000004
+      },
+      {
+       "name": "g",
+       "state": 1e-07
+      },
+      {
+       "name": "h",
+       "state": 123456789012345.67
+      },
+      {
+       "name": "i",
+       "state": 3
+      },
+      {
+       "name": "j",
+       "state": true
+      },
+      {
+       "name": "k",
+       "state": null
+      },
+      {
+       "name": "l",
+       "state": 2.0
+      },
+      {
+       "name": "m",
+       "state": "x",
+       "available": false,
+       "extra_state_attributes": {
+        "hidden": 1
+       },
+       "unit_of_measurement": "W"
+      }
+     ]
+    }
+   ]
+  },
+  "records": [
+   {
+    "step": {
+     "op": "add",
+     "entities": [
+      {
+       "name": "f",
+       "state": 0.30000000000000004
+      },
+      {
+       "name": "g",
+       "state": 1e-07
+      },
+      {
+       "name": "h",
+       "state": 123456789012345.67
+      },
+      {
+       "name": "i",
+       "state": 3
+      },
+      {
+       "name": "j",
+       "state": true
+      },
+      {
+       "name": "k",
+       "state": null
+      },
+      {
+       "name": "l",
+       "state": 2.0
+      },
+      {
+       "name": "m",
+       "state": "x",
+       "available": false,
+       "extra_state_attributes": {
+        "hidden": 1
+       },
+       "unit_of_measurement": "W"
+      }
+     ]
+    },
+    "events": [
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.f",
+       "old_state": null,
+       "new_state": {
+        "state": "0.3",
+        "attributes": {
+         "friendly_name": "f"
+        }
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.g",
+       "old_state": null,
+       "new_state": {
+        "state": "1e-07",
+        "attributes": {
+         "friendly_name": "g"
+        }
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.h",
+       "old_state": null,
+       "new_state": {
+        "state": "1.23456789012346e+14",
+        "attributes": {
+         "friendly_name": "h"
+        }
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.i",
+       "old_state": null,
+       "new_state": {
+        "state": "3",
+        "attributes": {
+         "friendly_name": "i"
+        }
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.j",
+       "old_state": null,
+       "new_state": {
+        "state": "True",
+        "attributes": {
+         "friendly_name": "j"
+        }
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.k",
+       "old_state": null,
+       "new_state": {
+        "state": "unknown",
+        "attributes": {
+         "friendly_name": "k"
+        }
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.l",
+       "old_state": null,
+       "new_state": {
+        "state": "2.0",
+        "attributes": {
+         "friendly_name": "l"
+        }
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.m",
+       "old_state": null,
+       "new_state": {
+        "state": "unavailable",
+        "attributes": {
+         "unit_of_measurement": "W",
+         "friendly_name": "m"
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "sensor.f": {
+      "state": "0.3",
+      "attributes": {
+       "friendly_name": "f"
+      }
+     },
+     "sensor.g": {
+      "state": "1e-07",
+      "attributes": {
+       "friendly_name": "g"
+      }
+     },
+     "sensor.h": {
+      "state": "1.23456789012346e+14",
+      "attributes": {
+       "friendly_name": "h"
+      }
+     },
+     "sensor.i": {
+      "state": "3",
+      "attributes": {
+       "friendly_name": "i"
+      }
+     },
+     "sensor.j": {
+      "state": "True",
+      "attributes": {
+       "friendly_name": "j"
+      }
+     },
+     "sensor.k": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "k"
+      }
+     },
+     "sensor.l": {
+      "state": "2.0",
+      "attributes": {
+       "friendly_name": "l"
+      }
+     },
+     "sensor.m": {
+      "state": "unavailable",
+      "attributes": {
+       "unit_of_measurement": "W",
+       "friendly_name": "m"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "attributes": {
+  "scenario": {
+   "platforms": [
+    {
+     "domain": "sensor"
+    }
+   ],
+   "steps": [
+    {
+     "op": "add",
+     "entities": [
+      {
+       "name": "All",
+       "state": "v",
+       "capability_attributes": {
+        "options": [
+         "a",
+         "b"
+        ]
+       },
+       "extra_state_attributes": {
+        "options": "overridden",
+        "z": null
+       },
+       "unit_of_measurement": "kWh",
+       "assumed_state": true,
+       "attribution": "Data by X",
+       "device_class": "energy",
+       "entity_picture": "/p.png",
+       "icon": "mdi:flash",
+       "supported_features": 5
+      }
+     ]
+    },
+    {
+     "op": "set",
+     "entity": 0,
+     "attrs": {
+      "state": "w",
+      "assumed_state": false
+     }
+    },
+    {
+     "op": "set",
+     "entity": 0,
+     "attrs": {}
+    },
+    {
+     "op": "set",
+     "entity": 0,
+     "attrs": {
+      "force_update": true
+     }
+    },
+    {
+     "op": "set",
+     "entity": 0,
+     "attrs": {}
+    }
+   ]
+  },
+  "records": [
+   {
+    "step": {
+     "op": "add",
+     "entities": [
+      {
+       "name": "All",
+       "state": "v",
+       "capability_attributes": {
+        "options": [
+         "a",
+         "b"
+        ]
+       },
+       "extra_state_attributes": {
+        "options": "overridden",
+        "z": null
+       },
+       "unit_of_measurement": "kWh",
+       "assumed_state": true,
+       "attribution": "Data by X",
+       "device_class": "energy",
+       "entity_picture": "/p.png",
+       "icon": "mdi:flash",
+       "supported_features": 5
+      }
+     ]
+    },
+    "events": [
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.all",
+       "old_state": null,
+       "new_state": {
+        "state": "v",
+        "attributes": {
+         "options": "overridden",
+         "z": null,
+         "unit_of_measurement": "kWh",
+         "assumed_state": true,
+         "attribution": "Data by X",
+         "device_class": "energy",
+         "entity_picture": "/p.png",
+         "icon": "mdi:flash",
+         "friendly_name": "All",
+         "supported_features": 5
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "sensor.all": {
+      "state": "v",
+      "attributes": {
+       "options": "overridden",
+       "z": null,
+       "unit_of_measurement": "kWh",
+       "assumed_state": true,
+       "attribution": "Data by X",
+       "device_class": "energy",
+       "entity_picture": "/p.png",
+       "icon": "mdi:flash",
+       "friendly_name": "All",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "set",
+     "entity": 0,
+     "attrs": {
+      "state": "w",
+      "assumed_state": false
+     }
+    },
+    "events": [
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.all",
+       "old_state": {
+        "state": "v",
+        "attributes": {
+         "options": "overridden",
+         "z": null,
+         "unit_of_measurement": "kWh",
+         "assumed_state": true,
+         "attribution": "Data by X",
+         "device_class": "energy",
+         "entity_picture": "/p.png",
+         "icon": "mdi:flash",
+         "friendly_name": "All",
+         "supported_features": 5
+        }
+       },
+       "new_state": {
+        "state": "w",
+        "attributes": {
+         "options": "overridden",
+         "z": null,
+         "unit_of_measurement": "kWh",
+         "attribution": "Data by X",
+         "device_class": "energy",
+         "entity_picture": "/p.png",
+         "icon": "mdi:flash",
+         "friendly_name": "All",
+         "supported_features": 5
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "sensor.all": {
+      "state": "w",
+      "attributes": {
+       "options": "overridden",
+       "z": null,
+       "unit_of_measurement": "kWh",
+       "attribution": "Data by X",
+       "device_class": "energy",
+       "entity_picture": "/p.png",
+       "icon": "mdi:flash",
+       "friendly_name": "All",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "set",
+     "entity": 0,
+     "attrs": {}
+    },
+    "events": [
+     {
+      "type": "state_reported",
+      "data": {
+       "entity_id": "sensor.all",
+       "new_state": {
+        "state": "w",
+        "attributes": {
+         "options": "overridden",
+         "z": null,
+         "unit_of_measurement": "kWh",
+         "attribution": "Data by X",
+         "device_class": "energy",
+         "entity_picture": "/p.png",
+         "icon": "mdi:flash",
+         "friendly_name": "All",
+         "supported_features": 5
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "sensor.all": {
+      "state": "w",
+      "attributes": {
+       "options": "overridden",
+       "z": null,
+       "unit_of_measurement": "kWh",
+       "attribution": "Data by X",
+       "device_class": "energy",
+       "entity_picture": "/p.png",
+       "icon": "mdi:flash",
+       "friendly_name": "All",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "set",
+     "entity": 0,
+     "attrs": {
+      "force_update": true
+     }
+    },
+    "events": [
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.all",
+       "old_state": {
+        "state": "w",
+        "attributes": {
+         "options": "overridden",
+         "z": null,
+         "unit_of_measurement": "kWh",
+         "attribution": "Data by X",
+         "device_class": "energy",
+         "entity_picture": "/p.png",
+         "icon": "mdi:flash",
+         "friendly_name": "All",
+         "supported_features": 5
+        }
+       },
+       "new_state": {
+        "state": "w",
+        "attributes": {
+         "options": "overridden",
+         "z": null,
+         "unit_of_measurement": "kWh",
+         "attribution": "Data by X",
+         "device_class": "energy",
+         "entity_picture": "/p.png",
+         "icon": "mdi:flash",
+         "friendly_name": "All",
+         "supported_features": 5
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "sensor.all": {
+      "state": "w",
+      "attributes": {
+       "options": "overridden",
+       "z": null,
+       "unit_of_measurement": "kWh",
+       "attribution": "Data by X",
+       "device_class": "energy",
+       "entity_picture": "/p.png",
+       "icon": "mdi:flash",
+       "friendly_name": "All",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "set",
+     "entity": 0,
+     "attrs": {}
+    },
+    "events": [
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.all",
+       "old_state": {
+        "state": "w",
+        "attributes": {
+         "options": "overridden",
+         "z": null,
+         "unit_of_measurement": "kWh",
+         "attribution": "Data by X",
+         "device_class": "energy",
+         "entity_picture": "/p.png",
+         "icon": "mdi:flash",
+         "friendly_name": "All",
+         "supported_features": 5
+        }
+       },
+       "new_state": {
+        "state": "w",
+        "attributes": {
+         "options": "overridden",
+         "z": null,
+         "unit_of_measurement": "kWh",
+         "attribution": "Data by X",
+         "device_class": "energy",
+         "entity_picture": "/p.png",
+         "icon": "mdi:flash",
+         "friendly_name": "All",
+         "supported_features": 5
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "sensor.all": {
+      "state": "w",
+      "attributes": {
+       "options": "overridden",
+       "z": null,
+       "unit_of_measurement": "kWh",
+       "attribution": "Data by X",
+       "device_class": "energy",
+       "entity_picture": "/p.png",
+       "icon": "mdi:flash",
+       "friendly_name": "All",
+       "supported_features": 5
+      }
+     }
+    }
+   }
+  ]
+ },
+ "unique_id_registry": {
+  "scenario": {
+   "platforms": [
+    {
+     "domain": "sensor"
+    }
+   ],
+   "steps": [
+    {
+     "op": "add",
+     "entities": [
+      {
+       "unique_id": "s1",
+       "name": "Temp",
+       "state": 21.5,
+       "unit_of_measurement": "°C",
+       "device_class": "temperature",
+       "capability_attributes": {
+        "state_class": "measurement"
+       },
+       "extra_state_attributes": {
+        "raw": [
+         1,
+         2
+        ]
+       }
+      },
+      {
+       "unique_id": "s2",
+       "name": "Temp",
+       "state": 1
+      }
+     ]
+    },
+    {
+     "op": "add",
+     "entities": [
+      {
+       "unique_id": "s1",
+       "name": "Dup",
+       "state": 2
+      }
+     ]
+    },
+    {
+     "op": "registry_update",
+     "entity": 0,
+     "changes": {
+      "name": "Better",
+      "icon": "mdi:x",
+      "device_class": "humidity"
+     }
+    },
+    {
+     "op": "set",
+     "entity": 0,
+     "attrs": {
+      "state": 22,
+      "capability_attributes": {
+       "state_class": "total"
+      }
+     }
+    },
+    {
+     "op": "set",
+     "entity": 0,
+     "attrs": {
+      "name": "Temperature"
+     }
+    },
+    {
+     "op": "registry_update",
+     "entity": 0,
+     "changes": {
+      "new_entity_id": "sensor.renamed"
+     }
+    },
+    {
+     "op": "set",
+     "entity": 0,
+     "attrs": {
+      "state": 23
+     }
+    },
+    {
+     "op": "registry_update",
+     "entity": 0,
+     "changes": {
+      "disabled_by": "user"
+     }
+    },
+    {
+     "op": "registry_update",
+     "entity": 0,
+     "changes": {
+      "disabled_by": null
+     }
+    },
+    {
+     "op": "registry_remove",
+     "entity": 1
+    }
+   ]
+  },
+  "records": [
+   {
+    "step": {
+     "op": "add",
+     "entities": [
+      {
+       "unique_id": "s1",
+       "name": "Temp",
+       "state": 21.5,
+       "unit_of_measurement": "°C",
+       "device_class": "temperature",
+       "capability_attributes": {
+        "state_class": "measurement"
+       },
+       "extra_state_attributes": {
+        "raw": [
+         1,
+         2
+        ]
+       }
+      },
+      {
+       "unique_id": "s2",
+       "name": "Temp",
+       "state": 1
+      }
+     ]
+    },
+    "events": [
+     {
+      "type": "entity_registry_updated",
+      "data": {
+       "action": "create",
+       "entity_id": "sensor.temp"
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.temp",
+       "old_state": null,
+       "new_state": {
+        "state": "21.5",
+        "attributes": {
+         "state_class": "measurement",
+         "raw": [
+          1,
+          2
+         ],
+         "unit_of_measurement": "°C",
+         "device_class": "temperature",
+         "friendly_name": "Temp"
+        }
+       }
+      }
+     },
+     {
+      "type": "entity_registry_updated",
+      "data": {
+       "action": "create",
+       "entity_id": "sensor.temp_2"
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.temp_2",
+       "old_state": null,
+       "new_state": {
+        "state": "1",
+        "attributes": {
+         "friendly_name": "Temp"
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "sensor.temp": {
+      "state": "21.5",
+      "attributes": {
+       "state_class": "measurement",
+       "raw": [
+        1,
+        2
+       ],
+       "unit_of_measurement": "°C",
+       "device_class": "temperature",
+       "friendly_name": "Temp"
+      }
+     },
+     "sensor.temp_2": {
+      "state": "1",
+      "attributes": {
+       "friendly_name": "Temp"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "add",
+     "entities": [
+      {
+       "unique_id": "s1",
+       "name": "Dup",
+       "state": 2
+      }
+     ]
+    },
+    "events": [],
+    "states": {
+     "sensor.temp": {
+      "state": "21.5",
+      "attributes": {
+       "state_class": "measurement",
+       "raw": [
+        1,
+        2
+       ],
+       "unit_of_measurement": "°C",
+       "device_class": "temperature",
+       "friendly_name": "Temp"
+      }
+     },
+     "sensor.temp_2": {
+      "state": "1",
+      "attributes": {
+       "friendly_name": "Temp"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "registry_update",
+     "entity": 0,
+     "changes": {
+      "name": "Better",
+      "icon": "mdi:x",
+      "device_class": "humidity"
+     }
+    },
+    "events": [
+     {
+      "type": "entity_registry_updated",
+      "data": {
+       "action": "update",
+       "entity_id": "sensor.temp",
+       "changes": {
+        "device_class": null,
+        "icon": null,
+        "name": null
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.temp",
+       "old_state": {
+        "state": "21.5",
+        "attributes": {
+         "state_class": "measurement",
+         "raw": [
+          1,
+          2
+         ],
+         "unit_of_measurement": "°C",
+         "device_class": "temperature",
+         "friendly_name": "Temp"
+        }
+       },
+       "new_state": {
+        "state": "21.5",
+        "attributes": {
+         "state_class": "measurement",
+         "raw": [
+          1,
+          2
+         ],
+         "unit_of_measurement": "°C",
+         "device_class": "humidity",
+         "icon": "mdi:x",
+         "friendly_name": "Better"
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "sensor.temp": {
+      "state": "21.5",
+      "attributes": {
+       "state_class": "measurement",
+       "raw": [
+        1,
+        2
+       ],
+       "unit_of_measurement": "°C",
+       "device_class": "humidity",
+       "icon": "mdi:x",
+       "friendly_name": "Better"
+      }
+     },
+     "sensor.temp_2": {
+      "state": "1",
+      "attributes": {
+       "friendly_name": "Temp"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "set",
+     "entity": 0,
+     "attrs": {
+      "state": 22,
+      "capability_attributes": {
+       "state_class": "total"
+      }
+     }
+    },
+    "events": [
+     {
+      "type": "entity_registry_updated",
+      "data": {
+       "action": "update",
+       "entity_id": "sensor.temp",
+       "changes": {
+        "capabilities": {
+         "state_class": "measurement"
+        }
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.temp",
+       "old_state": {
+        "state": "21.5",
+        "attributes": {
+         "state_class": "measurement",
+         "raw": [
+          1,
+          2
+         ],
+         "unit_of_measurement": "°C",
+         "device_class": "humidity",
+         "icon": "mdi:x",
+         "friendly_name": "Better"
+        }
+       },
+       "new_state": {
+        "state": "22",
+        "attributes": {
+         "state_class": "total",
+         "raw": [
+          1,
+          2
+         ],
+         "unit_of_measurement": "°C",
+         "device_class": "humidity",
+         "icon": "mdi:x",
+         "friendly_name": "Better"
+        }
+       }
+      }
+     },
+     {
+      "type": "state_reported",
+      "data": {
+       "entity_id": "sensor.temp",
+       "new_state": {
+        "state": "22",
+        "attributes": {
+         "state_class": "total",
+         "raw": [
+          1,
+          2
+         ],
+         "unit_of_measurement": "°C",
+         "device_class": "humidity",
+         "icon": "mdi:x",
+         "friendly_name": "Better"
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "sensor.temp": {
+      "state": "22",
+      "attributes": {
+       "state_class": "total",
+       "raw": [
+        1,
+        2
+       ],
+       "unit_of_measurement": "°C",
+       "device_class": "humidity",
+       "icon": "mdi:x",
+       "friendly_name": "Better"
+      }
+     },
+     "sensor.temp_2": {
+      "state": "1",
+      "attributes": {
+       "friendly_name": "Temp"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "set",
+     "entity": 0,
+     "attrs": {
+      "name": "Temperature"
+     }
+    },
+    "events": [
+     {
+      "type": "entity_registry_updated",
+      "data": {
+       "action": "update",
+       "entity_id": "sensor.temp",
+       "changes": {
+        "original_name": "Temp"
+       }
+      }
+     },
+     {
+      "type": "state_reported",
+      "data": {
+       "entity_id": "sensor.temp",
+       "new_state": {
+        "state": "22",
+        "attributes": {
+         "state_class": "total",
+         "raw": [
+          1,
+          2
+         ],
+         "unit_of_measurement": "°C",
+         "device_class": "humidity",
+         "icon": "mdi:x",
+         "friendly_name": "Better"
+        }
+       }
+      }
+     },
+     {
+      "type": "state_reported",
+      "data": {
+       "entity_id": "sensor.temp",
+       "new_state": {
+        "state": "22",
+        "attributes": {
+         "state_class": "total",
+         "raw": [
+          1,
+          2
+         ],
+         "unit_of_measurement": "°C",
+         "device_class": "humidity",
+         "icon": "mdi:x",
+         "friendly_name": "Better"
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "sensor.temp": {
+      "state": "22",
+      "attributes": {
+       "state_class": "total",
+       "raw": [
+        1,
+        2
+       ],
+       "unit_of_measurement": "°C",
+       "device_class": "humidity",
+       "icon": "mdi:x",
+       "friendly_name": "Better"
+      }
+     },
+     "sensor.temp_2": {
+      "state": "1",
+      "attributes": {
+       "friendly_name": "Temp"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "registry_update",
+     "entity": 0,
+     "changes": {
+      "new_entity_id": "sensor.renamed"
+     }
+    },
+    "events": [
+     {
+      "type": "entity_registry_updated",
+      "data": {
+       "action": "update",
+       "entity_id": "sensor.renamed",
+       "changes": {
+        "entity_id": "sensor.temp"
+       },
+       "old_entity_id": "sensor.temp"
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.temp",
+       "old_state": {
+        "state": "22",
+        "attributes": {
+         "state_class": "total",
+         "raw": [
+          1,
+          2
+         ],
+         "unit_of_measurement": "°C",
+         "device_class": "humidity",
+         "icon": "mdi:x",
+         "friendly_name": "Better"
+        }
+       },
+       "new_state": null
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.renamed",
+       "old_state": null,
+       "new_state": {
+        "state": "22",
+        "attributes": {
+         "state_class": "total",
+         "raw": [
+          1,
+          2
+         ],
+         "unit_of_measurement": "°C",
+         "device_class": "humidity",
+         "icon": "mdi:x",
+         "friendly_name": "Better"
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "sensor.renamed": {
+      "state": "22",
+      "attributes": {
+       "state_class": "total",
+       "raw": [
+        1,
+        2
+       ],
+       "unit_of_measurement": "°C",
+       "device_class": "humidity",
+       "icon": "mdi:x",
+       "friendly_name": "Better"
+      }
+     },
+     "sensor.temp_2": {
+      "state": "1",
+      "attributes": {
+       "friendly_name": "Temp"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "set",
+     "entity": 0,
+     "attrs": {
+      "state": 23
+     }
+    },
+    "events": [
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.renamed",
+       "old_state": {
+        "state": "22",
+        "attributes": {
+         "state_class": "total",
+         "raw": [
+          1,
+          2
+         ],
+         "unit_of_measurement": "°C",
+         "device_class": "humidity",
+         "icon": "mdi:x",
+         "friendly_name": "Better"
+        }
+       },
+       "new_state": {
+        "state": "23",
+        "attributes": {
+         "state_class": "total",
+         "raw": [
+          1,
+          2
+         ],
+         "unit_of_measurement": "°C",
+         "device_class": "humidity",
+         "icon": "mdi:x",
+         "friendly_name": "Better"
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "sensor.renamed": {
+      "state": "23",
+      "attributes": {
+       "state_class": "total",
+       "raw": [
+        1,
+        2
+       ],
+       "unit_of_measurement": "°C",
+       "device_class": "humidity",
+       "icon": "mdi:x",
+       "friendly_name": "Better"
+      }
+     },
+     "sensor.temp_2": {
+      "state": "1",
+      "attributes": {
+       "friendly_name": "Temp"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "registry_update",
+     "entity": 0,
+     "changes": {
+      "disabled_by": "user"
+     }
+    },
+    "events": [
+     {
+      "type": "entity_registry_updated",
+      "data": {
+       "action": "update",
+       "entity_id": "sensor.renamed",
+       "changes": {
+        "disabled_by": null
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.renamed",
+       "old_state": {
+        "state": "23",
+        "attributes": {
+         "state_class": "total",
+         "raw": [
+          1,
+          2
+         ],
+         "unit_of_measurement": "°C",
+         "device_class": "humidity",
+         "icon": "mdi:x",
+         "friendly_name": "Better"
+        }
+       },
+       "new_state": null
+      }
+     }
+    ],
+    "states": {
+     "sensor.temp_2": {
+      "state": "1",
+      "attributes": {
+       "friendly_name": "Temp"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "registry_update",
+     "entity": 0,
+     "changes": {
+      "disabled_by": null
+     }
+    },
+    "events": [
+     {
+      "type": "entity_registry_updated",
+      "data": {
+       "action": "update",
+       "entity_id": "sensor.renamed",
+       "changes": {
+        "disabled_by": "user"
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.renamed",
+       "old_state": null,
+       "new_state": {
+        "state": "unavailable",
+        "attributes": {
+         "restored": true,
+         "state_class": "total",
+         "device_class": "humidity",
+         "icon": "mdi:x",
+         "friendly_name": "Better",
+         "supported_features": 0,
+         "unit_of_measurement": "°C"
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "sensor.renamed": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "state_class": "total",
+       "device_class": "humidity",
+       "icon": "mdi:x",
+       "friendly_name": "Better",
+       "supported_features": 0,
+       "unit_of_measurement": "°C"
+      }
+     },
+     "sensor.temp_2": {
+      "state": "1",
+      "attributes": {
+       "friendly_name": "Temp"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "registry_remove",
+     "entity": 1
+    },
+    "events": [
+     {
+      "type": "entity_registry_updated",
+      "data": {
+       "action": "remove",
+       "entity_id": "sensor.temp_2"
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.temp_2",
+       "old_state": {
+        "state": "1",
+        "attributes": {
+         "friendly_name": "Temp"
+        }
+       },
+       "new_state": null
+      }
+     }
+    ],
+    "states": {
+     "sensor.renamed": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "state_class": "total",
+       "device_class": "humidity",
+       "icon": "mdi:x",
+       "friendly_name": "Better",
+       "supported_features": 0,
+       "unit_of_measurement": "°C"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "has_entity_name_device": {
+  "scenario": {
+   "platforms": [
+    {
+     "domain": "sensor",
+     "config_entry": true
+    }
+   ],
+   "steps": [
+    {
+     "op": "add",
+     "entities": [
+      {
+       "unique_id": "a",
+       "has_entity_name": true,
+       "name": "Battery",
+       "state": 90,
+       "device_info": {
+        "identifiers": [
+         [
+          "hago_test",
+          "dev-1"
+         ]
+        ],
+        "name": "Kitchen Hub",
+        "manufacturer": "Acme",
+        "suggested_area": "Kitchen"
+       }
+      },
+      {
+       "unique_id": "b",
+       "has_entity_name": true,
+       "name": null,
+       "state": 1,
+       "device_info": {
+        "identifiers": [
+         [
+          "hago_test",
+          "dev-1"
+         ]
+        ],
+        "name": "Kitchen Hub",
+        "manufacturer": "Acme",
+        "suggested_area": "Kitchen"
+       }
+      },
+      {
+       "unique_id": "c",
+       "has_entity_name": true,
+       "state": 2,
+       "device_info": {
+        "identifiers": [
+         [
+          "hago_test",
+          "dev-1"
+         ]
+        ],
+        "name": "Kitchen Hub",
+        "manufacturer": "Acme",
+        "suggested_area": "Kitchen"
+       }
+      },
+      {
+       "unique_id": "d",
+       "has_entity_name": false,
+       "name": "Plain",
+       "state": 3,
+       "device_info": {
+        "identifiers": [
+         [
+          "hago_test",
+          "dev-1"
+         ]
+        ],
+        "name": "Kitchen Hub",
+        "manufacturer": "Acme",
+        "suggested_area": "Kitchen"
+       }
+      },
+      {
+       "unique_id": "e",
+       "has_entity_name": true,
+       "name": "Hidden",
+       "state": 4,
+       "device_info": {
+        "identifiers": [
+         [
+          "hago_test",
+          "dev-1"
+         ]
+        ],
+        "name": "Kitchen Hub",
+        "manufacturer": "Acme",
+        "suggested_area": "Kitchen"
+       },
+       "entity_registry_visible_default": false,
+       "entity_category": "diagnostic"
+      },
+      {
+       "unique_id": "f",
+       "has_entity_name": true,
+       "name": "Off",
+       "state": 5,
+       "device_info": {
+        "identifiers": [
+         [
+          "hago_test",
+          "dev-1"
+         ]
+        ],
+        "name": "Kitchen Hub",
+        "manufacturer": "Acme",
+        "suggested_area": "Kitchen"
+       },
+       "entity_registry_enabled_default": false
+      }
+     ]
+    },
+    {
+     "op": "device_update",
+     "entity": 0,
+     "changes": {
+      "name_by_user": "Hub"
+     }
+    },
+    {
+     "op": "registry_update",
+     "entity": 0,
+     "changes": {
+      "name": "Charge"
+     }
+    }
+   ]
+  },
+  "records": [
+   {
+    "step": {
+     "op": "add",
+     "entities": [
+      {
+       "unique_id": "a",
+       "has_entity_name": true,
+       "name": "Battery",
+       "state": 90,
+       "device_info": {
+        "identifiers": [
+         [
+          "hago_test",
+          "dev-1"
+         ]
+        ],
+        "name": "Kitchen Hub",
+        "manufacturer": "Acme",
+        "suggested_area": "Kitchen"
+       }
+      },
+      {
+       "unique_id": "b",
+       "has_entity_name": true,
+       "name": null,
+       "state": 1,
+       "device_info": {
+        "identifiers": [
+         [
+          "hago_test",
+          "dev-1"
+         ]
+        ],
+        "name": "Kitchen Hub",
+        "manufacturer": "Acme",
+        "suggested_area": "Kitchen"
+       }
+      },
+      {
+       "unique_id": "c",
+       "has_entity_name": true,
+       "state": 2,
+       "device_info": {
+        "identifiers": [
+         [
+          "hago_test",
+          "dev-1"
+         ]
+        ],
+        "name": "Kitchen Hub",
+        "manufacturer": "Acme",
+        "suggested_area": "Kitchen"
+       }
+      },
+      {
+       "unique_id": "d",
+       "has_entity_name": false,
+       "name": "Plain",
+       "state": 3,
+       "device_info": {
+        "identifiers": [
+         [
+          "hago_test",
+          "dev-1"
+         ]
+        ],
+        "name": "Kitchen Hub",
+        "manufacturer": "Acme",
+        "suggested_area": "Kitchen"
+       }
+      },
+      {
+       "unique_id": "e",
+       "has_entity_name": true,
+       "name": "Hidden",
+       "state": 4,
+       "device_info": {
+        "identifiers": [
+         [
+          "hago_test",
+          "dev-1"
+         ]
+        ],
+        "name": "Kitchen Hub",
+        "manufacturer": "Acme",
+        "suggested_area": "Kitchen"
+       },
+       "entity_registry_visible_default": false,
+       "entity_category": "diagnostic"
+      },
+      {
+       "unique_id": "f",
+       "has_entity_name": true,
+       "name": "Off",
+       "state": 5,
+       "device_info": {
+        "identifiers": [
+         [
+          "hago_test",
+          "dev-1"
+         ]
+        ],
+        "name": "Kitchen Hub",
+        "manufacturer": "Acme",
+        "suggested_area": "Kitchen"
+       },
+       "entity_registry_enabled_default": false
+      }
+     ]
+    },
+    "events": [
+     {
+      "type": "area_registry_updated",
+      "data": {
+       "action": "create",
+       "area_id": "kitchen"
+      }
+     },
+     {
+      "type": "device_registry_updated",
+      "data": {
+       "action": "create",
+       "device_id": "device#1"
+      }
+     },
+     {
+      "type": "entity_registry_updated",
+      "data": {
+       "action": "create",
+       "entity_id": "sensor.kitchen_kitchen_hub_battery"
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.kitchen_kitchen_hub_battery",
+       "old_state": null,
+       "new_state": {
+        "state": "90",
+        "attributes": {
+         "friendly_name": "Kitchen Hub Battery"
+        }
+       }
+      }
+     },
+     {
+      "type": "entity_registry_updated",
+      "data": {
+       "action": "create",
+       "entity_id": "sensor.kitchen_kitchen_hub"
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.kitchen_kitchen_hub",
+       "old_state": null,
+       "new_state": {
+        "state": "1",
+        "attributes": {
+         "friendly_name": "Kitchen Hub"
+        }
+       }
+      }
+     },
+     {
+      "type": "entity_registry_updated",
+      "data": {
+       "action": "create",
+       "entity_id": "sensor.kitchen_kitchen_hub_2"
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.kitchen_kitchen_hub_2",
+       "old_state": null,
+       "new_state": {
+        "state": "2",
+        "attributes": {
+         "friendly_name": "Kitchen Hub"
+        }
+       }
+      }
+     },
+     {
+      "type": "entity_registry_updated",
+      "data": {
+       "action": "create",
+       "entity_id": "sensor.kitchen_kitchen_hub_plain"
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.kitchen_kitchen_hub_plain",
+       "old_state": null,
+       "new_state": {
+        "state": "3",
+        "attributes": {
+         "friendly_name": "Kitchen Hub Plain"
+        }
+       }
+      }
+     },
+     {
+      "type": "entity_registry_updated",
+      "data": {
+       "action": "create",
+       "entity_id": "sensor.kitchen_kitchen_hub_hidden"
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.kitchen_kitchen_hub_hidden",
+       "old_state": null,
+       "new_state": {
+        "state": "4",
+        "attributes": {
+         "friendly_name": "Kitchen Hub Hidden"
+        }
+       }
+      }
+     },
+     {
+      "type": "entity_registry_updated",
+      "data": {
+       "action": "create",
+       "entity_id": "sensor.kitchen_kitchen_hub_off"
+      }
+     }
+    ],
+    "states": {
+     "sensor.kitchen_kitchen_hub": {
+      "state": "1",
+      "attributes": {
+       "friendly_name": "Kitchen Hub"
+      }
+     },
+     "sensor.kitchen_kitchen_hub_2": {
+      "state": "2",
+      "attributes": {
+       "friendly_name": "Kitchen Hub"
+      }
+     },
+     "sensor.kitchen_kitchen_hub_battery": {
+      "state": "90",
+      "attributes": {
+       "friendly_name": "Kitchen Hub Battery"
+      }
+     },
+     "sensor.kitchen_kitchen_hub_hidden": {
+      "state": "4",
+      "attributes": {
+       "friendly_name": "Kitchen Hub Hidden"
+      }
+     },
+     "sensor.kitchen_kitchen_hub_plain": {
+      "state": "3",
+      "attributes": {
+       "friendly_name": "Kitchen Hub Plain"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "device_update",
+     "entity": 0,
+     "changes": {
+      "name_by_user": "Hub"
+     }
+    },
+    "events": [
+     {
+      "type": "device_registry_updated",
+      "data": {
+       "action": "update",
+       "device_id": "device#1",
+       "changes": {
+        "name_by_user": null
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.kitchen_kitchen_hub_battery",
+       "old_state": {
+        "state": "90",
+        "attributes": {
+         "friendly_name": "Kitchen Hub Battery"
+        }
+       },
+       "new_state": {
+        "state": "90",
+        "attributes": {
+         "friendly_name": "Hub Battery"
+        }
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.kitchen_kitchen_hub",
+       "old_state": {
+        "state": "1",
+        "attributes": {
+         "friendly_name": "Kitchen Hub"
+        }
+       },
+       "new_state": {
+        "state": "1",
+        "attributes": {
+         "friendly_name": "Hub"
+        }
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.kitchen_kitchen_hub_2",
+       "old_state": {
+        "state": "2",
+        "attributes": {
+         "friendly_name": "Kitchen Hub"
+        }
+       },
+       "new_state": {
+        "state": "2",
+        "attributes": {
+         "friendly_name": "Hub"
+        }
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.kitchen_kitchen_hub_plain",
+       "old_state": {
+        "state": "3",
+        "attributes": {
+         "friendly_name": "Kitchen Hub Plain"
+        }
+       },
+       "new_state": {
+        "state": "3",
+        "attributes": {
+         "friendly_name": "Hub Plain"
+        }
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.kitchen_kitchen_hub_hidden",
+       "old_state": {
+        "state": "4",
+        "attributes": {
+         "friendly_name": "Kitchen Hub Hidden"
+        }
+       },
+       "new_state": {
+        "state": "4",
+        "attributes": {
+         "friendly_name": "Hub Hidden"
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "sensor.kitchen_kitchen_hub": {
+      "state": "1",
+      "attributes": {
+       "friendly_name": "Hub"
+      }
+     },
+     "sensor.kitchen_kitchen_hub_2": {
+      "state": "2",
+      "attributes": {
+       "friendly_name": "Hub"
+      }
+     },
+     "sensor.kitchen_kitchen_hub_battery": {
+      "state": "90",
+      "attributes": {
+       "friendly_name": "Hub Battery"
+      }
+     },
+     "sensor.kitchen_kitchen_hub_hidden": {
+      "state": "4",
+      "attributes": {
+       "friendly_name": "Hub Hidden"
+      }
+     },
+     "sensor.kitchen_kitchen_hub_plain": {
+      "state": "3",
+      "attributes": {
+       "friendly_name": "Hub Plain"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "registry_update",
+     "entity": 0,
+     "changes": {
+      "name": "Charge"
+     }
+    },
+    "events": [
+     {
+      "type": "entity_registry_updated",
+      "data": {
+       "action": "update",
+       "entity_id": "sensor.kitchen_kitchen_hub_battery",
+       "changes": {
+        "name": null
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.kitchen_kitchen_hub_battery",
+       "old_state": {
+        "state": "90",
+        "attributes": {
+         "friendly_name": "Hub Battery"
+        }
+       },
+       "new_state": {
+        "state": "90",
+        "attributes": {
+         "friendly_name": "Hub Charge"
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "sensor.kitchen_kitchen_hub": {
+      "state": "1",
+      "attributes": {
+       "friendly_name": "Hub"
+      }
+     },
+     "sensor.kitchen_kitchen_hub_2": {
+      "state": "2",
+      "attributes": {
+       "friendly_name": "Hub"
+      }
+     },
+     "sensor.kitchen_kitchen_hub_battery": {
+      "state": "90",
+      "attributes": {
+       "friendly_name": "Hub Charge"
+      }
+     },
+     "sensor.kitchen_kitchen_hub_hidden": {
+      "state": "4",
+      "attributes": {
+       "friendly_name": "Hub Hidden"
+      }
+     },
+     "sensor.kitchen_kitchen_hub_plain": {
+      "state": "3",
+      "attributes": {
+       "friendly_name": "Hub Plain"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "no_config_entry_device": {
+  "scenario": {
+   "platforms": [
+    {
+     "domain": "sensor"
+    }
+   ],
+   "steps": [
+    {
+     "op": "add",
+     "entities": [
+      {
+       "unique_id": "x",
+       "has_entity_name": true,
+       "name": "N",
+       "state": 1,
+       "device_info": {
+        "identifiers": [
+         [
+          "hago_test",
+          "dev-1"
+         ]
+        ],
+        "name": "Kitchen Hub",
+        "manufacturer": "Acme",
+        "suggested_area": "Kitchen"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "records": [
+   {
+    "step": {
+     "op": "add",
+     "entities": [
+      {
+       "unique_id": "x",
+       "has_entity_name": true,
+       "name": "N",
+       "state": 1,
+       "device_info": {
+        "identifiers": [
+         [
+          "hago_test",
+          "dev-1"
+         ]
+        ],
+        "name": "Kitchen Hub",
+        "manufacturer": "Acme",
+        "suggested_area": "Kitchen"
+       }
+      }
+     ]
+    },
+    "events": [
+     {
+      "type": "entity_registry_updated",
+      "data": {
+       "action": "create",
+       "entity_id": "sensor.n"
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.n",
+       "old_state": null,
+       "new_state": {
+        "state": "1",
+        "attributes": {
+         "friendly_name": "N"
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "sensor.n": {
+      "state": "1",
+      "attributes": {
+       "friendly_name": "N"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "toggle": {
+  "scenario": {
+   "platforms": [
+    {
+     "domain": "switch"
+    }
+   ],
+   "steps": [
+    {
+     "op": "add",
+     "entities": [
+      {
+       "toggle": true,
+       "name": "Plug",
+       "is_on": true
+      },
+      {
+       "toggle": true,
+       "name": "Plug2"
+      }
+     ]
+    },
+    {
+     "op": "set",
+     "entity": 1,
+     "attrs": {
+      "is_on": false
+     }
+    },
+    {
+     "op": "remove",
+     "entity": 0
+    }
+   ]
+  },
+  "records": [
+   {
+    "step": {
+     "op": "add",
+     "entities": [
+      {
+       "toggle": true,
+       "name": "Plug",
+       "is_on": true
+      },
+      {
+       "toggle": true,
+       "name": "Plug2"
+      }
+     ]
+    },
+    "events": [
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "switch.plug",
+       "old_state": null,
+       "new_state": {
+        "state": "on",
+        "attributes": {
+         "friendly_name": "Plug"
+        }
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "switch.plug2",
+       "old_state": null,
+       "new_state": {
+        "state": "unknown",
+        "attributes": {
+         "friendly_name": "Plug2"
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "switch.plug": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Plug"
+      }
+     },
+     "switch.plug2": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Plug2"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "set",
+     "entity": 1,
+     "attrs": {
+      "is_on": false
+     }
+    },
+    "events": [
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "switch.plug2",
+       "old_state": {
+        "state": "unknown",
+        "attributes": {
+         "friendly_name": "Plug2"
+        }
+       },
+       "new_state": {
+        "state": "off",
+        "attributes": {
+         "friendly_name": "Plug2"
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "switch.plug": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Plug"
+      }
+     },
+     "switch.plug2": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Plug2"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "remove",
+     "entity": 0
+    },
+    "events": [
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "switch.plug",
+       "old_state": {
+        "state": "on",
+        "attributes": {
+         "friendly_name": "Plug"
+        }
+       },
+       "new_state": null
+      }
+     }
+    ],
+    "states": {
+     "switch.plug2": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Plug2"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "namespace": {
+  "scenario": {
+   "platforms": [
+    {
+     "domain": "light",
+     "entity_namespace": "ns"
+    }
+   ],
+   "steps": [
+    {
+     "op": "add",
+     "entities": [
+      {
+       "name": "Lamp",
+       "state": "on"
+      },
+      {
+       "unique_id": "u9",
+       "state": "on"
+      },
+      {
+       "unique_id": "u8",
+       "name": "Named",
+       "state": "on"
+      }
+     ]
+    }
+   ]
+  },
+  "records": [
+   {
+    "step": {
+     "op": "add",
+     "entities": [
+      {
+       "name": "Lamp",
+       "state": "on"
+      },
+      {
+       "unique_id": "u9",
+       "state": "on"
+      },
+      {
+       "unique_id": "u8",
+       "name": "Named",
+       "state": "on"
+      }
+     ]
+    },
+    "events": [
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "light.ns_lamp",
+       "old_state": null,
+       "new_state": {
+        "state": "on",
+        "attributes": {
+         "friendly_name": "Lamp"
+        }
+       }
+      }
+     },
+     {
+      "type": "entity_registry_updated",
+      "data": {
+       "action": "create",
+       "entity_id": "light.ns_hago_test_u9"
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "light.ns_hago_test_u9",
+       "old_state": null,
+       "new_state": {
+        "state": "on",
+        "attributes": {}
+       }
+      }
+     },
+     {
+      "type": "entity_registry_updated",
+      "data": {
+       "action": "create",
+       "entity_id": "light.ns_named"
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "light.ns_named",
+       "old_state": null,
+       "new_state": {
+        "state": "on",
+        "attributes": {
+         "friendly_name": "Named"
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "light.ns_hago_test_u9": {
+      "state": "on",
+      "attributes": {}
+     },
+     "light.ns_lamp": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Lamp"
+      }
+     },
+     "light.ns_named": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Named"
+      }
+     }
+    }
+   }
+  ]
+ },
+ "remove_with_registry": {
+  "scenario": {
+   "platforms": [
+    {
+     "domain": "sensor"
+    }
+   ],
+   "steps": [
+    {
+     "op": "add",
+     "entities": [
+      {
+       "unique_id": "r1",
+       "name": "Keep",
+       "state": 1,
+       "unit_of_measurement": "W"
+      },
+      {
+       "name": "Gone",
+       "state": 2
+      }
+     ]
+    },
+    {
+     "op": "remove",
+     "entity": 0
+    },
+    {
+     "op": "remove",
+     "entity": 1
+    },
+    {
+     "op": "add_again",
+     "entity": 0,
+     "attrs": {
+      "state": 5
+     }
+    }
+   ]
+  },
+  "records": [
+   {
+    "step": {
+     "op": "add",
+     "entities": [
+      {
+       "unique_id": "r1",
+       "name": "Keep",
+       "state": 1,
+       "unit_of_measurement": "W"
+      },
+      {
+       "name": "Gone",
+       "state": 2
+      }
+     ]
+    },
+    "events": [
+     {
+      "type": "entity_registry_updated",
+      "data": {
+       "action": "create",
+       "entity_id": "sensor.keep"
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.keep",
+       "old_state": null,
+       "new_state": {
+        "state": "1",
+        "attributes": {
+         "unit_of_measurement": "W",
+         "friendly_name": "Keep"
+        }
+       }
+      }
+     },
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.gone",
+       "old_state": null,
+       "new_state": {
+        "state": "2",
+        "attributes": {
+         "friendly_name": "Gone"
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "sensor.gone": {
+      "state": "2",
+      "attributes": {
+       "friendly_name": "Gone"
+      }
+     },
+     "sensor.keep": {
+      "state": "1",
+      "attributes": {
+       "unit_of_measurement": "W",
+       "friendly_name": "Keep"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "remove",
+     "entity": 0
+    },
+    "events": [
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.keep",
+       "old_state": {
+        "state": "1",
+        "attributes": {
+         "unit_of_measurement": "W",
+         "friendly_name": "Keep"
+        }
+       },
+       "new_state": {
+        "state": "unavailable",
+        "attributes": {
+         "restored": true,
+         "friendly_name": "Keep",
+         "supported_features": 0,
+         "unit_of_measurement": "W"
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "sensor.gone": {
+      "state": "2",
+      "attributes": {
+       "friendly_name": "Gone"
+      }
+     },
+     "sensor.keep": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "Keep",
+       "supported_features": 0,
+       "unit_of_measurement": "W"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "remove",
+     "entity": 1
+    },
+    "events": [
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.gone",
+       "old_state": {
+        "state": "2",
+        "attributes": {
+         "friendly_name": "Gone"
+        }
+       },
+       "new_state": null
+      }
+     }
+    ],
+    "states": {
+     "sensor.keep": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "Keep",
+       "supported_features": 0,
+       "unit_of_measurement": "W"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "op": "add_again",
+     "entity": 0,
+     "attrs": {
+      "state": 5
+     }
+    },
+    "events": [
+     {
+      "type": "state_changed",
+      "data": {
+       "entity_id": "sensor.keep",
+       "old_state": {
+        "state": "unavailable",
+        "attributes": {
+         "restored": true,
+         "friendly_name": "Keep",
+         "supported_features": 0,
+         "unit_of_measurement": "W"
+        }
+       },
+       "new_state": {
+        "state": "5",
+        "attributes": {
+         "unit_of_measurement": "W",
+         "friendly_name": "Keep"
+        }
+       }
+      }
+     }
+    ],
+    "states": {
+     "sensor.keep": {
+      "state": "5",
+      "attributes": {
+       "unit_of_measurement": "W",
+       "friendly_name": "Keep"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

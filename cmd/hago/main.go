@@ -14,6 +14,13 @@ var (
 	BuildDate = "unknown"
 )
 
+const usage = `usage: hago <command>
+
+commands:
+  version         print version information
+  demo <dir>      run a demo instance on config dir <dir> and stop
+  check <dir>     check that hago reads and rewrites <dir>/.storage unchanged`
+
 func main() {
 	os.Exit(run(os.Args[1:]))
 }
@@ -27,8 +34,22 @@ func run(args []string) int {
 	case "version":
 		fmt.Printf("hago %s (built %s), compatible with Home Assistant %s\n", Version, BuildDate, compat.HAVersion)
 		return 0
+	case "demo", "check":
+		if len(args) != 2 {
+			fmt.Fprintln(os.Stderr, usage)
+			return 2
+		}
+		f := runDemo
+		if cmd == "check" {
+			f = runCheck
+		}
+		if err := f(args[1]); err != nil {
+			fmt.Fprintln(os.Stderr, "hago:", err)
+			return 1
+		}
+		return 0
 	default:
-		fmt.Fprintln(os.Stderr, "usage: hago <command>\n\ncommands:\n  version   print version information")
+		fmt.Fprintln(os.Stderr, usage)
 		if cmd == "help" {
 			return 0
 		}

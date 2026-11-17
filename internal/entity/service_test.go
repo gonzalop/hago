@@ -1,0 +1,167 @@
+package entity
+
+import (
+	"context"
+	"errors"
+	"slices"
+	"sync"
+	"testing"
+
+	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/schema"
+)
+
+type lamp struct {
+	Toggle
+	mu    sync.Mutex
+	calls []string
+}
+
+func (l *lamp) record(s string) {
+	l.mu.Lock()
+	l.calls = append(l.calls, s)
+	l.mu.Unlock()
+}
+
+func newLamp(name string, features int64) *lamp {
+	l := &lamp{}
+	l.Attr.Name = Str(name)
+	l.Attr.ShouldPoll = Set(false)
+	l.Attr.SupportedFeatures = &features
+	return l
+}
+
+func call(t *testing.T, h *core.Hass, domain, service string, data *pyval.Dict, ret bool) (*pyval.Dict, error) {
+	t.Helper()
+	return h.Services.Call(context.Background(), domain, service, data, core.CallOptions{Blocking: true, ReturnResponse: ret})
+}
+
+func TestEntityServiceCall(t *testing.T) {
+	e := newEnv(t, nil)
+	c := e.m.NewComponent("light", 0)
+	a, b, off := newLamp("A", 1), newLamp("B", 3), newLamp("Off", 3)
+	off.Attr.Available = Set(false)
+	if err := c.AddEntities(context.Background(), []Entity{a, b, off}, false); err != nil {
+		t.Fatal(err)
+	}
+	c.RegisterEntityService("flash", Service{
+		Fields:           []schema.Field{schema.F(schema.Optional("times"), schema.Int)},
+		RequiredFeatures: []int64{2},
+		SupportsResponse: core.ResponseOptional,
+		Func: func(_ context.Context, ent Entity, call *core.ServiceCall) (any, error) {
+			l := ent.(*lamp)
+			l.record(dumps(t, call.Data))
+			return pyval.DictOf("ok", true), nil
+		},
+	})
+
+	// Indirectly unsupported entities are skipped; explicitly referenced
+	// ones raise service_not_supported.
+	resp, err := call(t, e.hass, "light", "flash", pyval.DictOf("entity_id", MatchAll, "times", int64(2)), true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := dumps(t, resp); got != `{"light.b":{"ok":true}}` {
+		t.Fatalf("response %s", got)
+	}
+	if b.calls[0] != `{"times":2}` || len(a.calls) != 0 || len(off.calls) != 0 {
+		t.Fatalf("calls a=%v b=%v off=%v", a.calls, b.calls, off.calls)
+	}
+	_, err = call(t, e.hass, "light", "flash", pyval.DictOf("entity_id", "light.a"), false)
+	var sve *core.ServiceValidationError
+	if !errors.As(err, &sve) || err.Error() != "Entity light.a does not support action light.flash." {
+		t.Fatalf("explicit unsupported: %v", err)
+	}
+	// Unavailable and unknown entities match nothing; asking for a response
+	// is then an error.
+	_, err = call(t, e.hass, "light", "flash", pyval.DictOf("entity_id", "light.off, light.nope"), true)
+	if err == nil || err.Error() != "Service call requested response data but did not match any entities" {
+		t.Fatalf("no match with response: %v", err)
+	}
+	if _, err := call(t, e.hass, "light", "flash", pyval.DictOf("entity_id", "light.off"), false); err != nil {
+		t.Fatalf("no match without response: %v", err)
+	}
+	// Schema errors come from the entity service schema.
+	if _, err := call(t, e.hass, "light", "flash", pyval.DictOf("times", int64(1)), false); err == nil {
+		t.Fatal("missing target accepted")
+	}
+}
+
+type pollLamp struct {
+	lamp
+	updates int
+}
+
+func (p *pollLamp) Update(context.Context) error {
+	p.updates++
+	return nil
+}
+
+func TestEntityServicePollsAfterCall(t *testing.T) {
+	e := newEnv(t, nil)
+	c := e.m.NewComponent("light", 0)
+	p := &pollLamp{}
+	p.Attr.Name = Str("P")
+	if err := c.AddEntities(context.Background(), []Entity{p}, false); err != nil {
+		t.Fatal(err)
+	}
+	ctx := core.NewContext("", "")
+	c.RegisterEntityService("turn_on", Service{
+		Func: func(_ context.Context, ent Entity, _ *core.ServiceCall) (any, error) {
+			Apply(ent, func() { ent.(*pollLamp).AttrIsOn = new(true) })
+			return nil, nil
+		},
+	})
+	if _, err := e.hass.Services.Call(context.Background(), "light", "turn_on", pyval.DictOf("entity_id", "light.p"), core.CallOptions{Blocking: true, Context: ctx}); err != nil {
+		t.Fatal(err)
+	}
+	if p.updates != 1 {
+		t.Fatalf("updates after call = %d", p.updates)
+	}
+	s := e.hass.States.Get("light.p")
+	if s.State != StateOn || s.Context == nil || s.Context.ID != ctx.ID {
+		t.Fatalf("state %s context %v", s.State, s.Context)
+	}
+}
+
+func TestPlatformEntityServiceAndBatched(t *testing.T) {
+	e := newEnv(t, nil)
+	c := e.m.NewComponent("light", 0)
+	p := c.YAMLPlatform("hue", 0, nil, nil)
+	other := c.YAMLPlatform("lifx", 0, nil, nil)
+	h1, h2, l1 := newLamp("H1", 0), newLamp("H2", 0), newLamp("L1", 0)
+	_ = p.AddEntities(context.Background(), []Entity{h1, h2}, false, nil)
+	_ = other.AddEntities(context.Background(), []Entity{l1}, false, nil)
+	var got []string
+	p.RegisterEntityService("blink", Service{
+		Batched: func(_ context.Context, es []Entity, _ *core.ServiceCall) (*pyval.Dict, error) {
+			for _, en := range es {
+				got = append(got, en.EntityBase().EntityID())
+			}
+			return nil, nil
+		},
+	})
+	if _, err := call(t, e.hass, "hue", "blink", pyval.DictOf("entity_id", MatchAll), false); err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Equal(got, []string{"light.h1", "light.h2"}) {
+		t.Fatalf("batched entities %v", got)
+	}
+}
+
+func TestExtractFromService(t *testing.T) {
+	e := newEnv(t, nil)
+	c := e.m.NewComponent("light", 0)
+	a, b := newLamp("A", 0), newLamp("B", 0)
+	_ = c.AddEntities(context.Background(), []Entity{a, b}, false)
+	call := &core.ServiceCall{Data: pyval.DictOf("entity_id", pyval.NewList("light.b", "light.zzz"))}
+	got := c.ExtractFromService(call, true)
+	if len(got) != 1 || got[0] != Entity(b) {
+		t.Fatalf("extracted %v", got)
+	}
+	all := c.ExtractFromService(&core.ServiceCall{Data: pyval.DictOf("entity_id", MatchAll, "exclude", pyval.DictOf("entity_id", pyval.NewList("light.a")))}, true)
+	if len(all) != 1 || all[0] != Entity(b) {
+		t.Fatalf("all minus excluded %v", all)
+	}
+}

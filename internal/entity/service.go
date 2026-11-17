@@ -1,0 +1,263 @@
+package entity
+
+import (
+	"context"
+	"maps"
+	"slices"
+	"sync"
+
+	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/schema"
+)
+
+// ServiceFunc handles an entity service for one entity. The call's data
+// has the target fields removed (remove_entity_service_fields). The
+// response is the entity's part of the response data (nil for none).
+type ServiceFunc func(ctx context.Context, e Entity, call *core.ServiceCall) (any, error)
+
+// BatchedServiceFunc handles an entity service once for all targeted
+// entities.
+type BatchedServiceFunc func(ctx context.Context, entities []Entity, call *core.ServiceCall) (*pyval.Dict, error)
+
+// Service describes an entity service (async_register_entity_service).
+type Service struct {
+	// Fields are the service's own fields; Extra is the policy for
+	// unknown keys. Target fields are always accepted.
+	Fields []schema.Field
+	Extra  schema.Extra
+	// RequiredFeatures: an entity qualifies when its supported_features
+	// contain all bits of at least one element.
+	RequiredFeatures []int64
+	// DeviceClasses, when non-nil, restricts the service to these device
+	// classes (a nil element matches no device class).
+	DeviceClasses    []*string
+	SupportsResponse core.SupportsResponse
+	Func             ServiceFunc
+	Batched          BatchedServiceFunc
+}
+
+// entityServiceFieldKeys is cv.ENTITY_SERVICE_FIELDS' keys.
+var entityServiceFieldKeys = []string{KeyEntityID, KeyDeviceID, KeyAreaID, KeyFloorID, KeyLabelID, KeyExclude}
+
+func removeEntityServiceFields(d *pyval.Dict) *pyval.Dict {
+	out := pyval.NewDict()
+	for i := range d.Len() {
+		k, v := d.At(i)
+		if ks, _ := k.(string); slices.Contains(entityServiceFieldKeys, ks) {
+			continue
+		}
+		_ = out.Set(k, v)
+	}
+	return out
+}
+
+func (m *Manager) registerEntityService(domain, name string, entities func() []Entity, s Service) {
+	if s.SupportsResponse == "" {
+		s.SupportsResponse = core.ResponseNone
+	}
+	m.hass.Services.Register(domain, name, &core.Service{
+		Schema:           ServiceSchema(s.Fields, s.Extra),
+		SupportsResponse: s.SupportsResponse,
+		Handler: func(ctx context.Context, call *core.ServiceCall) (*pyval.Dict, error) {
+			return m.entityServiceCall(ctx, entities, s, call)
+		},
+	})
+}
+
+// RegisterEntityService registers a service on the component's domain
+// that runs on the targeted entities of the domain.
+func (c *Component) RegisterEntityService(name string, s Service) {
+	c.m.registerEntityService(c.domain, name, c.Entities, s)
+}
+
+// RegisterEntityService registers a service on the platform's integration
+// domain for its entities in this entity domain (shared by all platforms
+// of the integration; registered once).
+func (p *Platform) RegisterEntityService(name string, s Service) {
+	if p.hass.Services.Has(p.data.PlatformName, name) {
+		return
+	}
+	k := [2]string{p.data.Domain, p.data.PlatformName}
+	m := p.m
+	m.registerEntityService(p.data.PlatformName, name, func() []Entity {
+		m.mu.Lock()
+		defer m.mu.Unlock()
+		out := make([]Entity, 0, len(m.domainPlatforms[k]))
+		for _, e := range m.domainPlatforms[k] {
+			out = append(out, e)
+		}
+		return out
+	}, s)
+}
+
+// resolveEntities is _resolve_entity_service_call_entities (without user
+// permissions, which arrive with auth).
+func (m *Manager) resolveEntities(entities func() []Entity, s Service, call *core.ServiceCall) ([]Entity, error) {
+	data := call.Data
+	if data == nil {
+		data = pyval.NewDict()
+	}
+	v, _ := data.GetStr(KeyEntityID)
+	targetAll := v == MatchAll
+	candidates := entities()
+	sortByAdd(candidates)
+
+	var ref *SelectedEntities
+	if !targetAll {
+		ref = m.ExtractReferenced(NewTargetSelection(data), true, true)
+		all := ref.All()
+		candidates = slices.DeleteFunc(candidates, func(e Entity) bool {
+			_, ok := all[e.EntityBase().EntityID()]
+			return !ok
+		})
+	}
+	candidates = slices.DeleteFunc(candidates, func(e Entity) bool { return !available(e) })
+	if targetAll {
+		if excluded := m.ExtractExcluded(NewTargetSelection(data), true); len(excluded) > 0 {
+			candidates = slices.DeleteFunc(candidates, func(e Entity) bool {
+				_, ex := excluded[e.EntityBase().EntityID()]
+				return ex
+			})
+		}
+	} else {
+		missing := maps.Clone(ref.Referenced)
+		for _, e := range candidates {
+			delete(missing, e.EntityBase().EntityID())
+		}
+		ref.LogMissing(missing, m.log)
+	}
+
+	var out []Entity
+	for _, e := range candidates {
+		id := e.EntityBase().EntityID()
+		explicit := false
+		if ref != nil {
+			_, explicit = ref.Referenced[id]
+		}
+		b := e.EntityBase()
+		b.attrMu.Lock()
+		dc, sf := e.DeviceClass(), e.SupportedFeatures()
+		b.attrMu.Unlock()
+		if s.DeviceClasses != nil && !slices.ContainsFunc(s.DeviceClasses, func(c *string) bool { return ptrEq(c, dc) }) {
+			if explicit {
+				return nil, notSupported(call, id)
+			}
+			continue
+		}
+		if s.RequiredFeatures != nil && (sf == nil || !slices.ContainsFunc(s.RequiredFeatures, func(f int64) bool { return *sf&f == f })) {
+			if explicit {
+				return nil, notSupported(call, id)
+			}
+			continue
+		}
+		out = append(out, e)
+	}
+	if len(out) == 0 {
+		if call.ReturnResponse {
+			return nil, &core.HomeAssistantError{Msg: "Service call requested response data but did not match any entities"}
+		}
+		return nil, nil
+	}
+	return out, nil
+}
+
+func notSupported(call *core.ServiceCall, entityID string) error {
+	return &core.ServiceValidationError{
+		TranslationDomain: "homeassistant",
+		TranslationKey:    "service_not_supported",
+		Placeholders:      map[string]string{"domain": call.Domain, "service": call.Service, "entity_id": entityID},
+	}
+}
+
+// entityServiceCall is entity_service_call / batched_entity_service_call.
+func (m *Manager) entityServiceCall(ctx context.Context, entities func() []Entity, s Service, call *core.ServiceCall) (*pyval.Dict, error) {
+	targets, err := m.resolveEntities(entities, s, call)
+	if err != nil || targets == nil {
+		return nil, err
+	}
+	stripped := *call
+	stripped.Data = removeEntityServiceFields(call.Data)
+	if s.Batched != nil {
+		resp, err := s.Batched(ctx, targets, &stripped)
+		if !call.ReturnResponse {
+			return nil, err
+		}
+		return resp, err
+	}
+	resp, err := handleEntityCalls(ctx, targets, s.Func, &stripped)
+	if err != nil || !call.ReturnResponse {
+		return nil, err
+	}
+	return resp, nil
+}
+
+// requestCall runs fn under the entity's parallel-updates limit
+// (async_request_call).
+func requestCall(ctx context.Context, e Entity, fn func() (any, error)) (any, error) {
+	b := e.EntityBase()
+	b.mu.Lock()
+	sem := b.sem
+	b.mu.Unlock()
+	if sem != nil {
+		select {
+		case sem <- struct{}{}:
+		case <-ctx.Done():
+			return nil, ctx.Err()
+		}
+		defer func() { <-sem }()
+	}
+	return fn()
+}
+
+// handleEntityCalls is _async_handle_entity_calls.
+func handleEntityCalls(ctx context.Context, targets []Entity, fn ServiceFunc, call *core.ServiceCall) (*pyval.Dict, error) {
+	run := func(e Entity) (any, error) {
+		e.EntityBase().SetContext(call.Context)
+		return requestCall(ctx, e, func() (any, error) { return fn(ctx, e, call) })
+	}
+	results := make([]any, len(targets))
+	errs := make([]error, len(targets))
+	if len(targets) == 1 {
+		results[0], errs[0] = run(targets[0])
+	} else {
+		var wg sync.WaitGroup
+		for i, e := range targets {
+			wg.Go(func() { results[i], errs[i] = run(e) })
+		}
+		wg.Wait()
+	}
+	resp := pyval.NewDict()
+	for i, e := range targets {
+		if errs[i] != nil {
+			return nil, errs[i]
+		}
+		_ = resp.Set(e.EntityBase().EntityID(), results[i])
+	}
+	var polled []Entity
+	for _, e := range targets {
+		if shouldPoll(e) {
+			polled = append(polled, e)
+		}
+	}
+	var wg sync.WaitGroup
+	for _, e := range polled {
+		wg.Go(func() {
+			e.EntityBase().SetContext(call.Context)
+			UpdateState(ctx, e)
+		})
+	}
+	wg.Wait()
+	return resp, nil
+}
+
+// ExtractFromService returns the component's available entities targeted
+// by a service call (async_extract_from_service).
+func (c *Component) ExtractFromService(call *core.ServiceCall, expandGroup bool) []Entity {
+	return c.m.ExtractEntities(c.Entities(), call.Data, expandGroup)
+}
+
+// ExtractFromService is Component.ExtractFromService for one platform.
+func (p *Platform) ExtractFromService(call *core.ServiceCall, expandGroup bool) []Entity {
+	return p.m.ExtractEntities(p.Entities(), call.Data, expandGroup)
+}

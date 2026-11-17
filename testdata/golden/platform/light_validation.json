@@ -1,0 +1,255 @@
+[
+ {
+  "attrs": {
+   "supported_color_modes": null
+  },
+  "error": "HomeAssistantError: light.test (<class 'platform_light.Light'>) does not set supported color modes"
+ },
+ {
+  "attrs": {
+   "supported_color_modes": []
+  },
+  "error": "HomeAssistantError: light.test (<class 'platform_light.Light'>) sets invalid supported color modes set()"
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "unknown"
+   ]
+  },
+  "error": "HomeAssistantError: light.test (<class 'platform_light.Light'>) sets invalid supported color modes {<ColorMode.UNKNOWN: 'unknown'>}"
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "brightness",
+    "hs"
+   ]
+  },
+  "error": "HomeAssistantError: light.test (<class 'platform_light.Light'>) sets invalid supported color modes {<ColorMode.HS: 'hs'>, <ColorMode.BRIGHTNESS: 'brightness'>}"
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "onoff",
+    "hs"
+   ]
+  },
+  "error": "HomeAssistantError: light.test (<class 'platform_light.Light'>) sets invalid supported color modes {<ColorMode.HS: 'hs'>, <ColorMode.ONOFF: 'onoff'>}"
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "onoff",
+    "brightness"
+   ]
+  },
+  "error": "HomeAssistantError: light.test (<class 'platform_light.Light'>) sets invalid supported color modes {<ColorMode.BRIGHTNESS: 'brightness'>, <ColorMode.ONOFF: 'onoff'>}"
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "white"
+   ]
+  },
+  "error": "HomeAssistantError: light.test (<class 'platform_light.Light'>) sets invalid supported color modes {<ColorMode.WHITE: 'white'>}"
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "white",
+    "color_temp"
+   ]
+  },
+  "error": "HomeAssistantError: light.test (<class 'platform_light.Light'>) sets invalid supported color modes {<ColorMode.WHITE: 'white'>, <ColorMode.COLOR_TEMP: 'color_temp'>}"
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "white",
+    "rgbww"
+   ]
+  },
+  "error": null
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "bogus"
+   ],
+   "is_on": true,
+   "color_mode": "bogus"
+  },
+  "error": null
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "hs",
+    "bogus"
+   ],
+   "is_on": true,
+   "color_mode": "bogus"
+  },
+  "error": null
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "hs"
+   ],
+   "is_on": true,
+   "color_mode": null
+  },
+  "error": "HomeAssistantError: light.test (<class 'platform_light.Light'>) does not report a color mode"
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "hs"
+   ],
+   "is_on": false,
+   "color_mode": null
+  },
+  "error": null
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "hs"
+   ],
+   "is_on": null,
+   "color_mode": "rgb"
+  },
+  "error": null
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "hs"
+   ],
+   "is_on": true,
+   "color_mode": "rgb"
+  },
+  "error": "HomeAssistantError: light.test (<class 'platform_light.Light'>) set to unsupported color mode rgb, expected one of {<ColorMode.HS: 'hs'>}"
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "hs",
+    "color_temp"
+   ],
+   "is_on": true,
+   "color_mode": "brightness"
+  },
+  "error": "HomeAssistantError: light.test (<class 'platform_light.Light'>) set to unsupported color mode brightness, expected one of {<ColorMode.HS: 'hs'>, <ColorMode.COLOR_TEMP: 'color_temp'>}"
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "hs"
+   ],
+   "is_on": true,
+   "color_mode": "unknown"
+  },
+  "error": null
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "onoff"
+   ],
+   "is_on": true,
+   "color_mode": "brightness",
+   "supported_features": 4,
+   "effect": "fx"
+  },
+  "error": "HomeAssistantError: light.test (<class 'platform_light.Light'>) set to unsupported color mode brightness when rendering an effect, expected one of {<ColorMode.ONOFF: 'onoff'>}"
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "onoff"
+   ],
+   "is_on": true,
+   "color_mode": "onoff",
+   "supported_features": 4,
+   "effect": "fx"
+  },
+  "error": null
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "hs"
+   ],
+   "is_on": true,
+   "color_mode": "rgb",
+   "supported_features": 4,
+   "effect": "fx"
+  },
+  "error": "HomeAssistantError: light.test (<class 'platform_light.Light'>) set to unsupported color mode rgb when rendering an effect, expected one of {<ColorMode.HS: 'hs'>, <ColorMode.BRIGHTNESS: 'brightness'>, <ColorMode.ONOFF: 'onoff'>}"
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "hs"
+   ],
+   "is_on": true,
+   "color_mode": "brightness",
+   "supported_features": 4,
+   "effect": "fx"
+  },
+  "error": null
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "hs"
+   ],
+   "is_on": true,
+   "color_mode": "brightness",
+   "supported_features": 4,
+   "effect": "off"
+  },
+  "error": "HomeAssistantError: light.test (<class 'platform_light.Light'>) set to unsupported color mode brightness, expected one of {<ColorMode.HS: 'hs'>}"
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "hs"
+   ],
+   "is_on": true,
+   "color_mode": "brightness",
+   "supported_features": 0,
+   "effect": "fx"
+  },
+  "error": "HomeAssistantError: light.test (<class 'platform_light.Light'>) set to unsupported color mode brightness, expected one of {<ColorMode.HS: 'hs'>}"
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "rgbw",
+    "rgbww",
+    "xy"
+   ],
+   "is_on": true,
+   "color_mode": "white",
+   "supported_features": 4,
+   "effect": "fx"
+  },
+  "error": "HomeAssistantError: light.test (<class 'platform_light.Light'>) set to unsupported color mode white when rendering an effect, expected one of {<ColorMode.XY: 'xy'>, <ColorMode.BRIGHTNESS: 'brightness'>, <ColorMode.RGBWW: 'rgbww'>, <ColorMode.RGBW: 'rgbw'>, <ColorMode.ONOFF: 'onoff'>}"
+ },
+ {
+  "attrs": {
+   "supported_color_modes": [
+    "brightness"
+   ],
+   "is_on": true,
+   "color_mode": "onoff",
+   "supported_features": 4,
+   "effect": "fx"
+  },
+  "error": null
+ }
+]

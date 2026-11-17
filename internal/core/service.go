@@ -1,0 +1,263 @@
+package core
+
+import (
+	"context"
+	"errors"
+	"log/slog"
+	"sort"
+	"strings"
+	"sync"
+
+	"github.com/gonzalop/hago/internal/metadata"
+	"github.com/gonzalop/hago/internal/pyval"
+)
+
+// SupportsResponse says whether a service returns response data.
+type SupportsResponse string
+
+// SupportsResponse values.
+const (
+	ResponseNone     SupportsResponse = "none"
+	ResponseOptional SupportsResponse = "optional"
+	ResponseOnly     SupportsResponse = "only"
+)
+
+// ServiceCall is one invocation of a service.
+type ServiceCall struct {
+	Domain         string
+	Service        string
+	Data           *pyval.Dict // validated data; read-only
+	Context        *Context
+	ReturnResponse bool
+}
+
+// ServiceHandler runs a service. The response is only used when the caller
+// asked for one.
+type ServiceHandler func(ctx context.Context, call *ServiceCall) (*pyval.Dict, error)
+
+// ServiceSchema validates and coerces service data.
+type ServiceSchema func(data *pyval.Dict) (*pyval.Dict, error)
+
+// Service is a registered service.
+type Service struct {
+	Handler          ServiceHandler
+	Schema           ServiceSchema
+	SupportsResponse SupportsResponse
+}
+
+// ServiceRegistry holds the registered services.
+type ServiceRegistry struct {
+	bus *Bus
+	log *slog.Logger
+
+	mu       sync.RWMutex
+	services map[string]map[string]*Service
+}
+
+// NewServiceRegistry returns an empty registry firing on bus.
+func NewServiceRegistry(bus *Bus, log *slog.Logger) *ServiceRegistry {
+	if log == nil {
+		log = slog.Default()
+	}
+	return &ServiceRegistry{bus: bus, log: log, services: map[string]map[string]*Service{}}
+}
+
+// Register adds or replaces a service and fires service_registered.
+func (r *ServiceRegistry) Register(domain, service string, s *Service) {
+	domain, service = strings.ToLower(domain), strings.ToLower(service)
+	if s.SupportsResponse == "" {
+		s.SupportsResponse = ResponseNone
+	}
+	r.mu.Lock()
+	if r.services[domain] == nil {
+		r.services[domain] = map[string]*Service{}
+	}
+	r.services[domain][service] = s
+	r.mu.Unlock()
+	_ = r.bus.Fire(EventServiceRegistered, pyval.DictOf("domain", domain, "service", service), OriginLocal, nil)
+}
+
+// Remove removes a service and fires service_removed.
+func (r *ServiceRegistry) Remove(domain, service string) {
+	domain, service = strings.ToLower(domain), strings.ToLower(service)
+	r.mu.Lock()
+	if _, ok := r.services[domain][service]; !ok {
+		r.mu.Unlock()
+		r.log.Warn("Unable to remove unknown service", "domain", domain, "service", service)
+		return
+	}
+	delete(r.services[domain], service)
+	if len(r.services[domain]) == 0 {
+		delete(r.services, domain)
+	}
+	r.mu.Unlock()
+	_ = r.bus.Fire(EventServiceRemoved, pyval.DictOf("domain", domain, "service", service), OriginLocal, nil)
+}
+
+// Has reports whether a service exists.
+func (r *ServiceRegistry) Has(domain, service string) bool {
+	return r.lookup(domain, service) != nil
+}
+
+func (r *ServiceRegistry) lookup(domain, service string) *Service {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	if s := r.services[domain][service]; s != nil {
+		return s
+	}
+	return r.services[strings.ToLower(domain)][strings.ToLower(service)]
+}
+
+// SupportsResponseOf returns a service's response support, none if unknown.
+func (r *ServiceRegistry) SupportsResponseOf(domain, service string) SupportsResponse {
+	if s := r.lookup(domain, service); s != nil {
+		return s.SupportsResponse
+	}
+	return ResponseNone
+}
+
+// Domains returns the registered services per domain, sorted.
+func (r *ServiceRegistry) Domains() map[string][]string {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	out := make(map[string][]string, len(r.services))
+	for d, svcs := range r.services {
+		names := make([]string, 0, len(svcs))
+		for n := range svcs {
+			names = append(names, n)
+		}
+		sort.Strings(names)
+		out[d] = names
+	}
+	return out
+}
+
+// CallOptions are the optional arguments of Call.
+type CallOptions struct {
+	Blocking       bool
+	Context        *Context
+	Target         *pyval.Dict
+	ReturnResponse bool
+}
+
+// ServiceValidationError is a translatable validation error (HA's
+// ServiceValidationError with a translation key).
+type ServiceValidationError struct {
+	TranslationDomain string
+	TranslationKey    string
+	Placeholders      map[string]string
+}
+
+func (e *ServiceValidationError) Error() string {
+	return Translate(e.TranslationDomain, "exceptions", e.TranslationKey, e.Placeholders)
+}
+
+// ServiceNotFound is raised when calling an unknown service.
+type ServiceNotFound struct{ Domain, Service string }
+
+func (e *ServiceNotFound) Error() string {
+	return Translate("homeassistant", "exceptions", "service_not_found", map[string]string{"domain": e.Domain, "service": e.Service})
+}
+
+// ErrServiceNotFound matches ServiceNotFound with errors.Is.
+var ErrServiceNotFound = errors.New("service not found")
+
+// Is supports errors.Is(err, ErrServiceNotFound).
+func (e *ServiceNotFound) Is(target error) bool { return target == ErrServiceNotFound }
+
+// Call invokes a service. With Blocking it runs the handler in the calling
+// goroutine and returns its response (when ReturnResponse); otherwise it
+// starts the handler in a new goroutine and returns immediately.
+func (r *ServiceRegistry) Call(ctx context.Context, domain, service string, data *pyval.Dict, o CallOptions) (*pyval.Dict, error) {
+	callCtx := o.Context
+	if callCtx == nil {
+		callCtx = NewContext("", "")
+	}
+	if data == nil {
+		data = pyval.NewDict()
+	}
+	h := r.lookup(domain, service)
+	if h == nil {
+		return nil, &ServiceNotFound{Domain: strings.ToLower(domain), Service: strings.ToLower(service)}
+	}
+	domain, service = strings.ToLower(domain), strings.ToLower(service)
+	rr := map[string]string{"return_response": "return_response=True"}
+	switch {
+	case o.ReturnResponse && !o.Blocking:
+		return nil, &ServiceValidationError{"homeassistant", "service_should_be_blocking",
+			map[string]string{"return_response": "return_response=True", "non_blocking_argument": "blocking=False"}}
+	case o.ReturnResponse && h.SupportsResponse == ResponseNone:
+		return nil, &ServiceValidationError{"homeassistant", "service_does_not_support_response", rr}
+	case !o.ReturnResponse && h.SupportsResponse == ResponseOnly:
+		return nil, &ServiceValidationError{"homeassistant", "service_lacks_response_request", rr}
+	}
+	if o.Target != nil {
+		data = data.Copy()
+		for i := range o.Target.Len() {
+			k, v := o.Target.At(i)
+			_ = data.Set(k, v)
+		}
+	}
+	processed := data
+	if h.Schema != nil {
+		var err error
+		if processed, err = h.Schema(data); err != nil {
+			return nil, err
+		}
+	}
+	call := &ServiceCall{Domain: domain, Service: service, Data: processed, Context: callCtx, ReturnResponse: o.ReturnResponse}
+	_ = r.bus.Fire(EventCallService, pyval.DictOf("domain", domain, "service", service, "service_data", data), OriginLocal, callCtx)
+	if !o.Blocking {
+		go func() {
+			defer func() {
+				if p := recover(); p != nil {
+					r.log.Error("Error executing service", "service", domain+"."+service, "panic", p)
+				}
+			}()
+			if _, err := h.Handler(context.WithoutCancel(ctx), call); err != nil {
+				r.log.Error("Error executing service", "service", domain+"."+service, "err", err)
+			}
+		}()
+		return nil, nil
+	}
+	resp, err := h.Handler(ctx, call)
+	if err != nil || !o.ReturnResponse {
+		return nil, err
+	}
+	if resp == nil {
+		return nil, &ServiceValidationError{"homeassistant", "service_reponse_invalid",
+			map[string]string{"response_data_type": "<class 'NoneType'>"}}
+	}
+	return resp, nil
+}
+
+// Translate renders an English message from embedded strings.json:
+// <domain>.<category>.<key>.message with {placeholders} substituted.
+func Translate(domain, category, key string, placeholders map[string]string) string {
+	msg := key
+	if b, ok := metadata.File(domain, "strings.json"); ok {
+		if v, err := pyval.FromJSON(b); err == nil {
+			if m, ok := lookupPath(v, category, key, "message"); ok {
+				msg = m
+			}
+		}
+	}
+	for k, v := range placeholders {
+		msg = strings.ReplaceAll(msg, "{"+k+"}", v)
+	}
+	return msg
+}
+
+func lookupPath(v any, path ...string) (string, bool) {
+	for _, p := range path {
+		d, ok := v.(*pyval.Dict)
+		if !ok {
+			return "", false
+		}
+		if v, ok = d.GetStr(p); !ok {
+			return "", false
+		}
+	}
+	s, ok := v.(string)
+	return s, ok
+}

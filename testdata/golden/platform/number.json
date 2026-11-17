@@ -1,0 +1,4128 @@
+{
+ "scenarios": [
+  {
+   "name": "capabilities",
+   "units": null,
+   "registry": [],
+   "entities": [
+    {
+     "name": "Default"
+    },
+    {
+     "name": "Value",
+     "attrs": {
+      "native_value": 5.0
+     }
+    },
+    {
+     "name": "Small range",
+     "attrs": {
+      "native_min_value": 0.0,
+      "native_max_value": 0.5
+     }
+    },
+    {
+     "name": "Tiny range",
+     "attrs": {
+      "native_min_value": 1.0,
+      "native_max_value": 1.001
+     }
+    },
+    {
+     "name": "Empty range",
+     "attrs": {
+      "native_min_value": 3.0,
+      "native_max_value": 3.0
+     }
+    },
+    {
+     "name": "Step",
+     "attrs": {
+      "native_step": 0.25,
+      "mode": "slider",
+      "native_value": 0.75
+     }
+    },
+    {
+     "name": "Step none",
+     "attrs": {
+      "native_step": null,
+      "native_max_value": 1.0
+     }
+    },
+    {
+     "name": "Box",
+     "attrs": {
+      "mode": "box",
+      "native_unit_of_measurement": "apples",
+      "native_value": 1e-07
+     }
+    },
+    {
+     "description": {
+      "key": "d",
+      "native_min_value": -10.0,
+      "native_max_value": 10.0,
+      "native_step": 0.5,
+      "mode": "box",
+      "native_unit_of_measurement": "W",
+      "device_class": "power"
+     },
+     "attrs": {
+      "native_value": 2.5
+     }
+    },
+    {
+     "name": "Attr over desc",
+     "description": {
+      "key": "d",
+      "native_max_value": 10.0,
+      "mode": "box"
+     },
+     "attrs": {
+      "native_max_value": 20.0,
+      "mode": "slider"
+     }
+    },
+    {
+     "name": "Unavailable",
+     "attrs": {
+      "available": false,
+      "native_value": 1.0
+     }
+    },
+    {
+     "name": "Bad unit",
+     "attrs": {
+      "device_class": "power",
+      "native_unit_of_measurement": "W/h",
+      "native_value": 1.0
+     }
+    },
+    {
+     "name": "Ambiguous",
+     "attrs": {
+      "device_class": "voltage",
+      "native_unit_of_measurement": "µV",
+      "native_value": 1.0
+     }
+    },
+    {
+     "name": "Huge",
+     "attrs": {
+      "native_value": 1e+20,
+      "native_max_value": 1e+300
+     }
+    }
+   ],
+   "steps": [
+    {
+     "step": null,
+     "calls": [],
+     "states": {
+      "number.ambiguous": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "μV",
+        "device_class": "voltage",
+        "friendly_name": "Ambiguous"
+       }
+      },
+      "number.attr_over_desc": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 20.0,
+        "step": 1.0,
+        "mode": "slider",
+        "friendly_name": "Attr over desc"
+       }
+      },
+      "number.bad_unit": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "W/h",
+        "device_class": "power",
+        "friendly_name": "Bad unit"
+       }
+      },
+      "number.box": {
+       "state": "1e-07",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "box",
+        "unit_of_measurement": "apples",
+        "friendly_name": "Box"
+       }
+      },
+      "number.default": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Default"
+       }
+      },
+      "number.empty_range": {
+       "state": "unknown",
+       "attributes": {
+        "min": 3.0,
+        "max": 3.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Empty range"
+       }
+      },
+      "number.huge": {
+       "state": "1e+20",
+       "attributes": {
+        "min": 0.0,
+        "max": 1e+300,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Huge"
+       }
+      },
+      "number.small_range": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 0.5,
+        "step": 0.1,
+        "mode": "auto",
+        "friendly_name": "Small range"
+       }
+      },
+      "number.step": {
+       "state": "0.75",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 0.25,
+        "mode": "slider",
+        "friendly_name": "Step"
+       }
+      },
+      "number.step_none": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.1,
+        "mode": "auto",
+        "friendly_name": "Step none"
+       }
+      },
+      "number.tiny_range": {
+       "state": "unknown",
+       "attributes": {
+        "min": 1.0,
+        "max": 1.001,
+        "step": 0.0001,
+        "mode": "auto",
+        "friendly_name": "Tiny range"
+       }
+      },
+      "number.unavailable": {
+       "state": "unavailable",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Unavailable"
+       }
+      },
+      "number.unnamed_device": {
+       "state": "2.5",
+       "attributes": {
+        "min": -10.0,
+        "max": 10.0,
+        "step": 0.5,
+        "mode": "box",
+        "unit_of_measurement": "W",
+        "device_class": "power"
+       }
+      },
+      "number.value": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Value"
+       }
+      }
+     },
+     "registry": {},
+     "logs": [
+      [
+       "WARNING",
+       "Entity number.bad_unit (<class 'abc.GoldenNumberEntity'>) is using native unit of measurement 'W/h' which is not a valid unit for the device class ('power') it is using; expected one of ['GW', 'MW', 'TW', 'W', 'kW', 'mW']. This will stop working in Home Assistant 2027.5. Please update your configuration if your entity is manually configured, otherwise create a bug report at https://github.com/home-assistant/core/issues?q=is%3Aopen+is%3Aissue+label%3A%22integration%3A+number%22"
+      ]
+     ]
+    },
+    {
+     "step": {
+      "set": [
+       1,
+       {
+        "native_value": null
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "number.ambiguous": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "μV",
+        "device_class": "voltage",
+        "friendly_name": "Ambiguous"
+       }
+      },
+      "number.attr_over_desc": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 20.0,
+        "step": 1.0,
+        "mode": "slider",
+        "friendly_name": "Attr over desc"
+       }
+      },
+      "number.bad_unit": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "W/h",
+        "device_class": "power",
+        "friendly_name": "Bad unit"
+       }
+      },
+      "number.box": {
+       "state": "1e-07",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "box",
+        "unit_of_measurement": "apples",
+        "friendly_name": "Box"
+       }
+      },
+      "number.default": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Default"
+       }
+      },
+      "number.empty_range": {
+       "state": "unknown",
+       "attributes": {
+        "min": 3.0,
+        "max": 3.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Empty range"
+       }
+      },
+      "number.huge": {
+       "state": "1e+20",
+       "attributes": {
+        "min": 0.0,
+        "max": 1e+300,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Huge"
+       }
+      },
+      "number.small_range": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 0.5,
+        "step": 0.1,
+        "mode": "auto",
+        "friendly_name": "Small range"
+       }
+      },
+      "number.step": {
+       "state": "0.75",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 0.25,
+        "mode": "slider",
+        "friendly_name": "Step"
+       }
+      },
+      "number.step_none": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.1,
+        "mode": "auto",
+        "friendly_name": "Step none"
+       }
+      },
+      "number.tiny_range": {
+       "state": "unknown",
+       "attributes": {
+        "min": 1.0,
+        "max": 1.001,
+        "step": 0.0001,
+        "mode": "auto",
+        "friendly_name": "Tiny range"
+       }
+      },
+      "number.unavailable": {
+       "state": "unavailable",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Unavailable"
+       }
+      },
+      "number.unnamed_device": {
+       "state": "2.5",
+       "attributes": {
+        "min": -10.0,
+        "max": 10.0,
+        "step": 0.5,
+        "mode": "box",
+        "unit_of_measurement": "W",
+        "device_class": "power"
+       }
+      },
+      "number.value": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Value"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "set": [
+       1,
+       {
+        "native_value": 0.30000000000000004
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "number.ambiguous": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "μV",
+        "device_class": "voltage",
+        "friendly_name": "Ambiguous"
+       }
+      },
+      "number.attr_over_desc": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 20.0,
+        "step": 1.0,
+        "mode": "slider",
+        "friendly_name": "Attr over desc"
+       }
+      },
+      "number.bad_unit": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "W/h",
+        "device_class": "power",
+        "friendly_name": "Bad unit"
+       }
+      },
+      "number.box": {
+       "state": "1e-07",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "box",
+        "unit_of_measurement": "apples",
+        "friendly_name": "Box"
+       }
+      },
+      "number.default": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Default"
+       }
+      },
+      "number.empty_range": {
+       "state": "unknown",
+       "attributes": {
+        "min": 3.0,
+        "max": 3.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Empty range"
+       }
+      },
+      "number.huge": {
+       "state": "1e+20",
+       "attributes": {
+        "min": 0.0,
+        "max": 1e+300,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Huge"
+       }
+      },
+      "number.small_range": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 0.5,
+        "step": 0.1,
+        "mode": "auto",
+        "friendly_name": "Small range"
+       }
+      },
+      "number.step": {
+       "state": "0.75",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 0.25,
+        "mode": "slider",
+        "friendly_name": "Step"
+       }
+      },
+      "number.step_none": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.1,
+        "mode": "auto",
+        "friendly_name": "Step none"
+       }
+      },
+      "number.tiny_range": {
+       "state": "unknown",
+       "attributes": {
+        "min": 1.0,
+        "max": 1.001,
+        "step": 0.0001,
+        "mode": "auto",
+        "friendly_name": "Tiny range"
+       }
+      },
+      "number.unavailable": {
+       "state": "unavailable",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Unavailable"
+       }
+      },
+      "number.unnamed_device": {
+       "state": "2.5",
+       "attributes": {
+        "min": -10.0,
+        "max": 10.0,
+        "step": 0.5,
+        "mode": "box",
+        "unit_of_measurement": "W",
+        "device_class": "power"
+       }
+      },
+      "number.value": {
+       "state": "0.3",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Value"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "set": [
+       11,
+       {
+        "native_value": 2.0
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "number.ambiguous": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "μV",
+        "device_class": "voltage",
+        "friendly_name": "Ambiguous"
+       }
+      },
+      "number.attr_over_desc": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 20.0,
+        "step": 1.0,
+        "mode": "slider",
+        "friendly_name": "Attr over desc"
+       }
+      },
+      "number.bad_unit": {
+       "state": "2.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "W/h",
+        "device_class": "power",
+        "friendly_name": "Bad unit"
+       }
+      },
+      "number.box": {
+       "state": "1e-07",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "box",
+        "unit_of_measurement": "apples",
+        "friendly_name": "Box"
+       }
+      },
+      "number.default": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Default"
+       }
+      },
+      "number.empty_range": {
+       "state": "unknown",
+       "attributes": {
+        "min": 3.0,
+        "max": 3.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Empty range"
+       }
+      },
+      "number.huge": {
+       "state": "1e+20",
+       "attributes": {
+        "min": 0.0,
+        "max": 1e+300,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Huge"
+       }
+      },
+      "number.small_range": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 0.5,
+        "step": 0.1,
+        "mode": "auto",
+        "friendly_name": "Small range"
+       }
+      },
+      "number.step": {
+       "state": "0.75",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 0.25,
+        "mode": "slider",
+        "friendly_name": "Step"
+       }
+      },
+      "number.step_none": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.1,
+        "mode": "auto",
+        "friendly_name": "Step none"
+       }
+      },
+      "number.tiny_range": {
+       "state": "unknown",
+       "attributes": {
+        "min": 1.0,
+        "max": 1.001,
+        "step": 0.0001,
+        "mode": "auto",
+        "friendly_name": "Tiny range"
+       }
+      },
+      "number.unavailable": {
+       "state": "unavailable",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Unavailable"
+       }
+      },
+      "number.unnamed_device": {
+       "state": "2.5",
+       "attributes": {
+        "min": -10.0,
+        "max": 10.0,
+        "step": 0.5,
+        "mode": "box",
+        "unit_of_measurement": "W",
+        "device_class": "power"
+       }
+      },
+      "number.value": {
+       "state": "0.3",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Value"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "set": [
+       10,
+       {
+        "available": true
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "number.ambiguous": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "μV",
+        "device_class": "voltage",
+        "friendly_name": "Ambiguous"
+       }
+      },
+      "number.attr_over_desc": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 20.0,
+        "step": 1.0,
+        "mode": "slider",
+        "friendly_name": "Attr over desc"
+       }
+      },
+      "number.bad_unit": {
+       "state": "2.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "W/h",
+        "device_class": "power",
+        "friendly_name": "Bad unit"
+       }
+      },
+      "number.box": {
+       "state": "1e-07",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "box",
+        "unit_of_measurement": "apples",
+        "friendly_name": "Box"
+       }
+      },
+      "number.default": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Default"
+       }
+      },
+      "number.empty_range": {
+       "state": "unknown",
+       "attributes": {
+        "min": 3.0,
+        "max": 3.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Empty range"
+       }
+      },
+      "number.huge": {
+       "state": "1e+20",
+       "attributes": {
+        "min": 0.0,
+        "max": 1e+300,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Huge"
+       }
+      },
+      "number.small_range": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 0.5,
+        "step": 0.1,
+        "mode": "auto",
+        "friendly_name": "Small range"
+       }
+      },
+      "number.step": {
+       "state": "0.75",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 0.25,
+        "mode": "slider",
+        "friendly_name": "Step"
+       }
+      },
+      "number.step_none": {
+       "state": "unknown",
+       "attributes": {
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.1,
+        "mode": "auto",
+        "friendly_name": "Step none"
+       }
+      },
+      "number.tiny_range": {
+       "state": "unknown",
+       "attributes": {
+        "min": 1.0,
+        "max": 1.001,
+        "step": 0.0001,
+        "mode": "auto",
+        "friendly_name": "Tiny range"
+       }
+      },
+      "number.unavailable": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Unavailable"
+       }
+      },
+      "number.unnamed_device": {
+       "state": "2.5",
+       "attributes": {
+        "min": -10.0,
+        "max": 10.0,
+        "step": 0.5,
+        "mode": "box",
+        "unit_of_measurement": "W",
+        "device_class": "power"
+       }
+      },
+      "number.value": {
+       "state": "0.3",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Value"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    }
+   ]
+  },
+  {
+   "name": "temperature",
+   "units": null,
+   "registry": [],
+   "entities": [
+    {
+     "name": "F",
+     "attrs": {
+      "device_class": "temperature",
+      "native_unit_of_measurement": "°F",
+      "native_min_value": 32.0,
+      "native_max_value": 212.5,
+      "native_value": 98.6
+     }
+    },
+    {
+     "name": "C",
+     "attrs": {
+      "device_class": "temperature",
+      "native_unit_of_measurement": "°C",
+      "native_min_value": 7.0,
+      "native_max_value": 35.0,
+      "native_step": 0.5,
+      "native_value": 21.5
+     }
+    },
+    {
+     "name": "K",
+     "attrs": {
+      "device_class": "temperature",
+      "native_unit_of_measurement": "K",
+      "native_value": 300.15
+     }
+    },
+    {
+     "name": "F prec",
+     "attrs": {
+      "device_class": "temperature",
+      "native_unit_of_measurement": "°F",
+      "native_min_value": 40.123,
+      "native_max_value": 90.98765,
+      "native_value": 70.12345
+     }
+    },
+    {
+     "name": "No dc",
+     "attrs": {
+      "native_unit_of_measurement": "°F",
+      "native_value": 70.0
+     }
+    }
+   ],
+   "steps": [
+    {
+     "step": null,
+     "calls": [],
+     "states": {
+      "number.c": {
+       "state": "21.5",
+       "attributes": {
+        "min": 7.0,
+        "max": 35.0,
+        "step": 0.5,
+        "mode": "auto",
+        "unit_of_measurement": "°C",
+        "device_class": "temperature",
+        "friendly_name": "C"
+       }
+      },
+      "number.f": {
+       "state": "37.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.3,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°C",
+        "device_class": "temperature",
+        "friendly_name": "F"
+       }
+      },
+      "number.f_prec": {
+       "state": "21.17969",
+       "attributes": {
+        "min": 4.512,
+        "max": 32.77092,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°C",
+        "device_class": "temperature",
+        "friendly_name": "F prec"
+       }
+      },
+      "number.k": {
+       "state": "300.15",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "K",
+        "device_class": "temperature",
+        "friendly_name": "K"
+       }
+      },
+      "number.no_dc": {
+       "state": "70.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°F",
+        "friendly_name": "No dc"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "set": [
+       0,
+       {
+        "native_value": -40.0
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "number.c": {
+       "state": "21.5",
+       "attributes": {
+        "min": 7.0,
+        "max": 35.0,
+        "step": 0.5,
+        "mode": "auto",
+        "unit_of_measurement": "°C",
+        "device_class": "temperature",
+        "friendly_name": "C"
+       }
+      },
+      "number.f": {
+       "state": "-40.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.3,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°C",
+        "device_class": "temperature",
+        "friendly_name": "F"
+       }
+      },
+      "number.f_prec": {
+       "state": "21.17969",
+       "attributes": {
+        "min": 4.512,
+        "max": 32.77092,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°C",
+        "device_class": "temperature",
+        "friendly_name": "F prec"
+       }
+      },
+      "number.k": {
+       "state": "300.15",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "K",
+        "device_class": "temperature",
+        "friendly_name": "K"
+       }
+      },
+      "number.no_dc": {
+       "state": "70.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°F",
+        "friendly_name": "No dc"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "set": [
+       0,
+       {
+        "native_value": 1.5e-05
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "number.c": {
+       "state": "21.5",
+       "attributes": {
+        "min": 7.0,
+        "max": 35.0,
+        "step": 0.5,
+        "mode": "auto",
+        "unit_of_measurement": "°C",
+        "device_class": "temperature",
+        "friendly_name": "C"
+       }
+      },
+      "number.f": {
+       "state": "-17.77777",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.3,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°C",
+        "device_class": "temperature",
+        "friendly_name": "F"
+       }
+      },
+      "number.f_prec": {
+       "state": "21.17969",
+       "attributes": {
+        "min": 4.512,
+        "max": 32.77092,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°C",
+        "device_class": "temperature",
+        "friendly_name": "F prec"
+       }
+      },
+      "number.k": {
+       "state": "300.15",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "K",
+        "device_class": "temperature",
+        "friendly_name": "K"
+       }
+      },
+      "number.no_dc": {
+       "state": "70.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°F",
+        "friendly_name": "No dc"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    }
+   ]
+  },
+  {
+   "name": "us customary",
+   "units": "us_customary",
+   "registry": [],
+   "entities": [
+    {
+     "name": "C",
+     "attrs": {
+      "device_class": "temperature",
+      "native_unit_of_measurement": "°C",
+      "native_min_value": 7.0,
+      "native_max_value": 35.0,
+      "native_value": 21.5
+     },
+     "methods": {
+      "async_set_native_value": {}
+     }
+    },
+    {
+     "name": "F",
+     "attrs": {
+      "device_class": "temperature",
+      "native_unit_of_measurement": "°F",
+      "native_value": 70.0
+     }
+    }
+   ],
+   "steps": [
+    {
+     "step": null,
+     "calls": [],
+     "states": {
+      "number.c": {
+       "state": "70.7",
+       "attributes": {
+        "min": 44.6,
+        "max": 95.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°F",
+        "device_class": "temperature",
+        "friendly_name": "C"
+       }
+      },
+      "number.f": {
+       "state": "70.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°F",
+        "device_class": "temperature",
+        "friendly_name": "F"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "number",
+       "set_value",
+       {
+        "entity_id": "number.c",
+        "value": 80
+       }
+      ]
+     },
+     "calls": [
+      [
+       0,
+       "async_set_native_value",
+       [
+        26.666666666666664
+       ]
+      ]
+     ],
+     "states": {
+      "number.c": {
+       "state": "70.7",
+       "attributes": {
+        "min": 44.6,
+        "max": 95.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°F",
+        "device_class": "temperature",
+        "friendly_name": "C"
+       }
+      },
+      "number.f": {
+       "state": "70.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°F",
+        "device_class": "temperature",
+        "friendly_name": "F"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "number",
+       "set_value",
+       {
+        "entity_id": "number.c",
+        "value": 95.0
+       }
+      ]
+     },
+     "calls": [
+      [
+       0,
+       "async_set_native_value",
+       [
+        35.0
+       ]
+      ]
+     ],
+     "states": {
+      "number.c": {
+       "state": "70.7",
+       "attributes": {
+        "min": 44.6,
+        "max": 95.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°F",
+        "device_class": "temperature",
+        "friendly_name": "C"
+       }
+      },
+      "number.f": {
+       "state": "70.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°F",
+        "device_class": "temperature",
+        "friendly_name": "F"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "number",
+       "set_value",
+       {
+        "entity_id": "number.c",
+        "value": 44.6
+       }
+      ]
+     },
+     "calls": [
+      [
+       0,
+       "async_set_native_value",
+       [
+        7.000000000000001
+       ]
+      ]
+     ],
+     "states": {
+      "number.c": {
+       "state": "70.7",
+       "attributes": {
+        "min": 44.6,
+        "max": 95.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°F",
+        "device_class": "temperature",
+        "friendly_name": "C"
+       }
+      },
+      "number.f": {
+       "state": "70.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°F",
+        "device_class": "temperature",
+        "friendly_name": "F"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "number",
+       "set_value",
+       {
+        "entity_id": "number.c",
+        "value": 44.5
+       }
+      ]
+     },
+     "error": "ServiceValidationError: out_of_range",
+     "translation": [
+      "number",
+      "out_of_range",
+      {
+       "value": 44.5,
+       "entity_id": "number.c",
+       "min_value": "44.6",
+       "max_value": "95.0"
+      }
+     ],
+     "calls": [],
+     "states": {
+      "number.c": {
+       "state": "70.7",
+       "attributes": {
+        "min": 44.6,
+        "max": 95.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°F",
+        "device_class": "temperature",
+        "friendly_name": "C"
+       }
+      },
+      "number.f": {
+       "state": "70.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°F",
+        "device_class": "temperature",
+        "friendly_name": "F"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    }
+   ]
+  },
+  {
+   "name": "registry options",
+   "units": null,
+   "registry": [],
+   "entities": [
+    {
+     "name": "Dist",
+     "unique_id": "d1",
+     "attrs": {
+      "device_class": "distance",
+      "native_unit_of_measurement": "km",
+      "native_min_value": 0.0,
+      "native_max_value": 100.0,
+      "native_step": 0.1,
+      "native_value": 12.345
+     },
+     "methods": {
+      "async_set_native_value": {}
+     }
+    },
+    {
+     "name": "Temp",
+     "unique_id": "t1",
+     "attrs": {
+      "device_class": "temperature",
+      "native_unit_of_measurement": "°C",
+      "native_value": 20.0
+     }
+    },
+    {
+     "name": "No dc",
+     "unique_id": "n1",
+     "attrs": {
+      "native_unit_of_measurement": "km",
+      "native_value": 1.0
+     }
+    },
+    {
+     "name": "Ratio",
+     "unique_id": "r1",
+     "attrs": {
+      "device_class": "power_factor",
+      "native_unit_of_measurement": null,
+      "native_min_value": -1.0,
+      "native_max_value": 1.0,
+      "native_value": 0.95
+     }
+    },
+    {
+     "name": "Inverse",
+     "unique_id": "i1",
+     "attrs": {
+      "device_class": "energy_distance",
+      "native_unit_of_measurement": "kWh/100km",
+      "native_min_value": 5.0,
+      "native_max_value": 40.0,
+      "native_value": 16.0
+     }
+    }
+   ],
+   "steps": [
+    {
+     "step": null,
+     "calls": [],
+     "states": {
+      "number.dist": {
+       "state": "12.345",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 0.1,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "device_class": "distance",
+        "friendly_name": "Dist"
+       }
+      },
+      "number.inverse": {
+       "state": "16.0",
+       "attributes": {
+        "min": 5.0,
+        "max": 40.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "kWh/100km",
+        "device_class": "energy_distance",
+        "friendly_name": "Inverse"
+       }
+      },
+      "number.no_dc": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "friendly_name": "No dc"
+       }
+      },
+      "number.ratio": {
+       "state": "0.95",
+       "attributes": {
+        "min": -1.0,
+        "max": 1.0,
+        "step": 1.0,
+        "mode": "auto",
+        "device_class": "power_factor",
+        "friendly_name": "Ratio"
+       }
+      },
+      "number.temp": {
+       "state": "20.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°C",
+        "device_class": "temperature",
+        "friendly_name": "Temp"
+       }
+      }
+     },
+     "registry": {
+      "number.dist": {
+       "unit_of_measurement": "km",
+       "options": {}
+      },
+      "number.inverse": {
+       "unit_of_measurement": "kWh/100km",
+       "options": {}
+      },
+      "number.no_dc": {
+       "unit_of_measurement": "km",
+       "options": {}
+      },
+      "number.ratio": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "number.temp": {
+       "unit_of_measurement": "°C",
+       "options": {}
+      }
+     },
+     "logs": []
+    },
+    {
+     "step": {
+      "options": [
+       0,
+       "number",
+       {
+        "unit_of_measurement": "mi"
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "number.dist": {
+       "state": "7.671",
+       "attributes": {
+        "min": 0.0,
+        "max": 62.2,
+        "step": 0.1,
+        "mode": "auto",
+        "unit_of_measurement": "mi",
+        "device_class": "distance",
+        "friendly_name": "Dist"
+       }
+      },
+      "number.inverse": {
+       "state": "16.0",
+       "attributes": {
+        "min": 5.0,
+        "max": 40.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "kWh/100km",
+        "device_class": "energy_distance",
+        "friendly_name": "Inverse"
+       }
+      },
+      "number.no_dc": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "friendly_name": "No dc"
+       }
+      },
+      "number.ratio": {
+       "state": "0.95",
+       "attributes": {
+        "min": -1.0,
+        "max": 1.0,
+        "step": 1.0,
+        "mode": "auto",
+        "device_class": "power_factor",
+        "friendly_name": "Ratio"
+       }
+      },
+      "number.temp": {
+       "state": "20.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°C",
+        "device_class": "temperature",
+        "friendly_name": "Temp"
+       }
+      }
+     },
+     "registry": {
+      "number.dist": {
+       "unit_of_measurement": "km",
+       "options": {
+        "number": {
+         "unit_of_measurement": "mi"
+        }
+       }
+      },
+      "number.inverse": {
+       "unit_of_measurement": "kWh/100km",
+       "options": {}
+      },
+      "number.no_dc": {
+       "unit_of_measurement": "km",
+       "options": {}
+      },
+      "number.ratio": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "number.temp": {
+       "unit_of_measurement": "°C",
+       "options": {}
+      }
+     },
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "number",
+       "set_value",
+       {
+        "entity_id": "number.dist",
+        "value": 10
+       }
+      ]
+     },
+     "calls": [
+      [
+       0,
+       "async_set_native_value",
+       [
+        16.093439999999998
+       ]
+      ]
+     ],
+     "states": {
+      "number.dist": {
+       "state": "7.671",
+       "attributes": {
+        "min": 0.0,
+        "max": 62.2,
+        "step": 0.1,
+        "mode": "auto",
+        "unit_of_measurement": "mi",
+        "device_class": "distance",
+        "friendly_name": "Dist"
+       }
+      },
+      "number.inverse": {
+       "state": "16.0",
+       "attributes": {
+        "min": 5.0,
+        "max": 40.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "kWh/100km",
+        "device_class": "energy_distance",
+        "friendly_name": "Inverse"
+       }
+      },
+      "number.no_dc": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "friendly_name": "No dc"
+       }
+      },
+      "number.ratio": {
+       "state": "0.95",
+       "attributes": {
+        "min": -1.0,
+        "max": 1.0,
+        "step": 1.0,
+        "mode": "auto",
+        "device_class": "power_factor",
+        "friendly_name": "Ratio"
+       }
+      },
+      "number.temp": {
+       "state": "20.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°C",
+        "device_class": "temperature",
+        "friendly_name": "Temp"
+       }
+      }
+     },
+     "registry": {
+      "number.dist": {
+       "unit_of_measurement": "km",
+       "options": {
+        "number": {
+         "unit_of_measurement": "mi"
+        }
+       }
+      },
+      "number.inverse": {
+       "unit_of_measurement": "kWh/100km",
+       "options": {}
+      },
+      "number.no_dc": {
+       "unit_of_measurement": "km",
+       "options": {}
+      },
+      "number.ratio": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "number.temp": {
+       "unit_of_measurement": "°C",
+       "options": {}
+      }
+     },
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "number",
+       "set_value",
+       {
+        "entity_id": "number.dist",
+        "value": 62.2
+       }
+      ]
+     },
+     "calls": [
+      [
+       0,
+       "async_set_native_value",
+       [
+        100.0
+       ]
+      ]
+     ],
+     "states": {
+      "number.dist": {
+       "state": "7.671",
+       "attributes": {
+        "min": 0.0,
+        "max": 62.2,
+        "step": 0.1,
+        "mode": "auto",
+        "unit_of_measurement": "mi",
+        "device_class": "distance",
+        "friendly_name": "Dist"
+       }
+      },
+      "number.inverse": {
+       "state": "16.0",
+       "attributes": {
+        "min": 5.0,
+        "max": 40.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "kWh/100km",
+        "device_class": "energy_distance",
+        "friendly_name": "Inverse"
+       }
+      },
+      "number.no_dc": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "friendly_name": "No dc"
+       }
+      },
+      "number.ratio": {
+       "state": "0.95",
+       "attributes": {
+        "min": -1.0,
+        "max": 1.0,
+        "step": 1.0,
+        "mode": "auto",
+        "device_class": "power_factor",
+        "friendly_name": "Ratio"
+       }
+      },
+      "number.temp": {
+       "state": "20.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°C",
+        "device_class": "temperature",
+        "friendly_name": "Temp"
+       }
+      }
+     },
+     "registry": {
+      "number.dist": {
+       "unit_of_measurement": "km",
+       "options": {
+        "number": {
+         "unit_of_measurement": "mi"
+        }
+       }
+      },
+      "number.inverse": {
+       "unit_of_measurement": "kWh/100km",
+       "options": {}
+      },
+      "number.no_dc": {
+       "unit_of_measurement": "km",
+       "options": {}
+      },
+      "number.ratio": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "number.temp": {
+       "unit_of_measurement": "°C",
+       "options": {}
+      }
+     },
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "number",
+       "set_value",
+       {
+        "entity_id": "number.dist",
+        "value": 62.1
+       }
+      ]
+     },
+     "calls": [
+      [
+       0,
+       "async_set_native_value",
+       [
+        99.9402624
+       ]
+      ]
+     ],
+     "states": {
+      "number.dist": {
+       "state": "7.671",
+       "attributes": {
+        "min": 0.0,
+        "max": 62.2,
+        "step": 0.1,
+        "mode": "auto",
+        "unit_of_measurement": "mi",
+        "device_class": "distance",
+        "friendly_name": "Dist"
+       }
+      },
+      "number.inverse": {
+       "state": "16.0",
+       "attributes": {
+        "min": 5.0,
+        "max": 40.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "kWh/100km",
+        "device_class": "energy_distance",
+        "friendly_name": "Inverse"
+       }
+      },
+      "number.no_dc": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "friendly_name": "No dc"
+       }
+      },
+      "number.ratio": {
+       "state": "0.95",
+       "attributes": {
+        "min": -1.0,
+        "max": 1.0,
+        "step": 1.0,
+        "mode": "auto",
+        "device_class": "power_factor",
+        "friendly_name": "Ratio"
+       }
+      },
+      "number.temp": {
+       "state": "20.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°C",
+        "device_class": "temperature",
+        "friendly_name": "Temp"
+       }
+      }
+     },
+     "registry": {
+      "number.dist": {
+       "unit_of_measurement": "km",
+       "options": {
+        "number": {
+         "unit_of_measurement": "mi"
+        }
+       }
+      },
+      "number.inverse": {
+       "unit_of_measurement": "kWh/100km",
+       "options": {}
+      },
+      "number.no_dc": {
+       "unit_of_measurement": "km",
+       "options": {}
+      },
+      "number.ratio": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "number.temp": {
+       "unit_of_measurement": "°C",
+       "options": {}
+      }
+     },
+     "logs": []
+    },
+    {
+     "step": {
+      "options": [
+       0,
+       "number",
+       {
+        "unit_of_measurement": "bogus"
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "number.dist": {
+       "state": "12.345",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 0.1,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "device_class": "distance",
+        "friendly_name": "Dist"
+       }
+      },
+      "number.inverse": {
+       "state": "16.0",
+       "attributes": {
+        "min": 5.0,
+        "max": 40.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "kWh/100km",
+        "device_class": "energy_distance",
+        "friendly_name": "Inverse"
+       }
+      },
+      "number.no_dc": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "friendly_name": "No dc"
+       }
+      },
+      "number.ratio": {
+       "state": "0.95",
+       "attributes": {
+        "min": -1.0,
+        "max": 1.0,
+        "step": 1.0,
+        "mode": "auto",
+        "device_class": "power_factor",
+        "friendly_name": "Ratio"
+       }
+      },
+      "number.temp": {
+       "state": "20.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°C",
+        "device_class": "temperature",
+        "friendly_name": "Temp"
+       }
+      }
+     },
+     "registry": {
+      "number.dist": {
+       "unit_of_measurement": "km",
+       "options": {
+        "number": {
+         "unit_of_measurement": "bogus"
+        }
+       }
+      },
+      "number.inverse": {
+       "unit_of_measurement": "kWh/100km",
+       "options": {}
+      },
+      "number.no_dc": {
+       "unit_of_measurement": "km",
+       "options": {}
+      },
+      "number.ratio": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "number.temp": {
+       "unit_of_measurement": "°C",
+       "options": {}
+      }
+     },
+     "logs": []
+    },
+    {
+     "step": {
+      "options": [
+       0,
+       "number",
+       {
+        "unit_of_measurement": "m"
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "number.dist": {
+       "state": "12345.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100000.0,
+        "step": 0.1,
+        "mode": "auto",
+        "unit_of_measurement": "m",
+        "device_class": "distance",
+        "friendly_name": "Dist"
+       }
+      },
+      "number.inverse": {
+       "state": "16.0",
+       "attributes": {
+        "min": 5.0,
+        "max": 40.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "kWh/100km",
+        "device_class": "energy_distance",
+        "friendly_name": "Inverse"
+       }
+      },
+      "number.no_dc": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "friendly_name": "No dc"
+       }
+      },
+      "number.ratio": {
+       "state": "0.95",
+       "attributes": {
+        "min": -1.0,
+        "max": 1.0,
+        "step": 1.0,
+        "mode": "auto",
+        "device_class": "power_factor",
+        "friendly_name": "Ratio"
+       }
+      },
+      "number.temp": {
+       "state": "20.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°C",
+        "device_class": "temperature",
+        "friendly_name": "Temp"
+       }
+      }
+     },
+     "registry": {
+      "number.dist": {
+       "unit_of_measurement": "km",
+       "options": {
+        "number": {
+         "unit_of_measurement": "m"
+        }
+       }
+      },
+      "number.inverse": {
+       "unit_of_measurement": "kWh/100km",
+       "options": {}
+      },
+      "number.no_dc": {
+       "unit_of_measurement": "km",
+       "options": {}
+      },
+      "number.ratio": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "number.temp": {
+       "unit_of_measurement": "°C",
+       "options": {}
+      }
+     },
+     "logs": []
+    },
+    {
+     "step": {
+      "options": [
+       0,
+       "number",
+       null
+      ]
+     },
+     "calls": [],
+     "states": {
+      "number.dist": {
+       "state": "12.345",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 0.1,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "device_class": "distance",
+        "friendly_name": "Dist"
+       }
+      },
+      "number.inverse": {
+       "state": "16.0",
+       "attributes": {
+        "min": 5.0,
+        "max": 40.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "kWh/100km",
+        "device_class": "energy_distance",
+        "friendly_name": "Inverse"
+       }
+      },
+      "number.no_dc": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "friendly_name": "No dc"
+       }
+      },
+      "number.ratio": {
+       "state": "0.95",
+       "attributes": {
+        "min": -1.0,
+        "max": 1.0,
+        "step": 1.0,
+        "mode": "auto",
+        "device_class": "power_factor",
+        "friendly_name": "Ratio"
+       }
+      },
+      "number.temp": {
+       "state": "20.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°C",
+        "device_class": "temperature",
+        "friendly_name": "Temp"
+       }
+      }
+     },
+     "registry": {
+      "number.dist": {
+       "unit_of_measurement": "km",
+       "options": {}
+      },
+      "number.inverse": {
+       "unit_of_measurement": "kWh/100km",
+       "options": {}
+      },
+      "number.no_dc": {
+       "unit_of_measurement": "km",
+       "options": {}
+      },
+      "number.ratio": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "number.temp": {
+       "unit_of_measurement": "°C",
+       "options": {}
+      }
+     },
+     "logs": []
+    },
+    {
+     "step": {
+      "options": [
+       1,
+       "number",
+       {
+        "unit_of_measurement": "°F"
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "number.dist": {
+       "state": "12.345",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 0.1,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "device_class": "distance",
+        "friendly_name": "Dist"
+       }
+      },
+      "number.inverse": {
+       "state": "16.0",
+       "attributes": {
+        "min": 5.0,
+        "max": 40.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "kWh/100km",
+        "device_class": "energy_distance",
+        "friendly_name": "Inverse"
+       }
+      },
+      "number.no_dc": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "friendly_name": "No dc"
+       }
+      },
+      "number.ratio": {
+       "state": "0.95",
+       "attributes": {
+        "min": -1.0,
+        "max": 1.0,
+        "step": 1.0,
+        "mode": "auto",
+        "device_class": "power_factor",
+        "friendly_name": "Ratio"
+       }
+      },
+      "number.temp": {
+       "state": "68.0",
+       "attributes": {
+        "min": 32.0,
+        "max": 212.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "°F",
+        "device_class": "temperature",
+        "friendly_name": "Temp"
+       }
+      }
+     },
+     "registry": {
+      "number.dist": {
+       "unit_of_measurement": "km",
+       "options": {}
+      },
+      "number.inverse": {
+       "unit_of_measurement": "kWh/100km",
+       "options": {}
+      },
+      "number.no_dc": {
+       "unit_of_measurement": "km",
+       "options": {}
+      },
+      "number.ratio": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "number.temp": {
+       "unit_of_measurement": "°C",
+       "options": {
+        "number": {
+         "unit_of_measurement": "°F"
+        }
+       }
+      }
+     },
+     "logs": []
+    },
+    {
+     "step": {
+      "options": [
+       1,
+       "number",
+       {
+        "unit_of_measurement": "K"
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "number.dist": {
+       "state": "12.345",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 0.1,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "device_class": "distance",
+        "friendly_name": "Dist"
+       }
+      },
+      "number.inverse": {
+       "state": "16.0",
+       "attributes": {
+        "min": 5.0,
+        "max": 40.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "kWh/100km",
+        "device_class": "energy_distance",
+        "friendly_name": "Inverse"
+       }
+      },
+      "number.no_dc": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "friendly_name": "No dc"
+       }
+      },
+      "number.ratio": {
+       "state": "0.95",
+       "attributes": {
+        "min": -1.0,
+        "max": 1.0,
+        "step": 1.0,
+        "mode": "auto",
+        "device_class": "power_factor",
+        "friendly_name": "Ratio"
+       }
+      },
+      "number.temp": {
+       "state": "293.1",
+       "attributes": {
+        "min": 273.1,
+        "max": 373.2,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "K",
+        "device_class": "temperature",
+        "friendly_name": "Temp"
+       }
+      }
+     },
+     "registry": {
+      "number.dist": {
+       "unit_of_measurement": "km",
+       "options": {}
+      },
+      "number.inverse": {
+       "unit_of_measurement": "kWh/100km",
+       "options": {}
+      },
+      "number.no_dc": {
+       "unit_of_measurement": "km",
+       "options": {}
+      },
+      "number.ratio": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "number.temp": {
+       "unit_of_measurement": "°C",
+       "options": {
+        "number": {
+         "unit_of_measurement": "K"
+        }
+       }
+      }
+     },
+     "logs": []
+    },
+    {
+     "step": {
+      "options": [
+       2,
+       "number",
+       {
+        "unit_of_measurement": "m"
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "number.dist": {
+       "state": "12.345",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 0.1,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "device_class": "distance",
+        "friendly_name": "Dist"
+       }
+      },
+      "number.inverse": {
+       "state": "16.0",
+       "attributes": {
+        "min": 5.0,
+        "max": 40.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "kWh/100km",
+        "device_class": "energy_distance",
+        "friendly_name": "Inverse"
+       }
+      },
+      "number.no_dc": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "friendly_name": "No dc"
+       }
+      },
+      "number.ratio": {
+       "state": "0.95",
+       "attributes": {
+        "min": -1.0,
+        "max": 1.0,
+        "step": 1.0,
+        "mode": "auto",
+        "device_class": "power_factor",
+        "friendly_name": "Ratio"
+       }
+      },
+      "number.temp": {
+       "state": "293.1",
+       "attributes": {
+        "min": 273.1,
+        "max": 373.2,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "K",
+        "device_class": "temperature",
+        "friendly_name": "Temp"
+       }
+      }
+     },
+     "registry": {
+      "number.dist": {
+       "unit_of_measurement": "km",
+       "options": {}
+      },
+      "number.inverse": {
+       "unit_of_measurement": "kWh/100km",
+       "options": {}
+      },
+      "number.no_dc": {
+       "unit_of_measurement": "km",
+       "options": {
+        "number": {
+         "unit_of_measurement": "m"
+        }
+       }
+      },
+      "number.ratio": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "number.temp": {
+       "unit_of_measurement": "°C",
+       "options": {
+        "number": {
+         "unit_of_measurement": "K"
+        }
+       }
+      }
+     },
+     "logs": []
+    },
+    {
+     "step": {
+      "options": [
+       3,
+       "number",
+       {
+        "unit_of_measurement": "%"
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "number.dist": {
+       "state": "12.345",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 0.1,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "device_class": "distance",
+        "friendly_name": "Dist"
+       }
+      },
+      "number.inverse": {
+       "state": "16.0",
+       "attributes": {
+        "min": 5.0,
+        "max": 40.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "kWh/100km",
+        "device_class": "energy_distance",
+        "friendly_name": "Inverse"
+       }
+      },
+      "number.no_dc": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "friendly_name": "No dc"
+       }
+      },
+      "number.ratio": {
+       "state": "95.0",
+       "attributes": {
+        "min": -100.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "%",
+        "device_class": "power_factor",
+        "friendly_name": "Ratio"
+       }
+      },
+      "number.temp": {
+       "state": "293.1",
+       "attributes": {
+        "min": 273.1,
+        "max": 373.2,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "K",
+        "device_class": "temperature",
+        "friendly_name": "Temp"
+       }
+      }
+     },
+     "registry": {
+      "number.dist": {
+       "unit_of_measurement": "km",
+       "options": {}
+      },
+      "number.inverse": {
+       "unit_of_measurement": "kWh/100km",
+       "options": {}
+      },
+      "number.no_dc": {
+       "unit_of_measurement": "km",
+       "options": {
+        "number": {
+         "unit_of_measurement": "m"
+        }
+       }
+      },
+      "number.ratio": {
+       "unit_of_measurement": null,
+       "options": {
+        "number": {
+         "unit_of_measurement": "%"
+        }
+       }
+      },
+      "number.temp": {
+       "unit_of_measurement": "°C",
+       "options": {
+        "number": {
+         "unit_of_measurement": "K"
+        }
+       }
+      }
+     },
+     "logs": []
+    },
+    {
+     "step": {
+      "options": [
+       4,
+       "number",
+       {
+        "unit_of_measurement": "km/kWh"
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "number.dist": {
+       "state": "12.345",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 0.1,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "device_class": "distance",
+        "friendly_name": "Dist"
+       }
+      },
+      "number.inverse": {
+       "state": "6.2",
+       "attributes": {
+        "min": 20.0,
+        "max": 2.5,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "km/kWh",
+        "device_class": "energy_distance",
+        "friendly_name": "Inverse"
+       }
+      },
+      "number.no_dc": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "friendly_name": "No dc"
+       }
+      },
+      "number.ratio": {
+       "state": "95.0",
+       "attributes": {
+        "min": -100.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "%",
+        "device_class": "power_factor",
+        "friendly_name": "Ratio"
+       }
+      },
+      "number.temp": {
+       "state": "293.1",
+       "attributes": {
+        "min": 273.1,
+        "max": 373.2,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "K",
+        "device_class": "temperature",
+        "friendly_name": "Temp"
+       }
+      }
+     },
+     "registry": {
+      "number.dist": {
+       "unit_of_measurement": "km",
+       "options": {}
+      },
+      "number.inverse": {
+       "unit_of_measurement": "kWh/100km",
+       "options": {
+        "number": {
+         "unit_of_measurement": "km/kWh"
+        }
+       }
+      },
+      "number.no_dc": {
+       "unit_of_measurement": "km",
+       "options": {
+        "number": {
+         "unit_of_measurement": "m"
+        }
+       }
+      },
+      "number.ratio": {
+       "unit_of_measurement": null,
+       "options": {
+        "number": {
+         "unit_of_measurement": "%"
+        }
+       }
+      },
+      "number.temp": {
+       "unit_of_measurement": "°C",
+       "options": {
+        "number": {
+         "unit_of_measurement": "K"
+        }
+       }
+      }
+     },
+     "logs": []
+    },
+    {
+     "step": {
+      "set": [
+       4,
+       {
+        "native_min_value": 0.0
+       }
+      ]
+     },
+     "error": "ZeroDivisionError: division by zero",
+     "calls": [],
+     "states": {
+      "number.dist": {
+       "state": "12.345",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 0.1,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "device_class": "distance",
+        "friendly_name": "Dist"
+       }
+      },
+      "number.inverse": {
+       "state": "6.2",
+       "attributes": {
+        "min": 20.0,
+        "max": 2.5,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "km/kWh",
+        "device_class": "energy_distance",
+        "friendly_name": "Inverse"
+       }
+      },
+      "number.no_dc": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "friendly_name": "No dc"
+       }
+      },
+      "number.ratio": {
+       "state": "95.0",
+       "attributes": {
+        "min": -100.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "%",
+        "device_class": "power_factor",
+        "friendly_name": "Ratio"
+       }
+      },
+      "number.temp": {
+       "state": "293.1",
+       "attributes": {
+        "min": 273.1,
+        "max": 373.2,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "K",
+        "device_class": "temperature",
+        "friendly_name": "Temp"
+       }
+      }
+     },
+     "registry": {
+      "number.dist": {
+       "unit_of_measurement": "km",
+       "options": {}
+      },
+      "number.inverse": {
+       "unit_of_measurement": "kWh/100km",
+       "options": {
+        "number": {
+         "unit_of_measurement": "km/kWh"
+        }
+       }
+      },
+      "number.no_dc": {
+       "unit_of_measurement": "km",
+       "options": {
+        "number": {
+         "unit_of_measurement": "m"
+        }
+       }
+      },
+      "number.ratio": {
+       "unit_of_measurement": null,
+       "options": {
+        "number": {
+         "unit_of_measurement": "%"
+        }
+       }
+      },
+      "number.temp": {
+       "unit_of_measurement": "°C",
+       "options": {
+        "number": {
+         "unit_of_measurement": "K"
+        }
+       }
+      }
+     },
+     "logs": []
+    },
+    {
+     "step": {
+      "options": [
+       4,
+       "number",
+       null
+      ]
+     },
+     "calls": [],
+     "states": {
+      "number.dist": {
+       "state": "12.345",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 0.1,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "device_class": "distance",
+        "friendly_name": "Dist"
+       }
+      },
+      "number.inverse": {
+       "state": "16.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 40.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "kWh/100km",
+        "device_class": "energy_distance",
+        "friendly_name": "Inverse"
+       }
+      },
+      "number.no_dc": {
+       "state": "1.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "km",
+        "friendly_name": "No dc"
+       }
+      },
+      "number.ratio": {
+       "state": "95.0",
+       "attributes": {
+        "min": -100.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "%",
+        "device_class": "power_factor",
+        "friendly_name": "Ratio"
+       }
+      },
+      "number.temp": {
+       "state": "293.1",
+       "attributes": {
+        "min": 273.1,
+        "max": 373.2,
+        "step": 1.0,
+        "mode": "auto",
+        "unit_of_measurement": "K",
+        "device_class": "temperature",
+        "friendly_name": "Temp"
+       }
+      }
+     },
+     "registry": {
+      "number.dist": {
+       "unit_of_measurement": "km",
+       "options": {}
+      },
+      "number.inverse": {
+       "unit_of_measurement": "kWh/100km",
+       "options": {}
+      },
+      "number.no_dc": {
+       "unit_of_measurement": "km",
+       "options": {
+        "number": {
+         "unit_of_measurement": "m"
+        }
+       }
+      },
+      "number.ratio": {
+       "unit_of_measurement": null,
+       "options": {
+        "number": {
+         "unit_of_measurement": "%"
+        }
+       }
+      },
+      "number.temp": {
+       "unit_of_measurement": "°C",
+       "options": {
+        "number": {
+         "unit_of_measurement": "K"
+        }
+       }
+      }
+     },
+     "logs": []
+    }
+   ]
+  },
+  {
+   "name": "set value",
+   "units": null,
+   "registry": [],
+   "entities": [
+    {
+     "name": "A",
+     "attrs": {
+      "native_value": 5.0
+     },
+     "methods": {
+      "async_set_native_value": {
+       "native_value": 42.0
+      }
+     }
+    },
+    {
+     "name": "No setter",
+     "attrs": {
+      "native_value": 5.0
+     }
+    },
+    {
+     "name": "Broken",
+     "attrs": {
+      "native_value": 5.0
+     },
+     "raise": {
+      "async_set_native_value": "boom"
+     }
+    },
+    {
+     "name": "Neg",
+     "attrs": {
+      "native_min_value": -50.0,
+      "native_max_value": -10.0
+     },
+     "methods": {
+      "async_set_native_value": {}
+     }
+    }
+   ],
+   "steps": [
+    {
+     "step": null,
+     "calls": [],
+     "states": {
+      "number.a": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "A"
+       }
+      },
+      "number.broken": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Broken"
+       }
+      },
+      "number.neg": {
+       "state": "unknown",
+       "attributes": {
+        "min": -50.0,
+        "max": -10.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Neg"
+       }
+      },
+      "number.no_setter": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "No setter"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "number",
+       "set_value",
+       {
+        "entity_id": "number.a",
+        "value": 42
+       }
+      ]
+     },
+     "calls": [
+      [
+       0,
+       "async_set_native_value",
+       [
+        42.0
+       ]
+      ]
+     ],
+     "states": {
+      "number.a": {
+       "state": "42.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "A"
+       }
+      },
+      "number.broken": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Broken"
+       }
+      },
+      "number.neg": {
+       "state": "unknown",
+       "attributes": {
+        "min": -50.0,
+        "max": -10.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Neg"
+       }
+      },
+      "number.no_setter": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "No setter"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "number",
+       "set_value",
+       {
+        "entity_id": "number.a",
+        "value": "7.5"
+       }
+      ]
+     },
+     "calls": [
+      [
+       0,
+       "async_set_native_value",
+       [
+        7.5
+       ]
+      ]
+     ],
+     "states": {
+      "number.a": {
+       "state": "42.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "A"
+       }
+      },
+      "number.broken": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Broken"
+       }
+      },
+      "number.neg": {
+       "state": "unknown",
+       "attributes": {
+        "min": -50.0,
+        "max": -10.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Neg"
+       }
+      },
+      "number.no_setter": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "No setter"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "number",
+       "set_value",
+       {
+        "entity_id": "number.a",
+        "value": 100.5
+       }
+      ]
+     },
+     "error": "ServiceValidationError: out_of_range",
+     "translation": [
+      "number",
+      "out_of_range",
+      {
+       "value": 100.5,
+       "entity_id": "number.a",
+       "min_value": "0.0",
+       "max_value": "100.0"
+      }
+     ],
+     "calls": [],
+     "states": {
+      "number.a": {
+       "state": "42.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "A"
+       }
+      },
+      "number.broken": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Broken"
+       }
+      },
+      "number.neg": {
+       "state": "unknown",
+       "attributes": {
+        "min": -50.0,
+        "max": -10.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Neg"
+       }
+      },
+      "number.no_setter": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "No setter"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "number",
+       "set_value",
+       {
+        "entity_id": "number.a",
+        "value": -0.5
+       }
+      ]
+     },
+     "error": "ServiceValidationError: out_of_range",
+     "translation": [
+      "number",
+      "out_of_range",
+      {
+       "value": -0.5,
+       "entity_id": "number.a",
+       "min_value": "0.0",
+       "max_value": "100.0"
+      }
+     ],
+     "calls": [],
+     "states": {
+      "number.a": {
+       "state": "42.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "A"
+       }
+      },
+      "number.broken": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Broken"
+       }
+      },
+      "number.neg": {
+       "state": "unknown",
+       "attributes": {
+        "min": -50.0,
+        "max": -10.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Neg"
+       }
+      },
+      "number.no_setter": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "No setter"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "number",
+       "set_value",
+       {
+        "entity_id": "number.a",
+        "value": "abc"
+       }
+      ]
+     },
+     "error": "MultipleInvalid: expected float at 'value'",
+     "calls": [],
+     "states": {
+      "number.a": {
+       "state": "42.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "A"
+       }
+      },
+      "number.broken": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Broken"
+       }
+      },
+      "number.neg": {
+       "state": "unknown",
+       "attributes": {
+        "min": -50.0,
+        "max": -10.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Neg"
+       }
+      },
+      "number.no_setter": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "No setter"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "number",
+       "set_value",
+       {
+        "entity_id": "number.a"
+       }
+      ]
+     },
+     "error": "MultipleInvalid: required key not provided at 'value'",
+     "calls": [],
+     "states": {
+      "number.a": {
+       "state": "42.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "A"
+       }
+      },
+      "number.broken": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Broken"
+       }
+      },
+      "number.neg": {
+       "state": "unknown",
+       "attributes": {
+        "min": -50.0,
+        "max": -10.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Neg"
+       }
+      },
+      "number.no_setter": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "No setter"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "number",
+       "set_value",
+       {
+        "entity_id": "number.no_setter",
+        "value": 1
+       }
+      ]
+     },
+     "error": "NotImplementedError: ",
+     "calls": [],
+     "states": {
+      "number.a": {
+       "state": "42.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "A"
+       }
+      },
+      "number.broken": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Broken"
+       }
+      },
+      "number.neg": {
+       "state": "unknown",
+       "attributes": {
+        "min": -50.0,
+        "max": -10.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Neg"
+       }
+      },
+      "number.no_setter": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "No setter"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "number",
+       "set_value",
+       {
+        "entity_id": "number.broken",
+        "value": 1
+       }
+      ]
+     },
+     "error": "HomeAssistantError: boom",
+     "calls": [
+      [
+       2,
+       "async_set_native_value",
+       [
+        1.0
+       ]
+      ]
+     ],
+     "states": {
+      "number.a": {
+       "state": "42.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "A"
+       }
+      },
+      "number.broken": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Broken"
+       }
+      },
+      "number.neg": {
+       "state": "unknown",
+       "attributes": {
+        "min": -50.0,
+        "max": -10.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Neg"
+       }
+      },
+      "number.no_setter": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "No setter"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "number",
+       "set_value",
+       {
+        "entity_id": "number.neg",
+        "value": -10
+       }
+      ]
+     },
+     "calls": [
+      [
+       3,
+       "async_set_native_value",
+       [
+        -10.0
+       ]
+      ]
+     ],
+     "states": {
+      "number.a": {
+       "state": "42.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "A"
+       }
+      },
+      "number.broken": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Broken"
+       }
+      },
+      "number.neg": {
+       "state": "unknown",
+       "attributes": {
+        "min": -50.0,
+        "max": -10.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Neg"
+       }
+      },
+      "number.no_setter": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "No setter"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "number",
+       "set_value",
+       {
+        "entity_id": "number.neg",
+        "value": 0
+       }
+      ]
+     },
+     "error": "ServiceValidationError: out_of_range",
+     "translation": [
+      "number",
+      "out_of_range",
+      {
+       "value": 0.0,
+       "entity_id": "number.neg",
+       "min_value": "-50.0",
+       "max_value": "-10.0"
+      }
+     ],
+     "calls": [],
+     "states": {
+      "number.a": {
+       "state": "42.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "A"
+       }
+      },
+      "number.broken": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Broken"
+       }
+      },
+      "number.neg": {
+       "state": "unknown",
+       "attributes": {
+        "min": -50.0,
+        "max": -10.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Neg"
+       }
+      },
+      "number.no_setter": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "No setter"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "number",
+       "set_value",
+       {
+        "entity_id": [
+         "number.a",
+         "number.neg"
+        ],
+        "value": -20
+       }
+      ]
+     },
+     "error": "ServiceValidationError: out_of_range",
+     "translation": [
+      "number",
+      "out_of_range",
+      {
+       "value": -20.0,
+       "entity_id": "number.a",
+       "min_value": "0.0",
+       "max_value": "100.0"
+      }
+     ],
+     "calls": [
+      [
+       3,
+       "async_set_native_value",
+       [
+        -20.0
+       ]
+      ]
+     ],
+     "states": {
+      "number.a": {
+       "state": "42.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "A"
+       }
+      },
+      "number.broken": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Broken"
+       }
+      },
+      "number.neg": {
+       "state": "unknown",
+       "attributes": {
+        "min": -50.0,
+        "max": -10.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "Neg"
+       }
+      },
+      "number.no_setter": {
+       "state": "5.0",
+       "attributes": {
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "mode": "auto",
+        "friendly_name": "No setter"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    }
+   ]
+  }
+ ],
+ "stored_data": {
+  "as_dict": [
+   {
+    "native_max_value": 100.0,
+    "native_min_value": 0.0,
+    "native_step": null,
+    "native_unit_of_measurement": null,
+    "native_value": null
+   },
+   {
+    "native_max_value": 10.5,
+    "native_min_value": -1.0,
+    "native_step": 0.5,
+    "native_unit_of_measurement": "W",
+    "native_value": 3.25
+   }
+  ],
+  "from_dict": [
+   [
+    {},
+    null
+   ],
+   [
+    {
+     "native_max_value": 1.0,
+     "native_min_value": 0.0,
+     "native_step": null,
+     "native_unit_of_measurement": "W"
+    },
+    null
+   ],
+   [
+    {
+     "native_max_value": 1.0,
+     "native_min_value": 0.0,
+     "native_step": 0.1,
+     "native_unit_of_measurement": "W",
+     "native_value": 0.5
+    },
+    {
+     "native_max_value": 1.0,
+     "native_min_value": 0.0,
+     "native_step": 0.1,
+     "native_unit_of_measurement": "W",
+     "native_value": 0.5
+    }
+   ],
+   [
+    {
+     "native_max_value": null,
+     "native_min_value": null,
+     "native_step": null,
+     "native_unit_of_measurement": null,
+     "native_value": null
+    },
+    {
+     "native_max_value": null,
+     "native_min_value": null,
+     "native_step": null,
+     "native_unit_of_measurement": null,
+     "native_value": null
+    }
+   ]
+  ]
+ },
+ "decimals": [
+  [
+   0.0,
+   0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   2,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   3,
+   0.0,
+   0.0
+  ],
+  [
+   1.05,
+   0,
+   1.0,
+   2.0
+  ],
+  [
+   1.05,
+   1,
+   1.0,
+   1.1
+  ],
+  [
+   1.05,
+   2,
+   1.05,
+   1.05
+  ],
+  [
+   1.05,
+   3,
+   1.05,
+   1.05
+  ],
+  [
+   -1.05,
+   0,
+   -2.0,
+   -1.0
+  ],
+  [
+   -1.05,
+   1,
+   -1.1,
+   -1.0
+  ],
+  [
+   -1.05,
+   2,
+   -1.05,
+   -1.05
+  ],
+  [
+   -1.05,
+   3,
+   -1.05,
+   -1.05
+  ],
+  [
+   12.3456,
+   0,
+   12.0,
+   13.0
+  ],
+  [
+   12.3456,
+   1,
+   12.3,
+   12.4
+  ],
+  [
+   12.3456,
+   2,
+   12.34,
+   12.35
+  ],
+  [
+   12.3456,
+   3,
+   12.345,
+   12.346
+  ],
+  [
+   99.99,
+   0,
+   99.0,
+   100.0
+  ],
+  [
+   99.99,
+   1,
+   99.9,
+   100.0
+  ],
+  [
+   99.99,
+   2,
+   99.99,
+   99.99
+  ],
+  [
+   99.99,
+   3,
+   99.99,
+   99.99
+  ],
+  [
+   1e-07,
+   0,
+   0.0,
+   1.0
+  ],
+  [
+   1e-07,
+   1,
+   0.0,
+   0.1
+  ],
+  [
+   1e-07,
+   2,
+   0.0,
+   0.01
+  ],
+  [
+   1e-07,
+   3,
+   0.0,
+   0.001
+  ],
+  [
+   123456.789,
+   0,
+   123456.0,
+   123457.0
+  ],
+  [
+   123456.789,
+   1,
+   123456.7,
+   123456.8
+  ],
+  [
+   123456.789,
+   2,
+   123456.78,
+   123456.79
+  ],
+  [
+   123456.789,
+   3,
+   123456.789,
+   123456.789
+  ],
+  [
+   -0.1,
+   0,
+   -1.0,
+   0.0
+  ],
+  [
+   -0.1,
+   1,
+   -0.1,
+   -0.1
+  ],
+  [
+   -0.1,
+   2,
+   -0.1,
+   -0.1
+  ],
+  [
+   -0.1,
+   3,
+   -0.1,
+   -0.1
+  ]
+ ]
+}

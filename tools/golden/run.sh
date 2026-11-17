@@ -3,6 +3,9 @@
 #
 #   tools/golden/run.sh template   # testdata/golden/template/*.json
 #   tools/golden/run.sh storage    # testdata/golden/storage/pinned/*
+#   tools/golden/run.sh entity     # testdata/golden/entity/{cases,target,schema}.json, restore/
+#   tools/golden/run.sh schema     # testdata/golden/schema/cases.json
+#   tools/golden/run.sh platform [domain]  # testdata/golden/platform/<domain>.json
 #   tools/golden/run.sh all
 #
 # Environment overrides:
@@ -115,12 +118,77 @@ run_storage() {
 	ls "$out/.storage" >&2
 }
 
+run_entity() {
+	local out="$REPO/testdata/golden/entity"
+	common_env
+	mkdir -p "$out"
+	local script
+	for script in entity_cases:cases target_cases:target entity_schema_cases:schema; do
+		echo ">> recording ${script%%:*}" >&2
+		(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/${script%%:*}.py" "$out/${script##*:}.json") \
+			>"$TMP/entity.log" 2>&1 || {
+			tail -n 30 "$TMP/entity.log" >&2
+			echo "${script%%:*} failed; see $TMP/entity.log" >&2
+			exit 1
+		}
+	done
+	echo ">> recording restore_cases" >&2
+	rm -rf "$out/restore"
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/restore_cases.py" "$out/restore") \
+		>"$TMP/entity.log" 2>&1 || {
+		tail -n 30 "$TMP/entity.log" >&2
+		echo "restore_cases failed; see $TMP/entity.log" >&2
+		exit 1
+	}
+	echo ">> wrote $out" >&2
+}
+
+run_schema() {
+	local out="$REPO/testdata/golden/schema"
+	common_env
+	mkdir -p "$out"
+	echo ">> recording schema_cases" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/schema_cases.py" "$out/cases.json") \
+		>"$TMP/schema.log" 2>&1 || {
+		tail -n 30 "$TMP/schema.log" >&2
+		echo "schema_cases failed; see $TMP/schema.log" >&2
+		exit 1
+	}
+	echo ">> wrote $out" >&2
+}
+
+# Base platform goldens: every tools/golden/platform_<domain>.py writes
+# testdata/golden/platform/<domain>.json. A domain name limits the run.
+run_platform() {
+	local out="$REPO/testdata/golden/platform"
+	common_env
+	mkdir -p "$out"
+	local script domain
+	for script in "$HERE"/platform_*.py; do
+		domain="$(basename "$script" .py)"
+		domain="${domain#platform_}"
+		[[ "$domain" == common ]] && continue
+		[[ -n "${1:-}" && "$domain" != "$1" ]] && continue
+		echo ">> recording platform $domain" >&2
+		(cd "$HA_CORE" && "$VENV/bin/python" "$script" "$out/$domain.json") \
+			>"$TMP/platform-$domain.log" 2>&1 || {
+			tail -n 30 "$TMP/platform-$domain.log" >&2
+			echo "platform $domain failed; see $TMP/platform-$domain.log" >&2
+			exit 1
+		}
+	done
+	echo ">> wrote $out" >&2
+}
+
 case "${1:-}" in
 template) ensure_venv && run_template ;;
 storage) ensure_venv && run_storage ;;
-all) ensure_venv && run_template && run_storage ;;
+entity) ensure_venv && run_entity ;;
+schema) ensure_venv && run_schema ;;
+platform) ensure_venv && run_platform "${2:-}" ;;
+all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform ;;
 *)
-	echo "usage: $0 {template|storage|all}" >&2
+	echo "usage: $0 {template|storage|entity|schema|platform [domain]|all}" >&2
 	exit 2
 	;;
 esac

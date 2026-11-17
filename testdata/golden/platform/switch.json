@@ -1,0 +1,675 @@
+[
+ {
+  "name": "states and device class",
+  "entities": [
+   {
+    "name": "Plug",
+    "attrs": {
+     "is_on": true,
+     "device_class": "outlet"
+    }
+   },
+   {
+    "name": "Relay",
+    "attrs": {
+     "is_on": false
+    }
+   },
+   {
+    "name": "Unknown"
+   },
+   {
+    "name": "Desc",
+    "description": {
+     "key": "d",
+     "device_class": "switch",
+     "icon": "mdi:power"
+    }
+   },
+   {
+    "name": "Attr wins",
+    "attrs": {
+     "device_class": "outlet"
+    },
+    "description": {
+     "key": "d",
+     "device_class": "switch"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "switch.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "outlet",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "switch.desc": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "switch",
+       "icon": "mdi:power",
+       "friendly_name": "Desc"
+      }
+     },
+     "switch.plug": {
+      "state": "on",
+      "attributes": {
+       "device_class": "outlet",
+       "friendly_name": "Plug"
+      }
+     },
+     "switch.relay": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Relay"
+      }
+     },
+     "switch.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "is_on": true
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "switch.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "outlet",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "switch.desc": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "switch",
+       "icon": "mdi:power",
+       "friendly_name": "Desc"
+      }
+     },
+     "switch.plug": {
+      "state": "on",
+      "attributes": {
+       "device_class": "outlet",
+       "friendly_name": "Plug"
+      }
+     },
+     "switch.relay": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Relay"
+      }
+     },
+     "switch.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      2,
+      {
+       "is_on": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "switch.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "outlet",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "switch.desc": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "switch",
+       "icon": "mdi:power",
+       "friendly_name": "Desc"
+      }
+     },
+     "switch.plug": {
+      "state": "on",
+      "attributes": {
+       "device_class": "outlet",
+       "friendly_name": "Plug"
+      }
+     },
+     "switch.relay": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Relay"
+      }
+     },
+     "switch.unknown": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "switch.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "outlet",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "switch.desc": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "switch",
+       "icon": "mdi:power",
+       "friendly_name": "Desc"
+      }
+     },
+     "switch.plug": {
+      "state": "unavailable",
+      "attributes": {
+       "device_class": "outlet",
+       "friendly_name": "Plug"
+      }
+     },
+     "switch.relay": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Relay"
+      }
+     },
+     "switch.unknown": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "services",
+  "entities": [
+   {
+    "name": "A",
+    "attrs": {
+     "is_on": false
+    },
+    "methods": {
+     "async_turn_on": {
+      "is_on": true
+     },
+     "async_turn_off": {
+      "is_on": false
+     }
+    }
+   },
+   {
+    "name": "B",
+    "attrs": {
+     "is_on": true
+    },
+    "methods": {
+     "async_turn_on": {
+      "is_on": true
+     },
+     "async_turn_off": {
+      "is_on": false
+     }
+    }
+   },
+   {
+    "name": "C",
+    "methods": {
+     "async_turn_on": {
+      "is_on": true
+     },
+     "async_turn_off": {
+      "is_on": false
+     }
+    }
+   },
+   {
+    "name": "Broken",
+    "attrs": {
+     "is_on": false
+    },
+    "raise": {
+     "async_turn_on": "boom"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "switch.a": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "switch.b": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "switch.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "switch.c": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "C"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "switch",
+      "turn_on",
+      {
+       "entity_id": "switch.a"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_turn_on",
+      {}
+     ]
+    ],
+    "states": {
+     "switch.a": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "switch.b": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "switch.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "switch.c": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "C"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "switch",
+      "turn_off",
+      {
+       "entity_id": [
+        "switch.a",
+        "switch.b"
+       ]
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_turn_off",
+      {}
+     ],
+     [
+      1,
+      "async_turn_off",
+      {}
+     ]
+    ],
+    "states": {
+     "switch.a": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "switch.b": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "switch.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "switch.c": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "C"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "switch",
+      "toggle",
+      {
+       "entity_id": "switch.a"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_turn_on",
+      {}
+     ]
+    ],
+    "states": {
+     "switch.a": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "switch.b": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "switch.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "switch.c": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "C"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "switch",
+      "toggle",
+      {
+       "entity_id": "switch.c"
+      }
+     ]
+    },
+    "calls": [
+     [
+      2,
+      "async_turn_on",
+      {}
+     ]
+    ],
+    "states": {
+     "switch.a": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "switch.b": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "switch.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "switch.c": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "C"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "switch",
+      "toggle",
+      {
+       "entity_id": "all"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      0,
+      "async_turn_off",
+      {}
+     ],
+     [
+      1,
+      "async_turn_on",
+      {}
+     ],
+     [
+      2,
+      "async_turn_off",
+      {}
+     ],
+     [
+      3,
+      "async_turn_on",
+      {}
+     ]
+    ],
+    "states": {
+     "switch.a": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "switch.b": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "switch.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "switch.c": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "C"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "switch",
+      "turn_on",
+      {
+       "entity_id": "switch.broken"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      3,
+      "async_turn_on",
+      {}
+     ]
+    ],
+    "states": {
+     "switch.a": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "switch.b": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "switch.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "switch.c": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "C"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "switch",
+      "turn_on",
+      {
+       "entity_id": "switch.a",
+       "brightness": 5
+      }
+     ]
+    },
+    "error": "MultipleInvalid: not a valid option at 'brightness'",
+    "calls": [],
+    "states": {
+     "switch.a": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "switch.b": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "switch.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "switch.c": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "C"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "switch",
+      "turn_on",
+      {}
+     ]
+    },
+    "error": "MultipleInvalid: at least one of [<TargetKey.ENTITY_ID: 'entity_id'>, <TargetKey.DEVICE_ID: 'device_id'>, <TargetKey.AREA_ID: 'area_id'>, <TargetKey.FLOOR_ID: 'floor_id'>, <TargetKey.LABEL_ID: 'label_id'>] is required",
+    "calls": [],
+    "states": {
+     "switch.a": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "switch.b": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "switch.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "switch.c": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "C"
+      }
+     }
+    }
+   }
+  ]
+ }
+]

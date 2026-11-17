@@ -226,11 +226,7 @@ func (f formatSpec) formatFloat(x float64) string {
 			if prec < 0 {
 				body = reprFloat(x)
 			} else {
-				body = strconv.FormatFloat(x, 'g', max(prec, 1), 64)
-				body = fixExponent(body)
-				if !strings.ContainsAny(body, ".e") {
-					body += ".0"
-				}
+				body = formatNoType(x, max(prec, 1))
 			}
 		case 'e', 'E':
 			if prec < 0 {
@@ -628,4 +624,29 @@ func formatField(field string, args []any, kwargs []Kwarg, auto *int) (any, erro
 		v = item
 	}
 	return v, nil
+}
+
+// formatNoType is format(x, ".<p>") with no presentation type: like 'g',
+// except that it switches to scientific notation at exp >= p-1 (not p) and
+// fixed-point output keeps at least one digit after the point.
+func formatNoType(x float64, p int) string {
+	e := strconv.FormatFloat(x, 'e', p-1, 64)
+	exp, _ := strconv.Atoi(e[strings.IndexByte(e, 'e')+1:])
+	if exp < -4 || exp >= p-1 {
+		mant, ex, _ := strings.Cut(e, "e")
+		if strings.Contains(mant, ".") {
+			mant = strings.TrimRight(strings.TrimRight(mant, "0"), ".")
+		}
+		return fixExponent(mant + "e" + ex)
+	}
+	s := strconv.FormatFloat(x, 'f', p-1-exp, 64)
+	if strings.Contains(s, ".") {
+		s = strings.TrimRight(s, "0")
+		if strings.HasSuffix(s, ".") {
+			s += "0"
+		}
+	} else {
+		s += ".0"
+	}
+	return s
 }

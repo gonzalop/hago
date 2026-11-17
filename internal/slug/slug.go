@@ -1,6 +1,10 @@
-package template
+// Package slug implements Home Assistant's slugify (homeassistant.util.slugify):
+// python-slugify's legacy pipeline with text-unidecode transliteration. It
+// is used for entity ids, so it must match Home Assistant exactly.
+package slug
 
 import (
+	_ "embed"
 	"html"
 	"regexp"
 	"strconv"
@@ -9,14 +13,25 @@ import (
 	"golang.org/x/text/unicode/norm"
 )
 
-// Transliterate maps a non-ASCII rune to ASCII for Slugify, like
-// text_unidecode does for Home Assistant. The default keeps only what NFKD
-// decomposition leaves as ASCII (so "é" becomes "e") and drops the rest.
+// data.bin is text_unidecode's table: NUL-separated ASCII replacements,
+// indexed by code point - 1. See unidecode/LICENSE.
 //
-// TODO(decision): text_unidecode's table is Artistic/GPL licensed; whether
-// to embed it (or an equivalent) is an open decision. Until then names in
-// non-Latin scripts slugify differently from Home Assistant.
-var Transliterate = func(_ rune) string { return "" }
+//go:embed unidecode/data.bin
+var tableData string
+
+var table = strings.Split(tableData, "\x00")
+
+// Transliterate returns text_unidecode's ASCII replacement for r ("" for
+// code points beyond the table).
+func Transliterate(r rune) string {
+	if r == 0 {
+		return "\x00"
+	}
+	if int(r)-1 < len(table) {
+		return table[r-1]
+	}
+	return ""
+}
 
 var (
 	slugEntityRe   = regexp.MustCompile(`&([A-Za-z][A-Za-z0-9]*);`)
@@ -44,14 +59,14 @@ func Slugify(text, separator string) string {
 	})
 	s = slugDecimalRe.ReplaceAllStringFunc(s, func(m string) string {
 		n, err := strconv.ParseInt(m[2:len(m)-1], 10, 32)
-		if err != nil || n > 0x10ffff {
+		if err != nil || n > 0x10ffff || (n >= 0xd800 && n <= 0xdfff) {
 			return m
 		}
 		return string(rune(n))
 	})
 	s = slugHexRe.ReplaceAllStringFunc(s, func(m string) string {
 		n, err := strconv.ParseInt(m[3:len(m)-1], 16, 32)
-		if err != nil || n > 0x10ffff {
+		if err != nil || n > 0x10ffff || (n >= 0xd800 && n <= 0xdfff) {
 			return m
 		}
 		return string(rune(n))
@@ -96,3 +111,5 @@ func removeDigitCommas(s string) string {
 	}
 	return b.String()
 }
+
+func isDigit(c byte) bool { return c >= '0' && c <= '9' }

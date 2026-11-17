@@ -14,6 +14,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/slug"
 )
 
 // HostFunc is a global function implemented by the host that needs the
@@ -690,7 +691,7 @@ func registerString(e *Env) {
 		if err != nil {
 			return nil, err
 		}
-		return Slugify(pyval.Str(a[0]), pyval.Str(a[1])), nil
+		return slug.Slugify(pyval.Str(a[0]), pyval.Str(a[1])), nil
 	}, true, true, false)
 	e.Globals["urlencode"] = &pyval.Func{Name: "urlencode", Fn: func(args []any, kwargs []pyval.Kwarg) (any, error) {
 		a, err := bind("urlencode", args, kwargs, []string{"value"}, pyval.Required)

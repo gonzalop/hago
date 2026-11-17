@@ -173,3 +173,31 @@ func TestSlicing(t *testing.T) {
 		t.Errorf("unicode index = %v", v)
 	}
 }
+
+// Expected outputs produced by orjson 3.x (Home Assistant's json_bytes).
+func TestOrjson(t *testing.T) {
+	cases := []struct {
+		v    any
+		want string
+	}{
+		{0.1, "0.1"}, {1.0, "1.0"}, {1e16, "1e+16"}, {1e-5, "0.00001"}, {1.234e-5, "0.00001234"},
+		{9.99e-6, "9.99e-6"}, {1e-7, "1e-7"}, {-2.5e-7, "-2.5e-7"}, {1e15, "1000000000000000.0"},
+		{math.NaN(), "null"}, {math.Copysign(0, -1), "-0.0"}, {1.7976931348623157e308, "1.7976931348623157e+308"},
+		{"é☃\x00 <", "\"é☃\\u0000 <\""},
+		{DictOf("b", int64(1), "a", NewList(int64(1), int64(2))), `{"b":1,"a":[1,2]}`},
+		{true, "true"}, {nil, "null"},
+	}
+	for _, c := range cases {
+		got, err := Orjson(c.v)
+		if err != nil || string(got) != c.want {
+			t.Errorf("Orjson(%s) = %s, %v; want %s", Repr(c.v), got, err, c.want)
+		}
+	}
+	d := NewDict()
+	_ = d.Set(int64(1), int64(4))
+	_ = d.Set(nil, int64(3))
+	_ = d.Set(1.5, int64(5))
+	if got, _ := Orjson(d); string(got) != `{"1":4,"null":3,"1.5":5}` {
+		t.Errorf("non-str keys: %s", got)
+	}
+}

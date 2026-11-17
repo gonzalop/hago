@@ -1,0 +1,11427 @@
+[
+{
+"pattern": "",
+"value": "",
+"match": true
+},
+{
+"pattern": "",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "",
+"value": "ABC",
+"match": true
+},
+{
+"pattern": "",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "",
+"value": "abc\n\n",
+"match": true
+},
+{
+"pattern": "",
+"value": "a\nb",
+"match": true
+},
+{
+"pattern": "",
+"value": "123",
+"match": true
+},
+{
+"pattern": "",
+"value": "١٢٣",
+"match": true
+},
+{
+"pattern": "",
+"value": "12ab",
+"match": true
+},
+{
+"pattern": "",
+"value": "ab12",
+"match": true
+},
+{
+"pattern": "",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "",
+"value": "x\ty",
+"match": true
+},
+{
+"pattern": "",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "",
+"value": "x\u001cy",
+"match": true
+},
+{
+"pattern": "",
+"value": "xy",
+"match": true
+},
+{
+"pattern": "",
+"value": "x​y",
+"match": true
+},
+{
+"pattern": "",
+"value": "héllo",
+"match": true
+},
+{
+"pattern": "",
+"value": "_",
+"match": true
+},
+{
+"pattern": "",
+"value": "Ünï",
+"match": true
+},
+{
+"pattern": "",
+"value": "ⅫⅢ",
+"match": true
+},
+{
+"pattern": "",
+"value": "²",
+"match": true
+},
+{
+"pattern": "",
+"value": "a.b",
+"match": true
+},
+{
+"pattern": "",
+"value": "a-b",
+"match": true
+},
+{
+"pattern": "",
+"value": "a]b",
+"match": true
+},
+{
+"pattern": "",
+"value": "\u0000",
+"match": true
+},
+{
+"pattern": "",
+"value": "\b",
+"match": true
+},
+{
+"pattern": "",
+"value": "AAAA",
+"match": true
+},
+{
+"pattern": "",
+"value": "aaaaaaaaaa",
+"match": true
+},
+{
+"pattern": "",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "",
+"value": "foo@bar.com",
+"match": true
+},
+{
+"pattern": "",
+"value": "+34 600 000 000",
+"match": true
+},
+{
+"pattern": "",
+"value": "#ff00ff",
+"match": true
+},
+{
+"pattern": "",
+"value": "日本",
+"match": true
+},
+{
+"pattern": "abc",
+"value": "",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "abc",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "abc",
+"value": "abc\n\n",
+"match": true
+},
+{
+"pattern": "abc",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "123",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "_",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "²",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "abc",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "^abc$",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "^abc$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "123",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "_",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "²",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "^abc$",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "abc$",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "abc$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "123",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "_",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "²",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "abc$",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "^[a-z]+$",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "^[a-z]+$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "123",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "_",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "²",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "aaaaaaaaaa",
+"match": true
+},
+{
+"pattern": "^[a-z]+$",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "^[a-z]+$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "^[a-z]+$",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "[a-z]+",
+"value": "",
+"match": false
+},
+{
+"pattern": "[a-z]+",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "[a-z]+",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "[a-z]+",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "[a-z]+",
+"value": "abc\n\n",
+"match": true
+},
+{
+"pattern": "[a-z]+",
+"value": "a\nb",
+"match": true
+},
+{
+"pattern": "[a-z]+",
+"value": "123",
+"match": false
+},
+{
+"pattern": "[a-z]+",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "[a-z]+",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "[a-z]+",
+"value": "ab12",
+"match": true
+},
+{
+"pattern": "[a-z]+",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "[a-z]+",
+"value": "x\ty",
+"match": true
+},
+{
+"pattern": "[a-z]+",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "[a-z]+",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "[a-z]+",
+"value": "x\u001cy",
+"match": true
+},
+{
+"pattern": "[a-z]+",
+"value": "xy",
+"match": true
+},
+{
+"pattern": "[a-z]+",
+"value": "x​y",
+"match": true
+},
+{
+"pattern": "[a-z]+",
+"value": "héllo",
+"match": true
+},
+{
+"pattern": "[a-z]+",
+"value": "_",
+"match": false
+},
+{
+"pattern": "[a-z]+",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "[a-z]+",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "[a-z]+",
+"value": "²",
+"match": false
+},
+{
+"pattern": "[a-z]+",
+"value": "a.b",
+"match": true
+},
+{
+"pattern": "[a-z]+",
+"value": "a-b",
+"match": true
+},
+{
+"pattern": "[a-z]+",
+"value": "a]b",
+"match": true
+},
+{
+"pattern": "[a-z]+",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "[a-z]+",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "[a-z]+",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "[a-z]+",
+"value": "aaaaaaaaaa",
+"match": true
+},
+{
+"pattern": "[a-z]+",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "[a-z]+",
+"value": "foo@bar.com",
+"match": true
+},
+{
+"pattern": "[a-z]+",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "[a-z]+",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "[a-z]+",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "123",
+"match": true
+},
+{
+"pattern": "\\d+",
+"value": "١٢٣",
+"match": true
+},
+{
+"pattern": "\\d+",
+"value": "12ab",
+"match": true
+},
+{
+"pattern": "\\d+",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "_",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "²",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "\\d+",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "123",
+"match": true
+},
+{
+"pattern": "^\\d+$",
+"value": "١٢٣",
+"match": true
+},
+{
+"pattern": "^\\d+$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "_",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "²",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "^\\d+$",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "\\D+$",
+"value": "",
+"match": false
+},
+{
+"pattern": "\\D+$",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "ABC",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "abc\n\n",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "a\nb",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "123",
+"match": false
+},
+{
+"pattern": "\\D+$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "\\D+$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "\\D+$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "\\D+$",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "x\ty",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "x\u001cy",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "xy",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "x​y",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "héllo",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "_",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "Ünï",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "ⅫⅢ",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "²",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "a.b",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "a-b",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "a]b",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "\u0000",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "\b",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "AAAA",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "aaaaaaaaaa",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "foo@bar.com",
+"match": true
+},
+{
+"pattern": "\\D+$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "\\D+$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "\\D+$",
+"value": "日本",
+"match": true
+},
+{
+"pattern": "\\w+$",
+"value": "",
+"match": false
+},
+{
+"pattern": "\\w+$",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "\\w+$",
+"value": "ABC",
+"match": true
+},
+{
+"pattern": "\\w+$",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "\\w+$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "\\w+$",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "\\w+$",
+"value": "123",
+"match": true
+},
+{
+"pattern": "\\w+$",
+"value": "١٢٣",
+"match": true
+},
+{
+"pattern": "\\w+$",
+"value": "12ab",
+"match": true
+},
+{
+"pattern": "\\w+$",
+"value": "ab12",
+"match": true
+},
+{
+"pattern": "\\w+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\w+$",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "\\w+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\w+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\w+$",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "\\w+$",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "\\w+$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "\\w+$",
+"value": "héllo",
+"match": true
+},
+{
+"pattern": "\\w+$",
+"value": "_",
+"match": true
+},
+{
+"pattern": "\\w+$",
+"value": "Ünï",
+"match": true
+},
+{
+"pattern": "\\w+$",
+"value": "ⅫⅢ",
+"match": true
+},
+{
+"pattern": "\\w+$",
+"value": "²",
+"match": true
+},
+{
+"pattern": "\\w+$",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "\\w+$",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "\\w+$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "\\w+$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "\\w+$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "\\w+$",
+"value": "AAAA",
+"match": true
+},
+{
+"pattern": "\\w+$",
+"value": "aaaaaaaaaa",
+"match": true
+},
+{
+"pattern": "\\w+$",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "\\w+$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "\\w+$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "\\w+$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "\\w+$",
+"value": "日本",
+"match": true
+},
+{
+"pattern": "^\\W",
+"value": "",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "123",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "_",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "²",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "\u0000",
+"match": true
+},
+{
+"pattern": "^\\W",
+"value": "\b",
+"match": true
+},
+{
+"pattern": "^\\W",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "^\\W",
+"value": "+34 600 000 000",
+"match": true
+},
+{
+"pattern": "^\\W",
+"value": "#ff00ff",
+"match": true
+},
+{
+"pattern": "^\\W",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "a\nb",
+"match": true
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "123",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "x\ty",
+"match": true
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "x\u001cy",
+"match": true
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "xy",
+"match": true
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "_",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "²",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "^\\w+\\s\\w+$",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "123",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "^x\\sy$",
+"value": "x\ty",
+"match": true
+},
+{
+"pattern": "^x\\sy$",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "^x\\sy$",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "^x\\sy$",
+"value": "x\u001cy",
+"match": true
+},
+{
+"pattern": "^x\\sy$",
+"value": "xy",
+"match": true
+},
+{
+"pattern": "^x\\sy$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "_",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "²",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "^x\\sy$",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "123",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "x​y",
+"match": true
+},
+{
+"pattern": "^x\\Sy$",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "_",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "²",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "^x\\Sy$",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "123",
+"match": true
+},
+{
+"pattern": "[\\d]+$",
+"value": "١٢٣",
+"match": true
+},
+{
+"pattern": "[\\d]+$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "_",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "²",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "[\\d]+$",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "[^\\d]+$",
+"value": "",
+"match": false
+},
+{
+"pattern": "[^\\d]+$",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "ABC",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "abc\n\n",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "a\nb",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "123",
+"match": false
+},
+{
+"pattern": "[^\\d]+$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "[^\\d]+$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "[^\\d]+$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "[^\\d]+$",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "x\ty",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "x\u001cy",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "xy",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "x​y",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "héllo",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "_",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "Ünï",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "ⅫⅢ",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "²",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "a.b",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "a-b",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "a]b",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "\u0000",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "\b",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "AAAA",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "aaaaaaaaaa",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "foo@bar.com",
+"match": true
+},
+{
+"pattern": "[^\\d]+$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "[^\\d]+$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "[^\\d]+$",
+"value": "日本",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "",
+"match": false
+},
+{
+"pattern": "[\\D]+$",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "ABC",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "abc\n\n",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "a\nb",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "123",
+"match": false
+},
+{
+"pattern": "[\\D]+$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "[\\D]+$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "[\\D]+$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "[\\D]+$",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "x\ty",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "x\u001cy",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "xy",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "x​y",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "héllo",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "_",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "Ünï",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "ⅫⅢ",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "²",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "a.b",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "a-b",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "a]b",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "\u0000",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "\b",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "AAAA",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "aaaaaaaaaa",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "foo@bar.com",
+"match": true
+},
+{
+"pattern": "[\\D]+$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "[\\D]+$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "[\\D]+$",
+"value": "日本",
+"match": true
+},
+{
+"pattern": "[\\w.]+$",
+"value": "",
+"match": false
+},
+{
+"pattern": "[\\w.]+$",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "[\\w.]+$",
+"value": "ABC",
+"match": true
+},
+{
+"pattern": "[\\w.]+$",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "[\\w.]+$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "[\\w.]+$",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "[\\w.]+$",
+"value": "123",
+"match": true
+},
+{
+"pattern": "[\\w.]+$",
+"value": "١٢٣",
+"match": true
+},
+{
+"pattern": "[\\w.]+$",
+"value": "12ab",
+"match": true
+},
+{
+"pattern": "[\\w.]+$",
+"value": "ab12",
+"match": true
+},
+{
+"pattern": "[\\w.]+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[\\w.]+$",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "[\\w.]+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[\\w.]+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[\\w.]+$",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "[\\w.]+$",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "[\\w.]+$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "[\\w.]+$",
+"value": "héllo",
+"match": true
+},
+{
+"pattern": "[\\w.]+$",
+"value": "_",
+"match": true
+},
+{
+"pattern": "[\\w.]+$",
+"value": "Ünï",
+"match": true
+},
+{
+"pattern": "[\\w.]+$",
+"value": "ⅫⅢ",
+"match": true
+},
+{
+"pattern": "[\\w.]+$",
+"value": "²",
+"match": true
+},
+{
+"pattern": "[\\w.]+$",
+"value": "a.b",
+"match": true
+},
+{
+"pattern": "[\\w.]+$",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "[\\w.]+$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "[\\w.]+$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "[\\w.]+$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "[\\w.]+$",
+"value": "AAAA",
+"match": true
+},
+{
+"pattern": "[\\w.]+$",
+"value": "aaaaaaaaaa",
+"match": true
+},
+{
+"pattern": "[\\w.]+$",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "[\\w.]+$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "[\\w.]+$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "[\\w.]+$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "[\\w.]+$",
+"value": "日本",
+"match": true
+},
+{
+"pattern": "[\\s]",
+"value": "",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "123",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "_",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "²",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "[\\s]",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "(?i)abc$",
+"value": "ABC",
+"match": true
+},
+{
+"pattern": "(?i)abc$",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "(?i)abc$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "123",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "_",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "²",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "(?i)abc$",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "(?i:abc)$",
+"value": "ABC",
+"match": true
+},
+{
+"pattern": "(?i:abc)$",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "(?i:abc)$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "123",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "_",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "²",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "(?i:abc)$",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "a\nb",
+"match": true
+},
+{
+"pattern": "(?s)a.b",
+"value": "123",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "_",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "²",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "a.b",
+"match": true
+},
+{
+"pattern": "(?s)a.b",
+"value": "a-b",
+"match": true
+},
+{
+"pattern": "(?s)a.b",
+"value": "a]b",
+"match": true
+},
+{
+"pattern": "(?s)a.b",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "(?s)a.b",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "123",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "_",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "²",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "a.b",
+"match": true
+},
+{
+"pattern": "a.b",
+"value": "a-b",
+"match": true
+},
+{
+"pattern": "a.b",
+"value": "a]b",
+"match": true
+},
+{
+"pattern": "a.b",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "a.b",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "123",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "_",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "²",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "(?m)^b$",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "(?u)abc",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "(?u)abc",
+"value": "abc\n\n",
+"match": true
+},
+{
+"pattern": "(?u)abc",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "123",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "_",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "²",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "(?u)abc",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "ABC",
+"match": true
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "123",
+"match": true
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "12ab",
+"match": true
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "ab12",
+"match": true
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "_",
+"match": true
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "²",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "AAAA",
+"match": true
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "aaaaaaaaaa",
+"match": true
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "(?a)\\w+$",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "(?x) a b c",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "(?x) a b c",
+"value": "abc\n\n",
+"match": true
+},
+{
+"pattern": "(?x) a b c",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "123",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "_",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "²",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "(?x) a b c",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "",
+"match": true
+},
+{
+"pattern": "a{,2}$",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "123",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "_",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "²",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "a{,2}$",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "123",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "_",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "²",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "aaaaaaaaaa",
+"match": true
+},
+{
+"pattern": "a{2,}",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "a{2,}",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "a{2,}",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "123",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "_",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "²",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "a{1,3}$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "a{1,3}$",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "a{,}",
+"value": "",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "ABC",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "abc\n\n",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "a\nb",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "123",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "١٢٣",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "12ab",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "ab12",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "x\ty",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "x\u001cy",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "xy",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "x​y",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "héllo",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "_",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "Ünï",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "ⅫⅢ",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "²",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "a.b",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "a-b",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "a]b",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "\u0000",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "\b",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "AAAA",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "aaaaaaaaaa",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "foo@bar.com",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "+34 600 000 000",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "#ff00ff",
+"match": true
+},
+{
+"pattern": "a{,}",
+"value": "日本",
+"match": true
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "123",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "_",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "²",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "\\Aabc\\Z",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "abc\\z",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "123",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "_",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "²",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "abc\\z",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "ABC",
+"match": true
+},
+{
+"pattern": "^\\x41",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "123",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "_",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "²",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "AAAA",
+"match": true
+},
+{
+"pattern": "^\\x41",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "^\\x41",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "123",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "_",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "²",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "^\\u00e9",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "123",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "héllo",
+"match": true
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "_",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "²",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "\\u0068\\u00e9",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "ABC",
+"match": true
+},
+{
+"pattern": "^\\U00000041",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "123",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "_",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "²",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "AAAA",
+"match": true
+},
+{
+"pattern": "^\\U00000041",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "^\\U00000041",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "123",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "_",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "²",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "\u0000",
+"match": true
+},
+{
+"pattern": "^\\0",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "^\\0",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "123",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "_",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "²",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "\b",
+"match": true
+},
+{
+"pattern": "[\\b]",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "[\\b]",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "\\bab",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "\\bab",
+"value": "abc\n\n",
+"match": true
+},
+{
+"pattern": "\\bab",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "123",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "ab12",
+"match": true
+},
+{
+"pattern": "\\bab",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "_",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "²",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "\\bab",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "a\\Bb",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "a\\Bb",
+"value": "abc\n\n",
+"match": true
+},
+{
+"pattern": "a\\Bb",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "123",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "ab12",
+"match": true
+},
+{
+"pattern": "a\\Bb",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "_",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "²",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "a\\Bb",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "(?=a)",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "(?=a)",
+"value": "abc\n\n",
+"match": true
+},
+{
+"pattern": "(?=a)",
+"value": "a\nb",
+"match": true
+},
+{
+"pattern": "(?=a)",
+"value": "123",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "ab12",
+"match": true
+},
+{
+"pattern": "(?=a)",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "_",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "²",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "a.b",
+"match": true
+},
+{
+"pattern": "(?=a)",
+"value": "a-b",
+"match": true
+},
+{
+"pattern": "(?=a)",
+"value": "a]b",
+"match": true
+},
+{
+"pattern": "(?=a)",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "aaaaaaaaaa",
+"match": true
+},
+{
+"pattern": "(?=a)",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "(?=a)",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "(?=a)",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "123",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "_",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "²",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "(?!a)a",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "123",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "_",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "²",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "(?<=a)b",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "123",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "_",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "²",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "aaaaaaaaaa",
+"match": true
+},
+{
+"pattern": "(a)\\1",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "(a)\\1",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "(a)\\1",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "123",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "_",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "²",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "aaaaaaaaaa",
+"match": true
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "(?P<n>a)(?P=n)",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "abc\n\n",
+"match": true
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "123",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "ab12",
+"match": true
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "_",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "²",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "(?P<n>a)b",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "(?<n>a)",
+"value": null,
+"match": null
+},
+{
+"pattern": "(?>a)",
+"value": "",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "(?>a)",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "(?>a)",
+"value": "abc\n\n",
+"match": true
+},
+{
+"pattern": "(?>a)",
+"value": "a\nb",
+"match": true
+},
+{
+"pattern": "(?>a)",
+"value": "123",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "ab12",
+"match": true
+},
+{
+"pattern": "(?>a)",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "_",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "²",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "a.b",
+"match": true
+},
+{
+"pattern": "(?>a)",
+"value": "a-b",
+"match": true
+},
+{
+"pattern": "(?>a)",
+"value": "a]b",
+"match": true
+},
+{
+"pattern": "(?>a)",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "aaaaaaaaaa",
+"match": true
+},
+{
+"pattern": "(?>a)",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "(?>a)",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "(?>a)",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "a*+",
+"value": "",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "ABC",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "abc\n\n",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "a\nb",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "123",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "١٢٣",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "12ab",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "ab12",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "x\ty",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "x\u001cy",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "xy",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "x​y",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "héllo",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "_",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "Ünï",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "ⅫⅢ",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "²",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "a.b",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "a-b",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "a]b",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "\u0000",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "\b",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "AAAA",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "aaaaaaaaaa",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "foo@bar.com",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "+34 600 000 000",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "#ff00ff",
+"match": true
+},
+{
+"pattern": "a*+",
+"value": "日本",
+"match": true
+},
+{
+"pattern": "(?#c)a",
+"value": "",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "(?#c)a",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "(?#c)a",
+"value": "abc\n\n",
+"match": true
+},
+{
+"pattern": "(?#c)a",
+"value": "a\nb",
+"match": true
+},
+{
+"pattern": "(?#c)a",
+"value": "123",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "ab12",
+"match": true
+},
+{
+"pattern": "(?#c)a",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "_",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "²",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "a.b",
+"match": true
+},
+{
+"pattern": "(?#c)a",
+"value": "a-b",
+"match": true
+},
+{
+"pattern": "(?#c)a",
+"value": "a]b",
+"match": true
+},
+{
+"pattern": "(?#c)a",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "aaaaaaaaaa",
+"match": true
+},
+{
+"pattern": "(?#c)a",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "(?#c)a",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "(?#c)a",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "abc\n\n",
+"match": true
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "123",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "ab12",
+"match": true
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "_",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "²",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "(a)?(?(1)b|c)",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "123",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "_",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "²",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "a]b",
+"match": true
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "[[:alpha:]]",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "[]a]",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "[]a]",
+"value": "abc\n\n",
+"match": true
+},
+{
+"pattern": "[]a]",
+"value": "a\nb",
+"match": true
+},
+{
+"pattern": "[]a]",
+"value": "123",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "ab12",
+"match": true
+},
+{
+"pattern": "[]a]",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "_",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "²",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "a.b",
+"match": true
+},
+{
+"pattern": "[]a]",
+"value": "a-b",
+"match": true
+},
+{
+"pattern": "[]a]",
+"value": "a]b",
+"match": true
+},
+{
+"pattern": "[]a]",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "aaaaaaaaaa",
+"match": true
+},
+{
+"pattern": "[]a]",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "[]a]",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "[]a]",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "[^]a]",
+"value": "",
+"match": false
+},
+{
+"pattern": "[^]a]",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "[^]a]",
+"value": "ABC",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "[^]a]",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "[^]a]",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "[^]a]",
+"value": "123",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "١٢٣",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "12ab",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "[^]a]",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "x\ty",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "x y",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "x\u001cy",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "xy",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "x​y",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "héllo",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "_",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "Ünï",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "ⅫⅢ",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "²",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "[^]a]",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "[^]a]",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "[^]a]",
+"value": "\u0000",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "\b",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "AAAA",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "[^]a]",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "[^]a]",
+"value": "foo@bar.com",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "+34 600 000 000",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "#ff00ff",
+"match": true
+},
+{
+"pattern": "[^]a]",
+"value": "日本",
+"match": true
+},
+{
+"pattern": "a\\-b",
+"value": "",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "123",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "_",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "²",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "a-b",
+"match": true
+},
+{
+"pattern": "a\\-b",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "a\\-b",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "123",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "_",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "²",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "a-b",
+"match": true
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "aaaaaaaaaa",
+"match": true
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "[a\\-b]+$",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "123",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "_",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "²",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "\\.",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "123",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "_",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "²",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "\\é",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "\\pL",
+"value": null,
+"match": null
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "123",
+"match": true
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "12ab",
+"match": true
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "_",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "²",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "\\N{DIGIT ONE}",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "123",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "_",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "²",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "^[0-9a-fA-F]{6}$",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "123",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "_",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "²",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "#ff00ff",
+"match": true
+},
+{
+"pattern": "^#[0-9a-f]{6}$",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "123",
+"match": true
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "_",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "²",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "+34 600 000 000",
+"match": true
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "^\\+?[0-9 ]+$",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "123",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "_",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "²",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "foo@bar.com",
+"match": true
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "^[^@]+@[^@]+\\.[a-z]+$",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "a|b$",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "a|b$",
+"value": "abc\n\n",
+"match": true
+},
+{
+"pattern": "a|b$",
+"value": "a\nb",
+"match": true
+},
+{
+"pattern": "a|b$",
+"value": "123",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "ab12",
+"match": true
+},
+{
+"pattern": "a|b$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "_",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "²",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "a.b",
+"match": true
+},
+{
+"pattern": "a|b$",
+"value": "a-b",
+"match": true
+},
+{
+"pattern": "a|b$",
+"value": "a]b",
+"match": true
+},
+{
+"pattern": "a|b$",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "aaaaaaaaaa",
+"match": true
+},
+{
+"pattern": "a|b$",
+"value": "aaa",
+"match": true
+},
+{
+"pattern": "a|b$",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "a|b$",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "abc",
+"match": true
+},
+{
+"pattern": "(abc$)",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "abc\n",
+"match": true
+},
+{
+"pattern": "(abc$)",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "123",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "_",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "²",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "(abc$)",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "123",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "_",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "²",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "a$b",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "(",
+"value": null,
+"match": null
+},
+{
+"pattern": "[a-",
+"value": null,
+"match": null
+},
+{
+"pattern": "a{1001}",
+"value": "",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "abc",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "ABC",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "abc\n",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "abc\n\n",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "a\nb",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "123",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "١٢٣",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "12ab",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "ab12",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "x\ty",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "x y",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "x\u001cy",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "xy",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "x​y",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "héllo",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "_",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "Ünï",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "ⅫⅢ",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "²",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "a.b",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "a-b",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "a]b",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "\u0000",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "\b",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "AAAA",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "aaaaaaaaaa",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "aaa",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "foo@bar.com",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "+34 600 000 000",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "#ff00ff",
+"match": false
+},
+{
+"pattern": "a{1001}",
+"value": "日本",
+"match": false
+},
+{
+"pattern": "\\q",
+"value": null,
+"match": null
+},
+{
+"pattern": "a**",
+"value": null,
+"match": null
+},
+{
+"pattern": "x{2,1}",
+"value": null,
+"match": null
+}
+]

@@ -1,0 +1,91 @@
+{
+  "now": "2026-06-15T12:00:00+00:00",
+  "lookups": {
+    "sensor.legacy": {
+      "state": {
+        "entity_id": "sensor.legacy",
+        "state": "21.5",
+        "attributes": {
+          "unit_of_measurement": "°C",
+          "friendly_name": "Legacy"
+        },
+        "last_changed": "2026-06-14T08:30:15.123456+00:00",
+        "last_reported": "2026-06-14T08:30:15.123456+00:00",
+        "last_updated": "2026-06-14T08:30:15.123456+00:00",
+        "context": {
+          "id": "01J0000000000000000000000A",
+          "parent_id": null,
+          "user_id": null
+        }
+      },
+      "extra_data": null,
+      "last_seen": "2026-06-14T08:30:16.123461+00:00",
+      "entity_registry_id": "cd613e30d8f16adf91b7584a2265b1f5"
+    },
+    "light.renamed_new": {
+      "state": {
+        "entity_id": "light.renamed_new",
+        "state": "on",
+        "attributes": {
+          "brightness": 128,
+          "rgb_color": [
+            255,
+            10,
+            0
+          ],
+          "supported_features": 0
+        },
+        "last_changed": "2026-06-14T08:30:15.123456+00:00",
+        "last_reported": "2026-06-14T08:31:16.123461+00:00",
+        "last_updated": "2026-06-14T08:30:16.123461+00:00",
+        "context": {
+          "id": "01J0000000000000000000000B",
+          "parent_id": "01J0000000000000000000000C",
+          "user_id": "abc"
+        }
+      },
+      "extra_data": null,
+      "last_seen": "2026-06-14T08:30:16.123461+00:00",
+      "entity_registry_id": "7311d8a3c2ce6f447ed4d57b1e2feb89"
+    },
+    "light.renamed_old": null,
+    "switch.orphan": {
+      "state": {
+        "entity_id": "switch.orphan",
+        "state": "off",
+        "attributes": {
+          "friendly_name": "Orphan",
+          "list": [
+            1,
+            2.5,
+            "x",
+            null,
+            true
+          ],
+          "nested": {
+            "a": null,
+            "b": {
+              "c": -0.1
+            }
+          }
+        },
+        "last_changed": "2026-06-14T08:30:15.123456+00:00",
+        "last_reported": "2026-06-14T08:30:15.123456+00:00",
+        "last_updated": "2026-06-14T08:30:15.123456+00:00",
+        "context": {
+          "id": "01J0000000000000000000000A",
+          "parent_id": null,
+          "user_id": null
+        }
+      },
+      "extra_data": {
+        "native_value": 1.5,
+        "native_unit_of_measurement": "W",
+        "when": "2026-06-14T08:30:15+00:00"
+      },
+      "last_seen": "2026-06-14T12:00:00+00:00",
+      "entity_registry_id": null
+    },
+    "sensor.nope": null
+  }
+}

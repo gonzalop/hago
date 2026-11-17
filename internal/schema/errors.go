@@ -1,0 +1,146 @@
+// Package schema is the subset of probatio (Home Assistant's voluptuous
+// successor) and helpers/config_validation.py that service schemas need:
+// mapping schemas with Required/Optional/Exclusive/Inclusive/Remove keys
+// and the common validators, with probatio's error messages and paths.
+//
+// Values are pyval values: nil, bool, int64, float64, string,
+// *pyval.List, pyval.Tuple and *pyval.Dict.
+package schema
+
+import (
+	"regexp"
+	"strings"
+
+	"github.com/gonzalop/hago/internal/pyval"
+)
+
+// Invalid is a validation error (probatio.Invalid). When validation
+// collects several errors (MultipleInvalid), the receiver is the first one
+// and Errors holds all of them; str() of a MultipleInvalid is its first
+// error, as in probatio.
+type Invalid struct {
+	Msg  string
+	Path []any // string keys, int indexes and Group segments
+	// Candidates are the "did you mean" suggestions already in Msg.
+	Candidates []string
+	Errors     []*Invalid
+}
+
+// Group is the path segment of an Exclusive or Inclusive group
+// (VirtualPathComponent); it renders as <name>.
+type Group string
+
+// PyRepr renders the group like VirtualPathComponent.
+func (g Group) PyRepr() string { return "<" + string(g) + ">" }
+
+// Errorf returns an Invalid without a path.
+func Errorf(msg string) *Invalid { return &Invalid{Msg: msg} }
+
+func (e *Invalid) Error() string {
+	if len(e.Path) == 0 {
+		return e.Msg
+	}
+	return e.Msg + " at '" + RenderPath(e.Path) + "'"
+}
+
+// leaves returns the individual errors of e.
+func (e *Invalid) leaves() []*Invalid {
+	if len(e.Errors) > 0 {
+		return e.Errors
+	}
+	return []*Invalid{e}
+}
+
+// prepend returns err with the path prefix added to every leaf.
+func prepend(err error, prefix ...any) *Invalid {
+	iv := asInvalid(err)
+	var out []*Invalid
+	for _, l := range iv.leaves() {
+		out = append(out, &Invalid{Msg: l.Msg, Candidates: l.Candidates, Path: append(append([]any{}, prefix...), l.Path...)})
+	}
+	return multiple(out)
+}
+
+// multiple returns the MultipleInvalid of errs (the first, carrying all).
+func multiple(errs []*Invalid) *Invalid {
+	if len(errs) == 1 {
+		return errs[0]
+	}
+	first := *errs[0]
+	first.Errors = errs
+	return &first
+}
+
+// asInvalid converts a validator error; a plain error becomes its message.
+func asInvalid(err error) *Invalid {
+	if iv, ok := err.(*Invalid); ok {
+		return iv
+	}
+	return &Invalid{Msg: err.Error()}
+}
+
+var bareKey = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_-]*$`)
+
+const maxPathSegment = 500
+
+// RenderPath renders an error path as probatio does: dotted bare keys,
+// [n] indexes and [repr] for anything else.
+func RenderPath(path []any) string {
+	var b strings.Builder
+	for _, seg := range path {
+		switch s := seg.(type) {
+		case string:
+			if len(s) <= maxPathSegment && bareKey.MatchString(s) {
+				if b.Len() > 0 {
+					b.WriteByte('.')
+				}
+				b.WriteString(s)
+				continue
+			}
+		case Group:
+			if len(s)+2 <= maxPathSegment && bareKey.MatchString(string(s)) {
+				if b.Len() > 0 {
+					b.WriteByte('.')
+				}
+				b.WriteString(s.PyRepr())
+				continue
+			}
+		case int:
+			b.WriteString("[" + pyval.Str(int64(s)) + "]")
+			continue
+		case int64:
+			b.WriteString("[" + pyval.Str(s) + "]")
+			continue
+		}
+		text := pyval.Repr(seg)
+		if len(text) > maxPathSegment {
+			text = text[:maxPathSegment-3] + "..."
+		}
+		b.WriteString("[" + text + "]")
+	}
+	return b.String()
+}
+
+// suggest appends probatio's ", did you mean ...?" to msg when value is a
+// string close to members of pool.
+func suggest(e *Invalid, value any, pool []string) *Invalid {
+	s, ok := value.(string)
+	if !ok || len(pool) == 0 {
+		return e
+	}
+	c := closeMatches(s, pool, 3, 0.7)
+	if len(c) == 0 {
+		return e
+	}
+	quoted := make([]string, len(c))
+	for i, x := range c {
+		quoted[i] = pyval.Repr(x)
+	}
+	text := quoted[0]
+	if len(quoted) > 1 {
+		text = strings.Join(quoted[:len(quoted)-1], ", ") + " or " + quoted[len(quoted)-1]
+	}
+	e.Msg += ", did you mean " + text + "?"
+	e.Candidates = c
+	return e
+}

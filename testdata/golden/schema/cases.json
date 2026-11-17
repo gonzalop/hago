@@ -1,0 +1,4437 @@
+[
+ {
+  "schema": "string",
+  "value": null,
+  "error": "string value is None",
+  "path": []
+ },
+ {
+  "schema": "string",
+  "value": true,
+  "ok": "True"
+ },
+ {
+  "schema": "string",
+  "value": false,
+  "ok": "False"
+ },
+ {
+  "schema": "string",
+  "value": 0,
+  "ok": "0"
+ },
+ {
+  "schema": "string",
+  "value": 1,
+  "ok": "1"
+ },
+ {
+  "schema": "string",
+  "value": -1,
+  "ok": "-1"
+ },
+ {
+  "schema": "string",
+  "value": 2,
+  "ok": "2"
+ },
+ {
+  "schema": "string",
+  "value": 255,
+  "ok": "255"
+ },
+ {
+  "schema": "string",
+  "value": 256,
+  "ok": "256"
+ },
+ {
+  "schema": "string",
+  "value": 1.5,
+  "ok": "1.5"
+ },
+ {
+  "schema": "string",
+  "value": -0.5,
+  "ok": "-0.5"
+ },
+ {
+  "schema": "string",
+  "value": 360.5,
+  "ok": "360.5"
+ },
+ {
+  "schema": "string",
+  "value": 100.0,
+  "ok": "100.0"
+ },
+ {
+  "schema": "string",
+  "value": "",
+  "ok": ""
+ },
+ {
+  "schema": "string",
+  "value": "x",
+  "ok": "x"
+ },
+ {
+  "schema": "string",
+  "value": "Short",
+  "ok": "Short"
+ },
+ {
+  "schema": "string",
+  "value": "short",
+  "ok": "short"
+ },
+ {
+  "schema": "string",
+  "value": "1",
+  "ok": "1"
+ },
+ {
+  "schema": "string",
+  "value": "1.5",
+  "ok": "1.5"
+ },
+ {
+  "schema": "string",
+  "value": " 2 ",
+  "ok": " 2 "
+ },
+ {
+  "schema": "string",
+  "value": "1e3",
+  "ok": "1e3"
+ },
+ {
+  "schema": "string",
+  "value": "nan",
+  "ok": "nan"
+ },
+ {
+  "schema": "string",
+  "value": "inf",
+  "ok": "inf"
+ },
+ {
+  "schema": "string",
+  "value": "on",
+  "ok": "on"
+ },
+ {
+  "schema": "string",
+  "value": "OFF",
+  "ok": "OFF"
+ },
+ {
+  "schema": "string",
+  "value": "yes",
+  "ok": "yes"
+ },
+ {
+  "schema": "string",
+  "value": [
+   1
+  ],
+  "error": "value should be a string",
+  "path": []
+ },
+ {
+  "schema": "string",
+  "value": {
+   "a": 1
+  },
+  "error": "value should be a string",
+  "path": []
+ },
+ {
+  "schema": "boolean",
+  "value": null,
+  "error": "invalid boolean value None",
+  "path": []
+ },
+ {
+  "schema": "boolean",
+  "value": true,
+  "ok": true
+ },
+ {
+  "schema": "boolean",
+  "value": false,
+  "ok": false
+ },
+ {
+  "schema": "boolean",
+  "value": 0,
+  "ok": false
+ },
+ {
+  "schema": "boolean",
+  "value": 1,
+  "ok": true
+ },
+ {
+  "schema": "boolean",
+  "value": -1,
+  "ok": true
+ },
+ {
+  "schema": "boolean",
+  "value": 2,
+  "ok": true
+ },
+ {
+  "schema": "boolean",
+  "value": 255,
+  "ok": true
+ },
+ {
+  "schema": "boolean",
+  "value": 256,
+  "ok": true
+ },
+ {
+  "schema": "boolean",
+  "value": 1.5,
+  "ok": true
+ },
+ {
+  "schema": "boolean",
+  "value": -0.5,
+  "ok": true
+ },
+ {
+  "schema": "boolean",
+  "value": 360.5,
+  "ok": true
+ },
+ {
+  "schema": "boolean",
+  "value": 100.0,
+  "ok": true
+ },
+ {
+  "schema": "boolean",
+  "value": "",
+  "error": "invalid boolean value ",
+  "path": []
+ },
+ {
+  "schema": "boolean",
+  "value": "x",
+  "error": "invalid boolean value x",
+  "path": []
+ },
+ {
+  "schema": "boolean",
+  "value": "Short",
+  "error": "invalid boolean value short",
+  "path": []
+ },
+ {
+  "schema": "boolean",
+  "value": "short",
+  "error": "invalid boolean value short",
+  "path": []
+ },
+ {
+  "schema": "boolean",
+  "value": "1",
+  "ok": true
+ },
+ {
+  "schema": "boolean",
+  "value": "1.5",
+  "error": "invalid boolean value 1.5",
+  "path": []
+ },
+ {
+  "schema": "boolean",
+  "value": " 2 ",
+  "error": "invalid boolean value 2",
+  "path": []
+ },
+ {
+  "schema": "boolean",
+  "value": "1e3",
+  "error": "invalid boolean value 1e3",
+  "path": []
+ },
+ {
+  "schema": "boolean",
+  "value": "nan",
+  "error": "invalid boolean value nan",
+  "path": []
+ },
+ {
+  "schema": "boolean",
+  "value": "inf",
+  "error": "invalid boolean value inf",
+  "path": []
+ },
+ {
+  "schema": "boolean",
+  "value": "on",
+  "ok": true
+ },
+ {
+  "schema": "boolean",
+  "value": "OFF",
+  "ok": false
+ },
+ {
+  "schema": "boolean",
+  "value": "yes",
+  "ok": true
+ },
+ {
+  "schema": "boolean",
+  "value": [
+   1
+  ],
+  "error": "invalid boolean value [1]",
+  "path": []
+ },
+ {
+  "schema": "boolean",
+  "value": {
+   "a": 1
+  },
+  "error": "invalid boolean value {'a': 1}",
+  "path": []
+ },
+ {
+  "schema": "byte",
+  "value": null,
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "byte",
+  "value": true,
+  "ok": 1
+ },
+ {
+  "schema": "byte",
+  "value": false,
+  "ok": 0
+ },
+ {
+  "schema": "byte",
+  "value": 0,
+  "ok": 0
+ },
+ {
+  "schema": "byte",
+  "value": 1,
+  "ok": 1
+ },
+ {
+  "schema": "byte",
+  "value": -1,
+  "error": "value must be at least 0",
+  "path": []
+ },
+ {
+  "schema": "byte",
+  "value": 2,
+  "ok": 2
+ },
+ {
+  "schema": "byte",
+  "value": 255,
+  "ok": 255
+ },
+ {
+  "schema": "byte",
+  "value": 256,
+  "error": "value must be at most 255",
+  "path": []
+ },
+ {
+  "schema": "byte",
+  "value": 1.5,
+  "ok": 1
+ },
+ {
+  "schema": "byte",
+  "value": -0.5,
+  "ok": 0
+ },
+ {
+  "schema": "byte",
+  "value": 360.5,
+  "error": "value must be at most 255",
+  "path": []
+ },
+ {
+  "schema": "byte",
+  "value": 100.0,
+  "ok": 100
+ },
+ {
+  "schema": "byte",
+  "value": "",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "byte",
+  "value": "x",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "byte",
+  "value": "Short",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "byte",
+  "value": "short",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "byte",
+  "value": "1",
+  "ok": 1
+ },
+ {
+  "schema": "byte",
+  "value": "1.5",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "byte",
+  "value": " 2 ",
+  "ok": 2
+ },
+ {
+  "schema": "byte",
+  "value": "1e3",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "byte",
+  "value": "nan",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "byte",
+  "value": "inf",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "byte",
+  "value": "on",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "byte",
+  "value": "OFF",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "byte",
+  "value": "yes",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "byte",
+  "value": [
+   1
+  ],
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "byte",
+  "value": {
+   "a": 1
+  },
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": null,
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": true,
+  "ok": 1.0
+ },
+ {
+  "schema": "small_float",
+  "value": false,
+  "ok": 0.0
+ },
+ {
+  "schema": "small_float",
+  "value": 0,
+  "ok": 0.0
+ },
+ {
+  "schema": "small_float",
+  "value": 1,
+  "ok": 1.0
+ },
+ {
+  "schema": "small_float",
+  "value": -1,
+  "error": "value must be at least 0",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": 2,
+  "error": "value must be at most 1",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": 255,
+  "error": "value must be at most 1",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": 256,
+  "error": "value must be at most 1",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": 1.5,
+  "error": "value must be at most 1",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": -0.5,
+  "error": "value must be at least 0",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": 360.5,
+  "error": "value must be at most 1",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": 100.0,
+  "error": "value must be at most 1",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": "",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": "x",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": "Short",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": "short",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": "1",
+  "ok": 1.0
+ },
+ {
+  "schema": "small_float",
+  "value": "1.5",
+  "error": "value must be at most 1",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": " 2 ",
+  "error": "value must be at most 1",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": "1e3",
+  "error": "value must be at most 1",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": "nan",
+  "error": "value must be at least 0",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": "inf",
+  "error": "value must be at most 1",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": "on",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": "OFF",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": "yes",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": [
+   1
+  ],
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "small_float",
+  "value": {
+   "a": 1
+  },
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "positive_int",
+  "value": null,
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "positive_int",
+  "value": true,
+  "ok": 1
+ },
+ {
+  "schema": "positive_int",
+  "value": false,
+  "ok": 0
+ },
+ {
+  "schema": "positive_int",
+  "value": 0,
+  "ok": 0
+ },
+ {
+  "schema": "positive_int",
+  "value": 1,
+  "ok": 1
+ },
+ {
+  "schema": "positive_int",
+  "value": -1,
+  "error": "value must be at least 0",
+  "path": []
+ },
+ {
+  "schema": "positive_int",
+  "value": 2,
+  "ok": 2
+ },
+ {
+  "schema": "positive_int",
+  "value": 255,
+  "ok": 255
+ },
+ {
+  "schema": "positive_int",
+  "value": 256,
+  "ok": 256
+ },
+ {
+  "schema": "positive_int",
+  "value": 1.5,
+  "ok": 1
+ },
+ {
+  "schema": "positive_int",
+  "value": -0.5,
+  "ok": 0
+ },
+ {
+  "schema": "positive_int",
+  "value": 360.5,
+  "ok": 360
+ },
+ {
+  "schema": "positive_int",
+  "value": 100.0,
+  "ok": 100
+ },
+ {
+  "schema": "positive_int",
+  "value": "",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "positive_int",
+  "value": "x",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "positive_int",
+  "value": "Short",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "positive_int",
+  "value": "short",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "positive_int",
+  "value": "1",
+  "ok": 1
+ },
+ {
+  "schema": "positive_int",
+  "value": "1.5",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "positive_int",
+  "value": " 2 ",
+  "ok": 2
+ },
+ {
+  "schema": "positive_int",
+  "value": "1e3",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "positive_int",
+  "value": "nan",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "positive_int",
+  "value": "inf",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "positive_int",
+  "value": "on",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "positive_int",
+  "value": "OFF",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "positive_int",
+  "value": "yes",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "positive_int",
+  "value": [
+   1
+  ],
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "positive_int",
+  "value": {
+   "a": 1
+  },
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "positive_float",
+  "value": null,
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "positive_float",
+  "value": true,
+  "ok": 1.0
+ },
+ {
+  "schema": "positive_float",
+  "value": false,
+  "ok": 0.0
+ },
+ {
+  "schema": "positive_float",
+  "value": 0,
+  "ok": 0.0
+ },
+ {
+  "schema": "positive_float",
+  "value": 1,
+  "ok": 1.0
+ },
+ {
+  "schema": "positive_float",
+  "value": -1,
+  "error": "value must be at least 0",
+  "path": []
+ },
+ {
+  "schema": "positive_float",
+  "value": 2,
+  "ok": 2.0
+ },
+ {
+  "schema": "positive_float",
+  "value": 255,
+  "ok": 255.0
+ },
+ {
+  "schema": "positive_float",
+  "value": 256,
+  "ok": 256.0
+ },
+ {
+  "schema": "positive_float",
+  "value": 1.5,
+  "ok": 1.5
+ },
+ {
+  "schema": "positive_float",
+  "value": -0.5,
+  "error": "value must be at least 0",
+  "path": []
+ },
+ {
+  "schema": "positive_float",
+  "value": 360.5,
+  "ok": 360.5
+ },
+ {
+  "schema": "positive_float",
+  "value": 100.0,
+  "ok": 100.0
+ },
+ {
+  "schema": "positive_float",
+  "value": "",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "positive_float",
+  "value": "x",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "positive_float",
+  "value": "Short",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "positive_float",
+  "value": "short",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "positive_float",
+  "value": "1",
+  "ok": 1.0
+ },
+ {
+  "schema": "positive_float",
+  "value": "1.5",
+  "ok": 1.5
+ },
+ {
+  "schema": "positive_float",
+  "value": " 2 ",
+  "ok": 2.0
+ },
+ {
+  "schema": "positive_float",
+  "value": "1e3",
+  "ok": 1000.0
+ },
+ {
+  "schema": "positive_float",
+  "value": "nan",
+  "error": "value must be at least 0",
+  "path": []
+ },
+ {
+  "schema": "positive_float",
+  "value": "inf",
+  "ok": "Infinity"
+ },
+ {
+  "schema": "positive_float",
+  "value": "on",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "positive_float",
+  "value": "OFF",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "positive_float",
+  "value": "yes",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "positive_float",
+  "value": [
+   1
+  ],
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "positive_float",
+  "value": {
+   "a": 1
+  },
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": null,
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": true,
+  "ok": true
+ },
+ {
+  "schema": "bool",
+  "value": false,
+  "ok": false
+ },
+ {
+  "schema": "bool",
+  "value": 0,
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": 1,
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": -1,
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": 2,
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": 255,
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": 256,
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": 1.5,
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": -0.5,
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": 360.5,
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": 100.0,
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": "",
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": "x",
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": "Short",
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": "short",
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": "1",
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": "1.5",
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": " 2 ",
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": "1e3",
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": "nan",
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": "inf",
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": "on",
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": "OFF",
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": "yes",
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": [
+   1
+  ],
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "bool",
+  "value": {
+   "a": 1
+  },
+  "error": "expected bool",
+  "path": []
+ },
+ {
+  "schema": "str",
+  "value": null,
+  "error": "expected str",
+  "path": []
+ },
+ {
+  "schema": "str",
+  "value": true,
+  "error": "expected str",
+  "path": []
+ },
+ {
+  "schema": "str",
+  "value": false,
+  "error": "expected str",
+  "path": []
+ },
+ {
+  "schema": "str",
+  "value": 0,
+  "error": "expected str",
+  "path": []
+ },
+ {
+  "schema": "str",
+  "value": 1,
+  "error": "expected str",
+  "path": []
+ },
+ {
+  "schema": "str",
+  "value": -1,
+  "error": "expected str",
+  "path": []
+ },
+ {
+  "schema": "str",
+  "value": 2,
+  "error": "expected str",
+  "path": []
+ },
+ {
+  "schema": "str",
+  "value": 255,
+  "error": "expected str",
+  "path": []
+ },
+ {
+  "schema": "str",
+  "value": 256,
+  "error": "expected str",
+  "path": []
+ },
+ {
+  "schema": "str",
+  "value": 1.5,
+  "error": "expected str",
+  "path": []
+ },
+ {
+  "schema": "str",
+  "value": -0.5,
+  "error": "expected str",
+  "path": []
+ },
+ {
+  "schema": "str",
+  "value": 360.5,
+  "error": "expected str",
+  "path": []
+ },
+ {
+  "schema": "str",
+  "value": 100.0,
+  "error": "expected str",
+  "path": []
+ },
+ {
+  "schema": "str",
+  "value": "",
+  "ok": ""
+ },
+ {
+  "schema": "str",
+  "value": "x",
+  "ok": "x"
+ },
+ {
+  "schema": "str",
+  "value": "Short",
+  "ok": "Short"
+ },
+ {
+  "schema": "str",
+  "value": "short",
+  "ok": "short"
+ },
+ {
+  "schema": "str",
+  "value": "1",
+  "ok": "1"
+ },
+ {
+  "schema": "str",
+  "value": "1.5",
+  "ok": "1.5"
+ },
+ {
+  "schema": "str",
+  "value": " 2 ",
+  "ok": " 2 "
+ },
+ {
+  "schema": "str",
+  "value": "1e3",
+  "ok": "1e3"
+ },
+ {
+  "schema": "str",
+  "value": "nan",
+  "ok": "nan"
+ },
+ {
+  "schema": "str",
+  "value": "inf",
+  "ok": "inf"
+ },
+ {
+  "schema": "str",
+  "value": "on",
+  "ok": "on"
+ },
+ {
+  "schema": "str",
+  "value": "OFF",
+  "ok": "OFF"
+ },
+ {
+  "schema": "str",
+  "value": "yes",
+  "ok": "yes"
+ },
+ {
+  "schema": "str",
+  "value": [
+   1
+  ],
+  "error": "expected str",
+  "path": []
+ },
+ {
+  "schema": "str",
+  "value": {
+   "a": 1
+  },
+  "error": "expected str",
+  "path": []
+ },
+ {
+  "schema": "int",
+  "value": null,
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "int",
+  "value": true,
+  "ok": true
+ },
+ {
+  "schema": "int",
+  "value": false,
+  "ok": false
+ },
+ {
+  "schema": "int",
+  "value": 0,
+  "ok": 0
+ },
+ {
+  "schema": "int",
+  "value": 1,
+  "ok": 1
+ },
+ {
+  "schema": "int",
+  "value": -1,
+  "ok": -1
+ },
+ {
+  "schema": "int",
+  "value": 2,
+  "ok": 2
+ },
+ {
+  "schema": "int",
+  "value": 255,
+  "ok": 255
+ },
+ {
+  "schema": "int",
+  "value": 256,
+  "ok": 256
+ },
+ {
+  "schema": "int",
+  "value": 1.5,
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "int",
+  "value": -0.5,
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "int",
+  "value": 360.5,
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "int",
+  "value": 100.0,
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "int",
+  "value": "",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "int",
+  "value": "x",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "int",
+  "value": "Short",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "int",
+  "value": "short",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "int",
+  "value": "1",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "int",
+  "value": "1.5",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "int",
+  "value": " 2 ",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "int",
+  "value": "1e3",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "int",
+  "value": "nan",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "int",
+  "value": "inf",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "int",
+  "value": "on",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "int",
+  "value": "OFF",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "int",
+  "value": "yes",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "int",
+  "value": [
+   1
+  ],
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "int",
+  "value": {
+   "a": 1
+  },
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "float",
+  "value": null,
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "float",
+  "value": true,
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "float",
+  "value": false,
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "float",
+  "value": 0,
+  "ok": 0.0
+ },
+ {
+  "schema": "float",
+  "value": 1,
+  "ok": 1.0
+ },
+ {
+  "schema": "float",
+  "value": -1,
+  "ok": -1.0
+ },
+ {
+  "schema": "float",
+  "value": 2,
+  "ok": 2.0
+ },
+ {
+  "schema": "float",
+  "value": 255,
+  "ok": 255.0
+ },
+ {
+  "schema": "float",
+  "value": 256,
+  "ok": 256.0
+ },
+ {
+  "schema": "float",
+  "value": 1.5,
+  "ok": 1.5
+ },
+ {
+  "schema": "float",
+  "value": -0.5,
+  "ok": -0.5
+ },
+ {
+  "schema": "float",
+  "value": 360.5,
+  "ok": 360.5
+ },
+ {
+  "schema": "float",
+  "value": 100.0,
+  "ok": 100.0
+ },
+ {
+  "schema": "float",
+  "value": "",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "float",
+  "value": "x",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "float",
+  "value": "Short",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "float",
+  "value": "short",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "float",
+  "value": "1",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "float",
+  "value": "1.5",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "float",
+  "value": " 2 ",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "float",
+  "value": "1e3",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "float",
+  "value": "nan",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "float",
+  "value": "inf",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "float",
+  "value": "on",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "float",
+  "value": "OFF",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "float",
+  "value": "yes",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "float",
+  "value": [
+   1
+  ],
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "float",
+  "value": {
+   "a": 1
+  },
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "coerce_float",
+  "value": null,
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "coerce_float",
+  "value": true,
+  "ok": 1.0
+ },
+ {
+  "schema": "coerce_float",
+  "value": false,
+  "ok": 0.0
+ },
+ {
+  "schema": "coerce_float",
+  "value": 0,
+  "ok": 0.0
+ },
+ {
+  "schema": "coerce_float",
+  "value": 1,
+  "ok": 1.0
+ },
+ {
+  "schema": "coerce_float",
+  "value": -1,
+  "ok": -1.0
+ },
+ {
+  "schema": "coerce_float",
+  "value": 2,
+  "ok": 2.0
+ },
+ {
+  "schema": "coerce_float",
+  "value": 255,
+  "ok": 255.0
+ },
+ {
+  "schema": "coerce_float",
+  "value": 256,
+  "ok": 256.0
+ },
+ {
+  "schema": "coerce_float",
+  "value": 1.5,
+  "ok": 1.5
+ },
+ {
+  "schema": "coerce_float",
+  "value": -0.5,
+  "ok": -0.5
+ },
+ {
+  "schema": "coerce_float",
+  "value": 360.5,
+  "ok": 360.5
+ },
+ {
+  "schema": "coerce_float",
+  "value": 100.0,
+  "ok": 100.0
+ },
+ {
+  "schema": "coerce_float",
+  "value": "",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "coerce_float",
+  "value": "x",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "coerce_float",
+  "value": "Short",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "coerce_float",
+  "value": "short",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "coerce_float",
+  "value": "1",
+  "ok": 1.0
+ },
+ {
+  "schema": "coerce_float",
+  "value": "1.5",
+  "ok": 1.5
+ },
+ {
+  "schema": "coerce_float",
+  "value": " 2 ",
+  "ok": 2.0
+ },
+ {
+  "schema": "coerce_float",
+  "value": "1e3",
+  "ok": 1000.0
+ },
+ {
+  "schema": "coerce_float",
+  "value": "nan",
+  "ok": "NaN"
+ },
+ {
+  "schema": "coerce_float",
+  "value": "inf",
+  "ok": "Infinity"
+ },
+ {
+  "schema": "coerce_float",
+  "value": "on",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "coerce_float",
+  "value": "OFF",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "coerce_float",
+  "value": "yes",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "coerce_float",
+  "value": [
+   1
+  ],
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "coerce_float",
+  "value": {
+   "a": 1
+  },
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "coerce_int",
+  "value": null,
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "coerce_int",
+  "value": true,
+  "ok": 1
+ },
+ {
+  "schema": "coerce_int",
+  "value": false,
+  "ok": 0
+ },
+ {
+  "schema": "coerce_int",
+  "value": 0,
+  "ok": 0
+ },
+ {
+  "schema": "coerce_int",
+  "value": 1,
+  "ok": 1
+ },
+ {
+  "schema": "coerce_int",
+  "value": -1,
+  "ok": -1
+ },
+ {
+  "schema": "coerce_int",
+  "value": 2,
+  "ok": 2
+ },
+ {
+  "schema": "coerce_int",
+  "value": 255,
+  "ok": 255
+ },
+ {
+  "schema": "coerce_int",
+  "value": 256,
+  "ok": 256
+ },
+ {
+  "schema": "coerce_int",
+  "value": 1.5,
+  "ok": 1
+ },
+ {
+  "schema": "coerce_int",
+  "value": -0.5,
+  "ok": 0
+ },
+ {
+  "schema": "coerce_int",
+  "value": 360.5,
+  "ok": 360
+ },
+ {
+  "schema": "coerce_int",
+  "value": 100.0,
+  "ok": 100
+ },
+ {
+  "schema": "coerce_int",
+  "value": "",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "coerce_int",
+  "value": "x",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "coerce_int",
+  "value": "Short",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "coerce_int",
+  "value": "short",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "coerce_int",
+  "value": "1",
+  "ok": 1
+ },
+ {
+  "schema": "coerce_int",
+  "value": "1.5",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "coerce_int",
+  "value": " 2 ",
+  "ok": 2
+ },
+ {
+  "schema": "coerce_int",
+  "value": "1e3",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "coerce_int",
+  "value": "nan",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "coerce_int",
+  "value": "inf",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "coerce_int",
+  "value": "on",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "coerce_int",
+  "value": "OFF",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "coerce_int",
+  "value": "yes",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "coerce_int",
+  "value": [
+   1
+  ],
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "coerce_int",
+  "value": {
+   "a": 1
+  },
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "coerce_str",
+  "value": null,
+  "ok": "None"
+ },
+ {
+  "schema": "coerce_str",
+  "value": true,
+  "ok": "True"
+ },
+ {
+  "schema": "coerce_str",
+  "value": false,
+  "ok": "False"
+ },
+ {
+  "schema": "coerce_str",
+  "value": 0,
+  "ok": "0"
+ },
+ {
+  "schema": "coerce_str",
+  "value": 1,
+  "ok": "1"
+ },
+ {
+  "schema": "coerce_str",
+  "value": -1,
+  "ok": "-1"
+ },
+ {
+  "schema": "coerce_str",
+  "value": 2,
+  "ok": "2"
+ },
+ {
+  "schema": "coerce_str",
+  "value": 255,
+  "ok": "255"
+ },
+ {
+  "schema": "coerce_str",
+  "value": 256,
+  "ok": "256"
+ },
+ {
+  "schema": "coerce_str",
+  "value": 1.5,
+  "ok": "1.5"
+ },
+ {
+  "schema": "coerce_str",
+  "value": -0.5,
+  "ok": "-0.5"
+ },
+ {
+  "schema": "coerce_str",
+  "value": 360.5,
+  "ok": "360.5"
+ },
+ {
+  "schema": "coerce_str",
+  "value": 100.0,
+  "ok": "100.0"
+ },
+ {
+  "schema": "coerce_str",
+  "value": "",
+  "ok": ""
+ },
+ {
+  "schema": "coerce_str",
+  "value": "x",
+  "ok": "x"
+ },
+ {
+  "schema": "coerce_str",
+  "value": "Short",
+  "ok": "Short"
+ },
+ {
+  "schema": "coerce_str",
+  "value": "short",
+  "ok": "short"
+ },
+ {
+  "schema": "coerce_str",
+  "value": "1",
+  "ok": "1"
+ },
+ {
+  "schema": "coerce_str",
+  "value": "1.5",
+  "ok": "1.5"
+ },
+ {
+  "schema": "coerce_str",
+  "value": " 2 ",
+  "ok": " 2 "
+ },
+ {
+  "schema": "coerce_str",
+  "value": "1e3",
+  "ok": "1e3"
+ },
+ {
+  "schema": "coerce_str",
+  "value": "nan",
+  "ok": "nan"
+ },
+ {
+  "schema": "coerce_str",
+  "value": "inf",
+  "ok": "inf"
+ },
+ {
+  "schema": "coerce_str",
+  "value": "on",
+  "ok": "on"
+ },
+ {
+  "schema": "coerce_str",
+  "value": "OFF",
+  "ok": "OFF"
+ },
+ {
+  "schema": "coerce_str",
+  "value": "yes",
+  "ok": "yes"
+ },
+ {
+  "schema": "coerce_str",
+  "value": [
+   1
+  ],
+  "ok": "[1]"
+ },
+ {
+  "schema": "coerce_str",
+  "value": {
+   "a": 1
+  },
+  "ok": "{'a': 1}"
+ },
+ {
+  "schema": "range",
+  "value": null,
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range",
+  "value": true,
+  "ok": true
+ },
+ {
+  "schema": "range",
+  "value": false,
+  "ok": false
+ },
+ {
+  "schema": "range",
+  "value": 0,
+  "ok": 0
+ },
+ {
+  "schema": "range",
+  "value": 1,
+  "ok": 1
+ },
+ {
+  "schema": "range",
+  "value": -1,
+  "error": "value must be at least 0",
+  "path": []
+ },
+ {
+  "schema": "range",
+  "value": 2,
+  "ok": 2
+ },
+ {
+  "schema": "range",
+  "value": 255,
+  "ok": 255
+ },
+ {
+  "schema": "range",
+  "value": 256,
+  "ok": 256
+ },
+ {
+  "schema": "range",
+  "value": 1.5,
+  "ok": 1.5
+ },
+ {
+  "schema": "range",
+  "value": -0.5,
+  "error": "value must be at least 0",
+  "path": []
+ },
+ {
+  "schema": "range",
+  "value": 360.5,
+  "error": "value must be at most 360",
+  "path": []
+ },
+ {
+  "schema": "range",
+  "value": 100.0,
+  "ok": 100.0
+ },
+ {
+  "schema": "range",
+  "value": "",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range",
+  "value": "x",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range",
+  "value": "Short",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range",
+  "value": "short",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range",
+  "value": "1",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range",
+  "value": "1.5",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range",
+  "value": " 2 ",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range",
+  "value": "1e3",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range",
+  "value": "nan",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range",
+  "value": "inf",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range",
+  "value": "on",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range",
+  "value": "OFF",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range",
+  "value": "yes",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range",
+  "value": [
+   1
+  ],
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range",
+  "value": {
+   "a": 1
+  },
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": null,
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": true,
+  "ok": true
+ },
+ {
+  "schema": "range_excl",
+  "value": false,
+  "error": "value must be higher than 0",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": 0,
+  "error": "value must be higher than 0",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": 1,
+  "ok": 1
+ },
+ {
+  "schema": "range_excl",
+  "value": -1,
+  "error": "value must be higher than 0",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": 2,
+  "ok": 2
+ },
+ {
+  "schema": "range_excl",
+  "value": 255,
+  "error": "value must be lower than 10",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": 256,
+  "error": "value must be lower than 10",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": 1.5,
+  "ok": 1.5
+ },
+ {
+  "schema": "range_excl",
+  "value": -0.5,
+  "error": "value must be higher than 0",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": 360.5,
+  "error": "value must be lower than 10",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": 100.0,
+  "error": "value must be lower than 10",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": "",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": "x",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": "Short",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": "short",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": "1",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": "1.5",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": " 2 ",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": "1e3",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": "nan",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": "inf",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": "on",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": "OFF",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": "yes",
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": [
+   1
+  ],
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "range_excl",
+  "value": {
+   "a": 1
+  },
+  "error": "invalid value or type",
+  "path": []
+ },
+ {
+  "schema": "clamp",
+  "value": null,
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "clamp",
+  "value": true,
+  "ok": 1
+ },
+ {
+  "schema": "clamp",
+  "value": false,
+  "ok": 0
+ },
+ {
+  "schema": "clamp",
+  "value": 0,
+  "ok": 0
+ },
+ {
+  "schema": "clamp",
+  "value": 1,
+  "ok": 1
+ },
+ {
+  "schema": "clamp",
+  "value": -1,
+  "ok": 0
+ },
+ {
+  "schema": "clamp",
+  "value": 2,
+  "ok": 2
+ },
+ {
+  "schema": "clamp",
+  "value": 255,
+  "ok": 255
+ },
+ {
+  "schema": "clamp",
+  "value": 256,
+  "ok": 255
+ },
+ {
+  "schema": "clamp",
+  "value": 1.5,
+  "ok": 1
+ },
+ {
+  "schema": "clamp",
+  "value": -0.5,
+  "ok": 0
+ },
+ {
+  "schema": "clamp",
+  "value": 360.5,
+  "ok": 255
+ },
+ {
+  "schema": "clamp",
+  "value": 100.0,
+  "ok": 100
+ },
+ {
+  "schema": "clamp",
+  "value": "",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "clamp",
+  "value": "x",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "clamp",
+  "value": "Short",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "clamp",
+  "value": "short",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "clamp",
+  "value": "1",
+  "ok": 1
+ },
+ {
+  "schema": "clamp",
+  "value": "1.5",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "clamp",
+  "value": " 2 ",
+  "ok": 2
+ },
+ {
+  "schema": "clamp",
+  "value": "1e3",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "clamp",
+  "value": "nan",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "clamp",
+  "value": "inf",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "clamp",
+  "value": "on",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "clamp",
+  "value": "OFF",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "clamp",
+  "value": "yes",
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "clamp",
+  "value": [
+   1
+  ],
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "clamp",
+  "value": {
+   "a": 1
+  },
+  "error": "expected int",
+  "path": []
+ },
+ {
+  "schema": "percentage",
+  "value": null,
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "percentage",
+  "value": true,
+  "ok": 1.0
+ },
+ {
+  "schema": "percentage",
+  "value": false,
+  "ok": 0.0
+ },
+ {
+  "schema": "percentage",
+  "value": 0,
+  "ok": 0.0
+ },
+ {
+  "schema": "percentage",
+  "value": 1,
+  "ok": 1.0
+ },
+ {
+  "schema": "percentage",
+  "value": -1,
+  "error": "expected a percentage between 0 and 100",
+  "path": []
+ },
+ {
+  "schema": "percentage",
+  "value": 2,
+  "ok": 2.0
+ },
+ {
+  "schema": "percentage",
+  "value": 255,
+  "error": "expected a percentage between 0 and 100",
+  "path": []
+ },
+ {
+  "schema": "percentage",
+  "value": 256,
+  "error": "expected a percentage between 0 and 100",
+  "path": []
+ },
+ {
+  "schema": "percentage",
+  "value": 1.5,
+  "ok": 1.5
+ },
+ {
+  "schema": "percentage",
+  "value": -0.5,
+  "error": "expected a percentage between 0 and 100",
+  "path": []
+ },
+ {
+  "schema": "percentage",
+  "value": 360.5,
+  "error": "expected a percentage between 0 and 100",
+  "path": []
+ },
+ {
+  "schema": "percentage",
+  "value": 100.0,
+  "ok": 100.0
+ },
+ {
+  "schema": "percentage",
+  "value": "",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "percentage",
+  "value": "x",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "percentage",
+  "value": "Short",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "percentage",
+  "value": "short",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "percentage",
+  "value": "1",
+  "ok": 1.0
+ },
+ {
+  "schema": "percentage",
+  "value": "1.5",
+  "ok": 1.5
+ },
+ {
+  "schema": "percentage",
+  "value": " 2 ",
+  "ok": 2.0
+ },
+ {
+  "schema": "percentage",
+  "value": "1e3",
+  "error": "expected a percentage between 0 and 100",
+  "path": []
+ },
+ {
+  "schema": "percentage",
+  "value": "nan",
+  "error": "expected a percentage between 0 and 100",
+  "path": []
+ },
+ {
+  "schema": "percentage",
+  "value": "inf",
+  "error": "expected a percentage between 0 and 100",
+  "path": []
+ },
+ {
+  "schema": "percentage",
+  "value": "on",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "percentage",
+  "value": "OFF",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "percentage",
+  "value": "yes",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "percentage",
+  "value": [
+   1
+  ],
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "percentage",
+  "value": {
+   "a": 1
+  },
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": null,
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": true,
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": false,
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": 0,
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": 1,
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": -1,
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": 2,
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": 255,
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": 256,
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": 1.5,
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": -0.5,
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": 360.5,
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": 100.0,
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": "",
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": "x",
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": "Short",
+  "error": "value must be one of ['long', 'short'], did you mean 'short'?",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": "short",
+  "ok": "short"
+ },
+ {
+  "schema": "in",
+  "value": "1",
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": "1.5",
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": " 2 ",
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": "1e3",
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": "nan",
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": "inf",
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": "on",
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": "OFF",
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": "yes",
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": [
+   1
+  ],
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "in",
+  "value": {
+   "a": 1
+  },
+  "error": "value must be one of ['long', 'short']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": null,
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": true,
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": false,
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": 0,
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": 1,
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": -1,
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": 2,
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": 255,
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": 256,
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": 1.5,
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": -0.5,
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": 360.5,
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": 100.0,
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": "",
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": "x",
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": "Short",
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": "short",
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": "1",
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": "1.5",
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": " 2 ",
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": "1e3",
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": "nan",
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": "inf",
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": "on",
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": "OFF",
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": "yes",
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": [
+   1
+  ],
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "lower_in",
+  "value": {
+   "a": 1
+  },
+  "error": "value must be one of ['a', 'b']",
+  "path": []
+ },
+ {
+  "schema": "any_true",
+  "value": null,
+  "error": "not a valid value",
+  "path": []
+ },
+ {
+  "schema": "any_true",
+  "value": true,
+  "ok": true
+ },
+ {
+  "schema": "any_true",
+  "value": false,
+  "ok": 0
+ },
+ {
+  "schema": "any_true",
+  "value": 0,
+  "ok": 0
+ },
+ {
+  "schema": "any_true",
+  "value": 1,
+  "ok": 1
+ },
+ {
+  "schema": "any_true",
+  "value": -1,
+  "ok": 0
+ },
+ {
+  "schema": "any_true",
+  "value": 2,
+  "ok": 2
+ },
+ {
+  "schema": "any_true",
+  "value": 255,
+  "ok": 255
+ },
+ {
+  "schema": "any_true",
+  "value": 256,
+  "ok": 255
+ },
+ {
+  "schema": "any_true",
+  "value": 1.5,
+  "ok": 1
+ },
+ {
+  "schema": "any_true",
+  "value": -0.5,
+  "ok": 0
+ },
+ {
+  "schema": "any_true",
+  "value": 360.5,
+  "ok": 255
+ },
+ {
+  "schema": "any_true",
+  "value": 100.0,
+  "ok": 100
+ },
+ {
+  "schema": "any_true",
+  "value": "",
+  "error": "not a valid value",
+  "path": []
+ },
+ {
+  "schema": "any_true",
+  "value": "x",
+  "error": "not a valid value",
+  "path": []
+ },
+ {
+  "schema": "any_true",
+  "value": "Short",
+  "error": "not a valid value",
+  "path": []
+ },
+ {
+  "schema": "any_true",
+  "value": "short",
+  "error": "not a valid value",
+  "path": []
+ },
+ {
+  "schema": "any_true",
+  "value": "1",
+  "ok": 1
+ },
+ {
+  "schema": "any_true",
+  "value": "1.5",
+  "error": "not a valid value",
+  "path": []
+ },
+ {
+  "schema": "any_true",
+  "value": " 2 ",
+  "ok": 2
+ },
+ {
+  "schema": "any_true",
+  "value": "1e3",
+  "error": "not a valid value",
+  "path": []
+ },
+ {
+  "schema": "any_true",
+  "value": "nan",
+  "error": "not a valid value",
+  "path": []
+ },
+ {
+  "schema": "any_true",
+  "value": "inf",
+  "error": "not a valid value",
+  "path": []
+ },
+ {
+  "schema": "any_true",
+  "value": "on",
+  "error": "not a valid value",
+  "path": []
+ },
+ {
+  "schema": "any_true",
+  "value": "OFF",
+  "error": "not a valid value",
+  "path": []
+ },
+ {
+  "schema": "any_true",
+  "value": "yes",
+  "error": "not a valid value",
+  "path": []
+ },
+ {
+  "schema": "any_true",
+  "value": [
+   1
+  ],
+  "error": "not a valid value",
+  "path": []
+ },
+ {
+  "schema": "any_true",
+  "value": {
+   "a": 1
+  },
+  "error": "not a valid value",
+  "path": []
+ },
+ {
+  "schema": "any_float",
+  "value": null,
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "any_float",
+  "value": true,
+  "ok": 1.0
+ },
+ {
+  "schema": "any_float",
+  "value": false,
+  "ok": 0.0
+ },
+ {
+  "schema": "any_float",
+  "value": 0,
+  "ok": 0.0
+ },
+ {
+  "schema": "any_float",
+  "value": 1,
+  "ok": 1.0
+ },
+ {
+  "schema": "any_float",
+  "value": -1,
+  "ok": -1.0
+ },
+ {
+  "schema": "any_float",
+  "value": 2,
+  "ok": 2.0
+ },
+ {
+  "schema": "any_float",
+  "value": 255,
+  "ok": 255.0
+ },
+ {
+  "schema": "any_float",
+  "value": 256,
+  "ok": 256.0
+ },
+ {
+  "schema": "any_float",
+  "value": 1.5,
+  "ok": 1.5
+ },
+ {
+  "schema": "any_float",
+  "value": -0.5,
+  "ok": -0.5
+ },
+ {
+  "schema": "any_float",
+  "value": 360.5,
+  "ok": 360.5
+ },
+ {
+  "schema": "any_float",
+  "value": 100.0,
+  "ok": 100.0
+ },
+ {
+  "schema": "any_float",
+  "value": "",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "any_float",
+  "value": "x",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "any_float",
+  "value": "Short",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "any_float",
+  "value": "short",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "any_float",
+  "value": "1",
+  "ok": 1.0
+ },
+ {
+  "schema": "any_float",
+  "value": "1.5",
+  "ok": 1.5
+ },
+ {
+  "schema": "any_float",
+  "value": " 2 ",
+  "ok": 2.0
+ },
+ {
+  "schema": "any_float",
+  "value": "1e3",
+  "ok": 1000.0
+ },
+ {
+  "schema": "any_float",
+  "value": "nan",
+  "ok": "NaN"
+ },
+ {
+  "schema": "any_float",
+  "value": "inf",
+  "ok": "Infinity"
+ },
+ {
+  "schema": "any_float",
+  "value": "on",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "any_float",
+  "value": "OFF",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "any_float",
+  "value": "yes",
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "any_float",
+  "value": [
+   1
+  ],
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "any_float",
+  "value": {
+   "a": 1
+  },
+  "error": "expected float",
+  "path": []
+ },
+ {
+  "schema": "coerce_tuple",
+  "value": [
+   1,
+   2
+  ],
+  "ok": [
+   1,
+   2
+  ]
+ },
+ {
+  "schema": "coerce_tuple",
+  "value": "ab",
+  "ok": [
+   "a",
+   "b"
+  ]
+ },
+ {
+  "schema": "coerce_tuple",
+  "value": 5,
+  "error": "expected tuple",
+  "path": []
+ },
+ {
+  "schema": "coerce_tuple",
+  "value": {
+   "a": 1
+  },
+  "ok": [
+   "a"
+  ]
+ },
+ {
+  "schema": "exact",
+  "value": [
+   1,
+   2,
+   3
+  ],
+  "ok": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "schema": "exact",
+  "value": [
+   "1",
+   2.0,
+   255
+  ],
+  "ok": [
+   1,
+   2,
+   255
+  ]
+ },
+ {
+  "schema": "exact",
+  "value": [
+   1,
+   2
+  ],
+  "error": "expected a sequence of 3 items",
+  "path": []
+ },
+ {
+  "schema": "exact",
+  "value": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "error": "expected a sequence of 3 items",
+  "path": []
+ },
+ {
+  "schema": "exact",
+  "value": [
+   1,
+   300,
+   3
+  ],
+  "error": "value must be at most 255 at '[1]'",
+  "path": [
+   1
+  ]
+ },
+ {
+  "schema": "exact",
+  "value": "abc",
+  "error": "expected int at '[0]'",
+  "path": [
+   0
+  ]
+ },
+ {
+  "schema": "exact",
+  "value": 5,
+  "error": "expected tuple",
+  "path": []
+ },
+ {
+  "schema": "exact",
+  "value": null,
+  "error": "expected tuple",
+  "path": []
+ },
+ {
+  "schema": "exact_hs",
+  "value": [
+   30,
+   50
+  ],
+  "ok": [
+   30.0,
+   50.0
+  ]
+ },
+ {
+  "schema": "exact_hs",
+  "value": [
+   400,
+   50
+  ],
+  "error": "value must be at most 360 at '[0]'",
+  "path": [
+   0
+  ]
+ },
+ {
+  "schema": "exact_hs",
+  "value": [
+   30,
+   150
+  ],
+  "error": "expected a percentage between 0 and 100 at '[1]'",
+  "path": [
+   1
+  ]
+ },
+ {
+  "schema": "exact_hs",
+  "value": [
+   "x",
+   1
+  ],
+  "error": "expected float at '[0]'",
+  "path": [
+   0
+  ]
+ },
+ {
+  "schema": "ensure_list_nonempty",
+  "value": "a",
+  "ok": [
+   "a"
+  ]
+ },
+ {
+  "schema": "ensure_list_nonempty",
+  "value": [
+   "a",
+   "b"
+  ],
+  "ok": [
+   "a",
+   "b"
+  ]
+ },
+ {
+  "schema": "ensure_list_nonempty",
+  "value": [],
+  "error": "value must not be empty",
+  "path": []
+ },
+ {
+  "schema": "ensure_list_nonempty",
+  "value": null,
+  "error": "value must not be empty",
+  "path": []
+ },
+ {
+  "schema": "ensure_list_nonempty",
+  "value": [
+   1
+  ],
+  "error": "expected str at '[0]'",
+  "path": [
+   0
+  ]
+ },
+ {
+  "schema": "list_str",
+  "value": [
+   "a"
+  ],
+  "ok": [
+   "a"
+  ]
+ },
+ {
+  "schema": "list_str",
+  "value": [
+   "a",
+   1
+  ],
+  "error": "expected str at '[1]'",
+  "path": [
+   1
+  ]
+ },
+ {
+  "schema": "list_str",
+  "value": "a",
+  "error": "expected a list",
+  "path": []
+ },
+ {
+  "schema": "list_str",
+  "value": [],
+  "ok": []
+ },
+ {
+  "schema": "dict",
+  "value": {
+   "a": 1
+  },
+  "ok": {
+   "a": 1,
+   "b": true
+  }
+ },
+ {
+  "schema": "dict",
+  "value": {
+   "a": 1,
+   "b": false,
+   "c": 5
+  },
+  "ok": {
+   "a": 1,
+   "b": false,
+   "c": "5"
+  }
+ },
+ {
+  "schema": "dict",
+  "value": {},
+  "error": "required key not provided at 'a'",
+  "path": [
+   "a"
+  ]
+ },
+ {
+  "schema": "dict",
+  "value": {
+   "a": "x"
+  },
+  "error": "expected int at 'a'",
+  "path": [
+   "a"
+  ]
+ },
+ {
+  "schema": "dict",
+  "value": {
+   "z": 1,
+   "a": 1
+  },
+  "error": "not a valid option at 'z'",
+  "path": [
+   "z"
+  ]
+ },
+ {
+  "schema": "dict",
+  "value": {
+   "a": 1,
+   "z": 1
+  },
+  "error": "not a valid option at 'z'",
+  "path": [
+   "z"
+  ]
+ },
+ {
+  "schema": "dict",
+  "value": {
+   "c": null,
+   "a": 1
+  },
+  "error": "string value is None at 'c'",
+  "path": [
+   "c"
+  ]
+ },
+ {
+  "schema": "dict",
+  "value": {
+   "b": 1,
+   "a": "x"
+  },
+  "error": "expected bool at 'b'",
+  "path": [
+   "b"
+  ]
+ },
+ {
+  "schema": "dict",
+  "value": null,
+  "error": "expected a mapping",
+  "path": []
+ },
+ {
+  "schema": "dict",
+  "value": [
+   1
+  ],
+  "error": "expected a mapping",
+  "path": []
+ },
+ {
+  "schema": "dict",
+  "value": {
+   "c": [
+    1
+   ]
+  },
+  "error": "value should be a string at 'c'",
+  "path": [
+   "c"
+  ]
+ },
+ {
+  "schema": "dict_extra",
+  "value": {
+   "a": 1,
+   "z": [
+    1
+   ]
+  },
+  "ok": {
+   "a": 1,
+   "z": [
+    1
+   ]
+  }
+ },
+ {
+  "schema": "dict_extra",
+  "value": {
+   "z": 1
+  },
+  "error": "required key not provided at 'a'",
+  "path": [
+   "a"
+  ]
+ },
+ {
+  "schema": "dict_remove",
+  "value": {
+   "a": 1,
+   "z": [
+    1
+   ]
+  },
+  "ok": {
+   "a": 1
+  }
+ },
+ {
+  "schema": "exclusive",
+  "value": {
+   "x": 1
+  },
+  "ok": {
+   "x": 1
+  }
+ },
+ {
+  "schema": "exclusive",
+  "value": {
+   "x": 1,
+   "y": 2
+  },
+  "error": "two or more values in the same group of exclusion 'g' at '<g>'",
+  "path": [
+   "<g>"
+  ]
+ },
+ {
+  "schema": "exclusive",
+  "value": {
+   "y": 1,
+   "z": 2,
+   "x": 3
+  },
+  "error": "two or more values in the same group of exclusion 'g' at '<g>'",
+  "path": [
+   "<g>"
+  ]
+ },
+ {
+  "schema": "exclusive",
+  "value": {
+   "x": "a",
+   "y": 2
+  },
+  "error": "expected int at 'x'",
+  "path": [
+   "x"
+  ]
+ },
+ {
+  "schema": "inclusive",
+  "value": {},
+  "ok": {}
+ },
+ {
+  "schema": "inclusive",
+  "value": {
+   "lat": 1.0,
+   "lon": 2.0
+  },
+  "ok": {
+   "lat": 1.0,
+   "lon": 2.0
+  }
+ },
+ {
+  "schema": "inclusive",
+  "value": {
+   "lat": 1.0
+  },
+  "error": "some but not all values in the same group of inclusion 'loc' at '<loc>'",
+  "path": [
+   "<loc>"
+  ]
+ },
+ {
+  "schema": "at_least_one",
+  "value": {
+   "x": 1
+  },
+  "ok": {
+   "x": 1
+  }
+ },
+ {
+  "schema": "at_least_one",
+  "value": {},
+  "error": "at least one of ['x', 'y'] is required",
+  "path": []
+ },
+ {
+  "schema": "at_least_one",
+  "value": {
+   "y": "q"
+  },
+  "error": "expected int at 'y'",
+  "path": [
+   "y"
+  ]
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a"
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ]
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "brightness": 300
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "brightness": 255
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "brightness": "128"
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "brightness": 128
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "brightness": 1.7
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "brightness": 1
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "brightness": -5
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "brightness": 0
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "brightness_pct": 50
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "brightness_pct": 50.0
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "brightness_pct": 150
+  },
+  "error": "expected a percentage between 0 and 100 at 'brightness_pct'",
+  "path": [
+   "brightness_pct"
+  ]
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "brightness": 1,
+   "brightness_pct": 2
+  },
+  "error": "two or more values in the same group of exclusion 'brightness' at '<brightness>'",
+  "path": [
+   "<brightness>"
+  ]
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "brightness_step": -300
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "brightness_step": -255
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "brightness_step_pct": 20.5
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "brightness_step_pct": 20.5
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "transition": 7000
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "transition": 6553
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "transition": "2"
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "transition": 2.0
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "transition": -1
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "transition": 0
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "flash": "short"
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "flash": "short"
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "flash": "medium"
+  },
+  "error": "value must be one of ['long', 'short'] at 'flash'",
+  "path": [
+   "flash"
+  ]
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "effect": 5
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "effect": "5"
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "profile": "relax"
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "profile": "relax"
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "color_name": "red"
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "color_name": "red"
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "color_temp_kelvin": 2700
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "color_temp_kelvin": 2700
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "color_temp_kelvin": -1
+  },
+  "error": "value must be at least 0 at 'color_temp_kelvin'",
+  "path": [
+   "color_temp_kelvin"
+  ]
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "color_temp_kelvin": "3000"
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "color_temp_kelvin": 3000
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "hs_color": [
+    300,
+    70
+   ]
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "hs_color": [
+    300.0,
+    70.0
+   ]
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "hs_color": [
+    300
+   ]
+  },
+  "error": "expected a sequence of 2 items at 'hs_color'",
+  "path": [
+   "hs_color"
+  ]
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "hs_color": "300,70"
+  },
+  "error": "expected a sequence of 2 items at 'hs_color'",
+  "path": [
+   "hs_color"
+  ]
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "rgb_color": [
+    255,
+    0,
+    0
+   ]
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "rgb_color": [
+    255,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "rgb_color": [
+    255,
+    0,
+    256
+   ]
+  },
+  "error": "value must be at most 255 at 'rgb_color[2]'",
+  "path": [
+   "rgb_color",
+   2
+  ]
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "rgbw_color": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "rgbw_color": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "rgbww_color": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "rgbww_color": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "xy_color": [
+    0.3,
+    0.4
+   ]
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "xy_color": [
+    0.3,
+    0.4
+   ]
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "xy_color": [
+    0.3,
+    1.5
+   ]
+  },
+  "error": "value must be at most 1 at 'xy_color[1]'",
+  "path": [
+   "xy_color",
+   1
+  ]
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "white": true
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "white": true
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "white": 100
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "white": 100
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "white": false
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "white": 0
+  }
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "rgb_color": [
+    1,
+    2,
+    3
+   ],
+   "hs_color": [
+    1,
+    2
+   ]
+  },
+  "error": "two or more values in the same group of exclusion 'Color descriptors' at '[<Color descriptors>]'",
+  "path": [
+   "<Color descriptors>"
+  ]
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "color_name": "red",
+   "profile": "relax"
+  },
+  "error": "two or more values in the same group of exclusion 'Color descriptors' at '[<Color descriptors>]'",
+  "path": [
+   "<Color descriptors>"
+  ]
+ },
+ {
+  "schema": "light_turn_on",
+  "value": {
+   "entity_id": "light.a",
+   "brightness": 5,
+   "zzz": 1
+  },
+  "error": "not a valid option at 'zzz'",
+  "path": [
+   "zzz"
+  ]
+ },
+ {
+  "schema": "light_turn_off",
+  "value": {
+   "entity_id": "light.a",
+   "transition": 2
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "transition": 2.0
+  }
+ },
+ {
+  "schema": "light_turn_off",
+  "value": {
+   "entity_id": "light.a",
+   "brightness": 2
+  },
+  "error": "not a valid option at 'brightness'",
+  "path": [
+   "brightness"
+  ]
+ },
+ {
+  "schema": "number_set_value",
+  "value": {
+   "entity_id": "light.a",
+   "value": "1.5"
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "value": 1.5
+  }
+ },
+ {
+  "schema": "number_set_value",
+  "value": {
+   "entity_id": "light.a",
+   "value": "x"
+  },
+  "error": "expected float at 'value'",
+  "path": [
+   "value"
+  ]
+ },
+ {
+  "schema": "number_set_value",
+  "value": {
+   "entity_id": "light.a"
+  },
+  "error": "required key not provided at 'value'",
+  "path": [
+   "value"
+  ]
+ },
+ {
+  "schema": "select_previous",
+  "value": {
+   "entity_id": "light.a"
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "cycle": true
+  }
+ },
+ {
+  "schema": "select_previous",
+  "value": {
+   "entity_id": "light.a",
+   "cycle": "no"
+  },
+  "error": "expected bool at 'cycle'",
+  "path": [
+   "cycle"
+  ]
+ },
+ {
+  "schema": "select_previous",
+  "value": {
+   "entity_id": "light.a",
+   "cycle": false
+  },
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "cycle": false
+  }
+ }
+]

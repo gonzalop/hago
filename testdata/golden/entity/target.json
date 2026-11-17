@@ -1,0 +1,617 @@
+{
+ "fixture": {
+  "floors": [
+   "Ground",
+   "Upstairs"
+  ],
+  "labels": [
+   "Red",
+   "Blue"
+  ],
+  "areas": [
+   {
+    "name": "Kitchen",
+    "floor_id": "ground",
+    "labels": [
+     "red"
+    ]
+   },
+   {
+    "name": "Living",
+    "floor_id": "ground"
+   },
+   {
+    "name": "Bedroom",
+    "floor_id": "upstairs"
+   },
+   {
+    "name": "Garage"
+   }
+  ],
+  "devices": [
+   {
+    "name": "Hub",
+    "area_id": "kitchen",
+    "labels": [
+     "blue"
+    ]
+   },
+   {
+    "name": "Lamp",
+    "area_id": "living"
+   },
+   {
+    "name": "Sensor"
+   }
+  ],
+  "entities": [
+   {
+    "entity_id": "sensor.hub_temp",
+    "device": "Hub"
+   },
+   {
+    "entity_id": "sensor.hub_diag",
+    "device": "Hub",
+    "entity_category": "diagnostic"
+   },
+   {
+    "entity_id": "sensor.hub_hidden",
+    "device": "Hub",
+    "hidden_by": "user"
+   },
+   {
+    "entity_id": "sensor.hub_moved",
+    "device": "Hub",
+    "area_id": "bedroom"
+   },
+   {
+    "entity_id": "light.lamp",
+    "device": "Lamp"
+   },
+   {
+    "entity_id": "sensor.loose",
+    "area_id": "garage",
+    "labels": [
+     "red"
+    ]
+   },
+   {
+    "entity_id": "sensor.noarea",
+    "device": "Sensor"
+   },
+   {
+    "entity_id": "sensor.hidden_label",
+    "labels": [
+     "red"
+    ],
+    "hidden_by": "integration"
+   },
+   {
+    "entity_id": "sensor.disabled",
+    "device": "Hub",
+    "disabled_by": "user"
+   },
+   {
+    "entity_id": "sensor.blue_diag",
+    "labels": [
+     "blue"
+    ],
+    "entity_category": "config"
+   }
+  ],
+  "states": {
+   "group.g": [
+    "light.lamp",
+    "sensor.loose",
+    "group.inner",
+    "group.g"
+   ],
+   "group.inner": [
+    "sensor.noarea"
+   ]
+  }
+ },
+ "cases": [
+  {
+   "target": {
+    "entity_id": [
+     "sensor.x",
+     "light.lamp"
+    ]
+   },
+   "result": {
+    "referenced": [
+     "light.lamp",
+     "sensor.x"
+    ],
+    "indirectly_referenced": [],
+    "missing_devices": [],
+    "missing_areas": [],
+    "missing_floors": [],
+    "missing_labels": [],
+    "referenced_devices": [],
+    "referenced_areas": []
+   }
+  },
+  {
+   "target": {
+    "device_id": [
+     "Hub"
+    ]
+   },
+   "result": {
+    "referenced": [],
+    "indirectly_referenced": [
+     "sensor.hub_moved",
+     "sensor.hub_temp"
+    ],
+    "missing_devices": [],
+    "missing_areas": [],
+    "missing_floors": [],
+    "missing_labels": [],
+    "referenced_devices": [
+     "Hub"
+    ],
+    "referenced_areas": []
+   }
+  },
+  {
+   "target": {
+    "device_id": [
+     "unknown_device"
+    ]
+   },
+   "result": {
+    "referenced": [],
+    "indirectly_referenced": [],
+    "missing_devices": [
+     "unknown_device"
+    ],
+    "missing_areas": [],
+    "missing_floors": [],
+    "missing_labels": [],
+    "referenced_devices": [
+     "unknown_device"
+    ],
+    "referenced_areas": []
+   }
+  },
+  {
+   "target": {
+    "area_id": [
+     "kitchen"
+    ]
+   },
+   "result": {
+    "referenced": [],
+    "indirectly_referenced": [
+     "sensor.hub_temp"
+    ],
+    "missing_devices": [],
+    "missing_areas": [],
+    "missing_floors": [],
+    "missing_labels": [],
+    "referenced_devices": [
+     "Hub"
+    ],
+    "referenced_areas": [
+     "kitchen"
+    ]
+   }
+  },
+  {
+   "target": {
+    "area_id": [
+     "bedroom"
+    ]
+   },
+   "result": {
+    "referenced": [],
+    "indirectly_referenced": [
+     "sensor.hub_moved"
+    ],
+    "missing_devices": [],
+    "missing_areas": [],
+    "missing_floors": [],
+    "missing_labels": [],
+    "referenced_devices": [],
+    "referenced_areas": [
+     "bedroom"
+    ]
+   }
+  },
+  {
+   "target": {
+    "area_id": [
+     "garage",
+     "nope"
+    ]
+   },
+   "result": {
+    "referenced": [],
+    "indirectly_referenced": [
+     "sensor.loose"
+    ],
+    "missing_devices": [],
+    "missing_areas": [
+     "nope"
+    ],
+    "missing_floors": [],
+    "missing_labels": [],
+    "referenced_devices": [],
+    "referenced_areas": [
+     "garage",
+     "nope"
+    ]
+   }
+  },
+  {
+   "target": {
+    "floor_id": [
+     "ground"
+    ]
+   },
+   "result": {
+    "referenced": [],
+    "indirectly_referenced": [
+     "light.lamp",
+     "sensor.hub_temp"
+    ],
+    "missing_devices": [],
+    "missing_areas": [],
+    "missing_floors": [],
+    "missing_labels": [],
+    "referenced_devices": [
+     "Hub",
+     "Lamp"
+    ],
+    "referenced_areas": [
+     "kitchen",
+     "living"
+    ]
+   }
+  },
+  {
+   "target": {
+    "floor_id": [
+     "upstairs",
+     "nofloor"
+    ]
+   },
+   "result": {
+    "referenced": [],
+    "indirectly_referenced": [
+     "sensor.hub_moved"
+    ],
+    "missing_devices": [],
+    "missing_areas": [],
+    "missing_floors": [
+     "nofloor"
+    ],
+    "missing_labels": [],
+    "referenced_devices": [],
+    "referenced_areas": [
+     "bedroom"
+    ]
+   }
+  },
+  {
+   "target": {
+    "label_id": [
+     "red"
+    ]
+   },
+   "result": {
+    "referenced": [],
+    "indirectly_referenced": [
+     "sensor.hub_temp",
+     "sensor.loose"
+    ],
+    "missing_devices": [],
+    "missing_areas": [],
+    "missing_floors": [],
+    "missing_labels": [],
+    "referenced_devices": [
+     "Hub"
+    ],
+    "referenced_areas": [
+     "kitchen"
+    ]
+   }
+  },
+  {
+   "target": {
+    "label_id": [
+     "blue"
+    ]
+   },
+   "result": {
+    "referenced": [],
+    "indirectly_referenced": [
+     "sensor.blue_diag",
+     "sensor.hub_moved",
+     "sensor.hub_temp"
+    ],
+    "missing_devices": [],
+    "missing_areas": [],
+    "missing_floors": [],
+    "missing_labels": [],
+    "referenced_devices": [
+     "Hub"
+    ],
+    "referenced_areas": []
+   }
+  },
+  {
+   "target": {
+    "label_id": [
+     "nolabel"
+    ]
+   },
+   "result": {
+    "referenced": [],
+    "indirectly_referenced": [],
+    "missing_devices": [],
+    "missing_areas": [],
+    "missing_floors": [],
+    "missing_labels": [
+     "nolabel"
+    ],
+    "referenced_devices": [],
+    "referenced_areas": []
+   }
+  },
+  {
+   "target": {
+    "entity_id": [
+     "group.g"
+    ]
+   },
+   "result": {
+    "referenced": [
+     "light.lamp",
+     "sensor.loose",
+     "sensor.noarea"
+    ],
+    "indirectly_referenced": [],
+    "missing_devices": [],
+    "missing_areas": [],
+    "missing_floors": [],
+    "missing_labels": [],
+    "referenced_devices": [],
+    "referenced_areas": []
+   }
+  },
+  {
+   "target": {
+    "entity_id": [
+     "group.g"
+    ]
+   },
+   "expand_group": false,
+   "result": {
+    "referenced": [
+     "group.g"
+    ],
+    "indirectly_referenced": [],
+    "missing_devices": [],
+    "missing_areas": [],
+    "missing_floors": [],
+    "missing_labels": [],
+    "referenced_devices": [],
+    "referenced_areas": []
+   }
+  },
+  {
+   "target": {
+    "entity_id": "none"
+   },
+   "result": {
+    "referenced": [],
+    "indirectly_referenced": [],
+    "missing_devices": [],
+    "missing_areas": [],
+    "missing_floors": [],
+    "missing_labels": [],
+    "referenced_devices": [],
+    "referenced_areas": []
+   }
+  },
+  {
+   "target": {
+    "device_id": "none",
+    "area_id": [
+     "living"
+    ]
+   },
+   "result": {
+    "referenced": [],
+    "indirectly_referenced": [
+     "light.lamp"
+    ],
+    "missing_devices": [],
+    "missing_areas": [],
+    "missing_floors": [],
+    "missing_labels": [],
+    "referenced_devices": [
+     "Lamp"
+    ],
+    "referenced_areas": [
+     "living"
+    ]
+   }
+  },
+  {
+   "target": {
+    "area_id": [
+     "kitchen"
+    ],
+    "exclude": {
+     "entity_id": [
+      "sensor.hub_temp"
+     ]
+    }
+   },
+   "result": {
+    "referenced": [],
+    "indirectly_referenced": [],
+    "missing_devices": [],
+    "missing_areas": [],
+    "missing_floors": [],
+    "missing_labels": [],
+    "referenced_devices": [
+     "Hub"
+    ],
+    "referenced_areas": [
+     "kitchen"
+    ]
+   }
+  },
+  {
+   "target": {
+    "floor_id": [
+     "ground"
+    ],
+    "exclude": {
+     "area_id": [
+      "kitchen"
+     ]
+    }
+   },
+   "result": {
+    "referenced": [],
+    "indirectly_referenced": [
+     "light.lamp"
+    ],
+    "missing_devices": [],
+    "missing_areas": [],
+    "missing_floors": [],
+    "missing_labels": [],
+    "referenced_devices": [
+     "Lamp"
+    ],
+    "referenced_areas": [
+     "living"
+    ]
+   }
+  },
+  {
+   "target": {
+    "label_id": [
+     "red"
+    ],
+    "exclude": {
+     "label_id": [
+      "red"
+     ]
+    }
+   },
+   "result": {
+    "referenced": [],
+    "indirectly_referenced": [],
+    "missing_devices": [],
+    "missing_areas": [],
+    "missing_floors": [],
+    "missing_labels": [],
+    "referenced_devices": [],
+    "referenced_areas": []
+   }
+  },
+  {
+   "target": {
+    "area_id": [
+     "kitchen"
+    ]
+   },
+   "primary_entities_only": false,
+   "result": {
+    "referenced": [],
+    "indirectly_referenced": [
+     "sensor.hub_diag",
+     "sensor.hub_temp"
+    ],
+    "missing_devices": [],
+    "missing_areas": [],
+    "missing_floors": [],
+    "missing_labels": [],
+    "referenced_devices": [
+     "Hub"
+    ],
+    "referenced_areas": [
+     "kitchen"
+    ]
+   }
+  },
+  {
+   "target": {
+    "label_id": [
+     "blue"
+    ]
+   },
+   "primary_entities_only": false,
+   "result": {
+    "referenced": [],
+    "indirectly_referenced": [
+     "sensor.blue_diag",
+     "sensor.hub_diag",
+     "sensor.hub_moved",
+     "sensor.hub_temp"
+    ],
+    "missing_devices": [],
+    "missing_areas": [],
+    "missing_floors": [],
+    "missing_labels": [],
+    "referenced_devices": [
+     "Hub"
+    ],
+    "referenced_areas": []
+   }
+  },
+  {
+   "target": {
+    "device_id": [
+     "Hub"
+    ],
+    "exclude": {
+     "entity_id": [
+      "group.g"
+     ]
+    }
+   },
+   "result": {
+    "referenced": [],
+    "indirectly_referenced": [
+     "sensor.hub_moved",
+     "sensor.hub_temp"
+    ],
+    "missing_devices": [],
+    "missing_areas": [],
+    "missing_floors": [],
+    "missing_labels": [],
+    "referenced_devices": [
+     "Hub"
+    ],
+    "referenced_areas": []
+   }
+  },
+  {
+   "target": {
+    "exclude": {
+     "entity_id": [
+      "sensor.loose"
+     ]
+    }
+   },
+   "result": {
+    "referenced": [],
+    "indirectly_referenced": [],
+    "missing_devices": [],
+    "missing_areas": [],
+    "missing_floors": [],
+    "missing_labels": [],
+    "referenced_devices": [],
+    "referenced_areas": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,468 @@
+[
+ {
+  "data": {
+   "entity_id": "light.a"
+  },
+  "schema": "base",
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ]
+  }
+ },
+ {
+  "data": {
+   "entity_id": "Light.A, light.b"
+  },
+  "schema": "base",
+  "ok": {
+   "entity_id": [
+    "light.a",
+    "light.b"
+   ]
+  }
+ },
+ {
+  "data": {
+   "entity_id": [
+    "light.a",
+    "LIGHT.B"
+   ]
+  },
+  "schema": "base",
+  "ok": {
+   "entity_id": [
+    "light.a",
+    "light.b"
+   ]
+  }
+ },
+ {
+  "data": {
+   "entity_id": "all"
+  },
+  "schema": "base",
+  "ok": {
+   "entity_id": "all"
+  }
+ },
+ {
+  "data": {
+   "entity_id": "ALL"
+  },
+  "schema": "base",
+  "ok": {
+   "entity_id": "all"
+  }
+ },
+ {
+  "data": {
+   "entity_id": "none"
+  },
+  "schema": "base",
+  "ok": {
+   "entity_id": "none"
+  }
+ },
+ {
+  "data": {
+   "entity_id": "bad"
+  },
+  "schema": "base",
+  "error": "Entity ID bad is an invalid entity ID at 'entity_id'"
+ },
+ {
+  "data": {
+   "entity_id": null
+  },
+  "schema": "base",
+  "ok": {
+   "entity_id": "none"
+  }
+ },
+ {
+  "data": {
+   "entity_id": 5
+  },
+  "schema": "base",
+  "error": "Entity IDs must be a string or a list at 'entity_id'"
+ },
+ {
+  "data": {
+   "device_id": "d1"
+  },
+  "schema": "base",
+  "ok": {
+   "device_id": [
+    "d1"
+   ]
+  }
+ },
+ {
+  "data": {
+   "device_id": [
+    "d1",
+    "d2"
+   ]
+  },
+  "schema": "base",
+  "ok": {
+   "device_id": [
+    "d1",
+    "d2"
+   ]
+  }
+ },
+ {
+  "data": {
+   "device_id": "none"
+  },
+  "schema": "base",
+  "ok": {
+   "device_id": "none"
+  }
+ },
+ {
+  "data": {
+   "area_id": "kitchen",
+   "floor_id": [
+    "f1"
+   ],
+   "label_id": "l"
+  },
+  "schema": "base",
+  "ok": {
+   "area_id": [
+    "kitchen"
+   ],
+   "floor_id": [
+    "f1"
+   ],
+   "label_id": [
+    "l"
+   ]
+  }
+ },
+ {
+  "data": {
+   "area_id": 3
+  },
+  "schema": "base",
+  "error": "expected str at 'area_id[0]'"
+ },
+ {
+  "data": {},
+  "schema": "base",
+  "error": "at least one of [<TargetKey.ENTITY_ID: 'entity_id'>, <TargetKey.DEVICE_ID: 'device_id'>, <TargetKey.AREA_ID: 'area_id'>, <TargetKey.FLOOR_ID: 'floor_id'>, <TargetKey.LABEL_ID: 'label_id'>] is required"
+ },
+ {
+  "data": {
+   "brightness": 5
+  },
+  "schema": "base",
+  "error": "not a valid option at 'brightness'"
+ },
+ {
+  "data": {
+   "entity_id": "light.a",
+   "brightness": 5
+  },
+  "schema": "base",
+  "error": "not a valid option at 'brightness'"
+ },
+ {
+  "data": {
+   "entity_id": "light.a",
+   "brightness": 5
+  },
+  "schema": "brightness",
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "brightness": 5
+  }
+ },
+ {
+  "data": {
+   "entity_id": "light.a",
+   "brightness": "x"
+  },
+  "schema": "brightness",
+  "error": "expected int at 'brightness'"
+ },
+ {
+  "data": {
+   "brightness": 5
+  },
+  "schema": "brightness",
+  "error": "at least one of [<TargetKey.ENTITY_ID: 'entity_id'>, <TargetKey.DEVICE_ID: 'device_id'>, <TargetKey.AREA_ID: 'area_id'>, <TargetKey.FLOOR_ID: 'floor_id'>, <TargetKey.LABEL_ID: 'label_id'>] is required"
+ },
+ {
+  "data": {
+   "entity_id": "light.a",
+   "metadata": {
+    "x": 1
+   }
+  },
+  "schema": "base",
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ]
+  }
+ },
+ {
+  "data": {
+   "entity_id": "light.a",
+   "exclude": {
+    "entity_id": "light.b"
+   }
+  },
+  "schema": "base",
+  "ok": {
+   "entity_id": [
+    "light.a"
+   ],
+   "exclude": {
+    "entity_id": [
+     "light.b"
+    ]
+   }
+  }
+ },
+ {
+  "data": {
+   "area_id": "a",
+   "exclude": {
+    "device_id": [
+     "d"
+    ],
+    "label_id": "l"
+   }
+  },
+  "schema": "base",
+  "ok": {
+   "area_id": [
+    "a"
+   ],
+   "exclude": {
+    "device_id": [
+     "d"
+    ],
+    "label_id": [
+     "l"
+    ]
+   }
+  }
+ },
+ {
+  "data": {
+   "entity_id": "light.a",
+   "exclude": {
+    "foo": 1
+   }
+  },
+  "schema": "base",
+  "error": "not a valid option at 'exclude.foo'"
+ },
+ {
+  "data": {
+   "exclude": {
+    "entity_id": "light.b"
+   }
+  },
+  "schema": "base",
+  "error": "at least one of [<TargetKey.ENTITY_ID: 'entity_id'>, <TargetKey.DEVICE_ID: 'device_id'>, <TargetKey.AREA_ID: 'area_id'>, <TargetKey.FLOOR_ID: 'floor_id'>, <TargetKey.LABEL_ID: 'label_id'>] is required"
+ },
+ {
+  "data": {
+   "entity_id": "light.a",
+   "exclude": {
+    "entity_id": "Light.B"
+   }
+  },
+  "schema": "base",
+  "error": "Entity ID Light.B is not a valid entity ID at 'exclude.entity_id[0]'"
+ },
+ {
+  "data": {
+   "entity_id": "light.a",
+   "exclude": {
+    "entity_id": "light.b, light.c"
+   }
+  },
+  "schema": "base",
+  "error": "Entity ID light.b, light.c is not a valid entity ID at 'exclude.entity_id[0]'"
+ },
+ {
+  "data": {
+   "device_id": [
+    1
+   ]
+  },
+  "schema": "base",
+  "error": "expected str at 'device_id[0]'"
+ },
+ {
+  "data": {
+   "device_id": null
+  },
+  "schema": "base",
+  "ok": {
+   "device_id": []
+  }
+ },
+ {
+  "data": {
+   "entity_id": [
+    "light.a",
+    null
+   ]
+  },
+  "schema": "base",
+  "error": "string value is None at 'entity_id'"
+ },
+ {
+  "data": {
+   "entity_id": "light.a,"
+  },
+  "schema": "base",
+  "error": "Entity ID  is an invalid entity ID at 'entity_id'"
+ },
+ {
+  "data": {
+   "zzz": 1,
+   "entity_id": "bad"
+  },
+  "schema": "base",
+  "error": "not a valid option at 'zzz'"
+ },
+ {
+  "data": {
+   "entity_id": "bad",
+   "zzz": 1
+  },
+  "schema": "base",
+  "error": "Entity ID bad is an invalid entity ID at 'entity_id'"
+ },
+ {
+  "data": {
+   "entity_id": "bad",
+   "area_id": 3
+  },
+  "schema": "base",
+  "error": "Entity ID bad is an invalid entity ID at 'entity_id'"
+ },
+ {
+  "data": {
+   "area_id": 3,
+   "entity_id": "bad"
+  },
+  "schema": "base",
+  "error": "expected str at 'area_id[0]'"
+ },
+ {
+  "data": {
+   "brightness": "x",
+   "entity_id": "bad"
+  },
+  "schema": "brightness",
+  "error": "expected int at 'brightness'"
+ },
+ {
+  "data": {
+   "label_id": "l",
+   "entity_id": "light.a",
+   "brightness": 1
+  },
+  "schema": "brightness",
+  "ok": {
+   "label_id": [
+    "l"
+   ],
+   "entity_id": [
+    "light.a"
+   ],
+   "brightness": 1
+  }
+ },
+ {
+  "data": {
+   "entity_id": "select.a"
+  },
+  "schema": "option",
+  "error": "required key not provided at 'option'"
+ },
+ {
+  "data": {
+   "entity_id": "select.a",
+   "option": "x"
+  },
+  "schema": "option",
+  "ok": {
+   "entity_id": [
+    "select.a"
+   ],
+   "option": "x",
+   "cycle": true
+  }
+ },
+ {
+  "data": {
+   "entity_id": "select.a",
+   "option": 5,
+   "cycle": "no"
+  },
+  "schema": "option",
+  "ok": {
+   "entity_id": [
+    "select.a"
+   ],
+   "option": "5",
+   "cycle": false
+  }
+ },
+ {
+  "data": {
+   "entity_id": "select.a",
+   "option": null
+  },
+  "schema": "option",
+  "error": "string value is None at 'option'"
+ },
+ {
+  "data": {
+   "entity_id": "select.a",
+   "zzz": [
+    1
+   ]
+  },
+  "schema": "extra",
+  "ok": {
+   "entity_id": [
+    "select.a"
+   ],
+   "zzz": [
+    1
+   ]
+  }
+ },
+ {
+  "data": {
+   "zzz": [
+    1
+   ]
+  },
+  "schema": "extra",
+  "error": "at least one of [<TargetKey.ENTITY_ID: 'entity_id'>, <TargetKey.DEVICE_ID: 'device_id'>, <TargetKey.AREA_ID: 'area_id'>, <TargetKey.FLOOR_ID: 'floor_id'>, <TargetKey.LABEL_ID: 'label_id'>] is required"
+ },
+ {
+  "data": {
+   "entity_id": "light.a",
+   "exclude": "x"
+  },
+  "schema": "base",
+  "error": "expected a mapping at 'exclude'"
+ }
+]

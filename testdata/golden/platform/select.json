@@ -1,0 +1,3648 @@
+[
+ {
+  "name": "states and attributes",
+  "entities": [
+   {
+    "name": "Cur",
+    "attrs": {
+     "options": [
+      "a",
+      "b",
+      "c"
+     ],
+     "current_option": "b"
+    }
+   },
+   {
+    "name": "None",
+    "attrs": {
+     "options": [
+      "a",
+      "b",
+      "c"
+     ]
+    }
+   },
+   {
+    "name": "Invalid",
+    "attrs": {
+     "options": [
+      "a",
+      "b",
+      "c"
+     ],
+     "current_option": "z"
+    }
+   },
+   {
+    "name": "Desc",
+    "attrs": {
+     "current_option": "y"
+    },
+    "description": {
+     "key": "d",
+     "options": [
+      "x",
+      "y"
+     ],
+     "icon": "mdi:list"
+    }
+   },
+   {
+    "name": "Attr wins",
+    "attrs": {
+     "options": [
+      "p"
+     ],
+     "current_option": "p"
+    },
+    "description": {
+     "key": "d",
+     "options": [
+      "q"
+     ]
+    }
+   },
+   {
+    "name": "Empty",
+    "attrs": {
+     "options": [],
+     "current_option": "a"
+    }
+   },
+   {
+    "name": "Extra",
+    "attrs": {
+     "options": [
+      "a",
+      "b",
+      "c"
+     ],
+     "current_option": "a",
+     "extra_state_attributes": {
+      "k": 1
+     }
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "select.attr_wins": {
+      "state": "p",
+      "attributes": {
+       "options": [
+        "p"
+       ],
+       "friendly_name": "Attr wins"
+      }
+     },
+     "select.cur": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Cur"
+      }
+     },
+     "select.desc": {
+      "state": "y",
+      "attributes": {
+       "options": [
+        "x",
+        "y"
+       ],
+       "icon": "mdi:list",
+       "friendly_name": "Desc"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.extra": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "k": 1,
+       "friendly_name": "Extra"
+      }
+     },
+     "select.invalid": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Invalid"
+      }
+     },
+     "select.none": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "None"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "current_option": "c"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "select.attr_wins": {
+      "state": "p",
+      "attributes": {
+       "options": [
+        "p"
+       ],
+       "friendly_name": "Attr wins"
+      }
+     },
+     "select.cur": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Cur"
+      }
+     },
+     "select.desc": {
+      "state": "y",
+      "attributes": {
+       "options": [
+        "x",
+        "y"
+       ],
+       "icon": "mdi:list",
+       "friendly_name": "Desc"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.extra": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "k": 1,
+       "friendly_name": "Extra"
+      }
+     },
+     "select.invalid": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Invalid"
+      }
+     },
+     "select.none": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "None"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "options": [
+        "a",
+        "c"
+       ]
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "select.attr_wins": {
+      "state": "p",
+      "attributes": {
+       "options": [
+        "p"
+       ],
+       "friendly_name": "Attr wins"
+      }
+     },
+     "select.cur": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "c"
+       ],
+       "friendly_name": "Cur"
+      }
+     },
+     "select.desc": {
+      "state": "y",
+      "attributes": {
+       "options": [
+        "x",
+        "y"
+       ],
+       "icon": "mdi:list",
+       "friendly_name": "Desc"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.extra": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "k": 1,
+       "friendly_name": "Extra"
+      }
+     },
+     "select.invalid": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Invalid"
+      }
+     },
+     "select.none": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "None"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      2,
+      {
+       "options": [
+        "z"
+       ]
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "select.attr_wins": {
+      "state": "p",
+      "attributes": {
+       "options": [
+        "p"
+       ],
+       "friendly_name": "Attr wins"
+      }
+     },
+     "select.cur": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "c"
+       ],
+       "friendly_name": "Cur"
+      }
+     },
+     "select.desc": {
+      "state": "y",
+      "attributes": {
+       "options": [
+        "x",
+        "y"
+       ],
+       "icon": "mdi:list",
+       "friendly_name": "Desc"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.extra": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "k": 1,
+       "friendly_name": "Extra"
+      }
+     },
+     "select.invalid": {
+      "state": "z",
+      "attributes": {
+       "options": [
+        "z"
+       ],
+       "friendly_name": "Invalid"
+      }
+     },
+     "select.none": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "None"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "select.attr_wins": {
+      "state": "p",
+      "attributes": {
+       "options": [
+        "p"
+       ],
+       "friendly_name": "Attr wins"
+      }
+     },
+     "select.cur": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "c"
+       ],
+       "friendly_name": "Cur"
+      }
+     },
+     "select.desc": {
+      "state": "y",
+      "attributes": {
+       "options": [
+        "x",
+        "y"
+       ],
+       "icon": "mdi:list",
+       "friendly_name": "Desc"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.extra": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "k": 1,
+       "friendly_name": "Extra"
+      }
+     },
+     "select.invalid": {
+      "state": "z",
+      "attributes": {
+       "options": [
+        "z"
+       ],
+       "friendly_name": "Invalid"
+      }
+     },
+     "select.none": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "None"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "services",
+  "entities": [
+   {
+    "name": "S",
+    "attrs": {
+     "options": [
+      "a",
+      "b",
+      "c"
+     ],
+     "current_option": "b"
+    },
+    "methods": {
+     "async_select_option": {}
+    }
+   },
+   {
+    "name": "First",
+    "attrs": {
+     "options": [
+      "a",
+      "b",
+      "c"
+     ],
+     "current_option": "a"
+    },
+    "methods": {
+     "async_select_option": {}
+    }
+   },
+   {
+    "name": "Last",
+    "attrs": {
+     "options": [
+      "a",
+      "b",
+      "c"
+     ],
+     "current_option": "c"
+    },
+    "methods": {
+     "async_select_option": {}
+    }
+   },
+   {
+    "name": "Unset",
+    "attrs": {
+     "options": [
+      "a",
+      "b",
+      "c"
+     ]
+    },
+    "methods": {
+     "async_select_option": {}
+    }
+   },
+   {
+    "name": "Bogus",
+    "attrs": {
+     "options": [
+      "a",
+      "b",
+      "c"
+     ],
+     "current_option": "zz"
+    },
+    "methods": {
+     "async_select_option": {}
+    }
+   },
+   {
+    "name": "Empty",
+    "attrs": {
+     "options": []
+    },
+    "methods": {
+     "async_select_option": {}
+    }
+   },
+   {
+    "name": "Broken",
+    "attrs": {
+     "options": [
+      "a",
+      "b",
+      "c"
+     ],
+     "current_option": "a"
+    },
+    "raise": {
+     "async_select_option": "boom"
+    }
+   },
+   {
+    "name": "Off",
+    "attrs": {
+     "options": [
+      "a",
+      "b",
+      "c"
+     ],
+     "available": false
+    },
+    "methods": {
+     "async_select_option": {}
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_option",
+      {
+       "entity_id": "select.s",
+       "option": "c"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_select_option",
+      [
+       "c"
+      ]
+     ]
+    ],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_option",
+      {
+       "entity_id": "select.s",
+       "option": "zz"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: not_valid_option",
+    "calls": [],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_option",
+      {
+       "entity_id": "select.empty",
+       "option": "a"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: not_valid_option",
+    "calls": [],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_option",
+      {
+       "entity_id": "select.s",
+       "option": 5
+      }
+     ]
+    },
+    "error": "ServiceValidationError: not_valid_option",
+    "calls": [],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_option",
+      {
+       "entity_id": "select.s",
+       "option": [
+        "a"
+       ]
+      }
+     ]
+    },
+    "error": "MultipleInvalid: value should be a string at 'option'",
+    "calls": [],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_option",
+      {
+       "entity_id": "select.s"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: required key not provided at 'option'",
+    "calls": [],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_option",
+      {
+       "entity_id": "select.s",
+       "option": "a",
+       "cycle": true
+      }
+     ]
+    },
+    "error": "MultipleInvalid: not a valid option at 'cycle'",
+    "calls": [],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_option",
+      {
+       "entity_id": "select.broken",
+       "option": "b"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      6,
+      "async_select_option",
+      [
+       "b"
+      ]
+     ]
+    ],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_first",
+      {
+       "entity_id": "select.s"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_select_option",
+      [
+       "a"
+      ]
+     ]
+    ],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_last",
+      {
+       "entity_id": "select.s"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_select_option",
+      [
+       "c"
+      ]
+     ]
+    ],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_first",
+      {
+       "entity_id": "select.empty"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: no_options",
+    "calls": [],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_last",
+      {
+       "entity_id": "select.empty"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: no_options",
+    "calls": [],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_first",
+      {
+       "entity_id": "select.s",
+       "cycle": true
+      }
+     ]
+    },
+    "error": "MultipleInvalid: not a valid option at 'cycle'",
+    "calls": [],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_next",
+      {
+       "entity_id": [
+        "select.s",
+        "select.first",
+        "select.last",
+        "select.unset",
+        "select.bogus"
+       ]
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_select_option",
+      [
+       "b"
+      ]
+     ],
+     [
+      3,
+      "async_select_option",
+      [
+       "a"
+      ]
+     ],
+     [
+      2,
+      "async_select_option",
+      [
+       "a"
+      ]
+     ],
+     [
+      4,
+      "async_select_option",
+      [
+       "b"
+      ]
+     ],
+     [
+      0,
+      "async_select_option",
+      [
+       "c"
+      ]
+     ]
+    ],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_next",
+      {
+       "entity_id": [
+        "select.s",
+        "select.first",
+        "select.last",
+        "select.unset",
+        "select.bogus"
+       ],
+       "cycle": false
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_select_option",
+      [
+       "b"
+      ]
+     ],
+     [
+      3,
+      "async_select_option",
+      [
+       "a"
+      ]
+     ],
+     [
+      2,
+      "async_select_option",
+      [
+       "c"
+      ]
+     ],
+     [
+      4,
+      "async_select_option",
+      [
+       "b"
+      ]
+     ],
+     [
+      0,
+      "async_select_option",
+      [
+       "c"
+      ]
+     ]
+    ],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_previous",
+      {
+       "entity_id": [
+        "select.s",
+        "select.first",
+        "select.last",
+        "select.unset",
+        "select.bogus"
+       ]
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_select_option",
+      [
+       "c"
+      ]
+     ],
+     [
+      3,
+      "async_select_option",
+      [
+       "c"
+      ]
+     ],
+     [
+      2,
+      "async_select_option",
+      [
+       "b"
+      ]
+     ],
+     [
+      4,
+      "async_select_option",
+      [
+       "c"
+      ]
+     ],
+     [
+      0,
+      "async_select_option",
+      [
+       "a"
+      ]
+     ]
+    ],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_previous",
+      {
+       "entity_id": [
+        "select.s",
+        "select.first",
+        "select.last",
+        "select.unset",
+        "select.bogus"
+       ],
+       "cycle": false
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_select_option",
+      [
+       "a"
+      ]
+     ],
+     [
+      3,
+      "async_select_option",
+      [
+       "c"
+      ]
+     ],
+     [
+      2,
+      "async_select_option",
+      [
+       "b"
+      ]
+     ],
+     [
+      4,
+      "async_select_option",
+      [
+       "a"
+      ]
+     ],
+     [
+      0,
+      "async_select_option",
+      [
+       "a"
+      ]
+     ]
+    ],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_next",
+      {
+       "entity_id": "select.empty"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: no_options",
+    "calls": [],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_previous",
+      {
+       "entity_id": "select.empty",
+       "cycle": false
+      }
+     ]
+    },
+    "error": "ServiceValidationError: no_options",
+    "calls": [],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_next",
+      {
+       "entity_id": "select.s",
+       "cycle": "yes"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: expected bool at 'cycle'",
+    "calls": [],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_next",
+      {
+       "entity_id": "select.s",
+       "cycle": 1
+      }
+     ]
+    },
+    "error": "MultipleInvalid: expected bool at 'cycle'",
+    "calls": [],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_previous",
+      {
+       "entity_id": "select.s",
+       "cycle": null
+      }
+     ]
+    },
+    "error": "MultipleInvalid: expected bool at 'cycle'",
+    "calls": [],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_next",
+      {
+       "entity_id": "select.off"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_next",
+      {
+       "entity_id": "all"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: no_options",
+    "calls": [
+     [
+      0,
+      "async_select_option",
+      [
+       "c"
+      ]
+     ],
+     [
+      1,
+      "async_select_option",
+      [
+       "b"
+      ]
+     ],
+     [
+      2,
+      "async_select_option",
+      [
+       "a"
+      ]
+     ],
+     [
+      3,
+      "async_select_option",
+      [
+       "a"
+      ]
+     ],
+     [
+      4,
+      "async_select_option",
+      [
+       "b"
+      ]
+     ],
+     [
+      6,
+      "async_select_option",
+      [
+       "b"
+      ]
+     ]
+    ],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "current_option": "c"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_next",
+      {
+       "entity_id": "select.s",
+       "cycle": false
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_select_option",
+      [
+       "c"
+      ]
+     ]
+    ],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_next",
+      {
+       "entity_id": "select.s"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_select_option",
+      [
+       "a"
+      ]
+     ]
+    ],
+    "states": {
+     "select.bogus": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Bogus"
+      }
+     },
+     "select.broken": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Broken"
+      }
+     },
+     "select.empty": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Empty"
+      }
+     },
+     "select.first": {
+      "state": "a",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "First"
+      }
+     },
+     "select.last": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Last"
+      }
+     },
+     "select.off": {
+      "state": "unavailable",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Off"
+      }
+     },
+     "select.s": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "S"
+      }
+     },
+     "select.unset": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "friendly_name": "Unset"
+      }
+     }
+    }
+   }
+  ]
+ }
+]

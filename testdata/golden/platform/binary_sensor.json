@@ -1,0 +1,499 @@
+[
+ {
+  "name": "states and device class",
+  "entities": [
+   {
+    "name": "Door",
+    "attrs": {
+     "is_on": true,
+     "device_class": "door"
+    }
+   },
+   {
+    "name": "Motion",
+    "attrs": {
+     "is_on": false,
+     "device_class": "motion"
+    }
+   },
+   {
+    "name": "Unknown"
+   },
+   {
+    "name": "Desc",
+    "description": {
+     "key": "d",
+     "device_class": "smoke",
+     "icon": "mdi:fire"
+    }
+   },
+   {
+    "name": "Attr wins",
+    "attrs": {
+     "device_class": "window"
+    },
+    "description": {
+     "key": "d",
+     "device_class": "door"
+    }
+   },
+   {
+    "name": "Attr none",
+    "attrs": {
+     "device_class": null,
+     "is_on": true
+    },
+    "description": {
+     "key": "d",
+     "device_class": "door"
+    }
+   },
+   {
+    "name": "Diag",
+    "attrs": {
+     "is_on": true,
+     "entity_category": "diagnostic"
+    }
+   },
+   {
+    "name": "Extra",
+    "attrs": {
+     "is_on": false,
+     "extra_state_attributes": {
+      "a": 1
+     }
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "binary_sensor.attr_none": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Attr none"
+      }
+     },
+     "binary_sensor.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "window",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "binary_sensor.desc": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "smoke",
+       "icon": "mdi:fire",
+       "friendly_name": "Desc"
+      }
+     },
+     "binary_sensor.diag": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Diag"
+      }
+     },
+     "binary_sensor.door": {
+      "state": "on",
+      "attributes": {
+       "device_class": "door",
+       "friendly_name": "Door"
+      }
+     },
+     "binary_sensor.extra": {
+      "state": "off",
+      "attributes": {
+       "a": 1,
+       "friendly_name": "Extra"
+      }
+     },
+     "binary_sensor.motion": {
+      "state": "off",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Motion"
+      }
+     },
+     "binary_sensor.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "is_on": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "binary_sensor.attr_none": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Attr none"
+      }
+     },
+     "binary_sensor.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "window",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "binary_sensor.desc": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "smoke",
+       "icon": "mdi:fire",
+       "friendly_name": "Desc"
+      }
+     },
+     "binary_sensor.diag": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Diag"
+      }
+     },
+     "binary_sensor.door": {
+      "state": "off",
+      "attributes": {
+       "device_class": "door",
+       "friendly_name": "Door"
+      }
+     },
+     "binary_sensor.extra": {
+      "state": "off",
+      "attributes": {
+       "a": 1,
+       "friendly_name": "Extra"
+      }
+     },
+     "binary_sensor.motion": {
+      "state": "off",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Motion"
+      }
+     },
+     "binary_sensor.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      2,
+      {
+       "is_on": true
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "binary_sensor.attr_none": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Attr none"
+      }
+     },
+     "binary_sensor.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "window",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "binary_sensor.desc": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "smoke",
+       "icon": "mdi:fire",
+       "friendly_name": "Desc"
+      }
+     },
+     "binary_sensor.diag": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Diag"
+      }
+     },
+     "binary_sensor.door": {
+      "state": "off",
+      "attributes": {
+       "device_class": "door",
+       "friendly_name": "Door"
+      }
+     },
+     "binary_sensor.extra": {
+      "state": "off",
+      "attributes": {
+       "a": 1,
+       "friendly_name": "Extra"
+      }
+     },
+     "binary_sensor.motion": {
+      "state": "off",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Motion"
+      }
+     },
+     "binary_sensor.unknown": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      2,
+      {
+       "is_on": null
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "binary_sensor.attr_none": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Attr none"
+      }
+     },
+     "binary_sensor.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "window",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "binary_sensor.desc": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "smoke",
+       "icon": "mdi:fire",
+       "friendly_name": "Desc"
+      }
+     },
+     "binary_sensor.diag": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Diag"
+      }
+     },
+     "binary_sensor.door": {
+      "state": "off",
+      "attributes": {
+       "device_class": "door",
+       "friendly_name": "Door"
+      }
+     },
+     "binary_sensor.extra": {
+      "state": "off",
+      "attributes": {
+       "a": 1,
+       "friendly_name": "Extra"
+      }
+     },
+     "binary_sensor.motion": {
+      "state": "off",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Motion"
+      }
+     },
+     "binary_sensor.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "binary_sensor.attr_none": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Attr none"
+      }
+     },
+     "binary_sensor.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "window",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "binary_sensor.desc": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "smoke",
+       "icon": "mdi:fire",
+       "friendly_name": "Desc"
+      }
+     },
+     "binary_sensor.diag": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Diag"
+      }
+     },
+     "binary_sensor.door": {
+      "state": "off",
+      "attributes": {
+       "device_class": "door",
+       "friendly_name": "Door"
+      }
+     },
+     "binary_sensor.extra": {
+      "state": "off",
+      "attributes": {
+       "a": 1,
+       "friendly_name": "Extra"
+      }
+     },
+     "binary_sensor.motion": {
+      "state": "unavailable",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Motion"
+      }
+     },
+     "binary_sensor.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "available": true,
+       "is_on": true
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "binary_sensor.attr_none": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Attr none"
+      }
+     },
+     "binary_sensor.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "window",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "binary_sensor.desc": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "smoke",
+       "icon": "mdi:fire",
+       "friendly_name": "Desc"
+      }
+     },
+     "binary_sensor.diag": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Diag"
+      }
+     },
+     "binary_sensor.door": {
+      "state": "off",
+      "attributes": {
+       "device_class": "door",
+       "friendly_name": "Door"
+      }
+     },
+     "binary_sensor.extra": {
+      "state": "off",
+      "attributes": {
+       "a": 1,
+       "friendly_name": "Extra"
+      }
+     },
+     "binary_sensor.motion": {
+      "state": "on",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Motion"
+      }
+     },
+     "binary_sensor.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "config category rejected",
+  "entities": [
+   {
+    "name": "Config",
+    "attrs": {
+     "is_on": true,
+     "entity_category": "config"
+    }
+   },
+   {
+    "name": "Ok",
+    "attrs": {
+     "is_on": true
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "binary_sensor.ok": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Ok"
+      }
+     }
+    }
+   }
+  ]
+ }
+]

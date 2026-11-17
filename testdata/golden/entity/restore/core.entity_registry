@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "minor_version": 24,
+  "key": "core.entity_registry",
+  "data": {
+    "entities": [
+      {
+        "aliases": [],
+        "aliases_v2": [
+          null
+        ],
+        "area_id": null,
+        "categories": {},
+        "capabilities": null,
+        "compat_name": null,
+        "config_entry_id": null,
+        "config_subentry_id": null,
+        "created_at": "2026-06-01T00:00:00+00:00",
+        "device_class": null,
+        "device_id": null,
+        "disabled_by": null,
+        "entity_category": null,
+        "entity_id": "sensor.legacy",
+        "hidden_by": null,
+        "icon": null,
+        "id": "cd613e30d8f16adf91b7584a2265b1f5",
+        "has_entity_name": false,
+        "labels": [],
+        "modified_at": "2026-06-01T00:00:00+00:00",
+        "name": null,
+        "object_id_base": null,
+        "options": {},
+        "original_device_class": null,
+        "original_icon": null,
+        "original_name": null,
+        "platform": "hago_test",
+        "suggested_object_id": "legacy",
+        "supported_features": 0,
+        "translation_key": null,
+        "unique_id": "legacy",
+        "previous_unique_id": null,
+        "unit_of_measurement": null
+      },
+      {
+        "aliases": [],
+        "aliases_v2": [
+          null
+        ],
+        "area_id": null,
+        "categories": {},
+        "capabilities": null,
+        "compat_name": null,
+        "config_entry_id": null,
+        "config_subentry_id": null,
+        "created_at": "2026-06-01T00:00:00+00:00",
+        "device_class": null,
+        "device_id": null,
+        "disabled_by": null,
+        "entity_category": null,
+        "entity_id": "light.renamed_new",
+        "hidden_by": null,
+        "icon": null,
+        "id": "7311d8a3c2ce6f447ed4d57b1e2feb89",
+        "has_entity_name": false,
+        "labels": [],
+        "modified_at": "2026-06-01T00:00:00+00:00",
+        "name": null,
+        "object_id_base": null,
+        "options": {},
+        "original_device_class": null,
+        "original_icon": null,
+        "original_name": null,
+        "platform": "hago_test",
+        "suggested_object_id": "renamed_new",
+        "supported_features": 0,
+        "translation_key": null,
+        "unique_id": "renamed",
+        "previous_unique_id": null,
+        "unit_of_measurement": null
+      }
+    ],
+    "deleted_entities": [],
+    "settings": {
+      "entity_id_parts": null
+    }
+  }
+}

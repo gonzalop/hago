@@ -66,7 +66,7 @@ lint: ## Run go vet, revive, and staticcheck
 	$(call require_tool,$(STATICCHECK),staticcheck)
 	@echo "Linting..."
 	$(call RUN,$(GO) vet $(PKGS))
-	$(call RUN,"$(REVIVE)" -set_exit_status $(PKGS))
+	$(call RUN,"$(REVIVE)" -config revive.toml -set_exit_status $(PKGS))
 	$(call RUN,"$(STATICCHECK)" $(PKGS))
 
 vuln: ## Check dependencies and stdlib with govulncheck

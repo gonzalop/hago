@@ -1,0 +1,589 @@
+[
+ {
+  "name": "states and device class",
+  "entities": [
+   {
+    "name": "Restart",
+    "attrs": {
+     "device_class": "restart"
+    }
+   },
+   {
+    "name": "Plain"
+   },
+   {
+    "name": "Desc",
+    "description": {
+     "key": "d",
+     "device_class": "identify",
+     "icon": "mdi:eye"
+    }
+   },
+   {
+    "name": "Attr wins",
+    "attrs": {
+     "device_class": "update"
+    },
+    "description": {
+     "key": "d",
+     "device_class": "restart"
+    }
+   },
+   {
+    "name": "Config",
+    "attrs": {
+     "entity_category": "config"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "button.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "update",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "button.config": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Config"
+      }
+     },
+     "button.desc": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "identify",
+       "icon": "mdi:eye",
+       "friendly_name": "Desc"
+      }
+     },
+     "button.plain": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Plain"
+      }
+     },
+     "button.restart": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "restart",
+       "friendly_name": "Restart"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "button.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "update",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "button.config": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Config"
+      }
+     },
+     "button.desc": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "identify",
+       "icon": "mdi:eye",
+       "friendly_name": "Desc"
+      }
+     },
+     "button.plain": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Plain"
+      }
+     },
+     "button.restart": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "restart",
+       "friendly_name": "Restart"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "available": true
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "button.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "update",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "button.config": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Config"
+      }
+     },
+     "button.desc": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "identify",
+       "icon": "mdi:eye",
+       "friendly_name": "Desc"
+      }
+     },
+     "button.plain": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Plain"
+      }
+     },
+     "button.restart": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "restart",
+       "friendly_name": "Restart"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "press",
+  "entities": [
+   {
+    "name": "A",
+    "methods": {
+     "async_press": {}
+    }
+   },
+   {
+    "name": "B",
+    "methods": {
+     "async_press": {}
+    }
+   },
+   {
+    "name": "Broken",
+    "raise": {
+     "async_press": "boom"
+    }
+   },
+   {
+    "name": "Off",
+    "methods": {
+     "async_press": {}
+    },
+    "attrs": {
+     "available": false
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "button.a": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "button.b": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "button.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "button.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "button",
+      "press",
+      {
+       "entity_id": "button.a"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_press",
+      {}
+     ]
+    ],
+    "states": {
+     "button.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "button.b": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "button.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "button.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "button",
+      "press",
+      {
+       "entity_id": "button.a"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_press",
+      {}
+     ]
+    ],
+    "states": {
+     "button.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "button.b": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "button.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "button.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "button",
+      "press",
+      {
+       "entity_id": [
+        "button.b",
+        "button.off"
+       ]
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_press",
+      {}
+     ]
+    ],
+    "states": {
+     "button.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "button.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "button.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "button.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "button",
+      "press",
+      {
+       "entity_id": "button.broken"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      2,
+      "async_press",
+      {}
+     ]
+    ],
+    "states": {
+     "button.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "button.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "button.broken": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "button.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "button",
+      "press",
+      {
+       "entity_id": "all"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      0,
+      "async_press",
+      {}
+     ],
+     [
+      1,
+      "async_press",
+      {}
+     ],
+     [
+      2,
+      "async_press",
+      {}
+     ]
+    ],
+    "states": {
+     "button.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "button.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "button.broken": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "button.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "button",
+      "press",
+      {
+       "entity_id": "button.a",
+       "extra": 1
+      }
+     ]
+    },
+    "error": "MultipleInvalid: not a valid option at 'extra'",
+    "calls": [],
+    "states": {
+     "button.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "button.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "button.broken": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "button.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "button",
+      "press",
+      {}
+     ]
+    },
+    "error": "MultipleInvalid: at least one of [<TargetKey.ENTITY_ID: 'entity_id'>, <TargetKey.DEVICE_ID: 'device_id'>, <TargetKey.AREA_ID: 'area_id'>, <TargetKey.FLOOR_ID: 'floor_id'>, <TargetKey.LABEL_ID: 'label_id'>] is required",
+    "calls": [],
+    "states": {
+     "button.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "button.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "button.broken": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "button.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      3,
+      {
+       "available": true
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "button.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "button.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "button.broken": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "button.off": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   }
+  ]
+ }
+]

@@ -7,6 +7,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"time"
 	"unicode/utf16"
 )
 
@@ -91,6 +92,27 @@ type JSONOptions struct {
 	ItemSep, KeySep string
 	// Default converts otherwise unsupported values.
 	Default func(v any) (any, error)
+	// Orjson selects orjson's output, which Home Assistant uses for its
+	// APIs and storage: compact separators, raw UTF-8, NaN/Infinity as
+	// null, non-string keys stringified and orjson's float format.
+	Orjson bool
+}
+
+// JSONMarshaler lets host values (states, events) encode themselves; the
+// returned value is encoded in their place.
+type JSONMarshaler interface {
+	PyJSON() any
+}
+
+// RawJSON is pre-encoded JSON written verbatim, like orjson.Fragment (Home
+// Assistant stores registry entries as cached compact fragments inside its
+// indented storage files).
+type RawJSON string
+
+// Orjson encodes v the way Home Assistant's json_bytes (orjson) does.
+func Orjson(v any) ([]byte, error) {
+	s, err := JSONDumps(v, JSONOptions{Indent: -1, Orjson: true})
+	return []byte(s), err
 }
 
 // JSONDumps implements json.dumps with Python's output format.
@@ -99,6 +121,12 @@ func JSONDumps(v any, o JSONOptions) (string, error) {
 		o.IndentStr = strings.Repeat(" ", o.Indent)
 	}
 	pretty := o.Indent >= 0 || o.IndentStr != ""
+	if o.Orjson && o.ItemSep == "" {
+		o.ItemSep, o.KeySep = ",", ":"
+		if pretty {
+			o.KeySep = ": "
+		}
+	}
 	if o.ItemSep == "" {
 		o.ItemSep = ", "
 		if pretty {
@@ -120,6 +148,32 @@ func jsonNewline(b *strings.Builder, o JSONOptions, depth int) {
 	for range depth {
 		b.WriteString(o.IndentStr)
 	}
+}
+
+// orjsonFloat formats like orjson: Python's repr, except that decimal
+// notation extends down to 1e-5 and negative exponents are not zero padded.
+func orjsonFloat(f float64) string {
+	if math.IsNaN(f) || math.IsInf(f, 0) {
+		return "null"
+	}
+	if f == 0 || math.IsInf(f, 0) {
+		return reprFloat(f)
+	}
+	e := strconv.FormatFloat(f, 'e', -1, 64)
+	_, expStr, _ := strings.Cut(e, "e")
+	exp, _ := strconv.Atoi(expStr)
+	switch {
+	case exp >= 16:
+		return reprFloat(f)
+	case exp < -5:
+		mant, _, _ := strings.Cut(e, "e")
+		return mant + "e" + strconv.Itoa(exp)
+	}
+	s := strconv.FormatFloat(f, 'f', -1, 64)
+	if !strings.Contains(s, ".") {
+		s += ".0"
+	}
+	return s
 }
 
 func jsonFloat(f float64) string {
@@ -147,12 +201,31 @@ func jsonEncode(b *strings.Builder, v any, o JSONOptions, pretty bool, depth int
 		} else {
 			b.WriteString("false")
 		}
-	case int64, *big.Int:
+	case int64:
+		b.WriteString(Repr(x))
+	case *big.Int:
+		if o.Orjson && (x.Sign() < 0 && !x.IsInt64() || x.Sign() > 0 && !x.IsUint64()) {
+			return TypeError("Integer exceeds 64-bit range")
+		}
 		b.WriteString(Repr(x))
 	case float64:
-		b.WriteString(jsonFloat(x))
+		if o.Orjson {
+			b.WriteString(orjsonFloat(x))
+		} else {
+			b.WriteString(jsonFloat(x))
+		}
 	case string:
-		jsonString(b, x, o.EnsureASCII)
+		if o.Orjson {
+			orjsonString(b, x)
+		} else {
+			jsonString(b, x, o.EnsureASCII)
+		}
+	case RawJSON:
+		b.WriteString(string(x))
+	case JSONMarshaler:
+		return jsonEncode(b, x.PyJSON(), o, pretty, depth+1)
+	case time.Time:
+		jsonString(b, IsoFormat(x), false)
 	case *List:
 		return jsonArray(b, x.Items, o, pretty, depth)
 	case Tuple:
@@ -252,7 +325,14 @@ func jsonObject(b *strings.Builder, d *Dict, o JSONOptions, pretty bool, depth i
 		if pretty {
 			jsonNewline(b, o, depth+1)
 		}
-		jsonString(b, k, o.EnsureASCII)
+		if o.Orjson {
+			if f, ok := d.keys[i].(float64); ok {
+				k = orjsonFloat(f)
+			}
+			orjsonString(b, k)
+		} else {
+			jsonString(b, k, o.EnsureASCII)
+		}
 		b.WriteString(o.KeySep)
 		if err := jsonEncode(b, d.vals[i], o, pretty, depth+1); err != nil {
 			return err
@@ -298,4 +378,44 @@ func jsonString(b *strings.Builder, s string, ensureASCII bool) {
 		}
 	}
 	b.WriteByte('"')
+}
+
+// orjsonString escapes like orjson: only quote, backslash and control
+// characters; everything else is written as UTF-8.
+func orjsonString(b *strings.Builder, s string) {
+	b.WriteByte('"')
+	for _, r := range s {
+		switch r {
+		case '"':
+			b.WriteString(`\"`)
+		case '\\':
+			b.WriteString(`\\`)
+		case '\n':
+			b.WriteString(`\n`)
+		case '\r':
+			b.WriteString(`\r`)
+		case '\t':
+			b.WriteString(`\t`)
+		case '\b':
+			b.WriteString(`\b`)
+		case '\f':
+			b.WriteString(`\f`)
+		default:
+			if r < 0x20 {
+				fmt.Fprintf(b, `\u%04x`, r)
+			} else {
+				b.WriteRune(r)
+			}
+		}
+	}
+	b.WriteByte('"')
+}
+
+// IsoFormat formats t like Python's datetime.isoformat() for an aware
+// datetime: microseconds only when non-zero, offset as +HH:MM.
+func IsoFormat(t time.Time) string {
+	if t.Nanosecond()/1000 == 0 {
+		return t.Format("2006-01-02T15:04:05-07:00")
+	}
+	return t.Format("2006-01-02T15:04:05.000000-07:00")
 }

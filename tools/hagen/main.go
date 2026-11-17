@@ -28,7 +28,16 @@ var verbatim = []string{"manifest.json", "services.yaml", "icons.json", "trigger
 func main() {
 	core := flag.String("core", "scratch/github.com/home-assistant/core", "path to a Home Assistant Core checkout")
 	out := flag.String("out", "internal/metadata", "output package directory")
+	unidecode := flag.String("unidecode", "", "text_unidecode package directory from the pinned HA environment; copies its table to -unidecode-out")
+	unidecodeOut := flag.String("unidecode-out", "internal/slug/unidecode", "destination of the text_unidecode table")
 	flag.Parse()
+	if *unidecode != "" {
+		if err := copyUnidecode(*unidecode, *unidecodeOut); err != nil {
+			fmt.Fprintln(os.Stderr, "hagen:", err)
+			os.Exit(1)
+		}
+		return
+	}
 	if err := run(*core, *out); err != nil {
 		fmt.Fprintln(os.Stderr, "hagen:", err)
 		os.Exit(1)
@@ -255,4 +264,34 @@ func writePlatforms(src, dst string) error {
 		return err
 	}
 	return os.WriteFile(dst, formatted, 0o644)
+}
+
+// copyUnidecode copies text_unidecode's transliteration table and licence.
+// The table is Artistic License / GPL; it is kept in its own directory with
+// its licence (decision D5).
+func copyUnidecode(pkgDir, dst string) error {
+	if err := os.MkdirAll(dst, 0o755); err != nil {
+		return err
+	}
+	data, err := os.ReadFile(filepath.Join(pkgDir, "data.bin"))
+	if err != nil {
+		return err
+	}
+	if err := os.WriteFile(filepath.Join(dst, "data.bin"), data, 0o644); err != nil {
+		return err
+	}
+	lic, err := filepath.Glob(filepath.Join(filepath.Dir(pkgDir), "text_unidecode-*.dist-info", "LICENSE.txt"))
+	if err != nil || len(lic) != 1 {
+		return fmt.Errorf("text_unidecode LICENSE.txt not found next to %s", pkgDir)
+	}
+	b, err := os.ReadFile(lic[0])
+	if err != nil {
+		return err
+	}
+	notice := "The file data.bin in this directory is the transliteration table of\n" +
+		"text-unidecode " + filepath.Base(filepath.Dir(lic[0])) + " (https://github.com/kmike/text-unidecode),\n" +
+		"a port of Perl's Text::Unidecode, as used by Home Assistant through\n" +
+		"python-slugify. It is distributed under the Artistic License or the GPL,\n" +
+		"reproduced below. It is copied here by tools/hagen -unidecode.\n\n"
+	return os.WriteFile(filepath.Join(dst, "LICENSE"), append([]byte(notice), b...), 0o644)
 }

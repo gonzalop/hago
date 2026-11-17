@@ -1,0 +1,3291 @@
+[
+ {
+  "name": "states and attributes",
+  "entities": [
+   {
+    "name": "Plain",
+    "attrs": {
+     "native_value": "hello"
+    }
+   },
+   {
+    "name": "Unknown",
+    "attrs": {
+     "native_value": null
+    }
+   },
+   {
+    "name": "Password",
+    "attrs": {
+     "native_value": "s3cret",
+     "mode": "password",
+     "native_min": 2,
+     "native_max": 10
+    }
+   },
+   {
+    "name": "Clamped",
+    "attrs": {
+     "native_value": "",
+     "native_min": -5,
+     "native_max": 1000
+    }
+   },
+   {
+    "name": "Pattern",
+    "attrs": {
+     "native_value": "abc",
+     "pattern": "^[a-z]+$"
+    }
+   },
+   {
+    "name": "Desc",
+    "attrs": {
+     "native_value": "x"
+    },
+    "description": {
+     "key": "d",
+     "native_min": 1,
+     "native_max": 5,
+     "mode": "password",
+     "pattern": "[a-z]",
+     "icon": "mdi:text"
+    }
+   },
+   {
+    "name": "Attr wins",
+    "attrs": {
+     "native_value": "x",
+     "mode": "text",
+     "native_max": 3,
+     "pattern": null
+    },
+    "description": {
+     "key": "d",
+     "mode": "password",
+     "native_max": 1,
+     "pattern": "[0-9]"
+    }
+   },
+   {
+    "name": "Unicode",
+    "attrs": {
+     "native_value": "日本語",
+     "native_max": 3
+    }
+   },
+   {
+    "name": "Missing"
+   },
+   {
+    "name": "Too short",
+    "attrs": {
+     "native_value": "a",
+     "native_min": 2
+    }
+   },
+   {
+    "name": "Too long",
+    "attrs": {
+     "native_value": "abc",
+     "native_max": 2
+    }
+   },
+   {
+    "name": "Mismatch",
+    "attrs": {
+     "native_value": "abc",
+     "pattern": "\\d"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "text.attr_wins": {
+      "state": "x",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 3,
+       "pattern": null,
+       "friendly_name": "Attr wins"
+      }
+     },
+     "text.clamped": {
+      "state": "",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Clamped"
+      }
+     },
+     "text.desc": {
+      "state": "x",
+      "attributes": {
+       "mode": "password",
+       "min": 1,
+       "max": 5,
+       "pattern": "[a-z]",
+       "icon": "mdi:text",
+       "friendly_name": "Desc"
+      }
+     },
+     "text.password": {
+      "state": "s3cret",
+      "attributes": {
+       "mode": "password",
+       "min": 2,
+       "max": 10,
+       "pattern": null,
+       "friendly_name": "Password"
+      }
+     },
+     "text.pattern": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "Pattern"
+      }
+     },
+     "text.plain": {
+      "state": "hello",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Plain"
+      }
+     },
+     "text.unicode": {
+      "state": "日本語",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 3,
+       "pattern": null,
+       "friendly_name": "Unicode"
+      }
+     },
+     "text.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "native_value": "world"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "text.attr_wins": {
+      "state": "x",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 3,
+       "pattern": null,
+       "friendly_name": "Attr wins"
+      }
+     },
+     "text.clamped": {
+      "state": "",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Clamped"
+      }
+     },
+     "text.desc": {
+      "state": "x",
+      "attributes": {
+       "mode": "password",
+       "min": 1,
+       "max": 5,
+       "pattern": "[a-z]",
+       "icon": "mdi:text",
+       "friendly_name": "Desc"
+      }
+     },
+     "text.password": {
+      "state": "s3cret",
+      "attributes": {
+       "mode": "password",
+       "min": 2,
+       "max": 10,
+       "pattern": null,
+       "friendly_name": "Password"
+      }
+     },
+     "text.pattern": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "Pattern"
+      }
+     },
+     "text.plain": {
+      "state": "world",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Plain"
+      }
+     },
+     "text.unicode": {
+      "state": "日本語",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 3,
+       "pattern": null,
+       "friendly_name": "Unicode"
+      }
+     },
+     "text.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "native_value": ""
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "text.attr_wins": {
+      "state": "x",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 3,
+       "pattern": null,
+       "friendly_name": "Attr wins"
+      }
+     },
+     "text.clamped": {
+      "state": "",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Clamped"
+      }
+     },
+     "text.desc": {
+      "state": "x",
+      "attributes": {
+       "mode": "password",
+       "min": 1,
+       "max": 5,
+       "pattern": "[a-z]",
+       "icon": "mdi:text",
+       "friendly_name": "Desc"
+      }
+     },
+     "text.password": {
+      "state": "s3cret",
+      "attributes": {
+       "mode": "password",
+       "min": 2,
+       "max": 10,
+       "pattern": null,
+       "friendly_name": "Password"
+      }
+     },
+     "text.pattern": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "Pattern"
+      }
+     },
+     "text.plain": {
+      "state": "world",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Plain"
+      }
+     },
+     "text.unicode": {
+      "state": "日本語",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 3,
+       "pattern": null,
+       "friendly_name": "Unicode"
+      }
+     },
+     "text.unknown": {
+      "state": "",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "native_value": null
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "text.attr_wins": {
+      "state": "x",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 3,
+       "pattern": null,
+       "friendly_name": "Attr wins"
+      }
+     },
+     "text.clamped": {
+      "state": "",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Clamped"
+      }
+     },
+     "text.desc": {
+      "state": "x",
+      "attributes": {
+       "mode": "password",
+       "min": 1,
+       "max": 5,
+       "pattern": "[a-z]",
+       "icon": "mdi:text",
+       "friendly_name": "Desc"
+      }
+     },
+     "text.password": {
+      "state": "s3cret",
+      "attributes": {
+       "mode": "password",
+       "min": 2,
+       "max": 10,
+       "pattern": null,
+       "friendly_name": "Password"
+      }
+     },
+     "text.pattern": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "Pattern"
+      }
+     },
+     "text.plain": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Plain"
+      }
+     },
+     "text.unicode": {
+      "state": "日本語",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 3,
+       "pattern": null,
+       "friendly_name": "Unicode"
+      }
+     },
+     "text.unknown": {
+      "state": "",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      4,
+      {
+       "pattern": "^\\d+$",
+       "native_value": "١٢٣"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "text.attr_wins": {
+      "state": "x",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 3,
+       "pattern": null,
+       "friendly_name": "Attr wins"
+      }
+     },
+     "text.clamped": {
+      "state": "",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Clamped"
+      }
+     },
+     "text.desc": {
+      "state": "x",
+      "attributes": {
+       "mode": "password",
+       "min": 1,
+       "max": 5,
+       "pattern": "[a-z]",
+       "icon": "mdi:text",
+       "friendly_name": "Desc"
+      }
+     },
+     "text.password": {
+      "state": "s3cret",
+      "attributes": {
+       "mode": "password",
+       "min": 2,
+       "max": 10,
+       "pattern": null,
+       "friendly_name": "Password"
+      }
+     },
+     "text.pattern": {
+      "state": "١٢٣",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^\\d+$",
+       "friendly_name": "Pattern"
+      }
+     },
+     "text.plain": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Plain"
+      }
+     },
+     "text.unicode": {
+      "state": "日本語",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 3,
+       "pattern": null,
+       "friendly_name": "Unicode"
+      }
+     },
+     "text.unknown": {
+      "state": "",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      2,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "text.attr_wins": {
+      "state": "x",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 3,
+       "pattern": null,
+       "friendly_name": "Attr wins"
+      }
+     },
+     "text.clamped": {
+      "state": "",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Clamped"
+      }
+     },
+     "text.desc": {
+      "state": "x",
+      "attributes": {
+       "mode": "password",
+       "min": 1,
+       "max": 5,
+       "pattern": "[a-z]",
+       "icon": "mdi:text",
+       "friendly_name": "Desc"
+      }
+     },
+     "text.password": {
+      "state": "unavailable",
+      "attributes": {
+       "mode": "password",
+       "min": 2,
+       "max": 10,
+       "pattern": null,
+       "friendly_name": "Password"
+      }
+     },
+     "text.pattern": {
+      "state": "١٢٣",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^\\d+$",
+       "friendly_name": "Pattern"
+      }
+     },
+     "text.plain": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Plain"
+      }
+     },
+     "text.unicode": {
+      "state": "日本語",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 3,
+       "pattern": null,
+       "friendly_name": "Unicode"
+      }
+     },
+     "text.unknown": {
+      "state": "",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "set_value",
+  "entities": [
+   {
+    "name": "T",
+    "attrs": {
+     "native_value": "abc",
+     "native_min": 2,
+     "native_max": 4
+    },
+    "methods": {
+     "async_set_value": {}
+    }
+   },
+   {
+    "name": "P",
+    "attrs": {
+     "native_value": "ab",
+     "pattern": "^[a-z]+$"
+    },
+    "methods": {
+     "async_set_value": {}
+    }
+   },
+   {
+    "name": "Search",
+    "attrs": {
+     "native_value": "1",
+     "pattern": "\\d"
+    },
+    "methods": {
+     "async_set_value": {}
+    }
+   },
+   {
+    "name": "Free",
+    "attrs": {
+     "native_value": null
+    },
+    "methods": {
+     "async_set_value": {}
+    }
+   },
+   {
+    "name": "Broken",
+    "attrs": {
+     "native_value": null
+    },
+    "raise": {
+     "async_set_value": "boom"
+    }
+   },
+   {
+    "name": "Neg",
+    "attrs": {
+     "native_value": null,
+     "native_min": -3,
+     "native_max": 300
+    },
+    "methods": {
+     "async_set_value": {}
+    }
+   },
+   {
+    "name": "Dollar",
+    "attrs": {
+     "native_value": "abc",
+     "pattern": "^abc$"
+    },
+    "methods": {
+     "async_set_value": {}
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.t",
+       "value": "abc"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_value",
+      [
+       "abc"
+      ]
+     ]
+    ],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.t",
+       "value": "a"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: value_too_short",
+    "calls": [],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.t",
+       "value": "abcde"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: value_too_long",
+    "calls": [],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.t",
+       "value": "ab"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_value",
+      [
+       "ab"
+      ]
+     ]
+    ],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.t",
+       "value": "abcd"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_value",
+      [
+       "abcd"
+      ]
+     ]
+    ],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.t",
+       "value": "日本"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_value",
+      [
+       "日本"
+      ]
+     ]
+    ],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.p",
+       "value": "xyz"
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_set_value",
+      [
+       "xyz"
+      ]
+     ]
+    ],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.p",
+       "value": "xy1"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: value_pattern_mismatch",
+    "calls": [],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.p",
+       "value": ""
+      }
+     ]
+    },
+    "error": "ServiceValidationError: value_pattern_mismatch",
+    "calls": [],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.search",
+       "value": "1abc"
+      }
+     ]
+    },
+    "calls": [
+     [
+      2,
+      "async_set_value",
+      [
+       "1abc"
+      ]
+     ]
+    ],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.search",
+       "value": "a1"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: value_pattern_mismatch",
+    "calls": [],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.free",
+       "value": ""
+      }
+     ]
+    },
+    "calls": [
+     [
+      3,
+      "async_set_value",
+      [
+       ""
+      ]
+     ]
+    ],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.free",
+       "value": 12
+      }
+     ]
+    },
+    "calls": [
+     [
+      3,
+      "async_set_value",
+      [
+       "12"
+      ]
+     ]
+    ],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.free",
+       "value": 1.5
+      }
+     ]
+    },
+    "calls": [
+     [
+      3,
+      "async_set_value",
+      [
+       "1.5"
+      ]
+     ]
+    ],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.free",
+       "value": true
+      }
+     ]
+    },
+    "calls": [
+     [
+      3,
+      "async_set_value",
+      [
+       "True"
+      ]
+     ]
+    ],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.free",
+       "value": [
+        "x"
+       ]
+      }
+     ]
+    },
+    "error": "MultipleInvalid: value should be a string at 'value'",
+    "calls": [],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.free",
+       "value": null
+      }
+     ]
+    },
+    "error": "MultipleInvalid: string value is None at 'value'",
+    "calls": [],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.free"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: required key not provided at 'value'",
+    "calls": [],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.free",
+       "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+     ]
+    },
+    "calls": [
+     [
+      3,
+      "async_set_value",
+      [
+       "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      ]
+     ]
+    ],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.free",
+       "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: value_too_long",
+    "calls": [],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.neg",
+       "value": ""
+      }
+     ]
+    },
+    "calls": [
+     [
+      5,
+      "async_set_value",
+      [
+       ""
+      ]
+     ]
+    ],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.neg",
+       "value": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: value_too_long",
+    "calls": [],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.dollar",
+       "value": "abc\n"
+      }
+     ]
+    },
+    "calls": [
+     [
+      6,
+      "async_set_value",
+      [
+       "abc\n"
+      ]
+     ]
+    ],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.dollar",
+       "value": "abc\n\n"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: value_pattern_mismatch",
+    "calls": [],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.broken",
+       "value": "v"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      4,
+      "async_set_value",
+      [
+       "v"
+      ]
+     ]
+    ],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": [
+        "text.t",
+        "text.free"
+       ],
+       "value": "abc"
+      }
+     ]
+    },
+    "calls": [
+     [
+      3,
+      "async_set_value",
+      [
+       "abc"
+      ]
+     ],
+     [
+      0,
+      "async_set_value",
+      [
+       "abc"
+      ]
+     ]
+    ],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "text",
+      "set_value",
+      {
+       "entity_id": "all",
+       "value": "zz"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: value_pattern_mismatch",
+    "calls": [
+     [
+      0,
+      "async_set_value",
+      [
+       "zz"
+      ]
+     ],
+     [
+      1,
+      "async_set_value",
+      [
+       "zz"
+      ]
+     ],
+     [
+      3,
+      "async_set_value",
+      [
+       "zz"
+      ]
+     ],
+     [
+      4,
+      "async_set_value",
+      [
+       "zz"
+      ]
+     ],
+     [
+      5,
+      "async_set_value",
+      [
+       "zz"
+      ]
+     ]
+    ],
+    "states": {
+     "text.broken": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Broken"
+      }
+     },
+     "text.dollar": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^abc$",
+       "friendly_name": "Dollar"
+      }
+     },
+     "text.free": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Free"
+      }
+     },
+     "text.neg": {
+      "state": "unknown",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": null,
+       "friendly_name": "Neg"
+      }
+     },
+     "text.p": {
+      "state": "ab",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "^[a-z]+$",
+       "friendly_name": "P"
+      }
+     },
+     "text.search": {
+      "state": "1",
+      "attributes": {
+       "mode": "text",
+       "min": 0,
+       "max": 255,
+       "pattern": "\\d",
+       "friendly_name": "Search"
+      }
+     },
+     "text.t": {
+      "state": "abc",
+      "attributes": {
+       "mode": "text",
+       "min": 2,
+       "max": 4,
+       "pattern": null,
+       "friendly_name": "T"
+      }
+     }
+    }
+   }
+  ]
+ }
+]
