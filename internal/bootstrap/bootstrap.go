@@ -175,8 +175,9 @@ func Start(o Options) (*Instance, error) {
 			return nil, err
 		}
 		systemlog.Setup(h, logStore, in.WS)
-		systemhealth.Setup(h, cfg, in.WS)
-		network.Setup(h, srv, in.WS)
+		health := systemhealth.Setup(h, cfg, in.WS)
+		netw := network.Setup(h, srv, in.WS)
+		health.Register("network", "/config/network", netw.SystemHealthInfo)
 		if _, err := maptiles.Setup(h, srv, in.WS); err != nil {
 			in.Stop(context.Background())
 			return nil, err
@@ -216,6 +217,7 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
+		health.Register("lovelace", "/config/lovelace", ll.SystemHealthInfo)
 		if !ob.IsOnboarded() {
 			ob.AddListener(func() { ll.CreateMapDashboard(onboarding.MapDashboardTitle()) })
 		}

@@ -211,9 +211,9 @@ func (z *Zone) AddedToHass(context.Context) error {
 }
 
 func homeConfig(cfg *coreconfig.Config) *pyval.Dict {
-	lat, lon := cfg.Location()
+	lat, lon, radius := cfg.HomeZone()
 	return pyval.DictOf("name", cfg.LocationName(), "latitude", lat, "longitude", lon,
-		"radius", cfg.Radius(), "icon", "mdi:home", "passive", false)
+		"radius", radius, "icon", "mdi:home", "passive", false)
 }
 
 // Setup sets up the zone component (async_setup).

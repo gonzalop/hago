@@ -5,6 +5,7 @@ import (
 	"encoding/base64"
 	"errors"
 	"fmt"
+	"io"
 	"log/slog"
 	"net/http"
 	"strings"
@@ -282,6 +283,11 @@ func (s *socket) commandPhase(c *Conn) error {
 		if err != nil {
 			if errors.Is(err, context.Canceled) {
 				return err
+			}
+			// aiohttp reports a close frame or the end of the stream as
+			// CLOSE/CLOSED, which ends the loop quietly.
+			if websocket.CloseStatus(err) != -1 || errors.Is(err, io.EOF) || errors.Is(err, io.ErrUnexpectedEOF) {
+				return nil
 			}
 			return disconnect("Received error message during command phase: " + err.Error())
 		}

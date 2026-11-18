@@ -139,19 +139,19 @@ func (c *Config) Location() (lat, lon float64) {
 	return lat, lon
 }
 
+// HomeZone returns latitude, longitude and radius as stored: an int stays
+// an int, as on hass.config.
+func (c *Config) HomeZone() (lat, lon, radius any) {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	return c.latitude, c.longitude, c.radius
+}
+
 // Elevation returns the elevation in meters.
 func (c *Config) Elevation() float64 {
 	c.mu.RLock()
 	defer c.mu.RUnlock()
 	f, _ := pyval.AsFloat(c.elevation)
-	return f
-}
-
-// Radius returns the home zone radius in meters.
-func (c *Config) Radius() float64 {
-	c.mu.RLock()
-	defer c.mu.RUnlock()
-	f, _ := pyval.AsFloat(c.radius)
 	return f
 }
 

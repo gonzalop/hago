@@ -12,6 +12,8 @@ replays the same steps on an empty config dir.
 """
 
 import asyncio
+import contextlib
+from collections.abc import Iterator
 import json
 import os
 from pathlib import Path
@@ -168,6 +170,42 @@ async def _main(config_dir: Path, port: int, norm: Normalizer) -> list[dict[str,
         await hass.async_stop()
 
 
+
+@contextlib.contextmanager
+def english_translations(domains: list[str]) -> Iterator[None]:
+    """Install the English translations of domains for the run.
+
+    The checkout has no compiled translations; they are built as
+    script.translations develop does (references resolved) and installed
+    as a release ships them. Only what this adds is removed afterwards.
+    """
+    from script.hassfest.translation_data import generate_upload_data  # noqa: PLC0415
+    from script.translations.util import flatten_translations, substitute_references  # noqa: PLC0415
+
+    import homeassistant.components as comps  # noqa: PLC0415
+
+    translations = generate_upload_data(Path.cwd())
+    flat = flatten_translations(translations)
+    made_dirs, made_files = [], []
+    for domain in domains:
+        strings = translations["component"].get(domain)
+        tr = Path(comps.__file__).parent / domain / "translations"
+        if strings is None or (tr / "en.json").exists():
+            continue
+        if not tr.exists():
+            tr.mkdir()
+            made_dirs.append(tr)
+        (tr / "en.json").write_text(json.dumps(substitute_references(strings, flat, fail_on_missing=True)))
+        made_files.append(tr / "en.json")
+    try:
+        yield
+    finally:
+        for f in made_files:
+            f.unlink()
+        for d in made_dirs:
+            d.rmdir()
+
+
 def main() -> int:
     from homeassistant import runner  # noqa: PLC0415
 
@@ -178,28 +216,13 @@ def main() -> int:
     work.mkdir(parents=True)
     (work / "configuration.yaml").write_text(CONFIGURATION_YAML.format(port=port))
     norm = Normalizer(set(), str(work.resolve()))
-    # The checkout has no compiled translations (script.translations
-    # develop); onboarding reads its area and dashboard names from them, so
-    # its English strings are installed for the run, as a release ships them.
-    import homeassistant.components.onboarding as ob  # noqa: PLC0415
-
-    tr = Path(ob.__file__).parent / "translations"
-    made_dir, made_file = not tr.exists(), not (tr / "en.json").exists()
-    tr.mkdir(exist_ok=True)
-    if made_file:
-        (tr / "en.json").write_text((tr.parent / "strings.json").read_text())
-    try:
+    # Onboarding reads its area and dashboard names from its translations.
+    with english_translations(["onboarding"]):
         loop = runner.create_event_loop()
         asyncio.set_event_loop(loop)
         steps = loop.run_until_complete(_main(work, port, norm))
         loop.close()
         asyncio.set_event_loop(None)
-    finally:
-        # Only what this run added: compiled translations stay.
-        if made_file:
-            os.unlink(tr / "en.json")
-        if made_dir:
-            tr.rmdir()
     fd = os.open(out_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
     os.write(fd, (json.dumps({"client_id": C, "steps": steps}, indent=1, ensure_ascii=False) + "\n").encode())
     os.close(fd)

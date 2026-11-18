@@ -3,9 +3,11 @@
 package network
 
 import (
+	"fmt"
 	"net"
 	"net/netip"
 	"slices"
+	"strings"
 	"sync"
 
 	"github.com/gonzalop/hago/internal/core"
@@ -159,6 +161,64 @@ func (n *Network) configuredList() *pyval.List {
 		l.Items = append(l.Items, s)
 	}
 	return l
+}
+
+// SystemHealthInfo is network's system_health_info.
+func (n *Network) SystemHealthInfo() (*pyval.Dict, error) {
+	n.load()
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	var adapters, ipv4, ipv6, announce, enabled4 []string
+	ips := func(l *pyval.List) string {
+		var out []string
+		for _, x := range l.Items {
+			d := x.(*pyval.Dict)
+			a, _ := d.GetStr("address")
+			p, _ := d.GetStr("network_prefix")
+			out = append(out, fmt.Sprintf("%v/%v", a, p))
+		}
+		return strings.Join(out, ", ")
+	}
+	addrs := func(l *pyval.List) []string {
+		var out []string
+		for _, x := range l.Items {
+			a, _ := x.(*pyval.Dict).GetStr("address")
+			out = append(out, a.(string))
+		}
+		return out
+	}
+	for _, a := range n.adapters {
+		info := a.name + " (disabled"
+		if a.enabled {
+			info = a.name + " (enabled"
+			announce = append(announce, addrs(a.ipv4)...)
+			announce = append(announce, addrs(a.ipv6)...)
+			enabled4 = append(enabled4, addrs(a.ipv4)...)
+		}
+		if a.deflt {
+			info += ", default"
+		}
+		if a.auto {
+			info += ", auto"
+		}
+		adapters = append(adapters, info+")")
+		ipv4 = append(ipv4, a.name+" ("+ips(a.ipv4)+")")
+		ipv6 = append(ipv6, a.name+" ("+ips(a.ipv6)+")")
+	}
+	// async_get_announce_addresses: the source ip (async_get_source_ip)
+	// first.
+	src := ""
+	if ip := sourceIP(mdnsTarget); ip.IsValid() {
+		src = ip.String()
+	}
+	if len(enabled4) > 0 && !slices.Contains(enabled4, src) {
+		src = enabled4[0]
+	}
+	if src != "" {
+		announce = append([]string{src}, slices.DeleteFunc(announce, func(a string) bool { return a == src })...)
+	}
+	return pyval.DictOf("adapters", strings.Join(adapters, ", "), "ipv4_addresses", strings.Join(ipv4, ", "),
+		"ipv6_addresses", strings.Join(ipv6, ", "), "announce_addresses", strings.Join(announce, ", ")), nil
 }
 
 // Setup registers network, network/configure and network/url.

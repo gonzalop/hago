@@ -404,12 +404,7 @@ func ServiceDescriptions(h *core.Hass) *pyval.Dict {
 func (a *API) handleEntitySource(c *Conn, m *Msg) error {
 	out := pyval.NewDict()
 	if a.entities != nil {
-		srcs := a.entities.Sources()
-		ids := make([]string, 0, len(srcs))
-		for id := range srcs {
-			ids = append(ids, id)
-		}
-		sort.Strings(ids)
+		ids, srcs := a.entities.Sources()
 		all := c.User.Permissions().AccessAllEntities(auth.PolicyRead)
 		for _, id := range ids {
 			if all || c.User.Permissions().CheckEntity(id, auth.PolicyRead) {

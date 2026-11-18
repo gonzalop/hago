@@ -1,9 +1,11 @@
 package core
 
 import (
+	"cmp"
 	"errors"
 	"log/slog"
-	"sort"
+	"maps"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -22,6 +24,10 @@ type StateMachine struct {
 	states       map[string]*State
 	byDomain     map[string]map[string]*State
 	reservations map[string]bool
+	// added is the insertion order of states (the order of HA's states
+	// dict); seq numbers it.
+	added map[string]uint64
+	seq   uint64
 }
 
 // NewStateMachine returns an empty state machine that fires on bus.
@@ -37,6 +43,7 @@ func NewStateMachine(bus *Bus, clock Clock, log *slog.Logger) *StateMachine {
 		states:       map[string]*State{},
 		byDomain:     map[string]map[string]*State{},
 		reservations: map[string]bool{},
+		added:        map[string]uint64{},
 	}
 }
 
@@ -56,25 +63,23 @@ func (sm *StateMachine) IsState(entityID, state string) bool {
 	return s != nil && s.State == state
 }
 
-// All returns all states, or those of the given domains, sorted by
-// entity id for deterministic output.
+// All returns all states, or those of the given domains domain by domain,
+// in the order they were added (async_all).
 func (sm *StateMachine) All(domains ...string) []*State {
 	sm.mu.RLock()
-	var out []*State
-	if len(domains) == 0 {
-		out = make([]*State, 0, len(sm.states))
-		for _, s := range sm.states {
-			out = append(out, s)
-		}
-	} else {
-		for _, d := range domains {
-			for _, s := range sm.byDomain[strings.ToLower(d)] {
-				out = append(out, s)
-			}
-		}
+	defer sm.mu.RUnlock()
+	byAdded := func(m map[string]*State) []*State {
+		out := slices.Collect(maps.Values(m))
+		slices.SortFunc(out, func(a, b *State) int { return cmp.Compare(sm.added[a.EntityID], sm.added[b.EntityID]) })
+		return out
 	}
-	sm.mu.RUnlock()
-	sort.Slice(out, func(i, j int) bool { return out[i].EntityID < out[j].EntityID })
+	if len(domains) == 0 {
+		return byAdded(sm.states)
+	}
+	var out []*State
+	for _, d := range domains {
+		out = append(out, byAdded(sm.byDomain[strings.ToLower(d)])...)
+	}
 	return out
 }
 
@@ -136,6 +141,7 @@ func (sm *StateMachine) Remove(entityID string, ctx *Context) bool {
 		return false
 	}
 	delete(sm.states, entityID)
+	delete(sm.added, entityID)
 	delete(sm.byDomain[old.Domain], entityID)
 	if len(sm.byDomain[old.Domain]) == 0 {
 		delete(sm.byDomain, old.Domain)
@@ -207,6 +213,10 @@ func (sm *StateMachine) setInternal(entityID, newState string, attrs *pyval.Dict
 	if err != nil {
 		sm.mu.Unlock()
 		return err
+	}
+	if _, ok := sm.added[entityID]; !ok {
+		sm.seq++
+		sm.added[entityID] = sm.seq
 	}
 	sm.states[entityID] = st
 	if sm.byDomain[st.Domain] == nil {

@@ -484,6 +484,49 @@ func (l *Lovelace) registerWS(ws *wsapi.API) {
 		Handler: l.withDashboard(func(d *dashboard, _ *wsapi.Msg) (any, error) { return nil, d.delete() })})
 }
 
+// SystemHealthInfo is lovelace's system_health_info.
+func (l *Lovelace) SystemHealthInfo() (*pyval.Dict, error) {
+	if err := l.ensureResources(); err != nil {
+		return nil, err
+	}
+	l.mu.Lock()
+	ds := []*dashboard{l.def}
+	for _, url := range l.order {
+		ds = append(ds, l.named[url])
+	}
+	l.mu.Unlock()
+	info := pyval.DictOf("dashboards", int64(len(ds)), "resources", int64(len(l.resources.Items())))
+	var views int64
+	hasViews, storageMode := false, false
+	for _, d := range ds {
+		data, err := d.load()
+		if err != nil {
+			return nil, err
+		}
+		d.mu.Lock()
+		cfg, _ := data.GetStr("config")
+		d.mu.Unlock()
+		c, ok := cfg.(*pyval.Dict)
+		if !ok {
+			continue // {"mode": "auto-gen"}
+		}
+		storageMode, hasViews = true, true
+		if v, ok := c.GetStr("views"); ok {
+			n, _ := pyval.Len(v)
+			views += int64(n)
+		}
+	}
+	if hasViews {
+		_ = info.Set("views", views)
+	}
+	mode := "auto-gen" // MODE_AUTO
+	if storageMode {
+		mode = modeStorage
+	}
+	_ = info.Set("mode", mode)
+	return info, nil
+}
+
 func (l *Lovelace) wsListDashboards(c *wsapi.Conn, m *wsapi.Msg) error {
 	l.mu.Lock()
 	out := pyval.NewList()

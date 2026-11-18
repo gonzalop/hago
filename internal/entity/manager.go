@@ -1,6 +1,7 @@
 package entity
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -19,6 +20,8 @@ import (
 type Source struct {
 	Domain      string // the platform (integration) name
 	ConfigEntry string // "" when the entity has no config entry
+
+	added uint64 // insertion order of the entity_sources dict
 }
 
 // Translator returns flattened translations ("component.<integration>.
@@ -50,6 +53,7 @@ type Manager struct {
 
 	mu              sync.Mutex
 	sources         map[string]Source
+	sourceSeq       uint64
 	domainEntities  map[string]map[string]Entity
 	domainPlatforms map[[2]string]map[string]Entity
 	platforms       map[string][]*Platform
@@ -119,13 +123,15 @@ func str(d *pyval.Dict, key string) string {
 	return s
 }
 
-// Sources returns a copy of entity_sources.
-func (m *Manager) Sources() map[string]Source {
+// Sources returns a copy of entity_sources and its entity ids in the
+// dict's order.
+func (m *Manager) Sources() ([]string, map[string]Source) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	out := make(map[string]Source, len(m.sources))
 	maps.Copy(out, m.sources)
-	return out
+	ids := slices.SortedFunc(maps.Keys(out), func(a, b string) int { return cmp.Compare(out[a].added, out[b].added) })
+	return ids, out
 }
 
 // Source returns the entity_sources entry of an entity.

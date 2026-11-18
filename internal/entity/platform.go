@@ -695,6 +695,8 @@ func (b *Base) internalAddedToHass() {
 		src.ConfigEntry = ce.EntryID
 	}
 	p.m.mu.Lock()
+	p.m.sourceSeq++
+	src.added = p.m.sourceSeq
 	p.m.sources[id] = src
 	p.m.mu.Unlock()
 	if entry != nil {
@@ -892,6 +894,8 @@ func (p *Platform) moveEntity(oldID, newID string) {
 	defer m.mu.Unlock()
 	if s, ok := m.sources[oldID]; ok {
 		delete(m.sources, oldID)
+		m.sourceSeq++
+		s.added = m.sourceSeq // pop and insert: the moved entry goes last
 		m.sources[newID] = s
 	}
 	for _, idx := range []map[string]Entity{m.domainEntities[p.data.Domain], m.domainPlatforms[[2]string{p.data.Domain, p.data.PlatformName}]} {
