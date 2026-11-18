@@ -10,3 +10,6 @@ spikes/*/bin/
 # Fetched by tools/fetchfrontend; only the placeholder is tracked.
 /internal/frontend/dist/*
 !/internal/frontend/dist/.gitkeep
+
+# Config dir of the container usage example (Dockerfile).
+/config/

@@ -1,5 +1,5 @@
 .PHONY: all full help fmt fix lint vuln frontend build test coverage coverage-html \
-        install-tools version clean
+        install-tools version clean image
 
 GO       ?= go
 BINARY   := hago
@@ -99,6 +99,14 @@ install-tools: ## Install revive, staticcheck, and govulncheck
 	$(call RUN,$(GO) install github.com/mgechev/revive@latest)
 	$(call RUN,$(GO) install honnef.co/go/tools/cmd/staticcheck@latest)
 	$(call RUN,$(GO) install golang.org/x/vuln/cmd/govulncheck@latest)
+
+IMAGE    ?= hago
+ENGINE   ?= $(or $(shell command -v podman 2>/dev/null),docker)
+
+image: ## Build the container image (fetches the frontend when missing)
+	@test -f internal/frontend/dist/index.html || $(MAKE) frontend
+	@echo "Building image $(IMAGE)..."
+	$(call RUN,$(ENGINE) build --build-arg VERSION=$(VERSION) --build-arg BUILD_DATE=$(DATE) -t $(IMAGE) .)
 
 version: ## Print build version
 	@echo "$(VERSION)"
