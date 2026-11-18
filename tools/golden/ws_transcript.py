@@ -197,6 +197,8 @@ def nonadmin() -> list[dict[str, Any]]:
         cmd("auth/current_user"),
         cmd("get_states"),
         cmd("subscribe_system_state"),
+        cmd("call_service", domain="homeassistant", service="check_config"),
+        cmd("call_service", domain="homeassistant", service="update_entity", service_data={"entity_id": "sensor.x"}),
     ]
 
 
@@ -630,6 +632,49 @@ def helpers() -> list[dict[str, Any]]:
     ]
 
 
+def core_services() -> list[dict[str, Any]]:
+    def ha(service: str, target: Any = None, **data: Any) -> dict[str, Any]:
+        fields: dict[str, Any] = {"domain": "homeassistant", "service": service, "service_data": data}
+        if target is not None:
+            fields["target"] = target
+        return cmd("call_service", **fields)
+
+    return [
+        {"send": json.dumps({"id": nid(), "type": "subscribe_entities", "include": {"domains": ["input_boolean"]}})},
+        cmd("subscribe_events", event_type="core_config_updated"),
+        cmd("input_boolean/create", name="Lamp"),
+        cmd("input_boolean/create", name="Fan"),
+        ha("turn_on", {"entity_id": "input_boolean.lamp"}),
+        ha("toggle", {"entity_id": ["input_boolean.lamp", "input_boolean.fan", "sensor.nothing"]}),
+        ha("turn_off"),
+        ha("turn_off", {"entity_id": "homeassistant.x"}),
+        ha("turn_off", {"entity_id": "all", "exclude": {"entity_id": ["input_boolean.fan"]}}),
+        ha("turn_on", {"entity_id": "input_boolean.lamp"}, brightness=5),
+        ha("turn_on", {"entity_id": "bad id"}),
+        ha("update_entity", {"entity_id": ["input_boolean.lamp", "sensor.none"]}),
+        ha("update_entity"),
+        ha("set_location", latitude=100, longitude=4.8922),
+        ha("set_location", latitude=52.3731),
+        ha("set_location", latitude=52.3731, longitude=4.8922, elevation="x"),
+        ha("set_location", latitude="52.3", longitude=4.8922, elevation=7.9),
+        cmd("get_config"),
+        ha("set_location", latitude=52.3731, longitude=4.8922),
+        ha("restart", safe_mode="x"),
+        ha("stop", x=1),
+        ha("check_config"),
+        ha("check_config", x=1),
+        ha("reload_core_config"),
+        ha("reload_custom_templates"),
+        ha("reload_config_entry"),
+        ha("reload_config_entry", entry_id="nope"),
+        ha("reload_config_entry", {"entity_id": "input_boolean.lamp"}),
+        ha("save_persistent_states"),
+        ha("reload_all"),
+        cmd("input_boolean/delete", input_boolean_id="lamp"),
+        cmd("input_boolean/delete", input_boolean_id="fan"),
+    ]
+
+
 def core_config() -> list[dict[str, Any]]:
     upd = "config/core/update"
     return [
@@ -725,6 +770,7 @@ def scenarios() -> list[dict[str, Any]]:
         {"name": "boot", "auth": "token", "steps": boot()},
         {"name": "people", "auth": "token", "steps": people()},
         {"name": "helpers", "auth": "token", "steps": helpers()},
+        {"name": "core_services", "auth": "token", "steps": core_services()},
         {"name": "core_config", "auth": "token", "steps": core_config()},
         {"name": "revoke", "auth": "token2", "steps": revoke()},
         {"name": "revoke_all", "auth": "token3", "steps": revoke_all()},

@@ -137,7 +137,9 @@ var targetIDFields = []schema.Field{
 	schema.F(schema.Optional(KeyLabelID), strList),
 }
 
-// excludeBlock is cv.TARGET_EXCLUDE_SCHEMA.
+// ExcludeBlock is cv.TARGET_EXCLUDE_SCHEMA.
+var ExcludeBlock schema.Validator = excludeBlock
+
 var excludeBlock = schema.NewDict(schema.PreventExtra, targetIDFields...).Validate
 
 // TargetFields validates a mapping against cv.TARGET_FIELDS.
@@ -159,6 +161,10 @@ var entityServiceFields = []schema.Field{
 	schema.F(schema.Optional(KeyLabelID), noneOrStrList),
 	schema.F(schema.Optional(KeyExclude), excludeBlock),
 }
+
+// ServiceFields returns cv.ENTITY_SERVICE_FIELDS, for schemas that add
+// their own fields.
+func ServiceFields() []schema.Field { return append([]schema.Field{}, entityServiceFields...) }
 
 // EntityServiceFields validates a mapping against cv.ENTITY_SERVICE_FIELDS.
 var EntityServiceFields = schema.NewDict(schema.PreventExtra, entityServiceFields...).Validate

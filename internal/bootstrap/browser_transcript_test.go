@@ -48,10 +48,7 @@ var browserGaps = map[string]string{
 // browserMissing are integrations HA loads as frontend or person
 // dependencies that hago does not have yet; they are left out of HA's
 // replies listing integrations.
-//
-// homeassistant: the core integration's services and translations come
-// with stage 3; its config entry translations here are filtered too.
-var browserMissing = []string{"device_automation", "diagnostics", "file_upload", "homeassistant", "image_upload", "search"}
+var browserMissing = []string{"device_automation", "diagnostics", "file_upload", "image_upload", "search"}
 
 // browserComparable is a normalized reply text made comparable: values
 // that depend on the run are replaced and, for replies listing

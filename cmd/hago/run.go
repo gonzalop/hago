@@ -38,11 +38,25 @@ func runServe(args []string) error {
 	}
 	log.Info("Home Assistant compatible core started", "config_dir", fs.Arg(0), "location", in.Config.LocationName(),
 		"time_zone", in.Config.TimeZone(), "entities", len(in.Hass.States.All()))
-	<-ctx.Done()
+	restart := false
+	select {
+	case <-ctx.Done():
+	case restart = <-in.StopRequested():
+	}
 	stop()
 	log.Info("Stopping")
 	stopCtx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 	in.Stop(stopCtx)
+	if restart {
+		// Like HA's try_to_restart: run the same command again in this
+		// process.
+		exe, err := os.Executable()
+		if err != nil {
+			return err
+		}
+		log.Info("Restarting")
+		return syscall.Exec(exe, os.Args, os.Environ())
+	}
 	return nil
 }

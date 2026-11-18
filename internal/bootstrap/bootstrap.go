@@ -83,7 +83,12 @@ type Instance struct {
 	Frontend *frontend.Frontend
 
 	running time.Time
+	stopReq chan bool
 }
+
+// StopRequested delivers the homeassistant.stop (false) and restart (true)
+// service calls; the caller stops the instance.
+func (in *Instance) StopRequested() <-chan bool { return in.stopReq }
 
 // Options configure Start.
 type Options struct {
@@ -137,7 +142,7 @@ func Start(o Options) (*Instance, error) {
 	if err := upgradeVersionFile(h); err != nil {
 		return nil, err
 	}
-	in := &Instance{Hass: h, Config: cfg, Registries: reg, Entities: m, InstanceID: id}
+	in := &Instance{Hass: h, Config: cfg, Registries: reg, Entities: m, InstanceID: id, stopReq: make(chan bool, 1)}
 	// shortcut: auth_providers from configuration.yaml arrive with the
 	// YAML loader (stage 3); until then the default homeassistant provider.
 	am, err := auth.New(h, auth.Options{Lookup: auth.RegistryLookup(reg), TrustedProxies: func() []netip.Prefix {
@@ -229,8 +234,12 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		// shortcut: the rest of the homeassistant integration comes with
-		// stage 3, which also lists it as loaded.
+		homeassistant.SetupServices(homeassistant.Options{Auth: am, Entities: m, Config: cfg, Stop: func(restart bool) {
+			select {
+			case in.stopReq <- restart:
+			default: // already requested
+			}
+		}})
 		if _, err := homeassistant.SetupExposedEntities(h, reg.Entities, in.WS); err != nil {
 			in.Stop(context.Background())
 			return nil, err
@@ -258,7 +267,7 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		for _, c := range []string{"http", "auth", "websocket_api", "api", "webhook", "persistent_notification", "system_log",
+		for _, c := range []string{"homeassistant", "http", "auth", "websocket_api", "api", "webhook", "persistent_notification", "system_log",
 			"system_health", "network", "map_tiles", "logger", "blueprint", "zone", "person", "input_boolean", "input_button", "input_number", "input_text", "input_select", "input_datetime", "counter", "tag", "timer", "schedule", "analytics", "onboarding", "repairs", "brands", "labs", "config", "lovelace",
 			"frontend"} {
 			cfg.Components().Add(c)
