@@ -427,6 +427,10 @@ def core_config() -> list[dict[str, Any]]:
         cmd("get_config"),
         cmd(upd, location_name="Hago Golden", latitude=52.3731, elevation=2, external_url=None, unit_system="metric",
             country="NL", currency="EUR", language="en", radius=150, time_zone="Europe/Amsterdam"),
+        cmd("network/configure", config={"configured_adapters": 5}),
+        cmd("network/configure", config={"foo": 1}),
+        cmd("network/configure", config=[]),
+        cmd("network/configure"),
     ]
 
 

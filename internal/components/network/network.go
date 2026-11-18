@@ -1,17 +1,203 @@
-// Package network is the network component's network/url command.
+// Package network is the network component: the host's network adapters
+// and the instance URLs.
 package network
 
 import (
+	"net"
+	"net/netip"
+	"slices"
+	"sync"
+
+	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/schema"
+	"github.com/gonzalop/hago/internal/storage"
 	"github.com/gonzalop/hago/internal/wsapi"
 )
 
-// Setup registers network/url.
+// mdnsTarget is MDNS_TARGET_IP: the route to it picks the default adapter.
+const mdnsTarget = "224.0.0.251:1"
+
+// adapter is an Adapter; addresses are kept for the auto detection.
+type adapter struct {
+	name                 string
+	index                int
+	enabled, auto, deflt bool
+	ipv4, ipv6           *pyval.List
+	addrs                []netip.Addr
+}
+
+func (a *adapter) dict() *pyval.Dict {
+	return pyval.DictOf("name", a.name, "index", int64(a.index), "enabled", a.enabled, "auto", a.auto,
+		"default", a.deflt, "ipv4", a.ipv4, "ipv6", a.ipv6)
+}
+
+// external is _ip_address_is_external.
+func external(ip netip.Addr) bool {
+	return !ip.IsMulticast() && !ip.IsLoopback() && !ip.IsLinkLocalUnicast()
+}
+
+// sourceIP is async_get_source_ip: the local address that routes to target.
+func sourceIP(target string) netip.Addr {
+	c, err := net.Dial("udp4", target)
+	if err != nil {
+		return netip.Addr{}
+	}
+	defer func() { _ = c.Close() }()
+	ap, err := netip.ParseAddrPort(c.LocalAddr().String())
+	if err != nil {
+		return netip.Addr{}
+	}
+	return ap.Addr().Unmap()
+}
+
+// loadAdapters is async_load_adapters: the interfaces with an address.
+func loadAdapters() []*adapter {
+	src := sourceIP(mdnsTarget)
+	ifs, _ := net.Interfaces()
+	var out []*adapter
+	for _, ifc := range ifs {
+		addrs, _ := ifc.Addrs()
+		a := &adapter{name: ifc.Name, index: ifc.Index, ipv4: pyval.NewList(), ipv6: pyval.NewList()}
+		for _, ad := range addrs {
+			n, ok := ad.(*net.IPNet)
+			if !ok {
+				continue
+			}
+			ip, ok := netip.AddrFromSlice(n.IP)
+			if !ok {
+				continue
+			}
+			ip = ip.Unmap()
+			ones, _ := n.Mask.Size()
+			if ip.Is4() {
+				a.ipv4.Items = append(a.ipv4.Items, pyval.DictOf("address", ip.String(), "network_prefix", int64(ones)))
+			} else {
+				scope := int64(0)
+				if ip.IsLinkLocalUnicast() {
+					scope = int64(ifc.Index)
+				}
+				a.ipv6.Items = append(a.ipv6.Items, pyval.DictOf("address", ip.String(), "flowinfo", int64(0),
+					"scope_id", scope, "network_prefix", int64(ones)))
+			}
+			a.addrs = append(a.addrs, ip)
+			if ip == src {
+				a.deflt = true
+				a.auto = a.auto || external(ip)
+			}
+		}
+		if len(a.addrs) > 0 {
+			out = append(out, a)
+		}
+	}
+	if !slices.ContainsFunc(out, func(a *adapter) bool { return a.deflt && a.auto }) {
+		for _, a := range out {
+			if slices.ContainsFunc(a.addrs, external) {
+				a.auto = true
+			}
+		}
+	}
+	return out
+}
+
+// Network is the Network helper: adapters and the configured ones.
+type Network struct {
+	store *storage.Store
+
+	once       sync.Once
+	mu         sync.Mutex
+	adapters   []*adapter
+	configured []string
+}
+
+// configure is async_configure: the configured adapters are enabled, or
+// the auto-detected ones when none of them exists.
+func (n *Network) configure() {
+	found := false
+	for _, a := range n.adapters {
+		a.enabled = slices.Contains(n.configured, a.name)
+		found = found || a.enabled
+	}
+	if !found {
+		for _, a := range n.adapters {
+			a.enabled = a.auto
+		}
+	}
+}
+
+// load is async_get_network's first call.
+func (n *Network) load() {
+	n.once.Do(func() {
+		n.adapters = loadAdapters()
+		if v, err := n.store.Load(); err == nil {
+			if d, ok := v.(*pyval.Dict); ok {
+				if l, ok := d.GetStr("configured_adapters"); ok {
+					n.configured = strs(l)
+				}
+			}
+		}
+		n.configure()
+	})
+}
+
+func strs(v any) []string {
+	var out []string
+	if l, ok := v.(*pyval.List); ok {
+		for _, x := range l.Items {
+			if s, ok := x.(string); ok {
+				out = append(out, s)
+			}
+		}
+	}
+	return out
+}
+
+func (n *Network) configuredList() *pyval.List {
+	l := pyval.NewList()
+	for _, s := range n.configured {
+		l.Items = append(l.Items, s)
+	}
+	return l
+}
+
+// Setup registers network, network/configure and network/url.
 //
-// shortcut: network adapters (network, network/configure) come with
-// discovery integrations; hago has no Home Assistant Cloud URL.
-func Setup(srv *httpapi.Server, ws *wsapi.API) {
+// shortcut: hago has no Home Assistant Cloud URL, and adapters are read
+// once (no async_reload_adapters).
+func Setup(h *core.Hass, srv *httpapi.Server, ws *wsapi.API) *Network {
+	n := &Network{store: storage.New(h, 1, 1, "core.network", storage.Options{})}
+	ws.Register(&wsapi.Command{Type: "network", Admin: true, Async: true, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
+		n.load()
+		n.mu.Lock()
+		l := pyval.NewList()
+		for _, a := range n.adapters {
+			l.Items = append(l.Items, a.dict())
+		}
+		res := pyval.DictOf("adapters", l, "configured_adapters", n.configuredList())
+		n.mu.Unlock()
+		c.SendResult(m.ID, res)
+		return nil
+	}})
+	config := schema.NewDict(schema.PreventExtra,
+		schema.F(schema.Default("configured_adapters", pyval.NewList()), schema.All(schema.EnsureList, schema.ListOf(schema.String))))
+	ws.Register(&wsapi.Command{Type: "network/configure", Admin: true, Async: true, Fields: []schema.Field{
+		schema.F(schema.Default("config", pyval.NewDict()), config.Validate),
+	}, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
+		n.load()
+		cfg, _ := m.Get("config").(*pyval.Dict)
+		l, _ := cfg.GetStr("configured_adapters")
+		n.mu.Lock()
+		defer n.mu.Unlock()
+		n.configured = strs(l)
+		n.configure()
+		// Saved under the lock, so the file always matches memory.
+		if err := n.store.Save(pyval.DictOf("configured_adapters", n.configuredList())); err != nil {
+			return err
+		}
+		c.SendResult(m.ID, pyval.DictOf("configured_adapters", n.configuredList()))
+		return nil
+	}})
 	ws.Register(&wsapi.Command{Type: "network/url", Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
 		opt := func(s string, err error) any {
 			if err != nil {
@@ -22,4 +208,5 @@ func Setup(srv *httpapi.Server, ws *wsapi.API) {
 		c.SendResult(m.ID, pyval.DictOf("internal", opt(srv.InternalURL()), "external", opt(srv.ExternalURL()), "cloud", nil))
 		return nil
 	}})
+	return n
 }

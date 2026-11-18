@@ -22,6 +22,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/labs"
 	"github.com/gonzalop/hago/internal/components/logger"
 	"github.com/gonzalop/hago/internal/components/lovelace"
+	"github.com/gonzalop/hago/internal/components/maptiles"
 	"github.com/gonzalop/hago/internal/components/network"
 	"github.com/gonzalop/hago/internal/components/persistentnotification"
 	"github.com/gonzalop/hago/internal/components/person"
@@ -155,7 +156,11 @@ func Start(o Options) (*Instance, error) {
 		notifications.Setup(in.WS)
 		systemlog.Setup(h, logStore, in.WS)
 		systemhealth.Setup(h, cfg, in.WS)
-		network.Setup(srv, in.WS)
+		network.Setup(h, srv, in.WS)
+		if _, err := maptiles.Setup(h, srv, in.WS); err != nil {
+			in.Stop(context.Background())
+			return nil, err
+		}
 		logger.Setup(cfg, in.WS)
 		blueprint.Setup(in.WS)
 		if _, err := zone.Setup(h, m, cfg, in.WS); err != nil {
@@ -186,7 +191,7 @@ func Start(o Options) (*Instance, error) {
 			return nil, err
 		}
 		for _, c := range []string{"http", "auth", "websocket_api", "persistent_notification", "system_log",
-			"system_health", "network", "logger", "blueprint", "zone", "person", "repairs", "brands", "labs", "config", "lovelace",
+			"system_health", "network", "map_tiles", "logger", "blueprint", "zone", "person", "repairs", "brands", "labs", "config", "lovelace",
 			"frontend"} {
 			cfg.Components().Add(c)
 		}

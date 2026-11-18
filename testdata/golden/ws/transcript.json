@@ -2732,6 +2732,38 @@
       "{\"id\":29700,\"type\":\"result\",\"success\":true,\"result\":null}"
      ],
      "closed": false
+    },
+    {
+     "send": "{\"id\": 29800, \"type\": \"network/configure\", \"config\": {\"configured_adapters\": 5}}",
+     "barrier": 29801,
+     "recv": [
+      "{\"id\":29800,\"type\":\"result\",\"success\":true,\"result\":{\"configured_adapters\":[\"5\"]}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 29900, \"type\": \"network/configure\", \"config\": {\"foo\": 1}}",
+     "barrier": 29901,
+     "recv": [
+      "{\"id\":29900,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"not a valid option at 'config.foo'. Got 1\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 30000, \"type\": \"network/configure\", \"config\": []}",
+     "barrier": 30001,
+     "recv": [
+      "{\"id\":30000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected a mapping at 'config'. Got []\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 30100, \"type\": \"network/configure\"}",
+     "barrier": 30101,
+     "recv": [
+      "{\"id\":30100,\"type\":\"result\",\"success\":true,\"result\":{\"configured_adapters\":[]}}"
+     ],
+     "closed": false
     }
    ],
    "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
@@ -2745,19 +2777,19 @@
    "name": "revoke",
    "steps": [
     {
-     "send": "{\"id\": 29800, \"type\": \"auth/refresh_tokens\"}",
+     "send": "{\"id\": 30200, \"type\": \"auth/refresh_tokens\"}",
      "capture": {
       "current_token_id": "cur"
      },
-     "barrier": 29801,
+     "barrier": 30201,
      "recv": [
-      "{\"id\":29800,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+      "{\"id\":30200,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\":29900,\"type\":\"auth/delete_refresh_token\",\"refresh_token_id\":\"{cur}\"}",
-     "barrier": 29901,
+     "send": "{\"id\":30300,\"type\":\"auth/delete_refresh_token\",\"refresh_token_id\":\"{cur}\"}",
+     "barrier": 30301,
      "recv": [],
      "closed": true
     }
@@ -2773,10 +2805,10 @@
    "name": "revoke_all",
    "steps": [
     {
-     "send": "{\"id\": 30000, \"type\": \"auth/delete_all_refresh_tokens\"}",
-     "barrier": 30001,
+     "send": "{\"id\": 30400, \"type\": \"auth/delete_all_refresh_tokens\"}",
+     "barrier": 30401,
      "recv": [
-      "{\"id\":30000,\"type\":\"result\",\"success\":true,\"result\":{}}"
+      "{\"id\":30400,\"type\":\"result\",\"success\":true,\"result\":{}}"
      ],
      "closed": true
     }
