@@ -42,5 +42,7 @@ input_boolean
 input_button
 input_number
 input_text
+input_datetime
 input_select
 counter
+tag

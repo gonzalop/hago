@@ -42,7 +42,9 @@ input_button:
 input_number:
 input_text:
 input_select:
+input_datetime:
 counter:
+tag:
 """
 
 STORAGE_KEYS = ["auth", "auth_provider.homeassistant", "core.config", "http.auth", "onboarding"]
@@ -420,7 +422,7 @@ def helpers() -> list[dict[str, Any]]:
     return [
         {"send": json.dumps({"id": ents, "type": "subscribe_entities",
                              "include": {"domains": ["input_boolean", "input_button", "input_number", "input_text",
-                                                         "input_select", "counter"]}})},
+                                                         "input_select", "input_datetime", "counter", "tag"]}})},
         cmd("input_boolean/create", name="Guest", icon="mdi:account"),
         cmd("input_boolean/create", name=""),
         cmd("input_boolean/create", name="Guest", initial=True),
@@ -505,6 +507,47 @@ def helpers() -> list[dict[str, Any]]:
         svc("counter", "decrement", "counter.plain"),
         cmd("counter/update", counter_id="visits", name="Visits", maximum=2, step=2),
         cmd("counter/list"),
+        cmd("input_datetime/create", name="Alarm", has_time=True, initial="07:30"),
+        cmd("input_datetime/create", name="Bad"),
+        cmd("input_datetime/create", name="Bad", has_date=True, icon="bad"),
+        cmd("input_datetime/create", name="Birthday", has_date="yes", initial="2020-02-29"),
+        cmd("input_datetime/create", name="Meeting", has_date=True, has_time=True, initial="2021-03-04 05:06:07"),
+        cmd("input_datetime/create", name="Clock", has_time=True),
+        svc("input_datetime", "set_datetime", "input_datetime.alarm", time="08:15:30"),
+        svc("input_datetime", "set_datetime", "input_datetime.alarm", date="2020-01-01"),
+        svc("input_datetime", "set_datetime", "input_datetime.birthday", datetime="2022-05-06T07:08:09+02:00"),
+        svc("input_datetime", "set_datetime", "input_datetime.meeting", timestamp=0),
+        svc("input_datetime", "set_datetime", "input_datetime.meeting", date="2023-01-02", time="03:04:05"),
+        svc("input_datetime", "set_datetime", "input_datetime.meeting", date="2023-01-02", timestamp=5),
+        svc("input_datetime", "set_datetime", "input_datetime.meeting"),
+        svc("input_datetime", "set_datetime", "input_datetime.meeting", date="x"),
+        svc("input_datetime", "set_datetime", "input_datetime.meeting", date=5),
+        svc("input_datetime", "set_datetime", "input_datetime.meeting", time="25:00"),
+        svc("input_datetime", "set_datetime", "input_datetime.meeting", datetime="nope"),
+        svc("input_datetime", "set_datetime", "input_datetime.meeting", datetime="2024-06-07 08:09:10.5"),
+        svc("input_datetime", "set_datetime", "input_datetime.clock", timestamp="3725.25"),
+        cmd("input_datetime/update", input_datetime_id="meeting", name="Meeting", has_time=True),
+        cmd("input_datetime/update", input_datetime_id="meeting", name="Meeting"),
+        cmd("input_datetime/list"),
+        cmd("call_service", domain="input_datetime", service="reload"),
+        cmd("input_datetime/delete", input_datetime_id="alarm"),
+        cmd("tag/create", tag_id="abc", name="Front door", description="Porch"),
+        cmd("tag/create", tag_id="abc"),
+        cmd("tag/create", tag_id="abc", name="Renamed"),
+        cmd("tag/create", tag_id="xyz", last_scanned="2024-01-02T03:04:05.123456+01:00", device_id="dev1"),
+        cmd("tag/create", name="No id"),
+        cmd("tag/create", tag_id="bad", name=""),
+        cmd("tag/create", tag_id="bad", last_scanned="nope"),
+        cmd("tag/create", tag_id="bad", nope=1),
+        cmd("tag/list"),
+        cmd("tag/update", tag_id="abc", last_scanned="2025-05-05 05:05:05", device_id="dev2"),
+        cmd("tag/update", tag_id="xyz", name="Gate"),
+        cmd("tag/update", tag_id="xyz", description="Back"),
+        cmd("tag/update", tag_id="nope", name="x"),
+        cmd("tag/list"),
+        cmd("config/entity_registry/get", entity_id="tag.front_door"),
+        cmd("tag/delete", tag_id="xyz"),
+        cmd("tag/list"),
         cmd("call_service", domain="counter", service="reload"),
         cmd("call_service", domain="input_text", service="reload"),
         cmd("call_service", domain="input_select", service="reload"),

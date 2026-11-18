@@ -6,6 +6,7 @@ import (
 	"strings"
 	"unicode"
 
+	"github.com/gonzalop/hago/internal/dtutil"
 	"github.com/gonzalop/hago/internal/pyval"
 )
 
@@ -107,4 +108,44 @@ func URLNoPath(v any) (any, error) {
 		return nil, Errorf("url is not allowed to have a path component")
 	}
 	return s, nil
+}
+
+// Time is cv.time: a datetime.time, or a string dt_util.parse_time reads.
+func Time(v any) (any, error) {
+	if t, ok := v.(pyval.Time); ok {
+		return t, nil
+	}
+	if t, ok := dtutil.ParseTime(pyval.Str(v)); ok {
+		return t, nil
+	}
+	return nil, Errorf("Invalid time specified: " + pyval.Str(v))
+}
+
+// Date is cv.date: a datetime.date, or a "%Y-%m-%d" string.
+func Date(v any) (any, error) {
+	switch x := v.(type) {
+	case pyval.Date:
+		return x, nil
+	case pyval.DateTime:
+		return x, nil // a datetime is a date
+	case string:
+		if d, ok := dtutil.ParseDate(x); ok {
+			return d, nil
+		}
+		return nil, Errorf("Could not parse date")
+	}
+	return nil, Errorf("Not a parseable type")
+}
+
+// Datetime is cv.datetime: a datetime.datetime, or an ISO 8601 string.
+func Datetime(v any) (any, error) {
+	if dt, ok := v.(pyval.DateTime); ok {
+		return dt, nil
+	}
+	if s, ok := v.(string); ok {
+		if dt, ok := dtutil.ParseDatetime(s); ok {
+			return dt, nil
+		}
+	}
+	return nil, Errorf("Invalid datetime specified: " + pyval.Str(v))
 }

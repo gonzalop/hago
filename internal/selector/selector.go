@@ -224,6 +224,7 @@ func init() {
 			f(opt("autocomplete"), schema.Str),
 			f(def("multiple", false), schema.Bool)),
 		"theme": configSchema(f(def("include_default", false), schema.Boolean)),
+		"time":  configSchema(),
 	}
 	selectors["object"] = configSchema(
 		f(opt("fields"), schema.StrKeyed(schema.NewDict(schema.PreventExtra,

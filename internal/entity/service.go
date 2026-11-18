@@ -26,6 +26,9 @@ type Service struct {
 	// unknown keys. Target fields are always accepted.
 	Fields []schema.Field
 	Extra  schema.Extra
+	// Validate, when set, checks the validated data as a whole (the
+	// validators that follow make_entity_service_schema in an All).
+	Validate func(*pyval.Dict) (*pyval.Dict, error)
 	// RequiredFeatures: an entity qualifies when its supported_features
 	// contain all bits of at least one element.
 	RequiredFeatures []int64
@@ -56,8 +59,19 @@ func (m *Manager) registerEntityService(domain, name string, entities func() []E
 	if s.SupportsResponse == "" {
 		s.SupportsResponse = core.ResponseNone
 	}
+	sch := ServiceSchema(s.Fields, s.Extra)
+	if s.Validate != nil {
+		base := sch
+		sch = func(data *pyval.Dict) (*pyval.Dict, error) {
+			out, err := base(data)
+			if err != nil {
+				return nil, err
+			}
+			return s.Validate(out)
+		}
+	}
 	m.hass.Services.Register(domain, name, &core.Service{
-		Schema:           ServiceSchema(s.Fields, s.Extra),
+		Schema:           sch,
 		SupportsResponse: s.SupportsResponse,
 		Handler: func(ctx context.Context, call *core.ServiceCall) (*pyval.Dict, error) {
 			return m.entityServiceCall(ctx, entities, s, call)

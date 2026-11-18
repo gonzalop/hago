@@ -40,9 +40,9 @@ USER = {"name": "Golden Owner", "username": "owner", "password": PASSWORD, "lang
 # hago's components (internal/bootstrap).
 COMPONENTS = [
     "analytics", "api", "auth", "blueprint", "brands", "config", "counter", "frontend", "http", "input_boolean", "input_button",
-    "input_number", "input_select", "input_text", "labs", "logger",
+    "input_datetime", "input_number", "input_select", "input_text", "labs", "logger",
     "lovelace", "map_tiles", "network", "onboarding", "person", "persistent_notification", "repairs",
-    "system_health", "system_log", "webhook", "websocket_api", "zone",
+    "system_health", "system_log", "tag", "webhook", "websocket_api", "zone",
 ]
 
 CONFIGURATION_YAML = """\

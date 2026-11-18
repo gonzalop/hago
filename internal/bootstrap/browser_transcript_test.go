@@ -70,6 +70,8 @@ func browserComparable(typ, text string) string {
 	case "system_health/info":
 		text = reLinkLocal.ReplaceAllString(text, "{fe80}")
 	case "manifest/list", "frontend/get_translations", "get_services", "repairs/list_issues":
+	case "frontend/get_icons":
+		// HA iterates a set of components: the order follows string hashes.
 	default:
 		return text
 	}

@@ -54,6 +54,11 @@ type Hooks struct {
 	Update func(item, data *pyval.Dict) (*pyval.Dict, error)
 	// LoadData replaces loading the store (_async_load_data); nil loads it.
 	LoadData func(*storage.Store) (any, error)
+	// GenerateID replaces IDManager.generate_id; taken reports ids in use.
+	GenerateID func(suggestion string, taken func(string) bool) (string, error)
+	// Serialize is _serialize_item: what the store keeps of an item (nil
+	// keeps all of it).
+	Serialize func(item *pyval.Dict) *pyval.Dict
 }
 
 // SchemaHooks are the hooks the helpers' storage collections share: create
@@ -219,7 +224,10 @@ func (c *Collection) Create(data *pyval.Dict) (*pyval.Dict, error) {
 	if err != nil {
 		return nil, err
 	}
-	id := c.ids.generate(c.hooks.SuggestedID(v))
+	id, err := c.newID(c.hooks.SuggestedID(v))
+	if err != nil {
+		return nil, err
+	}
 	item := pyval.DictOf("id", id)
 	for i := range v.Len() {
 		k, val := v.At(i)
@@ -232,6 +240,15 @@ func (c *Collection) Create(data *pyval.Dict) (*pyval.Dict, error) {
 	c.scheduleSave()
 	c.notify([]Change{{Added, id, item}})
 	return item, nil
+}
+
+func (c *Collection) newID(suggestion string) (string, error) {
+	if c.hooks.GenerateID == nil {
+		return c.ids.generate(suggestion), nil
+	}
+	c.ids.mu.Lock()
+	defer c.ids.mu.Unlock()
+	return c.hooks.GenerateID(suggestion, c.ids.has)
 }
 
 // Update applies updates to an item.
@@ -285,6 +302,9 @@ func (c *Collection) scheduleSave() {
 	c.store.DelaySave(func() any {
 		l := pyval.NewList()
 		for _, it := range c.Items() {
+			if c.hooks.Serialize != nil {
+				it = c.hooks.Serialize(it)
+			}
 			l.Items = append(l.Items, it)
 		}
 		return pyval.DictOf("items", l)

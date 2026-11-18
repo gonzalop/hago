@@ -26,6 +26,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/homeassistant"
 	"github.com/gonzalop/hago/internal/components/inputboolean"
 	"github.com/gonzalop/hago/internal/components/inputbutton"
+	"github.com/gonzalop/hago/internal/components/inputdatetime"
 	"github.com/gonzalop/hago/internal/components/inputnumber"
 	"github.com/gonzalop/hago/internal/components/inputselect"
 	"github.com/gonzalop/hago/internal/components/inputtext"
@@ -40,6 +41,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/repairs"
 	"github.com/gonzalop/hago/internal/components/systemhealth"
 	"github.com/gonzalop/hago/internal/components/systemlog"
+	"github.com/gonzalop/hago/internal/components/tag"
 	"github.com/gonzalop/hago/internal/components/webhook"
 	"github.com/gonzalop/hago/internal/components/zone"
 	"github.com/gonzalop/hago/internal/core"
@@ -204,12 +206,16 @@ func Start(o Options) (*Instance, error) {
 			return nil, err
 		}
 		for _, setup := range []func(*entity.Manager, *auth.Manager, *wsapi.API) (*collection.Collection, error){
-			inputboolean.Setup, inputbutton.Setup, inputnumber.Setup, inputtext.Setup, inputselect.Setup, counter.Setup,
+			inputboolean.Setup, inputbutton.Setup, inputnumber.Setup, inputtext.Setup, inputselect.Setup, inputdatetime.Setup, counter.Setup,
 		} {
 			if _, err := setup(m, am, in.WS); err != nil {
 				in.Stop(context.Background())
 				return nil, err
 			}
+		}
+		if err := tag.Setup(m, in.WS); err != nil {
+			in.Stop(context.Background())
+			return nil, err
 		}
 		if _, err := analytics.Setup(h, in.WS); err != nil {
 			in.Stop(context.Background())
@@ -251,7 +257,7 @@ func Start(o Options) (*Instance, error) {
 			return nil, err
 		}
 		for _, c := range []string{"http", "auth", "websocket_api", "api", "webhook", "persistent_notification", "system_log",
-			"system_health", "network", "map_tiles", "logger", "blueprint", "zone", "person", "input_boolean", "input_button", "input_number", "input_text", "input_select", "counter", "analytics", "onboarding", "repairs", "brands", "labs", "config", "lovelace",
+			"system_health", "network", "map_tiles", "logger", "blueprint", "zone", "person", "input_boolean", "input_button", "input_number", "input_text", "input_select", "input_datetime", "counter", "tag", "analytics", "onboarding", "repairs", "brands", "labs", "config", "lovelace",
 			"frontend"} {
 			cfg.Components().Add(c)
 		}

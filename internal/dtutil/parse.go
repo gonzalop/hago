@@ -81,3 +81,15 @@ func ParseDate(s string) (pyval.Date, bool) {
 	}
 	return pyval.Date{Year: y, Month: time.Month(mo), Day: d}, true
 }
+
+// Zone is the tzinfo of a location (dt_util.get_default_time_zone for the
+// instance zone); UTC when the zone has no IANA name.
+func Zone(loc *time.Location) *pyval.TZInfo {
+	if loc == nil || loc == time.UTC {
+		return pyval.UTC
+	}
+	if z, err := pyval.ZoneInfo(loc.String()); err == nil {
+		return z
+	}
+	return pyval.UTC
+}
