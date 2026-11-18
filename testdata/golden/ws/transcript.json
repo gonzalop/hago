@@ -1,0 +1,1146 @@
+{
+ "client_id": "http://127.0.0.1:8123/",
+ "scenarios": [
+  {
+   "name": "auth_no_token",
+   "steps": [],
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "auth": {
+    "send": "{\"type\":\"auth\"}",
+    "recv": [
+     "{\"type\":\"auth_invalid\",\"message\":\"Invalid access token or password\"}"
+    ],
+    "closed": true
+   }
+  },
+  {
+   "name": "auth_wrong_type",
+   "steps": [],
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "auth": {
+    "send": "{\"type\":\"login\"}",
+    "recv": [
+     "{\"type\":\"auth_invalid\",\"message\":\"Auth message incorrectly formatted: not a valid value at 'type'. Got 'login'\"}"
+    ],
+    "closed": true
+   }
+  },
+  {
+   "name": "auth_both",
+   "steps": [],
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "auth": {
+    "send": "{\"type\":\"auth\",\"access_token\":\"x\",\"api_password\":\"y\"}",
+    "recv": [
+     "{\"type\":\"auth_invalid\",\"message\":\"Auth message incorrectly formatted: two or more values in the same group of exclusion 'auth' at '<auth>'. Got None\"}"
+    ],
+    "closed": true
+   }
+  },
+  {
+   "name": "auth_int_token",
+   "steps": [],
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "auth": {
+    "send": "{\"type\":\"auth\",\"access_token\":5}",
+    "recv": [
+     "{\"type\":\"auth_invalid\",\"message\":\"Auth message incorrectly formatted: expected str at 'access_token'. Got 5\"}"
+    ],
+    "closed": true
+   }
+  },
+  {
+   "name": "auth_bad_json",
+   "steps": [],
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "auth": {
+    "send": "not json",
+    "recv": [],
+    "closed": true
+   }
+  },
+  {
+   "name": "auth_list",
+   "steps": [],
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "auth": {
+    "send": "[]",
+    "recv": [
+     "{\"type\":\"auth_invalid\",\"message\":\"Auth message incorrectly formatted: expected a mapping. Got []\"}"
+    ],
+    "closed": true
+   }
+  },
+  {
+   "name": "auth_extra",
+   "steps": [],
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "auth": {
+    "send": "{\"type\":\"auth\",\"access_token\":\"{token}\",\"extra\":1}",
+    "recv": [
+     "{\"type\":\"auth_invalid\",\"message\":\"Auth message incorrectly formatted: not a valid option at 'extra'. Got 1\"}"
+    ],
+    "closed": true
+   }
+  },
+  {
+   "name": "auth_bad_token",
+   "steps": [],
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "auth": {
+    "send": "{\"type\":\"auth\",\"access_token\":\"nope\"}",
+    "recv": [
+     "{\"type\":\"auth_invalid\",\"message\":\"Invalid access token or password\"}"
+    ],
+    "closed": true
+   }
+  },
+  {
+   "name": "main1",
+   "steps": [
+    {
+     "send": "{\"id\": 100, \"type\": \"ping\"}",
+     "barrier": 101,
+     "recv": [
+      "{\"id\":100,\"type\":\"pong\"}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\":200,\"type\":\"ping\",\"x\":1}",
+     "barrier": 201,
+     "recv": [
+      "{\"id\":200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"extra keys not allowed. Got {'id': 200, 'type': 'ping', 'x': 1}\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 300, \"type\": \"ping\"}",
+     "barrier": 301,
+     "recv": [
+      "{\"id\":300,\"type\":\"pong\"}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 300, \"type\": \"ping\"}",
+     "barrier": 302,
+     "recv": [
+      "{\"id\":300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"id_reuse\",\"message\":\"Identifier values have to increase.\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"type\":\"ping\"}",
+     "barrier": 303,
+     "recv": [
+      "{\"id\":null,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"Message incorrectly formatted.\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\":\"x\",\"type\":\"ping\"}",
+     "barrier": 304,
+     "recv": [
+      "{\"id\":\"x\",\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"Message incorrectly formatted.\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\":0,\"type\":\"ping\"}",
+     "barrier": 305,
+     "recv": [
+      "{\"id\":0,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"Message incorrectly formatted.\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\":-5,\"type\":\"ping\",\"password\":\"secret\"}",
+     "barrier": 306,
+     "recv": [
+      "{\"id\":-5,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"Message incorrectly formatted.\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "5",
+     "barrier": 307,
+     "recv": [
+      "{\"id\":0,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"Message incorrectly formatted.\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\":900,\"type\":5}",
+     "barrier": 901,
+     "recv": [
+      "{\"id\":900,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"Message incorrectly formatted.\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\":1.5e3,\"type\":\"ping\"}",
+     "barrier": 902,
+     "recv": [
+      "{\"id\":1500.0,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"Message incorrectly formatted.\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\":true,\"type\":\"ping\"}",
+     "barrier": 903,
+     "recv": [
+      "{\"id\":true,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"Message incorrectly formatted.\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 1200, \"type\": \"hago/does_not_exist\"}",
+     "barrier": 1201,
+     "recv": [
+      "{\"id\":1200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"unknown_command\",\"message\":\"Unknown command.\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "[{\"id\": 1300, \"type\": \"ping\"}, {\"id\": 1400, \"type\": \"ping\"}]",
+     "barrier": 1401,
+     "recv": [
+      "{\"id\":1300,\"type\":\"pong\"}",
+      "{\"id\":1400,\"type\":\"pong\"}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 1500, \"type\": \"get_config\"}",
+     "barrier": 1501,
+     "recv": [
+      "{\"id\":1500,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"NL\",\"currency\":\"EUR\",\"debug\":false,\"elevation\":2,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":52.3731,\"location_name\":\"Hago Golden\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":150,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.0.dev0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 1600, \"type\": \"get_states\"}",
+     "barrier": 1601,
+     "recv": [
+      "{\"id\":1600,\"type\":\"result\",\"success\":true,\"result\":[]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 1700, \"type\": \"subscribe_entities\"}",
+     "barrier": 1701,
+     "recv": [
+      "{\"id\":1700,\"type\":\"result\",\"success\":true,\"result\":null}",
+      "{\"id\":1700,\"type\":\"event\",\"event\":{\"a\":{}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 1800, \"type\": \"subscribe_events\", \"event_type\": \"state_changed\"}",
+     "barrier": 1801,
+     "recv": [
+      "{\"id\":1800,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "set_state": [
+      "light.kitchen",
+      "on",
+      {
+       "brightness": 100,
+       "friendly_name": "Kitchen"
+      }
+     ],
+     "barrier": 1802,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"a\":{\"light.kitchen\":{\"s\":\"on\",\"a\":{\"brightness\":100,\"friendly_name\":\"Kitchen\"},\"c\":\"{ulid1}\",\"lc\":{ts}}}},\"id\":1700}",
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"state_changed\",\"data\":{\"entity_id\":\"light.kitchen\",\"old_state\":null,\"new_state\":{\"entity_id\":\"light.kitchen\",\"state\":\"on\",\"attributes\":{\"brightness\":100,\"friendly_name\":\"Kitchen\"},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid1}\",\"parent_id\":null,\"user_id\":null}}},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid1}\",\"parent_id\":null,\"user_id\":null}},\"id\":1800}"
+     ],
+     "closed": false
+    },
+    {
+     "set_state": [
+      "light.kitchen",
+      "on",
+      {
+       "brightness": 50,
+       "friendly_name": "Kitchen"
+      }
+     ],
+     "barrier": 1803,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"light.kitchen\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid2}\",\"a\":{\"brightness\":50}}}}},\"id\":1700}",
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"state_changed\",\"data\":{\"entity_id\":\"light.kitchen\",\"old_state\":{\"entity_id\":\"light.kitchen\",\"state\":\"on\",\"attributes\":{\"brightness\":100,\"friendly_name\":\"Kitchen\"},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid1}\",\"parent_id\":null,\"user_id\":null}},\"new_state\":{\"entity_id\":\"light.kitchen\",\"state\":\"on\",\"attributes\":{\"brightness\":50,\"friendly_name\":\"Kitchen\"},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid2}\",\"parent_id\":null,\"user_id\":null}}},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid2}\",\"parent_id\":null,\"user_id\":null}},\"id\":1800}"
+     ],
+     "closed": false
+    },
+    {
+     "set_state": [
+      "light.kitchen",
+      "off",
+      {
+       "friendly_name": "Kitchen"
+      }
+     ],
+     "barrier": 1804,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"light.kitchen\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid3}\"},\"-\":{\"a\":[\"brightness\"]}}}},\"id\":1700}",
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"state_changed\",\"data\":{\"entity_id\":\"light.kitchen\",\"old_state\":{\"entity_id\":\"light.kitchen\",\"state\":\"on\",\"attributes\":{\"brightness\":50,\"friendly_name\":\"Kitchen\"},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid2}\",\"parent_id\":null,\"user_id\":null}},\"new_state\":{\"entity_id\":\"light.kitchen\",\"state\":\"off\",\"attributes\":{\"friendly_name\":\"Kitchen\"},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid3}\",\"parent_id\":null,\"user_id\":null}}},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid3}\",\"parent_id\":null,\"user_id\":null}},\"id\":1800}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 1900, \"type\": \"get_states\"}",
+     "barrier": 1901,
+     "recv": [
+      "{\"id\":1900,\"type\":\"result\",\"success\":true,\"result\":[{\"entity_id\":\"light.kitchen\",\"state\":\"off\",\"attributes\":{\"friendly_name\":\"Kitchen\"},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid3}\",\"parent_id\":null,\"user_id\":null}}]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 2000, \"type\": \"subscribe_entities\", \"entity_ids\": [\"light.kitchen\"]}",
+     "barrier": 2001,
+     "recv": [
+      "{\"id\":2000,\"type\":\"result\",\"success\":true,\"result\":null}",
+      "{\"id\":2000,\"type\":\"event\",\"event\":{\"a\":{\"light.kitchen\":{\"s\":\"off\",\"a\":{\"friendly_name\":\"Kitchen\"},\"c\":\"{ulid3}\",\"lc\":{ts}}}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 2100, \"type\": \"subscribe_entities\", \"entity_ids\": \"light.kitchen, light.nope\"}",
+     "barrier": 2101,
+     "recv": [
+      "{\"id\":2100,\"type\":\"result\",\"success\":true,\"result\":null}",
+      "{\"id\":2100,\"type\":\"event\",\"event\":{\"a\":{\"light.kitchen\":{\"s\":\"off\",\"a\":{\"friendly_name\":\"Kitchen\"},\"c\":\"{ulid3}\",\"lc\":{ts}}}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 2200, \"type\": \"subscribe_entities\", \"include\": {\"domains\": [\"switch\"]}}",
+     "barrier": 2201,
+     "recv": [
+      "{\"id\":2200,\"type\":\"result\",\"success\":true,\"result\":null}",
+      "{\"id\":2200,\"type\":\"event\",\"event\":{\"a\":{}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 2300, \"type\": \"subscribe_entities\", \"exclude\": {\"entity_globs\": [\"light.*\"]}}",
+     "barrier": 2301,
+     "recv": [
+      "{\"id\":2300,\"type\":\"result\",\"success\":true,\"result\":null}",
+      "{\"id\":2300,\"type\":\"event\",\"event\":{\"a\":{}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 2400, \"type\": \"subscribe_entities\", \"entity_ids\": [\"bad id\"]}",
+     "barrier": 2401,
+     "recv": [
+      "{\"id\":2400,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"Entity ID bad id is an invalid entity ID at 'entity_ids'. Got ['bad id']\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 2500, \"type\": \"subscribe_entities\", \"include\": {\"domains\": \"switch\", \"x\": 1}}",
+     "barrier": 2501,
+     "recv": [
+      "{\"id\":2500,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"not a valid option at 'include.x'. Got 1\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "set_state": [
+      "switch.fan",
+      "on",
+      {}
+     ],
+     "barrier": 2502,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"a\":{\"switch.fan\":{\"s\":\"on\",\"a\":{},\"c\":\"{ulid4}\",\"lc\":{ts}}}},\"id\":1700}",
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"state_changed\",\"data\":{\"entity_id\":\"switch.fan\",\"old_state\":null,\"new_state\":{\"entity_id\":\"switch.fan\",\"state\":\"on\",\"attributes\":{},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid4}\",\"parent_id\":null,\"user_id\":null}}},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid4}\",\"parent_id\":null,\"user_id\":null}},\"id\":1800}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"switch.fan\":{\"s\":\"on\",\"a\":{},\"c\":\"{ulid4}\",\"lc\":{ts}}}},\"id\":2200}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"switch.fan\":{\"s\":\"on\",\"a\":{},\"c\":\"{ulid4}\",\"lc\":{ts}}}},\"id\":2300}"
+     ],
+     "closed": false
+    },
+    {
+     "remove_state": "switch.fan",
+     "barrier": 2503,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"r\":[\"switch.fan\"]},\"id\":1700}",
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"state_changed\",\"data\":{\"entity_id\":\"switch.fan\",\"old_state\":{\"entity_id\":\"switch.fan\",\"state\":\"on\",\"attributes\":{},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid4}\",\"parent_id\":null,\"user_id\":null}},\"new_state\":null},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid5}\",\"parent_id\":null,\"user_id\":null}},\"id\":1800}",
+      "{\"type\":\"event\",\"event\":{\"r\":[\"switch.fan\"]},\"id\":2200}",
+      "{\"type\":\"event\",\"event\":{\"r\":[\"switch.fan\"]},\"id\":2300}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 2600, \"type\": \"unsubscribe_events\", \"subscription\": 1800}",
+     "barrier": 2601,
+     "recv": [
+      "{\"id\":2600,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 2700, \"type\": \"unsubscribe_events\", \"subscription\": 1800}",
+     "barrier": 2701,
+     "recv": [
+      "{\"id\":2700,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"not_found\",\"message\":\"Subscription not found.\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 2800, \"type\": \"unsubscribe_events\", \"subscription\": \"x\"}",
+     "barrier": 2801,
+     "recv": [
+      "{\"id\":2800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected int at 'subscription'. Got 'x'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "set_state": [
+      "light.kitchen",
+      "on",
+      {
+       "friendly_name": "Kitchen"
+      }
+     ],
+     "barrier": 2802,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"light.kitchen\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":\"{ulid6}\"}}}},\"id\":1700}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"light.kitchen\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":\"{ulid6}\"}}}},\"id\":2000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"light.kitchen\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":\"{ulid6}\"}}}},\"id\":2100}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 2900, \"type\": \"subscribe_events\", \"event_type\": \"hago_test\"}",
+     "barrier": 2901,
+     "recv": [
+      "{\"id\":2900,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 3000, \"type\": \"fire_event\", \"event_type\": \"hago_test\", \"event_data\": {\"a\": 1, \"b\": [1, 2]}}",
+     "barrier": 3001,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"hago_test\",\"data\":{\"a\":1,\"b\":[1,2]},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid7}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}},\"id\":2900}",
+      "{\"id\":3000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid7}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 3100, \"type\": \"fire_event\", \"event_type\": \"hago_test\"}",
+     "barrier": 3101,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"hago_test\",\"data\":{},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid8}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}},\"id\":2900}",
+      "{\"id\":3100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid8}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 3200, \"type\": \"fire_event\"}",
+     "barrier": 3201,
+     "recv": [
+      "{\"id\":3200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"required key not provided at 'event_type'. Got None\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 3300, \"type\": \"fire_event\", \"event_type\": \"hago_test\", \"event_data\": [1]}",
+     "barrier": 3301,
+     "recv": [
+      "{\"id\":3300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected dict at 'event_data'. Got [1]\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 3400, \"type\": \"fire_event\", \"event_type\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}",
+     "barrier": 3401,
+     "recv": [
+      "{\"id\":3400,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"home_assistant_error\",\"message\":\"max_length_exceeded\",\"translation_key\":\"max_length_exceeded\",\"translation_placeholders\":{\"value\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"property_name\":\"event_type\",\"max_length\":\"64\"},\"translation_domain\":\"homeassistant\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 3500, \"type\": \"subscribe_events\", \"event_type\": 5}",
+     "barrier": 3501,
+     "recv": [
+      "{\"id\":3500,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected str at 'event_type'. Got 5\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 3600, \"type\": \"subscribe_events\", \"event_type\": \"state_reported\"}",
+     "barrier": 3601,
+     "recv": [
+      "{\"id\":3600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"home_assistant_error\",\"message\":\"Event filter is required for event state_reported\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 3700, \"type\": \"call_service\", \"domain\": \"nope\", \"service\": \"nope\"}",
+     "barrier": 3701,
+     "recv": [
+      "{\"id\":3700,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"not_found\",\"message\":\"Service nope.nope not found.\",\"translation_key\":\"service_not_found\",\"translation_placeholders\":{\"domain\":\"nope\",\"service\":\"nope\"},\"translation_domain\":\"homeassistant\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 3800, \"type\": \"call_service\", \"domain\": \"Nope\", \"service\": \"nope\"}",
+     "barrier": 3801,
+     "recv": [
+      "{\"id\":3800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"home_assistant_error\",\"message\":\"Service nope.nope called service Nope.nope which was not found.\",\"translation_key\":\"child_service_not_found\",\"translation_placeholders\":{\"domain\":\"Nope\",\"service\":\"nope\",\"child_domain\":\"nope\",\"child_service\":\"nope\"},\"translation_domain\":\"websocket_api\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 3900, \"type\": \"call_service\", \"domain\": \"nope\"}",
+     "barrier": 3901,
+     "recv": [
+      "{\"id\":3900,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"required key not provided at 'service'. Got None\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 4000, \"type\": \"call_service\", \"domain\": \"nope\", \"service\": \"nope\", \"target\": {\"entity_id\": \"bad\"}}",
+     "barrier": 4001,
+     "recv": [
+      "{\"id\":4000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"Entity ID bad is an invalid entity ID at 'target.entity_id'. Got 'bad'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 4100, \"type\": \"call_service\", \"domain\": \"nope\", \"service\": \"nope\", \"target\": {\"device_id\": 5}}",
+     "barrier": 4101,
+     "recv": [
+      "{\"id\":4100,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected str at 'target.device_id[0]'. Got None\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 4200, \"type\": \"call_service\", \"domain\": \"nope\", \"service\": \"nope\", \"return_response\": \"yes\"}",
+     "barrier": 4201,
+     "recv": [
+      "{\"id\":4200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected bool at 'return_response'. Got 'yes'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 4300, \"type\": \"call_service\", \"domain\": \"nope\", \"service\": \"nope\", \"service_data\": []}",
+     "barrier": 4301,
+     "recv": [
+      "{\"id\":4300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected dict at 'service_data'. Got []\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 4400, \"type\": \"slugify\", \"text\": \"Hello W\\u00f6rld! \\u00dcn\\u00efcode\"}",
+     "barrier": 4401,
+     "recv": [
+      "{\"id\":4400,\"type\":\"result\",\"success\":true,\"result\":{\"slug\":\"hello_world_unicode\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 4500, \"type\": \"slugify\", \"text\": 5}",
+     "barrier": 4501,
+     "recv": [
+      "{\"id\":4500,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected str at 'text'. Got 5\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 4600, \"type\": \"extract_from_target\", \"target\": {\"entity_id\": [\"light.kitchen\"], \"device_id\": [\"nodev\"], \"area_id\": \"noarea\", \"floor_id\": [\"nofloor\"], \"label_id\": [\"nolabel\"]}}",
+     "barrier": 4601,
+     "recv": [
+      "{\"id\":4600,\"type\":\"result\",\"success\":true,\"result\":{\"referenced_entities\":[\"light.kitchen\"],\"referenced_devices\":[\"nodev\"],\"referenced_areas\":[\"noarea\"],\"missing_devices\":[\"nodev\"],\"missing_areas\":[\"noarea\"],\"missing_floors\":[\"nofloor\"],\"missing_labels\":[\"nolabel\"]}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 4700, \"type\": \"extract_from_target\", \"target\": {\"entity_id\": \"light.kitchen\", \"exclude\": {\"entity_id\": \"light.x\"}}}",
+     "barrier": 4701,
+     "recv": [
+      "{\"id\":4700,\"type\":\"result\",\"success\":true,\"result\":{\"referenced_entities\":[\"light.kitchen\"],\"referenced_devices\":[],\"referenced_areas\":[],\"missing_devices\":[],\"missing_areas\":[],\"missing_floors\":[],\"missing_labels\":[]}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 4800, \"type\": \"extract_from_target\", \"target\": {\"entity_id\": \"Light.Kitchen\"}}",
+     "barrier": 4801,
+     "recv": [
+      "{\"id\":4800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"Entity ID Light.Kitchen is not a valid entity ID at 'target.entity_id[0]'. Got 'L'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 4900, \"type\": \"extract_from_target\"}",
+     "barrier": 4901,
+     "recv": [
+      "{\"id\":4900,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"required key not provided at 'target'. Got None\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 5000, \"type\": \"manifest/get\", \"integration\": \"homeassistant\"}",
+     "barrier": 5001,
+     "recv": [
+      "{\"id\":5000,\"type\":\"result\",\"success\":true,\"result\":{\"domain\":\"homeassistant\",\"name\":\"Home Assistant Core Integration\",\"codeowners\":[\"@home-assistant/core\"],\"documentation\":\"https://www.home-assistant.io/integrations/homeassistant\",\"integration_type\":\"system\",\"quality_scale\":\"internal\",\"is_built_in\":true,\"overwrites_built_in\":false}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 5100, \"type\": \"manifest/get\", \"integration\": \"hago_no_such_integration\"}",
+     "barrier": 5101,
+     "recv": [
+      "{\"id\":5100,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"not_found\",\"message\":\"Integration not found\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 5200, \"type\": \"manifest/list\", \"integrations\": [\"homeassistant\"]}",
+     "barrier": 5201,
+     "recv": [
+      "{\"id\":5200,\"type\":\"result\",\"success\":true,\"result\":[{\"domain\":\"homeassistant\",\"name\":\"Home Assistant Core Integration\",\"codeowners\":[\"@home-assistant/core\"],\"documentation\":\"https://www.home-assistant.io/integrations/homeassistant\",\"integration_type\":\"system\",\"quality_scale\":\"internal\",\"is_built_in\":true,\"overwrites_built_in\":false}]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 5300, \"type\": \"manifest/list\", \"integrations\": [\"hago_no_such_integration\"]}",
+     "barrier": 5301,
+     "recv": [
+      "{\"id\":5300,\"type\":\"result\",\"success\":true,\"result\":[]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 5400, \"type\": \"integration/wait\", \"domain\": \"http\"}",
+     "barrier": 5401,
+     "recv": [
+      "{\"id\":5400,\"type\":\"result\",\"success\":true,\"result\":{\"integration_loaded\":true}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 5500, \"type\": \"integration/wait\", \"domain\": \"hago_no_such_integration\"}",
+     "barrier": 5501,
+     "recv": [
+      "{\"id\":5500,\"type\":\"result\",\"success\":true,\"result\":{\"integration_loaded\":false}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 5600, \"type\": \"subscribe_bootstrap_integrations\"}",
+     "barrier": 5601,
+     "recv": [
+      "{\"id\":5600,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 5700, \"type\": \"subscribe_system_state\"}",
+     "barrier": 5701,
+     "recv": [
+      "{\"id\":5700,\"type\":\"result\",\"success\":true,\"result\":null}",
+      "{\"id\":5700,\"type\":\"event\",\"event\":{\"home_assistant_restart_dismissed\":false,\"home_assistant_restart_required\":false,\"home_assistant_restart_sources\":[],\"host_reboot_dismissed\":false,\"host_reboot_required\":false}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 5800, \"type\": \"dismiss_system_state\"}",
+     "barrier": 5801,
+     "recv": [
+      "{\"id\":5800,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 5900, \"type\": \"supported_features\", \"features\": {\"coalesce_messages\": \"x\"}}",
+     "barrier": 5901,
+     "recv": [
+      "{\"id\":5900,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected int at 'features.coalesce_messages'. Got 'x'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 6000, \"type\": \"supported_features\"}",
+     "barrier": 6001,
+     "recv": [
+      "{\"id\":6000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"required key not provided at 'features'. Got None\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 6100, \"type\": \"auth/current_user\"}",
+     "barrier": 6101,
+     "recv": [
+      "{\"id\":6100,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"{owner_id}\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_admin\":true,\"credentials\":[{\"auth_provider_type\":\"homeassistant\",\"auth_provider_id\":null}],\"mfa_modules\":[]}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 6200, \"type\": \"auth/refresh_tokens\"}",
+     "barrier": 6201,
+     "recv": [
+      "{\"id\":6200,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex2}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 6300, \"type\": \"auth/sign_path\", \"path\": \"/api/states?x=1\"}",
+     "barrier": 6301,
+     "recv": [
+      "{\"id\":6300,\"type\":\"result\",\"success\":true,\"result\":{\"path\":\"/api/states?x=1&authSig={sig}\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 6400, \"type\": \"auth/sign_path\", \"path\": \"/api/states\", \"expires\": 60}",
+     "barrier": 6401,
+     "recv": [
+      "{\"id\":6400,\"type\":\"result\",\"success\":true,\"result\":{\"path\":\"/api/states?authSig={sig}\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 6500, \"type\": \"auth/sign_path\"}",
+     "barrier": 6501,
+     "recv": [
+      "{\"id\":6500,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"required key not provided at 'path'. Got None\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 6600, \"type\": \"auth/long_lived_access_token\", \"lifespan\": 10, \"client_name\": \"hago\"}",
+     "capture": {
+      "result": "llat"
+     },
+     "barrier": 6601,
+     "recv": [
+      "{\"id\":6600,\"type\":\"result\",\"success\":true,\"result\":\"{llat}\"}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 6700, \"type\": \"auth/long_lived_access_token\", \"lifespan\": 10, \"client_name\": \"hago\"}",
+     "barrier": 6701,
+     "recv": [
+      "{\"id\":6700,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"unknown_error\",\"message\":\"Unknown error\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 6800, \"type\": \"auth/long_lived_access_token\", \"lifespan\": \"x\", \"client_name\": \"hago2\"}",
+     "barrier": 6801,
+     "recv": [
+      "{\"id\":6800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected int at 'lifespan'. Got 'x'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 6900, \"type\": \"auth/refresh_tokens\"}",
+     "barrier": 6901,
+     "recv": [
+      "{\"id\":6900,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex2}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":null,\"client_name\":\"hago\",\"created_at\":\"{time}\",\"expire_at\":null,\"id\":\"{hex4}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"long_lived_access_token\"}]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 7000, \"type\": \"auth/refresh_token_set_expiry\", \"refresh_token_id\": \"nope\", \"enable_expiry\": true}",
+     "barrier": 7001,
+     "recv": [
+      "{\"id\":7000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_token_id\",\"message\":\"Received invalid token\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 7100, \"type\": \"auth/delete_refresh_token\", \"refresh_token_id\": \"nope\"}",
+     "barrier": 7101,
+     "recv": [
+      "{\"id\":7100,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_token_id\",\"message\":\"Received invalid token\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 7200, \"type\": \"auth/delete_all_refresh_tokens\", \"token_type\": \"long_lived_access_token\", \"delete_current_token\": false}",
+     "barrier": 7201,
+     "recv": [
+      "{\"id\":7200,\"type\":\"result\",\"success\":true,\"result\":{}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 7300, \"type\": \"auth/refresh_tokens\"}",
+     "barrier": 7301,
+     "recv": [
+      "{\"id\":7300,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex2}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 7400, \"type\": \"config/auth/list\"}",
+     "barrier": 7401,
+     "recv": [
+      "{\"id\":7400,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"ad967037cffe472e83a9c69032afc830\",\"username\":null,\"name\":\"Home Assistant Content\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":true,\"group_ids\":[\"system-read-only\"],\"credentials\":[]},{\"id\":\"{owner_id}\",\"username\":\"owner\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-admin\"],\"credentials\":[{\"type\":\"homeassistant\"}]}]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 7500, \"type\": \"config/auth/create\", \"name\": \"Kid\", \"group_ids\": [\"system-users\"]}",
+     "capture": {
+      "result.user.id": "kid"
+     },
+     "barrier": 7501,
+     "recv": [
+      "{\"id\":7500,\"type\":\"result\",\"success\":true,\"result\":{\"user\":{\"id\":\"{kid}\",\"username\":null,\"name\":\"Kid\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-users\"],\"credentials\":[]}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 7600, \"type\": \"config/auth/create\", \"name\": \"Bad\", \"group_ids\": [\"nope\"]}",
+     "barrier": 7601,
+     "recv": [
+      "{\"id\":7600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"unknown_error\",\"message\":\"Unknown error\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 7700, \"type\": \"config/auth/create\"}",
+     "barrier": 7701,
+     "recv": [
+      "{\"id\":7700,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"required key not provided at 'name'. Got None\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\":7800,\"type\":\"config/auth/update\",\"user_id\":\"{kid}\",\"name\":\"Kiddo\",\"local_only\":true}",
+     "barrier": 7801,
+     "recv": [
+      "{\"id\":7800,\"type\":\"result\",\"success\":true,\"result\":{\"user\":{\"id\":\"{kid}\",\"username\":null,\"name\":\"Kiddo\",\"is_owner\":false,\"is_active\":true,\"local_only\":true,\"system_generated\":false,\"group_ids\":[\"system-users\"],\"credentials\":[]}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 7900, \"type\": \"config/auth/update\", \"user_id\": \"nope\", \"name\": \"x\"}",
+     "barrier": 7901,
+     "recv": [
+      "{\"id\":7900,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"not_found\",\"message\":\"User not found\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 8000, \"type\": \"config/auth/update\", \"user_id\": \"{owner_id}\", \"is_active\": false}",
+     "barrier": 8001,
+     "recv": [
+      "{\"id\":8000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"cannot_deactivate_owner\",\"message\":\"Unable to deactivate owner.\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\":8100,\"type\":\"config/auth_provider/homeassistant/create\",\"user_id\":\"{kid}\",\"username\":\"kid\",\"password\":\"kidpw\"}",
+     "barrier": 8101,
+     "recv": [
+      "{\"id\":8100,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\":8200,\"type\":\"config/auth_provider/homeassistant/create\",\"user_id\":\"{kid}\",\"username\":\"kid2\",\"password\":\"kidpw\"}",
+     "barrier": 8201,
+     "recv": [
+      "{\"id\":8200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"credentials_exist\",\"message\":\"User already has credentials for this provider\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 8300, \"type\": \"config/auth_provider/homeassistant/create\", \"user_id\": \"nope\", \"username\": \"x\", \"password\": \"y\"}",
+     "barrier": 8301,
+     "recv": [
+      "{\"id\":8300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"not_found\",\"message\":\"User not found\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 8400, \"type\": \"config/auth_provider/homeassistant/change_password\", \"current_password\": \"wrong\", \"new_password\": \"x\"}",
+     "barrier": 8401,
+     "recv": [
+      "{\"id\":8400,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_current_password\",\"message\":\"Invalid current password\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 8500, \"type\": \"config/auth_provider/homeassistant/admin_change_password\", \"user_id\": \"nope\", \"password\": \"x\"}",
+     "barrier": 8501,
+     "recv": [
+      "{\"id\":8500,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"user_not_found\",\"message\":\"User not found\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 8600, \"type\": \"config/auth_provider/homeassistant/admin_change_username\", \"user_id\": \"nope\", \"username\": \"x\"}",
+     "barrier": 8601,
+     "recv": [
+      "{\"id\":8600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"user_not_found\",\"message\":\"User not found\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 8700, \"type\": \"config/auth_provider/homeassistant/delete\", \"username\": \"nobody\"}",
+     "barrier": 8701,
+     "recv": [
+      "{\"id\":8700,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"home_assistant_error\",\"message\":\"user_not_found\",\"translation_key\":\"user_not_found\",\"translation_placeholders\":null,\"translation_domain\":\"auth\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 8800, \"type\": \"config/auth_provider/homeassistant/delete\", \"username\": \"owner\"}",
+     "barrier": 8801,
+     "recv": [
+      "{\"id\":8800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"cannot_delete_owner_credentials\",\"message\":\"Unable to delete the credentials of the owner\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 8900, \"type\": \"config/auth/delete\", \"user_id\": \"{owner_id}\"}",
+     "barrier": 8901,
+     "recv": [
+      "{\"id\":8900,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"no_delete_self\",\"message\":\"Unable to delete your own account\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 9000, \"type\": \"config/auth/delete\", \"user_id\": \"nope\"}",
+     "barrier": 9001,
+     "recv": [
+      "{\"id\":9000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"not_found\",\"message\":\"User not found\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 9100, \"type\": \"config/auth/list\"}",
+     "barrier": 9101,
+     "recv": [
+      "{\"id\":9100,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"ad967037cffe472e83a9c69032afc830\",\"username\":null,\"name\":\"Home Assistant Content\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":true,\"group_ids\":[\"system-read-only\"],\"credentials\":[]},{\"id\":\"{owner_id}\",\"username\":\"owner\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-admin\"],\"credentials\":[{\"type\":\"homeassistant\"}]},{\"id\":\"{kid}\",\"username\":\"kid\",\"name\":\"Kiddo\",\"is_owner\":false,\"is_active\":true,\"local_only\":true,\"system_generated\":false,\"group_ids\":[\"system-users\"],\"credentials\":[{\"type\":\"homeassistant\"}]}]}"
+     ],
+     "closed": false
+    },
+    {
+     "login": [
+      "kid",
+      "kidpw"
+     ],
+     "capture": "kidtoken"
+    }
+   ],
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "auth": {
+    "recv": [
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+    ]
+   }
+  },
+  {
+   "name": "nonadmin",
+   "steps": [
+    {
+     "send": "{\"id\": 9200, \"type\": \"fire_event\", \"event_type\": \"x\"}",
+     "barrier": 9201,
+     "recv": [
+      "{\"id\":9200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"unauthorized\",\"message\":\"Unauthorized\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 9300, \"type\": \"subscribe_events\", \"event_type\": \"call_service\"}",
+     "barrier": 9301,
+     "recv": [
+      "{\"id\":9300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"unauthorized\",\"message\":\"Unauthorized\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 9400, \"type\": \"subscribe_events\"}",
+     "barrier": 9401,
+     "recv": [
+      "{\"id\":9400,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"unauthorized\",\"message\":\"Unauthorized\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 9500, \"type\": \"subscribe_events\", \"event_type\": \"state_changed\"}",
+     "barrier": 9501,
+     "recv": [
+      "{\"id\":9500,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 9600, \"type\": \"config/auth/list\"}",
+     "barrier": 9601,
+     "recv": [
+      "{\"id\":9600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"unauthorized\",\"message\":\"Unauthorized\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 9700, \"type\": \"config/auth_provider/homeassistant/change_password\", \"current_password\": \"kidpw\", \"new_password\": \"kidpw2\"}",
+     "barrier": 9701,
+     "recv": [
+      "{\"id\":9700,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 9800, \"type\": \"config/auth_provider/homeassistant/admin_change_password\", \"user_id\": \"{kid}\", \"password\": \"x\"}",
+     "barrier": 9801,
+     "recv": [
+      "{\"id\":9800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"unauthorized\",\"message\":\"Unauthorized\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 9900, \"type\": \"auth/current_user\"}",
+     "barrier": 9901,
+     "recv": [
+      "{\"id\":9900,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"{kid}\",\"name\":\"Kiddo\",\"is_owner\":false,\"is_admin\":false,\"credentials\":[{\"auth_provider_type\":\"homeassistant\",\"auth_provider_id\":null}],\"mfa_modules\":[]}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 10000, \"type\": \"get_states\"}",
+     "barrier": 10001,
+     "recv": [
+      "{\"id\":10000,\"type\":\"result\",\"success\":true,\"result\":[{\"entity_id\":\"light.kitchen\",\"state\":\"on\",\"attributes\":{\"friendly_name\":\"Kitchen\"},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid6}\",\"parent_id\":null,\"user_id\":null}}]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 10100, \"type\": \"subscribe_system_state\"}",
+     "barrier": 10101,
+     "recv": [
+      "{\"id\":10100,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"unauthorized\",\"message\":\"Unauthorized\"}}"
+     ],
+     "closed": false
+    }
+   ],
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "auth": {
+    "recv": [
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+    ]
+   }
+  },
+  {
+   "name": "main2",
+   "steps": [
+    {
+     "send": "{\"id\":10200,\"type\":\"config/auth_provider/homeassistant/admin_change_username\",\"user_id\":\"{kid}\",\"username\":\"kiddo\"}",
+     "barrier": 10201,
+     "recv": [
+      "{\"id\":10200,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\":10300,\"type\":\"config/auth_provider/homeassistant/admin_change_password\",\"user_id\":\"{kid}\",\"password\":\"other\"}",
+     "barrier": 10301,
+     "recv": [
+      "{\"id\":10300,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 10400, \"type\": \"config/auth/list\"}",
+     "barrier": 10401,
+     "recv": [
+      "{\"id\":10400,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"ad967037cffe472e83a9c69032afc830\",\"username\":null,\"name\":\"Home Assistant Content\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":true,\"group_ids\":[\"system-read-only\"],\"credentials\":[]},{\"id\":\"{owner_id}\",\"username\":\"owner\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-admin\"],\"credentials\":[{\"type\":\"homeassistant\"}]},{\"id\":\"{kid}\",\"username\":\"kiddo\",\"name\":\"Kiddo\",\"is_owner\":false,\"is_active\":true,\"local_only\":true,\"system_generated\":false,\"group_ids\":[\"system-users\"],\"credentials\":[{\"type\":\"homeassistant\"}]}]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 10500, \"type\": \"config/auth_provider/homeassistant/delete\", \"username\": \"kiddo\"}",
+     "barrier": 10501,
+     "recv": [
+      "{\"id\":10500,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\":10600,\"type\":\"config/auth/delete\",\"user_id\":\"{kid}\"}",
+     "barrier": 10601,
+     "recv": [
+      "{\"id\":10600,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 10700, \"type\": \"config/auth/list\"}",
+     "barrier": 10701,
+     "recv": [
+      "{\"id\":10700,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"ad967037cffe472e83a9c69032afc830\",\"username\":null,\"name\":\"Home Assistant Content\",\"is_owner\":false,\"is_active\":true,\"local_only\":false,\"system_generated\":true,\"group_ids\":[\"system-read-only\"],\"credentials\":[]},{\"id\":\"{owner_id}\",\"username\":\"owner\",\"name\":\"Golden Owner\",\"is_owner\":true,\"is_active\":true,\"local_only\":false,\"system_generated\":false,\"group_ids\":[\"system-admin\"],\"credentials\":[{\"type\":\"homeassistant\"}]}]}"
+     ],
+     "closed": false
+    }
+   ],
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "auth": {
+    "recv": [
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+    ]
+   }
+  },
+  {
+   "name": "revoke",
+   "steps": [
+    {
+     "send": "{\"id\": 10800, \"type\": \"auth/refresh_tokens\"}",
+     "capture": {
+      "current_token_id": "cur"
+     },
+     "barrier": 10801,
+     "recv": [
+      "{\"id\":10800,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\":10900,\"type\":\"auth/delete_refresh_token\",\"refresh_token_id\":\"{cur}\"}",
+     "barrier": 10901,
+     "recv": [],
+     "closed": true
+    }
+   ],
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "auth": {
+    "recv": [
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+    ]
+   }
+  },
+  {
+   "name": "revoke_all",
+   "steps": [
+    {
+     "send": "{\"id\": 11000, \"type\": \"auth/delete_all_refresh_tokens\"}",
+     "barrier": 11001,
+     "recv": [
+      "{\"id\":11000,\"type\":\"result\",\"success\":true,\"result\":{}}"
+     ],
+     "closed": true
+    }
+   ],
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "auth": {
+    "recv": [
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+    ]
+   }
+  }
+ ]
+}

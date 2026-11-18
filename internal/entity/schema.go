@@ -128,14 +128,24 @@ func strictEntityIDList(v any) (any, error) {
 	return pyval.NewList(out...), nil
 }
 
-// excludeBlock is cv.TARGET_EXCLUDE_SCHEMA.
-var excludeBlock = schema.NewDict(schema.PreventExtra,
+// targetIDFields is cv.TARGET_ID_FIELDS.
+var targetIDFields = []schema.Field{
 	schema.F(schema.Optional(KeyEntityID), strictEntityIDList),
 	schema.F(schema.Optional(KeyDeviceID), strList),
 	schema.F(schema.Optional(KeyAreaID), strList),
 	schema.F(schema.Optional(KeyFloorID), strList),
 	schema.F(schema.Optional(KeyLabelID), strList),
-).Validate
+}
+
+// excludeBlock is cv.TARGET_EXCLUDE_SCHEMA.
+var excludeBlock = schema.NewDict(schema.PreventExtra, targetIDFields...).Validate
+
+// TargetFields validates a mapping against cv.TARGET_FIELDS.
+var TargetFields = schema.NewDict(schema.PreventExtra,
+	append(append([]schema.Field{}, targetIDFields...), schema.F(schema.Optional(KeyExclude), excludeBlock))...).Validate
+
+// EntityIDs is cv.entity_ids.
+var EntityIDs schema.Validator = entityIDs
 
 // entityServiceFields is cv.ENTITY_SERVICE_FIELDS.
 var entityServiceFields = []schema.Field{
@@ -146,6 +156,9 @@ var entityServiceFields = []schema.Field{
 	schema.F(schema.Optional(KeyLabelID), noneOrStrList),
 	schema.F(schema.Optional(KeyExclude), excludeBlock),
 }
+
+// EntityServiceFields validates a mapping against cv.ENTITY_SERVICE_FIELDS.
+var EntityServiceFields = schema.NewDict(schema.PreventExtra, entityServiceFields...).Validate
 
 const noTargetMsg = "at least one of [<TargetKey.ENTITY_ID: 'entity_id'>, <TargetKey.DEVICE_ID: 'device_id'>, <TargetKey.AREA_ID: 'area_id'>, <TargetKey.FLOOR_ID: 'floor_id'>, <TargetKey.LABEL_ID: 'label_id'>] is required"
 

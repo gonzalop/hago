@@ -19,6 +19,7 @@ import (
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/wsapi"
 )
 
 // Domain is the component's domain.
@@ -41,6 +42,8 @@ type Options struct {
 	Onboarded func() bool
 	// Verifier checks redirect URIs; nil uses the default HTTP client.
 	Verifier *Verifier
+	// WS registers the auth/* websocket commands when set.
+	WS *wsapi.API
 }
 
 // Component is the set-up auth component.
@@ -84,6 +87,9 @@ func Setup(h *core.Hass, o Options) (*Component, error) {
 		if err := o.HTTP.RegisterView(v); err != nil {
 			return nil, err
 		}
+	}
+	if o.WS != nil {
+		c.registerWS(o.WS)
 	}
 	return c, nil
 }

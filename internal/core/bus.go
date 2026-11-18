@@ -70,7 +70,7 @@ func (e *ErrEventLoop) Error() string {
 // otherwise the event is queued and delivered by the active dispatcher.
 func (b *Bus) Fire(typ string, data *pyval.Dict, origin EventOrigin, ctx *Context) error {
 	if len(typ) > MaxLengthEventType {
-		return fmt.Errorf("value %s for property event_type has a maximum length of %d characters", typ, MaxLengthEventType)
+		return &MaxLengthExceeded{Value: typ, Property: "event_type", Max: MaxLengthEventType}
 	}
 	if origin == "" {
 		origin = OriginLocal

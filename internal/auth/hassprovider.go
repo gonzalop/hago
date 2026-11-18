@@ -11,6 +11,7 @@ import (
 	"golang.org/x/crypto/bcrypt"
 	"golang.org/x/text/cases"
 
+	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/storage"
@@ -37,6 +38,11 @@ type InvalidUserError struct {
 }
 
 func (e *InvalidUserError) Error() string { return e.Key }
+
+// Translation is the error's translation key (domain "auth").
+func (e *InvalidUserError) Translation() *core.Translation {
+	return &core.Translation{Domain: "auth", Key: e.Key, Placeholders: e.Placeholders}
+}
 
 // providerSchema is AUTH_PROVIDER_SCHEMA.
 func providerFields(extra ...schema.Field) []schema.Field {

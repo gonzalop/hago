@@ -1,6 +1,9 @@
 package core
 
-import "time"
+import (
+	"strconv"
+	"time"
+)
 
 // HomeAssistantError is HA's generic HomeAssistantError with a plain
 // (untranslated) message.
@@ -16,6 +19,9 @@ type Translation struct {
 	Domain       string
 	Key          string
 	Placeholders map[string]string
+	// Order lists placeholder keys in HA's dict order; keys not listed
+	// follow, sorted.
+	Order []string
 }
 
 // ConfigEntryNotReady is raised when a config entry cannot be set up yet;
@@ -72,3 +78,21 @@ type Unauthorized struct {
 }
 
 func (e *Unauthorized) Error() string { return "Unauthorized" }
+
+// MaxLengthExceeded is raised when a property value is too long. Like HA
+// without cached exception translations, its message is the translation
+// key.
+type MaxLengthExceeded struct {
+	Value, Property string
+	Max             int
+}
+
+func (e *MaxLengthExceeded) Error() string { return "max_length_exceeded" }
+
+// Translation returns the translation key and its placeholders, in HA's
+// order.
+func (e *MaxLengthExceeded) Translation() *Translation {
+	return &Translation{Domain: "homeassistant", Key: "max_length_exceeded", Placeholders: map[string]string{
+		"value": e.Value, "property_name": e.Property, "max_length": strconv.Itoa(e.Max)},
+		Order: []string{"value", "property_name", "max_length"}}
+}

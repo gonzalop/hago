@@ -4,8 +4,10 @@ import (
 	"encoding/base64"
 	"errors"
 	"fmt"
+	"maps"
 	"math"
 	"net/netip"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -360,7 +362,11 @@ func (m *Manager) RefreshTokenByToken(token string) *RefreshToken {
 func (m *Manager) RemoveRefreshToken(rt *RefreshToken) {
 	m.store.removeRefreshToken(rt)
 	m.mu.Lock()
-	cbs := m.revoke[rt.ID]
+	seqs := slices.Sorted(maps.Keys(m.revoke[rt.ID]))
+	cbs := make([]func(), len(seqs))
+	for i, seq := range seqs {
+		cbs[i] = m.revoke[rt.ID][seq]
+	}
 	delete(m.revoke, rt.ID)
 	m.mu.Unlock()
 	for _, cb := range cbs {

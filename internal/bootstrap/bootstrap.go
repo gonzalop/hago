@@ -11,15 +11,20 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/compat"
 	authcomp "github.com/gonzalop/hago/internal/components/auth"
+	configcomp "github.com/gonzalop/hago/internal/components/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/httpapi"
+	"github.com/gonzalop/hago/internal/httpapi/httpws"
+	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
+	"github.com/gonzalop/hago/internal/wsapi"
 )
 
 // VersionFile is the config dir's version marker (config.VERSION_FILE).
@@ -41,6 +46,10 @@ type Instance struct {
 	// config store.
 	HTTP       *httpapi.Server
 	HTTPConfig *httpapi.ConfigStore
+	// WS is the websocket API (nil without HTTP).
+	WS *wsapi.API
+
+	running time.Time
 }
 
 // Options configure Start.
@@ -65,6 +74,7 @@ func Start(o Options) (*Instance, error) {
 	if err := os.MkdirAll(o.ConfigDir, 0o755); err != nil {
 		return nil, err
 	}
+	started := time.Now()
 	h := core.New(core.Options{ConfigDir: o.ConfigDir, Log: o.Log})
 	reg := registry.New(h, registry.Options{HAVersion: compat.HAVersion})
 	if err := reg.Load(); err != nil {
@@ -110,9 +120,20 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		if in.AuthComponent, err = authcomp.Setup(h, authcomp.Options{Auth: am, HTTP: srv, Log: o.Log}); err != nil {
+		in.WS, err = wsapi.Setup(h, wsapi.Options{Auth: am, HTTP: srv, Config: cfg, Entities: m, Log: o.Log,
+			Progress: func() *pyval.Dict { return runningProgress(cfg, started, in.running) }})
+		if err != nil {
 			in.Stop(context.Background())
 			return nil, err
+		}
+		if in.AuthComponent, err = authcomp.Setup(h, authcomp.Options{Auth: am, HTTP: srv, WS: in.WS, Log: o.Log}); err != nil {
+			in.Stop(context.Background())
+			return nil, err
+		}
+		httpws.Register(in.WS, store)
+		configcomp.Setup(configcomp.Options{Auth: am, WS: in.WS})
+		for _, c := range []string{"http", "auth", "websocket_api", "config"} {
+			cfg.Components().Add(c)
 		}
 	}
 	if o.Setup != nil {
@@ -122,10 +143,19 @@ func Start(o Options) (*Instance, error) {
 		}
 	}
 	h.Start()
+	in.running = time.Now()
 	if in.HTTP != nil {
 		in.HTTP.Start()
 	}
 	return in, nil
+}
+
+// runningProgress is the bootstrap progress kept for late subscribers
+// once the instance runs: every integration was set up before that.
+func runningProgress(cfg *coreconfig.Config, started, running time.Time) *pyval.Dict {
+	n := int64(len(cfg.Components().All()))
+	return pyval.DictOf("phase", "running", "elapsed", running.Sub(started).Seconds(),
+		"integrations", pyval.DictOf("total", n, "done", n, "failed", pyval.NewList()), "active", pyval.NewDict())
 }
 
 // Stop runs the shutdown stages; storage is flushed at final write.

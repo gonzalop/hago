@@ -52,6 +52,10 @@ type ServiceRegistry struct {
 
 	mu       sync.RWMutex
 	services map[string]map[string]*Service
+	// order keeps registration order of domains ("light") and services
+	// ("light.turn_on"), as HA's dicts do.
+	order map[string]uint64
+	seq   uint64
 }
 
 // NewServiceRegistry returns an empty registry firing on bus.
@@ -59,7 +63,7 @@ func NewServiceRegistry(bus *Bus, log *slog.Logger) *ServiceRegistry {
 	if log == nil {
 		log = slog.Default()
 	}
-	return &ServiceRegistry{bus: bus, log: log, services: map[string]map[string]*Service{}}
+	return &ServiceRegistry{bus: bus, log: log, services: map[string]map[string]*Service{}, order: map[string]uint64{}}
 }
 
 // Register adds or replaces a service and fires service_registered.
@@ -71,6 +75,12 @@ func (r *ServiceRegistry) Register(domain, service string, s *Service) {
 	r.mu.Lock()
 	if r.services[domain] == nil {
 		r.services[domain] = map[string]*Service{}
+		r.seq++
+		r.order[domain] = r.seq
+	}
+	if _, ok := r.services[domain][service]; !ok {
+		r.seq++
+		r.order[domain+"."+service] = r.seq
 	}
 	r.services[domain][service] = s
 	r.mu.Unlock()
@@ -87,8 +97,10 @@ func (r *ServiceRegistry) Remove(domain, service string) {
 		return
 	}
 	delete(r.services[domain], service)
+	delete(r.order, domain+"."+service)
 	if len(r.services[domain]) == 0 {
 		delete(r.services, domain)
+		delete(r.order, domain)
 	}
 	r.mu.Unlock()
 	_ = r.bus.Fire(EventServiceRemoved, pyval.DictOf("domain", domain, "service", service), OriginLocal, nil)
@@ -129,6 +141,34 @@ func (r *ServiceRegistry) Domains() map[string][]string {
 		sort.Strings(names)
 		out[d] = names
 	}
+	return out
+}
+
+// DomainServices is one domain's services in registration order.
+type DomainServices struct {
+	Domain   string
+	Names    []string
+	Services []*Service
+}
+
+// Ordered returns the services by domain, both in registration order
+// (async_services_internal).
+func (r *ServiceRegistry) Ordered() []DomainServices {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	out := make([]DomainServices, 0, len(r.services))
+	for d, svcs := range r.services {
+		ds := DomainServices{Domain: d}
+		for n := range svcs {
+			ds.Names = append(ds.Names, n)
+		}
+		sort.Slice(ds.Names, func(i, j int) bool { return r.order[d+"."+ds.Names[i]] < r.order[d+"."+ds.Names[j]] })
+		for _, n := range ds.Names {
+			ds.Services = append(ds.Services, svcs[n])
+		}
+		out = append(out, ds)
+	}
+	sort.Slice(out, func(i, j int) bool { return r.order[out[i].Domain] < r.order[out[j].Domain] })
 	return out
 }
 

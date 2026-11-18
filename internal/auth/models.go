@@ -265,6 +265,20 @@ func (rt *RefreshToken) LastUsedIP() *string {
 	return rt.lastUsedIP
 }
 
+// CreatedAtISO is created_at as orjson writes it (naive when stored so).
+func (rt *RefreshToken) CreatedAtISO() string { return isoformat(rt.CreatedAt, rt.createdNaive) }
+
+// LastUsedAtISO is last_used_at as orjson writes it, nil for None.
+func (rt *RefreshToken) LastUsedAtISO() *string {
+	rt.User.st.mu.RLock()
+	defer rt.User.st.mu.RUnlock()
+	if rt.lastUsedAt == nil {
+		return nil
+	}
+	s := isoformat(*rt.lastUsedAt, rt.lastUsedNaive)
+	return &s
+}
+
 // ExpireAt returns the expiry timestamp, nil when it does not expire.
 func (rt *RefreshToken) ExpireAt() *float64 {
 	rt.User.st.mu.RLock()

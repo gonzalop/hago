@@ -9,6 +9,7 @@
 #   tools/golden/run.sh core       # testdata/golden/core/config.json
 #   tools/golden/run.sh http       # testdata/golden/http/*.json
 #   tools/golden/run.sh auth       # testdata/golden/auth/{cases,transcript}.json
+#   tools/golden/run.sh ws         # testdata/golden/ws/transcript.json
 #   tools/golden/run.sh all
 #
 # Environment overrides:
@@ -237,6 +238,21 @@ run_auth() {
 	echo ">> wrote $out" >&2
 }
 
+run_ws() {
+	local out="$REPO/testdata/golden/ws"
+	common_env
+	mkdir -p "$out"
+	echo ">> recording ws_transcript" >&2
+	rm -rf "$TMP/ws-config"
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/ws_transcript.py" "$out/transcript.json" \
+		"$REPO/testdata/golden/storage/pinned" "$TMP/ws-config") >"$TMP/ws.log" 2>&1 || {
+		tail -n 30 "$TMP/ws.log" >&2
+		echo "ws_transcript failed; see $TMP/ws.log" >&2
+		exit 1
+	}
+	echo ">> wrote $out" >&2
+}
+
 case "${1:-}" in
 template) ensure_venv && run_template ;;
 storage) ensure_venv && run_storage ;;
@@ -246,9 +262,10 @@ platform) ensure_venv && run_platform "${2:-}" ;;
 core) ensure_venv && run_core ;;
 http) ensure_venv && run_http ;;
 auth) ensure_venv && run_auth ;;
-all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_http && run_auth ;;
+ws) ensure_venv && run_ws ;;
+all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_http && run_auth && run_ws ;;
 *)
-	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|http|auth|all}" >&2
+	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|http|auth|ws|all}" >&2
 	exit 2
 	;;
 esac
