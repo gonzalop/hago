@@ -5,6 +5,7 @@ import (
 	"math"
 	"math/big"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -30,11 +31,16 @@ type TZInfo struct {
 // UTC is datetime.timezone.utc.
 var UTC = &TZInfo{Kind: TZUTC, Loc: time.UTC}
 
-var zoneCache = map[string]*TZInfo{}
+var (
+	zoneMu    sync.Mutex
+	zoneCache = map[string]*TZInfo{}
+)
 
 // ZoneInfo returns zoneinfo.ZoneInfo(key); instances are cached per key so
 // that identity comparisons behave like Python's.
 func ZoneInfo(key string) (*TZInfo, error) {
+	zoneMu.Lock()
+	defer zoneMu.Unlock()
 	if z, ok := zoneCache[key]; ok {
 		return z, nil
 	}

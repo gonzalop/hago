@@ -15,6 +15,7 @@ import (
 	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
+	"github.com/gonzalop/hago/internal/template"
 )
 
 // URL is the endpoint path.
@@ -98,6 +99,9 @@ type API struct {
 	mu       sync.RWMutex
 	commands map[string]*Command
 	unknown  map[string]int
+
+	tplOnce sync.Once
+	tpl     *template.Env
 }
 
 // Setup registers the endpoint and the core commands (async_setup).

@@ -3,6 +3,7 @@ package template
 import (
 	"errors"
 	"fmt"
+	"log/slog"
 	"math/big"
 	"slices"
 	"strings"
@@ -99,9 +100,11 @@ func (e *Env) Compile(src string) (*Template, error) {
 // can report warnings and record what they accessed.
 type Renderer struct {
 	env *Env
-	// Warn receives messages for undefined values that were rendered,
-	// iterated or tested.
-	Warn func(msg string)
+	// Log receives the messages of undefined values: warnings when they
+	// are rendered, iterated or tested, errors when their attributes are
+	// read or they are called (LoggingUndefined's log_fn). Strict renders
+	// do not log.
+	Log func(level slog.Level, msg string)
 	// Data is free for host functions.
 	Data any
 	// Info, when set, collects what the render depended on.
@@ -111,7 +114,9 @@ type Renderer struct {
 	steps   int
 	strict  bool
 	limited bool
-	source  string
+	// deadline, when set, stops the render with TimeoutError.
+	deadline time.Time
+	source   string
 }
 
 // maxSteps bounds the work of a single render; HA instead times renders
@@ -194,13 +199,13 @@ func (t *Template) Render(vars map[string]any, setup func(*Renderer)) (string, e
 }
 
 func (r *Renderer) undefined(name string) *Undefined {
-	return &Undefined{Name: name, warnHook: r.Warn, strict: r.isStrict(), cls: r.env.UndefinedClass}
+	return &Undefined{Name: name, logHook: r.Log, strict: r.isStrict(), cls: r.env.UndefinedClass}
 }
 
 func (r *Renderer) isStrict() bool { return r.strict || r.env.Strict }
 
 func (r *Renderer) undefinedAttr(obj any, name string) *Undefined {
-	return &Undefined{Name: name, Obj: obj, hasObj: true, warnHook: r.Warn, strict: r.isStrict(), cls: r.env.UndefinedClass}
+	return &Undefined{Name: name, Obj: obj, hasObj: true, logHook: r.Log, strict: r.isStrict(), cls: r.env.UndefinedClass}
 }
 
 // Str converts v for output, reporting undefined values.
@@ -282,7 +287,7 @@ func (r *Renderer) execBody(body []Stmt, sc *scope, out *strings.Builder) error 
 
 func (r *Renderer) exec(s Stmt, sc *scope, out *strings.Builder) error {
 	r.steps++
-	if r.steps > maxSteps {
+	if r.steps > maxSteps || r.steps%4096 == 0 && !r.deadline.IsZero() && time.Now().After(r.deadline) {
 		return pyval.Errorf("TimeoutError", "template rendering took too long")
 	}
 	switch s := s.(type) {
@@ -585,7 +590,7 @@ func (m *macro) PyCall(args []any, kwargs []pyval.Kwarg) (any, error) {
 			sc.vars[p] = v
 			continue
 		}
-		sc.vars[p] = &Undefined{Hint: fmt.Sprintf("parameter %s was not provided", pyval.Repr(p)), Name: p, warnHook: r.Warn, strict: r.isStrict(), cls: r.env.UndefinedClass}
+		sc.vars[p] = &Undefined{Hint: fmt.Sprintf("parameter %s was not provided", pyval.Repr(p)), Name: p, logHook: r.Log, strict: r.isStrict(), cls: r.env.UndefinedClass}
 	}
 	if !usesName(m.body, "varargs") && len(varargs) > 0 {
 		return nil, pyval.TypeError("macro %s takes not more than %d argument(s)", pyval.Repr(m.name), len(m.params))
@@ -946,7 +951,7 @@ func (r *Renderer) eval(e Expr, sc *scope) (any, error) {
 			return r.eval(e.Then, sc)
 		}
 		if e.Else == nil {
-			return &Undefined{Hint: "the inline if-expression on " + fmt.Sprintf("line %d", e.Line()) + " evaluated to false and no else section was defined.", warnHook: r.Warn, strict: r.isStrict(), cls: r.env.UndefinedClass}, nil
+			return &Undefined{Hint: "the inline if-expression on " + fmt.Sprintf("line %d", e.Line()) + " evaluated to false and no else section was defined.", logHook: r.Log, strict: r.isStrict(), cls: r.env.UndefinedClass}, nil
 		}
 		return r.eval(e.Else, sc)
 	}
@@ -1035,7 +1040,7 @@ func (r *Renderer) Compare(op string, a, b any) (bool, error) {
 // GetAttr implements Jinja's sandboxed getattr: attribute first, then item.
 func (r *Renderer) GetAttr(x any, name string) (any, error) {
 	if u, ok := x.(*Undefined); ok {
-		return nil, u.fail()
+		return nil, u.failLogged()
 	}
 	if strings.HasPrefix(name, "_") || isMutatingMethod(x, name) {
 		return r.unsafeUndefined(x, name), nil
@@ -1082,7 +1087,7 @@ func (r *Renderer) GetItem(x, key any) (any, error) {
 	if s, ok := key.(string); ok {
 		return r.undefinedAttr(x, s), nil
 	}
-	return &Undefined{Hint: fmt.Sprintf("%s has no element %s", objectTypeRepr(x), pyval.Repr(key)), Obj: x, hasObj: true, warnHook: r.Warn, strict: r.isStrict(), cls: r.env.UndefinedClass}, nil
+	return &Undefined{Hint: fmt.Sprintf("%s has no element %s", objectTypeRepr(x), pyval.Repr(key)), Obj: x, hasObj: true, logHook: r.Log, strict: r.isStrict(), cls: r.env.UndefinedClass}, nil
 }
 
 func (r *Renderer) evalArgs(args []Expr, kwargs []Keyword, dynArgs, dynKwarg Expr, sc *scope) ([]any, []pyval.Kwarg, error) {
@@ -1146,7 +1151,7 @@ func (r *Renderer) evalCall(e *Call, sc *scope) (any, error) {
 func (r *Renderer) Call(fn any, args []any, kwargs []pyval.Kwarg) (any, error) {
 	switch f := fn.(type) {
 	case *Undefined:
-		return nil, f.fail()
+		return nil, f.failLogged()
 	case pyval.Callable:
 		return f.PyCall(args, kwargs)
 	}
@@ -1257,12 +1262,12 @@ func isMutatingMethod(x any, name string) bool {
 // raises SecurityError when used.
 func (r *Renderer) unsafeUndefined(x any, name string) *Undefined {
 	return &Undefined{
-		Hint:     fmt.Sprintf("access to attribute %s of %s object is unsafe.", pyval.Repr(name), pyval.Repr(pyval.TypeName(x))),
-		Name:     name,
-		Obj:      x,
-		hasObj:   true,
-		errKind:  "SecurityError",
-		warnHook: r.Warn,
-		strict:   r.env.Strict,
+		Hint:    fmt.Sprintf("access to attribute %s of %s object is unsafe.", pyval.Repr(name), pyval.Repr(pyval.TypeName(x))),
+		Name:    name,
+		Obj:     x,
+		hasObj:  true,
+		errKind: "SecurityError",
+		logHook: r.Log,
+		strict:  r.env.Strict,
 	}
 }

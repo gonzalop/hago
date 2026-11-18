@@ -2,6 +2,7 @@ package template
 
 import (
 	"fmt"
+	"log/slog"
 	"math/big"
 	"strings"
 
@@ -9,20 +10,20 @@ import (
 )
 
 // Undefined is Jinja's undefined value. Rendering, iterating or testing its
-// truth succeeds (and is reported through the environment's warning hook);
-// any other use raises UndefinedError.
+// truth succeeds (and is logged as a warning through the renderer's Log
+// hook); any other use raises UndefinedError.
 type Undefined struct {
 	// Hint is the message used when the undefined value is misused.
 	Hint string
 	// Name is the missing variable or attribute name.
 	Name string
 	// Obj is the object the attribute was looked up on, if any.
-	Obj      any
-	hasObj   bool
-	errKind  string // exception raised on misuse; UndefinedError when empty
-	cls      string // Python class name: Undefined, LoggingUndefined, StrictUndefined
-	warnHook func(string)
-	strict   bool
+	Obj     any
+	hasObj  bool
+	errKind string // exception raised on misuse; UndefinedError when empty
+	cls     string // Python class name: Undefined, LoggingUndefined, StrictUndefined
+	logHook func(slog.Level, string)
+	strict  bool
 }
 
 // Message returns the UndefinedError message Jinja produces.
@@ -44,12 +45,22 @@ func (u *Undefined) fail() error {
 	return pyval.Errorf(kind, "%s", u.Message())
 }
 
+// failLogged is fail through LoggingUndefined._fail_with_undefined_error,
+// which logs an error first. Jinja reaches it from attribute lookups and
+// calls; operators use the base class method and do not log.
+func (u *Undefined) failLogged() error {
+	if !u.strict && u.logHook != nil {
+		u.logHook(slog.LevelError, u.Message())
+	}
+	return u.fail()
+}
+
 func (u *Undefined) warn() error {
 	if u.strict {
 		return u.fail()
 	}
-	if u.warnHook != nil {
-		u.warnHook(u.Message())
+	if u.logHook != nil {
+		u.logHook(slog.LevelWarn, u.Message())
 	}
 	return nil
 }

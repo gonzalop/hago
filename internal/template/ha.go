@@ -2,7 +2,9 @@ package template
 
 import (
 	"errors"
+	"log/slog"
 	"strings"
+	"time"
 
 	"github.com/gonzalop/hago/internal/pyval"
 )
@@ -51,6 +53,10 @@ type RenderOptions struct {
 	ParseResult bool
 	Limited     bool
 	Strict      bool
+	// Log receives undefined-value warnings and errors (log_fn).
+	Log func(level slog.Level, msg string)
+	// Timeout stops the render with TimeoutError after this long.
+	Timeout time.Duration
 	// Setup configures the Renderer before rendering (warnings, tracking).
 	Setup func(*Renderer)
 }
@@ -75,6 +81,10 @@ func (e *Env) RenderHA(src string, vars map[string]any, o RenderOptions) (result
 			r.strict = true
 		}
 		r.limited = o.Limited
+		r.Log = o.Log
+		if o.Timeout > 0 {
+			r.deadline = time.Now().Add(o.Timeout)
+		}
 		if o.Setup != nil {
 			o.Setup(r)
 		}
@@ -177,4 +187,17 @@ func (e *Env) RenderToInfo(src string, vars map[string]any, o RenderOptions) (in
 	info.Result, rendered, info.Err = e.RenderHA(src, vars, o)
 	info.freeze()
 	return info, rendered
+}
+
+// WillTimeout is Template.async_render_will_timeout: it reports whether
+// rendering src takes longer than timeout. Other render errors count as
+// not timing out.
+func (e *Env) WillTimeout(src string, vars map[string]any, o RenderOptions, timeout time.Duration) bool {
+	if !IsTemplateString(src) {
+		return false
+	}
+	o.Timeout = timeout
+	_, _, err := e.RenderHA(src, vars, o)
+	te, ok := errors.AsType[*Error](err)
+	return ok && te.Class == "TimeoutError"
 }

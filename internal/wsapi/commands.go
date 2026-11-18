@@ -59,6 +59,7 @@ func (a *API) registerCore() {
 			schema.F(schema.Required("target"), entity.TargetFields),
 			schema.F(schema.Default("expand_group", false), schema.Bool),
 			schema.F(schema.Default("primary_entities_only", true), schema.Bool)}, Handler: a.handleExtractFromTarget},
+		{Type: "render_template", Async: true, Fields: renderTemplateCommand, Handler: a.handleRenderTemplate},
 		{Type: "slugify", Fields: []schema.Field{schema.F(schema.Required("text"), str)}, Handler: handleSlugify},
 		{Type: "manifest/list", Async: true, Fields: []schema.Field{
 			schema.F(schema.Optional("integrations"), schema.ListOf(str))}, Handler: a.handleManifestList},

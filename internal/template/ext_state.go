@@ -33,7 +33,7 @@ func entityIDArg(v any) (string, error) {
 		return s, nil
 	}
 	if u, ok := v.(*Undefined); ok {
-		return "", u.fail()
+		return "", u.failLogged() // entity_id.lower()
 	}
 	return "", pyval.Errorf("AttributeError", "'%s' object has no attribute 'lower'", pyval.TypeName(v))
 }

@@ -181,7 +181,7 @@ func registerBuiltinFilters(e *Env) {
 			return nil, err
 		}
 		if !found {
-			return &Undefined{Hint: "No first item, sequence was empty.", warnHook: r.Warn, strict: r.isStrict(), cls: r.env.UndefinedClass}, nil
+			return &Undefined{Hint: "No first item, sequence was empty.", logHook: r.Log, strict: r.isStrict(), cls: r.env.UndefinedClass}, nil
 		}
 		return first, nil
 	}
@@ -191,7 +191,7 @@ func registerBuiltinFilters(e *Env) {
 			return nil, err
 		}
 		if len(items) == 0 {
-			return &Undefined{Hint: "No last item, sequence was empty.", warnHook: r.Warn, strict: r.isStrict(), cls: r.env.UndefinedClass}, nil
+			return &Undefined{Hint: "No last item, sequence was empty.", logHook: r.Log, strict: r.isStrict(), cls: r.env.UndefinedClass}, nil
 		}
 		return items[len(items)-1], nil
 	}
@@ -207,7 +207,7 @@ func registerBuiltinFilters(e *Env) {
 			return nil, err
 		}
 		if len(items) == 0 {
-			return &Undefined{Hint: "No random item, sequence was empty.", warnHook: r.Warn, strict: r.isStrict(), cls: r.env.UndefinedClass}, nil
+			return &Undefined{Hint: "No random item, sequence was empty.", logHook: r.Log, strict: r.isStrict(), cls: r.env.UndefinedClass}, nil
 		}
 		return items[rand.IntN(len(items))], nil
 	}
@@ -1018,7 +1018,7 @@ func (r *Renderer) minMax(name string, v any, args []any, kwargs []pyval.Kwarg) 
 		return nil, err
 	}
 	if len(items) == 0 {
-		return &Undefined{Hint: "No aggregated item, sequence was empty.", warnHook: r.Warn, strict: r.isStrict(), cls: r.env.UndefinedClass}, nil
+		return &Undefined{Hint: "No aggregated item, sequence was empty.", logHook: r.Log, strict: r.isStrict(), cls: r.env.UndefinedClass}, nil
 	}
 	best, bestKey := items[0], any(nil)
 	for i, item := range items {
