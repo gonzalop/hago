@@ -1,6 +1,8 @@
 package schema
 
 import (
+	"errors"
+	"fmt"
 	"net/url"
 	"strconv"
 	"strings"
@@ -149,3 +151,97 @@ func Datetime(v any) (any, error) {
 	}
 	return nil, Errorf("Invalid datetime specified: " + pyval.Str(v))
 }
+
+const timePeriodError = "offset %s should be format 'HH:MM', 'HH:MM:SS' or 'HH:MM:SS.F'"
+
+// timedelta is cv._timedelta: timedelta(**kw), Invalid when out of range.
+func timedelta(kw ...pyval.Kwarg) (any, error) {
+	d, err := pyval.TimeDeltaNew(nil, kw)
+	var pe *pyval.Error
+	if errors.As(err, &pe) && pe.Kind == "OverflowError" {
+		return nil, Errorf("Time period is out of range")
+	}
+	if err != nil {
+		return nil, Errorf("not a valid value: " + strings.TrimPrefix(err.Error(), "ValueError: "))
+	}
+	return d, nil
+}
+
+// TimePeriodStr is cv.time_period_str: "[+-]HH:MM[:SS[.F]]".
+func TimePeriodStr(v any) (any, error) {
+	switch v.(type) {
+	case bool, int64:
+		return nil, Errorf("Make sure you wrap time values in quotes")
+	case string:
+	default:
+		return nil, Errorf(fmt.Sprintf(timePeriodError, pyval.Str(v)))
+	}
+	s, neg := v.(string), false
+	if rest, ok := strings.CutPrefix(s, "-"); ok {
+		s, neg = rest, true
+	} else {
+		s = strings.TrimPrefix(s, "+")
+	}
+	bad := Errorf(fmt.Sprintf(timePeriodError, s))
+	parts := strings.Split(s, ":")
+	if len(parts) != 2 && len(parts) != 3 {
+		return nil, bad
+	}
+	h, ok1 := parseInt(parts[0])
+	m, ok2 := parseInt(parts[1])
+	var sec any = int64(0)
+	if len(parts) == 3 {
+		f, err := pyval.ParseFloat(parts[2])
+		if err != nil {
+			return nil, bad
+		}
+		sec = f
+	}
+	if !ok1 || !ok2 {
+		return nil, bad
+	}
+	d, err := timedelta(pyval.Kwarg{Name: "hours", Value: h}, pyval.Kwarg{Name: "minutes", Value: m}, pyval.Kwarg{Name: "seconds", Value: sec})
+	if err != nil || !neg {
+		return d, err
+	}
+	x := d.(pyval.TimeDelta)
+	return pyval.NewTimeDelta(-x.Days, -x.Seconds, -x.Microseconds), nil
+}
+
+// TimePeriodSeconds is cv.time_period_seconds: a number of seconds.
+func TimePeriodSeconds(v any) (any, error) {
+	f, err := CoerceFloat(v)
+	if err != nil {
+		return nil, Errorf("Expected seconds, got " + pyval.Str(v))
+	}
+	return timedelta(pyval.Kwarg{Name: "seconds", Value: f})
+}
+
+var timePeriodKeys = []string{"days", "hours", "minutes", "seconds", "milliseconds"}
+
+// TimePeriodDict is cv.time_period_dict: {"hours": 1, "minutes": 30}.
+var TimePeriodDict = All(Mapping, func() Validator {
+	fs := make([]Field, len(timePeriodKeys))
+	for i, k := range timePeriodKeys {
+		fs[i] = F(Optional(k), CoerceFloat)
+	}
+	return NewDict(PreventExtra, fs...).Validate
+}(), AtLeastOneKey(timePeriodKeys...), func(v any) (any, error) {
+	d := v.(*pyval.Dict)
+	kw := make([]pyval.Kwarg, d.Len())
+	for i := range d.Len() {
+		k, x := d.At(i)
+		kw[i] = pyval.Kwarg{Name: k.(string), Value: x}
+	}
+	return timedelta(kw...)
+})
+
+func timeDelta(v any) (any, error) {
+	if _, ok := v.(pyval.TimeDelta); ok {
+		return v, nil
+	}
+	return nil, Errorf("expected timedelta")
+}
+
+// TimePeriod is cv.time_period: a string, seconds, a timedelta or a dict.
+var TimePeriod = Any(TimePeriodStr, TimePeriodSeconds, timeDelta, TimePeriodDict)

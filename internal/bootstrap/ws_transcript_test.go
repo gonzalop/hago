@@ -38,6 +38,7 @@ var (
 	reFloatTime  = regexp.MustCompile(`"(lc|lu|created_at|modified_at)":\d+(?:\.\d+)?`)
 	reAuthSig    = regexp.MustCompile(`authSig=[A-Za-z0-9_.-]+`)
 	reComponents = regexp.MustCompile(`"components":\[[^\]]*\]`)
+	reRemaining  = regexp.MustCompile(`"remaining":"-?\d+:\d\d:\d\d"`)
 )
 
 type normalizer struct {
@@ -79,6 +80,7 @@ func (n *normalizer) norm(s string) string {
 		return fmt.Sprintf("{hex%d}", num(n.hexes, m))
 	})
 	s = reISOTime.ReplaceAllString(s, "{time}")
+	s = reRemaining.ReplaceAllString(s, `"remaining":"{remaining}"`)
 	return reFloatTime.ReplaceAllString(s, `"$1":{ts}`)
 }
 

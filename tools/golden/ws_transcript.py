@@ -45,6 +45,8 @@ input_select:
 input_datetime:
 counter:
 tag:
+timer:
+schedule:
 """
 
 STORAGE_KEYS = ["auth", "auth_provider.homeassistant", "core.config", "http.auth", "onboarding"]
@@ -422,7 +424,7 @@ def helpers() -> list[dict[str, Any]]:
     return [
         {"send": json.dumps({"id": ents, "type": "subscribe_entities",
                              "include": {"domains": ["input_boolean", "input_button", "input_number", "input_text",
-                                                         "input_select", "input_datetime", "counter", "tag"]}})},
+                                                         "input_select", "input_datetime", "counter", "tag", "timer"]}})},
         cmd("input_boolean/create", name="Guest", icon="mdi:account"),
         cmd("input_boolean/create", name=""),
         cmd("input_boolean/create", name="Guest", initial=True),
@@ -548,6 +550,73 @@ def helpers() -> list[dict[str, Any]]:
         cmd("config/entity_registry/get", entity_id="tag.front_door"),
         cmd("tag/delete", tag_id="xyz"),
         cmd("tag/list"),
+        *[{"send": json.dumps({"id": nid(), "type": "subscribe_events", "event_type": "timer." + ev})}
+          for ev in ("started", "restarted", "paused", "cancelled", "finished", "changed")],
+        cmd("timer/create", name="Tea", duration="00:03:00"),
+        cmd("timer/create", name="Egg", duration=90, restore=True, icon="mdi:egg"),
+        cmd("timer/create", name="Long", duration={"hours": 1, "minutes": 30}),
+        cmd("timer/create", name="Back", duration=-5),
+        cmd("timer/create", name="Bad", duration="abc"),
+        cmd("timer/create", name="Bad", duration={"weeks": 1}),
+        cmd("timer/create", name="Bad", duration="99999999999:00"),
+        cmd("timer/create", name="Bad", nope=1),
+        cmd("timer/create", duration=5),
+        cmd("timer/list"),
+        svc("timer", "start", "timer.tea"),
+        svc("timer", "start", "timer.tea"),
+        svc("timer", "pause", "timer.tea"),
+        svc("timer", "pause", "timer.tea"),
+        svc("timer", "start", "timer.tea"),
+        svc("timer", "change", "timer.tea", duration=-30),
+        svc("timer", "change", "timer.tea", duration=600),
+        svc("timer", "change", "timer.tea", duration="-1:00:00"),
+        svc("timer", "cancel", "timer.tea"),
+        svc("timer", "cancel", "timer.tea"),
+        svc("timer", "change", "timer.tea", duration=10),
+        svc("timer", "finish", "timer.tea"),
+        svc("timer", "start", "timer.egg", duration="0:00:05.5"),
+        svc("timer", "finish", "timer.egg"),
+        svc("timer", "start", "timer.egg", duration="x"),
+        svc("timer", "start", "timer.long", duration={"minutes": 2}),
+        cmd("timer/update", timer_id="long", name="Long", duration="2:00:00", restore=True),
+        cmd("timer/update", timer_id="tea", name="Tea", duration=300),
+        svc("timer", "pause", "timer.long"),
+        cmd("timer/list"),
+        cmd("call_service", domain="timer", service="reload"),
+        cmd("timer/delete", timer_id="long"),
+        # Only these two: the others' states depend on the time of the run.
+        {"send": json.dumps({"id": nid(), "type": "subscribe_entities",
+                             "entity_ids": ["schedule.always", "schedule.never"]})},
+        cmd("schedule/create", name="Always", icon="mdi:calendar", **{d: [{'from': '00:00', 'to': '24:00', 'data': {'mode': 'eco', 'level': 2}}] for d in
+            ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")}),
+        cmd("schedule/create", name="Never"),
+        cmd("schedule/create", name="Week", friday=None, tuesday={"from": "7:00", "to": "8:30:15"},
+            monday=[{"from": "10:00", "to": "24:00"}, {"from": "07:00", "to": "10:00", "data": {"on": True, "x": 1.5}}]),
+        cmd("schedule/create", name="Bad", monday=[{"from": "07:00", "to": "09:00"}, {"from": "08:00", "to": "10:00"}]),
+        cmd("schedule/create", name="Bad", monday=[{"from": "09:00", "to": "08:00"}]),
+        cmd("schedule/create", name="Bad", monday=[{"from": "07:00", "to": "00:00"}]),
+        cmd("schedule/create", name="Bad", monday=[{"from": "07:00", "to": "ab:00"}]),
+        cmd("schedule/create", name="Bad", monday=[{"from": "ab:00", "to": "08:00"}]),
+        cmd("schedule/create", name="Bad", monday=[{"from": "07:00", "to": "25:00"}]),
+        cmd("schedule/create", name="Bad", monday=[{"from": "07:00", "to": 9}]),
+        cmd("schedule/create", name="Bad", monday=[{"from": "07:00", "to": "09:00", "data": 5}]),
+        cmd("schedule/create", name="Bad", monday=[{"from": "07:00", "to": "09:00", "data": {"a": [1]}}]),
+        cmd("schedule/create", name="Bad", monday=[{"from": "07:00", "to": "09:00", "x": 1}]),
+        cmd("schedule/create", name="Bad", monday=[{"from": "07:00"}]),
+        cmd("schedule/create", name="Bad", monday=5),
+        cmd("schedule/create", name=""),
+        cmd("schedule/create", name=5),
+        cmd("schedule/list"),
+        cmd("call_service", domain="schedule", service="get_schedule", target={"entity_id": ["schedule.week", "schedule.never"]},
+            return_response=True),
+        cmd("call_service", domain="schedule", service="get_schedule", target={"entity_id": "schedule.week"}),
+        cmd("config/entity_registry/get", entity_id="schedule.always"),
+        cmd("schedule/update", schedule_id="never", name="Never", icon="mdi:cancel", sunday=[]),
+        cmd("schedule/update", schedule_id="always", name="Always", **{d: [{"from": "00:00", "to": "24:00"}] for d in
+            ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")}),
+        cmd("schedule/list"),
+        cmd("call_service", domain="schedule", service="reload"),
+        cmd("schedule/delete", schedule_id="week"),
         cmd("call_service", domain="counter", service="reload"),
         cmd("call_service", domain="input_text", service="reload"),
         cmd("call_service", domain="input_select", service="reload"),
@@ -680,6 +749,8 @@ ISOTIME = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:[+-]\d\d:\d\d)
 FLOATTIME = re.compile(r'"(lc|lu|created_at|modified_at)":\d+(?:\.\d+)?')
 AUTHSIG = re.compile(r"authSig=[A-Za-z0-9_.-]+")
 COMPONENTS = re.compile(r'"components":\[[^\]]*\]')
+# A paused timer's remaining time depends on when the second turns.
+REMAINING = re.compile(r'"remaining":"-?\d+:\d\d:\d\d"')
 
 
 class Normalizer:
@@ -701,6 +772,7 @@ class Normalizer:
         s = ULID.sub(lambda m: '"{ulid%s}"' % self._num(self.ulids, m.group(0)), s)
         s = HEX32.sub(lambda m: m.group(0) if m.group(0) in self.known else "{hex%s}" % self._num(self.hexes, m.group(0)), s)
         s = ISOTIME.sub("{time}", s)
+        s = REMAINING.sub('"remaining":"{remaining}"', s)
         return FLOATTIME.sub(r'"\1":{ts}', s)
 
     @staticmethod

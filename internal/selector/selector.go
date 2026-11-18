@@ -170,6 +170,21 @@ func init() {
 		"constant": configSchema(
 			f(opt("label"), schema.Str), f(opt("translation_key"), schema.String),
 			f(schema.Required("value"), schema.Any(schema.Str, schema.Int, schema.Bool))),
+		"duration": schema.All(configSchema(
+			f(opt("enable_day"), schema.Boolean),
+			f(def("enable_second", true), schema.Boolean),
+			f(opt("enable_millisecond"), schema.Boolean),
+			f(opt("allow_negative"), schema.Boolean),
+			f(opt("mode"), enum("DurationSelectorMode", "positive", "signed", "offset"))),
+			func(v any) (any, error) { // _validate_duration_selector_mode
+				d := v.(*pyval.Dict)
+				neg, ok1 := d.GetStr("allow_negative")
+				mode, ok2 := d.GetStr("mode")
+				if ok1 && ok2 && (mode == "positive") == (neg == true) {
+					return nil, schema.Errorf("allow_negative conflicts with mode " + pyval.Str(mode))
+				}
+				return d, nil
+			}),
 		"entity": func(v any) (any, error) {
 			out, err := entity(v)
 			if err != nil {
