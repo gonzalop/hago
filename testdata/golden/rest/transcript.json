@@ -561,6 +561,227 @@
     "Content-Type": "application/json",
     "body": "[]"
    }
+  },
+  {
+   "step": {
+    "name": "wh_unknown",
+    "method": "POST",
+    "path": "/api/webhook/nope",
+    "bearer": null,
+    "body": "hello"
+   },
+   "response": {
+    "status": 200,
+    "body": ""
+   }
+  },
+  {
+   "step": {
+    "name": "wh_echo_post",
+    "method": "POST",
+    "path": "/api/webhook/golden_echo?x=1&y",
+    "bearer": null,
+    "body": "hi"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "text/plain; charset=utf-8",
+    "body": "POST|x=1&y|hi|"
+   }
+  },
+  {
+   "step": {
+    "name": "wh_echo_get",
+    "method": "GET",
+    "path": "/api/webhook/golden_echo",
+    "bearer": null
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "text/plain; charset=utf-8",
+    "body": "GET|||"
+   }
+  },
+  {
+   "step": {
+    "name": "wh_echo_put",
+    "method": "PUT",
+    "path": "/api/webhook/golden_echo",
+    "bearer": null,
+    "body": "p"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "text/plain; charset=utf-8",
+    "body": "PUT||p|"
+   }
+  },
+  {
+   "step": {
+    "name": "wh_echo_delete",
+    "method": "DELETE",
+    "path": "/api/webhook/golden_echo",
+    "bearer": null
+   },
+   "response": {
+    "status": 405,
+    "Content-Type": "text/plain; charset=utf-8",
+    "body": "405: Method Not Allowed"
+   }
+  },
+  {
+   "step": {
+    "name": "wh_local_get",
+    "method": "GET",
+    "path": "/api/webhook/golden_local",
+    "bearer": null
+   },
+   "response": {
+    "status": 405,
+    "body": ""
+   }
+  },
+  {
+   "step": {
+    "name": "wh_local_head",
+    "method": "HEAD",
+    "path": "/api/webhook/golden_local",
+    "bearer": null
+   },
+   "response": {
+    "status": 200,
+    "body": ""
+   }
+  },
+  {
+   "step": {
+    "name": "wh_local",
+    "method": "POST",
+    "path": "/api/webhook/golden_local",
+    "bearer": null,
+    "body": ""
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "text/plain; charset=utf-8",
+    "body": "local"
+   }
+  },
+  {
+   "step": {
+    "name": "wh_fail",
+    "method": "POST",
+    "path": "/api/webhook/golden_fail",
+    "bearer": null,
+    "body": ""
+   },
+   "response": {
+    "status": 200,
+    "body": ""
+   }
+  },
+  {
+   "step": {
+    "name": "wh_none",
+    "method": "POST",
+    "path": "/api/webhook/golden_none",
+    "bearer": null,
+    "body": ""
+   },
+   "response": {
+    "status": 200,
+    "body": ""
+   }
+  },
+  {
+   "step": {
+    "name": "wh_ws",
+    "bearer": "token",
+    "ws": [
+     {
+      "type": "webhook/list"
+     },
+     {
+      "type": "webhook/handle",
+      "webhook_id": "golden_echo",
+      "method": "POST",
+      "body": "b",
+      "headers": {
+       "X-Golden": "g"
+      },
+      "query": "q=1"
+     },
+     {
+      "type": "webhook/handle",
+      "webhook_id": "golden_echo",
+      "method": "GET"
+     },
+     {
+      "type": "webhook/handle",
+      "webhook_id": "golden_local",
+      "method": "GET"
+     },
+     {
+      "type": "webhook/handle",
+      "webhook_id": "golden_local",
+      "method": "POST"
+     },
+     {
+      "type": "webhook/handle",
+      "webhook_id": "nope",
+      "method": "POST"
+     },
+     {
+      "type": "webhook/handle",
+      "webhook_id": "golden_fail",
+      "method": "POST"
+     },
+     {
+      "type": "webhook/handle",
+      "webhook_id": "golden_none",
+      "method": "PUT"
+     },
+     {
+      "type": "webhook/handle",
+      "webhook_id": "golden_echo",
+      "method": "DELETE"
+     },
+     {
+      "type": "webhook/handle",
+      "webhook_id": "golden_echo",
+      "method": "POST",
+      "headers": {
+       "a": 1
+      }
+     }
+    ]
+   },
+   "frames": [
+    "{\"id\":1,\"type\":\"result\",\"success\":true,\"result\":[{\"webhook_id\":\"golden_echo\",\"domain\":\"golden\",\"name\":\"Golden echo\",\"local_only\":false,\"allowed_methods\":[\"GET\",\"POST\",\"PUT\"]},{\"webhook_id\":\"golden_local\",\"domain\":\"golden\",\"name\":\"Golden local\",\"local_only\":true,\"allowed_methods\":[\"POST\",\"PUT\"]},{\"webhook_id\":\"golden_fail\",\"domain\":\"golden\",\"name\":\"Golden fail\",\"local_only\":false,\"allowed_methods\":[\"POST\",\"PUT\"]},{\"webhook_id\":\"golden_none\",\"domain\":\"golden\",\"name\":\"Golden none\",\"local_only\":false,\"allowed_methods\":[\"POST\",\"PUT\"]}]}",
+    "{\"id\":2,\"type\":\"result\",\"success\":true,\"result\":{\"body\":\"POST|q=1|b|g\",\"status\":200,\"headers\":{\"Content-Type\":\"text/plain\"}}}",
+    "{\"id\":3,\"type\":\"result\",\"success\":true,\"result\":{\"body\":\"GET|||\",\"status\":200,\"headers\":{\"Content-Type\":\"text/plain\"}}}",
+    "{\"id\":4,\"type\":\"result\",\"success\":true,\"result\":{\"body\":null,\"status\":405,\"headers\":{\"Content-Type\":\"application/octet-stream\"}}}",
+    "{\"id\":5,\"type\":\"result\",\"success\":true,\"result\":{\"body\":\"local\",\"status\":200,\"headers\":{\"Content-Type\":\"text/plain\"}}}",
+    "{\"id\":6,\"type\":\"result\",\"success\":true,\"result\":{\"body\":null,\"status\":200,\"headers\":{\"Content-Type\":\"application/octet-stream\"}}}",
+    "{\"id\":7,\"type\":\"result\",\"success\":true,\"result\":{\"body\":null,\"status\":200,\"headers\":{\"Content-Type\":\"application/octet-stream\"}}}",
+    "{\"id\":8,\"type\":\"result\",\"success\":true,\"result\":{\"body\":null,\"status\":200,\"headers\":{\"Content-Type\":\"application/octet-stream\"}}}",
+    "{\"id\":9,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"value must be one of ['GET', 'HEAD', 'POST', 'PUT'] at 'method'. Got 'DELETE'\"}}",
+    "{\"id\":10,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected str at 'headers.a'. Got 1\"}}"
+   ]
+  },
+  {
+   "step": {
+    "name": "wh_ws_kid",
+    "bearer": "kid",
+    "ws": [
+     {
+      "type": "webhook/list"
+     }
+    ]
+   },
+   "frames": [
+    "{\"id\":1,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"unauthorized\",\"message\":\"Unauthorized\"}}"
+   ]
   }
  ]
 }

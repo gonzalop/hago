@@ -54,26 +54,7 @@ func TestGoldenOnboardingTranscript(t *testing.T) {
 	for _, g := range golden.Steps {
 		st := g.Step
 		if st.WS != nil {
-			ctx := context.Background()
-			ws, _, err := websocket.Dial(ctx, "ws"+strings.TrimPrefix(base, "http")+"/api/websocket", nil)
-			if err != nil {
-				t.Fatal(err)
-			}
-			ws.SetReadLimit(-1)
-			recvFrame(ws, 5*time.Second)
-			auth, _ := json.Marshal(map[string]any{"type": "auth", "access_token": n.env[st.Bearer]})
-			_ = ws.Write(ctx, websocket.MessageText, auth)
-			recvFrame(ws, 5*time.Second)
-			for i, cmd := range st.WS {
-				cmd["id"] = i + 1
-				m, _ := json.Marshal(cmd)
-				_ = ws.Write(ctx, websocket.MessageText, m)
-				f, _, _ := recvFrame(ws, 5*time.Second)
-				if got := n.norm(f); got != g.Frames[i] {
-					t.Errorf("%s %s:\n got  %s\n want %s", st.Name, m, got, g.Frames[i])
-				}
-			}
-			ws.CloseNow()
+			replayWS(t, base, n, st.Name, st.Bearer, st.WS, g.Frames)
 			continue
 		}
 		var body *string
@@ -85,6 +66,32 @@ func TestGoldenOnboardingTranscript(t *testing.T) {
 		}
 		replayHTTP(t, client, base, n, httpStep{Name: st.Name, Method: st.Method, Path: st.Path, Body: body,
 			Form: st.Form != nil, Bearer: st.Bearer, NoBody: st.NoBody, Capture: st.Capture}, g.Response)
+	}
+}
+
+// replayWS sends cmds over a websocket authenticated as bearer and
+// compares the normalized replies with want.
+func replayWS(t *testing.T, base string, n *normalizer, name, bearer string, cmds []map[string]any, want []string) {
+	t.Helper()
+	ctx := context.Background()
+	ws, _, err := websocket.Dial(ctx, "ws"+strings.TrimPrefix(base, "http")+"/api/websocket", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ws.CloseNow()
+	ws.SetReadLimit(-1)
+	recvFrame(ws, 5*time.Second)
+	auth, _ := json.Marshal(map[string]any{"type": "auth", "access_token": n.env[bearer]})
+	_ = ws.Write(ctx, websocket.MessageText, auth)
+	recvFrame(ws, 5*time.Second)
+	for i, cmd := range cmds {
+		cmd["id"] = i + 1
+		m, _ := json.Marshal(cmd)
+		_ = ws.Write(ctx, websocket.MessageText, m)
+		f, _, _ := recvFrame(ws, 5*time.Second)
+		if got := n.norm(f); got != want[i] {
+			t.Errorf("%s %s:\n got  %s\n want %s", name, m, got, want[i])
+		}
 	}
 }
 

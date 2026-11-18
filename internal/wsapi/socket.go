@@ -255,9 +255,10 @@ func (s *socket) authenticate(r *http.Request, msg any) (*Conn, error) {
 				a.http.ProcessWrongLogin(r)
 				return nil, disconnect("")
 			}
-			remote := httpapi.Info(r).Remote.String()
+			ra := httpapi.Info(r).Remote
+			remote := ra.String()
 			a.auth.LogAccessTokenUsage(rt, &remote)
-			c := &Conn{API: a, Hass: a.hass, User: rt.User, RefreshTokenID: rt.ID, Log: s.log,
+			c := &Conn{API: a, Hass: a.hass, User: rt.User, RefreshTokenID: rt.ID, Log: s.log, Remote: ra,
 				sock: s, subs: map[any]func(){}, features: pyval.NewDict()}
 			c.subs["auth"] = a.auth.RegisterRevokeCallback(rt.ID, c.authRevoked)
 			b, _ := pyval.Orjson(pyval.DictOf("type", "auth_ok", "ha_version", compat.HAVersion))

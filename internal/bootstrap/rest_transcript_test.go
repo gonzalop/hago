@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"context"
 	"encoding/json"
+	"errors"
 	"io"
 	"net/http"
 	"os"
@@ -14,6 +15,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/compat"
+	"github.com/gonzalop/hago/internal/components/webhook"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 )
@@ -28,14 +30,16 @@ func TestGoldenRESTTranscript(t *testing.T) {
 		ClientID string `json:"client_id"`
 		Steps    []struct {
 			Step struct {
-				Name   string  `json:"name"`
-				Method string  `json:"method"`
-				Path   string  `json:"path"`
-				Body   *string `json:"body"`
-				Bearer *string `json:"bearer"`
-				NoBody bool    `json:"nobody"`
+				Name   string           `json:"name"`
+				Method string           `json:"method"`
+				Path   string           `json:"path"`
+				Body   *string          `json:"body"`
+				Bearer *string          `json:"bearer"`
+				NoBody bool             `json:"nobody"`
+				WS     []map[string]any `json:"ws"`
 			} `json:"step"`
 			Response map[string]any `json:"response"`
+			Frames   []string       `json:"frames"`
 		} `json:"steps"`
 	}
 	if err := json.Unmarshal(b, &golden); err != nil {
@@ -82,12 +86,17 @@ func TestGoldenRESTTranscript(t *testing.T) {
 	}
 	n.set("token", wsLogin(t, base, golden.ClientID, "owner", "hago-golden-password"))
 	n.set("kid", wsLogin(t, base, golden.ClientID, "kid", "kid-golden-password"))
+	addGoldenWebhooks(t, dir.in.Webhooks)
 	client := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
 	for _, g := range golden.Steps {
 		st := g.Step
 		bearer := ""
 		if st.Bearer != nil {
 			bearer = *st.Bearer
+		}
+		if st.WS != nil {
+			replayWS(t, base, n, st.Name, bearer, st.WS, g.Frames)
+			continue
 		}
 		replayHTTP(t, client, base, n, httpStep{Name: st.Name, Method: st.Method, Path: st.Path, Body: st.Body,
 			Bearer: bearer, NoBody: st.NoBody}, g.Response)
@@ -150,5 +159,39 @@ func TestGoldenRESTTranscript(t *testing.T) {
 	_ = dir.in.Hass.Bus.Fire("golden_stream", pyval.DictOf("a", int64(1)), "LOCAL", nil)
 	if l := line(); !strings.HasPrefix(l, `data: {"event_type":"golden_stream","data":{"a":1}`) {
 		t.Fatalf("stream event: %q", l)
+	}
+}
+
+// addGoldenWebhooks registers rest_transcript.py's add_webhooks.
+func addGoldenWebhooks(t *testing.T, wh *webhook.Webhooks) {
+	t.Helper()
+	text := func(w http.ResponseWriter, s string) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		_, _ = io.WriteString(w, s)
+	}
+	for _, h := range []struct {
+		id, name  string
+		localOnly bool
+		methods   []string
+		handler   webhook.Handler
+	}{
+		{"golden_echo", "Golden echo", false, []string{"PUT", "GET", "POST"}, func(w http.ResponseWriter, r *http.Request, _ string) error {
+			b, _ := io.ReadAll(r.Body)
+			text(w, r.Method+"|"+r.URL.RawQuery+"|"+string(b)+"|"+r.Header.Get("X-Golden"))
+			return nil
+		}},
+		{"golden_local", "Golden local", true, nil, func(w http.ResponseWriter, _ *http.Request, _ string) error {
+			text(w, "local")
+			return nil
+		}},
+		{"golden_fail", "Golden fail", false, nil, func(w http.ResponseWriter, _ *http.Request, _ string) error {
+			text(w, "partial")
+			return errors.New("golden")
+		}},
+		{"golden_none", "Golden none", false, nil, func(http.ResponseWriter, *http.Request, string) error { return nil }},
+	} {
+		if err := wh.Register("golden", h.name, h.id, h.handler, h.localOnly, h.methods); err != nil {
+			t.Fatal(err)
+		}
 	}
 }

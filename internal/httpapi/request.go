@@ -73,7 +73,13 @@ func withInfo(r *http.Request) (*http.Request, *RequestInfo) {
 	if a, err := netip.ParseAddr(host); err == nil {
 		ri.Remote = a
 	}
-	return r.WithContext(context.WithValue(r.Context(), infoKey{}, ri)), ri
+	return WithInfo(r, ri), ri
+}
+
+// WithInfo returns r carrying ri, for requests built outside the server
+// (HA's MockRequest).
+func WithInfo(r *http.Request, ri *RequestInfo) *http.Request {
+	return r.WithContext(context.WithValue(r.Context(), infoKey{}, ri))
 }
 
 // Context returns the context of a request: the user's id when

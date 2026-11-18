@@ -458,6 +458,25 @@ func ListOf(vs ...Validator) Validator {
 	}
 }
 
+// StrMap is the {str: str} schema: a dict whose values are all str.
+func StrMap(v any) (any, error) {
+	d, ok := v.(*pyval.Dict)
+	if !ok {
+		return nil, Errorf("expected a mapping")
+	}
+	var errs []*Invalid
+	for i := range d.Len() {
+		k, x := d.At(i)
+		if _, ok := x.(string); !ok {
+			errs = append(errs, prepend(Errorf("expected str"), k))
+		}
+	}
+	if errs != nil {
+		return nil, multiple(errs)
+	}
+	return d, nil
+}
+
 // ExactSequence validates a list or tuple position by position, keeping
 // its type.
 func ExactSequence(vs ...Validator) Validator {

@@ -33,6 +33,7 @@ http:
 api:
 auth:
 persistent_notification:
+webhook:
 """
 
 
@@ -86,6 +87,30 @@ STEPS: list[dict[str, Any]] = [
     req("service_no_response", "POST", "/api/services/persistent_notification/dismiss?return_response",
         {"notification_id": "golden"}),
     req("service_dismiss", "POST", "/api/services/persistent_notification/dismiss", {"notification_id": "golden"}),
+    req("wh_unknown", "POST", "/api/webhook/nope", "hello", bearer=None),
+    req("wh_echo_post", "POST", "/api/webhook/golden_echo?x=1&y", "hi", bearer=None),
+    req("wh_echo_get", "GET", "/api/webhook/golden_echo", bearer=None),
+    req("wh_echo_put", "PUT", "/api/webhook/golden_echo", "p", bearer=None),
+    req("wh_echo_delete", "DELETE", "/api/webhook/golden_echo", bearer=None),
+    req("wh_local_get", "GET", "/api/webhook/golden_local", bearer=None),
+    req("wh_local_head", "HEAD", "/api/webhook/golden_local", bearer=None),
+    req("wh_local", "POST", "/api/webhook/golden_local", "", bearer=None),
+    req("wh_fail", "POST", "/api/webhook/golden_fail", "", bearer=None),
+    req("wh_none", "POST", "/api/webhook/golden_none", "", bearer=None),
+    {"name": "wh_ws", "bearer": "token", "ws": [
+        {"type": "webhook/list"},
+        {"type": "webhook/handle", "webhook_id": "golden_echo", "method": "POST", "body": "b",
+         "headers": {"X-Golden": "g"}, "query": "q=1"},
+        {"type": "webhook/handle", "webhook_id": "golden_echo", "method": "GET"},
+        {"type": "webhook/handle", "webhook_id": "golden_local", "method": "GET"},
+        {"type": "webhook/handle", "webhook_id": "golden_local", "method": "POST"},
+        {"type": "webhook/handle", "webhook_id": "nope", "method": "POST"},
+        {"type": "webhook/handle", "webhook_id": "golden_fail", "method": "POST"},
+        {"type": "webhook/handle", "webhook_id": "golden_none", "method": "PUT"},
+        {"type": "webhook/handle", "webhook_id": "golden_echo", "method": "DELETE"},
+        {"type": "webhook/handle", "webhook_id": "golden_echo", "method": "POST", "headers": {"a": 1}},
+    ]},
+    {"name": "wh_ws_kid", "bearer": "kid", "ws": [{"type": "webhook/list"}]},
 ]
 
 HEADERS = ["Content-Type", "Location"]
@@ -109,6 +134,31 @@ async def add_kid(hass: Any) -> None:
     await hass.auth.async_link_user(user, cred)
 
 
+async def add_webhooks(hass: Any) -> None:
+    """Webhooks the steps call; hago's replay registers the same."""
+    from aiohttp import web  # noqa: PLC0415
+
+    from homeassistant.components import webhook  # noqa: PLC0415
+
+    async def echo(hass, webhook_id, request):
+        text = await request.text()
+        return web.Response(text=f"{request.method}|{request.query_string}|{text}|{request.headers.get('X-Golden', '')}")
+
+    async def local(hass, webhook_id, request):
+        return web.Response(text="local")
+
+    async def fail(hass, webhook_id, request):
+        raise RuntimeError("golden")
+
+    async def none(hass, webhook_id, request):
+        return None
+
+    webhook.async_register(hass, "golden", "Golden echo", "golden_echo", echo, allowed_methods=["PUT", "GET", "POST"])
+    webhook.async_register(hass, "golden", "Golden local", "golden_local", local, local_only=True)
+    webhook.async_register(hass, "golden", "Golden fail", "golden_fail", fail)
+    webhook.async_register(hass, "golden", "Golden none", "golden_none", none)
+
+
 async def run_steps(hass: Any, port: int, norm: Normalizer) -> list[dict[str, Any]]:
     import aiohttp  # noqa: PLC0415
 
@@ -118,12 +168,24 @@ async def run_steps(hass: Any, port: int, norm: Normalizer) -> list[dict[str, An
         hass.states.async_remove(state.entity_id)
     await hass.async_block_till_done()
     await add_kid(hass)
+    await add_webhooks(hass)
     env: dict[str, str] = {}
     out = []
     async with aiohttp.ClientSession() as session:
         env["token"] = await login(session, base, *OWNER)
         env["kid"] = await login(session, base, *KID)
         for st in STEPS:
+            if "ws" in st:
+                frames = []
+                async with session.ws_connect(base + "/api/websocket") as ws:
+                    await ws.receive(timeout=5)
+                    await ws.send_str(json.dumps({"type": "auth", "access_token": env[st["bearer"]]}))
+                    await ws.receive(timeout=5)
+                    for i, cmd in enumerate(st["ws"], 1):
+                        await ws.send_str(json.dumps({"id": i, **cmd}))
+                        frames.append(norm((await ws.receive(timeout=5)).data, env))
+                out.append({"step": st, "frames": frames})
+                continue
             headers = {}
             if st["bearer"]:
                 headers["Authorization"] = "Bearer " + env[st["bearer"]]

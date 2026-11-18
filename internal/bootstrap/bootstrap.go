@@ -32,6 +32,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/repairs"
 	"github.com/gonzalop/hago/internal/components/systemhealth"
 	"github.com/gonzalop/hago/internal/components/systemlog"
+	"github.com/gonzalop/hago/internal/components/webhook"
 	"github.com/gonzalop/hago/internal/components/zone"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
@@ -63,6 +64,8 @@ type Instance struct {
 	// config store.
 	HTTP       *httpapi.Server
 	HTTPConfig *httpapi.ConfigStore
+	// Webhooks are the registered webhooks (nil without HTTP).
+	Webhooks *webhook.Webhooks
 	// WS is the websocket API and Frontend the frontend (nil without HTTP).
 	WS       *wsapi.API
 	Frontend *frontend.Frontend
@@ -167,6 +170,10 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
+		if in.Webhooks, err = webhook.Setup(h, srv, in.WS); err != nil {
+			in.Stop(context.Background())
+			return nil, err
+		}
 		systemlog.Setup(h, logStore, in.WS)
 		systemhealth.Setup(h, cfg, in.WS)
 		network.Setup(h, srv, in.WS)
@@ -217,7 +224,7 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		for _, c := range []string{"http", "auth", "websocket_api", "api", "persistent_notification", "system_log",
+		for _, c := range []string{"http", "auth", "websocket_api", "api", "webhook", "persistent_notification", "system_log",
 			"system_health", "network", "map_tiles", "logger", "blueprint", "zone", "person", "analytics", "onboarding", "repairs", "brands", "labs", "config", "lovelace",
 			"frontend"} {
 			cfg.Components().Add(c)

@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"log/slog"
+	"net/netip"
 	"sort"
 	"strings"
 	"sync"
@@ -32,6 +33,9 @@ type Conn struct {
 	User           *auth.User
 	RefreshTokenID string
 	Log            *slog.Logger
+	// Remote is the client's address (connection.remote); it may be
+	// invalid.
+	Remote netip.Addr
 
 	sock *socket
 
