@@ -33,6 +33,9 @@ var (
 	rePlaceholder = regexp.MustCompile(`"\{(ulid|hex)(\d+)\}"`)
 	reTS          = regexp.MustCompile(`:\{ts\}`)
 	reToken       = regexp.MustCompile(`"token":"[^"]+"`)
+	// The link-local address comes from the MAC, which changes with the
+	// machine or container.
+	reLinkLocal = regexp.MustCompile(`fe80::[0-9a-f:]+`)
 )
 
 // browserGaps are commands whose replies differ from HA's, with what
@@ -62,7 +65,11 @@ func browserComparable(typ, text string) string {
 		var m map[string]any
 		_ = json.Unmarshal([]byte(text), &m)
 		return fmt.Sprint(m["success"])
-	case "manifest/list", "frontend/get_translations", "get_services", "repairs/list_issues", "system_health/info":
+	case "network":
+		return reLinkLocal.ReplaceAllString(text, "{fe80}")
+	case "system_health/info":
+		text = reLinkLocal.ReplaceAllString(text, "{fe80}")
+	case "manifest/list", "frontend/get_translations", "get_services", "repairs/list_issues":
 	default:
 		return text
 	}
