@@ -7,11 +7,14 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"net/netip"
 	"os"
 	"path/filepath"
 	"strings"
 
+	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/compat"
+	authcomp "github.com/gonzalop/hago/internal/components/auth"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/entity"
@@ -30,6 +33,10 @@ type Instance struct {
 	Entities   *entity.Manager
 	// InstanceID is the core.uuid instance id.
 	InstanceID string
+	// Auth is the auth manager.
+	Auth *auth.Manager
+	// AuthComponent is the auth component (nil without HTTP).
+	AuthComponent *authcomp.Component
 	// HTTP is the HTTP server (nil unless Options.HTTP) and HTTPConfig its
 	// config store.
 	HTTP       *httpapi.Server
@@ -81,12 +88,32 @@ func Start(o Options) (*Instance, error) {
 		return nil, err
 	}
 	in := &Instance{Hass: h, Config: cfg, Registries: reg, Entities: m, InstanceID: id}
+	// shortcut: auth_providers from configuration.yaml arrive with the
+	// YAML loader (stage 3); until then the default homeassistant provider.
+	am, err := auth.New(h, auth.Options{Lookup: auth.RegistryLookup(reg), TrustedProxies: func() []netip.Prefix {
+		if in.HTTP == nil {
+			return nil
+		}
+		return in.HTTP.TrustedProxies()
+	}})
+	if err != nil {
+		return nil, err
+	}
+	in.Auth = am
 	if o.HTTP {
-		srv, store, err := httpapi.Setup(h, httpapi.Options{Log: o.Log, Issues: reg.Issues, Config: cfg})
+		srv, store, err := httpapi.Setup(h, httpapi.Options{Log: o.Log, Issues: reg.Issues, Config: cfg, Auth: am.HTTPAuth()})
 		if err != nil {
 			return nil, err
 		}
 		in.HTTP, in.HTTPConfig = srv, store
+		if err := setupContentUser(h, am, srv); err != nil {
+			in.Stop(context.Background())
+			return nil, err
+		}
+		if in.AuthComponent, err = authcomp.Setup(h, authcomp.Options{Auth: am, HTTP: srv, Log: o.Log}); err != nil {
+			in.Stop(context.Background())
+			return nil, err
+		}
 	}
 	if o.Setup != nil {
 		if err := o.Setup(in); err != nil {

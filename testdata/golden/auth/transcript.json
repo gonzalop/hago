@@ -1,0 +1,1225 @@
+{
+ "client_id": "http://127.0.0.1:8123/",
+ "seed_users": [
+  {
+   "username": "spare",
+   "password": "JDJiJDA0JFFPM3RtNXp3cnh0cWVNUzhIQVJTYnVDbThQY3RLd3M3Q3RqMW9mWGZoYms0UmRhdk5DWFRL"
+  },
+  {
+   "username": "spare2",
+   "password": "JDJiJDA0JFFPM3RtNXp3cnh0cWVNUzhIQVJTYnVDbThQY3RLd3M3Q3RqMW9mWGZoYms0UmRhdk5DWFRL"
+  }
+ ],
+ "steps": [
+  {
+   "step": {
+    "name": "providers",
+    "method": "GET",
+    "path": "/auth/providers"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"providers\":[{\"name\":\"Home Assistant Local\",\"id\":null,\"type\":\"homeassistant\"}],\"preselect_remember_me\":true}"
+   }
+  },
+  {
+   "step": {
+    "name": "login_flow_get",
+    "method": "GET",
+    "path": "/auth/login_flow"
+   },
+   "response": {
+    "status": 405,
+    "body": ""
+   }
+  },
+  {
+   "step": {
+    "name": "flow_invalid_json",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{nope"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Invalid JSON.\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "flow_empty",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Message format incorrect: required key not provided at 'client_id'\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "flow_extra_key",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"homeassistant\", null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\", \"bogus\": 1}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Message format incorrect: not a valid option at 'bogus'\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "flow_handler_3",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"homeassistant\", null, null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\"}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Message format incorrect: length of value must be at most 2 at 'handler'\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "flow_handler_1",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"homeassistant\"], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\"}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Message format incorrect: length of value must be at least 2 at 'handler'\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "flow_handler_int",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"homeassistant\", 1], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\"}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Message format incorrect: expected str or None at 'handler[1]'\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "flow_client_id_int",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": 5, \"handler\": [\"homeassistant\", null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\"}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Message format incorrect: expected str at 'client_id'\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "flow_long_client_id",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://x/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"handler\": [\"homeassistant\", null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\"}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Message format incorrect: length of value must be at most 2048 at 'client_id'\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "flow_bad_challenge",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"homeassistant\", null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\", \"code_challenge\": \"short\", \"code_challenge_method\": \"S256\"}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Message format incorrect: does not match the expected pattern at 'code_challenge'\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "flow_bad_client_id",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"ftp://example.com/\", \"handler\": [\"homeassistant\", null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\"}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Invalid client id\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "flow_response_type",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"homeassistant\", null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\", \"response_type\": \"token\"}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Response type not supported\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "flow_method_only",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"homeassistant\", null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\", \"code_challenge_method\": \"S256\"}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"code_challenge required when code_challenge_method is provided\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "flow_plain",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"homeassistant\", null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\", \"code_challenge\": \"E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM\", \"code_challenge_method\": \"plain\"}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Transform algorithm not supported\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "flow_challenge_no_method",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"homeassistant\", null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\", \"code_challenge\": \"E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM\"}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Transform algorithm not supported\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "flow_unknown_handler",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"insecure_example\", null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\"}"
+   },
+   "response": {
+    "status": 404,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Invalid handler specified\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "flow_unknown_id",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"homeassistant\", \"x\"], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\"}"
+   },
+   "response": {
+    "status": 404,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Invalid handler specified\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "flow_ok",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"homeassistant\", null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\"}",
+    "capture": {
+     "flow_id": "f1"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"form\",\"flow_id\":\"{f1}\",\"handler\":[\"homeassistant\",null],\"data_schema\":[{\"type\":\"string\",\"name\":\"username\",\"required\":true},{\"type\":\"string\",\"name\":\"password\",\"required\":true}],\"errors\":{},\"description_placeholders\":null,\"last_step\":null,\"preview\":null,\"step_id\":\"init\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "flow_resource_get",
+    "method": "GET",
+    "path": "/auth/login_flow/{f1}"
+   },
+   "response": {
+    "status": 500,
+    "Content-Type": "text/plain; charset=utf-8",
+    "body": "500 Internal Server Error\n\nServer got itself in trouble"
+   }
+  },
+  {
+   "step": {
+    "name": "step_no_client_id",
+    "method": "POST",
+    "path": "/auth/login_flow/{f1}",
+    "json": "{\"username\": \"owner\", \"password\": \"x\"}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Message format incorrect: required key not provided at 'client_id'\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "step_bad_client_id",
+    "method": "POST",
+    "path": "/auth/login_flow/{f1}",
+    "json": "{\"client_id\": \"ftp://x/\", \"username\": \"owner\", \"password\": \"x\"}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Invalid client id\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "step_missing_password",
+    "method": "POST",
+    "path": "/auth/login_flow/{f1}",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"username\": \"owner\"}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"User input malformed\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "step_password_int",
+    "method": "POST",
+    "path": "/auth/login_flow/{f1}",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"username\": \"owner\", \"password\": 1}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"User input malformed\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "step_extra_key",
+    "method": "POST",
+    "path": "/auth/login_flow/{f1}",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"username\": \"owner\", \"password\": \"x\", \"x\": \"y\"}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"User input malformed\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "step_wrong_password",
+    "method": "POST",
+    "path": "/auth/login_flow/{f1}",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"username\": \"owner\", \"password\": \"wrong\"}"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"form\",\"flow_id\":\"{f1}\",\"handler\":[\"homeassistant\",null],\"data_schema\":[{\"type\":\"string\",\"name\":\"username\",\"required\":true},{\"type\":\"string\",\"name\":\"password\",\"required\":true}],\"errors\":{\"base\":\"invalid_auth\"},\"description_placeholders\":null,\"last_step\":null,\"preview\":null,\"step_id\":\"init\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "step_unknown_user",
+    "method": "POST",
+    "path": "/auth/login_flow/{f1}",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"username\": \"nobody\", \"password\": \"wrong\"}"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"form\",\"flow_id\":\"{f1}\",\"handler\":[\"homeassistant\",null],\"data_schema\":[{\"type\":\"string\",\"name\":\"username\",\"required\":true},{\"type\":\"string\",\"name\":\"password\",\"required\":true}],\"errors\":{\"base\":\"invalid_auth\"},\"description_placeholders\":null,\"last_step\":null,\"preview\":null,\"step_id\":\"init\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "step_ok",
+    "method": "POST",
+    "path": "/auth/login_flow/{f1}",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"username\": \" OWNER \", \"password\": \"hago-golden-password\"}",
+    "capture": {
+     "result": "c1"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"create_entry\",\"flow_id\":\"{f1}\",\"handler\":[\"homeassistant\",null],\"description\":null,\"description_placeholders\":null,\"result\":\"{c1}\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "step_after_finish",
+    "method": "POST",
+    "path": "/auth/login_flow/{f1}",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"username\": \"owner\", \"password\": \"x\"}"
+   },
+   "response": {
+    "status": 404,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Invalid flow specified\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "step_unknown_flow",
+    "method": "POST",
+    "path": "/auth/login_flow/deadbeef",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\"}"
+   },
+   "response": {
+    "status": 404,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Invalid flow specified\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "delete_unknown",
+    "method": "DELETE",
+    "path": "/auth/login_flow/deadbeef"
+   },
+   "response": {
+    "status": 404,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Invalid flow specified\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "flow_to_delete",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"homeassistant\", null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\"}",
+    "capture": {
+     "flow_id": "f2"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"form\",\"flow_id\":\"{f2}\",\"handler\":[\"homeassistant\",null],\"data_schema\":[{\"type\":\"string\",\"name\":\"username\",\"required\":true},{\"type\":\"string\",\"name\":\"password\",\"required\":true}],\"errors\":{},\"description_placeholders\":null,\"last_step\":null,\"preview\":null,\"step_id\":\"init\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "delete_ok",
+    "method": "DELETE",
+    "path": "/auth/login_flow/{f2}"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Flow aborted\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "step_deleted",
+    "method": "POST",
+    "path": "/auth/login_flow/{f2}",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"username\": \"owner\", \"password\": \"x\"}"
+   },
+   "response": {
+    "status": 404,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Invalid flow specified\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "token_no_grant",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "client_id=http://127.0.0.1:8123/"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"error\":\"unsupported_grant_type\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "token_bad_grant",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=password"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"error\":\"unsupported_grant_type\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "token_duplicate",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=authorization_code&grant_type=authorization_code"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"error\":\"invalid_request\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "token_bad_client",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=authorization_code&client_id=ftp://x/&code={c1}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"error\":\"invalid_request\",\"error_description\":\"Invalid client id\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "token_no_client",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=authorization_code&code={c1}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"error\":\"invalid_request\",\"error_description\":\"Invalid client id\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "token_no_code",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=authorization_code&client_id=http://127.0.0.1:8123/"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"error\":\"invalid_request\",\"error_description\":\"Invalid code\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "token_other_client",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=authorization_code&client_id=http://other.example/&code={c1}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"error\":\"invalid_request\",\"error_description\":\"Invalid code\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "token_ok",
+    "method": "POST",
+    "path": "/auth/token",
+    "multipart": [
+     [
+      "grant_type",
+      "authorization_code"
+     ],
+     [
+      "client_id",
+      "http://127.0.0.1:8123/"
+     ],
+     [
+      "code",
+      "{c1}"
+     ]
+    ],
+    "capture": {
+     "access_token": "a1",
+     "refresh_token": "r1"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store",
+    "Pragma": "no-cache",
+    "body": "{\"access_token\":\"{a1}\",\"token_type\":\"Bearer\",\"refresh_token\":\"{r1}\",\"expires_in\":1800,\"ha_auth_provider\":\"homeassistant\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "token_reuse",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=authorization_code&client_id=http://127.0.0.1:8123/&code={c1}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"error\":\"invalid_request\",\"error_description\":\"Invalid code\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "v_flow",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"homeassistant\", null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\"}",
+    "capture": {
+     "flow_id": "v_flow"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"form\",\"flow_id\":\"{v_flow}\",\"handler\":[\"homeassistant\",null],\"data_schema\":[{\"type\":\"string\",\"name\":\"username\",\"required\":true},{\"type\":\"string\",\"name\":\"password\",\"required\":true}],\"errors\":{},\"description_placeholders\":null,\"last_step\":null,\"preview\":null,\"step_id\":\"init\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "v_login",
+    "method": "POST",
+    "path": "/auth/login_flow/{v_flow}",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"username\": \"owner\", \"password\": \"hago-golden-password\"}",
+    "capture": {
+     "result": "v_code"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"create_entry\",\"flow_id\":\"{v_flow}\",\"handler\":[\"homeassistant\",null],\"description\":null,\"description_placeholders\":null,\"result\":\"{v_code}\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "token_unexpected_verifier",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=authorization_code&client_id=http://127.0.0.1:8123/&code={v_code}&code_verifier=dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"error\":\"invalid_request\",\"error_description\":\"Code verifier provided but no code challenge was present\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "p1_flow",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"homeassistant\", null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\", \"code_challenge\": \"E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM\", \"code_challenge_method\": \"S256\"}",
+    "capture": {
+     "flow_id": "p1_flow"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"form\",\"flow_id\":\"{p1_flow}\",\"handler\":[\"homeassistant\",null],\"data_schema\":[{\"type\":\"string\",\"name\":\"username\",\"required\":true},{\"type\":\"string\",\"name\":\"password\",\"required\":true}],\"errors\":{},\"description_placeholders\":null,\"last_step\":null,\"preview\":null,\"step_id\":\"init\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "p1_login",
+    "method": "POST",
+    "path": "/auth/login_flow/{p1_flow}",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"username\": \"owner\", \"password\": \"hago-golden-password\"}",
+    "capture": {
+     "result": "p1_code"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"create_entry\",\"flow_id\":\"{p1_flow}\",\"handler\":[\"homeassistant\",null],\"description\":null,\"description_placeholders\":null,\"result\":\"{p1_code}\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "pkce_missing_verifier",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=authorization_code&client_id=http://127.0.0.1:8123/&code={p1_code}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"error\":\"invalid_request\",\"error_description\":\"Code verifier required\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "p2_flow",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"homeassistant\", null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\", \"code_challenge\": \"E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM\", \"code_challenge_method\": \"S256\"}",
+    "capture": {
+     "flow_id": "p2_flow"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"form\",\"flow_id\":\"{p2_flow}\",\"handler\":[\"homeassistant\",null],\"data_schema\":[{\"type\":\"string\",\"name\":\"username\",\"required\":true},{\"type\":\"string\",\"name\":\"password\",\"required\":true}],\"errors\":{},\"description_placeholders\":null,\"last_step\":null,\"preview\":null,\"step_id\":\"init\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "p2_login",
+    "method": "POST",
+    "path": "/auth/login_flow/{p2_flow}",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"username\": \"owner\", \"password\": \"hago-golden-password\"}",
+    "capture": {
+     "result": "p2_code"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"create_entry\",\"flow_id\":\"{p2_flow}\",\"handler\":[\"homeassistant\",null],\"description\":null,\"description_placeholders\":null,\"result\":\"{p2_code}\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "pkce_wrong_verifier",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=authorization_code&client_id=http://127.0.0.1:8123/&code={p2_code}&code_verifier=dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXx"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"error\":\"invalid_grant\",\"error_description\":\"Invalid code verifier\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "p3_flow",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"homeassistant\", null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\", \"code_challenge\": \"E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM\", \"code_challenge_method\": \"S256\"}",
+    "capture": {
+     "flow_id": "p3_flow"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"form\",\"flow_id\":\"{p3_flow}\",\"handler\":[\"homeassistant\",null],\"data_schema\":[{\"type\":\"string\",\"name\":\"username\",\"required\":true},{\"type\":\"string\",\"name\":\"password\",\"required\":true}],\"errors\":{},\"description_placeholders\":null,\"last_step\":null,\"preview\":null,\"step_id\":\"init\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "p3_login",
+    "method": "POST",
+    "path": "/auth/login_flow/{p3_flow}",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"username\": \"owner\", \"password\": \"hago-golden-password\"}",
+    "capture": {
+     "result": "p3_code"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"create_entry\",\"flow_id\":\"{p3_flow}\",\"handler\":[\"homeassistant\",null],\"description\":null,\"description_placeholders\":null,\"result\":\"{p3_code}\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "pkce_ok",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=authorization_code&client_id=http://127.0.0.1:8123/&code={p3_code}&code_verifier=dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+    "capture": {
+     "access_token": "a3",
+     "refresh_token": "r3"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store",
+    "Pragma": "no-cache",
+    "body": "{\"access_token\":\"{a3}\",\"token_type\":\"Bearer\",\"refresh_token\":\"{r3}\",\"expires_in\":1800,\"ha_auth_provider\":\"homeassistant\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "refresh_missing",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=refresh_token&client_id=http://127.0.0.1:8123/"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"error\":\"invalid_request\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "refresh_unknown",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=refresh_token&client_id=http://127.0.0.1:8123/&refresh_token=nope"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"error\":\"invalid_grant\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "refresh_other_client",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=refresh_token&client_id=http://other.example/&refresh_token={r1}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"error\":\"invalid_request\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "refresh_no_client",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=refresh_token&refresh_token={r1}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"error\":\"invalid_request\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "refresh_bad_client",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=refresh_token&client_id=ftp://x/&refresh_token={r1}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"error\":\"invalid_request\",\"error_description\":\"Invalid client id\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "refresh_ok",
+    "method": "POST",
+    "path": "/auth/token",
+    "multipart": [
+     [
+      "grant_type",
+      "refresh_token"
+     ],
+     [
+      "client_id",
+      "http://127.0.0.1:8123/"
+     ],
+     [
+      "refresh_token",
+      "{r1}"
+     ]
+    ],
+    "capture": {
+     "access_token": "a2"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store",
+    "Pragma": "no-cache",
+    "body": "{\"access_token\":\"{a1}\",\"token_type\":\"Bearer\",\"expires_in\":1800}"
+   }
+  },
+  {
+   "step": {
+    "name": "link_no_auth",
+    "method": "POST",
+    "path": "/auth/link_user",
+    "json": "{}"
+   },
+   "response": {
+    "status": 401,
+    "Content-Type": "text/plain; charset=utf-8",
+    "body": "401: Unauthorized"
+   }
+  },
+  {
+   "step": {
+    "name": "link_bad_json",
+    "method": "POST",
+    "path": "/auth/link_user",
+    "json": "[",
+    "bearer": "a1"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Invalid JSON.\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "link_extra",
+    "method": "POST",
+    "path": "/auth/link_user",
+    "json": "{\"x\": 1}",
+    "bearer": "a2"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Message format incorrect: not a valid option at 'x'\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "link_bad_code",
+    "method": "POST",
+    "path": "/auth/link_user",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"code\": \"nope\"}",
+    "bearer": "a2"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Invalid code\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "s_flow",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"homeassistant\", null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\"}",
+    "capture": {
+     "flow_id": "s_flow"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"form\",\"flow_id\":\"{s_flow}\",\"handler\":[\"homeassistant\",null],\"data_schema\":[{\"type\":\"string\",\"name\":\"username\",\"required\":true},{\"type\":\"string\",\"name\":\"password\",\"required\":true}],\"errors\":{},\"description_placeholders\":null,\"last_step\":null,\"preview\":null,\"step_id\":\"init\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "s_login",
+    "method": "POST",
+    "path": "/auth/login_flow/{s_flow}",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"username\": \"spare\", \"password\": \"spare-password\"}",
+    "capture": {
+     "result": "s_code"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"create_entry\",\"flow_id\":\"{s_flow}\",\"handler\":[\"homeassistant\",null],\"description\":null,\"description_placeholders\":null,\"result\":\"{s_code}\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "link_ok",
+    "method": "POST",
+    "path": "/auth/link_user",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"code\": \"{s_code}\"}",
+    "bearer": "a2"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"User linked\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "s2_flow",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"homeassistant\", null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\"}",
+    "capture": {
+     "flow_id": "s2_flow"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"form\",\"flow_id\":\"{s2_flow}\",\"handler\":[\"homeassistant\",null],\"data_schema\":[{\"type\":\"string\",\"name\":\"username\",\"required\":true},{\"type\":\"string\",\"name\":\"password\",\"required\":true}],\"errors\":{},\"description_placeholders\":null,\"last_step\":null,\"preview\":null,\"step_id\":\"init\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "s2_login",
+    "method": "POST",
+    "path": "/auth/login_flow/{s2_flow}",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"username\": \"spare\", \"password\": \"spare-password\"}",
+    "capture": {
+     "result": "s2_code"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"create_entry\",\"flow_id\":\"{s2_flow}\",\"handler\":[\"homeassistant\",null],\"description\":null,\"description_placeholders\":null,\"result\":\"{s2_code}\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "token_linked",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=authorization_code&client_id=http://127.0.0.1:8123/&code={s2_code}",
+    "capture": {
+     "access_token": "a4",
+     "refresh_token": "r4"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store",
+    "Pragma": "no-cache",
+    "body": "{\"access_token\":\"{a4}\",\"token_type\":\"Bearer\",\"refresh_token\":\"{r4}\",\"expires_in\":1800,\"ha_auth_provider\":\"homeassistant\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "o_flow",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"homeassistant\", null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\"}",
+    "capture": {
+     "flow_id": "o_flow"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"form\",\"flow_id\":\"{o_flow}\",\"handler\":[\"homeassistant\",null],\"data_schema\":[{\"type\":\"string\",\"name\":\"username\",\"required\":true},{\"type\":\"string\",\"name\":\"password\",\"required\":true}],\"errors\":{},\"description_placeholders\":null,\"last_step\":null,\"preview\":null,\"step_id\":\"init\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "o_login",
+    "method": "POST",
+    "path": "/auth/login_flow/{o_flow}",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"username\": \"owner\", \"password\": \"hago-golden-password\"}",
+    "capture": {
+     "result": "o_code"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"create_entry\",\"flow_id\":\"{o_flow}\",\"handler\":[\"homeassistant\",null],\"description\":null,\"description_placeholders\":null,\"result\":\"{o_code}\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "link_already",
+    "method": "POST",
+    "path": "/auth/link_user",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"code\": \"{o_code}\"}",
+    "bearer": "a2"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"User linked\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "n_flow",
+    "method": "POST",
+    "path": "/auth/login_flow",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"handler\": [\"homeassistant\", null], \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\"}",
+    "capture": {
+     "flow_id": "n_flow"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"form\",\"flow_id\":\"{n_flow}\",\"handler\":[\"homeassistant\",null],\"data_schema\":[{\"type\":\"string\",\"name\":\"username\",\"required\":true},{\"type\":\"string\",\"name\":\"password\",\"required\":true}],\"errors\":{},\"description_placeholders\":null,\"last_step\":null,\"preview\":null,\"step_id\":\"init\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "n_login",
+    "method": "POST",
+    "path": "/auth/login_flow/{n_flow}",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"username\": \"spare2\", \"password\": \"spare-password\"}",
+    "capture": {
+     "result": "n_code"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"type\":\"create_entry\",\"flow_id\":\"{n_flow}\",\"handler\":[\"homeassistant\",null],\"description\":null,\"description_placeholders\":null,\"result\":\"{n_code}\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "token_new_user",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=authorization_code&client_id=http://127.0.0.1:8123/&code={n_code}",
+    "capture": {
+     "access_token": "a5",
+     "refresh_token": "r5"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store",
+    "Pragma": "no-cache",
+    "body": "{\"access_token\":\"{a5}\",\"token_type\":\"Bearer\",\"refresh_token\":\"{r5}\",\"expires_in\":1800,\"ha_auth_provider\":\"homeassistant\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "revoke_empty",
+    "method": "POST",
+    "path": "/auth/revoke",
+    "form": ""
+   },
+   "response": {
+    "status": 200,
+    "body": ""
+   }
+  },
+  {
+   "step": {
+    "name": "revoke_unknown",
+    "method": "POST",
+    "path": "/auth/revoke",
+    "form": "token=nope"
+   },
+   "response": {
+    "status": 200,
+    "body": ""
+   }
+  },
+  {
+   "step": {
+    "name": "revoke_ok",
+    "method": "POST",
+    "path": "/auth/revoke",
+    "form": "token={r1}"
+   },
+   "response": {
+    "status": 200,
+    "body": ""
+   }
+  },
+  {
+   "step": {
+    "name": "refresh_revoked",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=refresh_token&client_id=http://127.0.0.1:8123/&refresh_token={r1}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"error\":\"invalid_grant\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "token_action_revoke",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "action=revoke&token={r3}"
+   },
+   "response": {
+    "status": 200,
+    "body": ""
+   }
+  },
+  {
+   "step": {
+    "name": "refresh_revoked_by_action",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=refresh_token&client_id=http://127.0.0.1:8123/&refresh_token={r3}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"error\":\"invalid_grant\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "well_known_oauth",
+    "method": "GET",
+    "path": "/.well-known/oauth-authorization-server"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"authorization_endpoint\":\"{base}/auth/authorize\",\"token_endpoint\":\"{base}/auth/token\",\"revocation_endpoint\":\"{base}/auth/revoke\",\"grant_types_supported\":[\"authorization_code\",\"refresh_token\"],\"token_endpoint_auth_methods_supported\":[\"none\"],\"revocation_endpoint_auth_methods_supported\":[\"none\"],\"client_id_metadata_document_supported\":true,\"code_challenge_methods_supported\":[\"S256\"],\"response_types_supported\":[\"code\"],\"service_documentation\":\"https://contributors.home-assistant.io/core/internals/auth-api/\",\"issuer\":\"{base}\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "well_known_resource",
+    "method": "GET",
+    "path": "/.well-known/oauth-protected-resource"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"resource\":\"{base}\",\"authorization_servers\":[\"{base}\"],\"resource_documentation\":\"https://contributors.home-assistant.io/core/internals/auth-api/\"}"
+   }
+  }
+ ]
+}

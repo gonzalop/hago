@@ -44,6 +44,8 @@ type Server struct {
 	auth   Auth
 	notify Notifier
 	bans   *banManager
+	// coreConf gives get_url the internal and external URLs (optional).
+	coreConf *coreconfig.Config
 	// lookupAddr is the reverse DNS lookup of failed-login logs.
 	lookupAddr func(ctx context.Context, addr string) ([]string, error)
 
@@ -68,7 +70,7 @@ func NewServer(h *core.Hass, conf *ServerConfig, o Options) *Server {
 		o.Log = h.Log
 	}
 	s := &Server{
-		hass: h, log: o.Log, conf: conf, auth: o.Auth, notify: o.Notify,
+		hass: h, log: o.Log, conf: conf, auth: o.Auth, notify: o.Notify, coreConf: o.Config,
 		corsOrigins: conf.CORSOrigins, signSecret: newSignSecret(), mux: http.NewServeMux(),
 		preflights: map[string]bool{}, lookupAddr: net.DefaultResolver.LookupAddr,
 	}
@@ -397,3 +399,6 @@ func (s *Server) raiseSSLIssues(o Options) {
 		}
 	})
 }
+
+// TrustedProxies returns the configured trusted proxy networks.
+func (s *Server) TrustedProxies() []netip.Prefix { return s.conf.TrustedProxies }

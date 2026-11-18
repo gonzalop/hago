@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"slices"
 
+	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/compat"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
@@ -23,6 +24,7 @@ var checkedKeys = []string{
 	registry.AreaStorageKey, registry.FloorStorageKey, registry.LabelStorageKey,
 	registry.CategoryStorageKey, registry.DeviceStorageKey, registry.EntityStorageKey,
 	registry.IssueStorageKey, entity.RestoreStorageKey, coreconfig.StorageKey, coreconfig.InstanceIDKey,
+	auth.StorageKey, auth.HassProviderStorageKey,
 }
 
 // runCheck loads the .storage files hago owns from configDir (written by
@@ -80,6 +82,22 @@ func runCheck(configDir string) error {
 	m := entity.NewManager(h, reg, entity.Options{Log: log})
 	if err := m.LoadRestoreState(false); err != nil {
 		return err
+	}
+	am, err := auth.New(h, auth.Options{Lookup: auth.RegistryLookup(reg)})
+	if err != nil {
+		return err
+	}
+	if err := am.Store().Flush(); err != nil {
+		return err
+	}
+	if slices.Contains(present, auth.HassProviderStorageKey) {
+		hp, err := auth.HassProviderOf(am)
+		if err != nil {
+			return err
+		}
+		if err := hp.Save(); err != nil {
+			return err
+		}
 	}
 	reg.SaveAll()
 	if err := reg.Flush(); err != nil {

@@ -122,9 +122,9 @@ func IsLocal(a netip.Addr) bool {
 	return inAny(a, loopbackNetworks) || inAny(a, privateNetworks) || inAny(a, linkLocalNetworks)
 }
 
-// userNotAllowedDoAuth is async_user_not_allowed_do_auth: the reason a user
+// UserNotAllowedDoAuth is async_user_not_allowed_do_auth: the reason a user
 // may not authenticate from this request, "" when allowed.
-func userNotAllowedDoAuth(u User, r *http.Request) string {
+func UserNotAllowedDoAuth(u User, r *http.Request) string {
 	if !u.IsActive() {
 		return "User is not active"
 	}

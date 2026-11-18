@@ -101,7 +101,7 @@ func TestMiddlewareGolden(t *testing.T) {
 		name := c.Group + " " + c.Target + fmt.Sprint(c.Headers)
 		conf := &ServerConfig{UseXForwardedFor: c.UseXForwardedFor}
 		for _, p := range c.TrustedProxies {
-			pfx, err := parseNetwork(p)
+			pfx, err := ParseNetwork(p)
 			if err != nil {
 				t.Fatal(err)
 			}

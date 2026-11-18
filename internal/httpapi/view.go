@@ -116,8 +116,9 @@ func (s *Server) wrap(v *View, h HandlerFunc) http.HandlerFunc {
 		case isType[*http.MaxBytesError](err):
 			se = &StatusError{Code: http.StatusRequestEntityTooLarge}
 		default:
+			// Not an HTTP exception: aiohttp's own 500 page.
 			s.log.Error("Error handling request", "path", r.URL.Path, "err", err)
-			se = &StatusError{Code: http.StatusInternalServerError}
+			se = &StatusError{Code: http.StatusInternalServerError, Text: "500 Internal Server Error\n\nServer got itself in trouble"}
 		}
 		if se.Code == http.StatusUnauthorized {
 			ri.unauthorized = true

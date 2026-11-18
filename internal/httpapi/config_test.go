@@ -178,12 +178,12 @@ func TestConfigStoreDefault(t *testing.T) {
 
 func TestParseNetwork(t *testing.T) {
 	for in, want := range map[string]string{"10.0.0.0/8": "10.0.0.0/8", "1.2.3.4": "1.2.3.4/32", "::1": "::1/128"} {
-		if p, err := parseNetwork(in); err != nil || p.String() != want {
+		if p, err := ParseNetwork(in); err != nil || p.String() != want {
 			t.Errorf("%s: %v %v", in, p, err)
 		}
 	}
 	for _, in := range []string{"10.0.0.1/8", "nope"} {
-		if _, err := parseNetwork(in); err == nil {
+		if _, err := ParseNetwork(in); err == nil {
 			t.Errorf("%s accepted", in)
 		}
 	}

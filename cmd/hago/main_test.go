@@ -19,8 +19,11 @@ func TestDemoCheck(t *testing.T) {
 		}
 	}
 	for _, k := range checkedKeys {
-		if k == "core.device_registry" {
-			continue // the demo has no config entry, hence no devices
+		switch k {
+		case "core.device_registry": // the demo has no config entry, hence no devices
+			continue
+		case "auth", "auth_provider.homeassistant": // nor users (no onboarding)
+			continue
 		}
 		if _, err := os.Stat(filepath.Join(dir, storage.Dir, k)); err != nil {
 			t.Errorf("demo did not write %s: %v", k, err)

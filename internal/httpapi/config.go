@@ -459,7 +459,7 @@ func ParseServerConfig(c *pyval.Dict) (*ServerConfig, error) {
 		return nil, err
 	}
 	for _, s := range proxies {
-		pfx, err := parseNetwork(s)
+		pfx, err := ParseNetwork(s)
 		if err != nil {
 			return nil, fmt.Errorf("http config: %s: %w", ConfTrustedProxies, err)
 		}
@@ -492,9 +492,9 @@ func getBool(c *pyval.Dict, k string, def bool) bool {
 	return def
 }
 
-// parseNetwork is ipaddress.ip_network with strict=True: an address is a
+// ParseNetwork is ipaddress.ip_network with strict=True: an address is a
 // host network, host bits must be zero.
-func parseNetwork(s string) (netip.Prefix, error) {
+func ParseNetwork(s string) (netip.Prefix, error) {
 	if a, err := netip.ParseAddr(s); err == nil {
 		return netip.PrefixFrom(a, a.BitLen()), nil
 	}

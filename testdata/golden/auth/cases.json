@@ -1,0 +1,2591 @@
+{
+ "urlparse": [
+  {
+   "url": "http://example.com",
+   "scheme": "http",
+   "netloc": "example.com",
+   "path": "",
+   "params": "",
+   "query": "",
+   "fragment": "",
+   "hostname": "example.com",
+   "username": null,
+   "password": null,
+   "port": null
+  },
+  {
+   "url": "http://example.com/",
+   "scheme": "http",
+   "netloc": "example.com",
+   "path": "/",
+   "params": "",
+   "query": "",
+   "fragment": "",
+   "hostname": "example.com",
+   "username": null,
+   "password": null,
+   "port": null
+  },
+  {
+   "url": "HTTP://Example.COM:8123/a/b;p=1?q=2#f",
+   "scheme": "http",
+   "netloc": "Example.COM:8123",
+   "path": "/a/b",
+   "params": "p=1",
+   "query": "q=2",
+   "fragment": "f",
+   "hostname": "example.com",
+   "username": null,
+   "password": null,
+   "port": 8123
+  },
+  {
+   "url": "https://user:pw@host:443/x",
+   "scheme": "https",
+   "netloc": "user:pw@host:443",
+   "path": "/x",
+   "params": "",
+   "query": "",
+   "fragment": "",
+   "hostname": "host",
+   "username": "user",
+   "password": "pw",
+   "port": 443
+  },
+  {
+   "url": "https://user@host/x",
+   "scheme": "https",
+   "netloc": "user@host",
+   "path": "/x",
+   "params": "",
+   "query": "",
+   "fragment": "",
+   "hostname": "host",
+   "username": "user",
+   "password": null,
+   "port": null
+  },
+  {
+   "url": "http://[::1]:8123/",
+   "scheme": "http",
+   "netloc": "[::1]:8123",
+   "path": "/",
+   "params": "",
+   "query": "",
+   "fragment": "",
+   "hostname": "::1",
+   "username": null,
+   "password": null,
+   "port": 8123
+  },
+  {
+   "url": "http://[::1/",
+   "error": "Invalid IPv6 URL"
+  },
+  {
+   "url": "http://::1]/",
+   "error": "Invalid IPv6 URL"
+  },
+  {
+   "url": "http://[1.2.3.4]/",
+   "error": "An IPv4 address cannot be in brackets"
+  },
+  {
+   "url": "http://[v1.fe]/",
+   "scheme": "http",
+   "netloc": "[v1.fe]",
+   "path": "/",
+   "params": "",
+   "query": "",
+   "fragment": "",
+   "hostname": "v1.fe",
+   "username": null,
+   "password": null,
+   "port": null
+  },
+  {
+   "url": "http://[vz]/",
+   "error": "IPvFuture address is invalid"
+  },
+  {
+   "url": "http://host:abc/",
+   "scheme": "http",
+   "netloc": "host:abc",
+   "path": "/",
+   "params": "",
+   "query": "",
+   "fragment": "",
+   "hostname": "host",
+   "username": null,
+   "password": null,
+   "port_error": "Port could not be cast to integer value as 'abc'"
+  },
+  {
+   "url": "http://host:99999/",
+   "scheme": "http",
+   "netloc": "host:99999",
+   "path": "/",
+   "params": "",
+   "query": "",
+   "fragment": "",
+   "hostname": "host",
+   "username": null,
+   "password": null,
+   "port_error": "Port out of range 0-65535"
+  },
+  {
+   "url": "http://host:/",
+   "scheme": "http",
+   "netloc": "host:",
+   "path": "/",
+   "params": "",
+   "query": "",
+   "fragment": "",
+   "hostname": "host",
+   "username": null,
+   "password": null,
+   "port": null
+  },
+  {
+   "url": "http://host:-1/",
+   "scheme": "http",
+   "netloc": "host:-1",
+   "path": "/",
+   "params": "",
+   "query": "",
+   "fragment": "",
+   "hostname": "host",
+   "username": null,
+   "password": null,
+   "port_error": "Port could not be cast to integer value as '-1'"
+  },
+  {
+   "url": "http://h℀st/",
+   "error": "netloc 'h℀st' contains invalid characters under NFKC normalization"
+  },
+  {
+   "url": "\u0000 http://example.com/\ta\nb",
+   "scheme": "http",
+   "netloc": "example.com",
+   "path": "/ab",
+   "params": "",
+   "query": "",
+   "fragment": "",
+   "hostname": "example.com",
+   "username": null,
+   "password": null,
+   "port": null
+  },
+  {
+   "url": "//example.com/path",
+   "scheme": "",
+   "netloc": "example.com",
+   "path": "/path",
+   "params": "",
+   "query": "",
+   "fragment": "",
+   "hostname": "example.com",
+   "username": null,
+   "password": null,
+   "port": null
+  },
+  {
+   "url": "mailto:me@example.com",
+   "scheme": "mailto",
+   "netloc": "",
+   "path": "me@example.com",
+   "params": "",
+   "query": "",
+   "fragment": "",
+   "hostname": null,
+   "username": null,
+   "password": null,
+   "port": null
+  },
+  {
+   "url": "1http://x/",
+   "scheme": "",
+   "netloc": "",
+   "path": "1http://x/",
+   "params": "",
+   "query": "",
+   "fragment": "",
+   "hostname": null,
+   "username": null,
+   "password": null,
+   "port": null
+  },
+  {
+   "url": "path/only;x",
+   "scheme": "",
+   "netloc": "",
+   "path": "path/only",
+   "params": "x",
+   "query": "",
+   "fragment": "",
+   "hostname": null,
+   "username": null,
+   "password": null,
+   "port": null
+  },
+  {
+   "url": "http://example.com/a;b/c;d",
+   "scheme": "http",
+   "netloc": "example.com",
+   "path": "/a;b/c",
+   "params": "d",
+   "query": "",
+   "fragment": "",
+   "hostname": "example.com",
+   "username": null,
+   "password": null,
+   "port": null
+  },
+  {
+   "url": "http://[fe80::1%25eTh0]:80/",
+   "scheme": "http",
+   "netloc": "[fe80::1%25eTh0]:80",
+   "path": "/",
+   "params": "",
+   "query": "",
+   "fragment": "",
+   "hostname": "fe80::1%25eTh0",
+   "username": null,
+   "password": null,
+   "port": 80
+  },
+  {
+   "url": "homeassistant://auth-callback",
+   "scheme": "homeassistant",
+   "netloc": "auth-callback",
+   "path": "",
+   "params": "",
+   "query": "",
+   "fragment": "",
+   "hostname": "auth-callback",
+   "username": null,
+   "password": null,
+   "port": null
+  },
+  {
+   "url": "",
+   "scheme": "",
+   "netloc": "",
+   "path": "",
+   "params": "",
+   "query": "",
+   "fragment": "",
+   "hostname": null,
+   "username": null,
+   "password": null,
+   "port": null
+  }
+ ],
+ "urljoin": [
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "g:h",
+   "result": "g:h"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "g",
+   "result": "http://a/b/c/g"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "./g",
+   "result": "http://a/b/c/g"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "g/",
+   "result": "http://a/b/c/g/"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "/g",
+   "result": "http://a/g"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "//g",
+   "result": "http://g"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "?y",
+   "result": "http://a/b/c/d;p?y"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "g?y",
+   "result": "http://a/b/c/g?y"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "#s",
+   "result": "http://a/b/c/d;p?q#s"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "g#s",
+   "result": "http://a/b/c/g#s"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "g?y#s",
+   "result": "http://a/b/c/g?y#s"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": ";x",
+   "result": "http://a/b/c/;x"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "g;x",
+   "result": "http://a/b/c/g;x"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "g;x?y#s",
+   "result": "http://a/b/c/g;x?y#s"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "",
+   "result": "http://a/b/c/d;p?q"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": ".",
+   "result": "http://a/b/c/"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "./",
+   "result": "http://a/b/c/"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "..",
+   "result": "http://a/b/"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "../",
+   "result": "http://a/b/"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "../g",
+   "result": "http://a/b/g"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "../..",
+   "result": "http://a/"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "../../",
+   "result": "http://a/"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "../../g",
+   "result": "http://a/g"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "../../../g",
+   "result": "http://a/g"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "../../../../g",
+   "result": "http://a/g"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "/./g",
+   "result": "http://a/g"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "/../g",
+   "result": "http://a/g"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "g.",
+   "result": "http://a/b/c/g."
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": ".g",
+   "result": "http://a/b/c/.g"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "g..",
+   "result": "http://a/b/c/g.."
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "..g",
+   "result": "http://a/b/c/..g"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "./../g",
+   "result": "http://a/b/g"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "./g/.",
+   "result": "http://a/b/c/g/"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "g/./h",
+   "result": "http://a/b/c/g/h"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "g/../h",
+   "result": "http://a/b/c/h"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "g;x=1/./y",
+   "result": "http://a/b/c/g;x=1/y"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "g;x=1/../y",
+   "result": "http://a/b/c/y"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "http:g",
+   "result": "http://a/b/c/g"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "https://x/y",
+   "result": "https://x/y"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "a//b",
+   "result": "http://a/b/c/a/b"
+  },
+  {
+   "base": "http://a/b/c/d;p?q",
+   "url": "../a//b",
+   "result": "http://a/b/a/b"
+  },
+  {
+   "base": "",
+   "url": "x",
+   "result": "x"
+  },
+  {
+   "base": "http://a",
+   "url": "b",
+   "result": "http://a/b"
+  },
+  {
+   "base": "http://a/",
+   "url": "../../b",
+   "result": "http://a/b"
+  },
+  {
+   "base": "mailto:x",
+   "url": "y",
+   "result": "y"
+  }
+ ],
+ "client_id": [
+  {
+   "client_id": "http://example.com",
+   "scheme": "http",
+   "netloc": "example.com",
+   "result": true
+  },
+  {
+   "client_id": "http://example.com/",
+   "scheme": "http",
+   "netloc": "example.com",
+   "result": true
+  },
+  {
+   "client_id": "https://example.com/path",
+   "scheme": "http",
+   "netloc": "x",
+   "result": true
+  },
+  {
+   "client_id": "http://example.com:8123/",
+   "scheme": "http",
+   "netloc": "x",
+   "result": true
+  },
+  {
+   "client_id": "ftp://example.com/",
+   "scheme": "http",
+   "netloc": "x",
+   "result": false
+  },
+  {
+   "client_id": "example.com",
+   "scheme": "http",
+   "netloc": "x",
+   "result": false
+  },
+  {
+   "client_id": "http://example.com/./x",
+   "scheme": "http",
+   "netloc": "x",
+   "result": false
+  },
+  {
+   "client_id": "http://example.com/../x",
+   "scheme": "http",
+   "netloc": "x",
+   "result": false
+  },
+  {
+   "client_id": "http://example.com/x/.",
+   "scheme": "http",
+   "netloc": "x",
+   "result": false
+  },
+  {
+   "client_id": "http://example.com/#frag",
+   "scheme": "http",
+   "netloc": "x",
+   "result": false
+  },
+  {
+   "client_id": "http://example.com/#",
+   "scheme": "http",
+   "netloc": "x",
+   "result": true
+  },
+  {
+   "client_id": "http://user@example.com/",
+   "scheme": "http",
+   "netloc": "x",
+   "result": false
+  },
+  {
+   "client_id": "http://user:pw@example.com/",
+   "scheme": "http",
+   "netloc": "x",
+   "result": false
+  },
+  {
+   "client_id": "http://example.com:abc/",
+   "scheme": "http",
+   "netloc": "x",
+   "result": false
+  },
+  {
+   "client_id": "http://:8123/",
+   "scheme": "http",
+   "netloc": "x",
+   "result": false
+  },
+  {
+   "client_id": "http://127.0.0.1:8123/",
+   "scheme": "http",
+   "netloc": "x",
+   "result": true
+  },
+  {
+   "client_id": "http://192.168.1.10/",
+   "scheme": "http",
+   "netloc": "x",
+   "result": true
+  },
+  {
+   "client_id": "http://10.0.0.1/",
+   "scheme": "http",
+   "netloc": "x",
+   "result": true
+  },
+  {
+   "client_id": "http://[::1]:8123/",
+   "scheme": "http",
+   "netloc": "x",
+   "result": true
+  },
+  {
+   "client_id": "http://[fe80::1]/",
+   "scheme": "http",
+   "netloc": "x",
+   "result": true
+  },
+  {
+   "client_id": "http://8.8.8.8/",
+   "scheme": "http",
+   "netloc": "8.8.8.8",
+   "result": true
+  },
+  {
+   "client_id": "http://8.8.8.8/",
+   "scheme": "http",
+   "netloc": "8.8.8.8:80",
+   "result": true
+  },
+  {
+   "client_id": "http://8.8.8.8:80/",
+   "scheme": "http",
+   "netloc": "8.8.8.8",
+   "result": true
+  },
+  {
+   "client_id": "https://8.8.8.8/",
+   "scheme": "https",
+   "netloc": "8.8.8.8:443",
+   "result": true
+  },
+  {
+   "client_id": "http://8.8.8.8:8123/",
+   "scheme": "http",
+   "netloc": "8.8.8.8:8123",
+   "result": true
+  },
+  {
+   "client_id": "http://8.8.8.8:8123/",
+   "scheme": "https",
+   "netloc": "8.8.8.8:8123",
+   "result": false
+  },
+  {
+   "client_id": "http://8.8.8.8:8123/",
+   "scheme": "http",
+   "netloc": "8.8.8.8:8124",
+   "result": false
+  },
+  {
+   "client_id": "http://8.8.8.8/",
+   "scheme": "http",
+   "netloc": "1.1.1.1",
+   "result": false
+  },
+  {
+   "client_id": "http://[2001:4860::8888]:8123/",
+   "scheme": "http",
+   "netloc": "[2001:4860:0::8888]:8123",
+   "result": true
+  },
+  {
+   "client_id": "http://[2001:4860::8888]/",
+   "scheme": "http",
+   "netloc": "[2001:4860::8888]:80",
+   "result": true
+  },
+  {
+   "client_id": "http://8.8.8.8/",
+   "scheme": "http",
+   "netloc": "user@8.8.8.8",
+   "result": false
+  },
+  {
+   "client_id": "http://8.8.8.8/",
+   "scheme": "http",
+   "netloc": "bad host",
+   "result": false
+  },
+  {
+   "client_id": "http://8.8.8.8/",
+   "scheme": "http",
+   "netloc": "8.8.8.8:bad",
+   "result": false
+  },
+  {
+   "client_id": "http://EXAMPLE.com/",
+   "scheme": "http",
+   "netloc": "x",
+   "result": true
+  },
+  {
+   "client_id": "http://example.com℀/",
+   "scheme": "http",
+   "netloc": "x",
+   "result": false
+  },
+  {
+   "client_id": "http://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "scheme": "http",
+   "netloc": "x",
+   "result": true
+  }
+ ],
+ "loopback": [
+  {
+   "uri": "http://127.0.0.1:8123/callback",
+   "result": "http://127.0.0.1/callback"
+  },
+  {
+   "uri": "http://127.0.0.1/callback",
+   "result": "http://127.0.0.1/callback"
+  },
+  {
+   "uri": "http://localhost:1234/cb?x=1",
+   "result": "http://localhost/cb?x=1"
+  },
+  {
+   "uri": "http://LOCALHOST:1234/cb",
+   "result": "http://LOCALHOST/cb"
+  },
+  {
+   "uri": "HTTP://127.0.0.1:1234/cb",
+   "result": "HTTP://127.0.0.1/cb"
+  },
+  {
+   "uri": "http://[::1]:5555/cb",
+   "result": "http://[::1]/cb"
+  },
+  {
+   "uri": "http://127.0.0.1:0/cb",
+   "result": null
+  },
+  {
+   "uri": "http://127.0.0.1:/cb",
+   "result": "http://127.0.0.1:/cb"
+  },
+  {
+   "uri": "http://127.0.0.1:x/cb",
+   "result": null
+  },
+  {
+   "uri": "http://user@127.0.0.1:1234/cb",
+   "result": null
+  },
+  {
+   "uri": "http://127.0.0.1:1234/cb#frag",
+   "result": null
+  },
+  {
+   "uri": "https://127.0.0.1:1234/cb",
+   "result": null
+  },
+  {
+   "uri": "http://example.com:1234/cb",
+   "result": null
+  },
+  {
+   "uri": "http://127.0.0.1:1234/cb?",
+   "result": "http://127.0.0.1/cb?"
+  },
+  {
+   "uri": "http://127.0.0.1:1234",
+   "result": "http://127.0.0.1"
+  },
+  {
+   "uri": "  http://127.0.0.1:1234/cb",
+   "result": null
+  }
+ ],
+ "link_tags": [
+  {
+   "url": "https://app.example/client",
+   "body": "<link rel=\"redirect_uri\" href=\"/cb\">",
+   "result": [
+    "https://app.example/cb"
+   ]
+  },
+  {
+   "url": "https://app.example/client/",
+   "body": "<link rel=\"redirect_uri\" href=\"cb\">",
+   "result": [
+    "https://app.example/client/cb"
+   ]
+  },
+  {
+   "url": "https://app.example/a/b",
+   "body": "<link rel=\"redirect_uri\" href=\"../cb?x=1\">",
+   "result": [
+    "https://app.example/cb?x=1"
+   ]
+  },
+  {
+   "url": "https://app.example/a",
+   "body": "<LINK REL=\"redirect_uri\" HREF=\"https://other/cb\">",
+   "result": [
+    "https://other/cb"
+   ]
+  },
+  {
+   "url": "https://app.example/a",
+   "body": "<link rel=\"redirect_uri\" href=\"\">",
+   "result": []
+  },
+  {
+   "url": "https://app.example/a",
+   "body": "<link rel=\"redirect_uri\">",
+   "result": []
+  },
+  {
+   "url": "https://app.example/a",
+   "body": "<link rel=\"other\" href=\"/x\">",
+   "result": []
+  },
+  {
+   "url": "https://app.example/a",
+   "body": "<link rel=\"redirect_uri\" href=\"/1\"><link rel=\"redirect_uri\" href=\"/2\">",
+   "result": [
+    "https://app.example/1",
+    "https://app.example/2"
+   ]
+  },
+  {
+   "url": "https://app.example/a",
+   "body": "<link rel=\"redirect_uri\" href=\"/a&amp;b\">",
+   "result": [
+    "https://app.example/a&b"
+   ]
+  },
+  {
+   "url": "https://app.example/a",
+   "body": "<link rel='redirect_uri' href=/unquoted>",
+   "result": [
+    "https://app.example/unquoted"
+   ]
+  },
+  {
+   "url": "https://app.example/a",
+   "body": "<link rel=\"redirect_uri\" href=\"/x\" href=\"/y\">",
+   "result": [
+    "https://app.example/y"
+   ]
+  },
+  {
+   "url": "https://app.example/a",
+   "body": "<script><link rel=\"redirect_uri\" href=\"/s\"></script><link rel=\"redirect_uri\" href=\"/t\">",
+   "result": [
+    "https://app.example/t"
+   ]
+  },
+  {
+   "url": "https://app.example/a",
+   "body": "<!-- <link rel=\"redirect_uri\" href=\"/c\"> -->",
+   "result": []
+  },
+  {
+   "url": "https://app.example/a",
+   "body": "<link rel=\"redirect_uri\" href=\"homeassistant://cb\">",
+   "result": [
+    "homeassistant://cb"
+   ]
+  },
+  {
+   "url": "https://app.example/a",
+   "body": "<link rel=\"redirect_uri\" href=\"//cdn.example/cb\">",
+   "result": [
+    "https://cdn.example/cb"
+   ]
+  },
+  {
+   "url": "https://app.example/a?q=1",
+   "body": "<link rel=\"redirect_uri\" href=\"?z=2\">",
+   "result": [
+    "https://app.example/a?z=2"
+   ]
+  },
+  {
+   "url": "https://app.example/a",
+   "body": "<link rel=\"redirect_uri\" href=\"#frag\">",
+   "result": [
+    "https://app.example/a#frag"
+   ]
+  },
+  {
+   "url": "https://app.example/a/b/c",
+   "body": "<link rel=\"redirect_uri\" href=\"../../..\">",
+   "result": [
+    "https://app.example/"
+   ]
+  },
+  {
+   "url": "https://app.example/a/b/",
+   "body": "<link rel=\"redirect_uri\" href=\".\">",
+   "result": [
+    "https://app.example/a/b/"
+   ]
+  },
+  {
+   "url": "https://app.example",
+   "body": "<link rel=\"redirect_uri\" href=\"x\">",
+   "result": [
+    "https://app.example/x"
+   ]
+  },
+  {
+   "url": "https://app.example/a",
+   "body": "<link rel=\"redirect_uri\" href=\"/café\">",
+   "result": [
+    "https://app.example/café"
+   ]
+  }
+ ],
+ "metadata": [
+  {
+   "url": "https://app.example/client.json",
+   "body": "{\"client_id\": \"https://app.example/client.json\", \"redirect_uris\": [\"https://app.example/cb\", \"app:/cb\"]}",
+   "status": 200,
+   "redirected": false,
+   "result": [
+    "https://app.example/cb",
+    "app:/cb"
+   ]
+  },
+  {
+   "url": "https://app.example/client.json",
+   "body": "{\"client_id\": \"https://app.example/other\", \"redirect_uris\": [\"https://app.example/cb\"]}",
+   "status": 200,
+   "redirected": false,
+   "result": []
+  },
+  {
+   "url": "https://app.example/client.json",
+   "body": "{\"client_id\": \"https://app.example/client.json\", \"redirect_uris\": [\"https://app.example/cb#x\"]}",
+   "status": 200,
+   "redirected": false,
+   "result": []
+  },
+  {
+   "url": "https://app.example/client.json",
+   "body": "{\"client_id\": \"https://app.example/client.json\", \"redirect_uris\": [\"relative/cb\"]}",
+   "status": 200,
+   "redirected": false,
+   "result": []
+  },
+  {
+   "url": "https://app.example/client.json",
+   "body": "{\"client_id\": \"https://app.example/client.json\", \"redirect_uris\": \"https://app.example/cb\"}",
+   "status": 200,
+   "redirected": false,
+   "result": []
+  },
+  {
+   "url": "https://app.example/client.json",
+   "body": "{\"client_id\": \"https://app.example/client.json\", \"redirect_uris\": [1]}",
+   "status": 200,
+   "redirected": false,
+   "result": []
+  },
+  {
+   "url": "https://app.example/client.json",
+   "body": "{\"client_id\": \"https://app.example/client.json\", \"redirect_uris\": []}",
+   "status": 200,
+   "redirected": false,
+   "result": []
+  },
+  {
+   "url": "https://app.example/client.json",
+   "body": "{\"client_id\": \"https://app.example/client.json\", \"redirect_uris\": [\"https://x/cb\"]}",
+   "status": 404,
+   "redirected": false,
+   "result": []
+  },
+  {
+   "url": "https://app.example/client.json",
+   "body": "{\"client_id\": \"https://app.example/client.json\", \"redirect_uris\": [\"https://x/cb\"]}",
+   "status": 200,
+   "redirected": true,
+   "result": []
+  },
+  {
+   "url": "http://app.example/client.json",
+   "body": "{\"client_id\": \"http://app.example/client.json\", \"redirect_uris\": [\"https://x/cb\"]}",
+   "status": 200,
+   "redirected": false,
+   "result": []
+  },
+  {
+   "url": "https://app.example",
+   "body": "{\"client_id\": \"https://app.example\", \"redirect_uris\": [\"https://x/cb\"]}",
+   "status": 200,
+   "redirected": false,
+   "result": []
+  },
+  {
+   "url": "https://app.example/c#",
+   "body": "{\"client_id\": \"https://app.example/c#\", \"redirect_uris\": [\"https://x/cb\"]}",
+   "status": 200,
+   "redirected": false,
+   "result": []
+  },
+  {
+   "url": "https://app.example/c",
+   "body": "[1, 2]",
+   "status": 200,
+   "redirected": false,
+   "result": []
+  },
+  {
+   "url": "https://app.example/c",
+   "body": "not json",
+   "status": 200,
+   "redirected": false,
+   "result": []
+  },
+  {
+   "url": "https://app.example/c",
+   "body": "{\"client_id\": \"https://app.example/c\", \"redirect_uris\": [], \"x\": NaN}",
+   "status": 200,
+   "redirected": false,
+   "result": []
+  },
+  {
+   "url": "https://app.example/c",
+   "body": "{\"client_id\": \"https://app.example/c\", \"redirect_uris\": [\"https://x/ÿ\"]}",
+   "status": 200,
+   "redirected": false,
+   "result": []
+  },
+  {
+   "url": "https://app.example/c",
+   "body": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "status": 200,
+   "redirected": false,
+   "result": []
+  }
+ ],
+ "redirect": [
+  {
+   "client_id": "http://example.com/",
+   "redirect_uri": "http://example.com/cb",
+   "allow_loopback": false,
+   "scheme": "http",
+   "netloc": "x",
+   "fetched": null,
+   "result": true,
+   "fetch_calls": []
+  },
+  {
+   "client_id": "http://example.com/",
+   "redirect_uri": "https://example.com/cb",
+   "allow_loopback": false,
+   "scheme": "http",
+   "netloc": "x",
+   "fetched": [],
+   "result": false,
+   "fetch_calls": [
+    "http://example.com/"
+   ]
+  },
+  {
+   "client_id": "http://example.com/",
+   "redirect_uri": "http://EXAMPLE.com/cb",
+   "allow_loopback": false,
+   "scheme": "http",
+   "netloc": "x",
+   "fetched": null,
+   "result": true,
+   "fetch_calls": []
+  },
+  {
+   "client_id": "http://example.com/",
+   "redirect_uri": "http://example.com:80/cb",
+   "allow_loopback": false,
+   "scheme": "http",
+   "netloc": "x",
+   "fetched": [],
+   "result": false,
+   "fetch_calls": [
+    "http://example.com/"
+   ]
+  },
+  {
+   "client_id": "https://home-assistant.io/iOS",
+   "redirect_uri": "homeassistant://auth-callback",
+   "allow_loopback": false,
+   "scheme": "http",
+   "netloc": "x",
+   "fetched": null,
+   "result": true,
+   "fetch_calls": []
+  },
+  {
+   "client_id": "https://home-assistant.io/android",
+   "redirect_uri": "homeassistant://auth-callback",
+   "allow_loopback": false,
+   "scheme": "http",
+   "netloc": "x",
+   "fetched": null,
+   "result": true,
+   "fetch_calls": []
+  },
+  {
+   "client_id": "https://home-assistant.io/android",
+   "redirect_uri": "https://wear.googleapis.com/3p_auth/io.homeassistant.companion.android",
+   "allow_loopback": false,
+   "scheme": "http",
+   "netloc": "x",
+   "fetched": null,
+   "result": true,
+   "fetch_calls": []
+  },
+  {
+   "client_id": "https://home-assistant.io/android",
+   "redirect_uri": "https://wear.googleapis-cn.com/3p_auth/io.homeassistant.companion.android",
+   "allow_loopback": false,
+   "scheme": "http",
+   "netloc": "x",
+   "fetched": null,
+   "result": true,
+   "fetch_calls": []
+  },
+  {
+   "client_id": "https://app.example/c",
+   "redirect_uri": "https://other/cb",
+   "allow_loopback": false,
+   "scheme": "http",
+   "netloc": "x",
+   "fetched": [
+    "https://other/cb"
+   ],
+   "result": true,
+   "fetch_calls": [
+    "https://app.example/c"
+   ]
+  },
+  {
+   "client_id": "https://app.example/c",
+   "redirect_uri": "https://other/cb2",
+   "allow_loopback": false,
+   "scheme": "http",
+   "netloc": "x",
+   "fetched": [
+    "https://other/cb"
+   ],
+   "result": false,
+   "fetch_calls": [
+    "https://app.example/c"
+   ]
+  },
+  {
+   "client_id": "https://app.example/c",
+   "redirect_uri": "http://127.0.0.1:5000/cb",
+   "allow_loopback": true,
+   "scheme": "http",
+   "netloc": "x",
+   "fetched": [
+    "http://127.0.0.1:1234/cb"
+   ],
+   "result": true,
+   "fetch_calls": [
+    "https://app.example/c"
+   ]
+  },
+  {
+   "client_id": "https://app.example/c",
+   "redirect_uri": "http://127.0.0.1:5000/cb",
+   "allow_loopback": false,
+   "scheme": "http",
+   "netloc": "x",
+   "fetched": [
+    "http://127.0.0.1:1234/cb"
+   ],
+   "result": false,
+   "fetch_calls": [
+    "https://app.example/c"
+   ]
+  },
+  {
+   "client_id": "https://app.example/c",
+   "redirect_uri": "http://127.0.0.1:5000/cb",
+   "allow_loopback": true,
+   "scheme": "http",
+   "netloc": "x",
+   "fetched": [
+    "http://127.0.0.1/cb"
+   ],
+   "result": true,
+   "fetch_calls": [
+    "https://app.example/c"
+   ]
+  },
+  {
+   "client_id": "https://app.example/c",
+   "redirect_uri": "http://localhost:5000/cb",
+   "allow_loopback": true,
+   "scheme": "http",
+   "netloc": "x",
+   "fetched": [
+    "http://127.0.0.1:1234/cb"
+   ],
+   "result": false,
+   "fetch_calls": [
+    "https://app.example/c"
+   ]
+  },
+  {
+   "client_id": "https://app.example/c",
+   "redirect_uri": "http://127.0.0.1/cb",
+   "allow_loopback": true,
+   "scheme": "http",
+   "netloc": "x",
+   "fetched": [
+    "http://127.0.0.1:1234/cb"
+   ],
+   "result": true,
+   "fetch_calls": [
+    "https://app.example/c"
+   ]
+  },
+  {
+   "client_id": "ftp://bad/",
+   "redirect_uri": "ftp://bad/cb",
+   "allow_loopback": false,
+   "scheme": "http",
+   "netloc": "x",
+   "fetched": null,
+   "result": false,
+   "fetch_calls": []
+  },
+  {
+   "client_id": "http://example.com/",
+   "redirect_uri": "http://[::1/cb",
+   "allow_loopback": false,
+   "scheme": "http",
+   "netloc": "x",
+   "fetched": null,
+   "result": false,
+   "fetch_calls": []
+  }
+ ],
+ "merge": [
+  {
+   "policies": [],
+   "result": {}
+  },
+  {
+   "policies": [
+    {
+     "entities": true
+    }
+   ],
+   "result": {
+    "entities": true
+   }
+  },
+  {
+   "policies": [
+    {
+     "entities": {
+      "all": {
+       "read": true
+      }
+     }
+    },
+    {
+     "entities": true
+    }
+   ],
+   "result": {
+    "entities": true
+   }
+  },
+  {
+   "policies": [
+    {
+     "entities": {
+      "all": {
+       "read": true
+      }
+     }
+    },
+    {
+     "entities": {
+      "all": {
+       "control": true
+      }
+     }
+    }
+   ],
+   "result": {
+    "entities": {
+     "all": {
+      "read": true,
+      "control": true
+     }
+    }
+   }
+  },
+  {
+   "policies": [
+    {
+     "entities": {
+      "domains": {
+       "light": true
+      }
+     }
+    },
+    {
+     "entities": {
+      "entity_ids": {
+       "switch.a": {
+        "read": true
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "entities": {
+     "domains": {
+      "light": true
+     },
+     "entity_ids": {
+      "switch.a": {
+       "read": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "policies": [
+    {
+     "entities": null
+    },
+    {
+     "entities": {
+      "domains": {
+       "light": {
+        "read": true
+       }
+      }
+     }
+    },
+    {
+     "entities": {
+      "domains": {
+       "light": {
+        "control": true
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "entities": {
+     "domains": {
+      "light": {
+       "read": true,
+       "control": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "policies": [
+    {
+     "entities": {
+      "domains": {
+       "light": {
+        "read": true
+       }
+      }
+     }
+    },
+    {
+     "entities": {
+      "domains": true
+     }
+    }
+   ],
+   "result": {
+    "entities": {
+     "domains": true
+    }
+   }
+  },
+  {
+   "policies": [
+    {
+     "entities": {
+      "all": true
+     }
+    },
+    {
+     "other": true
+    }
+   ],
+   "result": {
+    "entities": {
+     "all": true
+    },
+    "other": true
+   }
+  }
+ ],
+ "entity_lookup": {
+  "entities": {
+   "light.kitchen": "dev1",
+   "light.bed": "dev2",
+   "switch.orphan": null
+  },
+  "areas": {
+   "dev1": "kitchen",
+   "dev2": null
+  }
+ },
+ "entity": [
+  {
+   "policy": null,
+   "access_all": {
+    "read": false,
+    "control": false,
+    "edit": false
+   },
+   "checks": {
+    "light.kitchen/read": false,
+    "light.kitchen/control": false,
+    "light.kitchen/edit": false,
+    "light.bed/read": false,
+    "light.bed/control": false,
+    "light.bed/edit": false,
+    "switch.orphan/read": false,
+    "switch.orphan/control": false,
+    "switch.orphan/edit": false,
+    "switch.unknown/read": false,
+    "switch.unknown/control": false,
+    "switch.unknown/edit": false
+   }
+  },
+  {
+   "policy": true,
+   "access_all": {
+    "read": true,
+    "control": true,
+    "edit": true
+   },
+   "checks": {
+    "light.kitchen/read": true,
+    "light.kitchen/control": true,
+    "light.kitchen/edit": true,
+    "light.bed/read": true,
+    "light.bed/control": true,
+    "light.bed/edit": true,
+    "switch.orphan/read": true,
+    "switch.orphan/control": true,
+    "switch.orphan/edit": true,
+    "switch.unknown/read": true,
+    "switch.unknown/control": true,
+    "switch.unknown/edit": true
+   }
+  },
+  {
+   "policy": {},
+   "access_all": {
+    "read": false,
+    "control": false,
+    "edit": false
+   },
+   "checks": {
+    "light.kitchen/read": false,
+    "light.kitchen/control": false,
+    "light.kitchen/edit": false,
+    "light.bed/read": false,
+    "light.bed/control": false,
+    "light.bed/edit": false,
+    "switch.orphan/read": false,
+    "switch.orphan/control": false,
+    "switch.orphan/edit": false,
+    "switch.unknown/read": false,
+    "switch.unknown/control": false,
+    "switch.unknown/edit": false
+   }
+  },
+  {
+   "policy": {
+    "all": true
+   },
+   "access_all": {
+    "read": true,
+    "control": true,
+    "edit": true
+   },
+   "checks": {
+    "light.kitchen/read": true,
+    "light.kitchen/control": true,
+    "light.kitchen/edit": true,
+    "light.bed/read": true,
+    "light.bed/control": true,
+    "light.bed/edit": true,
+    "switch.orphan/read": true,
+    "switch.orphan/control": true,
+    "switch.orphan/edit": true,
+    "switch.unknown/read": true,
+    "switch.unknown/control": true,
+    "switch.unknown/edit": true
+   }
+  },
+  {
+   "policy": {
+    "all": {
+     "read": true
+    }
+   },
+   "access_all": {
+    "read": true,
+    "control": false,
+    "edit": false
+   },
+   "checks": {
+    "light.kitchen/read": true,
+    "light.kitchen/control": false,
+    "light.kitchen/edit": false,
+    "light.bed/read": true,
+    "light.bed/control": false,
+    "light.bed/edit": false,
+    "switch.orphan/read": true,
+    "switch.orphan/control": false,
+    "switch.orphan/edit": false,
+    "switch.unknown/read": true,
+    "switch.unknown/control": false,
+    "switch.unknown/edit": false
+   }
+  },
+  {
+   "policy": {
+    "all": {
+     "read": true,
+     "control": true
+    }
+   },
+   "access_all": {
+    "read": true,
+    "control": true,
+    "edit": false
+   },
+   "checks": {
+    "light.kitchen/read": true,
+    "light.kitchen/control": true,
+    "light.kitchen/edit": false,
+    "light.bed/read": true,
+    "light.bed/control": true,
+    "light.bed/edit": false,
+    "switch.orphan/read": true,
+    "switch.orphan/control": true,
+    "switch.orphan/edit": false,
+    "switch.unknown/read": true,
+    "switch.unknown/control": true,
+    "switch.unknown/edit": false
+   }
+  },
+  {
+   "policy": {
+    "domains": {
+     "light": true
+    }
+   },
+   "access_all": {
+    "read": false,
+    "control": false,
+    "edit": false
+   },
+   "checks": {
+    "light.kitchen/read": true,
+    "light.kitchen/control": true,
+    "light.kitchen/edit": true,
+    "light.bed/read": true,
+    "light.bed/control": true,
+    "light.bed/edit": true,
+    "switch.orphan/read": false,
+    "switch.orphan/control": false,
+    "switch.orphan/edit": false,
+    "switch.unknown/read": false,
+    "switch.unknown/control": false,
+    "switch.unknown/edit": false
+   }
+  },
+  {
+   "policy": {
+    "domains": {
+     "light": {
+      "read": true
+     }
+    },
+    "all": {
+     "control": true
+    }
+   },
+   "access_all": {
+    "read": false,
+    "control": true,
+    "edit": false
+   },
+   "checks": {
+    "light.kitchen/read": true,
+    "light.kitchen/control": true,
+    "light.kitchen/edit": false,
+    "light.bed/read": true,
+    "light.bed/control": true,
+    "light.bed/edit": false,
+    "switch.orphan/read": false,
+    "switch.orphan/control": true,
+    "switch.orphan/edit": false,
+    "switch.unknown/read": false,
+    "switch.unknown/control": true,
+    "switch.unknown/edit": false
+   }
+  },
+  {
+   "policy": {
+    "entity_ids": {
+     "light.kitchen": {
+      "edit": true
+     }
+    },
+    "domains": {
+     "light": {
+      "read": true
+     }
+    }
+   },
+   "access_all": {
+    "read": false,
+    "control": false,
+    "edit": false
+   },
+   "checks": {
+    "light.kitchen/read": true,
+    "light.kitchen/control": false,
+    "light.kitchen/edit": true,
+    "light.bed/read": true,
+    "light.bed/control": false,
+    "light.bed/edit": false,
+    "switch.orphan/read": false,
+    "switch.orphan/control": false,
+    "switch.orphan/edit": false,
+    "switch.unknown/read": false,
+    "switch.unknown/control": false,
+    "switch.unknown/edit": false
+   }
+  },
+  {
+   "policy": {
+    "entity_ids": {
+     "light.kitchen": true
+    }
+   },
+   "access_all": {
+    "read": false,
+    "control": false,
+    "edit": false
+   },
+   "checks": {
+    "light.kitchen/read": true,
+    "light.kitchen/control": true,
+    "light.kitchen/edit": true,
+    "light.bed/read": false,
+    "light.bed/control": false,
+    "light.bed/edit": false,
+    "switch.orphan/read": false,
+    "switch.orphan/control": false,
+    "switch.orphan/edit": false,
+    "switch.unknown/read": false,
+    "switch.unknown/control": false,
+    "switch.unknown/edit": false
+   }
+  },
+  {
+   "policy": {
+    "device_ids": {
+     "dev1": {
+      "read": true
+     }
+    }
+   },
+   "access_all": {
+    "read": false,
+    "control": false,
+    "edit": false
+   },
+   "checks": {
+    "light.kitchen/read": true,
+    "light.kitchen/control": false,
+    "light.kitchen/edit": false,
+    "light.bed/read": false,
+    "light.bed/control": false,
+    "light.bed/edit": false,
+    "switch.orphan/read": false,
+    "switch.orphan/control": false,
+    "switch.orphan/edit": false,
+    "switch.unknown/read": false,
+    "switch.unknown/control": false,
+    "switch.unknown/edit": false
+   }
+  },
+  {
+   "policy": {
+    "area_ids": {
+     "kitchen": true
+    }
+   },
+   "access_all": {
+    "read": false,
+    "control": false,
+    "edit": false
+   },
+   "checks": {
+    "light.kitchen/read": true,
+    "light.kitchen/control": true,
+    "light.kitchen/edit": true,
+    "light.bed/read": false,
+    "light.bed/control": false,
+    "light.bed/edit": false,
+    "switch.orphan/read": false,
+    "switch.orphan/control": false,
+    "switch.orphan/edit": false,
+    "switch.unknown/read": false,
+    "switch.unknown/control": false,
+    "switch.unknown/edit": false
+   }
+  },
+  {
+   "policy": {
+    "area_ids": {
+     "kitchen": {
+      "control": true
+     }
+    },
+    "domains": {
+     "light": true
+    }
+   },
+   "access_all": {
+    "read": false,
+    "control": false,
+    "edit": false
+   },
+   "checks": {
+    "light.kitchen/read": true,
+    "light.kitchen/control": true,
+    "light.kitchen/edit": true,
+    "light.bed/read": true,
+    "light.bed/control": true,
+    "light.bed/edit": true,
+    "switch.orphan/read": false,
+    "switch.orphan/control": false,
+    "switch.orphan/edit": false,
+    "switch.unknown/read": false,
+    "switch.unknown/control": false,
+    "switch.unknown/edit": false
+   }
+  },
+  {
+   "policy": {
+    "domains": false
+   },
+   "access_all": {
+    "read": false,
+    "control": false,
+    "edit": false
+   },
+   "checks": {
+    "light.kitchen/read": true,
+    "light.kitchen/control": true,
+    "light.kitchen/edit": true,
+    "light.bed/read": true,
+    "light.bed/control": true,
+    "light.bed/edit": true,
+    "switch.orphan/read": true,
+    "switch.orphan/control": true,
+    "switch.orphan/edit": true,
+    "switch.unknown/read": true,
+    "switch.unknown/control": true,
+    "switch.unknown/edit": true
+   }
+  },
+  {
+   "policy": {
+    "entity_ids": {
+     "light.kitchen": false
+    }
+   },
+   "access_all": {
+    "read": false,
+    "control": false,
+    "edit": false
+   },
+   "checks": {
+    "light.kitchen/read": false,
+    "light.kitchen/control": false,
+    "light.kitchen/edit": false,
+    "light.bed/read": false,
+    "light.bed/control": false,
+    "light.bed/edit": false,
+    "switch.orphan/read": false,
+    "switch.orphan/control": false,
+    "switch.orphan/edit": false,
+    "switch.unknown/read": false,
+    "switch.unknown/control": false,
+    "switch.unknown/edit": false
+   }
+  },
+  {
+   "policy": {
+    "entity_ids": {
+     "light.kitchen": null
+    },
+    "all": {
+     "read": true
+    }
+   },
+   "access_all": {
+    "read": true,
+    "control": false,
+    "edit": false
+   },
+   "checks": {
+    "light.kitchen/read": true,
+    "light.kitchen/control": false,
+    "light.kitchen/edit": false,
+    "light.bed/read": true,
+    "light.bed/control": false,
+    "light.bed/edit": false,
+    "switch.orphan/read": true,
+    "switch.orphan/control": false,
+    "switch.orphan/edit": false,
+    "switch.unknown/read": true,
+    "switch.unknown/control": false,
+    "switch.unknown/edit": false
+   }
+  },
+  {
+   "policy": {
+    "entity_ids": {
+     "light.kitchen": {
+      "read": false
+     }
+    },
+    "all": {
+     "read": true
+    }
+   },
+   "access_all": {
+    "read": true,
+    "control": false,
+    "edit": false
+   },
+   "checks": {
+    "light.kitchen/read": false,
+    "light.kitchen/control": false,
+    "light.kitchen/edit": false,
+    "light.bed/read": true,
+    "light.bed/control": false,
+    "light.bed/edit": false,
+    "switch.orphan/read": true,
+    "switch.orphan/control": false,
+    "switch.orphan/edit": false,
+    "switch.unknown/read": true,
+    "switch.unknown/control": false,
+    "switch.unknown/edit": false
+   }
+  }
+ ],
+ "bcrypt": [
+  {
+   "hash": "$2b$04$7jRaEPDSFG/dokV48ffEneh/fNm53l4dajGwMwuw8dOn8cwfNzk1G",
+   "password": "",
+   "ok": true
+  },
+  {
+   "hash": "$2b$04$7jRaEPDSFG/dokV48ffEneh/fNm53l4dajGwMwuw8dOn8cwfNzk1G",
+   "password": "x",
+   "ok": false
+  },
+  {
+   "hash": "$2b$04$7jRaEPDSFG/dokV48ffEneh/fNm53l4dajGwMwuw8dOn8cwfNzk1G",
+   "password": "",
+   "ok": true
+  },
+  {
+   "hash": "$2b$04$66NQP8g6/iph0UTGCT0tNeJ8NbILcTfyKXtWAISsGm/wS4zCUN0PS",
+   "password": "hago",
+   "ok": true
+  },
+  {
+   "hash": "$2b$04$66NQP8g6/iph0UTGCT0tNeJ8NbILcTfyKXtWAISsGm/wS4zCUN0PS",
+   "password": "hagox",
+   "ok": false
+  },
+  {
+   "hash": "$2b$04$66NQP8g6/iph0UTGCT0tNeJ8NbILcTfyKXtWAISsGm/wS4zCUN0PS",
+   "password": "hag",
+   "ok": false
+  },
+  {
+   "hash": "$2b$04$qtBhl3Qt7LQodIhPlJGSV.a/p73Pa7fGFPmJqLTVwDw6qmelg3UMq",
+   "password": "Pässwörd",
+   "ok": true
+  },
+  {
+   "hash": "$2b$04$qtBhl3Qt7LQodIhPlJGSV.a/p73Pa7fGFPmJqLTVwDw6qmelg3UMq",
+   "password": "Pässwördx",
+   "ok": false
+  },
+  {
+   "hash": "$2b$04$qtBhl3Qt7LQodIhPlJGSV.a/p73Pa7fGFPmJqLTVwDw6qmelg3UMq",
+   "password": "Pässwör",
+   "ok": false
+  },
+  {
+   "hash": "$2b$04$qEhJSXrNiWAM/uT8k1WtDONykAD.Se2/Q1CFaFGhm3IVxTqIuRXQC",
+   "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "ok": true
+  },
+  {
+   "hash": "$2b$04$qEhJSXrNiWAM/uT8k1WtDONykAD.Se2/Q1CFaFGhm3IVxTqIuRXQC",
+   "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaax",
+   "ok": true
+  },
+  {
+   "hash": "$2b$04$qEhJSXrNiWAM/uT8k1WtDONykAD.Se2/Q1CFaFGhm3IVxTqIuRXQC",
+   "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "ok": false
+  },
+  {
+   "hash": "$2b$04$A/Gh1kDgNzQlvFkTboFJNeHUGeLS034Qxx0SeaQRLYZBn3.bbHOiW",
+   "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+   "ok": true
+  },
+  {
+   "hash": "$2b$04$A/Gh1kDgNzQlvFkTboFJNeHUGeLS034Qxx0SeaQRLYZBn3.bbHOiW",
+   "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabx",
+   "ok": true
+  },
+  {
+   "hash": "$2b$04$A/Gh1kDgNzQlvFkTboFJNeHUGeLS034Qxx0SeaQRLYZBn3.bbHOiW",
+   "password": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "ok": true
+  },
+  {
+   "hash": "$2b$04$5zZHmQHKnZQHsp5/q/efauaN.x.eJDXxMl7TkcYDgm0V9NfqbB5h.",
+   "password": "€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€",
+   "ok": true
+  },
+  {
+   "hash": "$2b$04$5zZHmQHKnZQHsp5/q/efauaN.x.eJDXxMl7TkcYDgm0V9NfqbB5h.",
+   "password": "€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€x",
+   "ok": true
+  },
+  {
+   "hash": "$2b$04$5zZHmQHKnZQHsp5/q/efauaN.x.eJDXxMl7TkcYDgm0V9NfqbB5h.",
+   "password": "€€€€€€€€€€€€€€€€€€€€€€€€€€€€€",
+   "ok": true
+  },
+  {
+   "hash": "$2b$04$QeLTebGfdOk92uudiNaXYegQfYmSF4eZk2rqzCf6wMldOX1V4T2TW",
+   "password": " spaces ",
+   "ok": true
+  },
+  {
+   "hash": "$2b$04$QeLTebGfdOk92uudiNaXYegQfYmSF4eZk2rqzCf6wMldOX1V4T2TW",
+   "password": " spaces x",
+   "ok": false
+  },
+  {
+   "hash": "$2b$04$QeLTebGfdOk92uudiNaXYegQfYmSF4eZk2rqzCf6wMldOX1V4T2TW",
+   "password": " spaces",
+   "ok": false
+  }
+ ],
+ "usernames": [
+  {
+   "username": "Owner",
+   "normalized": "owner"
+  },
+  {
+   "username": " owner ",
+   "normalized": "owner"
+  },
+  {
+   "username": "STRASSE",
+   "normalized": "strasse"
+  },
+  {
+   "username": "Straße",
+   "normalized": "strasse"
+  },
+  {
+   "username": "İstanbul",
+   "normalized": "i̇stanbul"
+  },
+  {
+   "username": "\u001cuser\u001f",
+   "normalized": "user"
+  },
+  {
+   "username": " nbsp ",
+   "normalized": "nbsp"
+  },
+  {
+   "username": "ǅ",
+   "normalized": "ǆ"
+  },
+  {
+   "username": "ﬃ",
+   "normalized": "ffi"
+  }
+ ],
+ "store": {
+  "empty": {
+   "stored": null,
+   "saved": {
+    "users": [],
+    "groups": [
+     {
+      "id": "system-admin",
+      "name": "Administrators"
+     },
+     {
+      "id": "system-users",
+      "name": "Users"
+     },
+     {
+      "id": "system-read-only",
+      "name": "Read Only"
+     }
+    ],
+    "credentials": [],
+    "refresh_tokens": []
+   },
+   "is_admin": {}
+  },
+  "pinned": {
+   "stored": {
+    "users": [
+     {
+      "id": "ad967037cffe472e83a9c69032afc830",
+      "group_ids": [
+       "system-read-only"
+      ],
+      "is_owner": false,
+      "is_active": true,
+      "name": "Home Assistant Content",
+      "system_generated": true,
+      "local_only": false
+     },
+     {
+      "id": "0a52d22ca83c4dbfb8a535562fb184ce",
+      "group_ids": [
+       "system-admin"
+      ],
+      "is_owner": true,
+      "is_active": true,
+      "name": "Golden Owner",
+      "system_generated": false,
+      "local_only": false
+     }
+    ],
+    "groups": [
+     {
+      "id": "system-admin",
+      "name": "Administrators"
+     },
+     {
+      "id": "system-users",
+      "name": "Users"
+     },
+     {
+      "id": "system-read-only",
+      "name": "Read Only"
+     }
+    ],
+    "credentials": [
+     {
+      "id": "366f81e28a21443390a52ad143480c69",
+      "user_id": "0a52d22ca83c4dbfb8a535562fb184ce",
+      "auth_provider_type": "homeassistant",
+      "auth_provider_id": null,
+      "data": {
+       "username": "owner"
+      }
+     }
+    ],
+    "refresh_tokens": [
+     {
+      "id": "0e2106a9ea094efdaab6180742abbf87",
+      "user_id": "ad967037cffe472e83a9c69032afc830",
+      "client_id": null,
+      "client_name": null,
+      "client_icon": null,
+      "token_type": "system",
+      "created_at": "2026-11-17T01:29:26.230103+00:00",
+      "access_token_expiration": 1800.0,
+      "token": "82370de784aef7de707918b3d6c12963f64ee26bf37aeb9a8d06da98a5e2b709b300e13073774ef17818abaf501475f99b519a202cf9598dc1841ce2447cce8a",
+      "jwt_key": "97901dae505ed0f0b0220a9caf87e47c355775ca8db4a205d2d94ff4e16115b9df2d70aee112041e2dc24f847c32e32dc49d1e9ffa6a17da7c22d7a668d161a7",
+      "last_used_at": null,
+      "last_used_ip": null,
+      "expire_at": null,
+      "credential_id": null,
+      "version": "2026.12.0.dev0"
+     },
+     {
+      "id": "328139cde3eb4728874c70c825f41aac",
+      "user_id": "0a52d22ca83c4dbfb8a535562fb184ce",
+      "client_id": "http://127.0.0.1:8123/",
+      "client_name": null,
+      "client_icon": null,
+      "token_type": "normal",
+      "created_at": "2026-11-17T01:29:27.277469+00:00",
+      "access_token_expiration": 1800.0,
+      "token": "3e38813a5622254efe15ce7385c780ee1101189267b2092eced243eeec78a61b00348fbc4e706714d2808c7150f7ae7019af113373af6412977bfc51ece77063",
+      "jwt_key": "c32448d8664ad3de1b1fbd8f40f31243563f8d2cb92b5f1345fcf7768974c6d55560d31e361a4af39b4ac7e323649f0dd73a426e48628f54e2d02bfbba6645b3",
+      "last_used_at": "2026-11-17T01:29:27.277506+00:00",
+      "last_used_ip": null,
+      "expire_at": 1802654967.277506,
+      "credential_id": null,
+      "version": "2026.12.0.dev0"
+     }
+    ]
+   },
+   "saved": {
+    "users": [
+     {
+      "id": "ad967037cffe472e83a9c69032afc830",
+      "group_ids": [
+       "system-read-only"
+      ],
+      "is_owner": false,
+      "is_active": true,
+      "name": "Home Assistant Content",
+      "system_generated": true,
+      "local_only": false
+     },
+     {
+      "id": "0a52d22ca83c4dbfb8a535562fb184ce",
+      "group_ids": [
+       "system-admin"
+      ],
+      "is_owner": true,
+      "is_active": true,
+      "name": "Golden Owner",
+      "system_generated": false,
+      "local_only": false
+     }
+    ],
+    "groups": [
+     {
+      "id": "system-admin",
+      "name": "Administrators"
+     },
+     {
+      "id": "system-users",
+      "name": "Users"
+     },
+     {
+      "id": "system-read-only",
+      "name": "Read Only"
+     }
+    ],
+    "credentials": [
+     {
+      "id": "366f81e28a21443390a52ad143480c69",
+      "user_id": "0a52d22ca83c4dbfb8a535562fb184ce",
+      "auth_provider_type": "homeassistant",
+      "auth_provider_id": null,
+      "data": {
+       "username": "owner"
+      }
+     }
+    ],
+    "refresh_tokens": [
+     {
+      "id": "0e2106a9ea094efdaab6180742abbf87",
+      "user_id": "ad967037cffe472e83a9c69032afc830",
+      "client_id": null,
+      "client_name": null,
+      "client_icon": null,
+      "token_type": "system",
+      "created_at": "2026-11-17T01:29:26.230103+00:00",
+      "access_token_expiration": 1800.0,
+      "token": "82370de784aef7de707918b3d6c12963f64ee26bf37aeb9a8d06da98a5e2b709b300e13073774ef17818abaf501475f99b519a202cf9598dc1841ce2447cce8a",
+      "jwt_key": "97901dae505ed0f0b0220a9caf87e47c355775ca8db4a205d2d94ff4e16115b9df2d70aee112041e2dc24f847c32e32dc49d1e9ffa6a17da7c22d7a668d161a7",
+      "last_used_at": null,
+      "last_used_ip": null,
+      "expire_at": null,
+      "credential_id": null,
+      "version": "2026.12.0.dev0"
+     },
+     {
+      "id": "328139cde3eb4728874c70c825f41aac",
+      "user_id": "0a52d22ca83c4dbfb8a535562fb184ce",
+      "client_id": "http://127.0.0.1:8123/",
+      "client_name": null,
+      "client_icon": null,
+      "token_type": "normal",
+      "created_at": "2026-11-17T01:29:27.277469+00:00",
+      "access_token_expiration": 1800.0,
+      "token": "3e38813a5622254efe15ce7385c780ee1101189267b2092eced243eeec78a61b00348fbc4e706714d2808c7150f7ae7019af113373af6412977bfc51ece77063",
+      "jwt_key": "c32448d8664ad3de1b1fbd8f40f31243563f8d2cb92b5f1345fcf7768974c6d55560d31e361a4af39b4ac7e323649f0dd73a426e48628f54e2d02bfbba6645b3",
+      "last_used_at": "2026-11-17T01:29:27.277506+00:00",
+      "last_used_ip": null,
+      "expire_at": 1802654967.277506,
+      "credential_id": null,
+      "version": "2026.12.0.dev0"
+     }
+    ]
+   },
+   "is_admin": {
+    "ad967037cffe472e83a9c69032afc830": false,
+    "0a52d22ca83c4dbfb8a535562fb184ce": true
+   }
+  },
+  "no_groups": {
+   "stored": {
+    "users": [
+     {
+      "id": "u1",
+      "is_owner": true,
+      "is_active": true,
+      "name": "Old",
+      "system_generated": false
+     },
+     {
+      "id": "u2",
+      "is_owner": false,
+      "is_active": true,
+      "name": "Sys",
+      "system_generated": true
+     }
+    ],
+    "credentials": [],
+    "refresh_tokens": []
+   },
+   "saved": {
+    "users": [
+     {
+      "id": "u1",
+      "group_ids": [
+       "system-admin"
+      ],
+      "is_owner": true,
+      "is_active": true,
+      "name": "Old",
+      "system_generated": false,
+      "local_only": false
+     },
+     {
+      "id": "u2",
+      "group_ids": [],
+      "is_owner": false,
+      "is_active": true,
+      "name": "Sys",
+      "system_generated": true,
+      "local_only": false
+     }
+    ],
+    "groups": [
+     {
+      "id": "system-admin",
+      "name": "Administrators"
+     },
+     {
+      "id": "system-read-only",
+      "name": "Read Only"
+     },
+     {
+      "id": "system-users",
+      "name": "Users"
+     }
+    ],
+    "credentials": [],
+    "refresh_tokens": []
+   },
+   "is_admin": {
+    "u1": true,
+    "u2": false
+   }
+  },
+  "group_without_policy": {
+   "stored": {
+    "users": [
+     {
+      "id": "u1",
+      "group_ids": [
+       "g1"
+      ],
+      "is_owner": true,
+      "is_active": true,
+      "name": "A",
+      "system_generated": false,
+      "local_only": true
+     }
+    ],
+    "groups": [
+     {
+      "id": "g1",
+      "name": "Old group"
+     }
+    ],
+    "credentials": [
+     {
+      "id": "c1",
+      "user_id": "u1",
+      "auth_provider_type": "homeassistant",
+      "auth_provider_id": null,
+      "data": {
+       "username": "a"
+      }
+     }
+    ],
+    "refresh_tokens": [
+     {
+      "id": "t0",
+      "user_id": "u1",
+      "client_id": null,
+      "access_token_expiration": 1800,
+      "token": "x",
+      "created_at": "2020-01-01T00:00:00+00:00"
+     },
+     {
+      "id": "t1",
+      "user_id": "u1",
+      "client_id": null,
+      "access_token_expiration": 1800.5,
+      "token": "x",
+      "jwt_key": "k",
+      "created_at": "2020-01-01T00:00:00+00:00"
+     },
+     {
+      "id": "t2",
+      "user_id": "u1",
+      "client_id": "http://x/",
+      "access_token_expiration": 1800,
+      "token": "y",
+      "jwt_key": "k",
+      "created_at": "2020-01-01T00:00:00.000001+02:00",
+      "last_used_at": "2020-01-02T00:00:00+00:00",
+      "credential_id": "c1"
+     },
+     {
+      "id": "t3",
+      "user_id": "u1",
+      "client_id": "http://x/",
+      "access_token_expiration": 1800,
+      "token": "z",
+      "jwt_key": "k",
+      "created_at": "not a date"
+     },
+     {
+      "id": "t4",
+      "user_id": "u1",
+      "client_id": "http://x/",
+      "client_name": "N",
+      "token_type": "long_lived_access_token",
+      "access_token_expiration": 315360000,
+      "token": "w",
+      "jwt_key": "k",
+      "created_at": "2020-01-01 00:00:00",
+      "last_used_at": "",
+      "expire_at": 1700000000,
+      "credential_id": "missing",
+      "version": null
+     }
+    ]
+   },
+   "saved": {
+    "users": [
+     {
+      "id": "u1",
+      "group_ids": [
+       "system-admin"
+      ],
+      "is_owner": true,
+      "is_active": true,
+      "name": "A",
+      "system_generated": false,
+      "local_only": true
+     }
+    ],
+    "groups": [
+     {
+      "id": "system-admin",
+      "name": "Administrators"
+     },
+     {
+      "id": "system-read-only",
+      "name": "Read Only"
+     },
+     {
+      "id": "system-users",
+      "name": "Users"
+     }
+    ],
+    "credentials": [
+     {
+      "id": "c1",
+      "user_id": "u1",
+      "auth_provider_type": "homeassistant",
+      "auth_provider_id": null,
+      "data": {
+       "username": "a"
+      }
+     }
+    ],
+    "refresh_tokens": [
+     {
+      "id": "t1",
+      "user_id": "u1",
+      "client_id": null,
+      "client_name": null,
+      "client_icon": null,
+      "token_type": "system",
+      "created_at": "2020-01-01T00:00:00+00:00",
+      "access_token_expiration": 1800.5,
+      "token": "x",
+      "jwt_key": "k",
+      "last_used_at": null,
+      "last_used_ip": null,
+      "expire_at": null,
+      "credential_id": null,
+      "version": null
+     },
+     {
+      "id": "t2",
+      "user_id": "u1",
+      "client_id": "http://x/",
+      "client_name": null,
+      "client_icon": null,
+      "token_type": "normal",
+      "created_at": "2020-01-01T00:00:00.000001+02:00",
+      "access_token_expiration": 1800.0,
+      "token": "y",
+      "jwt_key": "k",
+      "last_used_at": "2020-01-02T00:00:00+00:00",
+      "last_used_ip": null,
+      "expire_at": null,
+      "credential_id": "c1",
+      "version": null
+     },
+     {
+      "id": "t4",
+      "user_id": "u1",
+      "client_id": "http://x/",
+      "client_name": "N",
+      "client_icon": null,
+      "token_type": "long_lived_access_token",
+      "created_at": "2020-01-01T00:00:00",
+      "access_token_expiration": 315360000.0,
+      "token": "w",
+      "jwt_key": "k",
+      "last_used_at": null,
+      "last_used_ip": null,
+      "expire_at": 1700000000,
+      "credential_id": null,
+      "version": null
+     }
+    ]
+   },
+   "is_admin": {
+    "u1": true
+   }
+  },
+  "custom_groups": {
+   "stored": {
+    "users": [
+     {
+      "id": "u1",
+      "group_ids": [
+       "system-users",
+       "custom",
+       "system-read-only"
+      ],
+      "is_owner": false,
+      "is_active": false,
+      "name": null,
+      "system_generated": false,
+      "local_only": false
+     }
+    ],
+    "groups": [
+     {
+      "id": "custom",
+      "name": "Custom",
+      "policy": {
+       "entities": {
+        "domains": {
+         "light": true
+        }
+       }
+      }
+     },
+     {
+      "id": "system-read-only",
+      "name": "renamed",
+      "policy": {
+       "ignored": true
+      }
+     },
+     {
+      "id": "system-users",
+      "name": "Users"
+     }
+    ],
+    "credentials": [],
+    "refresh_tokens": []
+   },
+   "saved": {
+    "users": [
+     {
+      "id": "u1",
+      "group_ids": [
+       "system-users",
+       "custom",
+       "system-read-only"
+      ],
+      "is_owner": false,
+      "is_active": false,
+      "name": null,
+      "system_generated": false,
+      "local_only": false
+     }
+    ],
+    "groups": [
+     {
+      "id": "custom",
+      "name": "Custom",
+      "policy": {
+       "entities": {
+        "domains": {
+         "light": true
+        }
+       }
+      }
+     },
+     {
+      "id": "system-read-only",
+      "name": "Read Only"
+     },
+     {
+      "id": "system-users",
+      "name": "Users"
+     },
+     {
+      "id": "system-admin",
+      "name": "Administrators"
+     }
+    ],
+    "credentials": [],
+    "refresh_tokens": []
+   },
+   "is_admin": {
+    "u1": false
+   }
+  }
+ }
+}

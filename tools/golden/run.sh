@@ -8,6 +8,7 @@
 #   tools/golden/run.sh platform [domain]  # testdata/golden/platform/<domain>.json
 #   tools/golden/run.sh core       # testdata/golden/core/config.json
 #   tools/golden/run.sh http       # testdata/golden/http/*.json
+#   tools/golden/run.sh auth       # testdata/golden/auth/{cases,transcript}.json
 #   tools/golden/run.sh all
 #
 # Environment overrides:
@@ -214,6 +215,28 @@ run_http() {
 	echo ">> wrote $out" >&2
 }
 
+run_auth() {
+	local out="$REPO/testdata/golden/auth"
+	common_env
+	mkdir -p "$out"
+	echo ">> recording auth_cases" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/auth_cases.py" "$out/cases.json" \
+		"$REPO/testdata/golden/storage/pinned/.storage/auth") >"$TMP/auth.log" 2>&1 || {
+		tail -n 30 "$TMP/auth.log" >&2
+		echo "auth_cases failed; see $TMP/auth.log" >&2
+		exit 1
+	}
+	echo ">> recording auth_transcript" >&2
+	rm -rf "$TMP/auth-config"
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/auth_transcript.py" "$out/transcript.json" \
+		"$REPO/testdata/golden/storage/pinned" "$TMP/auth-config") >"$TMP/auth.log" 2>&1 || {
+		tail -n 30 "$TMP/auth.log" >&2
+		echo "auth_transcript failed; see $TMP/auth.log" >&2
+		exit 1
+	}
+	echo ">> wrote $out" >&2
+}
+
 case "${1:-}" in
 template) ensure_venv && run_template ;;
 storage) ensure_venv && run_storage ;;
@@ -222,9 +245,10 @@ schema) ensure_venv && run_schema ;;
 platform) ensure_venv && run_platform "${2:-}" ;;
 core) ensure_venv && run_core ;;
 http) ensure_venv && run_http ;;
-all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_http ;;
+auth) ensure_venv && run_auth ;;
+all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_http && run_auth ;;
 *)
-	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|http|all}" >&2
+	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|http|auth|all}" >&2
 	exit 2
 	;;
 esac

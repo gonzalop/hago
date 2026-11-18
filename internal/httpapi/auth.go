@@ -102,7 +102,7 @@ func (s *Server) validateAuthHeader(r *http.Request, ri *RequestInfo) bool {
 		return false
 	}
 	id, u, ok := s.auth.ValidateAccessToken(val)
-	if !ok || userNotAllowedDoAuth(u, r) != "" {
+	if !ok || UserNotAllowedDoAuth(u, r) != "" {
 		return false
 	}
 	s.auth.LogAccessTokenUsage(id, ri.Remote.String())
@@ -141,7 +141,7 @@ func (s *Server) validateSignedRequest(r *http.Request, ri *RequestInfo) bool {
 	}
 	iss, _ := claims["iss"].(string)
 	u, ok := s.auth.RefreshTokenUser(iss)
-	if !ok || userNotAllowedDoAuth(u, r) != "" {
+	if !ok || UserNotAllowedDoAuth(u, r) != "" {
 		return false
 	}
 	ri.User, ri.RefreshTokenID = u, iss
