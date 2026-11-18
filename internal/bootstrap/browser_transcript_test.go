@@ -39,7 +39,7 @@ var (
 // closes the gap. The test fails when one of them starts to match.
 var browserGaps = map[string]string{
 	"config_entries/get":               "config entries (stage 4): HA's analytics has a system entry",
-	"get_services":                     "selector config defaults in service descriptions",
+	"get_services":                     "logger's set_level services and lovelace's reload_resources (YAML resources)",
 	"homeassistant/expose_entity/list": "exposed entities (deferred from 2.4)",
 	"render_template":                  "templates over the websocket (stage 3)",
 }
@@ -64,7 +64,7 @@ func browserComparable(typ, text string) string {
 		var m map[string]any
 		_ = json.Unmarshal([]byte(text), &m)
 		return fmt.Sprint(m["success"])
-	case "manifest/list", "frontend/get_translations", "repairs/list_issues", "system_health/info":
+	case "manifest/list", "frontend/get_translations", "get_services", "repairs/list_issues", "system_health/info":
 	default:
 		return text
 	}
@@ -82,6 +82,10 @@ func browserComparable(typ, text string) string {
 		m["result"] = r
 	case map[string]any:
 		switch typ {
+		case "get_services":
+			for _, d := range browserMissing {
+				delete(r, d)
+			}
 		case "frontend/get_translations":
 			res, _ := r["resources"].(map[string]any)
 			for k := range res {

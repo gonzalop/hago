@@ -477,6 +477,35 @@ func StrMap(v any) (any, error) {
 	return d, nil
 }
 
+// StrKeyed is the {str: value} schema: str keys, each value validated.
+func StrKeyed(value Validator) Validator {
+	return func(v any) (any, error) {
+		d, ok := v.(*pyval.Dict)
+		if !ok {
+			return nil, Errorf("expected a dictionary")
+		}
+		out := pyval.NewDict()
+		var errs []*Invalid
+		for i := range d.Len() {
+			k, x := d.At(i)
+			if _, ok := k.(string); !ok {
+				errs = append(errs, prepend(Errorf("extra keys not allowed"), k))
+				continue
+			}
+			nx, err := value(x)
+			if err != nil {
+				errs = append(errs, prepend(err, k).leaves()...)
+				continue
+			}
+			_ = out.Set(k, nx)
+		}
+		if errs != nil {
+			return nil, multiple(errs)
+		}
+		return out, nil
+	}
+}
+
 // ExactSequence validates a list or tuple position by position, keeping
 // its type.
 func ExactSequence(vs ...Validator) Validator {

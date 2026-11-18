@@ -342,7 +342,7 @@ func handleGetServices(c *Conn, m *Msg) error {
 	return nil
 }
 
-// servicesYAMLCache holds parsed services.yaml per domain; the embedded
+// servicesYAMLCache holds loaded services.yaml per domain; the embedded
 // files never change. Values are read-only.
 var servicesYAMLCache sync.Map
 
@@ -352,6 +352,10 @@ func servicesYAML(domain string) *pyval.Dict {
 	}
 	yml, _, _ := metadata.YAML(domain, "services.yaml")
 	d, _ := yml.(*pyval.Dict)
+	if d != nil {
+		// As in HA, a file that does not validate describes nothing.
+		d, _ = loadServices(d)
+	}
 	servicesYAMLCache.Store(domain, d)
 	return d
 }

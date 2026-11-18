@@ -30,8 +30,8 @@ const (
 	ColorModeWhite = "white"
 )
 
-// colorModeNames maps each ColorMode value to its member name.
-var colorModeNames = map[string]string{
+// ColorModeNames maps each ColorMode value to its member name.
+var ColorModeNames = map[string]string{
 	ColorModeUnknown:    "UNKNOWN",
 	ColorModeOnOff:      "ONOFF",
 	ColorModeBrightness: "BRIGHTNESS",

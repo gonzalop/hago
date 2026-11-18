@@ -4,7 +4,7 @@
 #   tools/golden/run.sh template   # testdata/golden/template/*.json
 #   tools/golden/run.sh storage    # testdata/golden/storage/pinned/*
 #   tools/golden/run.sh entity     # testdata/golden/entity/{cases,target,schema}.json, restore/
-#   tools/golden/run.sh schema     # testdata/golden/schema/cases.json
+#   tools/golden/run.sh schema     # testdata/golden/schema/{cases,services}.json
 #   tools/golden/run.sh platform [domain]  # testdata/golden/platform/<domain>.json
 #   tools/golden/run.sh core       # testdata/golden/core/config.json
 #   tools/golden/run.sh http       # testdata/golden/http/*.json
@@ -160,6 +160,13 @@ run_schema() {
 		>"$TMP/schema.log" 2>&1 || {
 		tail -n 30 "$TMP/schema.log" >&2
 		echo "schema_cases failed; see $TMP/schema.log" >&2
+		exit 1
+	}
+	echo ">> recording services_cases" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/services_cases.py" "$out/services.json" \
+		"$REPO/internal/metadata/data") >"$TMP/schema.log" 2>&1 || {
+		tail -n 30 "$TMP/schema.log" >&2
+		echo "services_cases failed; see $TMP/schema.log" >&2
 		exit 1
 	}
 	echo ">> wrote $out" >&2

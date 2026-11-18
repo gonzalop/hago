@@ -1,0 +1,243 @@
+// Package selector is helpers/selector: the selectors' config schemas,
+// which fill in the defaults services.yaml leaves out.
+//
+// shortcut: only the selectors hago's embedded services.yaml files use are
+// ported; another one is "Unknown selector type", and the services golden
+// test fails when an embedded file needs it.
+package selector
+
+import (
+	"fmt"
+	"strings"
+
+	"github.com/gonzalop/hago/internal/components/light"
+	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/schema"
+)
+
+// Validate is validate_selector: {type: config} with the config through
+// the type's CONFIG_SCHEMA.
+func Validate(v any) (any, error) {
+	d, ok := v.(*pyval.Dict)
+	if !ok {
+		return nil, schema.Errorf("Expected a dictionary")
+	}
+	if d.Len() != 1 {
+		keys := make([]string, d.Len())
+		for i := range d.Len() {
+			k, _ := d.At(i)
+			keys[i] = pyval.Str(k)
+		}
+		return nil, schema.Errorf("Only one type can be specified. Found " + strings.Join(keys, ", "))
+	}
+	k, cfg := d.At(0)
+	typ, _ := k.(string)
+	s, ok := selectors[typ]
+	if !ok {
+		return nil, schema.Errorf(fmt.Sprintf("Unknown selector type %s found", pyval.Str(k)))
+	}
+	out, err := s(cfg)
+	if err != nil {
+		return nil, err
+	}
+	return pyval.DictOf(typ, out), nil
+}
+
+// Target is TargetSelector.CONFIG_SCHEMA.
+var Target schema.Validator
+
+var selectors map[string]schema.Validator
+
+// configSchema is make_selector_config_schema: None is {}, and read_only
+// is allowed.
+func configSchema(fields ...schema.Field) schema.Validator {
+	d := schema.NewDict(schema.PreventExtra, append([]schema.Field{schema.F(schema.Optional("read_only"), schema.Bool)}, fields...)...)
+	return func(v any) (any, error) {
+		if v == nil {
+			v = pyval.NewDict()
+		}
+		return d.Validate(v)
+	}
+}
+
+// enums are the base component enums filters name as
+// <domain>.<enum>.<member>: member name to value.
+var enums = map[string]map[string]any{
+	"light.LightEntityFeature": {"EFFECT": int64(light.FeatureEffect), "FLASH": int64(light.FeatureFlash),
+		"TRANSITION": int64(light.FeatureTransition)},
+	"light.ColorMode": func() map[string]any {
+		m := map[string]any{}
+		for v, name := range light.ColorModeNames {
+			m[name] = v
+		}
+		return m
+	}(),
+}
+
+// EnumValue resolves <domain>.<enum>.<member> to the member's value
+// (service.py's _validate_option_or_feature); label names it in errors.
+func EnumValue(label string) schema.Validator {
+	return func(v any) (any, error) {
+		s, _ := v.(string)
+		parts := strings.SplitN(s, ".", 3)
+		if len(parts) != 3 {
+			return nil, schema.Errorf(fmt.Sprintf("Invalid %s '%s', expected <domain>.<enum>.<member>", label, s))
+		}
+		members, ok := enums[parts[0]+"."+parts[1]]
+		if !ok {
+			return nil, schema.Errorf(fmt.Sprintf("Unknown %s enum '%s.%s'", label, parts[0], parts[1]))
+		}
+		val, ok := members[parts[2]]
+		if !ok {
+			return nil, schema.Errorf(fmt.Sprintf("Unknown %s '%s.%s'", label, parts[1], parts[2]))
+		}
+		return val, nil
+	}
+}
+
+// supportedFeatures is _validate_supported_features: the features' mask.
+func supportedFeatures(v any) (any, error) {
+	mask := int64(0)
+	for _, f := range v.(*pyval.List).Items {
+		val, err := EnumValue("supported feature")(f)
+		if err != nil {
+			return nil, err
+		}
+		n, ok := val.(int64)
+		if !ok {
+			return nil, schema.Errorf("Unknown supported feature '" + pyval.Str(f) + "'")
+		}
+		mask |= n
+	}
+	return mask, nil
+}
+
+// entityID is cv.entity_id.
+func entityID(v any) (any, error) {
+	s, err := schema.String(v)
+	if err != nil {
+		return nil, err
+	}
+	id := strings.ToLower(s.(string))
+	if !core.ValidEntityID(id) {
+		return nil, schema.Errorf("Entity ID " + pyval.Str(v) + " is an invalid entity ID")
+	}
+	return id, nil
+}
+
+func init() {
+	opt, def, f := schema.Optional, schema.Default, schema.F
+	strList := schema.All(schema.EnsureList, schema.ListOf(schema.Str))
+	entityFilter := []schema.Field{
+		f(opt("integration"), schema.Str),
+		f(opt("domain"), strList),
+		f(opt("device_class"), strList),
+		f(opt("supported_features"), schema.ListOf(schema.All(strList, supportedFeatures))),
+		f(opt("unit_of_measurement"), strList),
+	}
+	deviceFilter := schema.NewDict(schema.PreventExtra,
+		f(opt("integration"), schema.Str), f(opt("manufacturer"), schema.Str),
+		f(opt("model"), schema.Str), f(opt("model_id"), schema.Str)).Validate
+	entityWithDevice := schema.NewDict(schema.PreventExtra, append(entityFilter, f(opt("device"), deviceFilter))...).Validate
+	enum := func(name string, values ...string) schema.Validator { return schema.CoerceEnum(name, values...) }
+
+	entity := configSchema(
+		f(opt("integration"), schema.Str), f(opt("domain"), strList), f(opt("device_class"), strList),
+		f(opt("exclude_entities"), schema.ListOf(schema.Str)),
+		f(opt("include_entities"), schema.ListOf(schema.Str)),
+		f(def("multiple", false), schema.Boolean),
+		f(def("reorder", false), schema.Boolean),
+		f(opt("filter"), schema.All(schema.EnsureList, schema.ListOf(entityWithDevice))))
+	number := configSchema(
+		f(opt("min"), schema.CoerceFloat), f(opt("max"), schema.CoerceFloat),
+		f(def("step", int64(1)), schema.Any(schema.Literal("any"),
+			schema.All(schema.CoerceFloat, schema.Range(schema.RangeOpts{Min: 1e-3})))),
+		f(opt("unit_of_measurement"), schema.Str),
+		f(opt("mode"), enum("NumberSelectorMode", "box", "slider")),
+		f(opt("translation_key"), schema.Str))
+	selectOption := schema.NewDict(schema.PreventExtra,
+		f(schema.Required("value"), schema.Str), f(schema.Required("label"), schema.Str)).Validate
+
+	selectors = map[string]schema.Validator{
+		"boolean":   configSchema(),
+		"color_rgb": configSchema(),
+		"color_temp": configSchema(
+			f(def("unit", "mired"), enum("ColorTempSelectorUnit", "kelvin", "mired")),
+			f(opt("min"), schema.CoerceInt), f(opt("max"), schema.CoerceInt),
+			f(opt("max_mireds"), schema.CoerceInt), f(opt("min_mireds"), schema.CoerceInt)),
+		"config_entry": configSchema(f(opt("integration"), schema.Str)),
+		"constant": configSchema(
+			f(opt("label"), schema.Str), f(opt("translation_key"), schema.String),
+			f(schema.Required("value"), schema.Any(schema.Str, schema.Int, schema.Bool))),
+		"entity": func(v any) (any, error) {
+			out, err := entity(v)
+			if err != nil {
+				return nil, err
+			}
+			d := out.(*pyval.Dict)
+			if r, _ := d.GetStr("reorder"); r == true {
+				if m, _ := d.GetStr("multiple"); m != true {
+					return nil, schema.Errorf("reorder can only be used when multiple is true")
+				}
+			}
+			return d, nil
+		},
+		"number": func(v any) (any, error) { // validate_slider
+			out, err := number(v)
+			if err != nil {
+				return nil, err
+			}
+			d := out.(*pyval.Dict)
+			_, hasMin := d.GetStr("min")
+			_, hasMax := d.GetStr("max")
+			mode, ok := d.GetStr("mode")
+			if !ok {
+				mode = "box"
+				if hasMin && hasMax {
+					mode = "slider"
+				}
+				_ = d.Set("mode", mode)
+			}
+			if mode == "slider" && !(hasMin && hasMax) {
+				return nil, schema.Errorf("min and max are required in slider mode")
+			}
+			return d, nil
+		},
+		"select": configSchema(
+			f(schema.Required("options"), schema.Any(schema.ListOf(schema.Str), schema.ListOf(selectOption))),
+			f(def("multiple", false), schema.Boolean),
+			f(def("custom_value", false), schema.Boolean),
+			f(opt("mode"), enum("SelectSelectorMode", "list", "dropdown")),
+			f(opt("translation_key"), schema.String),
+			f(def("sort", false), schema.Boolean)),
+		"state": configSchema(
+			f(opt("entity_id"), entityID),
+			f(opt("hide_states"), schema.ListOf(schema.Str)),
+			f(opt("attribute"), schema.Str),
+			f(def("multiple", false), schema.Boolean)),
+		"text": configSchema(
+			f(def("multiline", false), schema.Bool),
+			f(opt("prefix"), schema.Str), f(opt("suffix"), schema.Str),
+			f(opt("type"), enum("TextSelectorType", "color", "date", "datetime-local", "email", "month",
+				"number", "password", "search", "tel", "text", "time", "url", "week")),
+			f(opt("autocomplete"), schema.Str),
+			f(def("multiple", false), schema.Bool)),
+		"theme": configSchema(f(def("include_default", false), schema.Boolean)),
+	}
+	selectors["object"] = configSchema(
+		f(opt("fields"), schema.StrKeyed(schema.NewDict(schema.PreventExtra,
+			f(schema.Required("selector"), Validate),
+			f(opt("default"), nil),
+			f(opt("required"), schema.Bool),
+			f(opt("label"), schema.Str)).Validate)),
+		f(def("multiple", false), schema.Bool),
+		f(opt("label_field"), schema.Str),
+		f(opt("description_field"), schema.Str),
+		f(opt("translation_key"), schema.Str))
+	Target = configSchema(
+		f(opt("entity"), schema.All(schema.EnsureList, schema.ListOf(schema.NewDict(schema.PreventExtra, entityFilter...).Validate))),
+		f(opt("device"), schema.All(schema.EnsureList, schema.ListOf(deviceFilter))),
+		f(opt("primary_entities_only"), schema.Boolean))
+	selectors["target"] = Target
+}

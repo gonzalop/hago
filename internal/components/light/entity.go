@@ -323,7 +323,7 @@ func errorf(l Light, format string, args ...any) error {
 
 // modeRepr is the repr of a ColorMode member (or of a plain string).
 func modeRepr(m string) string {
-	if name, ok := colorModeNames[m]; ok {
+	if name, ok := ColorModeNames[m]; ok {
 		return fmt.Sprintf("<ColorMode.%s: %s>", name, pyval.Repr(m))
 	}
 	return pyval.Repr(m)
