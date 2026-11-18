@@ -5,7 +5,6 @@
 package frontend
 
 import (
-	"context"
 	"errors"
 	"io/fs"
 	"log/slog"
@@ -434,47 +433,26 @@ func (f *Frontend) registerServices(am *auth.Manager) {
 		schema.F(schema.Exclusive("name_dark", "dark_modes"), selected),
 		schema.F(schema.Exclusive("mode", "dark_modes"), schema.In("dark", "light")),
 	).Validate, schema.AtLeastOneKey("name", "name_dark"))
-	f.hass.Services.Register(Domain, "set_theme", &core.Service{
-		Schema: func(d *pyval.Dict) (*pyval.Dict, error) {
-			v, err := setTheme(d)
-			if err != nil {
-				return nil, err
-			}
-			return v.(*pyval.Dict), nil
-		},
-		Handler: adminOnly(am, func(call *core.ServiceCall) error { f.setTheme(call.Data); return nil }),
-	})
-	f.hass.Services.Register(Domain, "reload_themes", &core.Service{
-		Handler: adminOnly(am, func(*core.ServiceCall) error {
-			// shortcut: themes come from YAML (stage 3); reloading finds none.
-			f.mu.Lock()
-			f.themes = pyval.NewDict()
-			if !f.themeExists(f.defaultTheme) {
-				f.defaultTheme = DefaultTheme
-			}
-			if s, ok := f.defaultDark.(string); ok && !f.themeExists(s) {
-				f.defaultDark = nil
-			}
-			f.mu.Unlock()
-			return f.hass.Bus.Fire(eventThemesUpdated, nil, core.OriginLocal, nil)
-		}),
-	})
-}
-
-// adminOnly is async_register_admin_service's check of the calling user.
-func adminOnly(am *auth.Manager, fn func(*core.ServiceCall) error) core.ServiceHandler {
-	return func(_ context.Context, call *core.ServiceCall) (*pyval.Dict, error) {
-		if uid := call.Context.UserID; uid != "" {
-			u := am.User(uid)
-			if u == nil {
-				return nil, &core.Unauthorized{Context: call.Context, UserID: uid} // UnknownUser
-			}
-			if !u.IsAdmin() {
-				return nil, &core.Unauthorized{Context: call.Context}
-			}
+	am.RegisterAdminService(Domain, "set_theme", func(d *pyval.Dict) (*pyval.Dict, error) {
+		v, err := setTheme(d)
+		if err != nil {
+			return nil, err
 		}
-		return nil, fn(call)
-	}
+		return v.(*pyval.Dict), nil
+	}, func(call *core.ServiceCall) error { f.setTheme(call.Data); return nil })
+	am.RegisterAdminService(Domain, "reload_themes", nil, func(*core.ServiceCall) error {
+		// shortcut: themes come from YAML (stage 3); reloading finds none.
+		f.mu.Lock()
+		f.themes = pyval.NewDict()
+		if !f.themeExists(f.defaultTheme) {
+			f.defaultTheme = DefaultTheme
+		}
+		if s, ok := f.defaultDark.(string); ok && !f.themeExists(s) {
+			f.defaultDark = nil
+		}
+		f.mu.Unlock()
+		return f.hass.Bus.Fire(eventThemesUpdated, nil, core.OriginLocal, nil)
+	})
 }
 
 // setTheme is _set_theme.

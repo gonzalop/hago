@@ -10,6 +10,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/collection"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/frontend"
@@ -34,6 +35,7 @@ var errConfigNotFound = errors.New("config not found")
 
 // Options configure Setup.
 type Options struct {
+	Auth     *auth.Manager
 	WS       *wsapi.API
 	Frontend *frontend.Frontend
 	Log      *slog.Logger
@@ -168,7 +170,10 @@ func Setup(h *core.Hass, o Options) (*Lovelace, error) {
 		CreateFields: dashboardCreateFields, UpdateFields: dashboardUpdateFields,
 		List: &wsapi.Command{Handler: l.wsListDashboards}})
 	// shortcut: YAML dashboards and resource_mode yaml come with the YAML
-	// loader.
+	// loader; until then reload_resources always finds storage mode.
+	o.Auth.RegisterAdminService(Domain, "reload_resources", nil, func(*core.ServiceCall) error {
+		return &core.ServiceValidationError{TranslationDomain: Domain, TranslationKey: "resources_not_yaml_mode"}
+	})
 	return l, nil
 }
 

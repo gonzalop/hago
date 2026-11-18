@@ -77,6 +77,8 @@ type Instance struct {
 type Options struct {
 	ConfigDir string
 	Log       *slog.Logger
+	// LogLevel is Log's level, which logger.set_default_level changes.
+	LogLevel *slog.LevelVar
 	// Setup runs after the registries, core config and restore state are
 	// loaded and before the instance starts: components and their
 	// platforms are set up here.
@@ -182,9 +184,9 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		logger.Setup(cfg, in.WS)
+		logger.Setup(h, cfg, logger.Options{Auth: am, WS: in.WS, Level: o.LogLevel})
 		blueprint.Setup(in.WS)
-		if _, err := zone.Setup(h, m, cfg, in.WS); err != nil {
+		if _, err := zone.Setup(h, m, am, cfg, in.WS); err != nil {
 			in.Stop(context.Background())
 			return nil, err
 		}
@@ -212,7 +214,7 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		ll, err := lovelace.Setup(h, lovelace.Options{WS: in.WS, Frontend: in.Frontend, Log: o.Log})
+		ll, err := lovelace.Setup(h, lovelace.Options{Auth: am, WS: in.WS, Frontend: in.Frontend, Log: o.Log})
 		if err != nil {
 			in.Stop(context.Background())
 			return nil, err

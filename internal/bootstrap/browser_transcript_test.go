@@ -39,7 +39,6 @@ var (
 // closes the gap. The test fails when one of them starts to match.
 var browserGaps = map[string]string{
 	"config_entries/get":               "config entries (stage 4): HA's analytics has a system entry",
-	"get_services":                     "logger's set_level services and lovelace's reload_resources (YAML resources)",
 	"homeassistant/expose_entity/list": "exposed entities (deferred from 2.4)",
 	"render_template":                  "templates over the websocket (stage 3)",
 }

@@ -395,6 +395,9 @@ func insertionSort(xs []any) {
 // Lower is str(v).lower().
 func Lower(v any) (any, error) { return strings.ToLower(pyval.Str(v)), nil }
 
+// Upper is str(v).upper().
+func Upper(v any) (any, error) { return strings.ToUpper(pyval.Str(v)), nil }
+
 // Sequences.
 
 func items(v any) ([]any, bool) {

@@ -9,6 +9,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/collection"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
@@ -218,10 +219,11 @@ func homeConfig(cfg *coreconfig.Config) *pyval.Dict {
 
 // Setup sets up the zone component (async_setup).
 //
-// shortcut: zones from configuration.yaml and the reload service arrive
-// with the YAML loader (stage 3).
-func Setup(h *core.Hass, m *entity.Manager, cfg *coreconfig.Config, ws *wsapi.API) (*collection.Collection, error) {
+// shortcut: zones from configuration.yaml arrive with the YAML loader
+// (stage 3); until then the reload service finds none and changes nothing.
+func Setup(h *core.Hass, m *entity.Manager, am *auth.Manager, cfg *coreconfig.Config, ws *wsapi.API) (*collection.Collection, error) {
 	comp := m.NewComponent(Domain, 0)
+	am.RegisterAdminService(Domain, "reload", nil, func(*core.ServiceCall) error { return nil })
 	coll := collection.New(storage.New(h, 1, 1, Domain, storage.Options{}), collection.Hooks{
 		Create: func(d *pyval.Dict) (*pyval.Dict, error) {
 			v, err := createSchema.Validate(d)

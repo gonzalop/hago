@@ -1,6 +1,7 @@
 package auth
 
 import (
+	"context"
 	"encoding/base64"
 	"errors"
 	"fmt"
@@ -16,6 +17,7 @@ import (
 	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/jwt"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/schema"
 )
 
 // ErrDuplicateCredentials is DuplicateCredentialsError: new credentials
@@ -121,6 +123,36 @@ func (m *Manager) User(id string) *User { return m.store.User(id) }
 
 // UserByCredentials returns the user holding the credentials, or nil.
 func (m *Manager) UserByCredentials(c *Credentials) *User { return m.store.userByCredentials(c) }
+
+// noData is async_register_admin_service's default schema.
+var noData = schema.NewDict(schema.PreventExtra)
+
+// RegisterAdminService is async_register_admin_service: fn runs when the
+// calling user, if any, is an admin. A nil sch takes no data.
+func (m *Manager) RegisterAdminService(domain, service string, sch core.ServiceSchema, fn func(*core.ServiceCall) error) {
+	if sch == nil {
+		sch = func(d *pyval.Dict) (*pyval.Dict, error) {
+			v, err := noData.Validate(d)
+			if err != nil {
+				return nil, err
+			}
+			return v.(*pyval.Dict), nil
+		}
+	}
+	m.hass.Services.Register(domain, service, &core.Service{Schema: sch,
+		Handler: func(_ context.Context, call *core.ServiceCall) (*pyval.Dict, error) {
+			if uid := call.Context.UserID; uid != "" {
+				u := m.User(uid)
+				if u == nil {
+					return nil, &core.Unauthorized{Context: call.Context, UserID: uid} // UnknownUser
+				}
+				if !u.IsAdmin() {
+					return nil, &core.Unauthorized{Context: call.Context}
+				}
+			}
+			return nil, fn(call)
+		}})
+}
 
 func (m *Manager) fire(typ, userID string) {
 	_ = m.hass.Bus.Fire(typ, pyval.DictOf("user_id", userID), core.OriginLocal, nil)

@@ -18,6 +18,7 @@ const (
 	EventHomeAssistantStarted    = "homeassistant_started"
 	EventHomeAssistantStop       = "homeassistant_stop"
 	EventHomeAssistantFinalWrite = "homeassistant_final_write"
+	EventLoggingChanged          = "logging_changed"
 	EventServiceRegistered       = "service_registered"
 	EventServiceRemoved          = "service_removed"
 	EventStateChanged            = "state_changed"

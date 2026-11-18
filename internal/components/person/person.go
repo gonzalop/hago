@@ -277,11 +277,13 @@ func (p *Person) UpdateConfig(config *pyval.Dict) {
 
 // Setup sets up the person component (async_setup).
 //
-// shortcut: persons from configuration.yaml, the reload service and the
-// storage version 1 migration are not supported; pictures need
-// image_upload, so update_own_profile only changes the name.
+// shortcut: persons from configuration.yaml and the storage version 1
+// migration are not supported, so the reload service finds no YAML
+// persons and changes nothing; pictures need image_upload, so
+// update_own_profile only changes the name.
 func Setup(h *core.Hass, m *entity.Manager, am *auth.Manager, ws *wsapi.API) (*collection.Collection, error) {
 	comp := m.NewComponent(Domain, 0)
+	am.RegisterAdminService(Domain, "reload", nil, func(*core.ServiceCall) error { return nil })
 	var coll *collection.Collection
 	validateUser := func(id string, current any) error {
 		if id == "" || id == current {
