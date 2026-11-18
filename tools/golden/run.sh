@@ -6,6 +6,7 @@
 #   tools/golden/run.sh entity     # testdata/golden/entity/{cases,target,schema}.json, restore/
 #   tools/golden/run.sh schema     # testdata/golden/schema/cases.json
 #   tools/golden/run.sh platform [domain]  # testdata/golden/platform/<domain>.json
+#   tools/golden/run.sh core       # testdata/golden/core/config.json
 #   tools/golden/run.sh all
 #
 # Environment overrides:
@@ -180,15 +181,31 @@ run_platform() {
 	echo ">> wrote $out" >&2
 }
 
+run_core() {
+	local out="$REPO/testdata/golden/core"
+	common_env
+	mkdir -p "$out"
+	echo ">> recording coreconfig_cases" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/coreconfig_cases.py" "$out/config.json" \
+		"$REPO/testdata/golden/storage/pinned/.storage/core.config") \
+		>"$TMP/core.log" 2>&1 || {
+		tail -n 30 "$TMP/core.log" >&2
+		echo "coreconfig_cases failed; see $TMP/core.log" >&2
+		exit 1
+	}
+	echo ">> wrote $out" >&2
+}
+
 case "${1:-}" in
 template) ensure_venv && run_template ;;
 storage) ensure_venv && run_storage ;;
 entity) ensure_venv && run_entity ;;
 schema) ensure_venv && run_schema ;;
 platform) ensure_venv && run_platform "${2:-}" ;;
-all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform ;;
+core) ensure_venv && run_core ;;
+all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core ;;
 *)
-	echo "usage: $0 {template|storage|entity|schema|platform [domain]|all}" >&2
+	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|all}" >&2
 	exit 2
 	;;
 esac

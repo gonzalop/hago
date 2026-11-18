@@ -1,0 +1,659 @@
+{
+ "steps": [
+  {
+   "name": "defaults",
+   "error": null,
+   "events": [],
+   "stored": null,
+   "issues": [],
+   "as_dict": {
+    "config_source": "default",
+    "country": null,
+    "currency": "EUR",
+    "debug": false,
+    "elevation": 0,
+    "external_url": null,
+    "internal_url": null,
+    "language": "en",
+    "latitude": 0,
+    "location_name": "Home",
+    "longitude": 0,
+    "radius": 100,
+    "recovery_mode": false,
+    "safe_mode": false,
+    "state": "RUNNING",
+    "time_zone": "UTC",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "version": "2026.12.0.dev0"
+   }
+  },
+  {
+   "name": "load",
+   "error": null,
+   "events": [],
+   "stored": "{\n  \"version\": 1,\n  \"minor_version\": 4,\n  \"key\": \"core.config\",\n  \"data\": {\n    \"latitude\": 52.3731,\n    \"longitude\": 4.8922,\n    \"elevation\": 2,\n    \"unit_system_v2\": \"metric\",\n    \"location_name\": \"Hago Golden\",\n    \"time_zone\": \"Europe/Amsterdam\",\n    \"external_url\": null,\n    \"internal_url\": null,\n    \"currency\": \"EUR\",\n    \"country\": \"NL\",\n    \"language\": \"en\",\n    \"radius\": 150\n  }\n}",
+   "issues": [],
+   "as_dict": {
+    "config_source": "storage",
+    "country": "NL",
+    "currency": "EUR",
+    "debug": false,
+    "elevation": 2,
+    "external_url": null,
+    "internal_url": null,
+    "language": "en",
+    "latitude": 52.3731,
+    "location_name": "Hago Golden",
+    "longitude": 4.8922,
+    "radius": 150,
+    "recovery_mode": false,
+    "safe_mode": false,
+    "state": "RUNNING",
+    "time_zone": "Europe/Amsterdam",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "version": "2026.12.0.dev0"
+   }
+  },
+  {
+   "name": "currency_historic",
+   "kwargs": {
+    "currency": "DEM"
+   },
+   "error": null,
+   "events": [
+    {
+     "currency": "DEM"
+    }
+   ],
+   "stored": "{\n  \"version\": 1,\n  \"minor_version\": 4,\n  \"key\": \"core.config\",\n  \"data\": {\n    \"latitude\": 52.3731,\n    \"longitude\": 4.8922,\n    \"elevation\": 2,\n    \"unit_system_v2\": \"metric\",\n    \"location_name\": \"Hago Golden\",\n    \"time_zone\": \"Europe/Amsterdam\",\n    \"external_url\": null,\n    \"internal_url\": null,\n    \"currency\": \"DEM\",\n    \"country\": \"NL\",\n    \"language\": \"en\",\n    \"radius\": 150\n  }\n}",
+   "issues": [
+    {
+     "issue_id": "historic_currency",
+     "is_fixable": false,
+     "learn_more_url": "homeassistant://config/general",
+     "severity": "warning",
+     "translation_key": "historic_currency",
+     "translation_placeholders": {
+      "currency": "DEM"
+     }
+    }
+   ],
+   "as_dict": {
+    "config_source": "storage",
+    "country": "NL",
+    "currency": "DEM",
+    "debug": false,
+    "elevation": 2,
+    "external_url": null,
+    "internal_url": null,
+    "language": "en",
+    "latitude": 52.3731,
+    "location_name": "Hago Golden",
+    "longitude": 4.8922,
+    "radius": 150,
+    "recovery_mode": false,
+    "safe_mode": false,
+    "state": "RUNNING",
+    "time_zone": "Europe/Amsterdam",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "version": "2026.12.0.dev0"
+   }
+  },
+  {
+   "name": "currency_back",
+   "kwargs": {
+    "currency": "USD"
+   },
+   "error": null,
+   "events": [
+    {
+     "currency": "USD"
+    }
+   ],
+   "stored": "{\n  \"version\": 1,\n  \"minor_version\": 4,\n  \"key\": \"core.config\",\n  \"data\": {\n    \"latitude\": 52.3731,\n    \"longitude\": 4.8922,\n    \"elevation\": 2,\n    \"unit_system_v2\": \"metric\",\n    \"location_name\": \"Hago Golden\",\n    \"time_zone\": \"Europe/Amsterdam\",\n    \"external_url\": null,\n    \"internal_url\": null,\n    \"currency\": \"USD\",\n    \"country\": \"NL\",\n    \"language\": \"en\",\n    \"radius\": 150\n  }\n}",
+   "issues": [],
+   "as_dict": {
+    "config_source": "storage",
+    "country": "NL",
+    "currency": "USD",
+    "debug": false,
+    "elevation": 2,
+    "external_url": null,
+    "internal_url": null,
+    "language": "en",
+    "latitude": 52.3731,
+    "location_name": "Hago Golden",
+    "longitude": 4.8922,
+    "radius": 150,
+    "recovery_mode": false,
+    "safe_mode": false,
+    "state": "RUNNING",
+    "time_zone": "Europe/Amsterdam",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "version": "2026.12.0.dev0"
+   }
+  },
+  {
+   "name": "country_none",
+   "kwargs": {
+    "country": null
+   },
+   "error": null,
+   "events": [
+    {
+     "country": null
+    }
+   ],
+   "stored": "{\n  \"version\": 1,\n  \"minor_version\": 4,\n  \"key\": \"core.config\",\n  \"data\": {\n    \"latitude\": 52.3731,\n    \"longitude\": 4.8922,\n    \"elevation\": 2,\n    \"unit_system_v2\": \"metric\",\n    \"location_name\": \"Hago Golden\",\n    \"time_zone\": \"Europe/Amsterdam\",\n    \"external_url\": null,\n    \"internal_url\": null,\n    \"currency\": \"USD\",\n    \"country\": null,\n    \"language\": \"en\",\n    \"radius\": 150\n  }\n}",
+   "issues": [
+    {
+     "issue_id": "country_not_configured",
+     "is_fixable": false,
+     "learn_more_url": "homeassistant://config/general",
+     "severity": "warning",
+     "translation_key": "country_not_configured",
+     "translation_placeholders": null
+    }
+   ],
+   "as_dict": {
+    "config_source": "storage",
+    "country": null,
+    "currency": "USD",
+    "debug": false,
+    "elevation": 2,
+    "external_url": null,
+    "internal_url": null,
+    "language": "en",
+    "latitude": 52.3731,
+    "location_name": "Hago Golden",
+    "longitude": 4.8922,
+    "radius": 150,
+    "recovery_mode": false,
+    "safe_mode": false,
+    "state": "RUNNING",
+    "time_zone": "Europe/Amsterdam",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "version": "2026.12.0.dev0"
+   }
+  },
+  {
+   "name": "country_set",
+   "kwargs": {
+    "country": "US"
+   },
+   "error": null,
+   "events": [
+    {
+     "country": "US"
+    }
+   ],
+   "stored": "{\n  \"version\": 1,\n  \"minor_version\": 4,\n  \"key\": \"core.config\",\n  \"data\": {\n    \"latitude\": 52.3731,\n    \"longitude\": 4.8922,\n    \"elevation\": 2,\n    \"unit_system_v2\": \"metric\",\n    \"location_name\": \"Hago Golden\",\n    \"time_zone\": \"Europe/Amsterdam\",\n    \"external_url\": null,\n    \"internal_url\": null,\n    \"currency\": \"USD\",\n    \"country\": \"US\",\n    \"language\": \"en\",\n    \"radius\": 150\n  }\n}",
+   "issues": [],
+   "as_dict": {
+    "config_source": "storage",
+    "country": "US",
+    "currency": "USD",
+    "debug": false,
+    "elevation": 2,
+    "external_url": null,
+    "internal_url": null,
+    "language": "en",
+    "latitude": 52.3731,
+    "location_name": "Hago Golden",
+    "longitude": 4.8922,
+    "radius": 150,
+    "recovery_mode": false,
+    "safe_mode": false,
+    "state": "RUNNING",
+    "time_zone": "Europe/Amsterdam",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "version": "2026.12.0.dev0"
+   }
+  },
+  {
+   "name": "location",
+   "kwargs": {
+    "latitude": 40.7128,
+    "longitude": -74.006,
+    "elevation": 10,
+    "radius": 200,
+    "location_name": "New York"
+   },
+   "error": null,
+   "events": [
+    {
+     "latitude": 40.7128,
+     "longitude": -74.006,
+     "elevation": 10,
+     "radius": 200,
+     "location_name": "New York"
+    }
+   ],
+   "stored": "{\n  \"version\": 1,\n  \"minor_version\": 4,\n  \"key\": \"core.config\",\n  \"data\": {\n    \"latitude\": 40.7128,\n    \"longitude\": -74.006,\n    \"elevation\": 10,\n    \"unit_system_v2\": \"metric\",\n    \"location_name\": \"New York\",\n    \"time_zone\": \"Europe/Amsterdam\",\n    \"external_url\": null,\n    \"internal_url\": null,\n    \"currency\": \"USD\",\n    \"country\": \"US\",\n    \"language\": \"en\",\n    \"radius\": 200\n  }\n}",
+   "issues": [],
+   "as_dict": {
+    "config_source": "storage",
+    "country": "US",
+    "currency": "USD",
+    "debug": false,
+    "elevation": 10,
+    "external_url": null,
+    "internal_url": null,
+    "language": "en",
+    "latitude": 40.7128,
+    "location_name": "New York",
+    "longitude": -74.006,
+    "radius": 200,
+    "recovery_mode": false,
+    "safe_mode": false,
+    "state": "RUNNING",
+    "time_zone": "Europe/Amsterdam",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "version": "2026.12.0.dev0"
+   }
+  },
+  {
+   "name": "time_zone",
+   "kwargs": {
+    "time_zone": "America/New_York"
+   },
+   "error": null,
+   "events": [
+    {
+     "time_zone": "America/New_York"
+    }
+   ],
+   "stored": "{\n  \"version\": 1,\n  \"minor_version\": 4,\n  \"key\": \"core.config\",\n  \"data\": {\n    \"latitude\": 40.7128,\n    \"longitude\": -74.006,\n    \"elevation\": 10,\n    \"unit_system_v2\": \"metric\",\n    \"location_name\": \"New York\",\n    \"time_zone\": \"America/New_York\",\n    \"external_url\": null,\n    \"internal_url\": null,\n    \"currency\": \"USD\",\n    \"country\": \"US\",\n    \"language\": \"en\",\n    \"radius\": 200\n  }\n}",
+   "issues": [],
+   "as_dict": {
+    "config_source": "storage",
+    "country": "US",
+    "currency": "USD",
+    "debug": false,
+    "elevation": 10,
+    "external_url": null,
+    "internal_url": null,
+    "language": "en",
+    "latitude": 40.7128,
+    "location_name": "New York",
+    "longitude": -74.006,
+    "radius": 200,
+    "recovery_mode": false,
+    "safe_mode": false,
+    "state": "RUNNING",
+    "time_zone": "America/New_York",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "version": "2026.12.0.dev0"
+   }
+  },
+  {
+   "name": "us_customary",
+   "kwargs": {
+    "unit_system": "us_customary"
+   },
+   "error": null,
+   "events": [
+    {
+     "unit_system": "us_customary"
+    }
+   ],
+   "stored": "{\n  \"version\": 1,\n  \"minor_version\": 4,\n  \"key\": \"core.config\",\n  \"data\": {\n    \"latitude\": 40.7128,\n    \"longitude\": -74.006,\n    \"elevation\": 10,\n    \"unit_system_v2\": \"us_customary\",\n    \"location_name\": \"New York\",\n    \"time_zone\": \"America/New_York\",\n    \"external_url\": null,\n    \"internal_url\": null,\n    \"currency\": \"USD\",\n    \"country\": \"US\",\n    \"language\": \"en\",\n    \"radius\": 200\n  }\n}",
+   "issues": [],
+   "as_dict": {
+    "config_source": "storage",
+    "country": "US",
+    "currency": "USD",
+    "debug": false,
+    "elevation": 10,
+    "external_url": null,
+    "internal_url": null,
+    "language": "en",
+    "latitude": 40.7128,
+    "location_name": "New York",
+    "longitude": -74.006,
+    "radius": 200,
+    "recovery_mode": false,
+    "safe_mode": false,
+    "state": "RUNNING",
+    "time_zone": "America/New_York",
+    "unit_system": {
+     "length": "mi",
+     "accumulated_precipitation": "in",
+     "area": "ft²",
+     "mass": "lb",
+     "pressure": "psi",
+     "temperature": "°F",
+     "volume": "gal",
+     "wind_speed": "mph"
+    },
+    "version": "2026.12.0.dev0"
+   }
+  },
+  {
+   "name": "unit_system_bogus",
+   "kwargs": {
+    "unit_system": "bogus"
+   },
+   "error": null,
+   "events": [
+    {
+     "unit_system": "bogus"
+    }
+   ],
+   "stored": "{\n  \"version\": 1,\n  \"minor_version\": 4,\n  \"key\": \"core.config\",\n  \"data\": {\n    \"latitude\": 40.7128,\n    \"longitude\": -74.006,\n    \"elevation\": 10,\n    \"unit_system_v2\": \"metric\",\n    \"location_name\": \"New York\",\n    \"time_zone\": \"America/New_York\",\n    \"external_url\": null,\n    \"internal_url\": null,\n    \"currency\": \"USD\",\n    \"country\": \"US\",\n    \"language\": \"en\",\n    \"radius\": 200\n  }\n}",
+   "issues": [],
+   "as_dict": {
+    "config_source": "storage",
+    "country": "US",
+    "currency": "USD",
+    "debug": false,
+    "elevation": 10,
+    "external_url": null,
+    "internal_url": null,
+    "language": "en",
+    "latitude": 40.7128,
+    "location_name": "New York",
+    "longitude": -74.006,
+    "radius": 200,
+    "recovery_mode": false,
+    "safe_mode": false,
+    "state": "RUNNING",
+    "time_zone": "America/New_York",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "version": "2026.12.0.dev0"
+   }
+  },
+  {
+   "name": "urls",
+   "kwargs": {
+    "external_url": "https://example.com",
+    "internal_url": "http://10.0.0.2:8123"
+   },
+   "error": null,
+   "events": [
+    {
+     "external_url": "https://example.com",
+     "internal_url": "http://10.0.0.2:8123"
+    }
+   ],
+   "stored": "{\n  \"version\": 1,\n  \"minor_version\": 4,\n  \"key\": \"core.config\",\n  \"data\": {\n    \"latitude\": 40.7128,\n    \"longitude\": -74.006,\n    \"elevation\": 10,\n    \"unit_system_v2\": \"metric\",\n    \"location_name\": \"New York\",\n    \"time_zone\": \"America/New_York\",\n    \"external_url\": \"https://example.com\",\n    \"internal_url\": \"http://10.0.0.2:8123\",\n    \"currency\": \"USD\",\n    \"country\": \"US\",\n    \"language\": \"en\",\n    \"radius\": 200\n  }\n}",
+   "issues": [],
+   "as_dict": {
+    "config_source": "storage",
+    "country": "US",
+    "currency": "USD",
+    "debug": false,
+    "elevation": 10,
+    "external_url": "https://example.com",
+    "internal_url": "http://10.0.0.2:8123",
+    "language": "en",
+    "latitude": 40.7128,
+    "location_name": "New York",
+    "longitude": -74.006,
+    "radius": 200,
+    "recovery_mode": false,
+    "safe_mode": false,
+    "state": "RUNNING",
+    "time_zone": "America/New_York",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "version": "2026.12.0.dev0"
+   }
+  },
+  {
+   "name": "urls_none",
+   "kwargs": {
+    "external_url": null,
+    "internal_url": null
+   },
+   "error": null,
+   "events": [
+    {
+     "external_url": null,
+     "internal_url": null
+    }
+   ],
+   "stored": "{\n  \"version\": 1,\n  \"minor_version\": 4,\n  \"key\": \"core.config\",\n  \"data\": {\n    \"latitude\": 40.7128,\n    \"longitude\": -74.006,\n    \"elevation\": 10,\n    \"unit_system_v2\": \"metric\",\n    \"location_name\": \"New York\",\n    \"time_zone\": \"America/New_York\",\n    \"external_url\": null,\n    \"internal_url\": null,\n    \"currency\": \"USD\",\n    \"country\": \"US\",\n    \"language\": \"en\",\n    \"radius\": 200\n  }\n}",
+   "issues": [],
+   "as_dict": {
+    "config_source": "storage",
+    "country": "US",
+    "currency": "USD",
+    "debug": false,
+    "elevation": 10,
+    "external_url": null,
+    "internal_url": null,
+    "language": "en",
+    "latitude": 40.7128,
+    "location_name": "New York",
+    "longitude": -74.006,
+    "radius": 200,
+    "recovery_mode": false,
+    "safe_mode": false,
+    "state": "RUNNING",
+    "time_zone": "America/New_York",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "version": "2026.12.0.dev0"
+   }
+  },
+  {
+   "name": "language",
+   "kwargs": {
+    "language": "es"
+   },
+   "error": null,
+   "events": [
+    {
+     "language": "es"
+    }
+   ],
+   "stored": "{\n  \"version\": 1,\n  \"minor_version\": 4,\n  \"key\": \"core.config\",\n  \"data\": {\n    \"latitude\": 40.7128,\n    \"longitude\": -74.006,\n    \"elevation\": 10,\n    \"unit_system_v2\": \"metric\",\n    \"location_name\": \"New York\",\n    \"time_zone\": \"America/New_York\",\n    \"external_url\": null,\n    \"internal_url\": null,\n    \"currency\": \"USD\",\n    \"country\": \"US\",\n    \"language\": \"es\",\n    \"radius\": 200\n  }\n}",
+   "issues": [],
+   "as_dict": {
+    "config_source": "storage",
+    "country": "US",
+    "currency": "USD",
+    "debug": false,
+    "elevation": 10,
+    "external_url": null,
+    "internal_url": null,
+    "language": "es",
+    "latitude": 40.7128,
+    "location_name": "New York",
+    "longitude": -74.006,
+    "radius": 200,
+    "recovery_mode": false,
+    "safe_mode": false,
+    "state": "RUNNING",
+    "time_zone": "America/New_York",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "version": "2026.12.0.dev0"
+   }
+  },
+  {
+   "name": "time_zone_bad",
+   "kwargs": {
+    "time_zone": "Not/AZone"
+   },
+   "error": "Received invalid time zone Not/AZone",
+   "events": [],
+   "stored": "{\n  \"version\": 1,\n  \"minor_version\": 4,\n  \"key\": \"core.config\",\n  \"data\": {\n    \"latitude\": 40.7128,\n    \"longitude\": -74.006,\n    \"elevation\": 10,\n    \"unit_system_v2\": \"metric\",\n    \"location_name\": \"New York\",\n    \"time_zone\": \"America/New_York\",\n    \"external_url\": null,\n    \"internal_url\": null,\n    \"currency\": \"USD\",\n    \"country\": \"US\",\n    \"language\": \"es\",\n    \"radius\": 200\n  }\n}",
+   "issues": [],
+   "as_dict": {
+    "config_source": "storage",
+    "country": "US",
+    "currency": "USD",
+    "debug": false,
+    "elevation": 10,
+    "external_url": null,
+    "internal_url": null,
+    "language": "es",
+    "latitude": 40.7128,
+    "location_name": "New York",
+    "longitude": -74.006,
+    "radius": 200,
+    "recovery_mode": false,
+    "safe_mode": false,
+    "state": "RUNNING",
+    "time_zone": "America/New_York",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "version": "2026.12.0.dev0"
+   }
+  },
+  {
+   "name": "empty",
+   "kwargs": {},
+   "error": null,
+   "events": [
+    {}
+   ],
+   "stored": "{\n  \"version\": 1,\n  \"minor_version\": 4,\n  \"key\": \"core.config\",\n  \"data\": {\n    \"latitude\": 40.7128,\n    \"longitude\": -74.006,\n    \"elevation\": 10,\n    \"unit_system_v2\": \"metric\",\n    \"location_name\": \"New York\",\n    \"time_zone\": \"America/New_York\",\n    \"external_url\": null,\n    \"internal_url\": null,\n    \"currency\": \"USD\",\n    \"country\": \"US\",\n    \"language\": \"es\",\n    \"radius\": 200\n  }\n}",
+   "issues": [],
+   "as_dict": {
+    "config_source": "storage",
+    "country": "US",
+    "currency": "USD",
+    "debug": false,
+    "elevation": 10,
+    "external_url": null,
+    "internal_url": null,
+    "language": "es",
+    "latitude": 40.7128,
+    "location_name": "New York",
+    "longitude": -74.006,
+    "radius": 200,
+    "recovery_mode": false,
+    "safe_mode": false,
+    "state": "RUNNING",
+    "time_zone": "America/New_York",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "version": "2026.12.0.dev0"
+   }
+  }
+ ]
+}

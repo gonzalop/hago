@@ -4,6 +4,7 @@ package main
 import (
 	"fmt"
 	"os"
+	_ "time/tzdata" // time zones without a system zoneinfo (FROM scratch)
 
 	"github.com/gonzalop/hago/internal/compat"
 )
@@ -18,6 +19,7 @@ const usage = `usage: hago <command>
 
 commands:
   version         print version information
+  run [-demo] <dir>  run on config dir <dir> until interrupted
   demo <dir>      run a demo instance on config dir <dir> and stop
   check <dir>     check that hago reads and rewrites <dir>/.storage unchanged`
 
@@ -33,6 +35,12 @@ func run(args []string) int {
 	switch cmd {
 	case "version":
 		fmt.Printf("hago %s (built %s), compatible with Home Assistant %s\n", Version, BuildDate, compat.HAVersion)
+		return 0
+	case "run":
+		if err := runServe(args[1:]); err != nil {
+			fmt.Fprintln(os.Stderr, "hago:", err)
+			return 1
+		}
 		return 0
 	case "demo", "check":
 		if len(args) != 2 {

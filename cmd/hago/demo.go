@@ -7,7 +7,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/gonzalop/hago/internal/compat"
+	"github.com/gonzalop/hago/internal/bootstrap"
 	"github.com/gonzalop/hago/internal/components/button"
 	"github.com/gonzalop/hago/internal/components/light"
 	"github.com/gonzalop/hago/internal/components/number"
@@ -16,6 +16,7 @@ import (
 	switchcomp "github.com/gonzalop/hago/internal/components/switch"
 	"github.com/gonzalop/hago/internal/components/text"
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
@@ -24,27 +25,6 @@ import (
 // demoPlatform is the integration name the demo entities are registered
 // under.
 const demoPlatform = "hago_demo"
-
-// instance is a running hago core with registries and an entity manager.
-type instance struct {
-	hass *core.Hass
-	reg  *registry.Registries
-	m    *entity.Manager
-}
-
-func start(configDir string, log *slog.Logger) (*instance, error) {
-	h := core.New(core.Options{ConfigDir: configDir, Log: log})
-	reg := registry.New(h, registry.Options{HAVersion: compat.HAVersion})
-	if err := reg.Load(); err != nil {
-		return nil, err
-	}
-	m := entity.NewManager(h, reg, entity.Options{})
-	if err := m.LoadRestoreState(false); err != nil {
-		return nil, err
-	}
-	h.Start()
-	return &instance{hass: h, reg: reg, m: m}, nil
-}
 
 // Demo entities. Each is an integration-side entity as a real integration
 // would write it: it implements the domain's service methods and writes its
@@ -161,15 +141,59 @@ func named[T interface{ EntityBase() *entity.Base }](e T, name, uniqueID string)
 // .storage as Home Assistant would.
 func runDemo(configDir string) error {
 	log := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelInfo}))
-	if err := os.MkdirAll(configDir, 0o755); err != nil {
-		return err
-	}
-	in, err := start(configDir, log)
+	in, err := bootstrap.Start(bootstrap.Options{ConfigDir: configDir, Log: log, Setup: setupDemo})
 	if err != nil {
 		return err
 	}
 	ctx := context.Background()
-	reg := in.reg
+
+	// Service calls.
+	calls := []struct {
+		domain, service string
+		data            map[string]any
+	}{
+		{"switch", "toggle", map[string]any{"entity_id": "switch.coffee_maker"}},
+		{"light", "turn_on", map[string]any{"entity_id": "light.desk_lamp", "brightness_pct": int64(40), "hs_color": pyval.NewList(int64(30), int64(80))}},
+		{"number", "set_value", map[string]any{"entity_id": "number.volume", "value": 55.5}},
+		{"select", "select_next", map[string]any{"entity_id": "select.mode"}},
+		{"text", "set_value", map[string]any{"entity_id": "text.note", "value": "written by hago"}},
+		{"button", "press", map[string]any{"entity_id": "button.doorbell"}},
+	}
+	for _, c := range calls {
+		data := pyval.NewDict()
+		for k, v := range c.data {
+			_ = data.Set(k, v)
+		}
+		if _, err := in.Hass.Services.Call(ctx, c.domain, c.service, data, core.CallOptions{Blocking: true}); err != nil {
+			return fmt.Errorf("%s.%s: %w", c.domain, c.service, err)
+		}
+	}
+	for _, s := range in.Hass.States.All() {
+		fmt.Printf("%s = %s %s\n", s.EntityID, s.State, pyval.Repr(s.Attributes))
+	}
+
+	stopCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
+	defer cancel()
+	in.Stop(stopCtx)
+	return nil
+}
+
+// setupDemo creates the demo registry content (once) and adds one entity
+// of every ported domain on platform hago_demo.
+func setupDemo(in *bootstrap.Instance) error {
+	ctx := context.Background()
+	reg := in.Registries
+	var err error
+
+	// Core config, as onboarding would set it.
+	if in.Config.Source() == coreconfig.SourceDefault {
+		if err := in.Config.Update(pyval.DictOf(
+			"location_name", "hago demo", "latitude", 52.3731, "longitude", 4.8922, "elevation", int64(2),
+			"time_zone", "Europe/Amsterdam", "country", "NL", "currency", "EUR",
+		)); err != nil {
+			return err
+		}
+	}
 
 	// Registries: a floor with an area, a label and a category.
 	floor := reg.Floors.GetByName("Ground floor")
@@ -232,8 +256,8 @@ func runDemo(configDir string) error {
 		{number.Setup, vol}, {selectcomp.Setup, mode}, {text.Setup, note}, {button.Setup, bell},
 	}
 	for _, a := range adds {
-		comp := a.setup(in.m)
-		p := in.m.NewPlatform(comp.Domain(), demoPlatform, entity.PlatformOptions{})
+		comp := a.setup(in.Entities)
+		p := in.Entities.NewPlatform(comp.Domain(), demoPlatform, entity.PlatformOptions{})
 		if err := p.AddEntities(ctx, []entity.Entity{a.e}, false, nil); err != nil {
 			return fmt.Errorf("adding %s entity: %w", comp.Domain(), err)
 		}
@@ -247,34 +271,5 @@ func runDemo(configDir string) error {
 			return err
 		}
 	}
-
-	// Service calls.
-	calls := []struct {
-		domain, service string
-		data            map[string]any
-	}{
-		{"switch", "toggle", map[string]any{"entity_id": "switch.coffee_maker"}},
-		{"light", "turn_on", map[string]any{"entity_id": "light.desk_lamp", "brightness_pct": int64(40), "hs_color": pyval.NewList(int64(30), int64(80))}},
-		{"number", "set_value", map[string]any{"entity_id": "number.volume", "value": 55.5}},
-		{"select", "select_next", map[string]any{"entity_id": "select.mode"}},
-		{"text", "set_value", map[string]any{"entity_id": "text.note", "value": "written by hago"}},
-		{"button", "press", map[string]any{"entity_id": "button.doorbell"}},
-	}
-	for _, c := range calls {
-		data := pyval.NewDict()
-		for k, v := range c.data {
-			_ = data.Set(k, v)
-		}
-		if _, err := in.hass.Services.Call(ctx, c.domain, c.service, data, core.CallOptions{Blocking: true}); err != nil {
-			return fmt.Errorf("%s.%s: %w", c.domain, c.service, err)
-		}
-	}
-	for _, s := range in.hass.States.All() {
-		fmt.Printf("%s = %s %s\n", s.EntityID, s.State, pyval.Repr(s.Attributes))
-	}
-
-	stopCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
-	defer cancel()
-	in.hass.Stop(stopCtx)
 	return nil
 }

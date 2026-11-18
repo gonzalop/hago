@@ -11,6 +11,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/compat"
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
@@ -21,7 +22,7 @@ import (
 var checkedKeys = []string{
 	registry.AreaStorageKey, registry.FloorStorageKey, registry.LabelStorageKey,
 	registry.CategoryStorageKey, registry.DeviceStorageKey, registry.EntityStorageKey,
-	registry.IssueStorageKey, entity.RestoreStorageKey,
+	registry.IssueStorageKey, entity.RestoreStorageKey, coreconfig.StorageKey, coreconfig.InstanceIDKey,
 }
 
 // runCheck loads the .storage files hago owns from configDir (written by
@@ -61,6 +62,20 @@ func runCheck(configDir string) error {
 	reg := registry.New(h, registry.Options{HAVersion: compat.HAVersion})
 	if err := reg.Load(); err != nil {
 		return err
+	}
+	cfg := coreconfig.New(h, coreconfig.Options{Issues: reg.Issues})
+	if err := cfg.Load(); err != nil {
+		return err
+	}
+	if slices.Contains(present, coreconfig.StorageKey) {
+		if err := cfg.Save(); err != nil {
+			return err
+		}
+	}
+	if slices.Contains(present, coreconfig.InstanceIDKey) {
+		if _, err := coreconfig.InstanceID(h); err != nil {
+			return err
+		}
 	}
 	m := entity.NewManager(h, reg, entity.Options{Log: log})
 	if err := m.LoadRestoreState(false); err != nil {
