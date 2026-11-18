@@ -174,14 +174,18 @@ type wsDir struct {
 
 // wsInstance starts hago with HTTP on a free localhost port, on the
 // transcript's storage.
-func wsInstance(t *testing.T) (*wsDir, string) {
+func wsInstance(t *testing.T) (*wsDir, string) { return httpInstance(t, wsStorageKeys) }
+
+// httpInstance starts hago with HTTP on a free localhost port, with the
+// pinned storage files keys.
+func httpInstance(t *testing.T, keys []string) (*wsDir, string) {
 	t.Helper()
 	dir := t.TempDir()
 	sd := filepath.Join(dir, ".storage")
 	if err := os.MkdirAll(sd, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	for _, k := range wsStorageKeys {
+	for _, k := range keys {
 		b, err := os.ReadFile(filepath.Join(pinnedDir, ".storage", k))
 		if err != nil {
 			t.Fatal(err)

@@ -4,6 +4,7 @@
 package auth
 
 import (
+	"context"
 	"crypto/sha256"
 	"crypto/subtle"
 	"encoding/base64"
@@ -433,4 +434,10 @@ func (c *Component) wellKnownResource(w http.ResponseWriter, r *http.Request) er
 		"authorization_servers", pyval.NewList(prefix),
 		"resource_documentation", "https://contributors.home-assistant.io/core/internals/auth-api/",
 	))
+}
+
+// VerifyRedirectURI is indieauth.verify_redirect_uri without the loopback
+// port change, as onboarding calls it.
+func (c *Component) VerifyRedirectURI(ctx context.Context, clientID, redirectURI, reqScheme, reqNetloc string) bool {
+	return c.verifier.VerifyRedirectURI(ctx, clientID, redirectURI, false, reqScheme, reqNetloc)
 }

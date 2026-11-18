@@ -1,0 +1,107 @@
+// Package analytics is the analytics component's preferences: what the
+// owner chose at onboarding and on the analytics settings page.
+package analytics
+
+import (
+	"sync"
+
+	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/schema"
+	"github.com/gonzalop/hago/internal/storage"
+	"github.com/gonzalop/hago/internal/wsapi"
+)
+
+// Domain is the component's domain.
+const Domain = "analytics"
+
+// prefKeys are the preferences, in the order HA reports them.
+var prefKeys = []string{"base", "diagnostics", "usage", "statistics", "snapshots"}
+
+var preferenceFields = []schema.Field{
+	schema.F(schema.Optional("base"), schema.Bool),
+	schema.F(schema.Optional("snapshots"), schema.Bool),
+	schema.F(schema.Optional("diagnostics"), schema.Bool),
+	schema.F(schema.Optional("statistics"), schema.Bool),
+	schema.F(schema.Optional("usage"), schema.Bool),
+}
+
+// Analytics holds the stored analytics data (AnalyticsData).
+type Analytics struct {
+	store *storage.Store
+
+	mu   sync.Mutex
+	data *pyval.Dict
+}
+
+// preferences is Analytics.preferences: every key, false by default.
+func (a *Analytics) preferences() *pyval.Dict {
+	p, _ := a.data.GetStr("preferences")
+	stored, _ := p.(*pyval.Dict)
+	out := pyval.NewDict()
+	for _, k := range prefKeys {
+		v := any(false)
+		if stored != nil {
+			if x, ok := stored.GetStr(k); ok {
+				v = x
+			}
+		}
+		_ = out.Set(k, v)
+	}
+	return out
+}
+
+// Setup loads core.analytics and registers analytics and
+// analytics/preferences.
+//
+// shortcut: hago never sends analytics; the preferences are only stored,
+// so the onboarding and settings pages work. No uuid is generated, as it
+// is only created on a first send.
+func Setup(h *core.Hass, ws *wsapi.API) (*Analytics, error) {
+	a := &Analytics{store: storage.New(h, 1, 1, "core.analytics", storage.Options{})}
+	v, err := a.store.Load()
+	if err != nil {
+		return nil, err
+	}
+	a.data, _ = v.(*pyval.Dict)
+	if a.data == nil {
+		a.data = pyval.DictOf("onboarded", false, "preferences", pyval.NewDict(), "uuid", nil,
+			"submission_identifier", nil, "snapshot_submission_time", nil)
+	}
+	ws.Register(&wsapi.Command{Type: "analytics", Admin: true, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
+		a.mu.Lock()
+		onboarded, _ := a.data.GetStr("onboarded")
+		res := pyval.DictOf("preferences", a.preferences(), "onboarded", pyval.Truthy(onboarded))
+		a.mu.Unlock()
+		c.SendResult(m.ID, res)
+		return nil
+	}})
+	prefs := schema.NewDict(schema.PreventExtra, preferenceFields...)
+	ws.Register(&wsapi.Command{Type: "analytics/preferences", Admin: true, Async: true, Fields: []schema.Field{
+		schema.F(schema.Default("preferences", pyval.NewDict()), prefs.Validate),
+	}, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
+		upd, _ := m.Get("preferences").(*pyval.Dict)
+		a.mu.Lock()
+		defer a.mu.Unlock()
+		p, _ := a.data.GetStr("preferences")
+		stored, _ := p.(*pyval.Dict)
+		if stored == nil {
+			stored = pyval.NewDict()
+		}
+		stored = stored.Copy()
+		for i := range upd.Len() {
+			k, v := upd.At(i)
+			_ = stored.Set(k, v)
+		}
+		data := a.data.Copy()
+		_ = data.Set("preferences", stored)
+		_ = data.Set("onboarded", true)
+		if err := a.store.Save(data); err != nil {
+			return err
+		}
+		a.data = data
+		c.SendResult(m.ID, pyval.DictOf("preferences", a.preferences()))
+		return nil
+	}})
+	return a, nil
+}

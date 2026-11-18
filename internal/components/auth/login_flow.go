@@ -3,7 +3,6 @@ package auth
 import (
 	"errors"
 	"fmt"
-	"io"
 	"net/http"
 	"regexp"
 	"unicode/utf8"
@@ -73,25 +72,9 @@ var (
 	)
 )
 
-// readJSON is RequestDataValidator: on failure it writes the 400 and
-// returns (nil, the write's error).
+// readJSON is httpapi.ReadJSON with the component's logger.
 func (c *Component) readJSON(w http.ResponseWriter, r *http.Request, s *schema.Dict) (*pyval.Dict, error) {
-	b, err := io.ReadAll(r.Body)
-	if err != nil {
-		return nil, err
-	}
-	raw, err := pyval.FromJSON(b)
-	if err != nil {
-		c.log.Error("Invalid JSON received")
-		return nil, httpapi.JSONMessage(w, r, http.StatusBadRequest, "Invalid JSON.", "")
-	}
-	v, err := s.Validate(raw)
-	if err != nil {
-		c.log.Error(fmt.Sprintf("Data does not match schema: %v", err))
-		return nil, httpapi.JSONMessage(w, r, http.StatusBadRequest, "Message format incorrect: "+err.Error(), "")
-	}
-	d, _ := v.(*pyval.Dict)
-	return d, nil
+	return httpapi.ReadJSON(w, r, c.log, s, false)
 }
 
 // providers is AuthProvidersView.get.

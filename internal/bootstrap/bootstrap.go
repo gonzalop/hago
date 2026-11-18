@@ -15,6 +15,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/compat"
+	"github.com/gonzalop/hago/internal/components/analytics"
 	authcomp "github.com/gonzalop/hago/internal/components/auth"
 	"github.com/gonzalop/hago/internal/components/blueprint"
 	"github.com/gonzalop/hago/internal/components/brands"
@@ -24,6 +25,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/lovelace"
 	"github.com/gonzalop/hago/internal/components/maptiles"
 	"github.com/gonzalop/hago/internal/components/network"
+	"github.com/gonzalop/hago/internal/components/onboarding"
 	"github.com/gonzalop/hago/internal/components/persistentnotification"
 	"github.com/gonzalop/hago/internal/components/person"
 	"github.com/gonzalop/hago/internal/components/repairs"
@@ -148,7 +150,13 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		if in.AuthComponent, err = authcomp.Setup(h, authcomp.Options{Auth: am, HTTP: srv, WS: in.WS, Log: o.Log}); err != nil {
+		ob, err := onboarding.Load(h, am)
+		if err != nil {
+			in.Stop(context.Background())
+			return nil, err
+		}
+		if in.AuthComponent, err = authcomp.Setup(h, authcomp.Options{Auth: am, HTTP: srv, WS: in.WS, Log: o.Log,
+			Onboarded: ob.IsUserOnboarded}); err != nil {
 			in.Stop(context.Background())
 			return nil, err
 		}
@@ -167,7 +175,12 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		if _, err := person.Setup(h, m, am, in.WS); err != nil {
+		persons, err := person.Setup(h, m, am, in.WS)
+		if err != nil {
+			in.Stop(context.Background())
+			return nil, err
+		}
+		if _, err := analytics.Setup(h, in.WS); err != nil {
 			in.Stop(context.Background())
 			return nil, err
 		}
@@ -186,17 +199,26 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		if _, err := lovelace.Setup(h, lovelace.Options{WS: in.WS, Frontend: in.Frontend, Log: o.Log}); err != nil {
+		ll, err := lovelace.Setup(h, lovelace.Options{WS: in.WS, Frontend: in.Frontend, Log: o.Log})
+		if err != nil {
+			in.Stop(context.Background())
+			return nil, err
+		}
+		if !ob.IsOnboarded() {
+			ob.AddListener(func() { ll.CreateMapDashboard(onboarding.MapDashboardTitle()) })
+		}
+		if err := ob.Setup(onboarding.Options{HTTP: srv, Auth: am, AuthComp: in.AuthComponent, Config: cfg,
+			Areas: reg.Areas, Persons: persons}); err != nil {
 			in.Stop(context.Background())
 			return nil, err
 		}
 		for _, c := range []string{"http", "auth", "websocket_api", "persistent_notification", "system_log",
-			"system_health", "network", "map_tiles", "logger", "blueprint", "zone", "person", "repairs", "brands", "labs", "config", "lovelace",
+			"system_health", "network", "map_tiles", "logger", "blueprint", "zone", "person", "analytics", "onboarding", "repairs", "brands", "labs", "config", "lovelace",
 			"frontend"} {
 			cfg.Components().Add(c)
 		}
 		if err := in.Frontend.Setup(frontend.Options{HTTP: srv, WS: in.WS, Auth: am, Config: cfg, Log: o.Log,
-			Dir: o.FrontendDir}); err != nil {
+			Dir: o.FrontendDir, Onboarded: ob.IsOnboarded}); err != nil {
 			in.Stop(context.Background())
 			return nil, err
 		}

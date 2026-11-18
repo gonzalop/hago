@@ -5,6 +5,8 @@ import (
 	"compress/gzip"
 	"errors"
 	"fmt"
+	"io"
+	"log/slog"
 	"net/http"
 	"strconv"
 	"strings"
@@ -130,6 +132,31 @@ func (s *Server) wrap(v *View, h HandlerFunc) http.HandlerFunc {
 func isType[T error](err error) bool {
 	_, ok := errors.AsType[T](err)
 	return ok
+}
+
+// ReadJSON is RequestDataValidator: it decodes and validates the JSON
+// body. On failure it writes HA's 400 and returns (nil, the write's
+// error). allowEmpty treats an empty body as {}.
+func ReadJSON(w http.ResponseWriter, r *http.Request, log *slog.Logger, s *schema.Dict, allowEmpty bool) (*pyval.Dict, error) {
+	b, err := io.ReadAll(r.Body)
+	if err != nil {
+		return nil, err
+	}
+	raw, err := pyval.FromJSON(b)
+	if err != nil {
+		if !allowEmpty || len(b) > 0 {
+			log.Error("Invalid JSON received")
+			return nil, JSONMessage(w, r, http.StatusBadRequest, "Invalid JSON.", "")
+		}
+		raw = pyval.NewDict()
+	}
+	v, err := s.Validate(raw)
+	if err != nil {
+		log.Error(fmt.Sprintf("Data does not match schema: %v", err))
+		return nil, JSONMessage(w, r, http.StatusBadRequest, "Message format incorrect: "+err.Error(), "")
+	}
+	d, _ := v.(*pyval.Dict)
+	return d, nil
 }
 
 // JSON writes v as HA's JSON (orjson) with status; bodies over 1 KiB are

@@ -1,0 +1,388 @@
+{
+ "client_id": "http://127.0.0.1:8123/",
+ "steps": [
+  {
+   "step": {
+    "name": "status",
+    "method": "GET",
+    "path": "/api/onboarding"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "[{\"step\":\"user\",\"done\":false},{\"step\":\"core_config\",\"done\":false},{\"step\":\"analytics\",\"done\":false},{\"step\":\"integration\",\"done\":false}]"
+   }
+  },
+  {
+   "step": {
+    "name": "installation_type",
+    "method": "GET",
+    "path": "/api/onboarding/installation_type"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"installation_type\":\"Home Assistant Core\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "index_redirect",
+    "method": "GET",
+    "path": "/",
+    "nobody": true
+   },
+   "response": {
+    "status": 302,
+    "Location": "/onboarding.html"
+   }
+  },
+  {
+   "step": {
+    "name": "users_bad_json",
+    "method": "POST",
+    "path": "/api/onboarding/users",
+    "json": "{nope"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Invalid JSON.\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "users_missing",
+    "method": "POST",
+    "path": "/api/onboarding/users",
+    "json": "{\"name\": \"x\"}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Message format incorrect: required key not provided at 'username'\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "users_extra",
+    "method": "POST",
+    "path": "/api/onboarding/users",
+    "json": "{\"name\": \"Golden Owner\", \"username\": \"owner\", \"password\": \"hago-golden-password\", \"client_id\": \"http://127.0.0.1:8123/\", \"language\": \"en\", \"x\": 1}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Message format incorrect: not a valid option at 'x'\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "users_not_normalized",
+    "method": "POST",
+    "path": "/api/onboarding/users",
+    "json": "{\"name\": \"Golden Owner\", \"username\": \" Owner \", \"password\": \"hago-golden-password\", \"client_id\": \"http://127.0.0.1:8123/\", \"language\": \"en\"}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"username_not_normalized\",\"code\":\"username_not_normalized\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "core_config_no_auth",
+    "method": "POST",
+    "path": "/api/onboarding/core_config",
+    "json": "{}"
+   },
+   "response": {
+    "status": 401,
+    "Content-Type": "text/plain; charset=utf-8",
+    "body": "401: Unauthorized"
+   }
+  },
+  {
+   "step": {
+    "name": "users_ok",
+    "method": "POST",
+    "path": "/api/onboarding/users",
+    "json": "{\"name\": \"Golden Owner\", \"username\": \"owner\", \"password\": \"hago-golden-password\", \"client_id\": \"http://127.0.0.1:8123/\", \"language\": \"en\"}",
+    "capture": {
+     "auth_code": "code"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"auth_code\":\"{code}\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "status_user_done",
+    "method": "GET",
+    "path": "/api/onboarding"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "[{\"step\":\"user\",\"done\":true},{\"step\":\"core_config\",\"done\":false},{\"step\":\"analytics\",\"done\":false},{\"step\":\"integration\",\"done\":false}]"
+   }
+  },
+  {
+   "step": {
+    "name": "users_again",
+    "method": "POST",
+    "path": "/api/onboarding/users",
+    "json": "{\"name\": \"Golden Owner\", \"username\": \"owner\", \"password\": \"hago-golden-password\", \"client_id\": \"http://127.0.0.1:8123/\", \"language\": \"en\"}"
+   },
+   "response": {
+    "status": 403,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"User step already done\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "installation_type_after",
+    "method": "GET",
+    "path": "/api/onboarding/installation_type"
+   },
+   "response": {
+    "status": 401,
+    "Content-Type": "text/plain; charset=utf-8",
+    "body": "401: Unauthorized"
+   }
+  },
+  {
+   "step": {
+    "name": "token",
+    "method": "POST",
+    "path": "/auth/token",
+    "form": "grant_type=authorization_code&client_id=http://127.0.0.1:8123/&code={code}",
+    "capture": {
+     "access_token": "a1"
+    },
+    "nobody": true
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json"
+   }
+  },
+  {
+   "step": {
+    "name": "core_config",
+    "method": "POST",
+    "path": "/api/onboarding/core_config",
+    "json": "",
+    "bearer": "a1"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{}"
+   }
+  },
+  {
+   "step": {
+    "name": "core_config_again",
+    "method": "POST",
+    "path": "/api/onboarding/core_config",
+    "json": "",
+    "bearer": "a1"
+   },
+   "response": {
+    "status": 403,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Core config step already done\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "wait_person",
+    "method": "POST",
+    "path": "/api/onboarding/integration/wait",
+    "json": "{\"domain\": \"person\"}"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"integration_loaded\":true}"
+   }
+  },
+  {
+   "step": {
+    "name": "wait_nope",
+    "method": "POST",
+    "path": "/api/onboarding/integration/wait",
+    "json": "{\"domain\": \"nope\"}"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"integration_loaded\":false}"
+   }
+  },
+  {
+   "step": {
+    "name": "wait_missing",
+    "method": "POST",
+    "path": "/api/onboarding/integration/wait",
+    "json": "{}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Message format incorrect: required key not provided at 'domain'\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "integration_missing",
+    "method": "POST",
+    "path": "/api/onboarding/integration",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\"}",
+    "bearer": "a1"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Message format incorrect: required key not provided at 'redirect_uri'\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "analytics",
+    "method": "POST",
+    "path": "/api/onboarding/analytics",
+    "json": "",
+    "bearer": "a1"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{}"
+   }
+  },
+  {
+   "step": {
+    "name": "index_before_done",
+    "method": "GET",
+    "path": "/",
+    "nobody": true
+   },
+   "response": {
+    "status": 302,
+    "Location": "/onboarding.html"
+   }
+  },
+  {
+   "step": {
+    "name": "integration_ok",
+    "method": "POST",
+    "path": "/api/onboarding/integration",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\"}",
+    "bearer": "a1",
+    "capture": {
+     "auth_code": "code2"
+    }
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"auth_code\":\"{code2}\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "integration_again",
+    "method": "POST",
+    "path": "/api/onboarding/integration",
+    "json": "{\"client_id\": \"http://127.0.0.1:8123/\", \"redirect_uri\": \"http://127.0.0.1:8123/?auth_callback=1\"}",
+    "bearer": "a1"
+   },
+   "response": {
+    "status": 403,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Integration step already done\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "status_done",
+    "method": "GET",
+    "path": "/api/onboarding"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "[{\"step\":\"user\",\"done\":true},{\"step\":\"core_config\",\"done\":true},{\"step\":\"analytics\",\"done\":true},{\"step\":\"integration\",\"done\":true}]"
+   }
+  },
+  {
+   "step": {
+    "name": "index_done",
+    "method": "GET",
+    "path": "/",
+    "nobody": true
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "text/html; charset=utf-8"
+   }
+  },
+  {
+   "step": {
+    "name": "ws",
+    "bearer": "a1",
+    "ws": [
+     {
+      "type": "analytics"
+     },
+     {
+      "type": "analytics/preferences",
+      "preferences": {
+       "base": true,
+       "usage": "x"
+      }
+     },
+     {
+      "type": "analytics/preferences",
+      "preferences": {
+       "base": true,
+       "usage": false
+      }
+     },
+     {
+      "type": "analytics"
+     },
+     {
+      "type": "person/list"
+     },
+     {
+      "type": "config/area_registry/list"
+     },
+     {
+      "type": "lovelace/dashboards/list"
+     },
+     {
+      "type": "lovelace/config",
+      "url_path": "map"
+     }
+    ]
+   },
+   "frames": [
+    "{\"id\":1,\"type\":\"result\",\"success\":true,\"result\":{\"preferences\":{\"base\":false,\"diagnostics\":false,\"usage\":false,\"statistics\":false,\"snapshots\":false},\"onboarded\":false}}",
+    "{\"id\":2,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected bool at 'preferences.usage'. Got 'x'\"}}",
+    "{\"id\":3,\"type\":\"result\",\"success\":true,\"result\":{\"preferences\":{\"base\":true,\"diagnostics\":false,\"usage\":false,\"statistics\":false,\"snapshots\":false}}}",
+    "{\"id\":4,\"type\":\"result\",\"success\":true,\"result\":{\"preferences\":{\"base\":true,\"diagnostics\":false,\"usage\":false,\"statistics\":false,\"snapshots\":false},\"onboarded\":true}}",
+    "{\"id\":5,\"type\":\"result\",\"success\":true,\"result\":{\"storage\":[{\"id\":\"golden_owner\",\"name\":\"Golden Owner\",\"user_id\":\"{hex1}\",\"device_trackers\":[]}],\"config\":[]}}",
+    "{\"id\":6,\"type\":\"result\",\"success\":true,\"result\":[{\"aliases\":[],\"area_id\":\"living_room\",\"floor_id\":null,\"humidity_entity_id\":null,\"icon\":\"mdi:sofa\",\"labels\":[],\"name\":\"Living Room\",\"picture\":null,\"temperature_entity_id\":null,\"created_at\":{ts},\"modified_at\":{ts}},{\"aliases\":[],\"area_id\":\"kitchen\",\"floor_id\":null,\"humidity_entity_id\":null,\"icon\":\"mdi:stove\",\"labels\":[],\"name\":\"Kitchen\",\"picture\":null,\"temperature_entity_id\":null,\"created_at\":{ts},\"modified_at\":{ts}},{\"aliases\":[],\"area_id\":\"bedroom\",\"floor_id\":null,\"humidity_entity_id\":null,\"icon\":\"mdi:bed\",\"labels\":[],\"name\":\"Bedroom\",\"picture\":null,\"temperature_entity_id\":null,\"created_at\":{ts},\"modified_at\":{ts}}]}",
+    "{\"id\":7,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"map\",\"icon\":\"mdi:map\",\"title\":\"Map\",\"url_path\":\"map\",\"require_admin\":false,\"show_in_sidebar\":true,\"mode\":\"storage\"}]}",
+    "{\"id\":8,\"type\":\"result\",\"success\":true,\"result\":{\"strategy\":{\"type\":\"map\"}}}"
+   ]
+  }
+ ]
+}

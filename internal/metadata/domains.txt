@@ -9,10 +9,21 @@ auth
 config
 frontend
 http
+analytics
+blueprint
+brands
 labs
+logger
 lovelace
+map_tiles
+network
+onboarding
+person
 repairs
+system_health
+system_log
 websocket_api
+zone
 
 # Stage 1 base platforms
 binary_sensor

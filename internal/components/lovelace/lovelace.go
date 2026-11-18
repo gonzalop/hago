@@ -167,9 +167,27 @@ func Setup(h *core.Hass, o Options) (*Lovelace, error) {
 	l.dashboards.Register(o.WS, collection.WS{Prefix: "lovelace/dashboards", Model: "dashboard",
 		CreateFields: dashboardCreateFields, UpdateFields: dashboardUpdateFields,
 		List: &wsapi.Command{Handler: l.wsListDashboards}})
-	// shortcut: the map dashboard onboarding creates comes with onboarding
-	// (2.5); YAML dashboards and resource_mode yaml with the YAML loader.
+	// shortcut: YAML dashboards and resource_mode yaml come with the YAML
+	// loader.
 	return l, nil
+}
+
+// CreateMapDashboard is _create_map_dashboard, which onboarding runs when
+// it completes.
+func (l *Lovelace) CreateMapDashboard(title string) {
+	if _, err := l.dashboards.Create(pyval.DictOf("allow_single_word", true, "icon", "mdi:map", "title", title,
+		"url_path", "map")); err != nil {
+		l.log.Error("Error creating the map dashboard", "err", err)
+		return
+	}
+	l.mu.Lock()
+	d := l.named["map"]
+	l.mu.Unlock()
+	if d != nil {
+		if err := d.save(pyval.DictOf("strategy", pyval.DictOf("type", "map"))); err != nil {
+			l.log.Error("Error saving the map dashboard", "err", err)
+		}
+	}
 }
 
 func get(d *pyval.Dict, k string) any {
