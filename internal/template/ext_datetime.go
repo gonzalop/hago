@@ -42,13 +42,6 @@ func (e *Env) asLocal(dt pyval.DateTime) pyval.DateTime {
 	return dt.AsTimezone(z)
 }
 
-// usesTime records that the render read the clock (render_info.has_time).
-func (r *Renderer) usesTime() {
-	if r.Info != nil {
-		r.Info.HasTime = true
-	}
-}
-
 // precisionArg is a precision argument as _get_timestring compares it:
 // one that equals no unit count (a str, 1.5) shows all units, like 0.
 func precisionArg(v any) int {

@@ -74,6 +74,7 @@ func (e *Env) RenderHA(src string, vars map[string]any, o RenderOptions) (result
 		if o.Strict {
 			r.strict = true
 		}
+		r.limited = o.Limited
 		if o.Setup != nil {
 			o.Setup(r)
 		}
@@ -153,4 +154,27 @@ func ParseResult(rendered string) any {
 		return rendered
 	}
 	return v
+}
+
+// RenderToInfo is Template.async_render_to_info: it renders src like
+// RenderHA and records what the render read. Render errors end up in
+// info.Err; rendered is the output before parsing.
+func (e *Env) RenderToInfo(src string, vars map[string]any, o RenderOptions) (info *RenderInfo, rendered string) {
+	info = NewRenderInfo()
+	if !IsTemplateString(src) {
+		rendered = strings.TrimFunc(src, isPyStripSpace)
+		info.Result = rendered
+		info.freezeStatic()
+		return info, rendered
+	}
+	setup := o.Setup
+	o.Setup = func(r *Renderer) {
+		r.Info = info
+		if setup != nil {
+			setup(r)
+		}
+	}
+	info.Result, rendered, info.Err = e.RenderHA(src, vars, o)
+	info.freeze()
+	return info, rendered
 }

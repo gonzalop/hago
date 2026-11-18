@@ -84,11 +84,13 @@ type undefinedKey struct{}
 
 // objectTypeRepr mirrors jinja2.utils.object_type_repr.
 func objectTypeRepr(v any) string {
-	switch v.(type) {
+	switch m := v.(type) {
 	case nil:
 		return "None"
 	case *Undefined:
 		return "jinja2.runtime.Undefined object"
+	case interface{ PyModule() string }:
+		return m.PyModule() + "." + pyval.TypeName(v) + " object"
 	}
 	return pyval.TypeName(v) + " object"
 }

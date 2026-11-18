@@ -40,6 +40,10 @@ type Env struct {
 	Now  func() time.Time
 	Zone func() *pyval.TZInfo
 
+	// notLimited are the globals, filters and tests that limited
+	// templates may not use.
+	notLimited map[string]bool
+
 	mu    sync.Mutex
 	cache map[string]*Template
 }
@@ -53,6 +57,7 @@ func NewEnv() *Env {
 		Tests:          map[string]TestFunc{},
 		MaxOutput:      256 * 1024,
 		UndefinedClass: "Undefined",
+		notLimited:     map[string]bool{},
 		cache:          map[string]*Template{},
 	}
 	registerBuiltinGlobals(e)
@@ -105,6 +110,7 @@ type Renderer struct {
 	imports map[string]bool
 	steps   int
 	strict  bool
+	limited bool
 	source  string
 }
 
@@ -133,10 +139,16 @@ func (s *scope) lookup(name string) (any, bool) {
 			if !ok {
 				return nil, false
 			}
-			if hf, isHost := v.(*HostFunc); isHost {
-				v = &boundFunc{f: hf, r: s.r}
-				s.vars[name] = v
+			switch g := v.(type) {
+			case *HostFunc:
+				v = &boundFunc{f: g, r: s.r}
+			case hostBinder:
+				v = g.bind(s.r)
 			}
+			if s.r.limited && s.r.env.notLimited[name] {
+				v = &pyval.Func{Name: name, Fn: func([]any, []pyval.Kwarg) (any, error) { return nil, limitedError(name) }}
+			}
+			s.vars[name] = v
 			return v, true
 		}
 	}
@@ -215,8 +227,19 @@ func (r *Renderer) Iterate(v any, yield func(any) bool) error {
 	return pyval.Iterate(v, yield)
 }
 
-// ToSlice collects the items of v, treating undefined as empty.
+// ToSlice collects the items of v like list(v), treating undefined as
+// empty. Like list(), it asks a host object for its length first, which
+// states record (len(states) is a dependency on added and removed
+// entities).
 func (r *Renderer) ToSlice(v any) ([]any, error) {
+	if l, ok := v.(pyval.Lener); ok {
+		l.PyLen()
+	}
+	return r.iterSlice(v)
+}
+
+// iterSlice collects the items of v by iterating it, as a for loop does.
+func (r *Renderer) iterSlice(v any) ([]any, error) {
 	if u, ok := v.(*Undefined); ok {
 		return nil, u.warn()
 	}
@@ -403,7 +426,7 @@ func (r *Renderer) execFor(s *For, sc *scope, out *strings.Builder, iter any, de
 			return err
 		}
 	}
-	items, err := r.ToSlice(iter)
+	items, err := r.iterSlice(iter)
 	if err != nil {
 		return err
 	}
@@ -1017,6 +1040,9 @@ func (r *Renderer) GetAttr(x any, name string) (any, error) {
 	if strings.HasPrefix(name, "_") || isMutatingMethod(x, name) {
 		return r.unsafeUndefined(x, name), nil
 	}
+	if l, ok := x.(lookuper); ok {
+		return l.lookup(name)
+	}
 	if v, ok := pyval.GetAttr(x, name); ok {
 		return v, nil
 	}
@@ -1030,6 +1056,9 @@ func (r *Renderer) GetAttr(x any, name string) (any, error) {
 func (r *Renderer) GetItem(x, key any) (any, error) {
 	if u, ok := x.(*Undefined); ok {
 		return nil, u.fail()
+	}
+	if l, ok := x.(lookuper); ok {
+		return l.lookup(key)
 	}
 	v, err := pyval.GetItem(x, key)
 	if err == nil {
@@ -1129,6 +1158,9 @@ func (r *Renderer) callFilter(e *Filter, x any, sc *scope) (any, error) {
 	if !ok {
 		return nil, pyval.Errorf("TemplateAssertionError", "No filter named '%s'.", e.Name)
 	}
+	if r.limited && r.env.notLimited[e.Name] {
+		return nil, limitedError(e.Name)
+	}
 	args, kwargs, err := r.evalArgs(e.Args, e.Kwargs, e.DynArgs, e.DynKwarg, sc)
 	if err != nil {
 		return nil, err
@@ -1157,6 +1189,9 @@ func (r *Renderer) evalTest(e *Test, sc *scope) (any, error) {
 	if !ok {
 		return nil, pyval.Errorf("TemplateAssertionError", "No test named '%s'.", e.Name)
 	}
+	if r.limited && r.env.notLimited[e.Name] {
+		return nil, limitedError(e.Name)
+	}
 	x, err := r.eval(e.X, sc)
 	if err != nil {
 		return nil, err
@@ -1178,6 +1213,9 @@ func (r *Renderer) Filter(name string, v any, args []any, kwargs []pyval.Kwarg) 
 	if !ok {
 		return nil, pyval.Errorf("TemplateRuntimeError", "No filter named '%s'.", name)
 	}
+	if r.limited && r.env.notLimited[name] {
+		return nil, limitedError(name)
+	}
 	return f(r, v, args, kwargs)
 }
 
@@ -1186,6 +1224,9 @@ func (r *Renderer) Test(name string, v any, args []any, kwargs []pyval.Kwarg) (b
 	t, ok := r.env.Tests[name]
 	if !ok {
 		return false, pyval.Errorf("TemplateRuntimeError", "No test named '%s'.", name)
+	}
+	if r.limited && r.env.notLimited[name] {
+		return false, limitedError(name)
 	}
 	return t(r, v, args, kwargs)
 }

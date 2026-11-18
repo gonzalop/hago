@@ -1137,7 +1137,12 @@ func filterMap(r *Renderer, v any, args []any, kwargs []pyval.Kwarg) (any, error
 
 func selectFilter(reject, byAttr bool) FilterFunc {
 	return func(r *Renderer, v any, args []any, kwargs []pyval.Kwarg) (any, error) {
-		items, err := r.ToSlice(v)
+		// "if value: for item in value"
+		var items []any
+		ok, err := r.Truthy(v)
+		if ok {
+			items, err = r.iterSlice(v)
+		}
 		if err != nil {
 			return nil, err
 		}

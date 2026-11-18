@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"maps"
 	"math"
 	"math/big"
 	"os"
@@ -17,8 +18,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/dtutil"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/units"
 )
 
 var goldenFilter = flag.String("golden-show", "", "print failures of golden files whose name contains this")
@@ -46,6 +49,7 @@ type goldenCase struct {
 	Value      json.RawMessage `json:"value"`
 	ErrorValue json.RawMessage `json:"error_value"`
 	Hints      []string        `json:"hints"`
+	RenderInfo *goldenInfo     `json:"render_info"`
 	Outcome    struct {
 		Result     json.RawMessage `json:"result"`
 		ResultType string          `json:"result_type"`
@@ -56,6 +60,62 @@ type goldenCase struct {
 			Message string `json:"message"`
 		} `json:"error"`
 	} `json:"outcome"`
+}
+
+// goldenInfo is a recorded RenderInfo.
+type goldenInfo struct {
+	AllStates          bool     `json:"all_states"`
+	AllStatesLifecycle bool     `json:"all_states_lifecycle"`
+	Domains            []string `json:"domains"`
+	DomainsLifecycle   []string `json:"domains_lifecycle"`
+	Entities           []string `json:"entities"`
+	RateLimit          *struct {
+		V float64 `json:"v"`
+	} `json:"rate_limit"`
+	HasTime  bool `json:"has_time"`
+	IsStatic bool `json:"is_static"`
+}
+
+// diff describes how info differs from the recording, "" when it matches.
+func (g *goldenInfo) diff(info *RenderInfo) string {
+	set := func(m map[string]bool) []string {
+		out := slices.Sorted(maps.Keys(m))
+		if out == nil {
+			out = []string{}
+		}
+		return out
+	}
+	sorted := func(l []string) []string {
+		out := slices.Sorted(slices.Values(l))
+		if out == nil {
+			out = []string{}
+		}
+		return out
+	}
+	var rate *float64
+	if info.RateLimit != 0 {
+		v := info.RateLimit.Seconds()
+		rate = &v
+	}
+	var wantRate *float64
+	if g.RateLimit != nil {
+		wantRate = &g.RateLimit.V
+	}
+	got := fmt.Sprint(info.AllStates, info.AllStatesLifecycle, set(info.Domains), set(info.DomainsLifecycle),
+		set(info.Entities), fmtRate(rate), info.HasTime, info.IsStatic)
+	want := fmt.Sprint(g.AllStates, g.AllStatesLifecycle, sorted(g.Domains), sorted(g.DomainsLifecycle),
+		sorted(g.Entities), fmtRate(wantRate), g.HasTime, g.IsStatic)
+	if got != want {
+		return "render info (all, all_lifecycle, domains, domains_lifecycle, entities, rate, time, static)\n   want " + want + "\n   got  " + got
+	}
+	return ""
+}
+
+func fmtRate(r *float64) string {
+	if r == nil {
+		return "None"
+	}
+	return strconv.FormatFloat(*r, 'g', -1, 64)
 }
 
 // errUnsupportedValue marks golden values the Go side cannot represent yet.
@@ -212,6 +272,15 @@ func decodeTagged(keys []string, vals []json.RawMessage) (any, error) {
 		_ = json.Unmarshal(field("stop"), &stop)
 		_ = json.Unmarshal(field("step"), &step)
 		return Range{start, stop, step}, nil
+	case "enum":
+		var kind string
+		_ = json.Unmarshal(field("kind"), &kind)
+		if kind != "StrEnum" && kind != "IntEnum" && kind != "IntFlag" {
+			return nil, errUnsupportedValue{"enum " + kind}
+		}
+		// A StrEnum, IntEnum or IntFlag member equals its value; attributes keyed
+		// by them are plain keys.
+		return decodeGoldenValue(field("v"))
 	case "str":
 		var s string
 		_ = json.Unmarshal(field("v"), &s)
@@ -270,20 +339,115 @@ func goldenTZ(name *string) (*pyval.TZInfo, error) {
 // goldenFixture is the part of a recorded fixture the datetime functions
 // see: the frozen clock and the default time zone.
 type goldenFixture struct {
-	Now             *string `json:"now"`
-	TimeFrozen      bool    `json:"time_frozen"`
-	DefaultTimeZone string  `json:"default_time_zone"`
+	Now             *string           `json:"now"`
+	TimeFrozen      bool              `json:"time_frozen"`
+	DefaultTimeZone string            `json:"default_time_zone"`
+	Hass            bool              `json:"hass"`
+	States          []json.RawMessage `json:"states"`
+	Config          struct {
+		Latitude       json.RawMessage   `json:"latitude"`
+		Longitude      json.RawMessage   `json:"longitude"`
+		UnitSystemName string            `json:"unit_system_name"`
+		UnitSystem     map[string]string `json:"unit_system"`
+	} `json:"config"`
+	Registries struct {
+		Entity struct {
+			Entities []struct {
+				EntityID string          `json:"entity_id"`
+				Options  json.RawMessage `json:"options"`
+			} `json:"entities"`
+		} `json:"entity"`
+	} `json:"registries"`
+}
+
+// fixtureStates is a state machine holding a fixture's states in order.
+type fixtureStates []*core.State
+
+func (f fixtureStates) Get(id string) *core.State {
+	for _, s := range f {
+		if s.EntityID == id || s.EntityID == strings.ToLower(id) {
+			return s
+		}
+	}
+	return nil
+}
+
+func (f fixtureStates) All(domains ...string) []*core.State {
+	if len(domains) == 0 {
+		return f
+	}
+	var out []*core.State
+	for _, d := range domains {
+		for _, s := range f {
+			if s.Domain == strings.ToLower(d) {
+				out = append(out, s)
+			}
+		}
+	}
+	return out
+}
+
+func (f fixtureStates) Count(domains ...string) int { return len(f.All(domains...)) }
+
+// fixtureHass is the hass a fixture describes.
+func fixtureHass(f *goldenFixture) (*Hass, error) {
+	var states fixtureStates
+	for _, raw := range f.States {
+		v, err := decodeGoldenValue(raw)
+		if err != nil {
+			return nil, err
+		}
+		st, err := core.StateFromDict(v.(*pyval.Dict), time.Now())
+		if err != nil {
+			return nil, err
+		}
+		states = append(states, st)
+	}
+	num := func(raw json.RawMessage) float64 {
+		v, _ := decodeGoldenValue(raw)
+		x, _ := pyval.PyFloat(v)
+		return x
+	}
+	lat, lon := num(f.Config.Latitude), num(f.Config.Longitude)
+	u := f.Config.UnitSystem
+	sys, err := units.NewSystem(f.Config.UnitSystemName, units.System{Length: u["length"],
+		AccumulatedPrecipitation: u["accumulated_precipitation"], Area: u["area"], Mass: u["mass"],
+		Pressure: u["pressure"], Temperature: u["temperature"], Volume: u["volume"], WindSpeed: u["wind_speed"]}, nil)
+	if err != nil {
+		return nil, err
+	}
+	options := map[string]*pyval.Dict{}
+	for _, e := range f.Registries.Entity.Entities {
+		v, err := decodeGoldenValue(e.Options)
+		if err != nil {
+			return nil, err
+		}
+		options[e.EntityID], _ = v.(*pyval.Dict)
+	}
+	return &Hass{
+		States:        states,
+		Location:      func() (float64, float64) { return lat, lon },
+		Units:         func() *units.System { return sys },
+		EntityOptions: func(id string) *pyval.Dict { return options[id] },
+	}, nil
 }
 
 // fixtureEnv returns a HA environment with the fixture's clock and zone.
 func fixtureEnv(raw json.RawMessage) (*Env, error) {
-	env := NewHAEnv()
 	if raw == nil {
-		return env, nil
+		return NewHAEnv(), nil
 	}
 	var f goldenFixture
 	if err := json.Unmarshal(raw, &f); err != nil {
 		return nil, err
+	}
+	env := NewHAEnv()
+	if f.Hass {
+		h, err := fixtureHass(&f)
+		if err != nil {
+			return nil, err
+		}
+		env = NewHassEnv(h)
 	}
 	if f.DefaultTimeZone != "" {
 		z, err := pyval.ZoneInfo(f.DefaultTimeZone)
@@ -335,8 +499,17 @@ func runGoldenCase(env *Env, c *goldenCase) string {
 	var result any
 	var rendered string
 	switch c.Op {
-	case "render", "render_to_info":
+	case "render":
 		result, rendered, err = env.RenderHA(c.Template, vars, RenderOptions{ParseResult: parse, Strict: strict, Limited: limited})
+	case "render_to_info":
+		var info *RenderInfo
+		info, rendered = env.RenderToInfo(c.Template, vars, RenderOptions{ParseResult: true, Strict: strict})
+		result, err = info.Result, info.Err
+		if c.RenderInfo != nil {
+			if d := c.RenderInfo.diff(info); d != "" {
+				return d
+			}
+		}
 	case "render_with_possible_json_value":
 		result, rendered, err = renderWithPossibleJSON(env, c, parse)
 	default:
