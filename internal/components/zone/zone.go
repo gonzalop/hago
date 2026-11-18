@@ -30,16 +30,6 @@ const defaultRadius = 100.0
 // attrInZones is device_tracker's ATTR_IN_ZONES.
 const attrInZones = "in_zones"
 
-func coord(name string, lo, hi float64) schema.Validator {
-	return func(v any) (any, error) {
-		f, err := schema.CoerceFloat(v)
-		if err != nil || f.(float64) < lo || f.(float64) > hi {
-			return nil, schema.Errorf("invalid " + name)
-		}
-		return f, nil
-	}
-}
-
 // icon is cv.icon.
 func icon(v any) (any, error) {
 	s, err := schema.String(v)
@@ -53,8 +43,7 @@ func icon(v any) (any, error) {
 }
 
 var (
-	latitude  = coord("latitude", -90, 90)
-	longitude = coord("longitude", -180, 180)
+	latitude, longitude = schema.Latitude, schema.Longitude
 
 	// CreateFields is CREATE_FIELDS.
 	createFields = []schema.Field{

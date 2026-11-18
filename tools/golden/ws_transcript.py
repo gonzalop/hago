@@ -405,6 +405,31 @@ def people() -> list[dict[str, Any]]:
     ]
 
 
+def core_config() -> list[dict[str, Any]]:
+    upd = "config/core/update"
+    return [
+        cmd("subscribe_events", event_type="core_config_updated"),
+        cmd(upd, latitude=100),
+        cmd(upd, country="XX"),
+        cmd(upd, currency="ABC"),
+        cmd(upd, language="xx"),
+        cmd(upd, external_url="ftp://x.example.com"),
+        cmd(upd, external_url="http://x.example.com/path"),
+        cmd(upd, internal_url="http://"),
+        cmd(upd, radius=-1),
+        cmd(upd, elevation="high"),
+        cmd(upd, unit_system="foo"),
+        cmd(upd, foo=1),
+        cmd(upd, time_zone="Mars/Base"),
+        cmd(upd, location_name="Moved", latitude="40.5", elevation="10", external_url=" https://ext.example.com/ ",
+            internal_url=None, unit_system="Imperial", update_units=True, country="ES", currency="USD",
+            language="es", radius=200, time_zone="Europe/Madrid"),
+        cmd("get_config"),
+        cmd(upd, location_name="Hago Golden", latitude=52.3731, elevation=2, external_url=None, unit_system="metric",
+            country="NL", currency="EUR", language="en", radius=150, time_zone="Europe/Amsterdam"),
+    ]
+
+
 def revoke() -> list[dict[str, Any]]:
     return [
         dict(cmd("auth/refresh_tokens"), capture={"current_token_id": "cur"}),
@@ -440,6 +465,7 @@ def scenarios() -> list[dict[str, Any]]:
         {"name": "registries", "auth": "token", "steps": registries()},
         {"name": "boot", "auth": "token", "steps": boot()},
         {"name": "people", "auth": "token", "steps": people()},
+        {"name": "core_config", "auth": "token", "steps": core_config()},
         {"name": "revoke", "auth": "token2", "steps": revoke()},
         {"name": "revoke_all", "auth": "token3", "steps": revoke_all()},
     ]

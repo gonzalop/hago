@@ -176,7 +176,8 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		if _, err := configcomp.Setup(configcomp.Options{Auth: am, Registries: reg, WS: in.WS, Frontend: in.Frontend}); err != nil {
+		if _, err := configcomp.Setup(configcomp.Options{Auth: am, Registries: reg, WS: in.WS, Frontend: in.Frontend,
+			Config: cfg}); err != nil {
 			in.Stop(context.Background())
 			return nil, err
 		}

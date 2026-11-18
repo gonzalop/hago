@@ -1,7 +1,10 @@
 package schema
 
 import (
+	"net/url"
+	"strconv"
 	"strings"
+	"unicode"
 
 	"github.com/gonzalop/hago/internal/pyval"
 )
@@ -53,3 +56,43 @@ var (
 	// PositiveFloat is cv.positive_float: a float >= 0.
 	PositiveFloat = All(CoerceFloat, Range(RangeOpts{Min: int64(0)}))
 )
+
+var (
+	// Latitude is cv.latitude.
+	Latitude = Msg(All(CoerceFloat, Range(RangeOpts{Min: -90.0, Max: 90.0})), "invalid latitude")
+	// Longitude is cv.longitude.
+	Longitude = Msg(All(CoerceFloat, Range(RangeOpts{Min: -180.0, Max: 180.0})), "invalid longitude")
+)
+
+// URL is cv.url: an http or https URL with a host.
+func URL(v any) (any, error) {
+	s := strings.TrimSpace(pyval.Str(v))
+	if strings.ContainsFunc(s, func(r rune) bool { return r < 0x20 || r == 0x7f }) {
+		return nil, Errorf("invalid url")
+	}
+	u, err := url.Parse(s)
+	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || strings.ContainsFunc(u.Hostname(), unicode.IsSpace) {
+		return nil, Errorf("invalid url")
+	}
+	if p := u.Port(); p != "" {
+		if n, err := strconv.Atoi(p); err != nil || n > 65535 {
+			return nil, Errorf("invalid url")
+		}
+	}
+	if u.Host == "" {
+		return nil, Errorf("expected a URL")
+	}
+	return s, nil
+}
+
+// URLNoPath is cv.url_no_path.
+func URLNoPath(v any) (any, error) {
+	s, err := URL(v)
+	if err != nil {
+		return nil, err
+	}
+	if u, _ := url.Parse(s.(string)); u.Path != "" && u.Path != "/" {
+		return nil, Errorf("url is not allowed to have a path component")
+	}
+	return s, nil
+}

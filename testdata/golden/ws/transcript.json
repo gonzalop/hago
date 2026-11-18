@@ -2601,22 +2601,163 @@
    }
   },
   {
-   "name": "revoke",
+   "name": "core_config",
    "steps": [
     {
-     "send": "{\"id\": 28200, \"type\": \"auth/refresh_tokens\"}",
-     "capture": {
-      "current_token_id": "cur"
-     },
+     "send": "{\"id\": 28200, \"type\": \"subscribe_events\", \"event_type\": \"core_config_updated\"}",
      "barrier": 28201,
      "recv": [
-      "{\"id\":28200,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+      "{\"id\":28200,\"type\":\"result\",\"success\":true,\"result\":null}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\":28300,\"type\":\"auth/delete_refresh_token\",\"refresh_token_id\":\"{cur}\"}",
+     "send": "{\"id\": 28300, \"type\": \"config/core/update\", \"latitude\": 100}",
      "barrier": 28301,
+     "recv": [
+      "{\"id\":28300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid latitude at 'latitude'. Got 100\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 28400, \"type\": \"config/core/update\", \"country\": \"XX\"}",
+     "barrier": 28401,
+     "recv": [
+      "{\"id\":28400,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid ISO 3166 formatted country at 'country'. Got 'XX'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 28500, \"type\": \"config/core/update\", \"currency\": \"ABC\"}",
+     "barrier": 28501,
+     "recv": [
+      "{\"id\":28500,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid ISO 4217 formatted currency at 'currency'. Got 'ABC'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 28600, \"type\": \"config/core/update\", \"language\": \"xx\"}",
+     "barrier": 28601,
+     "recv": [
+      "{\"id\":28600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid RFC 5646 formatted language at 'language'. Got 'xx'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 28700, \"type\": \"config/core/update\", \"external_url\": \"ftp://x.example.com\"}",
+     "barrier": 28701,
+     "recv": [
+      "{\"id\":28700,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid url at 'external_url'. Got 'ftp://x.example.com'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 28800, \"type\": \"config/core/update\", \"external_url\": \"http://x.example.com/path\"}",
+     "barrier": 28801,
+     "recv": [
+      "{\"id\":28800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"url is not allowed to have a path component at 'external_url'. Got 'http://x.example.com/path'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 28900, \"type\": \"config/core/update\", \"internal_url\": \"http://\"}",
+     "barrier": 28901,
+     "recv": [
+      "{\"id\":28900,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected a URL at 'internal_url'. Got 'http://'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 29000, \"type\": \"config/core/update\", \"radius\": -1}",
+     "barrier": 29001,
+     "recv": [
+      "{\"id\":29000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"value must be at least 0 at 'radius'. Got -1\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 29100, \"type\": \"config/core/update\", \"elevation\": \"high\"}",
+     "barrier": 29101,
+     "recv": [
+      "{\"id\":29100,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected int at 'elevation'. Got 'high'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 29200, \"type\": \"config/core/update\", \"unit_system\": \"foo\"}",
+     "barrier": 29201,
+     "recv": [
+      "{\"id\":29200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected 'metric' or 'us_customary' at 'unit_system'. Got 'foo'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 29300, \"type\": \"config/core/update\", \"foo\": 1}",
+     "barrier": 29301,
+     "recv": [
+      "{\"id\":29300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"not a valid option at 'foo'. Got 1\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 29400, \"type\": \"config/core/update\", \"time_zone\": \"Mars/Base\"}",
+     "barrier": 29401,
+     "recv": [
+      "{\"id\":29400,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_info\",\"message\":\"Received invalid time zone Mars/Base\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 29500, \"type\": \"config/core/update\", \"location_name\": \"Moved\", \"latitude\": \"40.5\", \"elevation\": \"10\", \"external_url\": \" https://ext.example.com/ \", \"internal_url\": null, \"unit_system\": \"Imperial\", \"update_units\": true, \"country\": \"ES\", \"currency\": \"USD\", \"language\": \"es\", \"radius\": 200, \"time_zone\": \"Europe/Madrid\"}",
+     "barrier": 29501,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Moved\",\"latitude\":40.5,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"unit_system\":\"us_customary\",\"country\":\"ES\",\"currency\":\"USD\",\"language\":\"es\",\"radius\":200,\"time_zone\":\"Europe/Madrid\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid30}\",\"parent_id\":null,\"user_id\":null}},\"id\":28200}",
+      "{\"id\":29500,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 29600, \"type\": \"get_config\"}",
+     "barrier": 29601,
+     "recv": [
+      "{\"id\":29600,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"ES\",\"currency\":\"USD\",\"debug\":false,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"language\":\"es\",\"latitude\":40.5,\"location_name\":\"Moved\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":200,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Madrid\",\"unit_system\":{\"length\":\"mi\",\"accumulated_precipitation\":\"in\",\"area\":\"ft²\",\"mass\":\"lb\",\"pressure\":\"psi\",\"temperature\":\"°F\",\"volume\":\"gal\",\"wind_speed\":\"mph\"},\"version\":\"2026.12.0.dev0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 29700, \"type\": \"config/core/update\", \"location_name\": \"Hago Golden\", \"latitude\": 52.3731, \"elevation\": 2, \"external_url\": null, \"unit_system\": \"metric\", \"country\": \"NL\", \"currency\": \"EUR\", \"language\": \"en\", \"radius\": 150, \"time_zone\": \"Europe/Amsterdam\"}",
+     "barrier": 29701,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Hago Golden\",\"latitude\":52.3731,\"elevation\":2,\"external_url\":null,\"unit_system\":\"metric\",\"country\":\"NL\",\"currency\":\"EUR\",\"language\":\"en\",\"radius\":150,\"time_zone\":\"Europe/Amsterdam\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid31}\",\"parent_id\":null,\"user_id\":null}},\"id\":28200}",
+      "{\"id\":29700,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    }
+   ],
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "auth": {
+    "recv": [
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+    ]
+   }
+  },
+  {
+   "name": "revoke",
+   "steps": [
+    {
+     "send": "{\"id\": 29800, \"type\": \"auth/refresh_tokens\"}",
+     "capture": {
+      "current_token_id": "cur"
+     },
+     "barrier": 29801,
+     "recv": [
+      "{\"id\":29800,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\":29900,\"type\":\"auth/delete_refresh_token\",\"refresh_token_id\":\"{cur}\"}",
+     "barrier": 29901,
      "recv": [],
      "closed": true
     }
@@ -2632,10 +2773,10 @@
    "name": "revoke_all",
    "steps": [
     {
-     "send": "{\"id\": 28400, \"type\": \"auth/delete_all_refresh_tokens\"}",
-     "barrier": 28401,
+     "send": "{\"id\": 30000, \"type\": \"auth/delete_all_refresh_tokens\"}",
+     "barrier": 30001,
      "recv": [
-      "{\"id\":28400,\"type\":\"result\",\"success\":true,\"result\":{}}"
+      "{\"id\":30000,\"type\":\"result\",\"success\":true,\"result\":{}}"
      ],
      "closed": true
     }

@@ -7,6 +7,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/frontend"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
@@ -20,6 +21,7 @@ type Options struct {
 	Registries *registry.Registries
 	WS         *wsapi.API
 	Frontend   *frontend.Frontend
+	Config     *coreconfig.Config
 }
 
 // Component is the set-up config component.
@@ -75,6 +77,7 @@ func Setup(o Options) (*Component, error) {
 	c.registerRegistries(o.WS)
 	c.registerDeviceEntity(o.WS)
 	registerConfigEntries(o.WS)
+	c.registerCore(o.WS, o.Config)
 	return c, nil
 }
 
