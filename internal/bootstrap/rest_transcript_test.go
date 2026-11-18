@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -105,15 +106,17 @@ func TestGoldenRESTTranscript(t *testing.T) {
 	// A service call answers with the states it changed (its context's),
 	// not with other writes made meanwhile.
 	h := dir.in.Hass
+	calls := 0
 	h.Services.Register("golden", "set", &core.Service{SupportsResponse: core.ResponseOptional,
 		Handler: func(_ context.Context, call *core.ServiceCall) (*pyval.Dict, error) {
-			_ = h.States.Set("light.other", "on", nil, core.SetOptions{})
-			_ = h.States.Set("light.changed", "on", nil, core.SetOptions{Context: call.Context})
+			calls++
+			_ = h.States.Set("light.other", strconv.Itoa(calls), nil, core.SetOptions{})
+			_ = h.States.Set("light.changed", strconv.Itoa(calls), nil, core.SetOptions{Context: call.Context})
 			return pyval.DictOf("ok", true), nil
 		}})
 	for path, want := range map[string]string{
 		"/api/services/golden/set":                 `[{"entity_id":"light.changed"`,
-		"/api/services/golden/set?return_response": `{"changed_states":[],"service_response":{"ok":true}}`,
+		"/api/services/golden/set?return_response": `{"changed_states":[{"entity_id":"light.changed"`,
 	} {
 		req, _ := http.NewRequest("POST", base+path, nil)
 		req.Header.Set("Authorization", "Bearer "+n.env["token"])

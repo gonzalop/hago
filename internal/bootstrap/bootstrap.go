@@ -21,6 +21,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/blueprint"
 	"github.com/gonzalop/hago/internal/components/brands"
 	configcomp "github.com/gonzalop/hago/internal/components/config"
+	"github.com/gonzalop/hago/internal/components/homeassistant"
 	"github.com/gonzalop/hago/internal/components/labs"
 	"github.com/gonzalop/hago/internal/components/logger"
 	"github.com/gonzalop/hago/internal/components/lovelace"
@@ -202,6 +203,12 @@ func Start(o Options) (*Instance, error) {
 		repairs.Setup(reg.Issues, in.WS)
 		brands.Setup(h, in.WS)
 		if _, err := labs.Setup(h, cfg, in.WS); err != nil {
+			in.Stop(context.Background())
+			return nil, err
+		}
+		// shortcut: the rest of the homeassistant integration comes with
+		// stage 3, which also lists it as loaded.
+		if _, err := homeassistant.SetupExposedEntities(h, reg.Entities, in.WS); err != nil {
 			in.Stop(context.Background())
 			return nil, err
 		}

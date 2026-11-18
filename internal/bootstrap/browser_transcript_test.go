@@ -38,9 +38,8 @@ var (
 // browserGaps are commands whose replies differ from HA's, with what
 // closes the gap. The test fails when one of them starts to match.
 var browserGaps = map[string]string{
-	"config_entries/get":               "config entries (stage 4): HA's analytics has a system entry",
-	"homeassistant/expose_entity/list": "exposed entities (deferred from 2.4)",
-	"render_template":                  "templates over the websocket (stage 3)",
+	"config_entries/get": "config entries (stage 4): HA's analytics has a system entry",
+	"render_template":    "templates over the websocket (stage 3)",
 }
 
 // browserMissing are integrations HA loads as frontend or person

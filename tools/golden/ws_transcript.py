@@ -445,6 +445,32 @@ def revoke_all() -> list[dict[str, Any]]:
     return [cmd("auth/delete_all_refresh_tokens")]
 
 
+def exposed() -> list[dict[str, Any]]:
+    """Exposed entities of entities without a registry entry."""
+    expose = "homeassistant/expose_entity"
+    new = "homeassistant/expose_new_entities"
+    return [
+        cmd(new + "/get", assistant="conversation"),
+        cmd(new + "/get", assistant="cloud.alexa"),
+        cmd(new + "/get", assistant="bogus"),
+        {"set_state": ["sensor.temp", "20", {"device_class": "temperature"}]},
+        {"set_state": ["sensor.power", "5", {"device_class": "power"}]},
+        {"set_state": ["light.x", "on", {}]},
+        cmd(expose, assistants=["conversation"], entity_ids=["sensor.temp", "sensor.power", "light.x", "light.none"],
+            should_expose=True),
+        cmd(expose, assistants=["conversation"], entity_ids=["sensor.power"], should_expose=True),
+        cmd(expose, assistants=["cloud.alexa", "conversation"], entity_ids=["light.x"], should_expose=False),
+        cmd(expose, assistants=["bogus"], entity_ids=["light.x"], should_expose=True),
+        cmd(expose, assistants=["conversation"], entity_ids=["light.x"], should_expose="yes"),
+        cmd(expose, assistants=["conversation"], entity_ids=["light.x"]),
+        cmd(new + "/set", assistant="cloud.alexa", expose_new=True),
+        cmd(new + "/get", assistant="cloud.alexa"),
+        cmd(new + "/set", assistant="cloud.alexa", expose_new=1),
+        cmd(expose, assistants=["cloud.alexa"], entity_ids=["sensor.temp", "light.none"], should_expose=True),
+        cmd(expose + "/list"),
+    ]
+
+
 AUTH_SCENARIOS = [
     ("auth_no_token", '{"type":"auth"}'),
     ("auth_wrong_type", '{"type":"login"}'),
@@ -462,6 +488,10 @@ def scenarios() -> list[dict[str, Any]]:
         {"name": name, "auth_raw": text, "steps": []} for name, text in AUTH_SCENARIOS
     ]
     out += [
+        # First, before other scenarios add states: HA's conversation
+        # stores the default exposure of every new entity, and hago has no
+        # conversation.
+        {"name": "exposed", "auth": "token", "steps": exposed()},
         {"name": "main1", "auth": "token", "steps": main_part1()},
         {"name": "nonadmin", "auth": "kidtoken", "steps": nonadmin()},
         {"name": "main2", "auth": "token", "steps": main_part2()},
