@@ -1,0 +1,566 @@
+{
+ "client_id": "http://127.0.0.1:8123/",
+ "steps": [
+  {
+   "step": {
+    "name": "status",
+    "method": "GET",
+    "path": "/api/",
+    "bearer": "token"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"API running.\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "status_no_auth",
+    "method": "GET",
+    "path": "/api/",
+    "bearer": null
+   },
+   "response": {
+    "status": 401,
+    "Content-Type": "text/plain; charset=utf-8",
+    "body": "401: Unauthorized"
+   }
+  },
+  {
+   "step": {
+    "name": "core_state",
+    "method": "GET",
+    "path": "/api/core/state",
+    "bearer": "token"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"state\":\"RUNNING\",\"recorder_state\":{\"migration_in_progress\":false,\"migration_is_live\":false}}"
+   }
+  },
+  {
+   "step": {
+    "name": "config",
+    "method": "GET",
+    "path": "/api/config",
+    "bearer": "token"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"NL\",\"currency\":\"EUR\",\"debug\":false,\"elevation\":2,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":52.3731,\"location_name\":\"Hago Golden\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":150,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.0.dev0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}"
+   }
+  },
+  {
+   "step": {
+    "name": "components",
+    "method": "GET",
+    "path": "/api/components",
+    "bearer": "token",
+    "nobody": true
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json"
+   }
+  },
+  {
+   "step": {
+    "name": "services",
+    "method": "GET",
+    "path": "/api/services",
+    "bearer": "token",
+    "nobody": true
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json"
+   }
+  },
+  {
+   "step": {
+    "name": "events",
+    "method": "GET",
+    "path": "/api/events",
+    "bearer": "token",
+    "nobody": true
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json"
+   }
+  },
+  {
+   "step": {
+    "name": "states_empty",
+    "method": "GET",
+    "path": "/api/states",
+    "bearer": "token"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "[]"
+   }
+  },
+  {
+   "step": {
+    "name": "set_bad_json",
+    "method": "POST",
+    "path": "/api/states/light.x",
+    "bearer": "token",
+    "body": "{nope"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Invalid JSON specified.\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "set_list",
+    "method": "POST",
+    "path": "/api/states/light.x",
+    "bearer": "token",
+    "body": "[]"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"State data should be a JSON object.\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "set_empty_body",
+    "method": "POST",
+    "path": "/api/states/light.x",
+    "bearer": "token",
+    "body": ""
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"State data should be a JSON object.\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "set_no_state",
+    "method": "POST",
+    "path": "/api/states/light.x",
+    "bearer": "token",
+    "body": "{\"attributes\": {}}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"No state specified.\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "set_null_state",
+    "method": "POST",
+    "path": "/api/states/light.x",
+    "bearer": "token",
+    "body": "{\"state\": null}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"No state specified.\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "set_long",
+    "method": "POST",
+    "path": "/api/states/light.x",
+    "bearer": "token",
+    "body": "{\"state\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Invalid state specified.\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "set_bad_id",
+    "method": "POST",
+    "path": "/api/states/light..x",
+    "bearer": "token",
+    "body": "{\"state\": \"on\"}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Invalid entity ID specified.\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "set_new",
+    "method": "POST",
+    "path": "/api/states/light.x",
+    "bearer": "token",
+    "body": "{\"state\": \"on\", \"attributes\": {\"brightness\": 5}}"
+   },
+   "response": {
+    "status": 201,
+    "Content-Type": "application/json",
+    "Location": "/api/states/light.x",
+    "body": "{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid1}\",\"parent_id\":null,\"user_id\":\"0a52d22ca83c4dbfb8a535562fb184ce\"}}"
+   }
+  },
+  {
+   "step": {
+    "name": "set_same",
+    "method": "POST",
+    "path": "/api/states/light.x",
+    "bearer": "token",
+    "body": "{\"state\": \"on\", \"attributes\": {\"brightness\": 5}}"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "Location": "/api/states/light.x",
+    "body": "{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid1}\",\"parent_id\":null,\"user_id\":\"0a52d22ca83c4dbfb8a535562fb184ce\"}}"
+   }
+  },
+  {
+   "step": {
+    "name": "set_upper",
+    "method": "POST",
+    "path": "/api/states/Light.Y",
+    "bearer": "token",
+    "body": "{\"state\": \"off\"}"
+   },
+   "response": {
+    "status": 201,
+    "Content-Type": "application/json",
+    "Location": "/api/states/Light.Y",
+    "body": "{\"entity_id\":\"light.y\",\"state\":\"off\",\"attributes\":{},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid2}\",\"parent_id\":null,\"user_id\":\"0a52d22ca83c4dbfb8a535562fb184ce\"}}"
+   }
+  },
+  {
+   "step": {
+    "name": "set_force",
+    "method": "POST",
+    "path": "/api/states/light.x",
+    "bearer": "token",
+    "body": "{\"state\": \"on\", \"attributes\": {\"brightness\": 5}, \"force_update\": true}"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "Location": "/api/states/light.x",
+    "body": "{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid3}\",\"parent_id\":null,\"user_id\":\"0a52d22ca83c4dbfb8a535562fb184ce\"}}"
+   }
+  },
+  {
+   "step": {
+    "name": "get",
+    "method": "GET",
+    "path": "/api/states/light.x",
+    "bearer": "token"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid3}\",\"parent_id\":null,\"user_id\":\"0a52d22ca83c4dbfb8a535562fb184ce\"}}"
+   }
+  },
+  {
+   "step": {
+    "name": "get_missing",
+    "method": "GET",
+    "path": "/api/states/light.nope",
+    "bearer": "token"
+   },
+   "response": {
+    "status": 404,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Entity not found.\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "states",
+    "method": "GET",
+    "path": "/api/states",
+    "bearer": "token"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "[{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid3}\",\"parent_id\":null,\"user_id\":\"0a52d22ca83c4dbfb8a535562fb184ce\"}},{\"entity_id\":\"light.y\",\"state\":\"off\",\"attributes\":{},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid2}\",\"parent_id\":null,\"user_id\":\"0a52d22ca83c4dbfb8a535562fb184ce\"}}]"
+   }
+  },
+  {
+   "step": {
+    "name": "kid_states",
+    "method": "GET",
+    "path": "/api/states",
+    "bearer": "kid"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "[{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid3}\",\"parent_id\":null,\"user_id\":\"0a52d22ca83c4dbfb8a535562fb184ce\"}},{\"entity_id\":\"light.y\",\"state\":\"off\",\"attributes\":{},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid2}\",\"parent_id\":null,\"user_id\":\"0a52d22ca83c4dbfb8a535562fb184ce\"}}]"
+   }
+  },
+  {
+   "step": {
+    "name": "kid_get",
+    "method": "GET",
+    "path": "/api/states/light.x",
+    "bearer": "kid"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"entity_id\":\"light.x\",\"state\":\"on\",\"attributes\":{\"brightness\":5},\"last_changed\":\"{time}\",\"last_reported\":\"{time}\",\"last_updated\":\"{time}\",\"context\":{\"id\":\"{ulid3}\",\"parent_id\":null,\"user_id\":\"0a52d22ca83c4dbfb8a535562fb184ce\"}}"
+   }
+  },
+  {
+   "step": {
+    "name": "kid_set",
+    "method": "POST",
+    "path": "/api/states/light.x",
+    "bearer": "kid",
+    "body": "{\"state\": \"off\"}"
+   },
+   "response": {
+    "status": 401,
+    "Content-Type": "text/plain; charset=utf-8",
+    "body": "401: Unauthorized"
+   }
+  },
+  {
+   "step": {
+    "name": "kid_delete",
+    "method": "DELETE",
+    "path": "/api/states/light.x",
+    "bearer": "kid"
+   },
+   "response": {
+    "status": 401,
+    "Content-Type": "text/plain; charset=utf-8",
+    "body": "401: Unauthorized"
+   }
+  },
+  {
+   "step": {
+    "name": "kid_event",
+    "method": "POST",
+    "path": "/api/events/x",
+    "bearer": "kid",
+    "body": ""
+   },
+   "response": {
+    "status": 401,
+    "Content-Type": "text/plain; charset=utf-8",
+    "body": "401: Unauthorized"
+   }
+  },
+  {
+   "step": {
+    "name": "kid_stream",
+    "method": "GET",
+    "path": "/api/stream",
+    "bearer": "kid"
+   },
+   "response": {
+    "status": 401,
+    "Content-Type": "text/plain; charset=utf-8",
+    "body": "401: Unauthorized"
+   }
+  },
+  {
+   "step": {
+    "name": "delete",
+    "method": "DELETE",
+    "path": "/api/states/light.x",
+    "bearer": "token"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Entity removed.\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "delete_again",
+    "method": "DELETE",
+    "path": "/api/states/light.x",
+    "bearer": "token"
+   },
+   "response": {
+    "status": 404,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Entity not found.\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "event",
+    "method": "POST",
+    "path": "/api/events/golden_event",
+    "bearer": "token",
+    "body": "{\"a\": 1}"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Event golden_event fired.\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "event_empty",
+    "method": "POST",
+    "path": "/api/events/golden_event",
+    "bearer": "token",
+    "body": ""
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Event golden_event fired.\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "event_bad_json",
+    "method": "POST",
+    "path": "/api/events/golden_event",
+    "bearer": "token",
+    "body": "{nope"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Event data should be valid JSON.\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "event_list",
+    "method": "POST",
+    "path": "/api/events/golden_event",
+    "bearer": "token",
+    "body": "[1]"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Event data should be a JSON object\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "event_null",
+    "method": "POST",
+    "path": "/api/events/golden_event",
+    "bearer": "token",
+    "body": "null"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Event golden_event fired.\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "service_unknown",
+    "method": "POST",
+    "path": "/api/services/nope/nope",
+    "bearer": "token",
+    "body": "{}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "text/plain; charset=utf-8",
+    "body": "400: Bad Request"
+   }
+  },
+  {
+   "step": {
+    "name": "service_bad_json",
+    "method": "POST",
+    "path": "/api/services/persistent_notification/create",
+    "bearer": "token",
+    "body": "{nope"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Data should be valid JSON.\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "service_invalid",
+    "method": "POST",
+    "path": "/api/services/persistent_notification/create",
+    "bearer": "token",
+    "body": "{\"foo\": 1}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "text/plain; charset=utf-8",
+    "body": "400: Bad Request"
+   }
+  },
+  {
+   "step": {
+    "name": "service_ok",
+    "method": "POST",
+    "path": "/api/services/persistent_notification/create",
+    "bearer": "token",
+    "body": "{\"message\": \"hi\", \"notification_id\": \"golden\"}"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "[]"
+   }
+  },
+  {
+   "step": {
+    "name": "service_no_response",
+    "method": "POST",
+    "path": "/api/services/persistent_notification/dismiss?return_response",
+    "bearer": "token",
+    "body": "{\"notification_id\": \"golden\"}"
+   },
+   "response": {
+    "status": 400,
+    "Content-Type": "application/json",
+    "body": "{\"message\":\"Service does not support responses. Remove return_response from request.\"}"
+   }
+  },
+  {
+   "step": {
+    "name": "service_dismiss",
+    "method": "POST",
+    "path": "/api/services/persistent_notification/dismiss",
+    "bearer": "token",
+    "body": "{\"notification_id\": \"golden\"}"
+   },
+   "response": {
+    "status": 200,
+    "Content-Type": "application/json",
+    "body": "[]"
+   }
+  }
+ ]
+}

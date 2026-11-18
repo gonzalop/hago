@@ -11,6 +11,7 @@
 #   tools/golden/run.sh auth       # testdata/golden/auth/{cases,transcript}.json
 #   tools/golden/run.sh ws         # testdata/golden/ws/transcript.json
 #   tools/golden/run.sh onboarding # testdata/golden/onboarding/transcript.json
+#   tools/golden/run.sh rest       # testdata/golden/rest/transcript.json
 #   tools/golden/run.sh all
 #
 # Environment overrides:
@@ -269,6 +270,21 @@ run_onboarding() {
 	echo ">> wrote $out" >&2
 }
 
+run_rest() {
+	local out="$REPO/testdata/golden/rest"
+	common_env
+	mkdir -p "$out"
+	echo ">> recording rest_transcript" >&2
+	rm -rf "$TMP/rest-config"
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/rest_transcript.py" "$out/transcript.json" \
+		"$REPO/testdata/golden/storage/pinned" "$TMP/rest-config") >"$TMP/rest.log" 2>&1 || {
+		tail -n 30 "$TMP/rest.log" >&2
+		echo "rest_transcript failed; see $TMP/rest.log" >&2
+		exit 1
+	}
+	echo ">> wrote $out" >&2
+}
+
 case "${1:-}" in
 template) ensure_venv && run_template ;;
 storage) ensure_venv && run_storage ;;
@@ -280,9 +296,10 @@ http) ensure_venv && run_http ;;
 auth) ensure_venv && run_auth ;;
 ws) ensure_venv && run_ws ;;
 onboarding) ensure_venv && run_onboarding ;;
-all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_http && run_auth && run_ws && run_onboarding ;;
+rest) ensure_venv && run_rest ;;
+all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_http && run_auth && run_ws && run_onboarding && run_rest ;;
 *)
-	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|http|auth|ws|onboarding|all}" >&2
+	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|http|auth|ws|onboarding|rest|all}" >&2
 	exit 2
 	;;
 esac

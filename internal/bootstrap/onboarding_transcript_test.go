@@ -76,48 +76,73 @@ func TestGoldenOnboardingTranscript(t *testing.T) {
 			ws.CloseNow()
 			continue
 		}
-		var body io.Reader
-		req, _ := http.NewRequest(st.Method, base+st.Path, nil)
+		var body *string
 		switch {
 		case st.JSON != nil:
-			body = strings.NewReader(n.subst(*st.JSON))
-			req, _ = http.NewRequest(st.Method, base+st.Path, body)
-			req.Header.Set("Content-Type", "application/json")
+			body = st.JSON
 		case st.Form != nil:
-			body = strings.NewReader(n.subst(*st.Form))
-			req, _ = http.NewRequest(st.Method, base+st.Path, body)
-			req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+			body = st.Form
 		}
-		if st.Bearer != "" {
-			req.Header.Set("Authorization", "Bearer "+n.env[st.Bearer])
+		replayHTTP(t, client, base, n, httpStep{Name: st.Name, Method: st.Method, Path: st.Path, Body: body,
+			Form: st.Form != nil, Bearer: st.Bearer, NoBody: st.NoBody, Capture: st.Capture}, g.Response)
+	}
+}
+
+// httpStep is one HTTP request of a golden transcript.
+type httpStep struct {
+	Name, Method, Path string
+	Body               *string
+	Form               bool // the body is form-encoded, not JSON
+	Bearer             string
+	NoBody             bool
+	Capture            map[string]string
+}
+
+// replayHTTP sends st and compares status, Content-Type, Location and the
+// normalized body with want.
+func replayHTTP(t *testing.T, client *http.Client, base string, n *normalizer, st httpStep, want map[string]any) {
+	t.Helper()
+	var body io.Reader
+	if st.Body != nil {
+		body = strings.NewReader(n.subst(*st.Body))
+	}
+	req, _ := http.NewRequest(st.Method, base+st.Path, body)
+	if st.Body != nil {
+		ct := "application/json"
+		if st.Form {
+			ct = "application/x-www-form-urlencoded"
 		}
-		resp, err := client.Do(req)
-		if err != nil {
-			t.Fatal(err)
+		req.Header.Set("Content-Type", ct)
+	}
+	if st.Bearer != "" {
+		req.Header.Set("Authorization", "Bearer "+n.env[st.Bearer])
+	}
+	resp, err := client.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, _ := io.ReadAll(resp.Body)
+	_ = resp.Body.Close()
+	got := map[string]any{"status": float64(resp.StatusCode)}
+	for _, h := range []string{"Content-Type", "Location"} {
+		if v := resp.Header.Get(h); v != "" {
+			got[h] = v
 		}
-		raw, _ := io.ReadAll(resp.Body)
-		_ = resp.Body.Close()
-		got := map[string]any{"status": float64(resp.StatusCode)}
-		for _, h := range []string{"Content-Type", "Location"} {
-			if v := resp.Header.Get(h); v != "" {
-				got[h] = v
-			}
+	}
+	if st.Capture != nil && resp.StatusCode == 200 {
+		var data map[string]any
+		_ = json.Unmarshal(raw, &data)
+		for k, v := range st.Capture {
+			s, _ := data[k].(string)
+			n.set(v, s)
 		}
-		if st.Capture != nil && resp.StatusCode == 200 {
-			var data map[string]any
-			_ = json.Unmarshal(raw, &data)
-			for k, v := range st.Capture {
-				s, _ := data[k].(string)
-				n.set(v, s)
-			}
-		}
-		if !st.NoBody {
-			got["body"] = strings.ReplaceAll(n.norm(string(raw)), base, "{base}")
-		}
-		gj, _ := json.Marshal(got)
-		wj, _ := json.Marshal(g.Response)
-		if string(gj) != string(wj) {
-			t.Errorf("%s:\n got  %s\n want %s", st.Name, gj, wj)
-		}
+	}
+	if !st.NoBody {
+		got["body"] = strings.ReplaceAll(n.norm(string(raw)), base, "{base}")
+	}
+	gj, _ := json.Marshal(got)
+	wj, _ := json.Marshal(want)
+	if string(gj) != string(wj) {
+		t.Errorf("%s:\n got  %s\n want %s", st.Name, gj, wj)
 	}
 }

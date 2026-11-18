@@ -358,6 +358,13 @@ func servicesYAML(domain string) *pyval.Dict {
 
 // serviceDescriptionsJSON is async_get_all_service_descriptions as JSON.
 func serviceDescriptionsJSON(h *core.Hass) []byte {
+	b, _ := pyval.Orjson(ServiceDescriptions(h))
+	return b
+}
+
+// ServiceDescriptions is async_get_all_descriptions: the services of each
+// domain, in registration order, with their services.yaml descriptions.
+func ServiceDescriptions(h *core.Hass) *pyval.Dict {
 	out := pyval.NewDict()
 	for _, ds := range h.Services.Ordered() {
 		domainYAML := servicesYAML(ds.Domain)
@@ -391,8 +398,7 @@ func serviceDescriptionsJSON(h *core.Hass) []byte {
 		}
 		_ = out.Set(ds.Domain, d)
 	}
-	b, _ := pyval.Orjson(out)
-	return b
+	return out
 }
 
 func (a *API) handleEntitySource(c *Conn, m *Msg) error {

@@ -16,6 +16,7 @@ import (
 	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/compat"
 	"github.com/gonzalop/hago/internal/components/analytics"
+	"github.com/gonzalop/hago/internal/components/api"
 	authcomp "github.com/gonzalop/hago/internal/components/auth"
 	"github.com/gonzalop/hago/internal/components/blueprint"
 	"github.com/gonzalop/hago/internal/components/brands"
@@ -162,6 +163,10 @@ func Start(o Options) (*Instance, error) {
 		}
 		httpws.Register(in.WS, store)
 		notifications.Setup(in.WS)
+		if err := api.Setup(h, cfg, srv); err != nil {
+			in.Stop(context.Background())
+			return nil, err
+		}
 		systemlog.Setup(h, logStore, in.WS)
 		systemhealth.Setup(h, cfg, in.WS)
 		network.Setup(h, srv, in.WS)
@@ -212,7 +217,7 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		for _, c := range []string{"http", "auth", "websocket_api", "persistent_notification", "system_log",
+		for _, c := range []string{"http", "auth", "websocket_api", "api", "persistent_notification", "system_log",
 			"system_health", "network", "map_tiles", "logger", "blueprint", "zone", "person", "analytics", "onboarding", "repairs", "brands", "labs", "config", "lovelace",
 			"frontend"} {
 			cfg.Components().Add(c)
