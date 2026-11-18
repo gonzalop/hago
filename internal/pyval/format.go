@@ -98,7 +98,7 @@ func Format(v any, spec string) (string, error) {
 
 func (f formatSpec) format(v any, spec string) (string, error) {
 	unknown := func() error {
-		return ValueError("Unknown format code '%c' for object of type '%s'", f.typ, TypeName(v))
+		return ValueError("Unknown format code '%c' for object of type '%s'", f.typ, QualName(v))
 	}
 	switch x := v.(type) {
 	case string:
@@ -452,7 +452,7 @@ func FormatPercent(format string, args any) (string, error) {
 			default:
 				b, ok := asBig(arg)
 				if !ok {
-					return "", TypeError("%%%c format: a real number is required, not %s", conv, TypeName(arg))
+					return "", TypeError("%%%c format: a real number is required, not %s", conv, QualName(arg))
 				}
 				bi = b
 			}
@@ -470,7 +470,7 @@ func FormatPercent(format string, args any) (string, error) {
 		case 'x', 'X', 'o':
 			bi, ok := asBig(arg)
 			if !ok {
-				return "", TypeError("%%%c format: an integer is required, not %s", conv, TypeName(arg))
+				return "", TypeError("%%%c format: an integer is required, not %s", conv, QualName(arg))
 			}
 			f.precision, f.typ = -1, conv
 			if out, err = f.formatInt(bi); err != nil {
@@ -479,7 +479,7 @@ func FormatPercent(format string, args any) (string, error) {
 		case 'e', 'E', 'f', 'F', 'g', 'G':
 			x, ok := AsFloat(arg)
 			if !ok {
-				return "", TypeError("must be real number, not %s", TypeName(arg))
+				return "", TypeError("must be real number, not %s", QualName(arg))
 			}
 			f.typ = conv
 			out = f.formatFloat(x)
@@ -493,7 +493,7 @@ func FormatPercent(format string, args any) (string, error) {
 			default:
 				n, ok := AsIndex(arg)
 				if !ok {
-					return "", TypeError("%%c requires an int or a unicode character, not %s", TypeName(arg))
+					return "", TypeError("%%c requires an int or a unicode character, not %s", QualName(arg))
 				}
 				out = f.pad("", string(rune(n)), '>')
 			}
@@ -602,7 +602,7 @@ func formatField(field string, args []any, kwargs []Kwarg, auto *int) (any, erro
 			rest = rest[1+len(name):]
 			attr, ok := GetAttr(v, name)
 			if !ok {
-				return nil, Errorf("AttributeError", "'%s' object has no attribute '%s'", TypeName(v), name)
+				return nil, Errorf("AttributeError", "'%s' object has no attribute '%s'", QualName(v), name)
 			}
 			v = attr
 			continue

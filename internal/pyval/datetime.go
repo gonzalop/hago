@@ -456,7 +456,7 @@ func (d Date) PyGetAttr(name string) (any, bool) {
 		return method(name, 1, 1, func(a []any) (any, error) {
 			f, ok := a[0].(string)
 			if !ok {
-				return nil, TypeError("strftime() argument 1 must be str, not %s", TypeName(a[0]))
+				return nil, TypeError("strftime() argument 1 must be str, not %s", QualName(a[0]))
 			}
 			return Strftime(NewDateTime(d.time(), nil), f), nil
 		}), true
@@ -924,7 +924,7 @@ func (dt DateTime) PyGetAttr(name string) (any, bool) {
 		return m(1, 1, func(a []any) (any, error) {
 			f, ok := a[0].(string)
 			if !ok {
-				return nil, TypeError("strftime() argument 1 must be str, not %s", TypeName(a[0]))
+				return nil, TypeError("strftime() argument 1 must be str, not %s", QualName(a[0]))
 			}
 			return Strftime(dt, f), nil
 		})
@@ -934,7 +934,7 @@ func (dt DateTime) PyGetAttr(name string) (any, bool) {
 			if len(a) == 1 && a[0] != nil {
 				z, ok := a[0].(*TZInfo)
 				if !ok {
-					return nil, TypeError("tzinfo argument must be None or of a tzinfo subclass, not type '%s'", TypeName(a[0]))
+					return nil, TypeError("tzinfo argument must be None or of a tzinfo subclass, not type '%s'", QualName(a[0]))
 				}
 				tz = z
 			}
@@ -988,7 +988,7 @@ func (dt DateTime) replace(args []any, kwargs []Kwarg) (any, error) {
 	for i := range 7 {
 		x, ok := AsIndex(v[i])
 		if !ok {
-			return nil, TypeError("'%s' object cannot be interpreted as an integer", TypeName(v[i]))
+			return nil, TypeError("'%s' object cannot be interpreted as an integer", QualName(v[i]))
 		}
 		n[i] = x
 	}
@@ -1002,7 +1002,7 @@ func (dt DateTime) replace(args []any, kwargs []Kwarg) (any, error) {
 	if v[7] != nil {
 		z, ok := v[7].(*TZInfo)
 		if !ok {
-			return nil, TypeError("tzinfo argument must be None or of a tzinfo subclass, not type '%s'", TypeName(v[7]))
+			return nil, TypeError("tzinfo argument must be None or of a tzinfo subclass, not type '%s'", QualName(v[7]))
 		}
 		ntz = z
 	}

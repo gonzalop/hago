@@ -162,7 +162,7 @@ func cmpFloatInt(f float64, i any) (int, bool) {
 
 // opSymbols maps comparison results to the operator named in TypeErrors.
 func orderError(op string, a, b any) error {
-	return TypeError("'%s' not supported between instances of '%s' and '%s'", op, TypeName(a), TypeName(b))
+	return TypeError("'%s' not supported between instances of '%s' and '%s'", op, QualName(a), QualName(b))
 }
 
 // Compare orders a and b for the operator op ("<", "<=", ">", ">="), which
@@ -223,7 +223,7 @@ func Contains(container, item any) (bool, error) {
 	case string:
 		s, ok := item.(string)
 		if !ok {
-			return false, TypeError("'in <string>' requires string as left operand, not %s", TypeName(item))
+			return false, TypeError("'in <string>' requires string as left operand, not %s", QualName(item))
 		}
 		return strings.Contains(c, s), nil
 	case *List:
@@ -251,7 +251,7 @@ func Contains(container, item any) (bool, error) {
 		})
 		return found, err
 	}
-	return false, TypeError("argument of type '%s' is not a container or iterable", TypeName(container))
+	return false, TypeError("argument of type '%s' is not a container or iterable", QualName(container))
 }
 
 func containsSlice(items []any, item any) bool {

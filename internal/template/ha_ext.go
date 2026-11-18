@@ -87,6 +87,7 @@ func NewHAEnv() *Env {
 	registerTypeCast(e)
 	registerString(e)
 	registerBase64Crypto(e)
+	registerDatetime(e)
 	return e
 }
 
@@ -222,7 +223,7 @@ func registerMath(e *Env) {
 					def = args[1]
 				}
 			case len(args) == 1:
-				return nil, pyval.TypeError("'%s' object is not iterable", pyval.TypeName(args[0]))
+				return nil, pyval.TypeError("'%s' object is not iterable", pyval.QualName(args[0]))
 			default:
 				data = pyval.Tuple(args)
 			}
@@ -253,7 +254,7 @@ func registerMath(e *Env) {
 				return nil, pyval.TypeError("%s expected at least 1 argument, got 0", name)
 			case 1:
 				if !isIterable(args[0]) {
-					return nil, pyval.TypeError("'%s' object is not iterable", pyval.TypeName(args[0]))
+					return nil, pyval.TypeError("'%s' object is not iterable", pyval.QualName(args[0]))
 				}
 				return r.callBuiltinFilter(name, args[0], kwargs)
 			}
@@ -518,7 +519,7 @@ func statsFloats(items []any) ([]float64, error) {
 	for i, it := range items {
 		f, ok := pyval.AsFloat(it)
 		if !ok {
-			return nil, pyval.TypeError("must be real number, not %s", pyval.TypeName(it))
+			return nil, pyval.TypeError("must be real number, not %s", pyval.QualName(it))
 		}
 		out[i] = f
 	}
@@ -771,7 +772,7 @@ func registerBase64Crypto(e *Env) {
 		case pyval.Bytes:
 			return base64.StdEncoding.EncodeToString(x), nil
 		}
-		return nil, pyval.TypeError("a bytes-like object is required, not '%s'", pyval.TypeName(v))
+		return nil, pyval.TypeError("a bytes-like object is required, not '%s'", pyval.QualName(v))
 	}
 	e.Filters["base64_decode"] = func(_ *Renderer, v any, args []any, kwargs []pyval.Kwarg) (any, error) {
 		a, err := bind("base64_decode", args, kwargs, []string{"encoding"}, "utf-8")
@@ -785,7 +786,7 @@ func registerBase64Crypto(e *Env) {
 		case pyval.Bytes:
 			in = string(x)
 		default:
-			return nil, pyval.TypeError("argument should be a bytes-like object or ASCII string, not '%s'", pyval.TypeName(v))
+			return nil, pyval.TypeError("argument should be a bytes-like object or ASCII string, not '%s'", pyval.QualName(v))
 		}
 		decoded, err := b64decodeLenient(in)
 		if err != nil {
@@ -808,7 +809,7 @@ func registerBase64Crypto(e *Env) {
 			}
 			s, ok := a[0].(string)
 			if !ok {
-				return nil, pyval.Errorf("AttributeError", "'%s' object has no attribute 'encode'", pyval.TypeName(a[0]))
+				return nil, pyval.Errorf("AttributeError", "'%s' object has no attribute 'encode'", pyval.QualName(a[0]))
 			}
 			d := h()
 			d.Write([]byte(s))

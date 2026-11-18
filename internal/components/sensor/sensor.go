@@ -4,10 +4,12 @@
 package sensor
 
 import (
+	"strings"
+
+	"github.com/gonzalop/hago/internal/dtutil"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
-	"strings"
 )
 
 // Setup creates the sensor component (async_setup). Sensors register no
@@ -79,7 +81,7 @@ func RoundedState(er *registry.EntityRegistry, entityID, state string) string {
 // pyval.Date.
 func ParseDateDatetime(h interface{ Warn(string, ...any) }, value, entityID string, deviceClass *string) any {
 	if deviceClass != nil && (*deviceClass == DeviceClassTimestamp || *deviceClass == DeviceClassUptime) {
-		dt, ok := ParseDatetime(value)
+		dt, ok := dtutil.ParseDatetime(value)
 		if !ok {
 			h.Warn(entityID + " rendered invalid timestamp: " + value)
 			return nil
@@ -90,7 +92,7 @@ func ParseDateDatetime(h interface{ Warn(string, ...any) }, value, entityID stri
 		}
 		return dt
 	}
-	if d, ok := ParseDate(value); ok {
+	if d, ok := dtutil.ParseDate(value); ok {
 		return d
 	}
 	h.Warn(entityID + " rendered invalid date " + value)

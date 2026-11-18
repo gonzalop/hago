@@ -71,7 +71,7 @@ func registerBuiltinFilters(e *Env) {
 		}
 		w, ok := pyval.AsIndex(a[0])
 		if !ok {
-			return nil, pyval.TypeError("'%s' object cannot be interpreted as an integer", pyval.TypeName(a[0]))
+			return nil, pyval.TypeError("'%s' object cannot be interpreted as an integer", pyval.QualName(a[0]))
 		}
 		return pyval.Justify(s, "center", w, " "), nil
 	}
@@ -149,7 +149,7 @@ func registerBuiltinFilters(e *Env) {
 			}
 			return pyval.Pos(x)
 		}
-		return nil, pyval.TypeError("bad operand type for abs(): '%s'", pyval.TypeName(v))
+		return nil, pyval.TypeError("bad operand type for abs(): '%s'", pyval.QualName(v))
 	}
 	f["int"] = filterInt
 	f["float"] = filterFloat
@@ -196,6 +196,12 @@ func registerBuiltinFilters(e *Env) {
 		return items[len(items)-1], nil
 	}
 	f["random"] = func(r *Renderer, v any, _ []any, _ []pyval.Kwarg) (any, error) {
+		// random.choice takes len() first.
+		if _, ok := v.(*Undefined); !ok {
+			if _, err := pyval.Len(v); err != nil {
+				return nil, err
+			}
+		}
 		items, err := r.ToSlice(v)
 		if err != nil {
 			return nil, err
@@ -526,7 +532,7 @@ func filterFilesize(_ *Renderer, v any, args []any, kwargs []pyval.Kwarg) (any, 
 	default:
 		var ok bool
 		if bytes, ok = pyval.AsFloat(x); !ok {
-			return nil, pyval.TypeError("float() argument must be a string or a real number, not '%s'", pyval.TypeName(v))
+			return nil, pyval.TypeError("float() argument must be a string or a real number, not '%s'", pyval.QualName(v))
 		}
 	}
 	base := 1000.0
@@ -732,11 +738,11 @@ func jinjaRound(v, precision, method any) (any, error) {
 	}
 	f, ok := pyval.AsFloat(v)
 	if !ok {
-		return nil, pyval.TypeError("type %s doesn't define __round__ method", pyval.TypeName(v))
+		return nil, pyval.TypeError("type %s doesn't define __round__ method", pyval.QualName(v))
 	}
 	p, ok := pyval.AsIndex(precision)
 	if !ok {
-		return nil, pyval.TypeError("'%s' object cannot be interpreted as an integer", pyval.TypeName(precision))
+		return nil, pyval.TypeError("'%s' object cannot be interpreted as an integer", pyval.QualName(precision))
 	}
 	if m == "common" {
 		if pyval.IsInt(v) || isBool(v) {
@@ -949,7 +955,7 @@ func filterDictsort(_ *Renderer, v any, args []any, kwargs []pyval.Kwarg) (any, 
 	}
 	d, ok := v.(*pyval.Dict)
 	if !ok {
-		return nil, pyval.Errorf("AttributeError", "'%s' object has no attribute 'items'", pyval.TypeName(v))
+		return nil, pyval.Errorf("AttributeError", "'%s' object has no attribute 'items'", pyval.QualName(v))
 	}
 	pos := 0
 	switch pyval.Str(a[1]) {

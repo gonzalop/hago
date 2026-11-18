@@ -285,7 +285,7 @@ func jsonKey(k any) (string, bool, error) {
 	case float64:
 		return jsonFloat(x), true, nil
 	}
-	return "", false, TypeError("keys must be str, int, float, bool or None, not %s", TypeName(k))
+	return "", false, TypeError("keys must be str, int, float, bool or None, not %s", QualName(k))
 }
 
 func jsonObject(b *strings.Builder, d *Dict, o JSONOptions, pretty bool, depth int) error {

@@ -64,7 +64,7 @@ func method(name string, lo, hi int, fn func(args []any) (any, error)) *Func {
 func argStr(name string, v any) (string, error) {
 	s, ok := v.(string)
 	if !ok {
-		return "", TypeError("%s() argument must be str, not %s", name, TypeName(v))
+		return "", TypeError("%s() argument must be str, not %s", name, QualName(v))
 	}
 	return s, nil
 }
@@ -135,7 +135,7 @@ func strMethod(s, name string) (any, bool) {
 			}
 			maxsplit, ok := AsIndex(vals[1])
 			if !ok {
-				return nil, TypeError("'%s' object cannot be interpreted as an integer", TypeName(vals[1]))
+				return nil, TypeError("'%s' object cannot be interpreted as an integer", QualName(vals[1]))
 			}
 			var parts []string
 			if vals[0] == nil {
@@ -195,7 +195,7 @@ func strMethod(s, name string) (any, bool) {
 			}
 			p, ok := args[0].(string)
 			if !ok {
-				return nil, TypeError("%s first arg must be str or a tuple of str, not %s", name, TypeName(args[0]))
+				return nil, TypeError("%s first arg must be str or a tuple of str, not %s", name, QualName(args[0]))
 			}
 			return check(s, p), nil
 		}), true
@@ -235,7 +235,7 @@ func strMethod(s, name string) (any, bool) {
 			for i, item := range items {
 				p, ok := item.(string)
 				if !ok {
-					return nil, TypeError("sequence item %d: expected str instance, %s found", i, TypeName(item))
+					return nil, TypeError("sequence item %d: expected str instance, %s found", i, QualName(item))
 				}
 				parts[i] = p
 			}
@@ -245,7 +245,7 @@ func strMethod(s, name string) (any, bool) {
 		return method(name, 1, 1, func(args []any) (any, error) {
 			w, ok := AsIndex(args[0])
 			if !ok {
-				return nil, TypeError("'%s' object cannot be interpreted as an integer", TypeName(args[0]))
+				return nil, TypeError("'%s' object cannot be interpreted as an integer", QualName(args[0]))
 			}
 			n := utf8.RuneCountInString(s)
 			if n >= w {
@@ -262,7 +262,7 @@ func strMethod(s, name string) (any, bool) {
 		return method(name, 1, 2, func(args []any) (any, error) {
 			w, ok := AsIndex(args[0])
 			if !ok {
-				return nil, TypeError("'%s' object cannot be interpreted as an integer", TypeName(args[0]))
+				return nil, TypeError("'%s' object cannot be interpreted as an integer", QualName(args[0]))
 			}
 			fill := " "
 			if len(args) == 2 {

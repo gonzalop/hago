@@ -98,7 +98,7 @@ func globalRange(args []any, kwargs []pyval.Kwarg) (any, error) {
 			if _, isBig := a.(*big.Int); isBig {
 				return nil, pyval.Errorf("OverflowError", "Range too big. The sandbox blocks ranges larger than MAX_RANGE (%d).", maxRange)
 			}
-			return nil, pyval.TypeError("'%s' object cannot be interpreted as an integer", pyval.TypeName(a))
+			return nil, pyval.TypeError("'%s' object cannot be interpreted as an integer", pyval.QualName(a))
 		}
 		ints[i] = v
 	}

@@ -15,7 +15,9 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 
+	"github.com/gonzalop/hago/internal/dtutil"
 	"github.com/gonzalop/hago/internal/pyval"
 )
 
@@ -214,8 +216,91 @@ func decodeTagged(keys []string, vals []json.RawMessage) (any, error) {
 		var s string
 		_ = json.Unmarshal(field("v"), &s)
 		return s, nil
+	case "datetime":
+		var s string
+		var tz *string
+		_ = json.Unmarshal(field("v"), &s)
+		_ = json.Unmarshal(field("tz"), &tz)
+		dt, ok := dtutil.ParseDatetime(s)
+		if !ok {
+			return nil, fmt.Errorf("datetime %q", s)
+		}
+		z, err := goldenTZ(tz)
+		if err != nil {
+			return nil, err
+		}
+		return pyval.NewDateTime(dt.Wall(), z), nil
+	case "date":
+		var s string
+		_ = json.Unmarshal(field("v"), &s)
+		if d, ok := dtutil.ParseDate(s); ok {
+			return d, nil
+		}
+		return nil, fmt.Errorf("date %q", s)
+	case "timedelta":
+		var d, sec, us int64
+		_ = json.Unmarshal(field("days"), &d)
+		_ = json.Unmarshal(field("seconds"), &sec)
+		_ = json.Unmarshal(field("microseconds"), &us)
+		return pyval.NewTimeDelta(d, sec, us), nil
 	}
 	return nil, errUnsupportedValue{tag}
+}
+
+// goldenTZ is the tzinfo named by tools/golden's tz_name: nil (naive),
+// "UTC", "+HH:MM" or an IANA key.
+func goldenTZ(name *string) (*pyval.TZInfo, error) {
+	switch {
+	case name == nil:
+		return nil, nil
+	case *name == "UTC":
+		return pyval.UTC, nil
+	case strings.HasPrefix(*name, "+") || strings.HasPrefix(*name, "-"):
+		h, _ := strconv.Atoi((*name)[1:3])
+		m, _ := strconv.Atoi((*name)[4:6])
+		off := h*3600 + m*60
+		if (*name)[0] == '-' {
+			off = -off
+		}
+		return pyval.FixedTZ(off), nil
+	}
+	return pyval.ZoneInfo(*name)
+}
+
+// goldenFixture is the part of a recorded fixture the datetime functions
+// see: the frozen clock and the default time zone.
+type goldenFixture struct {
+	Now             *string `json:"now"`
+	TimeFrozen      bool    `json:"time_frozen"`
+	DefaultTimeZone string  `json:"default_time_zone"`
+}
+
+// fixtureEnv returns a HA environment with the fixture's clock and zone.
+func fixtureEnv(raw json.RawMessage) (*Env, error) {
+	env := NewHAEnv()
+	if raw == nil {
+		return env, nil
+	}
+	var f goldenFixture
+	if err := json.Unmarshal(raw, &f); err != nil {
+		return nil, err
+	}
+	if f.DefaultTimeZone != "" {
+		z, err := pyval.ZoneInfo(f.DefaultTimeZone)
+		if err != nil {
+			return nil, err
+		}
+		env.Zone = func() *pyval.TZInfo { return z }
+	}
+	if f.TimeFrozen && f.Now != nil {
+		now, ok := dtutil.ParseDatetime(*f.Now)
+		if !ok {
+			return nil, fmt.Errorf("fixture now %q", *f.Now)
+		}
+		t := now.Instant()
+		env.Now = func() time.Time { return t }
+	}
+	return env, nil
 }
 
 // goldenOutcome runs one case and returns "" when it matches, else a
@@ -324,7 +409,6 @@ func TestHAGoldens(t *testing.T) {
 			}
 		}
 	}
-	env := NewHAEnv()
 	var passing []string
 	perFile := map[string][2]int{}
 	reasons := map[string]int{}
@@ -341,8 +425,16 @@ func TestHAGoldens(t *testing.T) {
 			t.Fatalf("%s: %v", f, err)
 		}
 		name := strings.TrimSuffix(filepath.Base(f), ".json")
+		envs := map[string]*Env{}
 		for i := range gf.Cases {
 			c := &gf.Cases[i]
+			env := envs[c.Fixture]
+			if env == nil {
+				if env, err = fixtureEnv(gf.Fixtures[c.Fixture]); err != nil {
+					t.Fatalf("%s fixture %s: %v", name, c.Fixture, err)
+				}
+				envs[c.Fixture] = env
+			}
 			key := name + ":" + c.ID
 			diff := runGoldenCase(env, c)
 			counts := perFile[name]

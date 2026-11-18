@@ -56,7 +56,7 @@ func Key(v any) (any, error) {
 	case Hasher:
 		return v.PyHash()
 	case *List, *Dict, *Set:
-		return nil, TypeError("unhashable type: '%s'", TypeName(v))
+		return nil, TypeError("unhashable type: '%s'", QualName(v))
 	}
 	// Opaque host values hash by identity when they are comparable.
 	return v, nil

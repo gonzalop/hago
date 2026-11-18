@@ -149,6 +149,22 @@ func TypeName(v any) string {
 	return fmt.Sprintf("%T", v)
 }
 
+// QualName is the name Python's error messages give the type of v: its
+// tp_name, which for the C types of the datetime module includes the
+// module ("datetime.datetime").
+func QualName(v any) string {
+	switch v := v.(type) {
+	case DateTime, Date, Time, TimeDelta:
+		return "datetime." + TypeName(v)
+	case *TZInfo:
+		if v.Kind == TZZoneInfo {
+			return "zoneinfo.ZoneInfo"
+		}
+		return "datetime.timezone"
+	}
+	return TypeName(v)
+}
+
 // Truthy reports Python truthiness of v.
 func Truthy(v any) bool {
 	switch v := v.(type) {

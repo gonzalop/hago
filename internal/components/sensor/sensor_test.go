@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/gonzalop/hago/internal/components/platformtest"
+	"github.com/gonzalop/hago/internal/dtutil"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
@@ -26,14 +27,14 @@ func decode(t *testing.T, v any) any {
 		return v
 	}
 	if x, ok := d.GetStr("__dt"); ok {
-		dt, ok := ParseDatetime(x.(string))
+		dt, ok := dtutil.ParseDatetime(x.(string))
 		if !ok {
 			t.Fatalf("bad datetime %v", x)
 		}
 		return dt
 	}
 	if x, ok := d.GetStr("__date"); ok {
-		dd, ok := ParseDate(x.(string))
+		dd, ok := dtutil.ParseDate(x.(string))
 		if !ok {
 			t.Fatalf("bad date %v", x)
 		}
@@ -156,10 +157,10 @@ func TestStoredData(t *testing.T) {
 	platformtest.LoadExt(t, "sensor", &g)
 	values := []any{nil, int64(5), 1.5, "abc", true}
 	for _, s := range []string{"2026-06-15T10:30:15.5+02:00", "2026-06-15T10:30:15"} {
-		dt, _ := ParseDatetime(s)
+		dt, _ := dtutil.ParseDatetime(s)
 		values = append(values, dt)
 	}
-	d, _ := ParseDate("2026-06-15")
+	d, _ := dtutil.ParseDate("2026-06-15")
 	values = append(values, d, Decimal("1.50"))
 	i := 0
 	for _, v := range values {

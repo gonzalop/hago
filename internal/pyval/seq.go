@@ -20,7 +20,7 @@ func Len(v any) (int, error) {
 	case Lener:
 		return v.PyLen(), nil
 	}
-	return 0, TypeError("object of type '%s' has no len()", TypeName(v))
+	return 0, TypeError("object of type '%s' has no len()", QualName(v))
 }
 
 // Iterate calls yield for each element of v until it returns false.
@@ -59,7 +59,7 @@ func Iterate(v any, yield func(any) bool) error {
 	case Iterable:
 		return v.PyIter(yield)
 	default:
-		return TypeError("'%s' object is not iterable", TypeName(v))
+		return TypeError("'%s' object is not iterable", QualName(v))
 	}
 	return nil
 }
@@ -158,7 +158,7 @@ func sliceOf[T any](items []T, s SliceSpec) ([]T, error) {
 func index(n int, key any, what string) (int, error) {
 	i, ok := AsIndex(key)
 	if !ok {
-		return 0, TypeError("%s indices must be integers or slices, not %s", what, TypeName(key))
+		return 0, TypeError("%s indices must be integers or slices, not %s", what, QualName(key))
 	}
 	if i < 0 {
 		i += n
@@ -226,7 +226,7 @@ func GetItem(v, key any) (any, error) {
 	case Itemer:
 		return v.PyGetItem(key)
 	}
-	return nil, TypeError("'%s' object is not subscriptable", TypeName(v))
+	return nil, TypeError("'%s' object is not subscriptable", QualName(v))
 }
 
 func isASCII(s string) bool {

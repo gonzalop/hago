@@ -7,6 +7,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/gonzalop/hago/internal/pyval"
 )
@@ -34,6 +35,10 @@ type Env struct {
 	// UndefinedClass is the Python class name of undefined values, as
 	// shown in error messages ("Undefined"; HA uses "LoggingUndefined").
 	UndefinedClass string
+	// Now and Zone are the clock and DEFAULT_TIME_ZONE of the datetime
+	// functions; nil means the system clock and UTC.
+	Now  func() time.Time
+	Zone func() *pyval.TZInfo
 
 	mu    sync.Mutex
 	cache map[string]*Template
@@ -92,8 +97,10 @@ type Renderer struct {
 	// Warn receives messages for undefined values that were rendered,
 	// iterated or tested.
 	Warn func(msg string)
-	// Data is free for host functions (for example render-info tracking).
+	// Data is free for host functions.
 	Data any
+	// Info, when set, collects what the render depended on.
+	Info *RenderInfo
 	// imports guards against recursive imports.
 	imports map[string]bool
 	steps   int
@@ -702,7 +709,7 @@ func (r *Renderer) loadTemplate(nameExpr Expr, sc *scope) (string, *Template, er
 	}
 	name, ok := nv.(string)
 	if !ok {
-		return "", nil, pyval.TypeError("template name must be a string, not %s", pyval.TypeName(nv))
+		return "", nil, pyval.TypeError("template name must be a string, not %s", pyval.QualName(nv))
 	}
 	if r.env.Loader == nil {
 		return name, nil, pyval.Errorf("TemplateNotFound", "%s", name)
@@ -1080,7 +1087,7 @@ func (r *Renderer) evalArgs(args []Expr, kwargs []Keyword, dynArgs, dynKwarg Exp
 		}
 		d, ok := v.(*pyval.Dict)
 		if !ok {
-			return nil, nil, pyval.TypeError("argument after ** must be a mapping, not %s", pyval.TypeName(v))
+			return nil, nil, pyval.TypeError("argument after ** must be a mapping, not %s", pyval.QualName(v))
 		}
 		for i := range d.Len() {
 			k, val := d.At(i)
@@ -1114,7 +1121,7 @@ func (r *Renderer) Call(fn any, args []any, kwargs []pyval.Kwarg) (any, error) {
 	case pyval.Callable:
 		return f.PyCall(args, kwargs)
 	}
-	return nil, pyval.TypeError("'%s' object is not callable", pyval.TypeName(fn))
+	return nil, pyval.TypeError("'%s' object is not callable", pyval.QualName(fn))
 }
 
 func (r *Renderer) callFilter(e *Filter, x any, sc *scope) (any, error) {

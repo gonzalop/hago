@@ -21,7 +21,7 @@ const (
 )
 
 func unsupported(op string, a, b any) error {
-	return TypeError("unsupported operand type(s) for %s: '%s' and '%s'", op, TypeName(a), TypeName(b))
+	return TypeError("unsupported operand type(s) for %s: '%s' and '%s'", op, QualName(a), QualName(b))
 }
 
 // Binary evaluates a op b for op in + - * / // % **.
@@ -37,18 +37,18 @@ func Binary(op string, a, b any) (any, error) {
 				return x + y, nil
 			}
 			if _, isHost := b.(BinaryOper); !isHost {
-				return nil, TypeError(`can only concatenate str (not "%s") to str`, TypeName(b))
+				return nil, TypeError(`can only concatenate str (not "%s") to str`, QualName(b))
 			}
 		case *List:
 			if y, ok := b.(*List); ok {
 				return &List{Items: append(append(make([]any, 0, len(x.Items)+len(y.Items)), x.Items...), y.Items...)}, nil
 			}
-			return nil, TypeError(`can only concatenate list (not "%s") to list`, TypeName(b))
+			return nil, TypeError(`can only concatenate list (not "%s") to list`, QualName(b))
 		case Tuple:
 			if y, ok := b.(Tuple); ok {
 				return append(append(make(Tuple, 0, len(x)+len(y)), x...), y...), nil
 			}
-			return nil, TypeError(`can only concatenate tuple (not "%s") to tuple`, TypeName(b))
+			return nil, TypeError(`can only concatenate tuple (not "%s") to tuple`, QualName(b))
 		}
 	case "*":
 		if v, ok, err := repeat(a, b); ok {
@@ -336,7 +336,7 @@ func Neg(v any) (any, error) {
 			return r, err
 		}
 	}
-	return nil, TypeError("bad operand type for unary -: '%s'", TypeName(v))
+	return nil, TypeError("bad operand type for unary -: '%s'", QualName(v))
 }
 
 // Pos returns +v.
@@ -348,7 +348,7 @@ func Pos(v any) (any, error) {
 	case int64, *big.Int, float64:
 		return v, nil
 	}
-	return nil, TypeError("bad operand type for unary +: '%s'", TypeName(v))
+	return nil, TypeError("bad operand type for unary +: '%s'", QualName(v))
 }
 
 // bitwise implements & | ^ on ints and bools; bools combine to bools.
@@ -401,7 +401,7 @@ func PyFloat(v any) (float64, error) {
 	if fl, ok := v.(interface{ PyFloat() (float64, error) }); ok {
 		return fl.PyFloat()
 	}
-	return 0, TypeError("float() argument must be a string or a real number, not '%s'", TypeName(v))
+	return 0, TypeError("float() argument must be a string or a real number, not '%s'", QualName(v))
 }
 
 // Fsum implements math.fsum: an exactly rounded sum (Shewchuk's algorithm,
