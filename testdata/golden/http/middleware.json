@@ -1,0 +1,815 @@
+{
+ "cases": [
+  {
+   "group": "security",
+   "target": "/",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 200,
+   "body": "127.0.0.1|http|hago.test",
+   "log": []
+  },
+  {
+   "group": "security",
+   "target": "/lovelace/dashboard",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 200,
+   "body": "127.0.0.1|http|hago.test",
+   "log": []
+  },
+  {
+   "group": "security",
+   "target": "/frontend_latest/chunk.4c9e2d8dc10f77b885b0.js",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 200,
+   "body": "127.0.0.1|http|hago.test",
+   "log": []
+  },
+  {
+   "group": "security",
+   "target": "/?test=123",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 200,
+   "body": "127.0.0.1|http|hago.test",
+   "log": []
+  },
+  {
+   "group": "security",
+   "target": "/proc/self/environ",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a potential harmful request to: /proc/self/environ"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/?test=/test/../../api",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a request with a potential harmful query string: /?test=/test/../../api"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/?test=test/%2E%2E%2f%2E%2E%2fapi",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a request with a potential harmful query string: /?test=test/%2E%2E%2f%2E%2E%2fapi"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/?test=test/%252E%252E/api",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a request with a potential harmful query string: /?test=test/%252E%252E/api"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/?test=test/%2525252E%2525252E%2525252f%2525252E%2525252E%2525252fapi",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a request with a potential harmful query string: /?test=test/%2525252E%2525252E%2525252f%2525252E%2525252E%2525252fapi"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/test/.%252E/api",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a potential harmful request to: /test/.%252E/api"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/test/%252E%252E/api",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a potential harmful request to: /test/%252E%252E/api"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/test/%2E%2E%2f%2E%2E%2fapi",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a potential harmful request to: /test/%2E%2E%2f%2E%2E%2fapi"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/?sql=;UNION%20SELECT%20(a,%20b",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a request with a potential harmful query string: /?sql=;UNION%20SELECT%20(a,%20b"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/?sql=UNION%20SELECT%20%28a%2C%20b",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a request with a potential harmful query string: /?sql=UNION%20SELECT%20%28a%2C%20b"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/UNION%20SELECT%20%28a%2C%20b",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a potential harmful request to: /UNION%20SELECT%20%28a%2C%20b"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/?sql=concat(...",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a request with a potential harmful query string: /?sql=concat(..."
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/?xss=%3Cscript%20%3E",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a request with a potential harmful query string: /?xss=%3Cscript%20%3E"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/%3Cscript%20%3E?xss=",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a potential harmful request to: /%3Cscript%20%3E?xss="
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/%3Cscript%3E",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a potential harmful request to: /%3Cscript%3E"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/some%09thing",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a request with an unsafe byte in path: /some%09thing"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/new%0Aline/cinema",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a request with an unsafe byte in path: /new%0Aline/cinema"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/?some=%09hing",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a request with unsafe byte query string: /?some=%09hing"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/?%0Aewline=cinema",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a request with unsafe byte query string: /?%0Aewline=cinema"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/?return=t%0Due",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a request with unsafe byte query string: /?return=t%0Due"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/api/states?x=a+b",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 200,
+   "body": "127.0.0.1|http|hago.test",
+   "log": []
+  },
+  {
+   "group": "security",
+   "target": "/index.html?v=/.//test",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a request with a potential harmful query string: /index.html?v=/.//test"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/a=/b/",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a potential harmful request to: /a=/b/"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/api/../etc/passwd",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a potential harmful request to: /api/../etc/passwd"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/x?q=%ZZ",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 200,
+   "body": "127.0.0.1|http|hago.test",
+   "log": []
+  },
+  {
+   "group": "security",
+   "target": "/union/all/the/things/select",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a potential harmful request to: /union/all/the/things/select"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/?q=union+all+select",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a request with a potential harmful query string: /?q=union+all+select"
+   ]
+  },
+  {
+   "group": "security",
+   "target": "/?q=%3Cb%3Escript",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 200,
+   "body": "127.0.0.1|http|hago.test",
+   "log": []
+  },
+  {
+   "group": "security",
+   "target": "/?q=<a>%0a<script>",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Filtered a request with unsafe byte query string: /?q=<a>%0a<script>"
+   ]
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [],
+   "status": 200,
+   "body": "127.0.0.1|http|hago.test",
+   "log": []
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": false,
+   "trusted_proxies": [],
+   "headers": [
+    [
+     "X-Forwarded-For",
+     "1.2.3.4"
+    ]
+   ],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "A request from a reverse proxy was received from 127.0.0.1, but your HTTP integration is not set-up for reverse proxies"
+   ]
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "10.0.0.0/8"
+   ],
+   "headers": [
+    [
+     "X-Forwarded-For",
+     "1.2.3.4"
+    ]
+   ],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Received X-Forwarded-For header from an untrusted proxy 127.0.0.1"
+   ]
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "127.0.0.0/24"
+   ],
+   "headers": [],
+   "status": 200,
+   "body": "127.0.0.1|http|hago.test",
+   "log": []
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "127.0.0.0/24"
+   ],
+   "headers": [
+    [
+     "X-Forwarded-For",
+     "1.2.3.4"
+    ]
+   ],
+   "status": 200,
+   "body": "1.2.3.4|http|hago.test",
+   "log": []
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "127.0.0.0/24"
+   ],
+   "headers": [
+    [
+     "X-Forwarded-For",
+     "1.2.3.4, 127.0.0.2"
+    ]
+   ],
+   "status": 200,
+   "body": "1.2.3.4|http|hago.test",
+   "log": []
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "127.0.0.0/24"
+   ],
+   "headers": [
+    [
+     "X-Forwarded-For",
+     "1.2.3.4, 5.6.7.8"
+    ]
+   ],
+   "status": 200,
+   "body": "5.6.7.8|http|hago.test",
+   "log": []
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "127.0.0.0/24"
+   ],
+   "headers": [
+    [
+     "X-Forwarded-For",
+     "127.0.0.5, 127.0.0.6"
+    ]
+   ],
+   "status": 200,
+   "body": "127.0.0.5|http|hago.test",
+   "log": []
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "127.0.0.0/24"
+   ],
+   "headers": [
+    [
+     "X-Forwarded-For",
+     "invalid"
+    ]
+   ],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Invalid IP address in X-Forwarded-For: invalid"
+   ]
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "127.0.0.0/24"
+   ],
+   "headers": [
+    [
+     "X-Forwarded-For",
+     "1.2.3.4,"
+    ]
+   ],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Invalid IP address in X-Forwarded-For: 1.2.3.4,"
+   ]
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "127.0.0.0/24"
+   ],
+   "headers": [
+    [
+     "X-Forwarded-For",
+     "2001:db8::1"
+    ]
+   ],
+   "status": 200,
+   "body": "2001:db8::1|http|hago.test",
+   "log": []
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "127.0.0.0/24"
+   ],
+   "headers": [
+    [
+     "X-Forwarded-For",
+     "fe80::1%eth0"
+    ]
+   ],
+   "status": 200,
+   "body": "fe80::1%eth0|http|hago.test",
+   "log": []
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "127.0.0.0/24"
+   ],
+   "headers": [
+    [
+     "X-Forwarded-For",
+     "[2001:db8::1]"
+    ]
+   ],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Invalid IP address in X-Forwarded-For: [2001:db8::1]"
+   ]
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "127.0.0.0/24"
+   ],
+   "headers": [
+    [
+     "X-Forwarded-For",
+     "1.2.3.4"
+    ],
+    [
+     "X-Forwarded-For",
+     "5.6.7.8, 127.0.0.9"
+    ]
+   ],
+   "status": 200,
+   "body": "5.6.7.8|http|hago.test",
+   "log": []
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "127.0.0.0/24"
+   ],
+   "headers": [
+    [
+     "X-Forwarded-For",
+     "1.2.3.4"
+    ],
+    [
+     "X-Forwarded-Proto",
+     "https"
+    ]
+   ],
+   "status": 200,
+   "body": "1.2.3.4|https|hago.test",
+   "log": []
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "127.0.0.0/24"
+   ],
+   "headers": [
+    [
+     "X-Forwarded-For",
+     "1.2.3.4, 127.0.0.2"
+    ],
+    [
+     "X-Forwarded-Proto",
+     "https, http"
+    ]
+   ],
+   "status": 200,
+   "body": "1.2.3.4|https|hago.test",
+   "log": []
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "127.0.0.0/24"
+   ],
+   "headers": [
+    [
+     "X-Forwarded-For",
+     "127.0.0.3, 127.0.0.2"
+    ],
+    [
+     "X-Forwarded-Proto",
+     "https, http"
+    ]
+   ],
+   "status": 200,
+   "body": "127.0.0.3|https|hago.test",
+   "log": []
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "127.0.0.0/24"
+   ],
+   "headers": [
+    [
+     "X-Forwarded-For",
+     "1.2.3.4, 127.0.0.2"
+    ],
+    [
+     "X-Forwarded-Proto",
+     "https, http, ws"
+    ]
+   ],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Incorrect number of elements in X-Forward-Proto. Expected 1 or 2, got 3: https, http, ws"
+   ]
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "127.0.0.0/24"
+   ],
+   "headers": [
+    [
+     "X-Forwarded-For",
+     "1.2.3.4"
+    ],
+    [
+     "X-Forwarded-Proto",
+     ", https"
+    ]
+   ],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Empty item received in X-Forward-Proto header: , https"
+   ]
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "127.0.0.0/24"
+   ],
+   "headers": [
+    [
+     "X-Forwarded-For",
+     "1.2.3.4"
+    ],
+    [
+     "X-Forwarded-Host",
+     "example.com"
+    ]
+   ],
+   "status": 200,
+   "body": "1.2.3.4|http|example.com",
+   "log": []
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "127.0.0.0/24"
+   ],
+   "headers": [
+    [
+     "X-Forwarded-For",
+     "1.2.3.4"
+    ],
+    [
+     "X-Forwarded-Host",
+     "a.example, b.example"
+    ]
+   ],
+   "status": 200,
+   "body": "1.2.3.4|http|b.example",
+   "log": []
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "127.0.0.0/24"
+   ],
+   "headers": [
+    [
+     "X-Forwarded-For",
+     "1.2.3.4"
+    ],
+    [
+     "X-Forwarded-Host",
+     " "
+    ]
+   ],
+   "status": 400,
+   "body": "400: Bad Request",
+   "log": [
+    "Empty value received in X-Forward-Host header"
+   ]
+  },
+  {
+   "group": "forwarded",
+   "target": "/",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "127.0.0.0/24"
+   ],
+   "headers": [
+    [
+     "X-Forwarded-Proto",
+     "https"
+    ]
+   ],
+   "status": 200,
+   "body": "127.0.0.1|http|hago.test",
+   "log": []
+  }
+ ]
+}

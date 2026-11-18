@@ -7,6 +7,7 @@
 #   tools/golden/run.sh schema     # testdata/golden/schema/cases.json
 #   tools/golden/run.sh platform [domain]  # testdata/golden/platform/<domain>.json
 #   tools/golden/run.sh core       # testdata/golden/core/config.json
+#   tools/golden/run.sh http       # testdata/golden/http/*.json
 #   tools/golden/run.sh all
 #
 # Environment overrides:
@@ -196,6 +197,23 @@ run_core() {
 	echo ">> wrote $out" >&2
 }
 
+run_http() {
+	local out="$REPO/testdata/golden/http"
+	common_env
+	mkdir -p "$out"
+	local script
+	for script in jwt_cases:jwt http_middleware_cases:middleware; do
+		echo ">> recording ${script%%:*}" >&2
+		(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/${script%%:*}.py" "$out/${script##*:}.json") \
+			>"$TMP/http.log" 2>&1 || {
+			tail -n 30 "$TMP/http.log" >&2
+			echo "${script%%:*} failed; see $TMP/http.log" >&2
+			exit 1
+		}
+	done
+	echo ">> wrote $out" >&2
+}
+
 case "${1:-}" in
 template) ensure_venv && run_template ;;
 storage) ensure_venv && run_storage ;;
@@ -203,9 +221,10 @@ entity) ensure_venv && run_entity ;;
 schema) ensure_venv && run_schema ;;
 platform) ensure_venv && run_platform "${2:-}" ;;
 core) ensure_venv && run_core ;;
-all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core ;;
+http) ensure_venv && run_http ;;
+all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_http ;;
 *)
-	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|all}" >&2
+	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|http|all}" >&2
 	exit 2
 	;;
 esac

@@ -59,3 +59,16 @@ func msgOr(msg string, cause error) string {
 	}
 	return msg
 }
+
+// Unauthorized is raised when an action is not permitted
+// (homeassistant.exceptions.Unauthorized).
+type Unauthorized struct {
+	Context       *Context
+	UserID        string
+	EntityID      string
+	ConfigEntryID string
+	PermCategory  string
+	Permission    string
+}
+
+func (e *Unauthorized) Error() string { return "Unauthorized" }

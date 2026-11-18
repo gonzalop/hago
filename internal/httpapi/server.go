@@ -1,0 +1,399 @@
+package httpapi
+
+import (
+	"context"
+	"crypto/tls"
+	"errors"
+	"fmt"
+	"log/slog"
+	"net"
+	"net/http"
+	"net/netip"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/coreconfig"
+	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/registry"
+)
+
+// DefaultBind are the addresses bound without server_host.
+var DefaultBind = []string{"0.0.0.0", "::"}
+
+// Options configure Setup and NewServer.
+type Options struct {
+	Log *slog.Logger
+	// Auth validates tokens; nil authenticates nothing.
+	Auth Auth
+	// Notify creates persistent notifications for failed logins; nil
+	// skips them.
+	Notify Notifier
+	// Issues and Config raise the SSL repair issues; both optional.
+	Issues *registry.IssueRegistry
+	Config *coreconfig.Config
+}
+
+// Server is HomeAssistantHTTP.
+type Server struct {
+	hass   *core.Hass
+	log    *slog.Logger
+	conf   *ServerConfig
+	auth   Auth
+	notify Notifier
+	bans   *banManager
+	// lookupAddr is the reverse DNS lookup of failed-login logs.
+	lookupAddr func(ctx context.Context, addr string) ([]string, error)
+
+	corsOrigins []string
+	signSecret  string
+	mux         *http.ServeMux
+	preflights  map[string]bool
+	handler     http.Handler
+	tlsConfig   *tls.Config
+
+	mu                    sync.Mutex
+	contentRefreshTokenID string
+	listeners             []net.Listener
+	srv                   *http.Server
+	serveDone             sync.WaitGroup
+}
+
+// NewServer builds the server and its middleware chain for conf; Bind and
+// Start bring it up.
+func NewServer(h *core.Hass, conf *ServerConfig, o Options) *Server {
+	if o.Log == nil {
+		o.Log = h.Log
+	}
+	s := &Server{
+		hass: h, log: o.Log, conf: conf, auth: o.Auth, notify: o.Notify,
+		corsOrigins: conf.CORSOrigins, signSecret: newSignSecret(), mux: http.NewServeMux(),
+		preflights: map[string]bool{}, lookupAddr: net.DefaultResolver.LookupAddr,
+	}
+	// Outermost first, as HA's middleware list.
+	var next http.Handler = http.HandlerFunc(s.dispatch)
+	next = securityHeaders(conf.UseXFrameOptions, next)
+	next = s.authMiddleware(next)
+	if conf.IPBanEnabled {
+		s.bans = newBanManager(h.ConfigDir, conf.LoginAttemptsThreshold, o.Log, h.Now, o.Notify)
+		s.bans.load()
+		next = s.banMiddleware(next)
+	}
+	next = forwarded(o.Log, conf.UseXForwardedFor, conf.TrustedProxies, next)
+	next = securityFilter(o.Log, next)
+	s.handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		r, _ = withInfo(r)
+		next.ServeHTTP(w, r)
+	})
+	return s
+}
+
+// Handler returns the full handler (middlewares and routes).
+func (s *Server) Handler() http.Handler { return s.handler }
+
+// Port returns the configured port.
+func (s *Server) Port() int { return s.conf.ServerPort }
+
+// UseSSL reports whether a certificate is configured.
+func (s *Server) UseSSL() bool { return s.conf.SSLCertificate != "" }
+
+// dispatch routes to the registered handlers; unknown paths are 404 and
+// known paths with another method 405, with aiohttp's bodies.
+func (s *Server) dispatch(w http.ResponseWriter, r *http.Request) {
+	if _, pattern := s.mux.Handler(r); pattern != "" {
+		// ServeMux answers non-canonical paths and missing trailing
+		// slashes with a redirect of its own; aiohttp has no such
+		// redirects, the route simply does not match.
+		s.mux.ServeHTTP(&muxRedirectGuard{ResponseWriter: w, ri: Info(r)}, r)
+		return
+	}
+	var allow []string
+	for _, m := range []string{"GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"} {
+		if m == r.Method {
+			continue
+		}
+		r2 := r.Clone(r.Context())
+		r2.Method = m
+		if _, p := s.mux.Handler(r2); p != "" {
+			allow = append(allow, m)
+		}
+	}
+	if len(allow) == 0 {
+		WriteError(w, http.StatusNotFound)
+		return
+	}
+	(&StatusError{Code: http.StatusMethodNotAllowed, Headers: http.Header{"Allow": {strings.Join(allow, ",")}}}).write(w)
+}
+
+// handle registers h for method on url with CORS handling; a CORS route
+// also answers OPTIONS preflights.
+func (s *Server) handle(method, url string, mode corsMode, h http.Handler) (err error) {
+	if strings.HasSuffix(url, "/") {
+		url += "{$}"
+	}
+	defer func() {
+		if p := recover(); p != nil {
+			err = fmt.Errorf("registering %s %s: %v", method, url, p)
+		}
+	}()
+	s.mux.Handle(method+" "+url, routed(s.cors(mode, h)))
+	if mode != corsNone && (mode == corsAll || len(s.corsOrigins) > 0) {
+		if pattern := "OPTIONS " + url; !s.preflights[pattern] {
+			s.preflights[pattern] = true
+			s.mux.Handle(pattern, routed(s.preflight(mode)))
+		}
+	}
+	return nil
+}
+
+// routed marks requests that reached a registered handler.
+func routed(h http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		Info(r).routed = true
+		h.ServeHTTP(w, r)
+	})
+}
+
+// muxRedirectGuard turns responses ServeMux writes by itself (no
+// registered handler ran) into aiohttp's 404.
+type muxRedirectGuard struct {
+	http.ResponseWriter
+	ri       *RequestInfo
+	replaced bool
+}
+
+func (g *muxRedirectGuard) WriteHeader(code int) {
+	if !g.ri.routed {
+		g.replaced = true
+		h := g.ResponseWriter.Header()
+		h.Del("Location")
+		WriteError(g.ResponseWriter, http.StatusNotFound)
+		return
+	}
+	g.ResponseWriter.WriteHeader(code)
+}
+
+func (g *muxRedirectGuard) Write(b []byte) (int, error) {
+	if !g.ri.routed {
+		if !g.replaced {
+			g.WriteHeader(http.StatusOK)
+		}
+		return len(b), nil
+	}
+	return g.ResponseWriter.Write(b)
+}
+
+// Unwrap lets http.ResponseController reach the connection.
+func (g *muxRedirectGuard) Unwrap() http.ResponseWriter { return g.ResponseWriter }
+
+// RegisterView registers a view on its URLs (HomeAssistantView.register).
+func (s *Server) RegisterView(v *View) error {
+	if v.URL == "" {
+		return fmt.Errorf("%s missing required attribute \"url\"", v.Name)
+	}
+	mode := corsConfigured
+	if v.CORSAllowed {
+		mode = corsAll
+	}
+	for _, url := range append([]string{v.URL}, v.ExtraURLs...) {
+		for _, m := range []string{"GET", "POST", "DELETE", "PUT", "PATCH", "HEAD", "OPTIONS"} {
+			if h := v.Methods[m]; h != nil {
+				if err := s.handle(m, url, mode, s.wrap(v, h)); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+// RegisterRedirect answers GET url with a permanent redirect to target.
+func (s *Server) RegisterRedirect(url, target string) error {
+	return s.handle(http.MethodGet, url, corsConfigured, http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Location", target)
+		WriteError(w, http.StatusMovedPermanently)
+	}))
+}
+
+// Bind creates the TLS config and binds every listen address, so an
+// unusable config fails before it is applied (async_bind). TLS errors are
+// HomeAssistantErrors, bind errors plain errors.
+func (s *Server) Bind() error {
+	if s.conf.SSLCertificate != "" {
+		cfg, err := serverTLSConfig(s.conf)
+		if err != nil {
+			return &core.HomeAssistantError{Msg: err.Error()}
+		}
+		s.tlsConfig = cfg
+	}
+	hosts := s.conf.ServerHost
+	if hosts == nil {
+		hosts = DefaultBind
+	}
+	var addrs []netip.Addr
+	for _, host := range hosts {
+		if a, err := netip.ParseAddr(host); err == nil {
+			addrs = append(addrs, a)
+			continue
+		}
+		ips, err := net.DefaultResolver.LookupNetIP(context.Background(), "ip", host)
+		if err != nil {
+			return &core.HomeAssistantError{Msg: fmt.Sprintf("Cannot resolve listen address %s: %v", pyval.Repr(host), err)}
+		}
+		addrs = append(addrs, ips...)
+	}
+	var lc net.ListenConfig
+	for _, a := range addrs {
+		network := "tcp6" // with IPV6_V6ONLY, as asyncio binds several hosts
+		if a.Is4() || a.Is4In6() {
+			network, a = "tcp4", a.Unmap()
+		}
+		l, err := lc.Listen(context.Background(), network, netip.AddrPortFrom(a, uint16(s.conf.ServerPort)).String())
+		if err != nil {
+			s.closeListeners()
+			return err
+		}
+		s.listeners = append(s.listeners, l)
+	}
+	return nil
+}
+
+func (s *Server) closeListeners() {
+	for _, l := range s.listeners {
+		_ = l.Close()
+	}
+	s.listeners = nil
+}
+
+// Start serves on the bound listeners.
+func (s *Server) Start() {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.srv != nil {
+		return
+	}
+	s.srv = &http.Server{
+		Handler:           s.handler,
+		TLSConfig:         s.tlsConfig,
+		ReadHeaderTimeout: 30 * time.Second,
+		ErrorLog:          slog.NewLogLogger(s.log.Handler(), slog.LevelDebug),
+	}
+	for _, l := range s.listeners {
+		if s.tlsConfig != nil {
+			l = tls.NewListener(l, s.tlsConfig)
+		}
+		s.serveDone.Go(func() {
+			if err := s.srv.Serve(l); err != nil && !errors.Is(err, http.ErrServerClosed) {
+				s.log.Error("HTTP server stopped", "err", err)
+			}
+		})
+	}
+	s.log.Info("Now listening on port " + strconv.Itoa(s.conf.ServerPort))
+}
+
+// Addrs returns the bound addresses.
+func (s *Server) Addrs() []net.Addr {
+	out := make([]net.Addr, len(s.listeners))
+	for i, l := range s.listeners {
+		out[i] = l.Addr()
+	}
+	return out
+}
+
+// Stop stops listening and waits (up to ctx) for requests in flight.
+func (s *Server) Stop(ctx context.Context) error {
+	s.mu.Lock()
+	srv := s.srv
+	s.mu.Unlock()
+	if srv == nil {
+		s.closeListeners()
+		return nil
+	}
+	err := srv.Shutdown(ctx)
+	if err != nil {
+		_ = srv.Close()
+	}
+	s.serveDone.Wait()
+	return err
+}
+
+// Setup is the http integration's async_setup: activate the stored config,
+// bind with fallback from pending to stable, raise the SSL issues and stop
+// with the instance. The caller registers views, then calls Start.
+func Setup(h *core.Hass, o Options) (*Server, *ConfigStore, error) {
+	store, err := LoadConfigStore(h)
+	if err != nil {
+		return nil, nil, err
+	}
+	conf := store.Activate()
+	var srv *Server
+	for {
+		sc, err := ParseServerConfig(conf)
+		if err == nil {
+			srv = NewServer(h, sc, o)
+			err = srv.Bind()
+			if err == nil {
+				break
+			}
+		}
+		if conf, err = store.Fallback(err); err != nil {
+			return nil, nil, err
+		}
+	}
+	srv.raiseSSLIssues(o)
+	// Bus listeners must not block, and Fire may return before the stop
+	// listener runs (another goroutine is dispatching): the shutdown starts
+	// at homeassistant_stop or, at the latest, at final write, which waits
+	// for it.
+	done := make(chan struct{})
+	var once sync.Once
+	stop := func() {
+		once.Do(func() {
+			go func() {
+				ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+				defer cancel()
+				_ = srv.Stop(ctx)
+				close(done)
+			}()
+		})
+	}
+	h.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) { stop() })
+	h.OnFinalWrite(func(ctx context.Context) {
+		stop()
+		select {
+		case <-done:
+		case <-ctx.Done():
+		}
+	})
+	return srv, store, nil
+}
+
+// raiseSSLIssues creates or clears ssl_profile_outdated and, at start,
+// ssl_configured_without_configured_urls.
+func (s *Server) raiseSSLIssues(o Options) {
+	if o.Issues == nil {
+		return
+	}
+	c := s.conf
+	if c.SSLCertificate == "" || c.SSLProfile == SSLIntermediateV6 || c.SSLProfile == SSLModernV6 {
+		o.Issues.Delete("http", "ssl_profile_outdated")
+	} else {
+		_, _ = o.Issues.GetOrCreate("http", "ssl_profile_outdated", registry.IssueCreate{
+			IsFixable: true, Severity: registry.SeverityWarning, TranslationKey: "ssl_profile_outdated",
+			TranslationPlaceholders: pyval.DictOf("profile", c.SSLProfile),
+		})
+	}
+	if c.SSLCertificate == "" || o.Config == nil {
+		return
+	}
+	cfg := o.Config
+	s.hass.Bus.ListenOnce(core.EventHomeAssistantStart, func(*core.Event) {
+		if cfg.ExternalURL() == nil && cfg.InternalURL() == nil {
+			_, _ = o.Issues.GetOrCreate("http", "ssl_configured_without_configured_urls", registry.IssueCreate{
+				Severity: registry.SeverityError, TranslationKey: "ssl_configured_without_configured_urls",
+			})
+		}
+	})
+}

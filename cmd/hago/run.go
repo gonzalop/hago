@@ -24,7 +24,7 @@ func runServe(args []string) error {
 		return fmt.Errorf("usage: hago run [-demo] <config dir>")
 	}
 	log := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelInfo}))
-	o := bootstrap.Options{ConfigDir: fs.Arg(0), Log: log}
+	o := bootstrap.Options{ConfigDir: fs.Arg(0), Log: log, HTTP: true}
 	if *demo {
 		o.Setup = setupDemo
 	}

@@ -15,6 +15,7 @@ import (
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/entity"
+	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/registry"
 )
 
@@ -29,6 +30,10 @@ type Instance struct {
 	Entities   *entity.Manager
 	// InstanceID is the core.uuid instance id.
 	InstanceID string
+	// HTTP is the HTTP server (nil unless Options.HTTP) and HTTPConfig its
+	// config store.
+	HTTP       *httpapi.Server
+	HTTPConfig *httpapi.ConfigStore
 }
 
 // Options configure Start.
@@ -39,6 +44,9 @@ type Options struct {
 	// loaded and before the instance starts: components and their
 	// platforms are set up here.
 	Setup func(*Instance) error
+	// HTTP binds the HTTP server before Setup (so components can register
+	// views) and serves once the instance has started.
+	HTTP bool
 }
 
 // Start loads the config dir and starts the instance. The config dir is
@@ -73,6 +81,13 @@ func Start(o Options) (*Instance, error) {
 		return nil, err
 	}
 	in := &Instance{Hass: h, Config: cfg, Registries: reg, Entities: m, InstanceID: id}
+	if o.HTTP {
+		srv, store, err := httpapi.Setup(h, httpapi.Options{Log: o.Log, Issues: reg.Issues, Config: cfg})
+		if err != nil {
+			return nil, err
+		}
+		in.HTTP, in.HTTPConfig = srv, store
+	}
 	if o.Setup != nil {
 		if err := o.Setup(in); err != nil {
 			in.Stop(context.Background())
@@ -80,6 +95,9 @@ func Start(o Options) (*Instance, error) {
 		}
 	}
 	h.Start()
+	if in.HTTP != nil {
+		in.HTTP.Start()
+	}
 	return in, nil
 }
 

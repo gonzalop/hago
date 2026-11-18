@@ -1,0 +1,191 @@
+{
+ "now": "2026-11-17T12:00:00.500000+00:00",
+ "decode": [
+  {
+   "name": "valid",
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJyMSIsImlhdCI6MTc5NDkxNjgwMCwiZXhwIjoxNzk0OTE4NjAwfQ.TXGxBlFa0af5TYqhK19xa-ICQYudNGJTBdopozMl_3I",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "claims": {
+    "iss": "r1",
+    "iat": 1794916800,
+    "exp": 1794918600
+   }
+  },
+  {
+   "name": "valid_issuer",
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJyMSIsImlhdCI6MTc5NDkxNjgwMCwiZXhwIjoxNzk0OTE4NjAwfQ.TXGxBlFa0af5TYqhK19xa-ICQYudNGJTBdopozMl_3I",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "issuer": "r1",
+   "claims": {
+    "iss": "r1",
+    "iat": 1794916800,
+    "exp": 1794918600
+   }
+  },
+  {
+   "name": "wrong_issuer",
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJyMiIsImlhdCI6MTc5NDkxNjgwMCwiZXhwIjoxNzk0OTE4NjAwfQ.ObBtwXM4f-7RSFohO-899jQ568WtpFD0jmgTplHX5TM",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "issuer": "r1",
+   "error": "Invalid issuer",
+   "error_type": "InvalidIssuerError"
+  },
+  {
+   "name": "missing_issuer",
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTQ5MTY4MDAsImV4cCI6MTc5NDkxODYwMH0.hns8qZxbr4IygzNI0IybAgRtsv6kZauwfd6YxuKZQ6g",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "issuer": "r1",
+   "error": "Token is missing the \"iss\" claim",
+   "error_type": "MissingRequiredClaimError"
+  },
+  {
+   "name": "expired_now",
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTQ5MTY3OTAsImV4cCI6MTc5NDkxNjgwMH0.-16RNrKsQaE4ZBPiBc3R3xfSolPgoxZEVEmkt_WrAlg",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "error": "Signature has expired",
+   "error_type": "ExpiredSignatureError"
+  },
+  {
+   "name": "expires_next_second",
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTQ5MTY3OTAsImV4cCI6MTc5NDkxNjgwMX0.n7jSVrTrIXKUrrqGNriGQ6PxdjHn_VYuWHceBJGnjaI",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "claims": {
+    "iat": 1794916790,
+    "exp": 1794916801
+   }
+  },
+  {
+   "name": "expired_leeway",
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTQ5MTY3MDAsImV4cCI6MTc5NDkxNjc5NX0.Qwp3iYdYlmT5FZmmL2HQhPOtncc3_7WEPFBGsoRaPu0",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "leeway": 10,
+   "claims": {
+    "iat": 1794916700,
+    "exp": 1794916795
+   }
+  },
+  {
+   "name": "iat_future",
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTQ5MTY4MDEsImV4cCI6MTc5NDkxNjkwMH0.DbIhVof9ftWunBjvOtXTmMAb3eTfIl5SiOj4lQ0VLK8",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "error": "The token is not yet valid (iat)",
+   "error_type": "ImmatureSignatureError"
+  },
+  {
+   "name": "iat_future_leeway",
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTQ5MTY4MDUsImV4cCI6MTc5NDkxNjkwMH0.-UFE6RdDoP9DV8u1yoaQNlxKEBzrz7mICW--89bhlE8",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "leeway": 10,
+   "claims": {
+    "iat": 1794916805,
+    "exp": 1794916900
+   }
+  },
+  {
+   "name": "iat_float",
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTQ5MTY4MDAuOSwiZXhwIjoxNzk0OTE2OTAwfQ._no9kMNh69my_Tc_0c6gM1ZC5MBol90hw68We4iTS4I",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "claims": {
+    "iat": 1794916800.9,
+    "exp": 1794916900
+   }
+  },
+  {
+   "name": "iat_string",
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOiIxNzk0OTE2ODAwIiwiZXhwIjoxNzk0OTE2OTAwfQ.mF7X_PeX4g4SA412U3uM64kfuHx_UL66BOI3XMVCxBA",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "claims": {
+    "iat": "1794916800",
+    "exp": 1794916900
+   }
+  },
+  {
+   "name": "iat_bad_string",
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOiJzb29uIiwiZXhwIjoxNzk0OTE2OTAwfQ.Bla5J507e3pAxk6sAmMhkX5oU-0BphbXbm9D7aDLdoQ",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "error": "Issued At claim (iat) must be an integer.",
+   "error_type": "InvalidIssuedAtError"
+  },
+  {
+   "name": "iat_null",
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOm51bGwsImV4cCI6MTc5NDkxNjkwMH0.tB1Pon3SrprQcrrWUa7jE7V12Abgz6UzSKRxUh2-SfY",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "error": "Token is missing the \"iat\" claim",
+   "error_type": "MissingRequiredClaimError"
+  },
+  {
+   "name": "missing_exp",
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTQ5MTY4MDB9.RiWvBAfbiyNDwwPpo1fqxP8quUwkerVWBvWDbG0OIkE",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "error": "Token is missing the \"exp\" claim",
+   "error_type": "MissingRequiredClaimError"
+  },
+  {
+   "name": "missing_iat",
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTQ5MTY5MDB9.VreWra2n04Gf_g6eYPYLnjQ-M3nROALAaJ3mp5HUZvo",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "error": "Token is missing the \"iat\" claim",
+   "error_type": "MissingRequiredClaimError"
+  },
+  {
+   "name": "nbf_future",
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTQ5MTY4MDAsImV4cCI6MTc5NDkxNjkwMCwibmJmIjoxNzk0OTE2ODAyfQ.QZmf-NhP9WtjbKqY-uC5w04ANsDnUGOMnbXcIyPLcrE",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "error": "The token is not yet valid (nbf)",
+   "error_type": "ImmatureSignatureError"
+  },
+  {
+   "name": "bad_signature",
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTQ5MTY4MDAsImV4cCI6MTc5NDkxNjkwMH0.dTcT7h66bakNO0ldXIe_DfxJZqZgQBtj8bnjtwLbnLM",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "error": "Signature verification failed",
+   "error_type": "InvalidSignatureError"
+  },
+  {
+   "name": "hs512",
+   "token": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTQ5MTY4MDAsImV4cCI6MTc5NDkxNjkwMH0.tsfy0opjIKBY9eob8g1F1sF7vkAbsu2Ve1ix4R8L31xi4ujU3H-zxE2ydNIZFUqan38ugsG88t2iSHVbiGOw-Q",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "error": "The specified alg value is not allowed",
+   "error_type": "InvalidAlgorithmError"
+  },
+  {
+   "name": "garbage",
+   "token": "not.a.token",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "error": "Invalid header padding",
+   "error_type": "DecodeError"
+  },
+  {
+   "name": "two_segments",
+   "token": "abc.def",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "error": "Not enough segments",
+   "error_type": "DecodeError"
+  },
+  {
+   "name": "payload_list",
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.WzEsMl0.WtrX93tnSniyLhtCi-no-W6dWzhC1TY0GajZR534MSo",
+   "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "error": "Invalid payload string: must be a json object",
+   "error_type": "DecodeError"
+  }
+ ],
+ "sign_path": [
+  {
+   "path": "/api/camera_proxy/camera.front",
+   "signed": "/api/camera_proxy/camera.front?authSig=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJyMSIsInBhdGgiOiIvYXBpL2NhbWVyYV9wcm94eS9jYW1lcmEuZnJvbnQiLCJwYXJhbXMiOltdLCJpYXQiOjE3OTQ5MTY4MDAsImV4cCI6MTc5NDkxNjgzMH0.VXHnp3SJ3wgfKblr6FuGlf98XAbIj2cuIoCf-GnHE3o"
+  },
+  {
+   "path": "/api/camera_proxy/camera.front?width=100&token=abc&height=5",
+   "signed": "/api/camera_proxy/camera.front?token=abc&authSig=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJyMSIsInBhdGgiOiIvYXBpL2NhbWVyYV9wcm94eS9jYW1lcmEuZnJvbnQiLCJwYXJhbXMiOltbInRva2VuIiwiYWJjIl1dLCJpYXQiOjE3OTQ5MTY4MDAsImV4cCI6MTc5NDkxNjgzMH0.EaAnM8C0P1c9t86C2FmChBRaj6gna4qVqOJIE3gVvYc"
+  },
+  {
+   "path": "/media/local/a%20b.mp4?x=1&x=2",
+   "signed": "/media/local/a b.mp4?x=1&x=2&authSig=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJyMSIsInBhdGgiOiIvbWVkaWEvbG9jYWwvYSBiLm1wNCIsInBhcmFtcyI6W1sieCIsIjEiXSxbIngiLCIyIl1dLCJpYXQiOjE3OTQ5MTY4MDAsImV4cCI6MTc5NDkxNjgzMH0.dRkp_RGTleiTnWTb7iAcvFpAMvCeORzkPRQ8s4wKRcQ"
+  },
+  {
+   "path": "/api/x?q=%C3%A9",
+   "signed": "/api/x?q=\u00e9&authSig=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJyMSIsInBhdGgiOiIvYXBpL3giLCJwYXJhbXMiOltbInEiLCLDqSJdXSwiaWF0IjoxNzk0OTE2ODAwLCJleHAiOjE3OTQ5MTY4MzB9.i2a0k4Gt1lRt2sXbDuYmy-TGRvoGA0vSZFoh6uwo0_Q"
+  }
+ ]
+}
