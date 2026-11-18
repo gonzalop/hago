@@ -7,28 +7,38 @@ import (
 
 	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/frontend"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/wsapi"
 )
 
 // Options configure Setup.
 type Options struct {
-	Auth *auth.Manager
-	WS   *wsapi.API
+	Auth       *auth.Manager
+	Registries *registry.Registries
+	WS         *wsapi.API
+	Frontend   *frontend.Frontend
 }
 
 // Component is the set-up config component.
 type Component struct {
 	auth *auth.Manager
+	reg  *registry.Registries
 	// createMu is CREATE_LOCK: the credentials check and link of
 	// config/auth_provider/homeassistant/create run one at a time.
 	createMu sync.Mutex
 }
 
-// Setup registers the commands.
-func Setup(o Options) *Component {
-	c := &Component{auth: o.Auth}
+// Setup registers the commands and the config panel.
+func Setup(o Options) (*Component, error) {
+	c := &Component{auth: o.Auth, reg: o.Registries}
+	cog, title := "mdi:cog", "config"
+	if err := o.Frontend.RegisterPanel(frontend.Panel{ComponentName: "config", Title: &title, Icon: &cog,
+		DefaultVisible: true, RequireAdmin: true, ShowInSidebar: true}, false); err != nil {
+		return nil, err
+	}
 	strList := schema.ListOf(schema.Str)
 	for _, cmd := range []*wsapi.Command{
 		{Type: "config/auth/list", Admin: true, Async: true, Handler: c.authList},
@@ -62,7 +72,10 @@ func Setup(o Options) *Component {
 	} {
 		o.WS.Register(cmd)
 	}
-	return c
+	c.registerRegistries(o.WS)
+	c.registerDeviceEntity(o.WS)
+	registerConfigEntries(o.WS)
+	return c, nil
 }
 
 // userInfo is _user_info.
@@ -320,4 +333,32 @@ func (c *Component) adminChangeUsername(conn *wsapi.Conn, m *wsapi.Msg) error {
 	}
 	conn.SendResult(m.ID, nil)
 	return nil
+}
+
+// registerConfigEntries answers the config entry commands the frontend
+// starts with.
+//
+// shortcut: config entries arrive in stage 4; until then there are none.
+func registerConfigEntries(ws *wsapi.API) {
+	typeFilter := schema.All(schema.EnsureList, schema.ListOf(schema.Str))
+	ws.Register(&wsapi.Command{Type: "config_entries/get", Async: true, Fields: []schema.Field{
+		schema.F(schema.Optional("type_filter"), typeFilter), schema.F(schema.Optional("domain"), schema.Str),
+	}, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
+		c.SendResult(m.ID, pyval.NewList())
+		return nil
+	}})
+	ws.Register(&wsapi.Command{Type: "config_entries/subscribe", Async: true, Fields: []schema.Field{
+		schema.F(schema.Optional("type_filter"), typeFilter),
+	}, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
+		c.Subscribe(m.ID, func() {})
+		c.SendResult(m.ID, nil)
+		c.SendEvent(m.ID, pyval.NewList())
+		return nil
+	}})
+	ws.Register(&wsapi.Command{Type: "config_entries/flow/subscribe", Admin: true, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
+		c.Subscribe(m.ID, func() {})
+		c.SendEvent(m.ID, pyval.NewList())
+		c.SendResult(m.ID, nil)
+		return nil
+	}})
 }

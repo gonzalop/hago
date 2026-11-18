@@ -144,6 +144,9 @@ var excludeBlock = schema.NewDict(schema.PreventExtra, targetIDFields...).Valida
 var TargetFields = schema.NewDict(schema.PreventExtra,
 	append(append([]schema.Field{}, targetIDFields...), schema.F(schema.Optional(KeyExclude), excludeBlock))...).Validate
 
+// ID is cv.entity_id.
+func ID(v any) (any, error) { return entityIDValidator(v) }
+
 // EntityIDs is cv.entity_ids.
 var EntityIDs schema.Validator = entityIDs
 

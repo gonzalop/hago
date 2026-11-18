@@ -4,6 +4,16 @@
 homeassistant
 persistent_notification
 
+# Stage 2 API and frontend components
+auth
+config
+frontend
+http
+labs
+lovelace
+repairs
+websocket_api
+
 # Stage 1 base platforms
 binary_sensor
 button

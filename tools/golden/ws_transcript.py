@@ -34,6 +34,8 @@ http:
   server_port: {port}
 auth:
 config:
+frontend:
+lovelace:
 websocket_api:
 """
 
@@ -199,6 +201,176 @@ def main_part2() -> list[dict[str, Any]]:
     ]
 
 
+def frontend_steps() -> list[dict[str, Any]]:
+    upd = nid()
+    return [
+        cmd("frontend/get_version"),
+        cmd("frontend/get_themes"),
+        cmd("frontend/update_panel", url_path="nope"),
+        cmd("frontend/update_panel", url_path="profile", icon="bad"),
+        {"send": json.dumps({"id": upd, "type": "subscribe_events", "event_type": "panels_updated"})},
+        cmd("frontend/update_panel", url_path="profile", title="Me", icon="mdi:account", require_admin="yes"),
+        cmd("frontend/update_panel", url_path="profile", title=None, icon=None, require_admin=None),
+        cmd("unsubscribe_events", subscription=upd),
+        cmd("frontend/subscribe_extra_js"),
+        cmd("frontend/set_user_data", key="k", value={"a": 1}),
+        cmd("frontend/set_user_data", key="k"),
+        cmd("frontend/get_user_data", key="k"),
+        cmd("frontend/get_user_data", key="missing"),
+        cmd("frontend/get_user_data"),
+        cmd("frontend/subscribe_user_data", key="k"),
+        cmd("frontend/subscribe_user_data"),
+        cmd("frontend/set_user_data", key="k", value=[1, 2]),
+        cmd("frontend/set_user_data", key="other", value=None),
+        cmd("frontend/subscribe_system_data", key="hago"),
+        cmd("frontend/set_system_data", key="hago", value={"x": True}),
+        cmd("frontend/get_system_data", key="hago"),
+        cmd("frontend/get_system_data"),
+        cmd("frontend/get_icons", category="entity_component", integration=["light"]),
+        cmd("frontend/get_icons", category="services", integration="light"),
+        cmd("frontend/get_icons", category="bogus"),
+        cmd("lovelace/info"),
+        cmd("lovelace/config"),
+        cmd("lovelace/config", url_path="nope"),
+        cmd("subscribe_events", event_type="lovelace_updated"),
+        cmd("lovelace/config/save", config={"views": [{"title": "Home"}, {"title": "Two"}]}),
+        cmd("lovelace/config", force=True),
+        cmd("lovelace/config/save", config=5),
+        cmd("lovelace/dashboards/list"),
+        cmd("lovelace/dashboards/create", url_path="mydash", title="Mine"),
+        cmd("lovelace/dashboards/create", url_path="profile", title="Mine", allow_single_word=True),
+        cmd("lovelace/dashboards/create", url_path="my-dash", title="Mine", icon="mdi:star"),
+        cmd("lovelace/dashboards/create", url_path="my-dash", title="Again"),
+        cmd("lovelace/dashboards/create", url_path="other-dash", title="Other", icon="bad"),
+        cmd("lovelace/dashboards/list"),
+        cmd("lovelace/dashboards/update", dashboard_id="my_dash", title="Mine2", icon=None, show_in_sidebar=False),
+        cmd("lovelace/dashboards/update", dashboard_id="nope", title="x"),
+        cmd("lovelace/dashboards/update", dashboard_id="my_dash", url_path="x"),
+        cmd("lovelace/config", url_path="my-dash"),
+        cmd("lovelace/config/save", url_path="my-dash", config={"views": []}),
+        cmd("lovelace/config", url_path="my-dash"),
+        cmd("lovelace/dashboards/subscribe"),
+        cmd("lovelace/dashboards/delete", dashboard_id="my_dash"),
+        cmd("lovelace/dashboards/delete", dashboard_id="my_dash"),
+        cmd("lovelace/config/delete"),
+        cmd("lovelace/config"),
+        cmd("lovelace/resources"),
+        dict(cmd("lovelace/resources/create", res_type="module", url="/local/card.js"), capture={"result.id": "res"}),
+        cmd("lovelace/resources/create", res_type="bogus", url="/x.js"),
+        cmd("lovelace/resources/list"),
+        raw('{"id":{id},"type":"lovelace/resources/update","resource_id":"{res}","res_type":"css"}'),
+        raw('{"id":{id},"type":"lovelace/resources/delete","resource_id":"{res}"}'),
+        cmd("lovelace/resources/subscribe"),
+    ]
+
+
+def registries() -> list[dict[str, Any]]:
+    return [
+        cmd("config/area_registry/list"),
+        cmd("config/area_registry/create", name="Kitchen", aliases=[" k ", "", "k"], icon="mdi:x", labels=["missing"]),
+        cmd("config/area_registry/create", name="kitchen"),
+        cmd("config/area_registry/create", name=5),
+        cmd("config/area_registry/create", name="Hall", floor_id=None),
+        cmd("config/area_registry/update", area_id="kitchen", name="Cook", picture="/x.png", humidity_entity_id=None),
+        cmd("config/area_registry/update", area_id="kitchen", floor_id="nope"),
+        cmd("config/area_registry/update", area_id="nope", name="x"),
+        cmd("config/floor_registry/create", name="Ground", level=0, aliases=["g"], icon="mdi:home"),
+        cmd("config/floor_registry/create", name="Up", level="x"),
+        cmd("config/floor_registry/create", name="Up", level=1),
+        cmd("config/floor_registry/create", name="Ground"),
+        cmd("config/floor_registry/update", floor_id="ground", level=None, name="Ground floor"),
+        cmd("config/floor_registry/update", floor_id="nope", name="x"),
+        cmd("config/area_registry/update", area_id="kitchen", floor_id="ground"),
+        cmd("config/floor_registry/list"),
+        cmd("config/floor_registry/reorder", floor_ids=["ground"]),
+        cmd("config/floor_registry/reorder", floor_ids=["nope"]),
+        cmd("config/label_registry/create", name="Red", color="red", description="d"),
+        cmd("config/label_registry/create", name="Hex", color="#FF0000", icon="mdi:tag"),
+        cmd("config/label_registry/create", name="Bad", color="bad"),
+        cmd("config/label_registry/create", name="Bad", icon="bad"),
+        cmd("config/label_registry/create", name="red"),
+        cmd("config/label_registry/update", label_id="red", color=None, name="Rouge"),
+        cmd("config/label_registry/update", label_id="nope", name="x"),
+        cmd("config/area_registry/update", area_id="kitchen", labels=["red", "nope", "red"], aliases=["a", " a "]),
+        cmd("config/label_registry/list"),
+        cmd("config/label_registry/delete", label_id="hex"),
+        cmd("config/label_registry/delete", label_id="hex"),
+        cmd("config/area_registry/list"),
+        cmd("config/area_registry/reorder", area_ids=["hall", "kitchen"]),
+        cmd("config/area_registry/reorder", area_ids=["kitchen"]),
+        cmd("config/area_registry/list"),
+        dict(cmd("config/category_registry/create", scope="automation", name="Cat", icon="mdi:cat"),
+             capture={"result.category_id": "cat"}),
+        cmd("config/category_registry/create", scope="automation", name="cat"),
+        cmd("config/category_registry/list", scope="automation"),
+        cmd("config/category_registry/list", scope="script"),
+        raw('{"id":{id},"type":"config/category_registry/update","scope":"automation","category_id":"{cat}","name":"Dog","icon":null}'),
+        cmd("config/category_registry/update", scope="automation", category_id="nope", name="x"),
+        raw('{"id":{id},"type":"config/category_registry/delete","scope":"automation","category_id":"{cat}"}'),
+        cmd("config/category_registry/delete", scope="automation", category_id="nope"),
+        cmd("config/area_registry/delete", area_id="kitchen"),
+        cmd("config/area_registry/delete", area_id="kitchen"),
+        cmd("config/floor_registry/delete", floor_id="ground"),
+        cmd("config/floor_registry/delete", floor_id="ground"),
+        cmd("config/area_registry/list"),
+        cmd("config/device_registry/list"),
+        cmd("config/device_registry/list_composite_splits"),
+        cmd("config/device_registry/list_linked_devices", device_id="nope"),
+        cmd("config/device_registry/update", device_id="nope", name_by_user="x"),
+        cmd("config/device_registry/update", device_id="nope", disabled_by="integration"),
+        cmd("config/device_registry/remove", device_id="nope"),
+        cmd("config/entity_registry/list"),
+        cmd("config/entity_registry/list_for_display"),
+        cmd("config/entity_registry/get", entity_id="light.nope"),
+        cmd("config/entity_registry/get", entity_id="bad"),
+        cmd("config/entity_registry/get_entries", entity_ids=["light.a", "switch.b"]),
+        cmd("config/entity_registry/update", entity_id="light.nope", name="x"),
+        cmd("config/entity_registry/update", entity_id="light.nope", disabled_by="integration"),
+        cmd("config/entity_registry/update", entity_id="light.nope", options_domain="light"),
+        cmd("config/entity_registry/update", entity_id="light.nope", categories={"Bad Key": "x"}),
+        cmd("config/entity_registry/remove", entity_id="light.nope"),
+        cmd("config/entity_registry/get_automatic_entity_ids", entity_ids=["light.nope"]),
+        cmd("config/entity_registry/settings/get"),
+        cmd("config/entity_registry/settings/update", entity_id_parts=["entity"]),
+        cmd("config/entity_registry/settings/update", entity_id_parts=["entity", "device", "entity"]),
+        cmd("config/entity_registry/settings/update", entity_id_parts=["entity", "bogus"]),
+        cmd("config/entity_registry/settings/update", entity_id_parts=["area", "device", "entity"]),
+        cmd("config/entity_registry/settings/update"),
+        cmd("config/entity_registry/settings/update", entity_id_parts=["device", "entity"]),
+    ]
+
+
+def boot() -> list[dict[str, Any]]:
+    return [
+        cmd("persistent_notification/get"),
+        cmd("persistent_notification/subscribe"),
+        cmd("call_service", domain="persistent_notification", service="create",
+            service_data={"message": "Hello", "title": "Hi", "notification_id": "n1"}),
+        cmd("call_service", domain="persistent_notification", service="create",
+            service_data={"message": "Again", "notification_id": "n1"}),
+        cmd("call_service", domain="persistent_notification", service="create",
+            service_data={"message": "Two", "notification_id": "n2"}),
+        cmd("persistent_notification/get"),
+        cmd("call_service", domain="persistent_notification", service="create", service_data={"title": "x"}),
+        cmd("call_service", domain="persistent_notification", service="dismiss", service_data={"notification_id": "n1"}),
+        cmd("call_service", domain="persistent_notification", service="dismiss", service_data={"notification_id": "nope"}),
+        cmd("call_service", domain="persistent_notification", service="dismiss_all"),
+        cmd("repairs/ignore_issue", domain="hago", issue_id="nope", ignore=True),
+        cmd("repairs/get_issue_data", domain="hago", issue_id="nope"),
+        cmd("labs/subscribe", domain="frontend", preview_feature="winter_mode"),
+        cmd("labs/subscribe", domain="frontend", preview_feature="nope"),
+        cmd("labs/update", domain="frontend", preview_feature="winter_mode", enabled=True),
+        cmd("labs/update", domain="frontend", preview_feature="winter_mode", enabled=False),
+        cmd("labs/update", domain="frontend", preview_feature="nope", enabled=True),
+        dict(cmd("brands/access_token"), capture={"result.token": "brands_token"}),
+        # HA's default integrations have issues and config entries hago
+        # lacks; only queries independent of them are compared.
+        cmd("config_entries/get", domain="hago", type_filter="device"),
+        cmd("config_entries/get", type_filter=5),
+        cmd("config_entries/flow/subscribe"),
+    ]
+
+
 def revoke() -> list[dict[str, Any]]:
     return [
         dict(cmd("auth/refresh_tokens"), capture={"current_token_id": "cur"}),
@@ -230,6 +402,9 @@ def scenarios() -> list[dict[str, Any]]:
         {"name": "main1", "auth": "token", "steps": main_part1()},
         {"name": "nonadmin", "auth": "kidtoken", "steps": nonadmin()},
         {"name": "main2", "auth": "token", "steps": main_part2()},
+        {"name": "frontend", "auth": "token", "steps": frontend_steps()},
+        {"name": "registries", "auth": "token", "steps": registries()},
+        {"name": "boot", "auth": "token", "steps": boot()},
         {"name": "revoke", "auth": "token2", "steps": revoke()},
         {"name": "revoke_all", "auth": "token3", "steps": revoke_all()},
     ]
@@ -250,7 +425,7 @@ def scenarios() -> list[dict[str, Any]]:
 ULID = re.compile(r'"[0-9A-HJKMNP-TV-Z]{26}"')
 HEX32 = re.compile(r"\b[0-9a-f]{32}\b")
 ISOTIME = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:[+-]\d\d:\d\d)?")
-FLOATTIME = re.compile(r'"(lc|lu)":\d+(?:\.\d+)?')
+FLOATTIME = re.compile(r'"(lc|lu|created_at|modified_at)":\d+(?:\.\d+)?')
 AUTHSIG = re.compile(r"authSig=[A-Za-z0-9_.-]+")
 COMPONENTS = re.compile(r'"components":\[[^\]]*\]')
 
@@ -373,6 +548,14 @@ async def run(hass: Any, port: int, norm: Normalizer) -> list[dict[str, Any]]:
     out = []
     # HA always sets up its default integrations (frontend, backup, zone,
     # ...); hago has none of their entities yet, so both start stateless.
+    await hass.async_block_till_done()
+    from homeassistant.helpers import device_registry as dr, entity_registry as er  # noqa: PLC0415
+
+    ent_reg, dev_reg = er.async_get(hass), dr.async_get(hass)
+    for entry in list(ent_reg.entities.values()):
+        ent_reg.async_remove(entry.entity_id)
+    for device in list(dev_reg.devices):
+        dev_reg.async_remove_device(device.id)
     await hass.async_block_till_done()
     for state in hass.states.async_all():
         hass.states.async_remove(state.entity_id)

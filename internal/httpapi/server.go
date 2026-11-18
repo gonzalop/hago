@@ -211,11 +211,13 @@ func (s *Server) RegisterView(v *View) error {
 	return nil
 }
 
-// RegisterRedirect answers GET url with a permanent redirect to target.
-func (s *Server) RegisterRedirect(url, target string) error {
+// RegisterRedirect answers GET url with a redirect to target: code is
+// http.StatusMovedPermanently (register_redirect's default) or
+// http.StatusFound.
+func (s *Server) RegisterRedirect(url, target string, code int) error {
 	return s.handle(http.MethodGet, url, corsConfigured, http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Location", target)
-		WriteError(w, http.StatusMovedPermanently)
+		WriteError(w, code)
 	}))
 }
 

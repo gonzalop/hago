@@ -496,8 +496,8 @@ func (dr *DeviceRegistry) EffectiveAreaID(e *DeviceEntry) *string {
 	return nil
 }
 
-// dictRepr is DeviceEntry.dict_repr / ChildDeviceEntry.dict_repr.
-func (e *DeviceEntry) dictRepr() *pyval.Dict {
+// DictRepr is DeviceEntry.dict_repr / ChildDeviceEntry.dict_repr.
+func (e *DeviceEntry) DictRepr() *pyval.Dict {
 	if e.IsChild() {
 		return pyval.DictOf(
 			"area_id", nullable(e.AreaID),
@@ -1384,7 +1384,7 @@ func (dr *DeviceRegistry) removeLocked(id string, evs *[]evt) error {
 	if child := dr.children[id]; child != nil {
 		dr.drop(child)
 		dr.putDeleted(dr.tombstone(child))
-		*evs = append(*evs, evt{EventDeviceRegistryUpdated, pyval.DictOf("action", "remove", "device_id", id, "device", child.dictRepr())})
+		*evs = append(*evs, evt{EventDeviceRegistryUpdated, pyval.DictOf("action", "remove", "device_id", id, "device", child.DictRepr())})
 		return nil
 	}
 	device := dr.devices[id]
@@ -1401,7 +1401,7 @@ func (dr *DeviceRegistry) removeLocked(id string, evs *[]evt) error {
 			_, _ = dr.updateLocked(otherID, DeviceUpdate{ViaDeviceID: Null()}, evs)
 		}
 	}
-	*evs = append(*evs, evt{EventDeviceRegistryUpdated, pyval.DictOf("action", "remove", "device_id", id, "device", device.dictRepr())})
+	*evs = append(*evs, evt{EventDeviceRegistryUpdated, pyval.DictOf("action", "remove", "device_id", id, "device", device.DictRepr())})
 	return nil
 }
 

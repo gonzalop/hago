@@ -139,7 +139,7 @@ func JSON(w http.ResponseWriter, r *http.Request, status int, v any) error {
 	if err != nil {
 		return fmt.Errorf("Unable to serialize to JSON: %w", err)
 	}
-	return writeBody(w, r, status, "application/json", b)
+	return WriteBody(w, r, status, "application/json", b)
 }
 
 // JSONMessage writes {"message": msg} (json_message), with "code" when set.
@@ -151,7 +151,9 @@ func JSONMessage(w http.ResponseWriter, r *http.Request, status int, msg, code s
 	return JSON(w, r, status, d)
 }
 
-func writeBody(w http.ResponseWriter, r *http.Request, status int, ctype string, b []byte) error {
+// WriteBody writes b with status and content type; bodies over 1 KiB are
+// gzip-compressed when the client accepts it (enable_compression).
+func WriteBody(w http.ResponseWriter, r *http.Request, status int, ctype string, b []byte) error {
 	h := w.Header()
 	h.Set("Content-Type", ctype)
 	if len(b) > minCompressedResponseSize && acceptsEncoding(r, "gzip") {

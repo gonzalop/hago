@@ -21,6 +21,8 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+
+	"github.com/gonzalop/hago/internal/pyval"
 )
 
 var verbatim = []string{"manifest.json", "services.yaml", "icons.json", "triggers.yaml", "conditions.yaml"}
@@ -99,7 +101,32 @@ func run(core, out string) error {
 	if err := writeJSON(filepath.Join(data, "_core", "strings.json"), common); err != nil {
 		return err
 	}
+	if err := writeLabs(filepath.Join(ha, "generated", "labs.py"), filepath.Join(data, "_core", "labs.json")); err != nil {
+		return err
+	}
 	return writePlatforms(filepath.Join(ha, "generated", "entity_platforms.py"), filepath.Join(out, "platforms_gen.go"))
+}
+
+// writeLabs converts core's generated LABS_PREVIEW_FEATURES literal into
+// JSON (the built-in lab preview features of every integration).
+func writeLabs(src, dst string) error {
+	b, err := os.ReadFile(src)
+	if err != nil {
+		return err
+	}
+	_, lit, ok := strings.Cut(string(b), "LABS_PREVIEW_FEATURES = ")
+	if !ok {
+		return fmt.Errorf("%s: LABS_PREVIEW_FEATURES not found", src)
+	}
+	v, err := pyval.LiteralEval(strings.TrimSpace(lit))
+	if err != nil {
+		return fmt.Errorf("%s: %w", src, err)
+	}
+	out, err := pyval.JSONDumps(v, pyval.JSONOptions{Indent: 2})
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(dst, []byte(out+"\n"), 0o644)
 }
 
 func readDomains(path string) ([]string, error) {

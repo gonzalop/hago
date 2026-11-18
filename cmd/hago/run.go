@@ -17,14 +17,15 @@ import (
 func runServe(args []string) error {
 	fs := flag.NewFlagSet("run", flag.ContinueOnError)
 	demo := fs.Bool("demo", false, "add the demo entities (platform hago_demo)")
+	frontendDir := fs.String("frontend-dir", "", "serve this hass_frontend directory instead of the embedded frontend")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
 	if fs.NArg() != 1 {
-		return fmt.Errorf("usage: hago run [-demo] <config dir>")
+		return fmt.Errorf("usage: hago run [-demo] [-frontend-dir dir] <config dir>")
 	}
 	log := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelInfo}))
-	o := bootstrap.Options{ConfigDir: fs.Arg(0), Log: log, HTTP: true}
+	o := bootstrap.Options{ConfigDir: fs.Arg(0), Log: log, HTTP: true, FrontendDir: *frontendDir}
 	if *demo {
 		o.Setup = setupDemo
 	}

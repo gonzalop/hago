@@ -16,10 +16,16 @@ import (
 	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/compat"
 	authcomp "github.com/gonzalop/hago/internal/components/auth"
+	"github.com/gonzalop/hago/internal/components/brands"
 	configcomp "github.com/gonzalop/hago/internal/components/config"
+	"github.com/gonzalop/hago/internal/components/labs"
+	"github.com/gonzalop/hago/internal/components/lovelace"
+	"github.com/gonzalop/hago/internal/components/persistentnotification"
+	"github.com/gonzalop/hago/internal/components/repairs"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/entity"
+	"github.com/gonzalop/hago/internal/frontend"
 	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/httpapi/httpws"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -46,8 +52,9 @@ type Instance struct {
 	// config store.
 	HTTP       *httpapi.Server
 	HTTPConfig *httpapi.ConfigStore
-	// WS is the websocket API (nil without HTTP).
-	WS *wsapi.API
+	// WS is the websocket API and Frontend the frontend (nil without HTTP).
+	WS       *wsapi.API
+	Frontend *frontend.Frontend
 
 	running time.Time
 }
@@ -63,6 +70,9 @@ type Options struct {
 	// HTTP binds the HTTP server before Setup (so components can register
 	// views) and serves once the instance has started.
 	HTTP bool
+	// FrontendDir serves a hass_frontend directory instead of the
+	// embedded frontend.
+	FrontendDir string
 }
 
 // Start loads the config dir and starts the instance. The config dir is
@@ -111,7 +121,9 @@ func Start(o Options) (*Instance, error) {
 	}
 	in.Auth = am
 	if o.HTTP {
-		srv, store, err := httpapi.Setup(h, httpapi.Options{Log: o.Log, Issues: reg.Issues, Config: cfg, Auth: am.HTTPAuth()})
+		notifications := persistentnotification.New(h)
+		srv, store, err := httpapi.Setup(h, httpapi.Options{Log: o.Log, Issues: reg.Issues, Config: cfg, Auth: am.HTTPAuth(),
+			Notify: notifications.Notify})
 		if err != nil {
 			return nil, err
 		}
@@ -131,9 +143,33 @@ func Start(o Options) (*Instance, error) {
 			return nil, err
 		}
 		httpws.Register(in.WS, store)
-		configcomp.Setup(configcomp.Options{Auth: am, WS: in.WS})
-		for _, c := range []string{"http", "auth", "websocket_api", "config"} {
+		notifications.Setup(in.WS)
+		repairs.Setup(reg.Issues, in.WS)
+		brands.Setup(h, in.WS)
+		if _, err := labs.Setup(h, cfg, in.WS); err != nil {
+			in.Stop(context.Background())
+			return nil, err
+		}
+		if in.Frontend, err = frontend.New(h); err != nil {
+			in.Stop(context.Background())
+			return nil, err
+		}
+		if _, err := configcomp.Setup(configcomp.Options{Auth: am, Registries: reg, WS: in.WS, Frontend: in.Frontend}); err != nil {
+			in.Stop(context.Background())
+			return nil, err
+		}
+		if _, err := lovelace.Setup(h, lovelace.Options{WS: in.WS, Frontend: in.Frontend, Log: o.Log}); err != nil {
+			in.Stop(context.Background())
+			return nil, err
+		}
+		for _, c := range []string{"http", "auth", "websocket_api", "persistent_notification", "repairs", "brands",
+			"labs", "config", "lovelace", "frontend"} {
 			cfg.Components().Add(c)
+		}
+		if err := in.Frontend.Setup(frontend.Options{HTTP: srv, WS: in.WS, Auth: am, Config: cfg, Log: o.Log,
+			Dir: o.FrontendDir}); err != nil {
+			in.Stop(context.Background())
+			return nil, err
 		}
 	}
 	if o.Setup != nil {

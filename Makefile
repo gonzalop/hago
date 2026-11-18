@@ -1,4 +1,4 @@
-.PHONY: all full help fmt fix lint vuln build test coverage coverage-html \
+.PHONY: all full help fmt fix lint vuln frontend build test coverage coverage-html \
         install-tools version clean
 
 GO       ?= go
@@ -73,6 +73,9 @@ vuln: ## Check dependencies and stdlib with govulncheck
 	$(call require_tool,$(GOVULNCHECK),govulncheck)
 	@echo "Checking vulnerabilities..."
 	$(call RUN,"$(GOVULNCHECK)" $(VULN_V) $(PKGS))
+
+frontend: ## Fetch the pinned Home Assistant frontend into internal/frontend/dist (embedded by build)
+	$(call RUN,$(GO) run ./tools/fetchfrontend)
 
 build: ## Build binary
 	@echo "Building..."
