@@ -16,12 +16,19 @@ import (
 	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/compat"
 	authcomp "github.com/gonzalop/hago/internal/components/auth"
+	"github.com/gonzalop/hago/internal/components/blueprint"
 	"github.com/gonzalop/hago/internal/components/brands"
 	configcomp "github.com/gonzalop/hago/internal/components/config"
 	"github.com/gonzalop/hago/internal/components/labs"
+	"github.com/gonzalop/hago/internal/components/logger"
 	"github.com/gonzalop/hago/internal/components/lovelace"
+	"github.com/gonzalop/hago/internal/components/network"
 	"github.com/gonzalop/hago/internal/components/persistentnotification"
+	"github.com/gonzalop/hago/internal/components/person"
 	"github.com/gonzalop/hago/internal/components/repairs"
+	"github.com/gonzalop/hago/internal/components/systemhealth"
+	"github.com/gonzalop/hago/internal/components/systemlog"
+	"github.com/gonzalop/hago/internal/components/zone"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/entity"
@@ -85,6 +92,8 @@ func Start(o Options) (*Instance, error) {
 		return nil, err
 	}
 	started := time.Now()
+	logStore := systemlog.NewStore()
+	o.Log = slog.New(systemlog.NewHandler(o.Log.Handler(), logStore))
 	h := core.New(core.Options{ConfigDir: o.ConfigDir, Log: o.Log})
 	reg := registry.New(h, registry.Options{HAVersion: compat.HAVersion})
 	if err := reg.Load(); err != nil {
@@ -144,6 +153,19 @@ func Start(o Options) (*Instance, error) {
 		}
 		httpws.Register(in.WS, store)
 		notifications.Setup(in.WS)
+		systemlog.Setup(h, logStore, in.WS)
+		systemhealth.Setup(h, cfg, in.WS)
+		network.Setup(srv, in.WS)
+		logger.Setup(cfg, in.WS)
+		blueprint.Setup(in.WS)
+		if _, err := zone.Setup(h, m, cfg, in.WS); err != nil {
+			in.Stop(context.Background())
+			return nil, err
+		}
+		if _, err := person.Setup(h, m, am, in.WS); err != nil {
+			in.Stop(context.Background())
+			return nil, err
+		}
 		repairs.Setup(reg.Issues, in.WS)
 		brands.Setup(h, in.WS)
 		if _, err := labs.Setup(h, cfg, in.WS); err != nil {
@@ -162,8 +184,9 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		for _, c := range []string{"http", "auth", "websocket_api", "persistent_notification", "repairs", "brands",
-			"labs", "config", "lovelace", "frontend"} {
+		for _, c := range []string{"http", "auth", "websocket_api", "persistent_notification", "system_log",
+			"system_health", "network", "logger", "blueprint", "zone", "person", "repairs", "brands", "labs", "config", "lovelace",
+			"frontend"} {
 			cfg.Components().Add(c)
 		}
 		if err := in.Frontend.Setup(frontend.Options{HTTP: srv, WS: in.WS, Auth: am, Config: cfg, Log: o.Log,

@@ -147,6 +147,11 @@ func TestGoldenWSTranscript(t *testing.T) {
 		t.Fatal(err)
 	}
 	n := &normalizer{version: strings.NewReplacer(`"`+compat.HAVersion+`"`, `"`+strings.TrimSpace(string(hv))+`"`), known: known, configDir: abs, ulids: map[string]int{}, hexes: map[string]int{}, env: map[string]string{}}
+	// As the recorder does in HA: the states of the default integrations
+	// are removed before the scenarios.
+	for _, st := range dir.in.Hass.States.All() {
+		dir.in.Hass.States.Remove(st.EntityID, nil)
+	}
 	for _, v := range []string{"token", "token2", "token3"} {
 		n.set(v, wsLogin(t, base, golden.ClientID, "owner", "hago-golden-password"))
 	}
@@ -353,7 +358,7 @@ func replayScenario(t *testing.T, d *wsDir, base, clientID string, n *normalizer
 		check("auth", frames, sc.Auth.Recv, true, sc.Auth.Closed)
 		return ok
 	}
-	token := map[string]string{"main1": "token", "main2": "token", "frontend": "token", "registries": "token", "boot": "token", "nonadmin": "kidtoken", "revoke": "token2", "revoke_all": "token3"}[sc.Name]
+	token := map[string]string{"main1": "token", "main2": "token", "frontend": "token", "registries": "token", "boot": "token", "people": "token", "nonadmin": "kidtoken", "revoke": "token2", "revoke_all": "token3"}[sc.Name]
 	_ = ws.Write(ctx, websocket.MessageText, []byte(`{"type":"auth","access_token":"`+n.env[token]+`"}`))
 	authOK, _, _ := recvFrame(ws, 5*time.Second)
 	check("auth", []string{n.norm(authOK)}, sc.Auth.Recv, false, false)

@@ -371,6 +371,40 @@ def boot() -> list[dict[str, Any]]:
     ]
 
 
+def people() -> list[dict[str, Any]]:
+    ents = nid()
+    return [
+        {"send": json.dumps({"id": ents, "type": "subscribe_entities", "include": {"domains": ["zone", "person"]}})},
+        cmd("zone/list"),
+        cmd("zone/create", name="Work", latitude=52.1, longitude="4.3", radius=200, icon="mdi:briefcase"),
+        cmd("zone/create", name="Bad", latitude=100, longitude=4),
+        cmd("zone/create", name="Bad", latitude=1, longitude=4, icon="bad"),
+        cmd("zone/create", name="Work", latitude=1, longitude=2, passive=True),
+        cmd("zone/update", zone_id="work", radius="300", name="Office"),
+        cmd("zone/update", zone_id="nope", radius=1),
+        cmd("zone/list"),
+        cmd("person/list"),
+        cmd("person/create", name=""),
+        cmd("person/create", name="Ann", user_id="nope"),
+        cmd("person/create", name="Ann", device_trackers="light.x"),
+        cmd("person/create", name="Ann", user_id="{owner_id}", device_trackers="device_tracker.phone"),
+        cmd("person/create", name="Bob", user_id="{owner_id}"),
+        cmd("person/create", name="Ann", picture=None),
+        {"set_state": ["device_tracker.phone", "home", {"source_type": "gps", "latitude": 52.1, "longitude": 4.3,
+                                                         "gps_accuracy": 10, "in_zones": ["zone.work"]}]},
+        cmd("person/update", person_id="ann", name="Annie", device_trackers=["device_tracker.phone"]),
+        cmd("person/list"),
+        cmd("person/update_own_profile", name="Golden Owner"),
+        cmd("person/update_own_profile", picture="/x.png"),
+        cmd("person/delete", person_id="ann"),
+        cmd("person/delete", person_id="ann_2"),
+        cmd("zone/delete", zone_id="work"),
+        cmd("zone/delete", zone_id="work_2"),
+        cmd("blueprint/list", domain="hago"),
+        cmd("blueprint/list"),
+    ]
+
+
 def revoke() -> list[dict[str, Any]]:
     return [
         dict(cmd("auth/refresh_tokens"), capture={"current_token_id": "cur"}),
@@ -405,6 +439,7 @@ def scenarios() -> list[dict[str, Any]]:
         {"name": "frontend", "auth": "token", "steps": frontend_steps()},
         {"name": "registries", "auth": "token", "steps": registries()},
         {"name": "boot", "auth": "token", "steps": boot()},
+        {"name": "people", "auth": "token", "steps": people()},
         {"name": "revoke", "auth": "token2", "steps": revoke()},
         {"name": "revoke_all", "auth": "token3", "steps": revoke_all()},
     ]

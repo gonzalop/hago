@@ -2347,22 +2347,276 @@
    }
   },
   {
-   "name": "revoke",
+   "name": "people",
    "steps": [
     {
-     "send": "{\"id\": 25600, \"type\": \"auth/refresh_tokens\"}",
-     "capture": {
-      "current_token_id": "cur"
-     },
+     "send": "{\"id\": 25600, \"type\": \"subscribe_entities\", \"include\": {\"domains\": [\"zone\", \"person\"]}}",
      "barrier": 25601,
      "recv": [
-      "{\"id\":25600,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+      "{\"id\":25600,\"type\":\"result\",\"success\":true,\"result\":null}",
+      "{\"id\":25600,\"type\":\"event\",\"event\":{\"a\":{}}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\":25700,\"type\":\"auth/delete_refresh_token\",\"refresh_token_id\":\"{cur}\"}",
+     "send": "{\"id\": 25700, \"type\": \"zone/list\"}",
      "barrier": 25701,
+     "recv": [
+      "{\"id\":25700,\"type\":\"result\",\"success\":true,\"result\":[]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 25800, \"type\": \"zone/create\", \"name\": \"Work\", \"latitude\": 52.1, \"longitude\": \"4.3\", \"radius\": 200, \"icon\": \"mdi:briefcase\"}",
+     "barrier": 25801,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"a\":{\"zone.work\":{\"s\":\"0\",\"a\":{\"latitude\":52.1,\"longitude\":4.3,\"radius\":200.0,\"passive\":false,\"persons\":[],\"device_trackers\":[],\"editable\":true,\"icon\":\"mdi:briefcase\",\"friendly_name\":\"Work\"},\"c\":\"{ulid19}\",\"lc\":{ts}}}},\"id\":25600}",
+      "{\"id\":25800,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"work\",\"name\":\"Work\",\"latitude\":52.1,\"longitude\":4.3,\"radius\":200.0,\"icon\":\"mdi:briefcase\",\"passive\":false}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 25900, \"type\": \"zone/create\", \"name\": \"Bad\", \"latitude\": 100, \"longitude\": 4}",
+     "barrier": 25901,
+     "recv": [
+      "{\"id\":25900,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid latitude at 'latitude'. Got 100\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 26000, \"type\": \"zone/create\", \"name\": \"Bad\", \"latitude\": 1, \"longitude\": 4, \"icon\": \"bad\"}",
+     "barrier": 26001,
+     "recv": [
+      "{\"id\":26000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"Icons should be specified in the form \\\"prefix:name\\\" at 'icon'. Got 'bad'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 26100, \"type\": \"zone/create\", \"name\": \"Work\", \"latitude\": 1, \"longitude\": 2, \"passive\": true}",
+     "barrier": 26101,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"a\":{\"zone.work_2\":{\"s\":\"0\",\"a\":{\"latitude\":1.0,\"longitude\":2.0,\"radius\":100.0,\"passive\":true,\"persons\":[],\"device_trackers\":[],\"editable\":true,\"friendly_name\":\"Work\"},\"c\":\"{ulid20}\",\"lc\":{ts}}}},\"id\":25600}",
+      "{\"id\":26100,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"work_2\",\"name\":\"Work\",\"latitude\":1.0,\"longitude\":2.0,\"passive\":true,\"radius\":100.0}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 26200, \"type\": \"zone/update\", \"zone_id\": \"work\", \"radius\": \"300\", \"name\": \"Office\"}",
+     "barrier": 26201,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"zone.work\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid21}\",\"a\":{\"radius\":300.0,\"friendly_name\":\"Office\"}}}}},\"id\":25600}",
+      "{\"id\":26200,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"work\",\"name\":\"Office\",\"latitude\":52.1,\"longitude\":4.3,\"radius\":300.0,\"icon\":\"mdi:briefcase\",\"passive\":false}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 26300, \"type\": \"zone/update\", \"zone_id\": \"nope\", \"radius\": 1}",
+     "barrier": 26301,
+     "recv": [
+      "{\"id\":26300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"not_found\",\"message\":\"Unable to find zone_id nope\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 26400, \"type\": \"zone/list\"}",
+     "barrier": 26401,
+     "recv": [
+      "{\"id\":26400,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"work\",\"name\":\"Office\",\"latitude\":52.1,\"longitude\":4.3,\"radius\":300.0,\"icon\":\"mdi:briefcase\",\"passive\":false},{\"id\":\"work_2\",\"name\":\"Work\",\"latitude\":1.0,\"longitude\":2.0,\"passive\":true,\"radius\":100.0}]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 26500, \"type\": \"person/list\"}",
+     "barrier": 26501,
+     "recv": [
+      "{\"id\":26500,\"type\":\"result\",\"success\":true,\"result\":{\"storage\":[],\"config\":[]}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 26600, \"type\": \"person/create\", \"name\": \"\"}",
+     "barrier": 26601,
+     "recv": [
+      "{\"id\":26600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"value must not be empty at 'name'. Got ''\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 26700, \"type\": \"person/create\", \"name\": \"Ann\", \"user_id\": \"nope\"}",
+     "barrier": 26701,
+     "recv": [
+      "{\"id\":26700,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"User does not exist\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 26800, \"type\": \"person/create\", \"name\": \"Ann\", \"device_trackers\": \"light.x\"}",
+     "barrier": 26801,
+     "recv": [
+      "{\"id\":26800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"Entity ID 'light.x' does not belong to domain 'device_tracker' at 'device_trackers'. Got 'light.x'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 26900, \"type\": \"person/create\", \"name\": \"Ann\", \"user_id\": \"{owner_id}\", \"device_trackers\": \"device_tracker.phone\"}",
+     "barrier": 26901,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"a\":{\"person.ann\":{\"s\":\"unknown\",\"a\":{\"editable\":true,\"id\":\"ann\",\"device_trackers\":[\"device_tracker.phone\"],\"in_zones\":[],\"user_id\":\"{owner_id}\",\"friendly_name\":\"Ann\"},\"c\":\"{ulid22}\",\"lc\":{ts}}}},\"id\":25600}",
+      "{\"id\":26900,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"ann\",\"name\":\"Ann\",\"user_id\":\"{owner_id}\",\"device_trackers\":[\"device_tracker.phone\"]}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 27000, \"type\": \"person/create\", \"name\": \"Bob\", \"user_id\": \"{owner_id}\"}",
+     "barrier": 27001,
+     "recv": [
+      "{\"id\":27000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"User already taken\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 27100, \"type\": \"person/create\", \"name\": \"Ann\", \"picture\": null}",
+     "barrier": 27101,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"a\":{\"person.ann_2\":{\"s\":\"unknown\",\"a\":{\"editable\":true,\"id\":\"ann_2\",\"device_trackers\":[],\"in_zones\":[],\"friendly_name\":\"Ann\"},\"c\":\"{ulid23}\",\"lc\":{ts}}}},\"id\":25600}",
+      "{\"id\":27100,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"ann_2\",\"name\":\"Ann\",\"picture\":null,\"device_trackers\":[]}}"
+     ],
+     "closed": false
+    },
+    {
+     "set_state": [
+      "device_tracker.phone",
+      "home",
+      {
+       "source_type": "gps",
+       "latitude": 52.1,
+       "longitude": 4.3,
+       "gps_accuracy": 10,
+       "in_zones": [
+        "zone.work"
+       ]
+      }
+     ],
+     "barrier": 27102,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"zone.work\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid24}\",\"a\":{\"device_trackers\":[\"device_tracker.phone\"]}}}}},\"id\":25600}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"person.ann\":{\"+\":{\"s\":\"home\",\"lc\":{ts},\"c\":\"{ulid25}\",\"a\":{\"in_zones\":[\"zone.work\"],\"latitude\":52.1,\"longitude\":4.3,\"gps_accuracy\":10,\"source\":\"device_tracker.phone\"}}}}},\"id\":25600}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"zone.work\":{\"+\":{\"s\":\"1\",\"lc\":{ts},\"c\":\"{ulid26}\",\"a\":{\"persons\":[\"person.ann\"]}}}}},\"id\":25600}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 27200, \"type\": \"person/update\", \"person_id\": \"ann\", \"name\": \"Annie\", \"device_trackers\": [\"device_tracker.phone\"]}",
+     "barrier": 27201,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"person.ann\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid27}\",\"a\":{\"friendly_name\":\"Annie\"}}}}},\"id\":25600}",
+      "{\"id\":27200,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"ann\",\"name\":\"Annie\",\"user_id\":\"{owner_id}\",\"device_trackers\":[\"device_tracker.phone\"]}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 27300, \"type\": \"person/list\"}",
+     "barrier": 27301,
+     "recv": [
+      "{\"id\":27300,\"type\":\"result\",\"success\":true,\"result\":{\"storage\":[{\"id\":\"ann\",\"name\":\"Annie\",\"user_id\":\"{owner_id}\",\"device_trackers\":[\"device_tracker.phone\"]},{\"id\":\"ann_2\",\"name\":\"Ann\",\"picture\":null,\"device_trackers\":[]}],\"config\":[]}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 27400, \"type\": \"person/update_own_profile\", \"name\": \"Golden Owner\"}",
+     "barrier": 27401,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"person.ann\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid28}\",\"a\":{\"friendly_name\":\"Golden Owner\"}}}}},\"id\":25600}",
+      "{\"id\":27400,\"type\":\"result\",\"success\":true,\"result\":{\"user_name\":\"Golden Owner\",\"person\":{\"id\":\"ann\",\"name\":\"Golden Owner\",\"user_id\":\"{owner_id}\",\"device_trackers\":[\"device_tracker.phone\"]}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 27500, \"type\": \"person/update_own_profile\", \"picture\": \"/x.png\"}",
+     "barrier": 27501,
+     "recv": [
+      "{\"id\":27500,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"home_assistant_error\",\"message\":\"invalid_picture\",\"translation_key\":\"invalid_picture\",\"translation_placeholders\":null,\"translation_domain\":\"person\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 27600, \"type\": \"person/delete\", \"person_id\": \"ann\"}",
+     "barrier": 27601,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"r\":[\"person.ann\"]},\"id\":25600}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"zone.work\":{\"+\":{\"s\":\"0\",\"lc\":{ts},\"c\":\"{ulid29}\",\"a\":{\"persons\":[]}}}}},\"id\":25600}",
+      "{\"id\":27600,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 27700, \"type\": \"person/delete\", \"person_id\": \"ann_2\"}",
+     "barrier": 27701,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"r\":[\"person.ann_2\"]},\"id\":25600}",
+      "{\"id\":27700,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 27800, \"type\": \"zone/delete\", \"zone_id\": \"work\"}",
+     "barrier": 27801,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"r\":[\"zone.work\"]},\"id\":25600}",
+      "{\"id\":27800,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 27900, \"type\": \"zone/delete\", \"zone_id\": \"work_2\"}",
+     "barrier": 27901,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"r\":[\"zone.work_2\"]},\"id\":25600}",
+      "{\"id\":27900,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 28000, \"type\": \"blueprint/list\", \"domain\": \"hago\"}",
+     "barrier": 28001,
+     "recv": [
+      "{\"id\":28000,\"type\":\"result\",\"success\":true,\"result\":{}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 28100, \"type\": \"blueprint/list\"}",
+     "barrier": 28101,
+     "recv": [
+      "{\"id\":28100,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"required key not provided at 'domain'. Got None\"}}"
+     ],
+     "closed": false
+    }
+   ],
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "auth": {
+    "recv": [
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+    ]
+   }
+  },
+  {
+   "name": "revoke",
+   "steps": [
+    {
+     "send": "{\"id\": 28200, \"type\": \"auth/refresh_tokens\"}",
+     "capture": {
+      "current_token_id": "cur"
+     },
+     "barrier": 28201,
+     "recv": [
+      "{\"id\":28200,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\":28300,\"type\":\"auth/delete_refresh_token\",\"refresh_token_id\":\"{cur}\"}",
+     "barrier": 28301,
      "recv": [],
      "closed": true
     }
@@ -2378,10 +2632,10 @@
    "name": "revoke_all",
    "steps": [
     {
-     "send": "{\"id\": 25800, \"type\": \"auth/delete_all_refresh_tokens\"}",
-     "barrier": 25801,
+     "send": "{\"id\": 28400, \"type\": \"auth/delete_all_refresh_tokens\"}",
+     "barrier": 28401,
      "recv": [
-      "{\"id\":25800,\"type\":\"result\",\"success\":true,\"result\":{}}"
+      "{\"id\":28400,\"type\":\"result\",\"success\":true,\"result\":{}}"
      ],
      "closed": true
     }

@@ -166,3 +166,40 @@ func (s *Server) CurrentRequestURL(r *http.Request) (string, error) {
 	}
 	return "", ErrNoURLAvailable
 }
+
+func isIP(host string) bool {
+	_, err := netip.ParseAddr(strings.Trim(host, "[]"))
+	return err == nil
+}
+
+// InternalURL is get_url(allow_external=False, allow_cloud=False): the
+// configured internal URL, else the detected local IP (plain HTTP only).
+func (s *Server) InternalURL() (string, error) {
+	allowIP := !s.UseSSL()
+	if s.coreConf != nil {
+		if in := s.coreConf.InternalURL(); in != nil {
+			if u, err := url.Parse(*in); err == nil && (allowIP || !isIP(u.Hostname())) {
+				return NormalizeURL(*in), nil
+			}
+		}
+	}
+	if allowIP {
+		if ip := localIP(); ip.IsValid() && !ip.IsLoopback() {
+			return buildURL("http", ip.String(), s.conf.ServerPort), nil
+		}
+	}
+	return "", ErrNoURLAvailable
+}
+
+// ExternalURL is get_url(allow_internal=False, prefer_external=True)
+// without a cloud URL: the configured external URL.
+func (s *Server) ExternalURL() (string, error) {
+	if s.coreConf != nil {
+		if ex := s.coreConf.ExternalURL(); ex != nil {
+			if u, err := url.Parse(*ex); err == nil && (!s.UseSSL() || !isIP(u.Hostname())) {
+				return NormalizeURL(*ex), nil
+			}
+		}
+	}
+	return "", ErrNoURLAvailable
+}
