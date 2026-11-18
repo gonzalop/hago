@@ -45,18 +45,6 @@ func listValidator(v any) (any, error) {
 	return v, nil
 }
 
-// icon is cv.icon.
-func icon(v any) (any, error) {
-	s, err := schema.String(v)
-	if err != nil {
-		return nil, err
-	}
-	if !strings.Contains(s.(string), ":") {
-		return nil, schema.Errorf(`Icons should be specified in the form "prefix:name"`)
-	}
-	return s, nil
-}
-
 var colorHex = regexp.MustCompile(`(?i)^#[0-9A-F]{6}$`)
 
 // labelThemeColors is SUPPORTED_LABEL_THEME_COLORS.
@@ -340,7 +328,7 @@ func (c *Component) registerRegistries(ws *wsapi.API) {
 			return nil
 		}},
 		{Type: "config/label_registry/create", Admin: true, Fields: []schema.Field{
-			F(Req("name"), str), F(Opt("color"), labelColor), F(Opt("description"), strOrNone), F(Opt("icon"), orNone(icon)),
+			F(Req("name"), str), F(Opt("color"), labelColor), F(Opt("description"), strOrNone), F(Opt("icon"), orNone(schema.Icon)),
 		}, Handler: func(conn *wsapi.Conn, m *wsapi.Msg) error {
 			e, err := c.reg.Labels.Create(m.Str("name"), registry.LabelCreate{
 				Color: ptr(m, "color"), Description: ptr(m, "description"), Icon: ptr(m, "icon")})
@@ -363,7 +351,7 @@ func (c *Component) registerRegistries(ws *wsapi.API) {
 			}},
 		{Type: "config/label_registry/update", Admin: true, Fields: []schema.Field{
 			F(Req("label_id"), str), F(Opt("color"), labelColor), F(Opt("description"), strOrNone),
-			F(Opt("icon"), orNone(icon)), F(Opt("name"), str),
+			F(Opt("icon"), orNone(schema.Icon)), F(Opt("name"), str),
 		}, Handler: func(conn *wsapi.Conn, m *wsapi.Msg) error {
 			u := registry.LabelUpdate{Color: optStr(m, "color"), Description: optStr(m, "description"), Icon: optStr(m, "icon")}
 			if m.Has("name") {
@@ -383,7 +371,7 @@ func (c *Component) registerRegistries(ws *wsapi.API) {
 				return nil
 			}},
 		{Type: "config/category_registry/create", Admin: true, Fields: []schema.Field{
-			F(Req("scope"), str), F(Req("name"), str), F(Opt("icon"), orNone(icon)),
+			F(Req("scope"), str), F(Req("name"), str), F(Opt("icon"), orNone(schema.Icon)),
 		}, Handler: func(conn *wsapi.Conn, m *wsapi.Msg) error {
 			e, err := c.reg.Categories.Create(m.Str("scope"), m.Str("name"), ptr(m, "icon"))
 			if err != nil {
@@ -405,7 +393,7 @@ func (c *Component) registerRegistries(ws *wsapi.API) {
 			return nil
 		}},
 		{Type: "config/category_registry/update", Admin: true, Fields: []schema.Field{
-			F(Req("scope"), str), F(Req("category_id"), str), F(Opt("name"), str), F(Opt("icon"), orNone(icon)),
+			F(Req("scope"), str), F(Req("category_id"), str), F(Opt("name"), str), F(Opt("icon"), orNone(schema.Icon)),
 		}, Handler: func(conn *wsapi.Conn, m *wsapi.Msg) error {
 			u := registry.CategoryUpdate{Icon: optStr(m, "icon")}
 			if m.Has("name") {

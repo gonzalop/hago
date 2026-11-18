@@ -39,7 +39,8 @@ USER = {"name": "Golden Owner", "username": "owner", "password": PASSWORD, "lang
 
 # hago's components (internal/bootstrap).
 COMPONENTS = [
-    "analytics", "api", "auth", "blueprint", "brands", "config", "frontend", "http", "labs", "logger",
+    "analytics", "api", "auth", "blueprint", "brands", "config", "frontend", "http", "input_boolean", "input_button",
+    "input_number", "labs", "logger",
     "lovelace", "map_tiles", "network", "onboarding", "person", "persistent_notification", "repairs",
     "system_health", "system_log", "webhook", "websocket_api", "zone",
 ]
@@ -66,6 +67,7 @@ PAGES = [
     "/config/devices/dashboard",
     "/config/entities",
     "/config/person",
+    "/config/helpers",
     "/config/users",
     "/config/zone",
     "/config/general",

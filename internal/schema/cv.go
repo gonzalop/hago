@@ -24,6 +24,18 @@ func String(v any) (any, error) {
 	return pyval.Str(v), nil
 }
 
+// Icon is cv.icon.
+func Icon(v any) (any, error) {
+	s, err := String(v)
+	if err != nil {
+		return nil, err
+	}
+	if !strings.Contains(s.(string), ":") {
+		return nil, Errorf(`Icons should be specified in the form "prefix:name"`)
+	}
+	return s, nil
+}
+
 // Boolean is cv.boolean.
 func Boolean(v any) (any, error) {
 	switch x := v.(type) {

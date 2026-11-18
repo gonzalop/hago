@@ -39,6 +39,7 @@ var (
 // closes the gap. The test fails when one of them starts to match.
 var browserGaps = map[string]string{
 	"config_entries/get": "config entries (stage 4): HA's analytics has a system entry",
+	"diagnostics/list":   "diagnostics is missing (browserMissing); the helpers page asks for it",
 }
 
 // browserMissing are integrations HA loads as frontend or person

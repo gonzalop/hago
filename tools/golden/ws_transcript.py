@@ -37,6 +37,9 @@ config:
 frontend:
 lovelace:
 websocket_api:
+input_boolean:
+input_button:
+input_number:
 """
 
 STORAGE_KEYS = ["auth", "auth_provider.homeassistant", "core.config", "http.auth", "onboarding"]
@@ -405,6 +408,55 @@ def people() -> list[dict[str, Any]]:
     ]
 
 
+def helpers() -> list[dict[str, Any]]:
+    ents = nid()
+
+    def svc(domain: str, service: str, entity_id: str, **data: Any) -> dict[str, Any]:
+        return cmd("call_service", domain=domain, service=service, target={"entity_id": entity_id}, service_data=data)
+
+    return [
+        {"send": json.dumps({"id": ents, "type": "subscribe_entities",
+                             "include": {"domains": ["input_boolean", "input_button", "input_number"]}})},
+        cmd("input_boolean/create", name="Guest", icon="mdi:account"),
+        cmd("input_boolean/create", name=""),
+        cmd("input_boolean/create", name="Guest", initial=True),
+        cmd("input_boolean/create", name="Bad", icon="bad"),
+        cmd("input_boolean/list"),
+        svc("input_boolean", "turn_on", "input_boolean.guest"),
+        svc("input_boolean", "toggle", "input_boolean.guest_2"),
+        svc("input_boolean", "toggle", "input_boolean.guest_2"),
+        cmd("input_boolean/update", input_boolean_id="guest", name="Visitor"),
+        cmd("input_boolean/update", input_boolean_id="guest", name="Visitor", nope=1),
+        cmd("input_button/create", name="Doorbell"),
+        svc("input_button", "press", "input_button.doorbell"),
+        cmd("input_button/update", input_button_id="doorbell", name="Bell", icon="mdi:bell"),
+        cmd("input_number/create", name="Volume", min=0, max=10, step=0.5, unit_of_measurement="%"),
+        cmd("input_number/create", name="Bad", min=5, max=1),
+        cmd("input_number/create", name="Bad", min=0, max=1, initial=5),
+        cmd("input_number/create", name="Bad", min=0, max=1, mode="x"),
+        cmd("input_number/create", name="Bad", min=0, max=1, step=0),
+        cmd("input_number/create", name="Bad", min=0, max=30, device_class="temperature", unit_of_measurement="m"),
+        cmd("input_number/create", name="Bad", min=0, max=30, device_class="temperature"),
+        cmd("input_number/create", name="Temp", min="0", max=30, device_class="temperature",
+            unit_of_measurement="°C", mode="box", initial=20),
+        svc("input_number", "set_value", "input_number.volume", value=4),
+        svc("input_number", "set_value", "input_number.volume", value=40),
+        svc("input_number", "set_value", "input_number.volume", value="x"),
+        svc("input_number", "increment", "input_number.volume"),
+        svc("input_number", "decrement", "input_number.temp"),
+        svc("input_number", "increment", "input_number.temp"),
+        cmd("input_number/update", input_number_id="volume", name="Volume", min=5, max=8),
+        cmd("input_number/update", input_number_id="volume", name="Volume", min=8, max=5),
+        cmd("input_number/list"),
+        cmd("call_service", domain="input_boolean", service="reload"),
+        cmd("call_service", domain="input_number", service="reload", service_data={"x": 1}),
+        cmd("input_boolean/delete", input_boolean_id="guest"),
+        cmd("input_button/delete", input_button_id="doorbell"),
+        cmd("input_number/delete", input_number_id="volume"),
+        cmd("input_number/delete", input_number_id="volume"),
+    ]
+
+
 def core_config() -> list[dict[str, Any]]:
     upd = "config/core/update"
     return [
@@ -499,6 +551,7 @@ def scenarios() -> list[dict[str, Any]]:
         {"name": "registries", "auth": "token", "steps": registries()},
         {"name": "boot", "auth": "token", "steps": boot()},
         {"name": "people", "auth": "token", "steps": people()},
+        {"name": "helpers", "auth": "token", "steps": helpers()},
         {"name": "core_config", "auth": "token", "steps": core_config()},
         {"name": "revoke", "auth": "token2", "steps": revoke()},
         {"name": "revoke_all", "auth": "token3", "steps": revoke_all()},

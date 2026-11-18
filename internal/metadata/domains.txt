@@ -36,3 +36,8 @@ select
 sensor
 switch
 text
+
+# Stage 3 helpers
+input_boolean
+input_button
+input_number

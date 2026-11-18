@@ -2,7 +2,6 @@ package frontend
 
 import (
 	"sort"
-	"strings"
 	"sync"
 	"time"
 
@@ -30,7 +29,7 @@ func (f *Frontend) registerWS(ws *wsapi.API) {
 		{Type: "frontend/update_panel", Admin: true, Async: true, Fields: []schema.Field{
 			schema.F(schema.Required("url_path"), str),
 			schema.F(schema.Optional("title"), orNone(schema.String)),
-			schema.F(schema.Optional("icon"), orNone(icon)),
+			schema.F(schema.Optional("icon"), orNone(schema.Icon)),
 			schema.F(schema.Optional("require_admin"), orNone(schema.Boolean)),
 			schema.F(schema.Optional("show_in_sidebar"), orNone(schema.Boolean)),
 		}, Handler: f.wsUpdatePanel},
@@ -87,18 +86,6 @@ func (f *Frontend) registerWS(ws *wsapi.API) {
 	} {
 		ws.Register(c)
 	}
-}
-
-// icon is cv.icon.
-func icon(v any) (any, error) {
-	s, err := schema.String(v)
-	if err != nil {
-		return nil, err
-	}
-	if !strings.Contains(s.(string), ":") {
-		return nil, schema.Errorf(`Icons should be specified in the form "prefix:name"`)
-	}
-	return s, nil
 }
 
 func (f *Frontend) wsGetPanels(c *wsapi.Conn, m *wsapi.Msg) error {

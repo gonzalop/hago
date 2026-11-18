@@ -56,6 +56,39 @@ type Hooks struct {
 	LoadData func(*storage.Store) (any, error)
 }
 
+// SchemaHooks are the hooks the helpers' storage collections share: create
+// and update data pass v, an update replaces all but the item's id, and the
+// suggested id is the name.
+func SchemaHooks(v schema.Validator) Hooks {
+	validate := func(d *pyval.Dict) (*pyval.Dict, error) {
+		out, err := v(d)
+		if err != nil {
+			return nil, err
+		}
+		return out.(*pyval.Dict), nil
+	}
+	return Hooks{
+		Create: validate,
+		SuggestedID: func(d *pyval.Dict) string {
+			name, _ := d.GetStr("name")
+			return pyval.Str(name)
+		},
+		Update: func(item, d *pyval.Dict) (*pyval.Dict, error) {
+			upd, err := validate(d)
+			if err != nil {
+				return nil, err
+			}
+			id, _ := item.GetStr("id")
+			out := pyval.DictOf("id", id)
+			for i := range upd.Len() {
+				k, x := upd.At(i)
+				_ = out.Set(k, x)
+			}
+			return out, nil
+		},
+	}
+}
+
 // IDManager tracks ids across collections that share an id space.
 type IDManager struct {
 	mu    sync.Mutex

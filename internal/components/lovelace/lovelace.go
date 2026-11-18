@@ -288,7 +288,7 @@ var (
 	// dashboardCreateFields is STORAGE_DASHBOARD_CREATE_FIELDS.
 	dashboardCreateFields = []schema.Field{
 		schema.F(schema.Default("require_admin", false), boolean),
-		schema.F(schema.Optional("icon"), icon),
+		schema.F(schema.Optional("icon"), schema.Icon),
 		schema.F(schema.Required("title"), str),
 		schema.F(schema.Default("show_in_sidebar", true), boolean),
 		schema.F(schema.Required("url_path"), str),
@@ -298,25 +298,13 @@ var (
 	// dashboardUpdateFields is STORAGE_DASHBOARD_UPDATE_FIELDS.
 	dashboardUpdateFields = []schema.Field{
 		schema.F(schema.Optional("require_admin"), boolean),
-		schema.F(schema.Optional("icon"), schema.Any(icon, schema.Literal(nil))),
+		schema.F(schema.Optional("icon"), schema.Any(schema.Icon, schema.Literal(nil))),
 		schema.F(schema.Optional("title"), str),
 		schema.F(schema.Optional("show_in_sidebar"), boolean),
 	}
 	dashboardCreateSchema = schema.NewDict(schema.PreventExtra, dashboardCreateFields...)
 	dashboardUpdateSchema = schema.NewDict(schema.PreventExtra, dashboardUpdateFields...)
 )
-
-// icon is cv.icon.
-func icon(v any) (any, error) {
-	s, err := schema.String(v)
-	if err != nil {
-		return nil, err
-	}
-	if !strings.Contains(s.(string), ":") {
-		return nil, schema.Errorf(`Icons should be specified in the form "prefix:name"`)
-	}
-	return s, nil
-}
 
 // createDashboard is DashboardsCollection._process_create_data.
 func (l *Lovelace) createDashboard(data *pyval.Dict) (*pyval.Dict, error) {

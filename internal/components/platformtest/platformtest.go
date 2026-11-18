@@ -283,8 +283,13 @@ type Env struct {
 // NewEnv returns a started instance with an entity manager.
 func NewEnv(t *testing.T) *Env {
 	t.Helper()
+	return newEnvIn(t, t.TempDir())
+}
+
+func newEnvIn(t *testing.T, dir string) *Env {
+	t.Helper()
 	clk := core.NewManualClock(time.Date(2026, 6, 15, 12, 0, 0, 0, time.UTC))
-	h := core.New(core.Options{ConfigDir: t.TempDir(), Clock: clk, Timers: clk})
+	h := core.New(core.Options{ConfigDir: dir, Clock: clk, Timers: clk})
 	noTimers := func(time.Duration, func()) func() bool { return func() bool { return true } }
 	reg := registry.New(h, registry.Options{HAVersion: "2026.12.0.dev0", Store: storage.Options{AfterFunc: noTimers}})
 	if err := reg.Load(); err != nil {

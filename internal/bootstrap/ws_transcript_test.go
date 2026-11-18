@@ -362,7 +362,10 @@ func replayScenario(t *testing.T, d *wsDir, base, clientID string, n *normalizer
 		check("auth", frames, sc.Auth.Recv, true, sc.Auth.Closed)
 		return ok
 	}
-	token := map[string]string{"main1": "token", "main2": "token", "frontend": "token", "registries": "token", "boot": "token", "people": "token", "core_config": "token", "exposed": "token", "nonadmin": "kidtoken", "revoke": "token2", "revoke_all": "token3"}[sc.Name]
+	token, ok := map[string]string{"nonadmin": "kidtoken", "revoke": "token2", "revoke_all": "token3"}[sc.Name]
+	if !ok {
+		token = "token"
+	}
 	_ = ws.Write(ctx, websocket.MessageText, []byte(`{"type":"auth","access_token":"`+n.env[token]+`"}`))
 	authOK, _, _ := recvFrame(ws, 5*time.Second)
 	check("auth", []string{n.norm(authOK)}, sc.Auth.Recv, false, false)

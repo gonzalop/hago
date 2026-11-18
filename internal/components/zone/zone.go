@@ -31,18 +31,6 @@ const defaultRadius = 100.0
 // attrInZones is device_tracker's ATTR_IN_ZONES.
 const attrInZones = "in_zones"
 
-// icon is cv.icon.
-func icon(v any) (any, error) {
-	s, err := schema.String(v)
-	if err != nil {
-		return nil, err
-	}
-	if !strings.Contains(s.(string), ":") {
-		return nil, schema.Errorf(`Icons should be specified in the form "prefix:name"`)
-	}
-	return s, nil
-}
-
 var (
 	latitude, longitude = schema.Latitude, schema.Longitude
 
@@ -53,7 +41,7 @@ var (
 		schema.F(schema.Required("longitude"), longitude),
 		schema.F(schema.Default("radius", defaultRadius), schema.CoerceFloat),
 		schema.F(schema.Default("passive", false), schema.Boolean),
-		schema.F(schema.Optional("icon"), icon),
+		schema.F(schema.Optional("icon"), schema.Icon),
 	}
 	updateFields = []schema.Field{
 		schema.F(schema.Optional("name"), schema.String),
@@ -61,7 +49,7 @@ var (
 		schema.F(schema.Optional("longitude"), longitude),
 		schema.F(schema.Optional("radius"), schema.CoerceFloat),
 		schema.F(schema.Optional("passive"), schema.Boolean),
-		schema.F(schema.Optional("icon"), icon),
+		schema.F(schema.Optional("icon"), schema.Icon),
 	}
 	createSchema = schema.NewDict(schema.PreventExtra, createFields...)
 	updateSchema = schema.NewDict(schema.PreventExtra, updateFields...)
