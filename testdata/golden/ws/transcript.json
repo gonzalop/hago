@@ -2761,7 +2761,7 @@
    "name": "helpers",
    "steps": [
     {
-     "send": "{\"id\": 29600, \"type\": \"subscribe_entities\", \"include\": {\"domains\": [\"input_boolean\", \"input_button\", \"input_number\"]}}",
+     "send": "{\"id\": 29600, \"type\": \"subscribe_entities\", \"include\": {\"domains\": [\"input_boolean\", \"input_button\", \"input_number\", \"input_text\", \"input_select\", \"counter\"]}}",
      "barrier": 29601,
      "recv": [
       "{\"id\":29600,\"type\":\"result\",\"success\":true,\"result\":null}",
@@ -3042,38 +3042,522 @@
      "closed": false
     },
     {
-     "send": "{\"id\": 32900, \"type\": \"input_boolean/delete\", \"input_boolean_id\": \"guest\"}",
+     "send": "{\"id\": 32900, \"type\": \"input_text/create\", \"name\": \"Note\", \"min\": 2, \"max\": 10, \"pattern\": \"[a-z]+\", \"initial\": \"abc\"}",
      "barrier": 32901,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"r\":[\"input_boolean.guest\"]},\"id\":29600}",
-      "{\"id\":32900,\"type\":\"result\",\"success\":true,\"result\":null}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_text.note\":{\"s\":\"abc\",\"a\":{\"mode\":\"text\",\"min\":2,\"max\":10,\"pattern\":\"[a-z]+\",\"editable\":true,\"friendly_name\":\"Note\"},\"c\":\"{ulid47}\",\"lc\":{ts}}}},\"id\":29600}",
+      "{\"id\":32900,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"note\",\"name\":\"Note\",\"min\":2,\"max\":10,\"pattern\":\"[a-z]+\",\"initial\":\"abc\",\"mode\":\"text\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 33000, \"type\": \"input_button/delete\", \"input_button_id\": \"doorbell\"}",
+     "send": "{\"id\": 33000, \"type\": \"input_text/create\", \"name\": \"Bad\", \"min\": 5, \"max\": 2}",
      "barrier": 33001,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"r\":[\"input_button.doorbell\"]},\"id\":29600}",
-      "{\"id\":33000,\"type\":\"result\",\"success\":true,\"result\":null}"
+      "{\"id\":33000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"Max len (5) is not greater than min len (2). Got {'name': 'Bad', 'min': 5, 'max': 2, 'mode': 'text'}\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 33100, \"type\": \"input_number/delete\", \"input_number_id\": \"volume\"}",
+     "send": "{\"id\": 33100, \"type\": \"input_text/create\", \"name\": \"Bad\", \"max\": 3, \"initial\": \"toolong\"}",
      "barrier": 33101,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"r\":[\"input_number.volume\"]},\"id\":29600}",
-      "{\"id\":33100,\"type\":\"result\",\"success\":true,\"result\":null}"
+      "{\"id\":33100,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"Initial value toolong length not in range 0-3. Got {'name': 'Bad', 'max': 3, 'initial': 'toolong', 'min': 0, 'mode': 'text'}\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 33200, \"type\": \"input_number/delete\", \"input_number_id\": \"volume\"}",
+     "send": "{\"id\": 33200, \"type\": \"input_text/create\", \"name\": \"Bad\", \"max\": 300}",
      "barrier": 33201,
      "recv": [
-      "{\"id\":33200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"not_found\",\"message\":\"Unable to find input_number_id volume\"}}",
-      "{\"id\":33200,\"type\":\"result\",\"success\":true,\"result\":null}"
+      "{\"id\":33200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"value must be at most 255 at 'max'. Got 300\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 33300, \"type\": \"input_text/create\", \"name\": \"Bad\", \"mode\": \"x\"}",
+     "barrier": 33301,
+     "recv": [
+      "{\"id\":33300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"value must be one of ['password', 'text'] at 'mode'. Got 'x'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 33400, \"type\": \"input_text/create\", \"name\": \"Pin\", \"mode\": \"password\", \"unit_of_measurement\": \"u\", \"icon\": \"mdi:key\"}",
+     "barrier": 33401,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_text.pin\":{\"s\":\"unknown\",\"a\":{\"mode\":\"password\",\"min\":0,\"max\":100,\"pattern\":null,\"editable\":true,\"unit_of_measurement\":\"u\",\"icon\":\"mdi:key\",\"friendly_name\":\"Pin\"},\"c\":\"{ulid48}\",\"lc\":{ts}}}},\"id\":29600}",
+      "{\"id\":33400,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"pin\",\"name\":\"Pin\",\"mode\":\"password\",\"unit_of_measurement\":\"u\",\"icon\":\"mdi:key\",\"min\":0,\"max\":100}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 33500, \"type\": \"call_service\", \"domain\": \"input_text\", \"service\": \"set_value\", \"target\": {\"entity_id\": \"input_text.note\"}, \"service_data\": {\"value\": \"hello\"}}",
+     "barrier": 33501,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_text.note\":{\"+\":{\"s\":\"hello\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid49}\"}}}}},\"id\":29600}",
+      "{\"id\":33500,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid49}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 33600, \"type\": \"call_service\", \"domain\": \"input_text\", \"service\": \"set_value\", \"target\": {\"entity_id\": \"input_text.note\"}, \"service_data\": {\"value\": \"x\"}}",
+     "barrier": 33601,
+     "recv": [
+      "{\"id\":33600,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid50}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 33700, \"type\": \"call_service\", \"domain\": \"input_text\", \"service\": \"set_value\", \"target\": {\"entity_id\": \"input_text.note\"}, \"service_data\": {\"value\": \"ABC\"}}",
+     "barrier": 33701,
+     "recv": [
+      "{\"id\":33700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid51}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 33800, \"type\": \"call_service\", \"domain\": \"input_text\", \"service\": \"set_value\", \"target\": {\"entity_id\": \"input_text.note\"}, \"service_data\": {\"value\": 5}}",
+     "barrier": 33801,
+     "recv": [
+      "{\"id\":33800,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid52}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 33900, \"type\": \"input_text/update\", \"input_text_id\": \"note\", \"name\": \"Note\", \"max\": 3, \"initial\": \"abc\"}",
+     "barrier": 33901,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_text.note\":{\"+\":{\"s\":\"abc\",\"lc\":{ts},\"c\":\"{ulid52}\",\"a\":{\"min\":0,\"max\":3,\"pattern\":null}}}}},\"id\":29600}",
+      "{\"id\":33900,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"note\",\"name\":\"Note\",\"max\":3,\"initial\":\"abc\",\"min\":0,\"mode\":\"text\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 34000, \"type\": \"input_text/update\", \"input_text_id\": \"note\", \"name\": \"Note\", \"min\": 4, \"max\": 3}",
+     "barrier": 34001,
+     "recv": [
+      "{\"id\":34000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"Max len (4) is not greater than min len (3). Got {'name': 'Note', 'min': 4, 'max': 3, 'mode': 'text'}\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 34100, \"type\": \"input_text/list\"}",
+     "barrier": 34101,
+     "recv": [
+      "{\"id\":34100,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"note\",\"name\":\"Note\",\"max\":3,\"initial\":\"abc\",\"min\":0,\"mode\":\"text\"},{\"id\":\"pin\",\"name\":\"Pin\",\"mode\":\"password\",\"unit_of_measurement\":\"u\",\"icon\":\"mdi:key\",\"min\":0,\"max\":100}]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 34200, \"type\": \"input_select/create\", \"name\": \"Mode\", \"options\": [\"a\", \"b\", \"c\"]}",
+     "barrier": 34201,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_select.mode\":{\"s\":\"a\",\"a\":{\"options\":[\"a\",\"b\",\"c\"],\"editable\":true,\"friendly_name\":\"Mode\"},\"c\":\"{ulid53}\",\"lc\":{ts}}}},\"id\":29600}",
+      "{\"id\":34200,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"mode\",\"name\":\"Mode\",\"options\":[\"a\",\"b\",\"c\"]}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 34300, \"type\": \"input_select/create\", \"name\": \"Bad\", \"options\": []}",
+     "barrier": 34301,
+     "recv": [
+      "{\"id\":34300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"value must not be empty at 'options'. Got []\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 34400, \"type\": \"input_select/create\", \"name\": \"Bad\", \"options\": [\"a\", \"a\"]}",
+     "barrier": 34401,
+     "recv": [
+      "{\"id\":34400,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"home_assistant_error\",\"message\":\"Duplicate options are not allowed\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 34500, \"type\": \"input_select/create\", \"name\": \"Bad\", \"options\": [1, true]}",
+     "barrier": 34501,
+     "recv": [
+      "{\"id\":34500,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"home_assistant_error\",\"message\":\"Duplicate options are not allowed\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 34600, \"type\": \"input_select/create\", \"name\": \"Bad\", \"options\": [[\"x\"]]}",
+     "barrier": 34601,
+     "recv": [
+      "{\"id\":34600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"home_assistant_error\",\"message\":\"Duplicate options are not allowed\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 34700, \"type\": \"input_select/create\", \"name\": \"Bad\", \"options\": [\"a\"], \"initial\": \"z\"}",
+     "barrier": 34701,
+     "recv": [
+      "{\"id\":34700,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"initial state z is not part of the options: a. Got {'name': 'Bad', 'options': ['a'], 'initial': 'z'}\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 34800, \"type\": \"input_select/create\", \"name\": \"One\", \"options\": \"solo\", \"initial\": \"solo\"}",
+     "barrier": 34801,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_select.one\":{\"s\":\"solo\",\"a\":{\"options\":[\"solo\"],\"editable\":true,\"friendly_name\":\"One\"},\"c\":\"{ulid54}\",\"lc\":{ts}}}},\"id\":29600}",
+      "{\"id\":34800,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"one\",\"name\":\"One\",\"options\":[\"solo\"],\"initial\":\"solo\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 34900, \"type\": \"call_service\", \"domain\": \"input_select\", \"service\": \"select_next\", \"target\": {\"entity_id\": \"input_select.mode\"}, \"service_data\": {}}",
+     "barrier": 34901,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_select.mode\":{\"+\":{\"s\":\"b\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid55}\"}}}}},\"id\":29600}",
+      "{\"id\":34900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid55}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 35000, \"type\": \"call_service\", \"domain\": \"input_select\", \"service\": \"select_previous\", \"target\": {\"entity_id\": \"input_select.mode\"}, \"service_data\": {\"cycle\": false}}",
+     "barrier": 35001,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_select.mode\":{\"+\":{\"s\":\"a\",\"lc\":{ts},\"c\":\"{ulid56}\"}}}},\"id\":29600}",
+      "{\"id\":35000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid56}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 35100, \"type\": \"call_service\", \"domain\": \"input_select\", \"service\": \"select_previous\", \"target\": {\"entity_id\": \"input_select.mode\"}, \"service_data\": {\"cycle\": false}}",
+     "barrier": 35101,
+     "recv": [
+      "{\"id\":35100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid57}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 35200, \"type\": \"call_service\", \"domain\": \"input_select\", \"service\": \"select_previous\", \"target\": {\"entity_id\": \"input_select.mode\"}, \"service_data\": {}}",
+     "barrier": 35201,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_select.mode\":{\"+\":{\"s\":\"c\",\"lc\":{ts},\"c\":\"{ulid58}\"}}}},\"id\":29600}",
+      "{\"id\":35200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid58}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 35300, \"type\": \"call_service\", \"domain\": \"input_select\", \"service\": \"select_first\", \"target\": {\"entity_id\": \"input_select.mode\"}, \"service_data\": {}}",
+     "barrier": 35301,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_select.mode\":{\"+\":{\"s\":\"a\",\"lc\":{ts},\"c\":\"{ulid59}\"}}}},\"id\":29600}",
+      "{\"id\":35300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid59}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 35400, \"type\": \"call_service\", \"domain\": \"input_select\", \"service\": \"select_option\", \"target\": {\"entity_id\": \"input_select.mode\"}, \"service_data\": {\"option\": \"z\"}}",
+     "barrier": 35401,
+     "recv": [
+      "{\"id\":35400,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"service_validation_error\",\"message\":\"Validation error: invalid_option\",\"translation_key\":\"invalid_option\",\"translation_placeholders\":{\"entity_id\":\"input_select.mode\",\"option\":\"z\",\"options\":\"a, b, c\"},\"translation_domain\":\"input_select\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 35500, \"type\": \"call_service\", \"domain\": \"input_select\", \"service\": \"select_option\", \"target\": {\"entity_id\": \"input_select.mode\"}, \"service_data\": {\"option\": \"b\"}}",
+     "barrier": 35501,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_select.mode\":{\"+\":{\"s\":\"b\",\"lc\":{ts},\"c\":\"{ulid60}\"}}}},\"id\":29600}",
+      "{\"id\":35500,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid60}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 35600, \"type\": \"call_service\", \"domain\": \"input_select\", \"service\": \"set_options\", \"target\": {\"entity_id\": \"input_select.mode\"}, \"service_data\": {\"options\": [\"x\", \"y\", \"x\"]}}",
+     "barrier": 35601,
+     "recv": [
+      "{\"id\":35600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"service_validation_error\",\"message\":\"Validation error: duplicate_options\",\"translation_key\":\"duplicate_options\",\"translation_placeholders\":{\"entity_id\":\"input_select.mode\",\"duplicates\":\"x\"},\"translation_domain\":\"input_select\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 35700, \"type\": \"call_service\", \"domain\": \"input_select\", \"service\": \"set_options\", \"target\": {\"entity_id\": \"input_select.mode\"}, \"service_data\": {\"options\": [\"c\", \"d\"]}}",
+     "barrier": 35701,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_select.mode\":{\"+\":{\"s\":\"c\",\"lc\":{ts},\"c\":\"{ulid61}\",\"a\":{\"options\":[\"c\",\"d\"]}}}}},\"id\":29600}",
+      "{\"id\":35700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid61}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 35800, \"type\": \"call_service\", \"domain\": \"input_select\", \"service\": \"set_options\", \"target\": {\"entity_id\": \"input_select.one\"}, \"service_data\": {\"options\": \"z\"}}",
+     "barrier": 35801,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_select.one\":{\"+\":{\"s\":\"z\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid62}\"},\"a\":{\"options\":[\"z\"]}}}}},\"id\":29600}",
+      "{\"id\":35800,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid62}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 35900, \"type\": \"input_select/update\", \"input_select_id\": \"mode\", \"name\": \"Mode\", \"options\": [\"q\", \"r\"]}",
+     "barrier": 35901,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_select.mode\":{\"+\":{\"s\":\"unknown\",\"lc\":{ts},\"a\":{\"options\":[\"q\",\"r\"]}}}}},\"id\":29600}",
+      "{\"id\":35900,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"mode\",\"name\":\"Mode\",\"options\":[\"q\",\"r\"]}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 36000, \"type\": \"input_select/list\"}",
+     "barrier": 36001,
+     "recv": [
+      "{\"id\":36000,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"mode\",\"name\":\"Mode\",\"options\":[\"q\",\"r\"]},{\"id\":\"one\",\"name\":\"One\",\"options\":[\"solo\"],\"initial\":\"solo\"}]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 36100, \"type\": \"counter/create\", \"name\": \"Visits\", \"step\": 2, \"maximum\": 6, \"minimum\": 0, \"initial\": 1}",
+     "barrier": 36101,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"a\":{\"counter.visits\":{\"s\":\"1\",\"a\":{\"editable\":true,\"initial\":1,\"step\":2,\"minimum\":0,\"maximum\":6,\"friendly_name\":\"Visits\"},\"c\":\"{ulid63}\",\"lc\":{ts}}}},\"id\":29600}",
+      "{\"id\":36100,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"visits\",\"name\":\"Visits\",\"step\":2,\"maximum\":6,\"minimum\":0,\"initial\":1,\"restore\":true}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 36200, \"type\": \"counter/create\", \"name\": \"Bad\", \"step\": -1}",
+     "barrier": 36201,
+     "recv": [
+      "{\"id\":36200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"value must be at least 0 at 'step'. Got -1\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 36300, \"type\": \"counter/create\", \"name\": \"Bad\", \"maximum\": \"x\"}",
+     "barrier": 36301,
+     "recv": [
+      "{\"id\":36300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"not a valid value at 'maximum'. Got 'x'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 36400, \"type\": \"counter/create\", \"name\": \"Plain\", \"maximum\": null, \"restore\": false}",
+     "barrier": 36401,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"a\":{\"counter.plain\":{\"s\":\"0\",\"a\":{\"editable\":true,\"initial\":0,\"step\":1,\"friendly_name\":\"Plain\"},\"c\":\"{ulid64}\",\"lc\":{ts}}}},\"id\":29600}",
+      "{\"id\":36400,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"plain\",\"name\":\"Plain\",\"maximum\":null,\"restore\":false,\"initial\":0,\"minimum\":null,\"step\":1}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 36500, \"type\": \"counter/create\", \"name\": \"Zero\", \"step\": 0}",
+     "barrier": 36501,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"a\":{\"counter.zero\":{\"s\":\"0\",\"a\":{\"editable\":true,\"initial\":0,\"step\":0,\"friendly_name\":\"Zero\"},\"c\":\"{ulid65}\",\"lc\":{ts}}}},\"id\":29600}",
+      "{\"id\":36500,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"zero\",\"name\":\"Zero\",\"step\":0,\"initial\":0,\"maximum\":null,\"minimum\":null,\"restore\":true}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 36600, \"type\": \"call_service\", \"domain\": \"counter\", \"service\": \"increment\", \"target\": {\"entity_id\": \"counter.visits\"}, \"service_data\": {}}",
+     "barrier": 36601,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"counter.visits\":{\"+\":{\"s\":\"3\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid66}\"}}}}},\"id\":29600}",
+      "{\"id\":36600,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid66}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 36700, \"type\": \"call_service\", \"domain\": \"counter\", \"service\": \"increment\", \"target\": {\"entity_id\": \"counter.visits\"}, \"service_data\": {}}",
+     "barrier": 36701,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"counter.visits\":{\"+\":{\"s\":\"5\",\"lc\":{ts},\"c\":\"{ulid67}\"}}}},\"id\":29600}",
+      "{\"id\":36700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid67}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 36800, \"type\": \"call_service\", \"domain\": \"counter\", \"service\": \"increment\", \"target\": {\"entity_id\": \"counter.visits\"}, \"service_data\": {}}",
+     "barrier": 36801,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"counter.visits\":{\"+\":{\"s\":\"6\",\"lc\":{ts},\"c\":\"{ulid68}\"}}}},\"id\":29600}",
+      "{\"id\":36800,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid68}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 36900, \"type\": \"call_service\", \"domain\": \"counter\", \"service\": \"decrement\", \"target\": {\"entity_id\": \"counter.visits\"}, \"service_data\": {}}",
+     "barrier": 36901,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"counter.visits\":{\"+\":{\"s\":\"4\",\"lc\":{ts},\"c\":\"{ulid69}\"}}}},\"id\":29600}",
+      "{\"id\":36900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid69}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 37000, \"type\": \"call_service\", \"domain\": \"counter\", \"service\": \"reset\", \"target\": {\"entity_id\": \"counter.visits\"}, \"service_data\": {}}",
+     "barrier": 37001,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"counter.visits\":{\"+\":{\"s\":\"1\",\"lc\":{ts},\"c\":\"{ulid70}\"}}}},\"id\":29600}",
+      "{\"id\":37000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid70}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 37100, \"type\": \"call_service\", \"domain\": \"counter\", \"service\": \"set_value\", \"target\": {\"entity_id\": \"counter.visits\"}, \"service_data\": {\"value\": 4}}",
+     "barrier": 37101,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"counter.visits\":{\"+\":{\"s\":\"4\",\"lc\":{ts},\"c\":\"{ulid71}\"}}}},\"id\":29600}",
+      "{\"id\":37100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid71}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 37200, \"type\": \"call_service\", \"domain\": \"counter\", \"service\": \"set_value\", \"target\": {\"entity_id\": \"counter.visits\"}, \"service_data\": {\"value\": 5}}",
+     "barrier": 37201,
+     "recv": [
+      "{\"id\":37200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"unknown_error\",\"message\":\"Value 5 for counter.visits is not a multiple of the step size 2\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 37300, \"type\": \"call_service\", \"domain\": \"counter\", \"service\": \"set_value\", \"target\": {\"entity_id\": \"counter.visits\"}, \"service_data\": {\"value\": 10}}",
+     "barrier": 37301,
+     "recv": [
+      "{\"id\":37300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"unknown_error\",\"message\":\"Value 10 for counter.visits exceeding the maximum value of 6\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 37400, \"type\": \"call_service\", \"domain\": \"counter\", \"service\": \"set_value\", \"target\": {\"entity_id\": \"counter.visits\"}, \"service_data\": {\"value\": -2}}",
+     "barrier": 37401,
+     "recv": [
+      "{\"id\":37400,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"unknown_error\",\"message\":\"Value -2 for counter.visits exceeding the minimum value of 0\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 37500, \"type\": \"call_service\", \"domain\": \"counter\", \"service\": \"set_value\", \"target\": {\"entity_id\": \"counter.visits\"}, \"service_data\": {\"value\": \"x\"}}",
+     "barrier": 37501,
+     "recv": [
+      "{\"id\":37500,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected int at 'value'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 37600, \"type\": \"call_service\", \"domain\": \"counter\", \"service\": \"set_value\", \"target\": {\"entity_id\": \"counter.zero\"}, \"service_data\": {\"value\": 3}}",
+     "barrier": 37601,
+     "recv": [
+      "{\"id\":37600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"unknown_error\",\"message\":\"division by zero\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 37700, \"type\": \"call_service\", \"domain\": \"counter\", \"service\": \"decrement\", \"target\": {\"entity_id\": \"counter.plain\"}, \"service_data\": {}}",
+     "barrier": 37701,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"counter.plain\":{\"+\":{\"s\":\"-1\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid72}\"}}}}},\"id\":29600}",
+      "{\"id\":37700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid72}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 37800, \"type\": \"counter/update\", \"counter_id\": \"visits\", \"name\": \"Visits\", \"maximum\": 2, \"step\": 2}",
+     "barrier": 37801,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"counter.visits\":{\"+\":{\"s\":\"2\",\"lc\":{ts},\"c\":\"{ulid73}\",\"a\":{\"initial\":0,\"maximum\":2}},\"-\":{\"a\":[\"minimum\"]}}}},\"id\":29600}",
+      "{\"id\":37800,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"visits\",\"name\":\"Visits\",\"maximum\":2,\"step\":2,\"initial\":0,\"minimum\":null,\"restore\":true}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 37900, \"type\": \"counter/list\"}",
+     "barrier": 37901,
+     "recv": [
+      "{\"id\":37900,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"visits\",\"name\":\"Visits\",\"maximum\":2,\"step\":2,\"initial\":0,\"minimum\":null,\"restore\":true},{\"id\":\"plain\",\"name\":\"Plain\",\"maximum\":null,\"restore\":false,\"initial\":0,\"minimum\":null,\"step\":1},{\"id\":\"zero\",\"name\":\"Zero\",\"step\":0,\"initial\":0,\"maximum\":null,\"minimum\":null,\"restore\":true}]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 38000, \"type\": \"call_service\", \"domain\": \"counter\", \"service\": \"reload\"}",
+     "barrier": 38001,
+     "recv": [
+      "{\"id\":38000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"not_found\",\"message\":\"Service counter.reload not found.\",\"translation_key\":\"service_not_found\",\"translation_placeholders\":{\"domain\":\"counter\",\"service\":\"reload\"},\"translation_domain\":\"homeassistant\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 38100, \"type\": \"call_service\", \"domain\": \"input_text\", \"service\": \"reload\"}",
+     "barrier": 38101,
+     "recv": [
+      "{\"id\":38100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid74}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 38200, \"type\": \"call_service\", \"domain\": \"input_select\", \"service\": \"reload\"}",
+     "barrier": 38201,
+     "recv": [
+      "{\"id\":38200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid75}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 38300, \"type\": \"input_text/delete\", \"input_text_id\": \"note\"}",
+     "barrier": 38301,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"r\":[\"input_text.note\"]},\"id\":29600}",
+      "{\"id\":38300,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 38400, \"type\": \"input_select/delete\", \"input_select_id\": \"mode\"}",
+     "barrier": 38401,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"r\":[\"input_select.mode\"]},\"id\":29600}",
+      "{\"id\":38400,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 38500, \"type\": \"counter/delete\", \"counter_id\": \"visits\"}",
+     "barrier": 38501,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"r\":[\"counter.visits\"]},\"id\":29600}",
+      "{\"id\":38500,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 38600, \"type\": \"input_boolean/delete\", \"input_boolean_id\": \"guest\"}",
+     "barrier": 38601,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"r\":[\"input_boolean.guest\"]},\"id\":29600}",
+      "{\"id\":38600,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 38700, \"type\": \"input_button/delete\", \"input_button_id\": \"doorbell\"}",
+     "barrier": 38701,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"r\":[\"input_button.doorbell\"]},\"id\":29600}",
+      "{\"id\":38700,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 38800, \"type\": \"input_number/delete\", \"input_number_id\": \"volume\"}",
+     "barrier": 38801,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"r\":[\"input_number.volume\"]},\"id\":29600}",
+      "{\"id\":38800,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 38900, \"type\": \"input_number/delete\", \"input_number_id\": \"volume\"}",
+     "barrier": 38901,
+     "recv": [
+      "{\"id\":38900,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"not_found\",\"message\":\"Unable to find input_number_id volume\"}}",
+      "{\"id\":38900,\"type\":\"result\",\"success\":true,\"result\":null}"
      ],
      "closed": false
     }
@@ -3089,164 +3573,164 @@
    "name": "core_config",
    "steps": [
     {
-     "send": "{\"id\": 33300, \"type\": \"subscribe_events\", \"event_type\": \"core_config_updated\"}",
-     "barrier": 33301,
+     "send": "{\"id\": 39000, \"type\": \"subscribe_events\", \"event_type\": \"core_config_updated\"}",
+     "barrier": 39001,
      "recv": [
-      "{\"id\":33300,\"type\":\"result\",\"success\":true,\"result\":null}"
+      "{\"id\":39000,\"type\":\"result\",\"success\":true,\"result\":null}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 33400, \"type\": \"config/core/update\", \"latitude\": 100}",
-     "barrier": 33401,
+     "send": "{\"id\": 39100, \"type\": \"config/core/update\", \"latitude\": 100}",
+     "barrier": 39101,
      "recv": [
-      "{\"id\":33400,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid latitude at 'latitude'. Got 100\"}}"
+      "{\"id\":39100,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid latitude at 'latitude'. Got 100\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 33500, \"type\": \"config/core/update\", \"country\": \"XX\"}",
-     "barrier": 33501,
+     "send": "{\"id\": 39200, \"type\": \"config/core/update\", \"country\": \"XX\"}",
+     "barrier": 39201,
      "recv": [
-      "{\"id\":33500,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid ISO 3166 formatted country at 'country'. Got 'XX'\"}}"
+      "{\"id\":39200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid ISO 3166 formatted country at 'country'. Got 'XX'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 33600, \"type\": \"config/core/update\", \"currency\": \"ABC\"}",
-     "barrier": 33601,
+     "send": "{\"id\": 39300, \"type\": \"config/core/update\", \"currency\": \"ABC\"}",
+     "barrier": 39301,
      "recv": [
-      "{\"id\":33600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid ISO 4217 formatted currency at 'currency'. Got 'ABC'\"}}"
+      "{\"id\":39300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid ISO 4217 formatted currency at 'currency'. Got 'ABC'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 33700, \"type\": \"config/core/update\", \"language\": \"xx\"}",
-     "barrier": 33701,
+     "send": "{\"id\": 39400, \"type\": \"config/core/update\", \"language\": \"xx\"}",
+     "barrier": 39401,
      "recv": [
-      "{\"id\":33700,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid RFC 5646 formatted language at 'language'. Got 'xx'\"}}"
+      "{\"id\":39400,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid RFC 5646 formatted language at 'language'. Got 'xx'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 33800, \"type\": \"config/core/update\", \"external_url\": \"ftp://x.example.com\"}",
-     "barrier": 33801,
+     "send": "{\"id\": 39500, \"type\": \"config/core/update\", \"external_url\": \"ftp://x.example.com\"}",
+     "barrier": 39501,
      "recv": [
-      "{\"id\":33800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid url at 'external_url'. Got 'ftp://x.example.com'\"}}"
+      "{\"id\":39500,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid url at 'external_url'. Got 'ftp://x.example.com'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 33900, \"type\": \"config/core/update\", \"external_url\": \"http://x.example.com/path\"}",
-     "barrier": 33901,
+     "send": "{\"id\": 39600, \"type\": \"config/core/update\", \"external_url\": \"http://x.example.com/path\"}",
+     "barrier": 39601,
      "recv": [
-      "{\"id\":33900,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"url is not allowed to have a path component at 'external_url'. Got 'http://x.example.com/path'\"}}"
+      "{\"id\":39600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"url is not allowed to have a path component at 'external_url'. Got 'http://x.example.com/path'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 34000, \"type\": \"config/core/update\", \"internal_url\": \"http://\"}",
-     "barrier": 34001,
+     "send": "{\"id\": 39700, \"type\": \"config/core/update\", \"internal_url\": \"http://\"}",
+     "barrier": 39701,
      "recv": [
-      "{\"id\":34000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected a URL at 'internal_url'. Got 'http://'\"}}"
+      "{\"id\":39700,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected a URL at 'internal_url'. Got 'http://'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 34100, \"type\": \"config/core/update\", \"radius\": -1}",
-     "barrier": 34101,
+     "send": "{\"id\": 39800, \"type\": \"config/core/update\", \"radius\": -1}",
+     "barrier": 39801,
      "recv": [
-      "{\"id\":34100,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"value must be at least 0 at 'radius'. Got -1\"}}"
+      "{\"id\":39800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"value must be at least 0 at 'radius'. Got -1\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 34200, \"type\": \"config/core/update\", \"elevation\": \"high\"}",
-     "barrier": 34201,
+     "send": "{\"id\": 39900, \"type\": \"config/core/update\", \"elevation\": \"high\"}",
+     "barrier": 39901,
      "recv": [
-      "{\"id\":34200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected int at 'elevation'. Got 'high'\"}}"
+      "{\"id\":39900,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected int at 'elevation'. Got 'high'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 34300, \"type\": \"config/core/update\", \"unit_system\": \"foo\"}",
-     "barrier": 34301,
+     "send": "{\"id\": 40000, \"type\": \"config/core/update\", \"unit_system\": \"foo\"}",
+     "barrier": 40001,
      "recv": [
-      "{\"id\":34300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected 'metric' or 'us_customary' at 'unit_system'. Got 'foo'\"}}"
+      "{\"id\":40000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected 'metric' or 'us_customary' at 'unit_system'. Got 'foo'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 34400, \"type\": \"config/core/update\", \"foo\": 1}",
-     "barrier": 34401,
+     "send": "{\"id\": 40100, \"type\": \"config/core/update\", \"foo\": 1}",
+     "barrier": 40101,
      "recv": [
-      "{\"id\":34400,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"not a valid option at 'foo'. Got 1\"}}"
+      "{\"id\":40100,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"not a valid option at 'foo'. Got 1\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 34500, \"type\": \"config/core/update\", \"time_zone\": \"Mars/Base\"}",
-     "barrier": 34501,
+     "send": "{\"id\": 40200, \"type\": \"config/core/update\", \"time_zone\": \"Mars/Base\"}",
+     "barrier": 40201,
      "recv": [
-      "{\"id\":34500,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_info\",\"message\":\"Received invalid time zone Mars/Base\"}}"
+      "{\"id\":40200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_info\",\"message\":\"Received invalid time zone Mars/Base\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 34600, \"type\": \"config/core/update\", \"location_name\": \"Moved\", \"latitude\": \"40.5\", \"elevation\": \"10\", \"external_url\": \" https://ext.example.com/ \", \"internal_url\": null, \"unit_system\": \"Imperial\", \"update_units\": true, \"country\": \"ES\", \"currency\": \"USD\", \"language\": \"es\", \"radius\": 200, \"time_zone\": \"Europe/Madrid\"}",
-     "barrier": 34601,
+     "send": "{\"id\": 40300, \"type\": \"config/core/update\", \"location_name\": \"Moved\", \"latitude\": \"40.5\", \"elevation\": \"10\", \"external_url\": \" https://ext.example.com/ \", \"internal_url\": null, \"unit_system\": \"Imperial\", \"update_units\": true, \"country\": \"ES\", \"currency\": \"USD\", \"language\": \"es\", \"radius\": 200, \"time_zone\": \"Europe/Madrid\"}",
+     "barrier": 40301,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Moved\",\"latitude\":40.5,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"unit_system\":\"us_customary\",\"country\":\"ES\",\"currency\":\"USD\",\"language\":\"es\",\"radius\":200,\"time_zone\":\"Europe/Madrid\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid47}\",\"parent_id\":null,\"user_id\":null}},\"id\":33300}",
-      "{\"id\":34600,\"type\":\"result\",\"success\":true,\"result\":null}"
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Moved\",\"latitude\":40.5,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"unit_system\":\"us_customary\",\"country\":\"ES\",\"currency\":\"USD\",\"language\":\"es\",\"radius\":200,\"time_zone\":\"Europe/Madrid\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid76}\",\"parent_id\":null,\"user_id\":null}},\"id\":39000}",
+      "{\"id\":40300,\"type\":\"result\",\"success\":true,\"result\":null}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 34700, \"type\": \"get_config\"}",
-     "barrier": 34701,
+     "send": "{\"id\": 40400, \"type\": \"get_config\"}",
+     "barrier": 40401,
      "recv": [
-      "{\"id\":34700,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"ES\",\"currency\":\"USD\",\"debug\":false,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"language\":\"es\",\"latitude\":40.5,\"location_name\":\"Moved\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":200,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Madrid\",\"unit_system\":{\"length\":\"mi\",\"accumulated_precipitation\":\"in\",\"area\":\"ft²\",\"mass\":\"lb\",\"pressure\":\"psi\",\"temperature\":\"°F\",\"volume\":\"gal\",\"wind_speed\":\"mph\"},\"version\":\"2026.12.0.dev0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "{\"id\":40400,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"ES\",\"currency\":\"USD\",\"debug\":false,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"language\":\"es\",\"latitude\":40.5,\"location_name\":\"Moved\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":200,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Madrid\",\"unit_system\":{\"length\":\"mi\",\"accumulated_precipitation\":\"in\",\"area\":\"ft²\",\"mass\":\"lb\",\"pressure\":\"psi\",\"temperature\":\"°F\",\"volume\":\"gal\",\"wind_speed\":\"mph\"},\"version\":\"2026.12.0.dev0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 34800, \"type\": \"config/core/update\", \"location_name\": \"Hago Golden\", \"latitude\": 52.3731, \"elevation\": 2, \"external_url\": null, \"unit_system\": \"metric\", \"country\": \"NL\", \"currency\": \"EUR\", \"language\": \"en\", \"radius\": 150, \"time_zone\": \"Europe/Amsterdam\"}",
-     "barrier": 34801,
+     "send": "{\"id\": 40500, \"type\": \"config/core/update\", \"location_name\": \"Hago Golden\", \"latitude\": 52.3731, \"elevation\": 2, \"external_url\": null, \"unit_system\": \"metric\", \"country\": \"NL\", \"currency\": \"EUR\", \"language\": \"en\", \"radius\": 150, \"time_zone\": \"Europe/Amsterdam\"}",
+     "barrier": 40501,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Hago Golden\",\"latitude\":52.3731,\"elevation\":2,\"external_url\":null,\"unit_system\":\"metric\",\"country\":\"NL\",\"currency\":\"EUR\",\"language\":\"en\",\"radius\":150,\"time_zone\":\"Europe/Amsterdam\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid48}\",\"parent_id\":null,\"user_id\":null}},\"id\":33300}",
-      "{\"id\":34800,\"type\":\"result\",\"success\":true,\"result\":null}"
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Hago Golden\",\"latitude\":52.3731,\"elevation\":2,\"external_url\":null,\"unit_system\":\"metric\",\"country\":\"NL\",\"currency\":\"EUR\",\"language\":\"en\",\"radius\":150,\"time_zone\":\"Europe/Amsterdam\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid77}\",\"parent_id\":null,\"user_id\":null}},\"id\":39000}",
+      "{\"id\":40500,\"type\":\"result\",\"success\":true,\"result\":null}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 34900, \"type\": \"network/configure\", \"config\": {\"configured_adapters\": 5}}",
-     "barrier": 34901,
+     "send": "{\"id\": 40600, \"type\": \"network/configure\", \"config\": {\"configured_adapters\": 5}}",
+     "barrier": 40601,
      "recv": [
-      "{\"id\":34900,\"type\":\"result\",\"success\":true,\"result\":{\"configured_adapters\":[\"5\"]}}"
+      "{\"id\":40600,\"type\":\"result\",\"success\":true,\"result\":{\"configured_adapters\":[\"5\"]}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 35000, \"type\": \"network/configure\", \"config\": {\"foo\": 1}}",
-     "barrier": 35001,
+     "send": "{\"id\": 40700, \"type\": \"network/configure\", \"config\": {\"foo\": 1}}",
+     "barrier": 40701,
      "recv": [
-      "{\"id\":35000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"not a valid option at 'config.foo'. Got 1\"}}"
+      "{\"id\":40700,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"not a valid option at 'config.foo'. Got 1\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 35100, \"type\": \"network/configure\", \"config\": []}",
-     "barrier": 35101,
+     "send": "{\"id\": 40800, \"type\": \"network/configure\", \"config\": []}",
+     "barrier": 40801,
      "recv": [
-      "{\"id\":35100,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected a mapping at 'config'. Got []\"}}"
+      "{\"id\":40800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected a mapping at 'config'. Got []\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 35200, \"type\": \"network/configure\"}",
-     "barrier": 35201,
+     "send": "{\"id\": 40900, \"type\": \"network/configure\"}",
+     "barrier": 40901,
      "recv": [
-      "{\"id\":35200,\"type\":\"result\",\"success\":true,\"result\":{\"configured_adapters\":[]}}"
+      "{\"id\":40900,\"type\":\"result\",\"success\":true,\"result\":{\"configured_adapters\":[]}}"
      ],
      "closed": false
     }
@@ -3262,19 +3746,19 @@
    "name": "revoke",
    "steps": [
     {
-     "send": "{\"id\": 35300, \"type\": \"auth/refresh_tokens\"}",
+     "send": "{\"id\": 41000, \"type\": \"auth/refresh_tokens\"}",
      "capture": {
       "current_token_id": "cur"
      },
-     "barrier": 35301,
+     "barrier": 41001,
      "recv": [
-      "{\"id\":35300,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+      "{\"id\":41000,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\":35400,\"type\":\"auth/delete_refresh_token\",\"refresh_token_id\":\"{cur}\"}",
-     "barrier": 35401,
+     "send": "{\"id\":41100,\"type\":\"auth/delete_refresh_token\",\"refresh_token_id\":\"{cur}\"}",
+     "barrier": 41101,
      "recv": [],
      "closed": true
     }
@@ -3290,10 +3774,10 @@
    "name": "revoke_all",
    "steps": [
     {
-     "send": "{\"id\": 35500, \"type\": \"auth/delete_all_refresh_tokens\"}",
-     "barrier": 35501,
+     "send": "{\"id\": 41200, \"type\": \"auth/delete_all_refresh_tokens\"}",
+     "barrier": 41201,
      "recv": [
-      "{\"id\":35500,\"type\":\"result\",\"success\":true,\"result\":{}}"
+      "{\"id\":41200,\"type\":\"result\",\"success\":true,\"result\":{}}"
      ],
      "closed": true
     }

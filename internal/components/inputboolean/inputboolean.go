@@ -83,10 +83,11 @@ func (e *InputBoolean) UpdateConfig(config *pyval.Dict) {
 // Setup sets up the component (async_setup).
 func Setup(m *entity.Manager, am *auth.Manager, ws *wsapi.API) (*collection.Collection, error) {
 	hooks := collection.SchemaHooks(schema.NewDict(schema.PreventExtra, storageFields...).Validate)
-	comp, coll, err := collection.SetupHelper(m, am, ws, Domain, hooks, storageFields, newInputBoolean)
+	comp, coll, err := collection.SetupHelper(m, ws, Domain, 1, hooks, storageFields, newInputBoolean)
 	if err != nil {
 		return nil, err
 	}
+	collection.RegisterReload(am, Domain)
 	entity.ToggleServices(comp)
 	return coll, nil
 }

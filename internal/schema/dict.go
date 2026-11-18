@@ -142,13 +142,18 @@ func (d *Dict) Validate(v any) (any, error) {
 	}
 	out := pyval.NewDict()
 	var errs []*Invalid
+	var raised error
 	seen := make([]bool, len(d.Fields))
 	store := func(key string, val any, f Validator) {
-		if f == nil {
+		if f == nil || raised != nil {
 			_ = out.Set(key, val)
 			return
 		}
 		nv, err := f(val)
+		if r, ok := err.(*Raise); ok {
+			raised = r
+			return
+		}
 		if err != nil {
 			errs = append(errs, prepend(err, key).leaves()...)
 			return
@@ -210,6 +215,9 @@ func (d *Dict) Validate(v any) (any, error) {
 	}
 	if d.hasGroups {
 		errs = append(errs, d.checkGroups(seen, store)...)
+	}
+	if raised != nil {
+		return nil, raised
 	}
 	if errs != nil {
 		return nil, multiple(errs)

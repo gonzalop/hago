@@ -22,10 +22,13 @@ import (
 	"github.com/gonzalop/hago/internal/components/blueprint"
 	"github.com/gonzalop/hago/internal/components/brands"
 	configcomp "github.com/gonzalop/hago/internal/components/config"
+	"github.com/gonzalop/hago/internal/components/counter"
 	"github.com/gonzalop/hago/internal/components/homeassistant"
 	"github.com/gonzalop/hago/internal/components/inputboolean"
 	"github.com/gonzalop/hago/internal/components/inputbutton"
 	"github.com/gonzalop/hago/internal/components/inputnumber"
+	"github.com/gonzalop/hago/internal/components/inputselect"
+	"github.com/gonzalop/hago/internal/components/inputtext"
 	"github.com/gonzalop/hago/internal/components/labs"
 	"github.com/gonzalop/hago/internal/components/logger"
 	"github.com/gonzalop/hago/internal/components/lovelace"
@@ -201,7 +204,7 @@ func Start(o Options) (*Instance, error) {
 			return nil, err
 		}
 		for _, setup := range []func(*entity.Manager, *auth.Manager, *wsapi.API) (*collection.Collection, error){
-			inputboolean.Setup, inputbutton.Setup, inputnumber.Setup,
+			inputboolean.Setup, inputbutton.Setup, inputnumber.Setup, inputtext.Setup, inputselect.Setup, counter.Setup,
 		} {
 			if _, err := setup(m, am, in.WS); err != nil {
 				in.Stop(context.Background())
@@ -248,7 +251,7 @@ func Start(o Options) (*Instance, error) {
 			return nil, err
 		}
 		for _, c := range []string{"http", "auth", "websocket_api", "api", "webhook", "persistent_notification", "system_log",
-			"system_health", "network", "map_tiles", "logger", "blueprint", "zone", "person", "input_boolean", "input_button", "input_number", "analytics", "onboarding", "repairs", "brands", "labs", "config", "lovelace",
+			"system_health", "network", "map_tiles", "logger", "blueprint", "zone", "person", "input_boolean", "input_button", "input_number", "input_text", "input_select", "counter", "analytics", "onboarding", "repairs", "brands", "labs", "config", "lovelace",
 			"frontend"} {
 			cfg.Components().Add(c)
 		}

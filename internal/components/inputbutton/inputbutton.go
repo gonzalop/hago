@@ -49,10 +49,11 @@ func (e *InputButton) UpdateConfig(config *pyval.Dict) {
 // Setup sets up the component (async_setup).
 func Setup(m *entity.Manager, am *auth.Manager, ws *wsapi.API) (*collection.Collection, error) {
 	hooks := collection.SchemaHooks(schema.NewDict(schema.PreventExtra, storageFields...).Validate)
-	comp, coll, err := collection.SetupHelper(m, am, ws, Domain, hooks, storageFields, newInputButton)
+	comp, coll, err := collection.SetupHelper(m, ws, Domain, 1, hooks, storageFields, newInputButton)
 	if err != nil {
 		return nil, err
 	}
+	collection.RegisterReload(am, Domain)
 	comp.RegisterEntityService(button.ServicePress, entity.Service{
 		Func: func(ctx context.Context, e entity.Entity, _ *core.ServiceCall) (any, error) {
 			return nil, button.HandlePress(ctx, e)

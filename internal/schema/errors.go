@@ -33,6 +33,13 @@ type Group string
 // PyRepr renders the group like VirtualPathComponent.
 func (g Group) PyRepr() string { return "<" + string(g) + ">" }
 
+// Raise is an exception other than Invalid raised by a validator: it stops
+// validation and reaches the caller as Err.
+type Raise struct{ Err error }
+
+func (r *Raise) Error() string { return r.Err.Error() }
+func (r *Raise) Unwrap() error { return r.Err }
+
 // Errorf returns an Invalid without a path.
 func Errorf(msg string) *Invalid { return &Invalid{Msg: msg} }
 

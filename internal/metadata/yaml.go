@@ -114,11 +114,10 @@ func plainScalar(s string) (any, error) {
 		case len(t) > 1 && t[0] == '0':
 			base = 8
 		}
-		n, err := strconv.ParseInt(t, base, 64)
 		if neg {
-			n = -n
+			t = "-" + t // so the minimum int64 parses
 		}
-		return n, err
+		return strconv.ParseInt(t, base, 64)
 	case nullRe.MatchString(s):
 		return nil, nil
 	}

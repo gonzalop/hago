@@ -132,7 +132,9 @@ func optStr(d *pyval.Dict, k string) *string {
 }
 
 // UnrecordedAttributes implements entity.UnrecordedAttributes.
-func (*InputNumber) UnrecordedAttributes() []string { return []string{"editable"} }
+func (e *InputNumber) UnrecordedAttributes() []string {
+	return append(e.RestoreEntity.UnrecordedAttributes(), "editable")
+}
 
 // AddedToHass restores the last value, or the minimum, unless the config
 // sets an initial value.
@@ -270,10 +272,11 @@ func loadData(s *storage.Store) (any, error) {
 func Setup(m *entity.Manager, am *auth.Manager, ws *wsapi.API) (*collection.Collection, error) {
 	hooks := collection.SchemaHooks(schema.All(schema.NewDict(schema.PreventExtra, storageFields...).Validate, validate))
 	hooks.LoadData = loadData
-	comp, coll, err := collection.SetupHelper(m, am, ws, Domain, hooks, storageFields, newInputNumber)
+	comp, coll, err := collection.SetupHelper(m, ws, Domain, 1, hooks, storageFields, newInputNumber)
 	if err != nil {
 		return nil, err
 	}
+	collection.RegisterReload(am, Domain)
 	comp.RegisterEntityService("set_value", entity.Service{
 		Fields: []schema.Field{schema.F(schema.Required("value"), schema.CoerceFloat)},
 		Func:   setValue,
