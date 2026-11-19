@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io/fs"
 	"log/slog"
+	"os"
 	"path/filepath"
 	"slices"
 	"strconv"
@@ -35,7 +36,8 @@ type Config struct {
 // default one).
 func Load(dir string, log *slog.Logger) (*Config, error) {
 	c, err := LoadFile(dir, log)
-	if errors.Is(err, fs.ErrNotExist) {
+	// Only configuration.yaml itself: a missing !include is an error.
+	if _, serr := os.Stat(filepath.Join(dir, YAMLFile)); errors.Is(serr, fs.ErrNotExist) {
 		return &Config{Dir: dir, Data: pyval.NewDict(), Refs: hayaml.NewRefs()}, nil
 	}
 	if err != nil {
@@ -206,7 +208,7 @@ func (c *Config) stringifyInvalid(e *schema.Invalid, base []any, domain, link st
 		return prefix + ": required key '" + last + "' not provided" + suffix
 	}
 	output := e.Msg
-	if len(e.Path) > 0 {
+	if len(e.Path) > 0 && e.Code != schema.CodeKey {
 		if _, ok := e.Path[len(e.Path)-1].(string); ok {
 			output += " for dictionary value" // probatio's error_type
 		}
@@ -253,6 +255,17 @@ func (c *Config) byPath(path []any) (any, bool) {
 				i += int64(len(x.Items))
 			}
 			v = x.Items[i]
+		case string:
+			// Python indexes a str by code point.
+			rs := []rune(x)
+			i, ok := k.(int)
+			if !ok || i < -len(rs) || i >= len(rs) {
+				return nil, false
+			}
+			if i < 0 {
+				i += len(rs)
+			}
+			v = string(rs[i])
 		default:
 			return nil, false
 		}

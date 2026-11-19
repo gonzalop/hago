@@ -892,6 +892,63 @@ def core_config() -> list[dict[str, Any]]:
     ]
 
 
+YAML_CORE = """\
+homeassistant:
+  name: YAML Home
+  latitude: '51.5'
+  longitude: -0.12
+  elevation: 11
+  radius: 80
+  unit_system: imperial
+  currency: GBP
+  country: GB
+  language: en-GB
+  customize:
+    input_boolean.lamp:
+      friendly_name: Lampy
+      icon: mdi:lamp
+  customize_domain:
+    input_boolean:
+      assumed_state: true
+  customize_glob:
+    input_boolean.l*:
+      x: 1
+"""
+
+
+def yaml_core() -> list[dict[str, Any]]:
+    """The homeassistant section of configuration.yaml, through
+    reload_core_config: the options override core.config and customize
+    reaches the next state write."""
+    ents = nid()
+
+    def reload() -> dict[str, Any]:
+        return cmd("call_service", domain="homeassistant", service="reload_core_config")
+
+    def update() -> dict[str, Any]:
+        return cmd("call_service", domain="homeassistant", service="update_entity",
+                   service_data={"entity_id": "input_boolean.lamp"})
+
+    return [
+        {"send": json.dumps({"id": ents, "type": "subscribe_entities", "include": {"domains": ["input_boolean"]}})},
+        cmd("subscribe_events", event_type="core_config_updated"),
+        cmd("input_boolean/create", name="Lamp"),
+        {"config_yaml": YAML_CORE},
+        reload(),
+        cmd("get_config"),
+        update(),
+        {"config_yaml": "homeassistant:\n  latitude: 100\n  bogus: 1\n"},
+        reload(),
+        {"config_yaml": "homeassistant: !include nope.yaml\n"},
+        reload(),
+        {"config_yaml": None},
+        reload(),
+        cmd("get_config"),
+        update(),
+        cmd("input_boolean/delete", input_boolean_id="lamp"),
+    ]
+
+
 def revoke() -> list[dict[str, Any]]:
     return [
         dict(cmd("auth/refresh_tokens"), capture={"current_token_id": "cur"}),
@@ -963,6 +1020,7 @@ def scenarios() -> list[dict[str, Any]]:
         {"name": "yaml_people", "auth": "token", "steps": yaml_people()},
         {"name": "yaml_helpers", "auth": "token", "steps": yaml_helpers()},
         {"name": "core_config", "auth": "token", "steps": core_config()},
+        {"name": "yaml_core", "auth": "token", "steps": yaml_core()},
         {"name": "revoke", "auth": "token2", "steps": revoke()},
         {"name": "revoke_all", "auth": "token3", "steps": revoke_all()},
     ]

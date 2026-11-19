@@ -3,6 +3,7 @@ package schema
 import (
 	"fmt"
 	"math"
+	"os"
 	"slices"
 	"strconv"
 	"strings"
@@ -550,6 +551,54 @@ func SlugKeys(value Validator) Validator {
 		}
 		return keyed(d)
 	}
+}
+
+// CodeKey marks an error a key validator raised: config.py reports it
+// without "for dictionary value".
+const CodeKey = "key_invalid"
+
+// KeyedBy is the {key: value} schema with validator keys
+// (probatio.Schema({cv.entity_id: ...})): every key and value is
+// validated; a key validated to one already seen replaces its value.
+func KeyedBy(key, value Validator) Validator {
+	return func(v any) (any, error) {
+		d, ok := v.(*pyval.Dict)
+		if !ok {
+			return nil, Errorf("expected a mapping")
+		}
+		out := pyval.NewDict()
+		var errs []*Invalid
+		for i := range d.Len() {
+			k, x := d.At(i)
+			nk, err := key(k)
+			if err != nil {
+				e := prepend(err, k)
+				e.Code = CodeKey
+				errs = append(errs, e)
+				continue
+			}
+			nx, err := value(x)
+			if err != nil {
+				errs = append(errs, prepend(err, k).leaves()...)
+				continue
+			}
+			_ = out.Set(nk, nx)
+		}
+		if errs != nil {
+			return nil, multiple(errs)
+		}
+		return out, nil
+	}
+}
+
+// IsDir is probatio.IsDir: the path of an existing directory.
+func IsDir(v any) (any, error) {
+	if pyval.Truthy(v) {
+		if st, err := os.Stat(pyval.Str(v)); err == nil && st.IsDir() {
+			return v, nil
+		}
+	}
+	return nil, Errorf("not a directory")
 }
 
 // ExactSequence validates a list or tuple position by position, keeping

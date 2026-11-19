@@ -3,7 +3,6 @@
 package checkconfig
 
 import (
-	"errors"
 	"fmt"
 	"log/slog"
 	"os"
@@ -25,9 +24,9 @@ import (
 	"github.com/gonzalop/hago/internal/components/timer"
 	"github.com/gonzalop/hago/internal/components/zone"
 	"github.com/gonzalop/hago/internal/config"
+	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/metadata"
 	"github.com/gonzalop/hago/internal/pyval"
-	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/template"
 )
 
@@ -131,9 +130,8 @@ var emptySchema = map[string]bool{
 //
 // shortcut: of the integrations HA knows, hago validates group, person,
 // template, zone, the helpers (input_*, counter, timer, schedule) and the
-// ones without options; every other section, and the
-// homeassistant options other than packages, are reported as not
-// supported (hago ignores them). None of the validated integrations is a
+// ones without options; every other section is reported as not
+// supported (hago ignores it). None of the validated integrations is a
 // frontend dependency, so their errors are warnings, as in HA. Domains
 // are checked in config order (HA uses a set).
 func Check(dir string, log *slog.Logger) *Result {
@@ -148,7 +146,7 @@ func Check(dir string, log *slog.Logger) *Result {
 	}
 	r.Config = c
 
-	if !r.checkCore(c) {
+	if !r.checkCore(c, log) {
 		return r
 	}
 	var domains []string
@@ -206,55 +204,37 @@ func Check(dir string, log *slog.Logger) *Result {
 
 // checkCore validates the homeassistant section (CORE_CONFIG_SCHEMA) and
 // merges the packages. It is false when the check cannot go on.
-func (r *Result) checkCore(c *config.Config) bool {
+func (r *Result) checkCore(c *config.Config, log *slog.Logger) bool {
 	const domain = "homeassistant"
-	v, ok := c.Data.GetStr(domain)
+	raw, ok := c.Data.GetStr(domain)
 	if !ok {
-		_ = r.Components.Set(domain, pyval.NewDict())
-		return true
+		raw = pyval.NewDict()
 	}
-	core, ok := v.(*pyval.Dict)
-	if !ok {
+	if _, ok := raw.(*pyval.Dict); !ok {
 		// HA formats it against the section itself, which has no source.
-		r.addError("Invalid config for 'homeassistant': expected a mapping '', got "+pyval.Repr(v), domain, v)
+		r.addError("Invalid config for 'homeassistant': expected a mapping '', got "+pyval.Repr(raw), domain, raw)
 		return true
 	}
-	var ignored []string
-	for i := range core.Len() {
-		if k, _ := core.At(i); k != "packages" {
-			ignored = append(ignored, pyval.Str(k))
-		}
-	}
-	if len(ignored) > 0 {
-		r.addWarning("hago does not support these homeassistant options yet; they are ignored: "+strings.Join(ignored, ", "), domain, nil)
-	}
-	packages, ok := core.GetStr("packages")
-	if !ok {
-		_ = r.Components.Set(domain, core)
+	core, err := coreconfig.ValidateYAML(raw, log)
+	if err != nil {
+		r.addError(c.SchemaErrorAt(err, []any{domain}, domain, ""), domain, raw)
 		return true
 	}
-	pkgs, _ := packages.(*pyval.Dict)
+	_ = r.Components.Set(domain, core)
+	packages, _ := core.GetStr("packages")
+	core.Delete("packages")
+	pkgs := packages.(*pyval.Dict)
 	packErr := func(name, comp any, msg string) {
 		d := domain + ".packages." + pyval.Str(name)
 		if comp != nil {
 			d += "." + pyval.Str(comp)
 		}
-		var conf any
-		if pkgs != nil {
-			conf, _ = pkgs.Get(name)
-		}
+		conf, _ := pkgs.Get(name)
 		r.addWarning("Setup of package '"+pyval.Str(name)+"' failed: "+msg, d, conf)
 	}
-	err := c.MergePackagesConfig(packages, packErr)
-	var iv *schema.Invalid
-	switch {
-	case errors.As(err, &iv):
-		r.addError(c.SchemaErrorAt(schema.Prepend(err, "packages"), []any{domain}, domain, ""), domain, core)
-	case err != nil:
+	if err := c.MergePackagesConfig(pkgs, packErr); err != nil {
 		r.Errors = []Item{{Message: err.Error()}}
 		return false
-	default:
-		_ = r.Components.Set(domain, core)
 	}
 	return true
 }

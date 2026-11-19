@@ -80,13 +80,13 @@ func globs(gs []string) *regexp.Regexp {
 	}
 	parts := make([]string, len(gs))
 	for i, g := range gs {
-		parts[i] = translate(g)
+		parts[i] = Translate(g)
 	}
 	return regexp.MustCompile(`^(?:` + strings.Join(parts, "|") + `)`)
 }
 
-// translate is fnmatch.translate: the whole name must match.
-func translate(pat string) string {
+// Translate is fnmatch.translate: the whole name must match.
+func Translate(pat string) string {
 	var b strings.Builder
 	b.WriteString("(?s:")
 	rs := []rune(pat)

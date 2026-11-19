@@ -88,3 +88,13 @@ func TestGolden(t *testing.T) {
 		})
 	}
 }
+
+func TestLoadMissingInclude(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, YAMLFile), []byte("group: !include nope.yaml\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if c, err := Load(dir, slog.New(slog.DiscardHandler)); err == nil {
+		t.Fatalf("loaded %v, want the include error", c.Data)
+	}
+}

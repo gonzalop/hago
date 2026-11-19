@@ -103,7 +103,9 @@ func (n *normalizer) subst(s string) string {
 // wsKnownDiffs are the steps ("scenario/step N") where hago is known to
 // answer differently from HA, and why. A listed step that matches fails
 // the test, so the list only shrinks.
-var wsKnownDiffs = map[string]string{}
+var wsKnownDiffs = map[string]string{
+	"yaml_core/step 10": "hayaml names a YAML error's place as file:line:col relative to the config dir; HA prints the PyYAML mark",
+}
 
 // wsUnordered are the steps whose frames hago sends in no fixed order,
 // compared as a set, and why.

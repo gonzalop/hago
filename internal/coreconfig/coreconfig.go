@@ -70,9 +70,12 @@ type Config struct {
 	country      *string
 	language     string
 	source       Source
-	// allowDirs is allowlist_external_dirs: <config>/www and the default
-	// media dir (YAML additions arrive with stage 3).
+	debug        bool
+	// allowDirs and allowURLs are allowlist_external_dirs and
+	// allowlist_external_urls (sets in HA, kept in insertion order).
 	allowDirs []string
+	allowURLs []string
+	customize *customize
 
 	components ComponentSet
 }
@@ -440,6 +443,10 @@ func (c *Config) AsDict() *pyval.Dict {
 	for i, d := range c.allowDirs {
 		dirs[i] = d
 	}
+	urls := make([]any, len(c.allowURLs))
+	for i, u := range c.allowURLs {
+		urls[i] = u
+	}
 	comps := c.components.List()
 	compList := make([]any, len(comps))
 	for i, s := range comps {
@@ -447,13 +454,13 @@ func (c *Config) AsDict() *pyval.Dict {
 	}
 	return pyval.DictOf(
 		"allowlist_external_dirs", pyval.NewList(dirs...),
-		"allowlist_external_urls", pyval.NewList(),
+		"allowlist_external_urls", pyval.NewList(urls...),
 		"components", pyval.NewList(compList...),
 		"config_dir", c.hass.ConfigDir,
 		"config_source", string(c.source),
 		"country", strOrNone(c.country),
 		"currency", c.currency,
-		"debug", false,
+		"debug", c.debug,
 		"elevation", c.elevation,
 		"external_url", strOrNone(c.externalURL),
 		"internal_url", strOrNone(c.internalURL),

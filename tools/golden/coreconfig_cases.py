@@ -4,7 +4,9 @@ Usage (from the core checkout, see run.sh common_env):
     python tools/golden/coreconfig_cases.py <out.json> <pinned core.config>
 
 A fresh homeassistant.core_config.Config is driven through a list of steps:
-loading the pinned core.config file, then async_update calls. After each
+loading the pinned core.config file, async_update calls, then
+async_process_ha_core_config calls with a homeassistant section (the
+"yaml_" steps, which also keep the customize values of a few entities). After each
 step the golden keeps the core_config_updated event data, the stored file
 (raw), the core issues that exist and Config.as_dict() (minus the parts
 that depend on the machine: config_dir, allowlists, components, logging).
@@ -23,7 +25,13 @@ sys.path.insert(0, ".")
 from pytest_homeassistant.common import async_test_home_assistant  # noqa: E402
 
 from homeassistant.const import EVENT_CORE_CONFIG_UPDATE  # noqa: E402
-from homeassistant.core_config import Config  # noqa: E402
+import probatio  # noqa: E402
+
+from homeassistant.core_config import (  # noqa: E402
+    DATA_CUSTOMIZE,
+    Config,
+    async_process_ha_core_config,
+)
 from homeassistant.helpers import issue_registry as ir  # noqa: E402
 from homeassistant.helpers.json import json_bytes  # noqa: E402
 
@@ -62,7 +70,38 @@ STEPS = [
     ("language", {"language": "es"}),
     ("time_zone_bad", {"time_zone": "Not/AZone"}),
     ("empty", {}),
+    (
+        "yaml_full",
+        {
+            "name": "Cabin",
+            "latitude": "45.5",
+            "longitude": 7,
+            "elevation": "300",
+            "radius": 50,
+            "time_zone": "Europe/Rome",
+            "unit_system": "imperial",
+            "currency": "ITL",
+            "country": "IT",
+            "language": "it",
+            "external_url": "https://x.example.com",
+            "internal_url": "http://10.0.0.5:8123",
+            "debug": True,
+            "customize": {"light.a": {"friendly_name": "A", "icon": "mdi:a"}},
+            "customize_domain": {"light": {"icon": "mdi:d", "x": 1}},
+            "customize_glob": {"light.k*": {"icon": "mdi:g"}, "*_1": {"y": 2}},
+            "packages": {
+                "p": {"homeassistant": {"customize": {"light.b": {"icon": "mdi:p"}}}},
+                "q": {"homeassistant": {"customize": 5}},
+            },
+        },
+    ),
+    ("yaml_customize_only", {"customize": {"switch.x": {"assumed_state": "yes"}}}),
+    ("yaml_invalid", {"latitude": 100}),
+    ("yaml_us_customary", {"unit_system": "us_customary", "country": "US"}),
+    ("yaml_empty", {}),
 ]
+
+CUSTOMIZED = ["light.a", "light.b", "light.kitchen_1", "switch.x", "sensor.t_1"]
 
 
 def issues(hass):
@@ -94,6 +133,8 @@ async def main(out: str, pinned: str) -> None:
             )
             conf = Config(hass, cfg)
             conf.async_initialize()
+            # async_process_ha_core_config works on hass.config.
+            hass.config = conf
             path = os.path.join(cfg, ".storage", "core.config")
             for name, kwargs in STEPS:
                 events.clear()
@@ -102,6 +143,12 @@ async def main(out: str, pinned: str) -> None:
                 if name == "load":
                     shutil.copy(pinned, path)
                     await conf.async_load()
+                elif name.startswith("yaml_"):
+                    step["yaml"] = kwargs
+                    try:
+                        await async_process_ha_core_config(hass, kwargs)
+                    except probatio.Invalid as err:
+                        error = str(err)
                 elif kwargs is not None:
                     step["kwargs"] = kwargs
                     try:
@@ -117,6 +164,10 @@ async def main(out: str, pinned: str) -> None:
                 else:
                     step["stored"] = None
                 step["issues"] = issues(hass)
+                if name.startswith("yaml_"):
+                    step["customize"] = {
+                        e: hass.data[DATA_CUSTOMIZE].get(e) for e in CUSTOMIZED
+                    }
                 d = json.loads(json_bytes(conf.as_dict()))
                 step["as_dict"] = {k: v for k, v in d.items() if k not in DROP}
                 steps.append(step)

@@ -9,6 +9,7 @@
   },
   "warnings": {},
   "components": [],
+  "core": null,
   "logs": []
  },
  {
@@ -21,6 +22,7 @@
   },
   "warnings": {},
   "components": [],
+  "core": null,
   "logs": []
  },
  {
@@ -33,6 +35,7 @@
   },
   "warnings": {},
   "components": [],
+  "core": null,
   "logs": []
  },
  {
@@ -45,6 +48,7 @@
   },
   "warnings": {},
   "components": [],
+  "core": null,
   "logs": []
  },
  {
@@ -60,6 +64,11 @@
    "homeassistant",
    "group"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": []
  },
  {
@@ -71,6 +80,11 @@
    "homeassistant",
    "group"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": []
  },
  {
@@ -94,6 +108,11 @@
   "components": [
    "homeassistant"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": []
  },
  {
@@ -105,6 +124,11 @@
    "homeassistant",
    "group"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": []
  },
  {
@@ -118,6 +142,7 @@
   },
   "warnings": {},
   "components": [],
+  "core": null,
   "logs": []
  },
  {
@@ -133,6 +158,7 @@
   },
   "warnings": {},
   "components": [],
+  "core": null,
   "logs": []
  },
  {
@@ -150,6 +176,7 @@
   },
   "warnings": {},
   "components": [],
+  "core": null,
   "logs": []
  },
  {
@@ -164,6 +191,11 @@
   "components": [
    "homeassistant"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": []
  },
  {
@@ -181,6 +213,11 @@
   "components": [
    "homeassistant"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": []
  },
  {
@@ -200,6 +237,11 @@
   "components": [
    "homeassistant"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": []
  },
  {
@@ -211,6 +253,11 @@
    "homeassistant",
    "group"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": []
  },
  {
@@ -230,6 +277,11 @@
   "components": [
    "homeassistant"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": []
  },
  {
@@ -243,6 +295,11 @@
    "default_config",
    "api"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": [
    "The api integration does not support any configuration parameters, got bar, foo. Please remove the configuration parameters from your configuration."
   ]
@@ -256,6 +313,11 @@
    "homeassistant",
    "webhook"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": [
    "The webhook integration does not support any configuration parameters, got a, b. Please remove the configuration parameters from your configuration."
   ]
@@ -269,6 +331,11 @@
    "homeassistant",
    "template"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": []
  },
  {
@@ -280,6 +347,11 @@
    "homeassistant",
    "template"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": [
    "Invalid config for 'template' at configuration.yaml, line 4: invalid template (TemplateSyntaxError: unexpected end of template, expected 'end of print statement'.) for dictionary value 'sensor->0->state', got '{{ x'",
    "Invalid config for 'template' at configuration.yaml, line 7: 'bogus' is an invalid option for 'template', check: binary_sensor->0->bogus"
@@ -294,6 +366,11 @@
    "homeassistant",
    "template"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": [
    "Invalid config for 'template' at configuration.yaml, line 5: expected SensorDeviceClass or one of 'date', 'enum', 'timestamp', 'uptime', 'absolute_humidity', 'apparent_power', 'aqi', 'area', 'atmospheric_pressure', 'battery', 'blood_glucose_concentration', 'carbon_monoxide', 'carbon_dioxide', 'conductivity', 'current', 'data_rate', 'data_size', 'distance', 'duration', 'energy', 'energy_distance', 'energy_storage', 'frequency', 'gas', 'humidity', 'illuminance', 'irradiance', 'moisture', 'monetary', 'nitrogen_dioxide', 'nitrogen_monoxide', 'nitrous_oxide', 'ozone', 'ph', 'pm1', 'pm10', 'pm25', 'pm4', 'power_factor', 'power', 'precipitation', 'precipitation_intensity', 'pressure', 'radon', 'reactive_energy', 'reactive_power', 'signal_strength', 'sound_pressure', 'speed', 'sulphur_dioxide', 'temperature', 'temperature_delta', 'volatile_organic_compounds', 'volatile_organic_compounds_parts', 'voltage', 'volume', 'volume_storage', 'volume_flow_rate', 'water', 'weight', 'wind_direction', 'wind_speed' for dictionary value 'sensor->0->device_class', got 'nope'"
   ]
@@ -307,6 +384,11 @@
    "homeassistant",
    "zone"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": []
  },
  {
@@ -318,6 +400,11 @@
    "homeassistant",
    "zone"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": []
  },
  {
@@ -329,6 +416,11 @@
    "homeassistant",
    "zone"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": []
  },
  {
@@ -355,6 +447,11 @@
   "components": [
    "homeassistant"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": []
  },
  {
@@ -366,6 +463,11 @@
    "homeassistant",
    "person"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": []
  },
  {
@@ -392,6 +494,11 @@
   "components": [
    "homeassistant"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": []
  },
  {
@@ -403,6 +510,11 @@
    "homeassistant",
    "person"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": []
  },
  {
@@ -422,6 +534,11 @@
    "schedule",
    "input_text"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": []
  },
  {
@@ -537,6 +654,11 @@
   "components": [
    "homeassistant"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": []
  },
  {
@@ -564,6 +686,187 @@
   "components": [
    "homeassistant"
   ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "logs": []
+ },
+ {
+  "name": "core_ok",
+  "yaml": "homeassistant:\n  name: 5\n  latitude: '52.5'\n  longitude: 4\n  elevation: '12'\n  radius: 50\n  unit_system: imperial\n  time_zone: Europe/Amsterdam\n  currency: DEM\n  country: NL\n  language: nl\n  internal_url: http://10.0.0.2:8123\n  external_url: https://x.example.com/path\n  allowlist_external_dirs: /tmp\n  whitelist_external_dirs: [/tmp]\n  allowlist_external_urls: http://a.example.com\n  media_dirs:\n    local: /tmp\n  temperature_unit: C\n  legacy_templates: false\n  debug: 'yes'\n  webrtc:\n    ice_servers:\n      url: stun:stun.example.com\n  customize:\n    Light.A:\n      friendly_name: 7\n      assumed_state: 'on'\n      icon: mdi:x\n  customize_domain:\n    light:\n      hidden: true\n  customize_glob:\n    'light.*':\n      icon: mdi:y\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant"
+  ],
+  "core": {
+   "name": "5",
+   "latitude": 52.5,
+   "longitude": 4.0,
+   "elevation": 12,
+   "radius": 50,
+   "unit_system": "imperial",
+   "time_zone": "Europe/Amsterdam",
+   "currency": "DEM",
+   "country": "NL",
+   "language": "nl",
+   "internal_url": "http://10.0.0.2:8123",
+   "external_url": "https://x.example.com/path",
+   "allowlist_external_dirs": [
+    "/tmp"
+   ],
+   "whitelist_external_dirs": [
+    "/tmp"
+   ],
+   "allowlist_external_urls": [
+    "http://a.example.com"
+   ],
+   "media_dirs": {
+    "local": "/tmp"
+   },
+   "debug": true,
+   "webrtc": {
+    "ice_servers": [
+     {
+      "url": [
+       "stun:stun.example.com"
+      ]
+     }
+    ]
+   },
+   "customize": {
+    "light.a": {
+     "friendly_name": "7",
+     "assumed_state": true,
+     "icon": "mdi:x"
+    }
+   },
+   "customize_domain": {
+    "light": {
+     "hidden": true
+    }
+   },
+   "customize_glob": {
+    "light.*": {
+     "icon": "mdi:y"
+    }
+   }
+  },
+  "logs": []
+ },
+ {
+  "name": "core_bad_values",
+  "yaml": "homeassistant:\n  latitude: 100\n  longitude: x\n  elevation: x\n  radius: -1\n  unit_system: bogus\n  time_zone: Not/AZone\n  currency: XYZ\n  country: ZZ\n  language: zz\n  internal_url: ftp://x\n  debug: maybe\n  temperature_unit: K\n  bogus: 1\n  packages:\n    p:\n      group:\n",
+  "errors": {
+   "homeassistant": [
+    "Invalid config for 'homeassistant' at configuration.yaml, line 10: invalid RFC 5646 formatted language for dictionary value 'language', got 'zz'\nInvalid config for 'homeassistant' at configuration.yaml, line 11: invalid url for dictionary value 'internal_url', got 'ftp://x'\nInvalid config for 'homeassistant' at configuration.yaml, line 12: invalid boolean value maybe for dictionary value 'debug', got 'maybe'\nInvalid config for 'homeassistant' at configuration.yaml, line 13: 'temperature_unit' is an invalid option for 'homeassistant', check: temperature_unit\nInvalid config for 'homeassistant' at configuration.yaml, line 14: 'bogus' is an invalid option for 'homeassistant', check: bogus\nInvalid config for 'homeassistant' at configuration.yaml, line 2: invalid latitude for dictionary value 'latitude', got 100\nInvalid config for 'homeassistant' at configuration.yaml, line 3: invalid longitude for dictionary value 'longitude', got 'x'\nInvalid config for 'homeassistant' at configuration.yaml, line 4: expected int for dictionary value 'elevation', got 'x'\nInvalid config for 'homeassistant' at configuration.yaml, line 5: value must be at least 0 for dictionary value 'radius', got -1\nInvalid config for 'homeassistant' at configuration.yaml, line 6: expected 'metric' or 'us_customary' or 'imperial' for dictionary value 'unit_system', got 'bogus'\nInvalid config for 'homeassistant' at configuration.yaml, line 7: Invalid time zone passed in. Valid options can be found here: http://en.wikipedia.org/wiki/List_of_tz_database_time_zones for dictionary value 'time_zone', got 'Not/AZone'\nInvalid config for 'homeassistant' at configuration.yaml, line 8: invalid ISO 4217 formatted currency for dictionary value 'currency', got 'XYZ'\nInvalid config for 'homeassistant' at configuration.yaml, line 9: invalid ISO 3166 formatted country for dictionary value 'country', got 'ZZ'",
+    {
+     "latitude": 100,
+     "longitude": "x",
+     "elevation": "x",
+     "radius": -1,
+     "unit_system": "bogus",
+     "time_zone": "Not/AZone",
+     "currency": "XYZ",
+     "country": "ZZ",
+     "language": "zz",
+     "internal_url": "ftp://x",
+     "debug": "maybe",
+     "temperature_unit": "K",
+     "bogus": 1,
+     "packages": {
+      "p": {
+       "group": null
+      }
+     }
+    }
+   ]
+  },
+  "warnings": {},
+  "components": [],
+  "core": null,
+  "logs": []
+ },
+ {
+  "name": "core_bad_dirs",
+  "yaml": "homeassistant:\n  allowlist_external_dirs: [/tmp, /nonexistent_xyz]\n  allowlist_external_urls: [nope]\n  media_dirs:\n    Bad Key: /tmp\n  webrtc:\n    ice_servers:\n      - url: http://x\n",
+  "errors": {
+   "homeassistant": [
+    "Invalid config for 'homeassistant' at configuration.yaml, line 2: not a directory 'allowlist_external_dirs->1', got '/nonexistent_xyz'\nInvalid config for 'homeassistant' at configuration.yaml, line 3: invalid url 'allowlist_external_urls->0', got 'nope'\nInvalid config for 'homeassistant' at configuration.yaml, line 4: invalid slug Bad Key (try bad_key) for dictionary value 'media_dirs', got {'Bad Key': '/tmp'}\nInvalid config for 'homeassistant' at configuration.yaml, line 8: invalid url 'webrtc->ice_servers->0->url->0', got 'h'",
+    {
+     "allowlist_external_dirs": [
+      "/tmp",
+      "/nonexistent_xyz"
+     ],
+     "allowlist_external_urls": [
+      "nope"
+     ],
+     "media_dirs": {
+      "Bad Key": "/tmp"
+     },
+     "webrtc": {
+      "ice_servers": [
+       {
+        "url": "http://x"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "warnings": {},
+  "components": [],
+  "core": null,
+  "logs": []
+ },
+ {
+  "name": "core_bad_customize",
+  "yaml": "homeassistant:\n  customize:\n    notanentity: {}\n    light.a: 5\n    light.b:\n      assumed_state: maybe\n  customize_domain: 5\n",
+  "errors": {
+   "homeassistant": [
+    "Invalid config for 'homeassistant' at configuration.yaml, line 3: Entity ID notanentity is an invalid entity ID 'customize->notanentity', got {}\nInvalid config for 'homeassistant' at configuration.yaml, line 4: expected a mapping for dictionary value 'customize->light.a', got 5\nInvalid config for 'homeassistant' at configuration.yaml, line 6: invalid boolean value maybe for dictionary value 'customize->light.b->assumed_state', got 'maybe'\nInvalid config for 'homeassistant' at configuration.yaml, line 7: expected a mapping for dictionary value 'customize_domain', got 5",
+    {
+     "customize": {
+      "notanentity": {},
+      "light.a": 5,
+      "light.b": {
+       "assumed_state": "maybe"
+      }
+     },
+     "customize_domain": 5
+    }
+   ]
+  },
+  "warnings": {},
+  "components": [],
+  "core": null,
+  "logs": []
+ },
+ {
+  "name": "core_auth",
+  "yaml": "homeassistant:\n  auth_providers:\n    - type: homeassistant\n  auth_mfa_modules:\n    - type: totp\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant"
+  ],
+  "core": {
+   "auth_providers": [
+    {
+     "type": "homeassistant"
+    }
+   ],
+   "auth_mfa_modules": [
+    {
+     "type": "totp"
+    }
+   ],
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
   "logs": []
  }
 ]

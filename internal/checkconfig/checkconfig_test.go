@@ -20,6 +20,8 @@ type goldenCase struct {
 	Warnings   json.RawMessage `json:"warnings"`
 	Components []string        `json:"components"`
 	Logs       []string        `json:"logs"`
+	// Core is the validated homeassistant section, null when invalid.
+	Core json.RawMessage `json:"core"`
 }
 
 // differs are the cases hago does not match, and why.
@@ -107,6 +109,14 @@ func TestGolden(t *testing.T) {
 			slices.Sort(c.Components)
 			if !slices.Equal(comps, c.Components) {
 				t.Errorf("components: got %q, want %q", comps, c.Components)
+			}
+			core, _ := r.Components.GetStr("homeassistant")
+			want, err := pyval.FromJSON(c.Core)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got, want := dumps(t, core), dumps(t, want); got != want {
+				t.Errorf("core:\n got %s\nwant %s", got, want)
 			}
 		})
 	}

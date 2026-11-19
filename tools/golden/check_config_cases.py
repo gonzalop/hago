@@ -77,6 +77,27 @@ CASES = {
     + "timer:\n  a:\n    duration: abc\n"
     + "schedule:\n  a:\n    icon: mdi:x\n  b:\n    name: B\n    monday:\n      - from: '09:00'\n        to: '08:00'\n",
     "helpers_not_dict": "input_boolean: 5\ncounter: [1]\ninput_select:\n  a:\n",
+    "core_ok": "homeassistant:\n  name: 5\n  latitude: '52.5'\n  longitude: 4\n  elevation: '12'\n"
+    + "  radius: 50\n  unit_system: imperial\n  time_zone: Europe/Amsterdam\n  currency: DEM\n"
+    + "  country: NL\n  language: nl\n  internal_url: http://10.0.0.2:8123\n"
+    + "  external_url: https://x.example.com/path\n  allowlist_external_dirs: /tmp\n"
+    + "  whitelist_external_dirs: [/tmp]\n  allowlist_external_urls: http://a.example.com\n"
+    + "  media_dirs:\n    local: /tmp\n  temperature_unit: C\n  legacy_templates: false\n  debug: 'yes'\n"
+    + "  webrtc:\n    ice_servers:\n      url: stun:stun.example.com\n"
+    + "  customize:\n    Light.A:\n      friendly_name: 7\n      assumed_state: 'on'\n      icon: mdi:x\n"
+    + "  customize_domain:\n    light:\n      hidden: true\n"
+    + "  customize_glob:\n    'light.*':\n      icon: mdi:y\n",
+    "core_bad_values": "homeassistant:\n  latitude: 100\n  longitude: x\n  elevation: x\n  radius: -1\n"
+    + "  unit_system: bogus\n  time_zone: Not/AZone\n  currency: XYZ\n  country: ZZ\n  language: zz\n"
+    + "  internal_url: ftp://x\n  debug: maybe\n  temperature_unit: K\n  bogus: 1\n"
+    + "  packages:\n    p:\n      group:\n",
+    "core_bad_dirs": "homeassistant:\n  allowlist_external_dirs: [/tmp, /nonexistent_xyz]\n"
+    + "  allowlist_external_urls: [nope]\n  media_dirs:\n    Bad Key: /tmp\n"
+    + "  webrtc:\n    ice_servers:\n      - url: http://x\n",
+    "core_bad_customize": "homeassistant:\n  customize:\n    notanentity: {}\n    light.a: 5\n"
+    + "    light.b:\n      assumed_state: maybe\n  customize_domain: 5\n",
+    "core_auth": "homeassistant:\n  auth_providers:\n    - type: homeassistant\n"
+    + "  auth_mfa_modules:\n    - type: totp\n",
 }
 
 
@@ -115,6 +136,7 @@ def main():
                 "errors": plain(res["except"]),
                 "warnings": plain(res["warn"]),
                 "components": [str(k) for k in res.get("components", {})],
+                "core": plain(res.get("components", {}).get("homeassistant")),
                 "logs": capture.lines,
             }
         )

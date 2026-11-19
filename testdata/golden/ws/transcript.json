@@ -5790,22 +5790,158 @@
    }
   },
   {
-   "name": "revoke",
+   "name": "yaml_core",
    "steps": [
     {
-     "send": "{\"id\": 62700, \"type\": \"auth/refresh_tokens\"}",
-     "capture": {
-      "current_token_id": "cur"
-     },
+     "send": "{\"id\": 62700, \"type\": \"subscribe_entities\", \"include\": {\"domains\": [\"input_boolean\"]}}",
      "barrier": 62701,
      "recv": [
-      "{\"id\":62700,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+      "{\"id\":62700,\"type\":\"result\",\"success\":true,\"result\":null}",
+      "{\"id\":62700,\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.guest_2\":{\"s\":\"on\",\"a\":{\"editable\":true,\"friendly_name\":\"Guest\"},\"c\":{\"id\":\"{ulid38}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\":62800,\"type\":\"auth/delete_refresh_token\",\"refresh_token_id\":\"{cur}\"}",
+     "send": "{\"id\": 62800, \"type\": \"subscribe_events\", \"event_type\": \"core_config_updated\"}",
      "barrier": 62801,
+     "recv": [
+      "{\"id\":62800,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 62900, \"type\": \"input_boolean/create\", \"name\": \"Lamp\"}",
+     "barrier": 62901,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.lamp\":{\"s\":\"off\",\"a\":{\"editable\":true,\"friendly_name\":\"Lamp\"},\"c\":\"{ulid237}\",\"lc\":{ts}}}},\"id\":62700}",
+      "{\"id\":62900,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"lamp\",\"name\":\"Lamp\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "config_yaml": "homeassistant:\n  name: YAML Home\n  latitude: '51.5'\n  longitude: -0.12\n  elevation: 11\n  radius: 80\n  unit_system: imperial\n  currency: GBP\n  country: GB\n  language: en-GB\n  customize:\n    input_boolean.lamp:\n      friendly_name: Lampy\n      icon: mdi:lamp\n  customize_domain:\n    input_boolean:\n      assumed_state: true\n  customize_glob:\n    input_boolean.l*:\n      x: 1\n",
+     "barrier": 62902,
+     "recv": [],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 63000, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"reload_core_config\"}",
+     "barrier": 63001,
+     "recv": [
+      "{\"id\":63000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid238}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 63100, \"type\": \"get_config\"}",
+     "barrier": 63101,
+     "recv": [
+      "{\"id\":63100,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"yaml\",\"country\":\"GB\",\"currency\":\"GBP\",\"debug\":false,\"elevation\":11,\"external_url\":null,\"internal_url\":null,\"language\":\"en-GB\",\"latitude\":51.5,\"location_name\":\"YAML Home\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":-0.12,\"radius\":80,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"mi\",\"accumulated_precipitation\":\"in\",\"area\":\"ft²\",\"mass\":\"lb\",\"pressure\":\"psi\",\"temperature\":\"°F\",\"volume\":\"gal\",\"wind_speed\":\"mph\"},\"version\":\"2026.12.0.dev0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 63200, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"update_entity\", \"service_data\": {\"entity_id\": \"input_boolean.lamp\"}}",
+     "barrier": 63201,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_boolean.lamp\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid239}\",\"a\":{\"friendly_name\":\"Lampy\",\"assumed_state\":true,\"x\":1,\"icon\":\"mdi:lamp\"}}}}},\"id\":62700}",
+      "{\"id\":63200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid240}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "config_yaml": "homeassistant:\n  latitude: 100\n  bogus: 1\n",
+     "barrier": 63202,
+     "recv": [],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 63300, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"reload_core_config\"}",
+     "barrier": 63301,
+     "recv": [
+      "{\"id\":63300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid latitude at 'latitude'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "config_yaml": "homeassistant: !include nope.yaml\n",
+     "barrier": 63302,
+     "recv": [],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 63400, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"reload_core_config\"}",
+     "barrier": 63401,
+     "recv": [
+      "{\"id\":63400,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"home_assistant_error\",\"message\":\"Failed to reload the Home Assistant Core configuration -   in \\\"{config}/configuration.yaml\\\", line 1, column 16: Unable to read file {config}/nope.yaml\",\"translation_key\":\"core_config_reload_failed\",\"translation_placeholders\":{\"error\":\"  in \\\"{config}/configuration.yaml\\\", line 1, column 16: Unable to read file {config}/nope.yaml\"},\"translation_domain\":\"homeassistant\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "config_yaml": null,
+     "barrier": 63402,
+     "recv": [],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 63500, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"reload_core_config\"}",
+     "barrier": 63501,
+     "recv": [
+      "{\"id\":63500,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid241}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 63600, \"type\": \"get_config\"}",
+     "barrier": 63601,
+     "recv": [
+      "{\"id\":63600,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"NL\",\"currency\":\"EUR\",\"debug\":false,\"elevation\":2,\"external_url\":null,\"internal_url\":null,\"language\":\"en\",\"latitude\":52.3731,\"location_name\":\"Hago Golden\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":150,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Amsterdam\",\"unit_system\":{\"length\":\"km\",\"accumulated_precipitation\":\"mm\",\"area\":\"m²\",\"mass\":\"g\",\"pressure\":\"Pa\",\"temperature\":\"°C\",\"volume\":\"L\",\"wind_speed\":\"m/s\"},\"version\":\"2026.12.0.dev0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 63700, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"update_entity\", \"service_data\": {\"entity_id\": \"input_boolean.lamp\"}}",
+     "barrier": 63701,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_boolean.lamp\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid242}\",\"a\":{\"friendly_name\":\"Lamp\"}},\"-\":{\"a\":[\"x\",\"icon\",\"assumed_state\"]}}}},\"id\":62700}",
+      "{\"id\":63700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid243}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 63800, \"type\": \"input_boolean/delete\", \"input_boolean_id\": \"lamp\"}",
+     "barrier": 63801,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"r\":[\"input_boolean.lamp\"]},\"id\":62700}",
+      "{\"id\":63800,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    }
+   ],
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "auth": {
+    "recv": [
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+    ]
+   }
+  },
+  {
+   "name": "revoke",
+   "steps": [
+    {
+     "send": "{\"id\": 63900, \"type\": \"auth/refresh_tokens\"}",
+     "capture": {
+      "current_token_id": "cur"
+     },
+     "barrier": 63901,
+     "recv": [
+      "{\"id\":63900,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\":64000,\"type\":\"auth/delete_refresh_token\",\"refresh_token_id\":\"{cur}\"}",
+     "barrier": 64001,
      "recv": [],
      "closed": true
     }
@@ -5821,10 +5957,10 @@
    "name": "revoke_all",
    "steps": [
     {
-     "send": "{\"id\": 62900, \"type\": \"auth/delete_all_refresh_tokens\"}",
-     "barrier": 62901,
+     "send": "{\"id\": 64100, \"type\": \"auth/delete_all_refresh_tokens\"}",
+     "barrier": 64101,
      "recv": [
-      "{\"id\":62900,\"type\":\"result\",\"success\":true,\"result\":{}}"
+      "{\"id\":64100,\"type\":\"result\",\"success\":true,\"result\":{}}"
      ],
      "closed": true
     }

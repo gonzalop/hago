@@ -9,21 +9,10 @@ import (
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/httpapi"
-	"github.com/gonzalop/hago/internal/metadata"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/wsapi"
 )
-
-// inSet is probatio.In over a set, with msg.
-func inSet(set map[string]bool, msg string) schema.Validator {
-	return func(v any) (any, error) {
-		if s, ok := v.(string); ok && set[s] {
-			return s, nil
-		}
-		return nil, schema.Errorf(msg)
-	}
-}
 
 // unitSystem is unit_system.validate_unit_system.
 func unitSystem(v any) (any, error) {
@@ -40,12 +29,12 @@ func unitSystem(v any) (any, error) {
 var (
 	urlOrNone   = schema.Any(schema.URLNoPath, schema.Literal(nil))
 	coreUpdKeys = []schema.Field{
-		schema.F(schema.Optional("country"), inSet(metadata.Countries, "invalid ISO 3166 formatted country")),
-		schema.F(schema.Optional("currency"), inSet(coreconfig.ActiveCurrencies, "invalid ISO 4217 formatted currency")),
+		schema.F(schema.Optional("country"), coreconfig.Country),
+		schema.F(schema.Optional("currency"), coreconfig.Currency),
 		schema.F(schema.Optional("elevation"), schema.CoerceInt),
 		schema.F(schema.Optional("external_url"), urlOrNone),
 		schema.F(schema.Optional("internal_url"), urlOrNone),
-		schema.F(schema.Optional("language"), inSet(metadata.Languages, "invalid RFC 5646 formatted language")),
+		schema.F(schema.Optional("language"), coreconfig.Language),
 		schema.F(schema.Optional("latitude"), schema.Latitude),
 		schema.F(schema.Optional("location_name"), schema.Str),
 		schema.F(schema.Optional("longitude"), schema.Longitude),

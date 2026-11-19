@@ -58,6 +58,7 @@ import (
 	"github.com/gonzalop/hago/internal/httpapi/httpws"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
+	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/template"
 	"github.com/gonzalop/hago/internal/wsapi"
 )
@@ -135,15 +136,14 @@ func Start(o Options) (*Instance, error) {
 		return nil, err
 	}
 	cfg := coreconfig.New(h, coreconfig.Options{Issues: reg.Issues})
-	if err := cfg.Load(); err != nil {
+	if err := processCoreConfig(cfg, yamlCfg, o.Log); err != nil {
 		return nil, err
 	}
-	cfg.RaiseIssues()
 	id, err := coreconfig.InstanceID(h)
 	if err != nil {
 		return nil, err
 	}
-	m := entity.NewManager(h, reg, entity.Options{Log: o.Log})
+	m := entity.NewManager(h, reg, entity.Options{Log: o.Log, Customize: cfg.Customize})
 	if err := m.LoadRestoreState(false); err != nil {
 		return nil, err
 	}
@@ -152,8 +152,9 @@ func Start(o Options) (*Instance, error) {
 		return nil, err
 	}
 	in := &Instance{Hass: h, Config: cfg, Registries: reg, Entities: m, InstanceID: id, stopReq: make(chan bool, 1)}
-	// shortcut: auth_providers from configuration.yaml arrive with the
-	// YAML loader (stage 3); until then the default homeassistant provider.
+	// shortcut: auth_providers and auth_mfa_modules from
+	// configuration.yaml are validated but not used: always the
+	// homeassistant provider.
 	am, err := auth.New(h, auth.Options{Lookup: auth.RegistryLookup(reg), TrustedProxies: func() []netip.Prefix {
 		if in.HTTP == nil {
 			return nil
@@ -268,6 +269,7 @@ func Start(o Options) (*Instance, error) {
 		}
 		checkConfig := func() *checkconfig.Result { return checkconfig.Check(o.ConfigDir, o.Log) }
 		homeassistant.SetupServices(homeassistant.Options{Auth: am, Entities: m, Config: cfg, CustomTemplates: customTemplates,
+			LoadYAML:    loadYAML,
 			CheckConfig: func() string { return checkConfig().ErrorStr() }, Notify: notifications.Notify, Stop: func(restart bool) {
 				select {
 				case in.stopReq <- restart:
@@ -363,4 +365,25 @@ func upgradeVersionFile(h *core.Hass) error {
 	}
 	h.Log.Info(fmt.Sprintf("Upgrading configuration directory from %s to %s", prev, compat.HAVersion))
 	return os.WriteFile(path, []byte(compat.HAVersion), 0o644)
+}
+
+// processCoreConfig applies the homeassistant section of configuration.yaml
+// (async_process_ha_core_config in async_from_config_dict). An invalid
+// section stops the start.
+//
+// shortcut: HA logs the error and comes up in recovery mode; hago has no
+// recovery mode and refuses to start.
+func processCoreConfig(cfg *coreconfig.Config, yamlCfg *config.Config, log *slog.Logger) error {
+	const domain = "homeassistant"
+	section, ok := yamlCfg.Data.GetStr(domain)
+	if !ok {
+		section = pyval.NewDict()
+	}
+	err := cfg.ProcessYAML(section)
+	if _, ok := errors.AsType[*schema.Invalid](err); ok {
+		msg := yamlCfg.SchemaErrorAt(err, []any{domain}, domain, "")
+		log.Error(msg)
+		return errors.New(msg)
+	}
+	return err
 }

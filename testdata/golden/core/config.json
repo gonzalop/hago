@@ -654,6 +654,323 @@
     },
     "version": "2026.12.0.dev0"
    }
+  },
+  {
+   "name": "yaml_full",
+   "yaml": {
+    "name": "Cabin",
+    "latitude": "45.5",
+    "longitude": 7,
+    "elevation": "300",
+    "radius": 50,
+    "time_zone": "Europe/Rome",
+    "unit_system": "imperial",
+    "currency": "ITL",
+    "country": "IT",
+    "language": "it",
+    "external_url": "https://x.example.com",
+    "internal_url": "http://10.0.0.5:8123",
+    "debug": true,
+    "customize": {
+     "light.a": {
+      "friendly_name": "A",
+      "icon": "mdi:a"
+     }
+    },
+    "customize_domain": {
+     "light": {
+      "icon": "mdi:d",
+      "x": 1
+     }
+    },
+    "customize_glob": {
+     "light.k*": {
+      "icon": "mdi:g"
+     },
+     "*_1": {
+      "y": 2
+     }
+    },
+    "packages": {
+     "p": {
+      "homeassistant": {
+       "customize": {
+        "light.b": {
+         "icon": "mdi:p"
+        }
+       }
+      }
+     },
+     "q": {
+      "homeassistant": {
+       "customize": 5
+      }
+     }
+    }
+   },
+   "error": null,
+   "events": [],
+   "stored": "{\n  \"version\": 1,\n  \"minor_version\": 4,\n  \"key\": \"core.config\",\n  \"data\": {\n    \"latitude\": 40.7128,\n    \"longitude\": -74.006,\n    \"elevation\": 10,\n    \"unit_system_v2\": \"metric\",\n    \"location_name\": \"New York\",\n    \"time_zone\": \"America/New_York\",\n    \"external_url\": null,\n    \"internal_url\": null,\n    \"currency\": \"USD\",\n    \"country\": \"US\",\n    \"language\": \"es\",\n    \"radius\": 200\n  }\n}",
+   "issues": [
+    {
+     "issue_id": "historic_currency",
+     "is_fixable": false,
+     "learn_more_url": "homeassistant://config/general",
+     "severity": "warning",
+     "translation_key": "historic_currency",
+     "translation_placeholders": {
+      "currency": "ITL"
+     }
+    },
+    {
+     "issue_id": "imperial_unit_system",
+     "is_fixable": false,
+     "learn_more_url": "homeassistant://config/general",
+     "severity": "warning",
+     "translation_key": "imperial_unit_system",
+     "translation_placeholders": null
+    }
+   ],
+   "customize": {
+    "light.a": {
+     "icon": "mdi:a",
+     "x": 1,
+     "friendly_name": "A"
+    },
+    "light.b": {
+     "icon": "mdi:p",
+     "x": 1
+    },
+    "light.kitchen_1": {
+     "icon": "mdi:g",
+     "x": 1,
+     "y": 2
+    },
+    "switch.x": {},
+    "sensor.t_1": {
+     "y": 2
+    }
+   },
+   "as_dict": {
+    "config_source": "yaml",
+    "country": "IT",
+    "currency": "ITL",
+    "debug": true,
+    "elevation": 300,
+    "external_url": "https://x.example.com",
+    "internal_url": "http://10.0.0.5:8123",
+    "language": "it",
+    "latitude": 45.5,
+    "location_name": "Cabin",
+    "longitude": 7.0,
+    "radius": 50,
+    "recovery_mode": false,
+    "safe_mode": false,
+    "state": "RUNNING",
+    "time_zone": "Europe/Rome",
+    "unit_system": {
+     "length": "mi",
+     "accumulated_precipitation": "in",
+     "area": "ft²",
+     "mass": "lb",
+     "pressure": "psi",
+     "temperature": "°F",
+     "volume": "gal",
+     "wind_speed": "mph"
+    },
+    "version": "2026.12.0.dev0"
+   }
+  },
+  {
+   "name": "yaml_customize_only",
+   "yaml": {
+    "customize": {
+     "switch.x": {
+      "assumed_state": "yes"
+     }
+    }
+   },
+   "error": null,
+   "events": [],
+   "stored": "{\n  \"version\": 1,\n  \"minor_version\": 4,\n  \"key\": \"core.config\",\n  \"data\": {\n    \"latitude\": 40.7128,\n    \"longitude\": -74.006,\n    \"elevation\": 10,\n    \"unit_system_v2\": \"metric\",\n    \"location_name\": \"New York\",\n    \"time_zone\": \"America/New_York\",\n    \"external_url\": null,\n    \"internal_url\": null,\n    \"currency\": \"USD\",\n    \"country\": \"US\",\n    \"language\": \"es\",\n    \"radius\": 200\n  }\n}",
+   "issues": [],
+   "customize": {
+    "light.a": {},
+    "light.b": {},
+    "light.kitchen_1": {},
+    "switch.x": {
+     "assumed_state": true
+    },
+    "sensor.t_1": {}
+   },
+   "as_dict": {
+    "config_source": "storage",
+    "country": "US",
+    "currency": "USD",
+    "debug": true,
+    "elevation": 10,
+    "external_url": null,
+    "internal_url": null,
+    "language": "es",
+    "latitude": 40.7128,
+    "location_name": "New York",
+    "longitude": -74.006,
+    "radius": 200,
+    "recovery_mode": false,
+    "safe_mode": false,
+    "state": "RUNNING",
+    "time_zone": "America/New_York",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "version": "2026.12.0.dev0"
+   }
+  },
+  {
+   "name": "yaml_invalid",
+   "yaml": {
+    "latitude": 100
+   },
+   "error": "invalid latitude at 'latitude'",
+   "events": [],
+   "stored": "{\n  \"version\": 1,\n  \"minor_version\": 4,\n  \"key\": \"core.config\",\n  \"data\": {\n    \"latitude\": 40.7128,\n    \"longitude\": -74.006,\n    \"elevation\": 10,\n    \"unit_system_v2\": \"metric\",\n    \"location_name\": \"New York\",\n    \"time_zone\": \"America/New_York\",\n    \"external_url\": null,\n    \"internal_url\": null,\n    \"currency\": \"USD\",\n    \"country\": \"US\",\n    \"language\": \"es\",\n    \"radius\": 200\n  }\n}",
+   "issues": [],
+   "customize": {
+    "light.a": {},
+    "light.b": {},
+    "light.kitchen_1": {},
+    "switch.x": {
+     "assumed_state": true
+    },
+    "sensor.t_1": {}
+   },
+   "as_dict": {
+    "config_source": "storage",
+    "country": "US",
+    "currency": "USD",
+    "debug": true,
+    "elevation": 10,
+    "external_url": null,
+    "internal_url": null,
+    "language": "es",
+    "latitude": 40.7128,
+    "location_name": "New York",
+    "longitude": -74.006,
+    "radius": 200,
+    "recovery_mode": false,
+    "safe_mode": false,
+    "state": "RUNNING",
+    "time_zone": "America/New_York",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "version": "2026.12.0.dev0"
+   }
+  },
+  {
+   "name": "yaml_us_customary",
+   "yaml": {
+    "unit_system": "us_customary",
+    "country": "US"
+   },
+   "error": null,
+   "events": [],
+   "stored": "{\n  \"version\": 1,\n  \"minor_version\": 4,\n  \"key\": \"core.config\",\n  \"data\": {\n    \"latitude\": 40.7128,\n    \"longitude\": -74.006,\n    \"elevation\": 10,\n    \"unit_system_v2\": \"metric\",\n    \"location_name\": \"New York\",\n    \"time_zone\": \"America/New_York\",\n    \"external_url\": null,\n    \"internal_url\": null,\n    \"currency\": \"USD\",\n    \"country\": \"US\",\n    \"language\": \"es\",\n    \"radius\": 200\n  }\n}",
+   "issues": [],
+   "customize": {
+    "light.a": {},
+    "light.b": {},
+    "light.kitchen_1": {},
+    "switch.x": {},
+    "sensor.t_1": {}
+   },
+   "as_dict": {
+    "config_source": "yaml",
+    "country": "US",
+    "currency": "USD",
+    "debug": true,
+    "elevation": 10,
+    "external_url": null,
+    "internal_url": null,
+    "language": "es",
+    "latitude": 40.7128,
+    "location_name": "New York",
+    "longitude": -74.006,
+    "radius": 200,
+    "recovery_mode": false,
+    "safe_mode": false,
+    "state": "RUNNING",
+    "time_zone": "America/New_York",
+    "unit_system": {
+     "length": "mi",
+     "accumulated_precipitation": "in",
+     "area": "ft²",
+     "mass": "lb",
+     "pressure": "psi",
+     "temperature": "°F",
+     "volume": "gal",
+     "wind_speed": "mph"
+    },
+    "version": "2026.12.0.dev0"
+   }
+  },
+  {
+   "name": "yaml_empty",
+   "yaml": {},
+   "error": null,
+   "events": [],
+   "stored": "{\n  \"version\": 1,\n  \"minor_version\": 4,\n  \"key\": \"core.config\",\n  \"data\": {\n    \"latitude\": 40.7128,\n    \"longitude\": -74.006,\n    \"elevation\": 10,\n    \"unit_system_v2\": \"metric\",\n    \"location_name\": \"New York\",\n    \"time_zone\": \"America/New_York\",\n    \"external_url\": null,\n    \"internal_url\": null,\n    \"currency\": \"USD\",\n    \"country\": \"US\",\n    \"language\": \"es\",\n    \"radius\": 200\n  }\n}",
+   "issues": [],
+   "customize": {
+    "light.a": {},
+    "light.b": {},
+    "light.kitchen_1": {},
+    "switch.x": {},
+    "sensor.t_1": {}
+   },
+   "as_dict": {
+    "config_source": "storage",
+    "country": "US",
+    "currency": "USD",
+    "debug": true,
+    "elevation": 10,
+    "external_url": null,
+    "internal_url": null,
+    "language": "es",
+    "latitude": 40.7128,
+    "location_name": "New York",
+    "longitude": -74.006,
+    "radius": 200,
+    "recovery_mode": false,
+    "safe_mode": false,
+    "state": "RUNNING",
+    "time_zone": "America/New_York",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "version": "2026.12.0.dev0"
+   }
   }
  ]
 }

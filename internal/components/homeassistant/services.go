@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/gonzalop/hago/internal/auth"
+	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/entity"
@@ -25,6 +26,9 @@ type Options struct {
 	Stop func(restart bool)
 	// CustomTemplates is what reload_custom_templates reloads.
 	CustomTemplates *template.CustomTemplates
+	// LoadYAML is async_hass_config_yaml, for reload_core_config; nil
+	// makes it a no-op.
+	LoadYAML func() (*config.Config, error)
 	// CheckConfig is conf_util.async_check_ha_config_file: the errors
 	// of configuration.yaml, "" when it is valid. nil finds none.
 	CheckConfig func() string
@@ -37,9 +41,8 @@ const RestartExitCode = 100
 
 // SetupServices is async_setup_services.
 //
-// shortcut: hago has no config entries yet and reads no core config
-// from YAML, so reload_core_config has nothing to reload,
-// reload_config_entry never finds an entry, and restart ignores
+// shortcut: hago has no config entries yet, so reload_config_entry
+// never finds an entry, and restart ignores
 // safe_mode. HA's startup checks
 // (deprecated install methods, the legacy almond user) are about HA's
 // installs, not hago's.
@@ -95,7 +98,20 @@ func SetupServices(o Options) {
 	reg("update_entity", dictSchema(schema.NewDict(schema.PreventExtra,
 		schema.F(schema.Optional(entity.KeyEntityID), entity.EntityIDs)).Validate),
 		func(ctx context.Context, call *core.ServiceCall) error { return updateEntity(ctx, o, call) })
-	admin("reload_core_config", nil, func(*core.ServiceCall) error { return nil })
+	admin("reload_core_config", nil, func(*core.ServiceCall) error {
+		if o.LoadYAML == nil {
+			return nil
+		}
+		conf, err := o.LoadYAML()
+		if err != nil {
+			return &coreReloadFailed{err}
+		}
+		section, _ := conf.Data.GetStr(Domain)
+		if !pyval.Truthy(section) {
+			section = pyval.NewDict()
+		}
+		return o.Config.ProcessYAML(section)
+	})
 	admin("set_location", schema.NewDict(schema.PreventExtra,
 		schema.F(schema.Required("latitude"), schema.Latitude),
 		schema.F(schema.Required("longitude"), schema.Longitude),
@@ -258,4 +274,15 @@ func reloadAll(h *core.Hass, call *core.ServiceCall) error {
 		}
 	}
 	return first
+}
+
+// coreReloadFailed is the core_config_reload_failed HomeAssistantError.
+type coreReloadFailed struct{ err error }
+
+func (e *coreReloadFailed) Error() string {
+	return "Failed to reload the Home Assistant Core configuration - " + e.err.Error()
+}
+
+func (e *coreReloadFailed) Translation() *core.Translation {
+	return &core.Translation{Domain: Domain, Key: "core_config_reload_failed", Placeholders: map[string]string{"error": e.err.Error()}}
 }

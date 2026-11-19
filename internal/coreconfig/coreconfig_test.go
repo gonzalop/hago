@@ -25,6 +25,10 @@ type goldenStep struct {
 	Stored *string         `json:"stored"`
 	Issues json.RawMessage `json:"issues"`
 	AsDict json.RawMessage `json:"as_dict"`
+	// YAML and Customize are set on the async_process_ha_core_config
+	// steps.
+	YAML      json.RawMessage            `json:"yaml"`
+	Customize map[string]json.RawMessage `json:"customize"`
 }
 
 // norm decodes JSON keeping numbers as written, so 0 and 0.0 differ.
@@ -94,6 +98,12 @@ func TestGolden(t *testing.T) {
 				t.Fatal(err)
 			}
 			gotErr = c.Load()
+		case s.YAML != nil:
+			conf, err := pyval.FromJSON(s.YAML)
+			if err != nil {
+				t.Fatal(err)
+			}
+			gotErr = c.ProcessYAML(conf)
 		case s.Kwargs != nil:
 			kw, err := pyval.FromJSON(s.Kwargs)
 			if err != nil {
@@ -162,6 +172,20 @@ func TestGolden(t *testing.T) {
 		if got, want := pyJSON(t, d), any(wantDict); !reflect.DeepEqual(got, want) {
 			t.Errorf("%s: as_dict\n%v\nwant\n%v", s.Name, got, want)
 		}
+		for id, raw := range s.Customize {
+			got := c.Customize(id)
+			if got == nil {
+				got = pyval.NewDict()
+			}
+			// Compare as Python would print them, so the key order counts.
+			want, err := pyval.FromJSON(raw)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if pyval.Repr(got) != pyval.Repr(want) {
+				t.Errorf("%s: customize %s %s, want %s", s.Name, id, pyval.Repr(got), pyval.Repr(want))
+			}
+		}
 	}
 	if h.TimeZone().String() != c.TimeZone() || units.For(h) != c.Units() {
 		t.Errorf("instance zone/units not synced: %v %v", h.TimeZone(), units.For(h).Name)
@@ -225,5 +249,38 @@ func TestComponents(t *testing.T) {
 	}
 	if got := c.TopLevel(); !reflect.DeepEqual(got, []string{"light"}) {
 		t.Error(got)
+	}
+}
+
+// TestProcessYAMLAllowlists covers what the golden drops as machine
+// dependent: allowlist_external_dirs (with media_dirs) and
+// allowlist_external_urls, which reloads add to.
+func TestProcessYAMLAllowlists(t *testing.T) {
+	h, _ := newHass(t)
+	c := New(h, Options{})
+	extra, media := t.TempDir(), t.TempDir()
+	conf := pyval.DictOf("allowlist_external_dirs", pyval.NewList(extra, extra), "media_dirs", pyval.DictOf("local", media),
+		"allowlist_external_urls", "http://a.example.com")
+	if err := c.ProcessYAML(conf); err != nil {
+		t.Fatal(err)
+	}
+	if err := c.ProcessYAML(pyval.DictOf("whitelist_external_dirs", extra, "allowlist_external_urls", "http://b.example.com/")); err != nil {
+		t.Fatal(err)
+	}
+	d := c.AsDict()
+	dirs, _ := d.GetStr("allowlist_external_dirs")
+	urls, _ := d.GetStr("allowlist_external_urls")
+	media = c.Path("media")
+	if isDockerEnv() {
+		media = "/media"
+	}
+	if got, want := pyval.Repr(dirs), pyval.Repr(pyval.NewList(c.Path("www"), media, extra)); got != want {
+		t.Errorf("dirs %s, want %s", got, want)
+	}
+	if got, want := pyval.Repr(urls), pyval.Repr(pyval.NewList("http://a.example.com/", "http://b.example.com/")); got != want {
+		t.Errorf("urls %s, want %s", got, want)
+	}
+	if c.Source() != SourceDefault {
+		t.Errorf("source %s", c.Source())
 	}
 }
