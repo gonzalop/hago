@@ -2,10 +2,8 @@ package text
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"maps"
-	"os"
 	"strings"
 	"testing"
 
@@ -68,57 +66,6 @@ func TestGolden(t *testing.T) {
 	})
 }
 
-// rejected are the Python patterns hago refuses (see pattern.go).
-var rejected = map[string]bool{
-	`(?a)\w+$`: true, `(?x) a b c`: true, `\bab`: true, `a\Bb`: true, `(?=a)`: true,
-	`(?!a)a`: true, `(?<=a)b`: true, `(a)\1`: true, `(?P<n>a)(?P=n)`: true, `(?>a)`: true,
-	`a*+`: true, `(?#c)a`: true, `(a)?(?(1)b|c)`: true, `[[:alpha:]]`: true, `\N{DIGIT ONE}`: true,
-	`a$b`: true, `a{1001}`: true,
-}
-
-func TestGoldenPatterns(t *testing.T) {
-	raw, err := os.ReadFile("../../../testdata/golden/platform/text_regex.json")
-	if err != nil {
-		t.Fatal(err)
-	}
-	var cases []struct {
-		Pattern string  `json:"pattern"`
-		Value   *string `json:"value"`
-		Match   *bool   `json:"match"`
-	}
-	if err := json.Unmarshal(raw, &cases); err != nil {
-		t.Fatal(err)
-	}
-	seen := map[string]bool{}
-	for _, c := range cases {
-		re, err := CompilePattern(c.Pattern)
-		if c.Match == nil {
-			if err == nil {
-				t.Errorf("%q: Python rejects it, hago compiled %s", c.Pattern, re)
-			}
-			continue
-		}
-		if err != nil {
-			if !rejected[c.Pattern] {
-				t.Errorf("%q: unexpected error %v", c.Pattern, err)
-			}
-			seen[c.Pattern] = true
-			continue
-		}
-		if rejected[c.Pattern] {
-			t.Errorf("%q: listed as rejected but compiled", c.Pattern)
-		}
-		if got := re.MatchString(*c.Value); got != *c.Match {
-			t.Errorf("%q match %q: got %v, want %v (go %s)", c.Pattern, *c.Value, got, *c.Match, re)
-		}
-	}
-	for p, r := range rejected {
-		if r && !seen[p] {
-			t.Errorf("%q: not in the golden", p)
-		}
-	}
-}
-
 func setup(t *testing.T, ents ...entity.Entity) *platformtest.Env {
 	t.Helper()
 	env := platformtest.NewEnv(t)
@@ -172,7 +119,7 @@ func TestSetValueErrors(t *testing.T) {
 	p := newSetter("P", "ab")
 	p.AttrPattern = entity.Set(new("^[a-z]+$"))
 	bad := newSetter("Bad", "ab")
-	bad.AttrPattern = entity.Set(new(`(?=a)`))
+	bad.AttrPattern = entity.Set(new(`(?ai)(k)\1`))
 	bad.AttrNativeValue = entity.Set[*string](nil)
 	env := setup(t, a, p, bad)
 
@@ -185,7 +132,7 @@ func TestSetValueErrors(t *testing.T) {
 	wantSVE(t, set(env, "text.p", "a1"), "value_pattern_mismatch",
 		map[string]string{"value": "a1", "entity_id": "text.p", "pattern": "^[a-z]+$"},
 		"Value a1 for text.p doesn't match pattern ^[a-z]+$.")
-	if err := set(env, "text.bad", "a"); err == nil || !strings.Contains(err.Error(), "unsupported regex syntax (?=") {
+	if err := set(env, "text.bad", "a"); err == nil || !strings.Contains(err.Error(), "unsupported regular expression") {
 		t.Fatalf("unsupported pattern: %v", err)
 	}
 	if len(a.got)+len(p.got)+len(bad.got) != 0 {

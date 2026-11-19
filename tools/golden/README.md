@@ -33,6 +33,7 @@ golden:
 | `template_skip.txt` | tests whose renders are not recorded |
 | `summary.py` | prints the table from `_summary.json` |
 | `storage_seed.py` | seeds a throwaway HA instance for `.storage` fixtures |
+| `pyre_cases.py` | Python `re` results for `internal/pyre` (`python3 -I tools/golden/pyre_cases.py testdata/golden/pyre/re.json`) |
 
 ## Template goldens
 

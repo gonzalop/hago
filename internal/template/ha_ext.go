@@ -91,6 +91,7 @@ func NewHAEnv() *Env {
 	registerCollection(e)
 	registerFunctional(e)
 	registerSerialization(e)
+	registerRegex(e)
 	return e
 }
 

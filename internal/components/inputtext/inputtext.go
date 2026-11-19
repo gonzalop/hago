@@ -12,6 +12,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/text"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
+	"github.com/gonzalop/hago/internal/pyre"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/wsapi"
@@ -101,7 +102,7 @@ func (e *InputText) isValid(value string) bool {
 	if pat == nil {
 		return true
 	}
-	re, err := text.CompilePattern(*pat)
+	re, err := pyre.Compile(*pat, 0)
 	return err == nil && re.MatchString(value)
 }
 
@@ -145,7 +146,7 @@ func (e *InputText) SetValue(_ context.Context, value string) error {
 		if n := int64(utf8.RuneCountInString(value)); n < lo || n > hi {
 			msg = fmt.Sprintf("Invalid value: %s (length range %d - %d)", value, lo, hi)
 		} else if pat := e.Pattern(); pat != nil {
-			if re, err := text.CompilePattern(*pat); err != nil || !re.MatchString(value) {
+			if re, err := pyre.Compile(*pat, 0); err != nil || !re.MatchString(value) {
 				msg = fmt.Sprintf("Invalid value: %s (does not match pattern %s)", value, *pat)
 			}
 		}

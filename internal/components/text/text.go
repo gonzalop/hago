@@ -12,6 +12,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
+	"github.com/gonzalop/hago/internal/pyre"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
 )
@@ -169,11 +170,12 @@ func matches(p Properties, value string) (bool, error) {
 	if pat == nil {
 		return true, nil
 	}
-	re, err := CompilePattern(*pat)
+	re, err := pyre.Compile(*pat, 0)
 	if err != nil {
 		return false, err
 	}
-	return re.MatchString(value), nil
+	m, err := re.Match(value)
+	return m != nil, err
 }
 
 // State is the native value (final). A value outside the length limits
