@@ -387,8 +387,7 @@ func (c *common) logResultError(attribute string, value any, expected string) {
 }
 
 // addedToHass is TemplateEntity.async_added_to_hass: the templates start
-// tracking once hass starts.
-// shortcut: no restore of the last state (RestoreEntity).
+// tracking once hass starts, then the last state is restored.
 func (c *common) addedToHass() {
 	c.mu.Lock()
 	c.b.Mutate(c.setupTemplates)
@@ -396,10 +395,88 @@ func (c *common) addedToHass() {
 	h := c.b.Hass()
 	if s := h.State(); s == core.StateStarting || s == core.StateRunning {
 		c.startup()
+	} else {
+		unsub := h.Bus.ListenOnce(core.EventHomeAssistantStart, func(*core.Event) { c.startup() })
+		c.b.OnRemove(unsub)
+	}
+	c.restoreLastState()
+}
+
+// stateRestorer is the platform part of async_restore_last_state. Its
+// methods run with the attribute lock held.
+type stateRestorer interface {
+	// restoredSet reports whether a _restore_state_properties attribute
+	// is not None.
+	restoredSet() bool
+	// restoreLastStateState is restore_last_state_state.
+	restoreLastStateState(last *core.State) bool
+}
+
+// extraRestorer is a platform with _restore_state_extra_data.
+type extraRestorer interface {
+	// extraFromDict is _restore_state_extra_data.from_dict; nil is None.
+	extraFromDict(d *pyval.Dict) any
+	// restoreExtraData is restore_extra_data.
+	restoreExtraData(extra any)
+}
+
+// restoreLastState is async_restore_last_state.
+func (c *common) restoreLastState() {
+	r, ok := c.self.(stateRestorer)
+	if !ok {
 		return
 	}
-	unsub := h.Bus.ListenOnce(core.EventHomeAssistantStart, func(*core.Event) { c.startup() })
-	c.b.OnRemove(unsub)
+	last := c.b.LastState()
+	if last == nil {
+		return
+	}
+	x, hasExtra := c.self.(extraRestorer)
+	var extra any
+	if hasExtra {
+		d := c.b.LastExtraData()
+		if d == nil {
+			return
+		}
+		if extra = x.extraFromDict(d.AsDict()); extra == nil {
+			return
+		}
+	}
+	if last.State == core.StateUnknown || last.State == entity.StateUnavailable {
+		return
+	}
+	c.b.Mutate(func() {
+		if r.restoredSet() || !r.restoreLastStateState(last) {
+			return
+		}
+		c.restoreLastStateAttributes(last)
+		if hasExtra {
+			x.restoreExtraData(extra)
+		}
+	})
+}
+
+// restoreLastStateAttributes is restore_last_state_attributes.
+func (c *common) restoreLastStateAttributes(last *core.State) {
+	for _, a := range []struct {
+		conf, attr string
+		field      **string
+	}{{"icon", "icon", &c.icon}, {"name", "friendly_name", &c.name}, {"picture", "entity_picture", &c.picture}} {
+		if _, ok := c.conf.GetStr(a.conf); !ok {
+			continue
+		}
+		if v, ok := last.Attributes.GetStr(a.attr); ok {
+			*a.field = optStr(v)
+		}
+	}
+	c.extra = pyval.NewDict()
+	if c.attrTemplates == nil {
+		return
+	}
+	for _, k := range c.attrTemplates.Keys() {
+		if v, ok := last.Attributes.Get(k); ok {
+			_ = c.extra.Set(k, v)
+		}
+	}
 }
 
 // startup is _async_template_startup.

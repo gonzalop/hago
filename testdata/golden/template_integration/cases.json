@@ -2423,5 +2423,437 @@
     }
    }
   ]
+ },
+ {
+  "name": "restore optimistic",
+  "yaml": "template:\n  - switch:\n      - name: Opt switch\n        unique_id: opt_switch\n        turn_on: []\n        turn_off: []\n    number:\n      - name: Opt number\n        set_value: []\n        max: 50\n    select:\n      - name: Opt select\n        options: \"{{ ['a', 'b', 'c'] }}\"\n        select_option: []\n    button:\n      - name: Push\n        icon: \"{{ 'mdi:gesture-tap' }}\"\n        press: []\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "states": {
+     "button.push": {
+      "state": "2026-06-14T10:00:00+00:00",
+      "attributes": {
+       "icon": "mdi:gesture-tap",
+       "friendly_name": "Push"
+      }
+     },
+     "number.opt_number": {
+      "state": "42.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 50.0,
+       "step": 1.0,
+       "mode": "auto",
+       "assumed_state": true,
+       "friendly_name": "Opt number"
+      }
+     },
+     "select.opt_select": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt select"
+      }
+     },
+     "switch.opt_switch": {
+      "state": "on",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Old switch"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "switch",
+      "turn_off",
+      {
+       "entity_id": "switch.opt_switch"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "button.push": {
+      "state": "2026-06-14T10:00:00+00:00",
+      "attributes": {
+       "icon": "mdi:gesture-tap",
+       "friendly_name": "Push"
+      }
+     },
+     "number.opt_number": {
+      "state": "42.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 50.0,
+       "step": 1.0,
+       "mode": "auto",
+       "assumed_state": true,
+       "friendly_name": "Opt number"
+      }
+     },
+     "select.opt_select": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt select"
+      }
+     },
+     "switch.opt_switch": {
+      "state": "off",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Old switch"
+      }
+     }
+    }
+   }
+  ],
+  "restore": [
+   [
+    "switch.opt_switch",
+    "on",
+    {
+     "friendly_name": "Old switch",
+     "assumed_state": true
+    },
+    null
+   ],
+   [
+    "number.opt_number",
+    "42.0",
+    {
+     "friendly_name": "Opt number"
+    },
+    {
+     "native_max_value": 60.0,
+     "native_min_value": null,
+     "native_step": 2.0,
+     "native_unit_of_measurement": "km",
+     "native_value": 42.0
+    }
+   ],
+   [
+    "select.opt_select",
+    "z",
+    {
+     "options": [
+      "x",
+      "z"
+     ]
+    },
+    {
+     "current_option": "z",
+     "options": [
+      "x",
+      "z"
+     ]
+    }
+   ],
+   [
+    "button.push",
+    "2026-06-14T10:00:00+00:00",
+    {
+     "icon": "mdi:old",
+     "friendly_name": "Push"
+    },
+    null
+   ]
+  ],
+  "restored": {
+   "logs": [],
+   "states": {
+    "button.push": {
+     "state": "2026-06-14T10:00:00+00:00",
+     "attributes": {
+      "icon": "mdi:old",
+      "friendly_name": "Push"
+     }
+    },
+    "number.opt_number": {
+     "state": "42.0",
+     "attributes": {
+      "min": 0.0,
+      "max": 60.0,
+      "step": 2.0,
+      "mode": "auto",
+      "assumed_state": true,
+      "friendly_name": "Opt number"
+     }
+    },
+    "select.opt_select": {
+     "state": "z",
+     "attributes": {
+      "options": [
+       "x",
+       "z"
+      ],
+      "assumed_state": true,
+      "friendly_name": "Opt select"
+     }
+    },
+    "switch.opt_switch": {
+     "state": "on",
+     "attributes": {
+      "assumed_state": true,
+      "friendly_name": "Old switch"
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "restore with templates",
+  "yaml": "template:\n  - sensor:\n      - name: Restored\n        state: \"{{ states('sensor.c') }}\"\n        icon: \"{{ 'mdi:new' }}\"\n        attributes:\n          foo: \"{{ 'new' }}\"\n          bar: \"{{ 2 }}\"\n    binary_sensor:\n      - name: Door\n        state: \"{{ is_state('input_boolean.b', 'on') }}\"\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "states": {
+     "binary_sensor.door": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Door"
+      }
+     },
+     "sensor.restored": {
+      "state": "20",
+      "attributes": {
+       "foo": "new",
+       "bar": 2,
+       "icon": "mdi:new",
+       "friendly_name": "Old name"
+      }
+     }
+    }
+   }
+  ],
+  "restore": [
+   [
+    "sensor.restored",
+    "99",
+    {
+     "foo": "old",
+     "other": 1,
+     "icon": "mdi:old",
+     "friendly_name": "Old name"
+    },
+    {
+     "native_value": 99,
+     "native_unit_of_measurement": null
+    }
+   ],
+   [
+    "binary_sensor.door",
+    "on",
+    {
+     "friendly_name": "Door"
+    },
+    null
+   ]
+  ],
+  "restored": {
+   "logs": [],
+   "states": {
+    "binary_sensor.door": {
+     "state": "on",
+     "attributes": {
+      "friendly_name": "Door"
+     }
+    },
+    "sensor.restored": {
+     "state": "99",
+     "attributes": {
+      "foo": "old",
+      "icon": "mdi:old",
+      "friendly_name": "Old name"
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "restore skipped",
+  "yaml": "template:\n  - switch:\n      - name: Unknown switch\n        turn_on: []\n        turn_off: []\n    number:\n      - name: No extra\n        set_value: []\n    select:\n      - name: Bad extra\n        options: \"{{ ['a'] }}\"\n        select_option: []\n    sensor:\n      - name: Unavailable sensor\n        state: \"{{ 1 }}\"\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "states": {
+     "number.no_extra": {
+      "state": "unknown",
+      "attributes": {
+       "min": 0.0,
+       "max": 100.0,
+       "step": 1.0,
+       "mode": "auto",
+       "assumed_state": true,
+       "friendly_name": "No extra"
+      }
+     },
+     "select.bad_extra": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Bad extra"
+      }
+     },
+     "sensor.unavailable_sensor": {
+      "state": "1",
+      "attributes": {
+       "friendly_name": "Unavailable sensor"
+      }
+     },
+     "switch.unknown_switch": {
+      "state": "unknown",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Unknown switch"
+      }
+     }
+    }
+   }
+  ],
+  "restore": [
+   [
+    "switch.unknown_switch",
+    "unknown",
+    {},
+    null
+   ],
+   [
+    "number.no_extra",
+    "5.0",
+    {},
+    null
+   ],
+   [
+    "select.bad_extra",
+    "a",
+    {},
+    {
+     "options": [
+      "a"
+     ]
+    }
+   ],
+   [
+    "sensor.unavailable_sensor",
+    "unavailable",
+    {},
+    {
+     "native_value": 3,
+     "native_unit_of_measurement": null
+    }
+   ]
+  ],
+  "restored": {
+   "logs": [],
+   "states": {
+    "number.no_extra": {
+     "state": "unknown",
+     "attributes": {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto",
+      "assumed_state": true,
+      "friendly_name": "No extra"
+     }
+    },
+    "select.bad_extra": {
+     "state": "unknown",
+     "attributes": {
+      "options": [],
+      "assumed_state": true,
+      "friendly_name": "Bad extra"
+     }
+    },
+    "sensor.unavailable_sensor": {
+     "state": "unknown",
+     "attributes": {
+      "friendly_name": "Unavailable sensor"
+     }
+    },
+    "switch.unknown_switch": {
+     "state": "unknown",
+     "attributes": {
+      "assumed_state": true,
+      "friendly_name": "Unknown switch"
+     }
+    }
+   }
+  }
  }
 ]

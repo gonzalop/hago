@@ -14,7 +14,7 @@ import (
 
 // Sensor is StateSensorEntity.
 type Sensor struct {
-	sensor.Entity
+	sensor.RestoreEntity
 	common
 }
 
@@ -83,6 +83,20 @@ func (s *Sensor) validateDatetime(attribute, resolveAs string, requireTZ bool, r
 	}
 	s.logResultError(attribute, res, "expected a valid date")
 	return nil
+}
+
+func (s *Sensor) restoredSet() bool                      { return s.AttrNativeValue != nil }
+func (s *Sensor) restoreLastStateState(*core.State) bool { return true }
+func (s *Sensor) extraFromDict(d *pyval.Dict) any {
+	if x := sensor.ExtraStoredDataFromDict(d); x != nil {
+		return x
+	}
+	return nil
+}
+
+// restoreExtraData keeps the configured unit.
+func (s *Sensor) restoreExtraData(extra any) {
+	s.AttrNativeValue = extra.(*sensor.ExtraStoredData).NativeValue
 }
 
 // AddedToHass implements entity.AddedToHass.

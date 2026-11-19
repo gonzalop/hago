@@ -37,6 +37,38 @@ type goldenCase struct {
 	Name, YAML string
 	Inputs     [][]string
 	Steps      []goldenStep
+	// Restore are [entity_id, state, attributes, extra_data] a previous
+	// run saved; Restored the states before the start.
+	Restore  [][]json.RawMessage
+	Restored *goldenStep
+}
+
+// writeRestoreState writes the core.restore_state of gc.Restore, as
+// mock_restore_cache_with_extra_data stores it.
+func writeRestoreState(t *testing.T, dir string, gc goldenCase) {
+	items := []any{}
+	for _, r := range gc.Restore {
+		items = append(items, map[string]any{
+			"state": map[string]any{
+				"entity_id": r[0], "state": r[1], "attributes": r[2],
+				"last_changed": "2026-06-14T12:00:00+00:00", "last_reported": "2026-06-14T12:00:00+00:00",
+				"last_updated": "2026-06-14T12:00:00+00:00",
+				"context":      map[string]any{"id": "01J0000000000000000000000A", "parent_id": nil, "user_id": nil},
+			},
+			"extra_data": r[3],
+			"last_seen":  "2026-06-15T12:00:00+00:00",
+		})
+	}
+	b, err := json.Marshal(map[string]any{"version": 1, "minor_version": 1, "key": entity.RestoreStorageKey, "data": items})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Join(dir, storage.Dir), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, storage.Dir, entity.RestoreStorageKey), b, 0o600); err != nil {
+		t.Fatal(err)
+	}
 }
 
 // capture collects the messages of warnings and errors.
@@ -103,6 +135,9 @@ func replay(t *testing.T, gc goldenCase) {
 		}
 	}
 	write(gc.YAML)
+	if gc.Restore != nil {
+		writeRestoreState(t, dir, gc)
+	}
 	logs := &capture{}
 	log := slog.New(logs)
 	clk := core.NewManualClock(time.Date(2026, 6, 15, 12, 0, 0, 0, time.UTC))
@@ -120,6 +155,11 @@ func replay(t *testing.T, gc goldenCase) {
 		}
 	}
 	m := entity.NewManager(h, reg, entity.Options{Log: log, Translator: func(string, string, string) map[string]string { return nil }})
+	if gc.Restore != nil {
+		if err := m.LoadRestoreState(false); err != nil {
+			t.Fatal(err)
+		}
+	}
 	env := template.NewProductionEnv(h, testConfig{}, m)
 	load := func() (*config.Config, error) { return config.Load(dir, log) }
 	cfg, err := load()
@@ -129,6 +169,49 @@ func replay(t *testing.T, gc goldenCase) {
 	ctx := context.Background()
 	if _, err := Setup(ctx, Options{Entities: m, Templates: env, Config: cfg, Load: load}); err != nil {
 		t.Fatal(err)
+	}
+	check := func(where, errText string, gs goldenStep) {
+		if errText != gs.Error {
+			t.Errorf("%s: error %q, want %q", where, errText, gs.Error)
+		}
+		if got := logs.take(); !slices.Equal(got, gs.Logs) {
+			t.Errorf("%s: logs\n got %q\nwant %q", where, got, gs.Logs)
+		}
+		var ids []string
+		for _, st := range h.States.All() {
+			if !inputs[st.EntityID] {
+				ids = append(ids, st.EntityID)
+			}
+		}
+		slices.Sort(ids)
+		var want []string
+		for id := range gs.States {
+			want = append(want, id)
+		}
+		slices.Sort(want)
+		if !slices.Equal(ids, want) {
+			t.Errorf("%s: entities %v, want %v", where, ids, want)
+			return
+		}
+		for _, id := range ids {
+			st := h.States.Get(id)
+			w := gs.States[id]
+			if st.State != w.State {
+				t.Errorf("%s: %s state %q, want %q", where, id, st.State, w.State)
+			}
+			gotJSON, err := pyval.JSONDumps(st.Attributes, pyval.JSONOptions{Indent: -1})
+			if err != nil {
+				t.Fatal(err)
+			}
+			g, _ := pyval.FromJSON([]byte(gotJSON))
+			wv, _ := pyval.FromJSON(w.Attributes)
+			if pyval.Repr(g) != pyval.Repr(wv) {
+				t.Errorf("%s: %s attributes\n got %s\nwant %s", where, id, pyval.Repr(g), pyval.Repr(wv))
+			}
+		}
+	}
+	if gc.Restored != nil {
+		check("restored", "", *gc.Restored)
 	}
 	h.Start()
 	for i, gs := range gc.Steps {
@@ -175,45 +258,7 @@ func replay(t *testing.T, gc goldenCase) {
 				errText = stepErr.Error()
 			}
 		}
-		where := string(gs.Step)
-		if errText != gs.Error {
-			t.Errorf("%s: error %q, want %q", where, errText, gs.Error)
-		}
-		if got := logs.take(); !slices.Equal(got, gs.Logs) {
-			t.Errorf("%s: logs\n got %q\nwant %q", where, got, gs.Logs)
-		}
-		var ids []string
-		for _, st := range h.States.All() {
-			if !inputs[st.EntityID] {
-				ids = append(ids, st.EntityID)
-			}
-		}
-		slices.Sort(ids)
-		var want []string
-		for id := range gs.States {
-			want = append(want, id)
-		}
-		slices.Sort(want)
-		if !slices.Equal(ids, want) {
-			t.Errorf("%s: entities %v, want %v", where, ids, want)
-			continue
-		}
-		for _, id := range ids {
-			st := h.States.Get(id)
-			w := gs.States[id]
-			if st.State != w.State {
-				t.Errorf("%s: %s state %q, want %q", where, id, st.State, w.State)
-			}
-			gotJSON, err := pyval.JSONDumps(st.Attributes, pyval.JSONOptions{Indent: -1})
-			if err != nil {
-				t.Fatal(err)
-			}
-			g, _ := pyval.FromJSON([]byte(gotJSON))
-			wv, _ := pyval.FromJSON(w.Attributes)
-			if pyval.Repr(g) != pyval.Repr(wv) {
-				t.Errorf("%s: %s attributes\n got %s\nwant %s", where, id, pyval.Repr(g), pyval.Repr(wv))
-			}
-		}
+		check(string(gs.Step), errText, gs)
 	}
 	h.Stop(ctx)
 }

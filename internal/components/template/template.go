@@ -7,7 +7,7 @@
 // shortcut: no trigger-based sections, blueprints, actions or
 // conditions (they need the automation engine, stage 5); no platforms
 // beyond sensor, binary_sensor, switch, button, number and select; no config entries (helpers,
-// stage 4) or previews; no restore of the last state; invalid sections
+// stage 4) or previews; invalid sections
 // are logged without the persistent "Invalid config" notification.
 package templatecomp
 

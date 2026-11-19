@@ -14,6 +14,7 @@ import (
 // BinarySensor is StateBinarySensorEntity.
 type BinarySensor struct {
 	binarysensor.Entity
+	entity.Restore
 	common
 	// Guarded by the attribute lock.
 	delayOn, delayOff *time.Duration
@@ -88,6 +89,13 @@ func (b *BinarySensor) updateState(res any) {
 func positive(d *time.Duration) bool { return d != nil && *d != 0 }
 
 func eqBool(a, b *bool) bool { return a == b || (a != nil && b != nil && *a == *b) }
+
+func (b *BinarySensor) restoredSet() bool { return b.AttrIsOn != nil }
+func (b *BinarySensor) restoreLastStateState(last *core.State) bool {
+	on := last.State == entity.StateOn
+	b.AttrIsOn = &on
+	return true
+}
 
 // AddedToHass implements entity.AddedToHass.
 func (b *BinarySensor) AddedToHass(ctx context.Context) error {

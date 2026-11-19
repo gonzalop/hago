@@ -12,7 +12,7 @@ import (
 
 // Number is StateNumberEntity.
 type Number struct {
-	number.Entity
+	number.RestoreEntity
 	common
 }
 
@@ -76,9 +76,36 @@ func (n *Number) SetNativeValue(_ context.Context, v float64) error {
 	return n.runScript("set_value")
 }
 
+func (n *Number) restoredSet() bool                      { return n.AttrNativeValue != nil }
+func (n *Number) restoreLastStateState(*core.State) bool { return true }
+func (n *Number) extraFromDict(d *pyval.Dict) any {
+	if x := number.ExtraStoredDataFromDict(d); x != nil {
+		return x
+	}
+	return nil
+}
+
+// restoreExtraData keeps the configured unit; a missing bound or step is
+// the default.
+func (n *Number) restoreExtraData(extra any) {
+	x := extra.(*number.ExtraStoredData)
+	n.AttrNativeMaxValue = entity.Set(orDefault(x.NativeMaxValue, number.DefaultMaxValue))
+	n.AttrNativeMinValue = entity.Set(orDefault(x.NativeMinValue, number.DefaultMinValue))
+	step := orDefault(x.NativeStep, number.DefaultStep)
+	n.AttrNativeStep = entity.Set(&step)
+	n.AttrNativeValue = x.NativeValue
+}
+
+func orDefault(f *float64, def float64) float64 {
+	if f == nil {
+		return def
+	}
+	return *f
+}
+
 // AddedToHass implements entity.AddedToHass.
 func (n *Number) AddedToHass(ctx context.Context) error {
-	if err := n.Entity.AddedToHass(ctx); err != nil {
+	if err := n.RestoreEntity.AddedToHass(ctx); err != nil {
 		return err
 	}
 	n.addedToHass()

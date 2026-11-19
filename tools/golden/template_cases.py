@@ -12,6 +12,10 @@ Steps:
     {"advance": seconds}                       move the (frozen) clock forward
     {"reload": yaml}                           rewrite the file, template.reload
 
+A case with "restore": [[entity_id, state, attributes, extra_data]] seeds
+the restore cache as a previous run left it; "restored" then records the
+states and logs after the setup, before the start.
+
 Output: a list of {"name", "yaml", "inputs", "steps": [{"step", "error"?,
 "logs": [...], "states": {entity_id: {"state", "attributes"}}}]}.
 """
@@ -35,10 +39,11 @@ from freezegun import freeze_time  # noqa: E402
 from pytest_homeassistant.common import (  # noqa: E402
     async_fire_time_changed,
     async_test_home_assistant,
+    mock_restore_cache_with_extra_data,
 )
 
 from homeassistant import config as conf_util  # noqa: E402
-from homeassistant.core import CoreState  # noqa: E402
+from homeassistant.core import Context, CoreState, State  # noqa: E402
 from homeassistant.helpers import frame  # noqa: E402
 from homeassistant.setup import async_setup_component  # noqa: E402
 
@@ -451,6 +456,102 @@ template:
 """,
         "steps": [],
     },
+    {
+        "name": "restore optimistic",
+        "yaml": """
+template:
+  - switch:
+      - name: Opt switch
+        unique_id: opt_switch
+        turn_on: []
+        turn_off: []
+    number:
+      - name: Opt number
+        set_value: []
+        max: 50
+    select:
+      - name: Opt select
+        options: "{{ ['a', 'b', 'c'] }}"
+        select_option: []
+    button:
+      - name: Push
+        icon: "{{ 'mdi:gesture-tap' }}"
+        press: []
+""",
+        "restore": [
+            ["switch.opt_switch", "on", {"friendly_name": "Old switch", "assumed_state": True}, None],
+            [
+                "number.opt_number",
+                "42.0",
+                {"friendly_name": "Opt number"},
+                {
+                    "native_max_value": 60.0,
+                    "native_min_value": None,
+                    "native_step": 2.0,
+                    "native_unit_of_measurement": "km",
+                    "native_value": 42.0,
+                },
+            ],
+            ["select.opt_select", "z", {"options": ["x", "z"]}, {"current_option": "z", "options": ["x", "z"]}],
+            ["button.push", "2026-06-14T10:00:00+00:00", {"icon": "mdi:old", "friendly_name": "Push"}, None],
+        ],
+        "steps": [
+            {"call": ["switch", "turn_off", {"entity_id": "switch.opt_switch"}]},
+        ],
+    },
+    {
+        "name": "restore with templates",
+        "yaml": """
+template:
+  - sensor:
+      - name: Restored
+        state: "{{ states('sensor.c') }}"
+        icon: "{{ 'mdi:new' }}"
+        attributes:
+          foo: "{{ 'new' }}"
+          bar: "{{ 2 }}"
+    binary_sensor:
+      - name: Door
+        state: "{{ is_state('input_boolean.b', 'on') }}"
+""",
+        "restore": [
+            [
+                "sensor.restored",
+                "99",
+                {"foo": "old", "other": 1, "icon": "mdi:old", "friendly_name": "Old name"},
+                {"native_value": 99, "native_unit_of_measurement": None},
+            ],
+            ["binary_sensor.door", "on", {"friendly_name": "Door"}, None],
+        ],
+        "steps": [],
+    },
+    {
+        "name": "restore skipped",
+        "yaml": """
+template:
+  - switch:
+      - name: Unknown switch
+        turn_on: []
+        turn_off: []
+    number:
+      - name: No extra
+        set_value: []
+    select:
+      - name: Bad extra
+        options: "{{ ['a'] }}"
+        select_option: []
+    sensor:
+      - name: Unavailable sensor
+        state: "{{ 1 }}"
+""",
+        "restore": [
+            ["switch.unknown_switch", "unknown", {}, None],
+            ["number.no_extra", "5.0", {}, None],
+            ["select.bad_extra", "a", {}, {"options": ["a"]}],
+            ["sensor.unavailable_sensor", "unavailable", {}, {"native_value": 3, "native_unit_of_measurement": None}],
+        ],
+        "steps": [],
+    },
 ]
 
 
@@ -483,6 +584,7 @@ def snapshot(hass) -> dict:
 
 
 START = datetime(2026, 6, 15, 12, 0, 0, tzinfo=UTC)
+CTX = "01J0000000000000000000000A"
 
 
 async def run_case(case: dict, cap: Capture) -> dict:
@@ -496,10 +598,21 @@ async def run_case(case: dict, cap: Capture) -> dict:
             frame.async_setup(hass)
             for entity_id, state in INPUTS:
                 hass.states.async_set(entity_id, state)
+            restore = case.get("restore")
+            if restore:
+                stored = [
+                    (State(eid, st, attrs, last_changed=START - timedelta(days=1), context=Context(id=CTX)), extra)
+                    for eid, st, attrs, extra in restore
+                ]
+                mock_restore_cache_with_extra_data(hass, stored)
             cap.lines.clear()
             conf = await conf_util.async_hass_config_yaml(hass)
             await async_setup_component(hass, "template", conf)
             await hass.async_block_till_done()
+            restored = None
+            if restore:
+                restored = {"logs": list(cap.lines), "states": snapshot(hass)}
+                cap.lines.clear()
             await hass.async_start()
             await hass.async_block_till_done()
             steps = [{"step": None, "logs": list(cap.lines), "states": snapshot(hass)}]
@@ -529,7 +642,11 @@ async def run_case(case: dict, cap: Capture) -> dict:
                 rec["states"] = snapshot(hass)
                 steps.append(rec)
             await hass.async_stop(force=True)
-    return {"name": case["name"], "yaml": case["yaml"].lstrip(), "inputs": INPUTS, "steps": steps}
+    out = {"name": case["name"], "yaml": case["yaml"].lstrip(), "inputs": INPUTS, "steps": steps}
+    if restore:
+        out["restore"] = restore
+        out["restored"] = restored
+    return out
 
 
 async def main() -> None:

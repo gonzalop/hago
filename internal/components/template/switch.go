@@ -15,6 +15,7 @@ import (
 // Switch is StateSwitchEntity.
 type Switch struct {
 	switchcomp.Entity
+	entity.Restore
 	common
 }
 
@@ -74,6 +75,13 @@ func (s *Switch) turn(_ context.Context, script string, on bool) error {
 		entity.Apply(s, func() { s.AttrIsOn = &on })
 	}
 	return nil
+}
+
+func (s *Switch) restoredSet() bool { return s.AttrIsOn != nil }
+func (s *Switch) restoreLastStateState(last *core.State) bool {
+	on := last.State == entity.StateOn
+	s.AttrIsOn = &on
+	return true
 }
 
 // AddedToHass implements entity.AddedToHass.

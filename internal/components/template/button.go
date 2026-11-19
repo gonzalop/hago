@@ -30,6 +30,9 @@ func newButton(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string) *
 // Press implements button.Presser (async_press).
 func (b *Button) Press(context.Context) error { return b.runScript("press") }
 
+func (b *Button) restoredSet() bool                      { return false }
+func (b *Button) restoreLastStateState(*core.State) bool { return true }
+
 // AddedToHass implements entity.AddedToHass.
 func (b *Button) AddedToHass(ctx context.Context) error {
 	if err := b.Entity.AddedToHass(ctx); err != nil {
