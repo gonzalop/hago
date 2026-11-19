@@ -148,11 +148,6 @@ func newLight(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string) *L
 	return l
 }
 
-func (l *Light) hasScript(key string) bool {
-	_, ok := l.scripts[key]
-	return ok
-}
-
 // validator adapts a tcv converter, which logs its own errors.
 func (l *Light) validator(f func(any) any) schema.Validator {
 	return func(v any) (any, error) { return f(v), nil }

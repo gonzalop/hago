@@ -774,6 +774,162 @@ template:
             {"call": ["light", "turn_on", {"entity_id": "light.opt_light", "brightness": 20}]},
         ],
     },
+    {
+        "name": "cover templates",
+        "yaml": """
+template:
+  - cover:
+      - name: Garage
+        device_class: garage
+        state: "{{ states('input_text.t') }}"
+        open_cover: []
+        close_cover: []
+        stop_cover: []
+      - name: Blind
+        position: "{{ states('sensor.src') }}"
+        tilt: "{{ states('sensor.c') }}"
+        set_cover_position: []
+        set_cover_tilt_position: []
+      - name: Both
+        state: "{{ is_state('input_boolean.b', 'on') }}"
+        position: "{{ states('sensor.src') }}"
+        open_cover: []
+        close_cover: []
+        supported_speeds: [slow, fast]
+""",
+        "steps": [
+            {"set": ["input_text.t", "open"]},
+            {"set": ["input_text.t", " Closing "]},
+            {"set": ["input_text.t", "on"]},
+            {"set": ["input_text.t", "maybe"]},
+            {"set": ["input_text.t", "closed"]},
+            {"set": ["sensor.src", "40"]},
+            {"set": ["sensor.c", "0"]},
+            {"set": ["sensor.src", "150"]},
+            {"set": ["sensor.src", "0"]},
+            {"set": ["input_boolean.b", "on"]},
+            {"set": ["sensor.c", "x"]},
+            {"call": ["cover", "toggle", {"entity_id": "cover.garage"}]},
+        ],
+    },
+    {
+        "name": "cover optimistic",
+        "yaml": """
+template:
+  - cover:
+      - name: Opt
+        open_cover: []
+        close_cover: []
+        stop_cover: []
+        set_cover_position: []
+        set_cover_tilt_position: []
+      - name: Pos only
+        set_cover_position: []
+      - name: Tilt opt
+        state: "{{ is_state('input_boolean.b', 'on') }}"
+        tilt: "{{ 10 }}"
+        tilt_optimistic: true
+        open_cover: []
+        close_cover: []
+        set_cover_tilt_position: []
+      - name: Positioned
+        position: "{{ 30 }}"
+        set_cover_position: []
+        supported_speeds: slow
+""",
+        "steps": [
+            {"call": ["cover", "open_cover", {"entity_id": "cover.opt"}]},
+            {"call": ["cover", "set_cover_position", {"entity_id": "cover.opt", "position": "42"}]},
+            {"call": ["cover", "toggle", {"entity_id": "cover.opt"}]},
+            {"call": ["cover", "toggle", {"entity_id": "cover.opt"}]},
+            {"call": ["cover", "set_cover_tilt_position", {"entity_id": "cover.opt", "tilt_position": 30}]},
+            {"call": ["cover", "toggle_cover_tilt", {"entity_id": "cover.opt"}]},
+            {"call": ["cover", "toggle_cover_tilt", {"entity_id": "cover.opt"}]},
+            {"call": ["cover", "close_cover", {"entity_id": "cover.pos_only"}]},
+            {"call": ["cover", "open_cover", {"entity_id": "cover.pos_only", "speed": "fast"}]},
+            {"call": ["cover", "stop_cover", {"entity_id": "cover.pos_only"}]},
+            {"call": ["cover", "open_cover_tilt", {"entity_id": "cover.tilt_opt"}]},
+            {"call": ["cover", "close_cover_tilt", {"entity_id": "cover.tilt_opt"}]},
+            {"call": ["cover", "set_cover_position", {"entity_id": "cover.positioned", "position": 101}]},
+            {"call": ["cover", "set_cover_position", {"entity_id": "cover.positioned", "position": 5, "speed": "slow"}]},
+        ],
+    },
+    {
+        "name": "cover config errors",
+        "yaml": """
+template:
+  - cover:
+      - name: No action
+        stop_cover: []
+  - cover:
+      - name: Half
+        open_cover: []
+  - cover:
+      - name: Blocked
+        set_cover_position: []
+        attributes:
+          current_position: "{{ 1 }}"
+  - cover:
+      - name: Bad class
+        device_class: nope
+        set_cover_position: []
+  - cover:
+      - name: Fine
+        open_cover: []
+        close_cover: []
+""",
+        "steps": [],
+    },
+    {
+        "name": "cover restore",
+        "yaml": """
+template:
+  - cover:
+      - name: Opt cover
+        open_cover: []
+        close_cover: []
+        set_cover_tilt_position: []
+      - name: Missing key
+        open_cover: []
+        close_cover: []
+      - name: Templated
+        position: "{{ 70 }}"
+        set_cover_position: []
+""",
+        "restore": [
+            [
+                "cover.opt_cover",
+                "opening",
+                {"friendly_name": "Opt cover"},
+                {
+                    "current_cover_position": 30,
+                    "current_cover_tilt_position": 20,
+                    "is_opening": True,
+                    "is_closing": False,
+                },
+            ],
+            [
+                "cover.missing_key",
+                "open",
+                {},
+                {"current_cover_position": 100, "is_opening": False, "is_closing": False},
+            ],
+            [
+                "cover.templated",
+                "open",
+                {},
+                {
+                    "current_cover_position": 10,
+                    "current_cover_tilt_position": None,
+                    "is_opening": False,
+                    "is_closing": False,
+                },
+            ],
+        ],
+        "steps": [
+            {"call": ["cover", "close_cover", {"entity_id": "cover.opt_cover"}]},
+        ],
+    },
 ]
 
 

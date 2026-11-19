@@ -704,10 +704,20 @@ var resultOn, resultOff = []string{"1", "true", "yes", "on", "enable"}, []string
 // addAssumed is add_assumed_attribute without optimistic_option: set
 // receives the optimistic values of option.
 func (c *common) addAssumed(option, action string, set func(any)) {
+	c.addAssumedOpt(option, action, "", set)
+}
+
+// addAssumedOpt is add_assumed_attribute; optimisticOption "" is None.
+func (c *common) addAssumedOpt(option, action, optimisticOption string, set func(any)) {
 	if _, ok := c.conf.GetStr(action); !ok {
 		return
 	}
-	if _, ok := c.conf.GetStr(option); ok {
+	override := false
+	if optimisticOption != "" {
+		v, _ := c.conf.GetStr(optimisticOption)
+		override = pyval.Truthy(v)
+	}
+	if _, ok := c.conf.GetStr(option); ok && !override {
 		return
 	}
 	if c.assumed == nil {
@@ -743,6 +753,12 @@ func scriptOptions(conf *pyval.Dict, keys ...string) map[string]bool {
 		m[k] = v != nil && (!isList || len(l.Items) > 0)
 	}
 	return m
+}
+
+// hasScript reports whether the action of option key is configured.
+func (c *common) hasScript(key string) bool {
+	_, ok := c.scripts[key]
+	return ok
 }
 
 // runScript is async_run_script for the action of option key, if any.

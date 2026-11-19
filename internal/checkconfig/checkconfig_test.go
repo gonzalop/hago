@@ -130,7 +130,7 @@ func TestGolden(t *testing.T) {
 			if got, want := dumps(t, core), dumps(t, want); got != want {
 				t.Errorf("core:\n got %s\nwant %s", got, want)
 			}
-			for _, d := range []string{"frontend", "lovelace", "http", "logger", "system_log", "sensor", "binary_sensor", "switch", "light", "text"} {
+			for _, d := range []string{"frontend", "lovelace", "http", "logger", "system_log", "sensor", "binary_sensor", "switch", "light", "cover", "text"} {
 				got, _ := r.Components.GetStr(d)
 				want, err := pyval.FromJSON(c.Sections[d])
 				if c.Sections[d] == nil {

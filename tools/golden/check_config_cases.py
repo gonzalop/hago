@@ -28,7 +28,7 @@ from homeassistant.scripts import check_config  # noqa: E402
 check_config.color = lambda _color, *args, reset=None: " ".join(args)
 
 # The sections whose validated config the golden keeps.
-SECTIONS = ("frontend", "lovelace", "http", "logger", "system_log", "sensor", "binary_sensor", "switch", "light", "text")
+SECTIONS = ("frontend", "lovelace", "http", "logger", "system_log", "sensor", "binary_sensor", "switch", "light", "cover", "text")
 
 PKG = "homeassistant:\n  packages:\n"
 
@@ -157,6 +157,7 @@ CASES = {
     + "  - platform: template\n    scan_interval: 30\n    entity_namespace: ns\n",
     "platform_numbered": "sensor:\n  platform: template\nsensor 2:\n  - platform: template\n    scan_interval: '00:01'\n"
     + "sensor 3:\n",
+    "platform_cover": "cover:\n  - platform: template\n    covers: {}\n  - name: x\n",
     "platform_no_module": "text:\n  - platform: template\nlight:\n  - platform: template\n    lights: {}\n",
 }
 

@@ -7,6 +7,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/components/binarysensor"
 	"github.com/gonzalop/hago/internal/components/button"
+	"github.com/gonzalop/hago/internal/components/cover"
 	"github.com/gonzalop/hago/internal/components/number"
 	"github.com/gonzalop/hago/internal/components/sensor"
 	"github.com/gonzalop/hago/internal/entity"
@@ -22,7 +23,7 @@ var Platforms = []string{"alarm_control_panel", "binary_sensor", "button", "clim
 	"water_heater", "weather"}
 
 // supported are the platforms hago implements.
-var supported = map[string]bool{"binary_sensor": true, "button": true, "light": true, "number": true, "select": true, "sensor": true, "switch": true}
+var supported = map[string]bool{"binary_sensor": true, "button": true, "cover": true, "light": true, "number": true, "select": true, "sensor": true, "switch": true}
 
 // defaultNames is DEFAULT_NAMES.
 var defaultNames = func() map[string]string {
@@ -307,7 +308,23 @@ func newSchemas(env *template.Env) *schemas {
 	}
 	lightSchema := schema.All(schema.NewDict(schema.PreventExtra, fields(lightFields, common("light", lightBlocked))...).Validate,
 		inclusiveGroup("effect", "effect", "effect_list", "set_effect"))
-	platform := map[string]schema.Validator{"sensor": sensorSchema, "binary_sensor": binarySchema, "switch": switchSchema,
+	coverFields := []schema.Field{
+		f(opt("supported_speeds"), schema.All(schema.EnsureList, schema.ListOf(schema.String))),
+		f(opt("tilt_optimistic"), schema.Boolean),
+		f(schema.Inclusive("close_cover", "open_or_close"), anyValue),
+		f(schema.Inclusive("open_cover", "open_or_close"), anyValue),
+		f(opt("device_class"), cover.DeviceClassesSchema),
+		f(opt("position"), tpl),
+		f(opt("state"), tpl),
+		f(opt("tilt"), tpl),
+		f(opt("set_cover_position"), anyValue),
+		f(opt("stop_cover"), anyValue),
+		f(opt("set_cover_tilt_position"), anyValue),
+		f(opt("optimistic"), schema.Boolean),
+	}
+	coverSchema := schema.All(schema.NewDict(schema.PreventExtra, fields(coverFields, common("cover", coverBlocked))...).Validate,
+		schema.AtLeastOneKey("open_cover", "set_cover_position"))
+	platform := map[string]schema.Validator{"cover": coverSchema, "sensor": sensorSchema, "binary_sensor": binarySchema, "switch": switchSchema,
 		"button": buttonSchema, "light": lightSchema, "number": numberSchema, "select": selectSchema}
 	sectionFields := []schema.Field{
 		f(opt("actions"), anyValue),

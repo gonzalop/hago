@@ -16,6 +16,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/components/binarysensor"
 	"github.com/gonzalop/hago/internal/components/button"
+	"github.com/gonzalop/hago/internal/components/cover"
 	"github.com/gonzalop/hago/internal/components/light"
 	"github.com/gonzalop/hago/internal/components/number"
 	selectcomp "github.com/gonzalop/hago/internal/components/select"
@@ -34,6 +35,7 @@ import (
 var Domains = map[string]func(*entity.Manager) *entity.Component{
 	binarysensor.Domain: binarysensor.Setup,
 	button.Domain:       button.Setup,
+	cover.Domain:        cover.Setup,
 	light.Domain:        light.Setup,
 	number.Domain:       number.Setup,
 	selectcomp.Domain:   selectcomp.Setup,
@@ -47,7 +49,7 @@ const templateDomain = "template"
 // templatePlatforms are the entity domains with a platform module in the
 // template integration (of those in Domains).
 var templatePlatforms = map[string]bool{
-	binarysensor.Domain: true, button.Domain: true, light.Domain: true, number.Domain: true,
+	binarysensor.Domain: true, button.Domain: true, cover.Domain: true, light.Domain: true, number.Domain: true,
 	selectcomp.Domain: true, sensor.Domain: true, switchcomp.Domain: true,
 }
 

@@ -32,7 +32,7 @@ from homeassistant.helpers import issue_registry as ir  # noqa: E402
 from homeassistant.helpers import translation  # noqa: E402
 from homeassistant.setup import async_setup_component  # noqa: E402
 
-DOMAINS = ("sensor", "binary_sensor", "switch", "light", "button", "number", "select", "text")
+DOMAINS = ("sensor", "binary_sensor", "switch", "light", "cover", "button", "number", "select", "text")
 
 CASES = {
     "template": "sensor:\n  - platform: template\n    sensors:\n      a:\n        value_template: '{{ 1 }}'\n"
@@ -44,6 +44,7 @@ CASES = {
     "numbered": "light:\n  platform: template\nlight 2:\n  - platform: template\nlight 3:\nbutton:\n",
     "no_module": "text:\n  - platform: template\n",
     "empty": "number:\nselect: []\n",
+    "cover": "cover:\n  - platform: template\n    covers: {}\n  - platform: nonexistent_xyz\n",
 }
 
 

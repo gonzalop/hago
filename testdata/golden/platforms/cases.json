@@ -6,34 +6,20 @@
    [
     "ERROR",
     "homeassistant.components.template.helpers",
-    "Configuring the template integration under the sensor platform key is not supported, it must be configured under its own template key instead"
-   ],
-   [
-    "ERROR",
-    "homeassistant.components.template.helpers",
-    "Configuring the template integration under the sensor platform key is not supported, it must be configured under its own template key instead"
-   ],
-   [
-    "ERROR",
-    "homeassistant.components.template.helpers",
     "Configuring the template integration under the binary_sensor platform key is not supported, it must be configured under its own template key instead"
+   ],
+   [
+    "ERROR",
+    "homeassistant.components.template.helpers",
+    "Configuring the template integration under the sensor platform key is not supported, it must be configured under its own template key instead"
+   ],
+   [
+    "ERROR",
+    "homeassistant.components.template.helpers",
+    "Configuring the template integration under the sensor platform key is not supported, it must be configured under its own template key instead"
    ]
   ],
   "issues": [
-   {
-    "issue_id": "platform_integration_no_support_sensor_template",
-    "issue_domain": "template",
-    "is_fixable": false,
-    "learn_more_url": "https://www.home-assistant.io/integrations/template/#sensor",
-    "severity": "error",
-    "translation_key": "platform_config_not_supported",
-    "translation_placeholders": {
-     "platform_domain": "sensor",
-     "integration_domain": "template",
-     "platform_key": "platform: template",
-     "yaml_example": "```yaml\nsensor:\n  - platform: template\n```"
-    }
-   },
    {
     "issue_id": "platform_integration_no_support_binary_sensor_template",
     "issue_domain": "template",
@@ -46,6 +32,20 @@
      "integration_domain": "template",
      "platform_key": "platform: template",
      "yaml_example": "```yaml\nbinary_sensor:\n  - platform: template\n```"
+    }
+   },
+   {
+    "issue_id": "platform_integration_no_support_sensor_template",
+    "issue_domain": "template",
+    "is_fixable": false,
+    "learn_more_url": "https://www.home-assistant.io/integrations/template/#sensor",
+    "severity": "error",
+    "translation_key": "platform_config_not_supported",
+    "translation_placeholders": {
+     "platform_domain": "sensor",
+     "integration_domain": "template",
+     "platform_key": "platform: template",
+     "yaml_example": "```yaml\nsensor:\n  - platform: template\n```"
     }
    }
   ],
@@ -199,6 +199,44 @@
   "components": [
    "number",
    "select"
+  ]
+ },
+ {
+  "name": "cover",
+  "yaml": "cover:\n  - platform: template\n    covers: {}\n  - platform: nonexistent_xyz\n",
+  "logs": [
+   [
+    "ERROR",
+    "homeassistant.config",
+    "Platform error: cover - Integration 'nonexistent_xyz' not found."
+   ],
+   [
+    "ERROR",
+    "homeassistant.components.template.helpers",
+    "Configuring the template integration under the cover platform key is not supported, it must be configured under its own template key instead"
+   ]
+  ],
+  "issues": [
+   {
+    "issue_id": "platform_integration_no_support_cover_template",
+    "issue_domain": "template",
+    "is_fixable": false,
+    "learn_more_url": "https://www.home-assistant.io/integrations/template/#cover",
+    "severity": "error",
+    "translation_key": "platform_config_not_supported",
+    "translation_placeholders": {
+     "platform_domain": "cover",
+     "integration_domain": "template",
+     "platform_key": "platform: template",
+     "yaml_example": "```yaml\ncover:\n  - platform: template\n```"
+    }
+   }
+  ],
+  "notifications": {},
+  "components": [
+   "cover",
+   "template",
+   "template.cover"
   ]
  }
 ]

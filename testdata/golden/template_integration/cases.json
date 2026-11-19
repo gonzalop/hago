@@ -5657,5 +5657,1683 @@
     }
    }
   }
+ },
+ {
+  "name": "cover templates",
+  "yaml": "template:\n  - cover:\n      - name: Garage\n        device_class: garage\n        state: \"{{ states('input_text.t') }}\"\n        open_cover: []\n        close_cover: []\n        stop_cover: []\n      - name: Blind\n        position: \"{{ states('sensor.src') }}\"\n        tilt: \"{{ states('sensor.c') }}\"\n        set_cover_position: []\n        set_cover_tilt_position: []\n      - name: Both\n        state: \"{{ is_state('input_boolean.b', 'on') }}\"\n        position: \"{{ states('sensor.src') }}\"\n        open_cover: []\n        close_cover: []\n        supported_speeds: [slow, fast]\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [
+     "Received invalid cover state: hello for entity cover.garage, expected one of closed, closing, open, opening, 1, true, yes, on, enable, 0, false, no, off, disable"
+    ],
+    "states": {
+     "cover.blind": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 7.0,
+       "current_tilt_position": 20.0,
+       "friendly_name": "Blind",
+       "supported_features": 247
+      }
+     },
+     "cover.both": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow",
+        "fast"
+       ],
+       "is_closed": false,
+       "current_position": 7.0,
+       "friendly_name": "Both",
+       "supported_features": 259
+      }
+     },
+     "cover.garage": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "device_class": "garage",
+       "friendly_name": "Garage",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_text.t",
+      "open"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.blind": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 7.0,
+       "current_tilt_position": 20.0,
+       "friendly_name": "Blind",
+       "supported_features": 247
+      }
+     },
+     "cover.both": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow",
+        "fast"
+       ],
+       "is_closed": false,
+       "current_position": 7.0,
+       "friendly_name": "Both",
+       "supported_features": 259
+      }
+     },
+     "cover.garage": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "device_class": "garage",
+       "friendly_name": "Garage",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_text.t",
+      " Closing "
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.blind": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 7.0,
+       "current_tilt_position": 20.0,
+       "friendly_name": "Blind",
+       "supported_features": 247
+      }
+     },
+     "cover.both": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow",
+        "fast"
+       ],
+       "is_closed": false,
+       "current_position": 7.0,
+       "friendly_name": "Both",
+       "supported_features": 259
+      }
+     },
+     "cover.garage": {
+      "state": "closing",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "device_class": "garage",
+       "friendly_name": "Garage",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_text.t",
+      "on"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.blind": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 7.0,
+       "current_tilt_position": 20.0,
+       "friendly_name": "Blind",
+       "supported_features": 247
+      }
+     },
+     "cover.both": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow",
+        "fast"
+       ],
+       "is_closed": false,
+       "current_position": 7.0,
+       "friendly_name": "Both",
+       "supported_features": 259
+      }
+     },
+     "cover.garage": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "device_class": "garage",
+       "friendly_name": "Garage",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_text.t",
+      "maybe"
+     ]
+    },
+    "logs": [
+     "Received invalid cover state: maybe for entity cover.garage, expected one of closed, closing, open, opening, 1, true, yes, on, enable, 0, false, no, off, disable"
+    ],
+    "states": {
+     "cover.blind": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 7.0,
+       "current_tilt_position": 20.0,
+       "friendly_name": "Blind",
+       "supported_features": 247
+      }
+     },
+     "cover.both": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow",
+        "fast"
+       ],
+       "is_closed": false,
+       "current_position": 7.0,
+       "friendly_name": "Both",
+       "supported_features": 259
+      }
+     },
+     "cover.garage": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "device_class": "garage",
+       "friendly_name": "Garage",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_text.t",
+      "closed"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.blind": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 7.0,
+       "current_tilt_position": 20.0,
+       "friendly_name": "Blind",
+       "supported_features": 247
+      }
+     },
+     "cover.both": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow",
+        "fast"
+       ],
+       "is_closed": false,
+       "current_position": 7.0,
+       "friendly_name": "Both",
+       "supported_features": 259
+      }
+     },
+     "cover.garage": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "device_class": "garage",
+       "friendly_name": "Garage",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.src",
+      "40"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.blind": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 40.0,
+       "current_tilt_position": 20.0,
+       "friendly_name": "Blind",
+       "supported_features": 247
+      }
+     },
+     "cover.both": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow",
+        "fast"
+       ],
+       "is_closed": false,
+       "current_position": 40.0,
+       "friendly_name": "Both",
+       "supported_features": 259
+      }
+     },
+     "cover.garage": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "device_class": "garage",
+       "friendly_name": "Garage",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.c",
+      "0"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.blind": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 40.0,
+       "current_tilt_position": 0.0,
+       "friendly_name": "Blind",
+       "supported_features": 247
+      }
+     },
+     "cover.both": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow",
+        "fast"
+       ],
+       "is_closed": false,
+       "current_position": 40.0,
+       "friendly_name": "Both",
+       "supported_features": 259
+      }
+     },
+     "cover.garage": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "device_class": "garage",
+       "friendly_name": "Garage",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.src",
+      "150"
+     ]
+    },
+    "logs": [
+     "Received invalid cover position: 150 for entity cover.blind, expected a number between 0.0 and 100.0",
+     "Received invalid cover position: 150 for entity cover.both, expected a number between 0.0 and 100.0"
+    ],
+    "states": {
+     "cover.blind": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "current_tilt_position": 0.0,
+       "friendly_name": "Blind",
+       "supported_features": 247
+      }
+     },
+     "cover.both": {
+      "state": "unknown",
+      "attributes": {
+       "supported_speeds": [
+        "slow",
+        "fast"
+       ],
+       "is_closed": null,
+       "friendly_name": "Both",
+       "supported_features": 259
+      }
+     },
+     "cover.garage": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "device_class": "garage",
+       "friendly_name": "Garage",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.src",
+      "0"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.blind": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0.0,
+       "current_tilt_position": 0.0,
+       "friendly_name": "Blind",
+       "supported_features": 247
+      }
+     },
+     "cover.both": {
+      "state": "closed",
+      "attributes": {
+       "supported_speeds": [
+        "slow",
+        "fast"
+       ],
+       "is_closed": true,
+       "current_position": 0.0,
+       "friendly_name": "Both",
+       "supported_features": 259
+      }
+     },
+     "cover.garage": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "device_class": "garage",
+       "friendly_name": "Garage",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_boolean.b",
+      "on"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.blind": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0.0,
+       "current_tilt_position": 0.0,
+       "friendly_name": "Blind",
+       "supported_features": 247
+      }
+     },
+     "cover.both": {
+      "state": "closed",
+      "attributes": {
+       "supported_speeds": [
+        "slow",
+        "fast"
+       ],
+       "is_closed": true,
+       "current_position": 0.0,
+       "friendly_name": "Both",
+       "supported_features": 259
+      }
+     },
+     "cover.garage": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "device_class": "garage",
+       "friendly_name": "Garage",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.c",
+      "x"
+     ]
+    },
+    "logs": [
+     "Received invalid cover tilt: x for entity cover.blind, expected a number between 0.0 and 100.0"
+    ],
+    "states": {
+     "cover.blind": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0.0,
+       "friendly_name": "Blind",
+       "supported_features": 247
+      }
+     },
+     "cover.both": {
+      "state": "closed",
+      "attributes": {
+       "supported_speeds": [
+        "slow",
+        "fast"
+       ],
+       "is_closed": true,
+       "current_position": 0.0,
+       "friendly_name": "Both",
+       "supported_features": 259
+      }
+     },
+     "cover.garage": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "device_class": "garage",
+       "friendly_name": "Garage",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "toggle",
+      {
+       "entity_id": "cover.garage"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.blind": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0.0,
+       "friendly_name": "Blind",
+       "supported_features": 247
+      }
+     },
+     "cover.both": {
+      "state": "closed",
+      "attributes": {
+       "supported_speeds": [
+        "slow",
+        "fast"
+       ],
+       "is_closed": true,
+       "current_position": 0.0,
+       "friendly_name": "Both",
+       "supported_features": 259
+      }
+     },
+     "cover.garage": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "device_class": "garage",
+       "friendly_name": "Garage",
+       "supported_features": 11
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "cover optimistic",
+  "yaml": "template:\n  - cover:\n      - name: Opt\n        open_cover: []\n        close_cover: []\n        stop_cover: []\n        set_cover_position: []\n        set_cover_tilt_position: []\n      - name: Pos only\n        set_cover_position: []\n      - name: Tilt opt\n        state: \"{{ is_state('input_boolean.b', 'on') }}\"\n        tilt: \"{{ 10 }}\"\n        tilt_optimistic: true\n        open_cover: []\n        close_cover: []\n        set_cover_tilt_position: []\n      - name: Positioned\n        position: \"{{ 30 }}\"\n        set_cover_position: []\n        supported_speeds: slow\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "states": {
+     "cover.opt": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 255
+      }
+     },
+     "cover.pos_only": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "assumed_state": true,
+       "friendly_name": "Pos only",
+       "supported_features": 7
+      }
+     },
+     "cover.positioned": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow"
+       ],
+       "is_closed": false,
+       "current_position": 30.0,
+       "friendly_name": "Positioned",
+       "supported_features": 263
+      }
+     },
+     "cover.tilt_opt": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "current_tilt_position": 10.0,
+       "friendly_name": "Tilt opt",
+       "supported_features": 243
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "open_cover",
+      {
+       "entity_id": "cover.opt"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.opt": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 255
+      }
+     },
+     "cover.pos_only": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "assumed_state": true,
+       "friendly_name": "Pos only",
+       "supported_features": 7
+      }
+     },
+     "cover.positioned": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow"
+       ],
+       "is_closed": false,
+       "current_position": 30.0,
+       "friendly_name": "Positioned",
+       "supported_features": 263
+      }
+     },
+     "cover.tilt_opt": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "current_tilt_position": 10.0,
+       "friendly_name": "Tilt opt",
+       "supported_features": 243
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "set_cover_position",
+      {
+       "entity_id": "cover.opt",
+       "position": "42"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.opt": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 42,
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 255
+      }
+     },
+     "cover.pos_only": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "assumed_state": true,
+       "friendly_name": "Pos only",
+       "supported_features": 7
+      }
+     },
+     "cover.positioned": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow"
+       ],
+       "is_closed": false,
+       "current_position": 30.0,
+       "friendly_name": "Positioned",
+       "supported_features": 263
+      }
+     },
+     "cover.tilt_opt": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "current_tilt_position": 10.0,
+       "friendly_name": "Tilt opt",
+       "supported_features": 243
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "toggle",
+      {
+       "entity_id": "cover.opt"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.opt": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 255
+      }
+     },
+     "cover.pos_only": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "assumed_state": true,
+       "friendly_name": "Pos only",
+       "supported_features": 7
+      }
+     },
+     "cover.positioned": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow"
+       ],
+       "is_closed": false,
+       "current_position": 30.0,
+       "friendly_name": "Positioned",
+       "supported_features": 263
+      }
+     },
+     "cover.tilt_opt": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "current_tilt_position": 10.0,
+       "friendly_name": "Tilt opt",
+       "supported_features": 243
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "toggle",
+      {
+       "entity_id": "cover.opt"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.opt": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 255
+      }
+     },
+     "cover.pos_only": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "assumed_state": true,
+       "friendly_name": "Pos only",
+       "supported_features": 7
+      }
+     },
+     "cover.positioned": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow"
+       ],
+       "is_closed": false,
+       "current_position": 30.0,
+       "friendly_name": "Positioned",
+       "supported_features": 263
+      }
+     },
+     "cover.tilt_opt": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "current_tilt_position": 10.0,
+       "friendly_name": "Tilt opt",
+       "supported_features": 243
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "set_cover_tilt_position",
+      {
+       "entity_id": "cover.opt",
+       "tilt_position": 30
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.opt": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "current_tilt_position": 30,
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 255
+      }
+     },
+     "cover.pos_only": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "assumed_state": true,
+       "friendly_name": "Pos only",
+       "supported_features": 7
+      }
+     },
+     "cover.positioned": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow"
+       ],
+       "is_closed": false,
+       "current_position": 30.0,
+       "friendly_name": "Positioned",
+       "supported_features": 263
+      }
+     },
+     "cover.tilt_opt": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "current_tilt_position": 10.0,
+       "friendly_name": "Tilt opt",
+       "supported_features": 243
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "toggle_cover_tilt",
+      {
+       "entity_id": "cover.opt"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.opt": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "current_tilt_position": 0,
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 255
+      }
+     },
+     "cover.pos_only": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "assumed_state": true,
+       "friendly_name": "Pos only",
+       "supported_features": 7
+      }
+     },
+     "cover.positioned": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow"
+       ],
+       "is_closed": false,
+       "current_position": 30.0,
+       "friendly_name": "Positioned",
+       "supported_features": 263
+      }
+     },
+     "cover.tilt_opt": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "current_tilt_position": 10.0,
+       "friendly_name": "Tilt opt",
+       "supported_features": 243
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "toggle_cover_tilt",
+      {
+       "entity_id": "cover.opt"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.opt": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "current_tilt_position": 100,
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 255
+      }
+     },
+     "cover.pos_only": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "assumed_state": true,
+       "friendly_name": "Pos only",
+       "supported_features": 7
+      }
+     },
+     "cover.positioned": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow"
+       ],
+       "is_closed": false,
+       "current_position": 30.0,
+       "friendly_name": "Positioned",
+       "supported_features": 263
+      }
+     },
+     "cover.tilt_opt": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "current_tilt_position": 10.0,
+       "friendly_name": "Tilt opt",
+       "supported_features": 243
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "close_cover",
+      {
+       "entity_id": "cover.pos_only"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.opt": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "current_tilt_position": 100,
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 255
+      }
+     },
+     "cover.pos_only": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "assumed_state": true,
+       "friendly_name": "Pos only",
+       "supported_features": 7
+      }
+     },
+     "cover.positioned": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow"
+       ],
+       "is_closed": false,
+       "current_position": 30.0,
+       "friendly_name": "Positioned",
+       "supported_features": 263
+      }
+     },
+     "cover.tilt_opt": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "current_tilt_position": 10.0,
+       "friendly_name": "Tilt opt",
+       "supported_features": 243
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "open_cover",
+      {
+       "entity_id": "cover.pos_only",
+       "speed": "fast"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.opt": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "current_tilt_position": 100,
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 255
+      }
+     },
+     "cover.pos_only": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "assumed_state": true,
+       "friendly_name": "Pos only",
+       "supported_features": 7
+      }
+     },
+     "cover.positioned": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow"
+       ],
+       "is_closed": false,
+       "current_position": 30.0,
+       "friendly_name": "Positioned",
+       "supported_features": 263
+      }
+     },
+     "cover.tilt_opt": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "current_tilt_position": 10.0,
+       "friendly_name": "Tilt opt",
+       "supported_features": 243
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "stop_cover",
+      {
+       "entity_id": "cover.pos_only"
+      }
+     ]
+    },
+    "error": "ServiceNotSupported: service_not_supported",
+    "logs": [],
+    "states": {
+     "cover.opt": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "current_tilt_position": 100,
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 255
+      }
+     },
+     "cover.pos_only": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "assumed_state": true,
+       "friendly_name": "Pos only",
+       "supported_features": 7
+      }
+     },
+     "cover.positioned": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow"
+       ],
+       "is_closed": false,
+       "current_position": 30.0,
+       "friendly_name": "Positioned",
+       "supported_features": 263
+      }
+     },
+     "cover.tilt_opt": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "current_tilt_position": 10.0,
+       "friendly_name": "Tilt opt",
+       "supported_features": 243
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "open_cover_tilt",
+      {
+       "entity_id": "cover.tilt_opt"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.opt": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "current_tilt_position": 100,
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 255
+      }
+     },
+     "cover.pos_only": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "assumed_state": true,
+       "friendly_name": "Pos only",
+       "supported_features": 7
+      }
+     },
+     "cover.positioned": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow"
+       ],
+       "is_closed": false,
+       "current_position": 30.0,
+       "friendly_name": "Positioned",
+       "supported_features": 263
+      }
+     },
+     "cover.tilt_opt": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "current_tilt_position": 100,
+       "friendly_name": "Tilt opt",
+       "supported_features": 243
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "close_cover_tilt",
+      {
+       "entity_id": "cover.tilt_opt"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.opt": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "current_tilt_position": 100,
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 255
+      }
+     },
+     "cover.pos_only": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "assumed_state": true,
+       "friendly_name": "Pos only",
+       "supported_features": 7
+      }
+     },
+     "cover.positioned": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow"
+       ],
+       "is_closed": false,
+       "current_position": 30.0,
+       "friendly_name": "Positioned",
+       "supported_features": 263
+      }
+     },
+     "cover.tilt_opt": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "current_tilt_position": 0,
+       "friendly_name": "Tilt opt",
+       "supported_features": 243
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "set_cover_position",
+      {
+       "entity_id": "cover.positioned",
+       "position": 101
+      }
+     ]
+    },
+    "error": "MultipleInvalid: expected a percentage between 0 and 100 at 'position'",
+    "logs": [],
+    "states": {
+     "cover.opt": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "current_tilt_position": 100,
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 255
+      }
+     },
+     "cover.pos_only": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "assumed_state": true,
+       "friendly_name": "Pos only",
+       "supported_features": 7
+      }
+     },
+     "cover.positioned": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow"
+       ],
+       "is_closed": false,
+       "current_position": 30.0,
+       "friendly_name": "Positioned",
+       "supported_features": 263
+      }
+     },
+     "cover.tilt_opt": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "current_tilt_position": 0,
+       "friendly_name": "Tilt opt",
+       "supported_features": 243
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "set_cover_position",
+      {
+       "entity_id": "cover.positioned",
+       "position": 5,
+       "speed": "slow"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.opt": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "current_tilt_position": 100,
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 255
+      }
+     },
+     "cover.pos_only": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "assumed_state": true,
+       "friendly_name": "Pos only",
+       "supported_features": 7
+      }
+     },
+     "cover.positioned": {
+      "state": "open",
+      "attributes": {
+       "supported_speeds": [
+        "slow"
+       ],
+       "is_closed": false,
+       "current_position": 30.0,
+       "friendly_name": "Positioned",
+       "supported_features": 263
+      }
+     },
+     "cover.tilt_opt": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "current_tilt_position": 0,
+       "friendly_name": "Tilt opt",
+       "supported_features": 243
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "cover config errors",
+  "yaml": "template:\n  - cover:\n      - name: No action\n        stop_cover: []\n  - cover:\n      - name: Half\n        open_cover: []\n  - cover:\n      - name: Blocked\n        set_cover_position: []\n        attributes:\n          current_position: \"{{ 1 }}\"\n  - cover:\n      - name: Bad class\n        device_class: nope\n        set_cover_position: []\n  - cover:\n      - name: Fine\n        open_cover: []\n        close_cover: []\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [
+     "Invalid config for 'template' at configuration.yaml, line 3: at least one of ['open_cover', 'set_cover_position'] is required 'cover->0', got {'name': 'No action', 'stop_cover': []}",
+     "Invalid config for 'template' at configuration.yaml, line 6: some but not all values in the same group of inclusion 'open_or_close' 'cover->0-><open_or_close>', got None",
+     "Invalid config for 'template' at configuration.yaml, line 11: Unsupported attribute(s) found for Template Cover: current_position for dictionary value 'cover->0->attributes', got {'current_position': '{{ 1 }}'}",
+     "Invalid config for 'template' at configuration.yaml, line 15: expected CoverDeviceClass or one of 'awning', 'blind', 'curtain', 'damper', 'door', 'garage', 'gate', 'shade', 'shutter', 'window' for dictionary value 'cover->0->device_class', got 'nope'"
+    ],
+    "states": {
+     "cover.fine": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "assumed_state": true,
+       "friendly_name": "Fine",
+       "supported_features": 3
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "cover restore",
+  "yaml": "template:\n  - cover:\n      - name: Opt cover\n        open_cover: []\n        close_cover: []\n        set_cover_tilt_position: []\n      - name: Missing key\n        open_cover: []\n        close_cover: []\n      - name: Templated\n        position: \"{{ 70 }}\"\n        set_cover_position: []\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "states": {
+     "cover.missing_key": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "assumed_state": true,
+       "friendly_name": "Missing key",
+       "supported_features": 3
+      }
+     },
+     "cover.opt_cover": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 30,
+       "current_tilt_position": 20,
+       "assumed_state": true,
+       "friendly_name": "Opt cover",
+       "supported_features": 243
+      }
+     },
+     "cover.templated": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 70.0,
+       "friendly_name": "Templated",
+       "supported_features": 7
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "close_cover",
+      {
+       "entity_id": "cover.opt_cover"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.missing_key": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "assumed_state": true,
+       "friendly_name": "Missing key",
+       "supported_features": 3
+      }
+     },
+     "cover.opt_cover": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "current_tilt_position": 20,
+       "assumed_state": true,
+       "friendly_name": "Opt cover",
+       "supported_features": 243
+      }
+     },
+     "cover.templated": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 70.0,
+       "friendly_name": "Templated",
+       "supported_features": 7
+      }
+     }
+    }
+   }
+  ],
+  "restore": [
+   [
+    "cover.opt_cover",
+    "opening",
+    {
+     "friendly_name": "Opt cover"
+    },
+    {
+     "current_cover_position": 30,
+     "current_cover_tilt_position": 20,
+     "is_opening": true,
+     "is_closing": false
+    }
+   ],
+   [
+    "cover.missing_key",
+    "open",
+    {},
+    {
+     "current_cover_position": 100,
+     "is_opening": false,
+     "is_closing": false
+    }
+   ],
+   [
+    "cover.templated",
+    "open",
+    {},
+    {
+     "current_cover_position": 10,
+     "current_cover_tilt_position": null,
+     "is_opening": false,
+     "is_closing": false
+    }
+   ]
+  ],
+  "restored": {
+   "logs": [],
+   "states": {
+    "cover.missing_key": {
+     "state": "unknown",
+     "attributes": {
+      "is_closed": null,
+      "assumed_state": true,
+      "friendly_name": "Missing key",
+      "supported_features": 3
+     }
+    },
+    "cover.opt_cover": {
+     "state": "opening",
+     "attributes": {
+      "is_closed": false,
+      "current_position": 30,
+      "current_tilt_position": 20,
+      "assumed_state": true,
+      "friendly_name": "Opt cover",
+      "supported_features": 243
+     }
+    },
+    "cover.templated": {
+     "state": "open",
+     "attributes": {
+      "is_closed": false,
+      "current_position": 10,
+      "friendly_name": "Templated",
+      "supported_features": 7
+     }
+    }
+   }
+  }
  }
 ]

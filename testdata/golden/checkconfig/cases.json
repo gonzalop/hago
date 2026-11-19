@@ -1763,6 +1763,37 @@
   "logs": []
  },
  {
+  "name": "platform_cover",
+  "yaml": "cover:\n  - platform: template\n    covers: {}\n  - name: x\n",
+  "errors": {},
+  "warnings": {
+   "cover": [
+    "Invalid config for 'cover' at configuration.yaml, line 4: required key 'platform' not provided",
+    {
+     "name": "x"
+    }
+   ]
+  },
+  "components": [
+   "homeassistant",
+   "cover"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "cover": [
+    {
+     "platform": "template",
+     "covers": {}
+    }
+   ]
+  },
+  "logs": []
+ },
+ {
   "name": "platform_no_module",
   "yaml": "text:\n  - platform: template\nlight:\n  - platform: template\n    lights: {}\n",
   "errors": {},

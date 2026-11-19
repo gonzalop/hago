@@ -18,6 +18,7 @@ import (
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
+	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/storage"
 	"github.com/gonzalop/hago/internal/template"
 	"github.com/gonzalop/hago/internal/units"
@@ -254,6 +255,12 @@ func replay(t *testing.T, gc goldenCase) {
 			if sv, ok := errors.AsType[*core.ServiceValidationError](stepErr); ok {
 				// The recorder loads no translations: str() is the key.
 				errText = "ServiceValidationError: " + sv.TranslationKey
+				if sv.TranslationKey == "service_not_supported" {
+					errText = "ServiceNotSupported: " + sv.TranslationKey
+				}
+			} else if _, ok := errors.AsType[*schema.Invalid](stepErr); ok {
+				// A service schema raises MultipleInvalid.
+				errText = "MultipleInvalid: " + stepErr.Error()
 			} else if stepErr != nil {
 				errText = stepErr.Error()
 			}

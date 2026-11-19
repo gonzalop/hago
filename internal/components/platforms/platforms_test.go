@@ -157,7 +157,16 @@ func TestGolden(t *testing.T) {
 					"is_fixable", i.IsFixable != nil && *i.IsFixable, "learn_more_url", *i.LearnMoreURL, "severity", *i.Severity,
 					"translation_key", *i.TranslationKey, "translation_placeholders", i.TranslationPlaceholders))
 			}
-			if got, want := dumps(t, issues), dumps(t, fromJSON(t, gc.Issues)); got != want {
+			// The domains set up concurrently in HA: the issue order varies.
+			sortByID := func(l *pyval.List) *pyval.List {
+				slices.SortFunc(l.Items, func(a, b any) int {
+					x, _ := a.(*pyval.Dict).GetStr("issue_id")
+					y, _ := b.(*pyval.Dict).GetStr("issue_id")
+					return strings.Compare(x.(string), y.(string))
+				})
+				return l
+			}
+			if got, want := dumps(t, sortByID(issues)), dumps(t, sortByID(fromJSON(t, gc.Issues).(*pyval.List))); got != want {
 				t.Errorf("issues:\n got %s\nwant %s", got, want)
 			}
 
