@@ -16,14 +16,13 @@ import (
 type Switch struct {
 	switchcomp.Entity
 	common
-	scripts map[string]bool
 }
 
 // resultOn and resultOff are RESULT_ON and RESULT_OFF.
 var resultOn, resultOff = []string{"1", "true", "yes", "on", "enable"}, []string{"0", "false", "no", "off", "disable"}
 
 func newSwitch(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string) *Switch {
-	s := &Switch{scripts: map[string]bool{}}
+	s := &Switch{}
 	s.init(s, env, h, conf, switchcomp.Domain, []string{"device_class"}, true, "state")
 	s.Attr.UniqueID = uid
 	s.Attr.ShouldPoll = entity.Set(false)
@@ -35,11 +34,7 @@ func newSwitch(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string) *
 		}
 		s.AttrIsOn = &b
 	})
-	for _, k := range []string{"turn_on", "turn_off"} {
-		if v, _ := conf.GetStr(k); v != nil {
-			s.scripts[k] = true
-		}
-	}
+	s.scripts = scriptOptions(conf, "turn_on", "turn_off")
 	return s
 }
 
@@ -69,11 +64,9 @@ func (s *Switch) TurnOff(ctx context.Context, _ *pyval.Dict) error {
 }
 
 // turn is async_turn_on and async_turn_off.
-// shortcut: the actions need the script engine (stage 5); a switch with
-// them fails the call instead of running them.
 func (s *Switch) turn(_ context.Context, script string, on bool) error {
-	if s.scripts[script] {
-		return &core.HomeAssistantError{Msg: "hago does not run template switch actions yet (" + script + ")"}
+	if err := s.runScript(script); err != nil {
+		return err
 	}
 	var assumed bool
 	s.Mutate(func() { assumed = s.assumedState })

@@ -3,6 +3,7 @@ package templatecomp
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"log/slog"
 	"os"
 	"path/filepath"
@@ -167,7 +168,10 @@ func replay(t *testing.T, gc goldenCase) {
 				write(*step.Reload)
 				_, stepErr = h.Services.Call(ctx, Domain, "reload", pyval.NewDict(), core.CallOptions{Blocking: true})
 			}
-			if stepErr != nil {
+			if sv, ok := errors.AsType[*core.ServiceValidationError](stepErr); ok {
+				// The recorder loads no translations: str() is the key.
+				errText = "ServiceValidationError: " + sv.TranslationKey
+			} else if stepErr != nil {
 				errText = stepErr.Error()
 			}
 		}

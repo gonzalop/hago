@@ -6,6 +6,8 @@ import (
 	"strings"
 
 	"github.com/gonzalop/hago/internal/components/binarysensor"
+	"github.com/gonzalop/hago/internal/components/button"
+	"github.com/gonzalop/hago/internal/components/number"
 	"github.com/gonzalop/hago/internal/components/sensor"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -20,7 +22,7 @@ var Platforms = []string{"alarm_control_panel", "binary_sensor", "button", "clim
 	"water_heater", "weather"}
 
 // supported are the platforms hago implements.
-var supported = map[string]bool{"binary_sensor": true, "sensor": true, "switch": true}
+var supported = map[string]bool{"binary_sensor": true, "button": true, "number": true, "select": true, "sensor": true, "switch": true}
 
 // defaultNames is DEFAULT_NAMES.
 var defaultNames = func() map[string]string {
@@ -272,7 +274,31 @@ func newSchemas(env *template.Env) *schemas {
 			f(opt("turn_on"), anyValue),
 			f(opt("optimistic"), schema.Boolean),
 		}, common("switch", []string{"device_class"}))...).Validate
-	platform := map[string]schema.Validator{"sensor": sensorSchema, "binary_sensor": binarySchema, "switch": switchSchema}
+	buttonSchema := schema.NewDict(schema.PreventExtra, fields(
+		[]schema.Field{
+			f(req("press"), anyValue),
+			f(opt("device_class"), button.DeviceClassesSchema),
+		}, common("button", []string{"device_class"}))...).Validate
+	numberSchema := schema.NewDict(schema.PreventExtra, fields(
+		[]schema.Field{
+			f(opt("device_class"), number.DeviceClassesSchema),
+			f(schema.Default("max", number.DefaultMaxValue), tpl),
+			f(schema.Default("min", number.DefaultMinValue), tpl),
+			f(req("set_value"), anyValue),
+			f(opt("state"), tpl),
+			f(schema.Default("step", number.DefaultStep), tpl),
+			f(opt("unit_of_measurement"), schema.String),
+			f(opt("optimistic"), schema.Boolean),
+		}, common("number", numberBlocked))...).Validate
+	selectSchema := schema.NewDict(schema.PreventExtra, fields(
+		[]schema.Field{
+			f(req("options"), tpl),
+			f(opt("select_option"), anyValue),
+			f(opt("state"), tpl),
+			f(opt("optimistic"), schema.Boolean),
+		}, common("select", []string{"options"}))...).Validate
+	platform := map[string]schema.Validator{"sensor": sensorSchema, "binary_sensor": binarySchema, "switch": switchSchema,
+		"button": buttonSchema, "number": numberSchema, "select": selectSchema}
 	sectionFields := []schema.Field{
 		f(opt("actions"), anyValue),
 		f(opt("conditions"), anyValue),

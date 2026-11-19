@@ -65,6 +65,7 @@ type common struct {
 	runVars       *scriptVariables
 	assumedState  bool
 	stateOption   string
+	scripts       map[string]bool // see scriptOptions
 
 	// Guarded by the attribute lock.
 	available bool
@@ -558,4 +559,53 @@ func uniqueID(conf *pyval.Dict, prefix any) *string {
 		id = p + "-" + id
 	}
 	return &id
+}
+
+// number is tcv.number with no bounds, returning a float.
+func (c *common) number(attribute string, res any) any {
+	const msg = "expected a number"
+	if res == nil {
+		return nil
+	}
+	if _, ok := res.(bool); ok {
+		c.logResultError(attribute, res, msg)
+		return nil
+	}
+	v, err := schema.CoerceFloat(res)
+	if err != nil {
+		c.logResultError(attribute, res, msg)
+		return nil
+	}
+	return v
+}
+
+// numberV is tcv.number as a template validator.
+func (c *common) numberV(attribute string) schema.Validator {
+	return func(v any) (any, error) { return c.number(attribute, v), nil }
+}
+
+// scriptOptions are the action options of conf (add_script): true when
+// the action has steps, false when it is empty.
+func scriptOptions(conf *pyval.Dict, keys ...string) map[string]bool {
+	m := map[string]bool{}
+	for _, k := range keys {
+		v, ok := conf.GetStr(k)
+		if !ok {
+			continue
+		}
+		l, isList := v.(*pyval.List)
+		m[k] = v != nil && (!isList || len(l.Items) > 0)
+	}
+	return m
+}
+
+// runScript is async_run_script for the action of option key, if any.
+// shortcut: the actions need the script engine (stage 5); one with steps
+// fails the call instead of running them (an empty one does nothing, as
+// in HA).
+func (c *common) runScript(key string) error {
+	if c.scripts[key] {
+		return &core.HomeAssistantError{Msg: "hago does not run template " + c.idFormat + " actions yet (" + key + ")"}
+	}
+	return nil
 }

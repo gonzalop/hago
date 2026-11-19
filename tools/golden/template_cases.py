@@ -338,6 +338,119 @@ template:
             {"reload": "template:\n  - sensor:\n      - name: Broken\n"},
         ],
     },
+    {
+        "name": "number",
+        "yaml": """
+template:
+  - number:
+      - name: Level
+        unique_id: level
+        state: "{{ states('sensor.src') }}"
+        min: "{{ 1 }}"
+        max: "{{ states('sensor.c') }}"
+        step: 0.5
+        unit_of_measurement: "%"
+        set_value: []
+      - name: Opt
+        set_value: []
+        optimistic: true
+        attributes:
+          doubled: "{{ (this.state | float(0)) * 2 }}"
+      - name: Bad
+        state: "{{ 'x' }}"
+        step: "{{ true }}"
+        set_value: []
+""",
+        "steps": [
+            {"set": ["sensor.src", "9"]},
+            {"call": ["number", "set_value", {"entity_id": "number.opt", "value": 42}]},
+            {"call": ["number", "set_value", {"entity_id": "number.level", "value": 3}]},
+            {"call": ["number", "set_value", {"entity_id": "number.level", "value": 500}]},
+            {"set": ["sensor.c", "50"]},
+        ],
+    },
+    {
+        "name": "select",
+        "yaml": """
+template:
+  - select:
+      - name: Mode
+        state: "{{ states('input_text.t') }}"
+        options: "{{ ['hello', 'bye'] }}"
+        select_option: []
+      - name: Opt
+        options: "{{ ['a', 'b', 'c'] }}"
+        select_option: []
+      - name: Numbers
+        state: "{{ 2 }}"
+        options: "{{ [1, 2, 3] }}"
+        optimistic: false
+""",
+        "steps": [
+            {"set": ["input_text.t", "bye"]},
+            {"set": ["input_text.t", "other"]},
+            {"call": ["select", "select_option", {"entity_id": "select.opt", "option": "b"}]},
+            {"call": ["select", "select_option", {"entity_id": "select.opt", "option": "z"}]},
+            {"call": ["select", "select_next", {"entity_id": "select.opt"}]},
+            {"call": ["select", "select_option", {"entity_id": "select.mode", "option": "hello"}]},
+        ],
+    },
+    {
+        "name": "button",
+        "yaml": """
+template:
+  - button:
+      - name: Ring
+        unique_id: ring
+        device_class: restart
+        icon: mdi:bell
+        press: []
+      - press:
+          - action: input_boolean.turn_on
+            target:
+              entity_id: input_boolean.b
+""",
+        "steps": [
+            {"call": ["button", "press", {"entity_id": "button.ring"}]},
+            {"advance": 5},
+        ],
+    },
+    {
+        "name": "platform config errors",
+        "yaml": """
+template:
+  - number:
+      - name: No set value
+        state: 1
+  - select:
+      - name: No options
+        state: a
+  - button:
+      - name: No press
+  - number:
+      - name: Blocked
+        set_value: []
+        attributes:
+          min: 3
+  - select:
+      - name: Blocked select
+        options: "{{ ['a'] }}"
+        attributes:
+          options: x
+  - button:
+      - name: Bad class
+        press: []
+        device_class: nope
+  - number:
+      - name: Bad number class
+        set_value: []
+        device_class: nope
+  - select:
+      - name: Fine
+        options: "{{ ['a'] }}"
+""",
+        "steps": [],
+    },
 ]
 
 

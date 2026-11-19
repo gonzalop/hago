@@ -9,7 +9,6 @@ import (
 	"github.com/gonzalop/hago/internal/dtutil"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
-	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/template"
 )
 
@@ -60,24 +59,6 @@ func (s *Sensor) validateState(res any) any {
 		return res
 	}
 	return s.validateDatetime("state", *dc, true, res)
-}
-
-// number is tcv.number with no bounds, returning a float.
-func (s *Sensor) number(attribute string, res any) any {
-	const msg = "expected a number"
-	if res == nil {
-		return nil
-	}
-	if _, ok := res.(bool); ok {
-		s.logResultError(attribute, res, msg)
-		return nil
-	}
-	v, err := schema.CoerceFloat(res)
-	if err != nil {
-		s.logResultError(attribute, res, msg)
-		return nil
-	}
-	return v
 }
 
 // validateDatetime is validate_datetime.

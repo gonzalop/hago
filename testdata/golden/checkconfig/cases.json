@@ -378,6 +378,25 @@
   ]
  },
  {
+  "name": "template_platforms",
+  "yaml": "template:\n  - number:\n      - name: N\n        set_value: []\n        step: 0.5\n    select:\n      - name: S\n        options: \"{{ ['a'] }}\"\n    button:\n      - press: []\n        device_class: restart\n  - number:\n      - name: Bad\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "template"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": [
+   "Invalid config for 'template' at configuration.yaml, line 13: required key 'set_value' not provided"
+  ]
+ },
+ {
   "name": "template_dict",
   "yaml": "template:\n  sensor:\n    - name: S\n      state: 1\n      device_class: nope\n",
   "errors": {},

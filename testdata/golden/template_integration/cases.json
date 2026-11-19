@@ -1639,5 +1639,789 @@
     }
    }
   ]
+ },
+ {
+  "name": "number",
+  "yaml": "template:\n  - number:\n      - name: Level\n        unique_id: level\n        state: \"{{ states('sensor.src') }}\"\n        min: \"{{ 1 }}\"\n        max: \"{{ states('sensor.c') }}\"\n        step: 0.5\n        unit_of_measurement: \"%\"\n        set_value: []\n      - name: Opt\n        set_value: []\n        optimistic: true\n        attributes:\n          doubled: \"{{ (this.state | float(0)) * 2 }}\"\n      - name: Bad\n        state: \"{{ 'x' }}\"\n        step: \"{{ true }}\"\n        set_value: []\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [
+     "Received invalid number state: x for entity number.bad, expected a number",
+     "Received invalid number step: True for entity number.bad, expected a number"
+    ],
+    "states": {
+     "number.bad": {
+      "state": "unknown",
+      "attributes": {
+       "min": 0.0,
+       "max": 100.0,
+       "step": 1.0,
+       "mode": "auto",
+       "friendly_name": "Bad"
+      }
+     },
+     "number.level": {
+      "state": "7.0",
+      "attributes": {
+       "min": 1.0,
+       "max": 20.0,
+       "step": 0.5,
+       "mode": "auto",
+       "unit_of_measurement": "%",
+       "friendly_name": "Level"
+      }
+     },
+     "number.opt": {
+      "state": "unknown",
+      "attributes": {
+       "min": 0.0,
+       "max": 100.0,
+       "step": 1.0,
+       "mode": "auto",
+       "doubled": 0,
+       "assumed_state": true,
+       "friendly_name": "Opt"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.src",
+      "9"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "number.bad": {
+      "state": "unknown",
+      "attributes": {
+       "min": 0.0,
+       "max": 100.0,
+       "step": 1.0,
+       "mode": "auto",
+       "friendly_name": "Bad"
+      }
+     },
+     "number.level": {
+      "state": "9.0",
+      "attributes": {
+       "min": 1.0,
+       "max": 20.0,
+       "step": 0.5,
+       "mode": "auto",
+       "unit_of_measurement": "%",
+       "friendly_name": "Level"
+      }
+     },
+     "number.opt": {
+      "state": "unknown",
+      "attributes": {
+       "min": 0.0,
+       "max": 100.0,
+       "step": 1.0,
+       "mode": "auto",
+       "doubled": 0,
+       "assumed_state": true,
+       "friendly_name": "Opt"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "number",
+      "set_value",
+      {
+       "entity_id": "number.opt",
+       "value": 42
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "number.bad": {
+      "state": "unknown",
+      "attributes": {
+       "min": 0.0,
+       "max": 100.0,
+       "step": 1.0,
+       "mode": "auto",
+       "friendly_name": "Bad"
+      }
+     },
+     "number.level": {
+      "state": "9.0",
+      "attributes": {
+       "min": 1.0,
+       "max": 20.0,
+       "step": 0.5,
+       "mode": "auto",
+       "unit_of_measurement": "%",
+       "friendly_name": "Level"
+      }
+     },
+     "number.opt": {
+      "state": "42.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 100.0,
+       "step": 1.0,
+       "mode": "auto",
+       "doubled": 84.0,
+       "assumed_state": true,
+       "friendly_name": "Opt"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "number",
+      "set_value",
+      {
+       "entity_id": "number.level",
+       "value": 3
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "number.bad": {
+      "state": "unknown",
+      "attributes": {
+       "min": 0.0,
+       "max": 100.0,
+       "step": 1.0,
+       "mode": "auto",
+       "friendly_name": "Bad"
+      }
+     },
+     "number.level": {
+      "state": "9.0",
+      "attributes": {
+       "min": 1.0,
+       "max": 20.0,
+       "step": 0.5,
+       "mode": "auto",
+       "unit_of_measurement": "%",
+       "friendly_name": "Level"
+      }
+     },
+     "number.opt": {
+      "state": "42.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 100.0,
+       "step": 1.0,
+       "mode": "auto",
+       "doubled": 84.0,
+       "assumed_state": true,
+       "friendly_name": "Opt"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "number",
+      "set_value",
+      {
+       "entity_id": "number.level",
+       "value": 500
+      }
+     ]
+    },
+    "error": "ServiceValidationError: out_of_range",
+    "logs": [],
+    "states": {
+     "number.bad": {
+      "state": "unknown",
+      "attributes": {
+       "min": 0.0,
+       "max": 100.0,
+       "step": 1.0,
+       "mode": "auto",
+       "friendly_name": "Bad"
+      }
+     },
+     "number.level": {
+      "state": "9.0",
+      "attributes": {
+       "min": 1.0,
+       "max": 20.0,
+       "step": 0.5,
+       "mode": "auto",
+       "unit_of_measurement": "%",
+       "friendly_name": "Level"
+      }
+     },
+     "number.opt": {
+      "state": "42.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 100.0,
+       "step": 1.0,
+       "mode": "auto",
+       "doubled": 84.0,
+       "assumed_state": true,
+       "friendly_name": "Opt"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.c",
+      "50"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "number.bad": {
+      "state": "unknown",
+      "attributes": {
+       "min": 0.0,
+       "max": 100.0,
+       "step": 1.0,
+       "mode": "auto",
+       "friendly_name": "Bad"
+      }
+     },
+     "number.level": {
+      "state": "9.0",
+      "attributes": {
+       "min": 1.0,
+       "max": 50.0,
+       "step": 0.5,
+       "mode": "auto",
+       "unit_of_measurement": "%",
+       "friendly_name": "Level"
+      }
+     },
+     "number.opt": {
+      "state": "42.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 100.0,
+       "step": 1.0,
+       "mode": "auto",
+       "doubled": 84.0,
+       "assumed_state": true,
+       "friendly_name": "Opt"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "select",
+  "yaml": "template:\n  - select:\n      - name: Mode\n        state: \"{{ states('input_text.t') }}\"\n        options: \"{{ ['hello', 'bye'] }}\"\n        select_option: []\n      - name: Opt\n        options: \"{{ ['a', 'b', 'c'] }}\"\n        select_option: []\n      - name: Numbers\n        state: \"{{ 2 }}\"\n        options: \"{{ [1, 2, 3] }}\"\n        optimistic: false\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "states": {
+     "select.mode": {
+      "state": "hello",
+      "attributes": {
+       "options": [
+        "hello",
+        "bye"
+       ],
+       "friendly_name": "Mode"
+      }
+     },
+     "select.numbers": {
+      "state": "2",
+      "attributes": {
+       "options": [
+        "1",
+        "2",
+        "3"
+       ],
+       "friendly_name": "Numbers"
+      }
+     },
+     "select.opt": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_text.t",
+      "bye"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "select.mode": {
+      "state": "bye",
+      "attributes": {
+       "options": [
+        "hello",
+        "bye"
+       ],
+       "friendly_name": "Mode"
+      }
+     },
+     "select.numbers": {
+      "state": "2",
+      "attributes": {
+       "options": [
+        "1",
+        "2",
+        "3"
+       ],
+       "friendly_name": "Numbers"
+      }
+     },
+     "select.opt": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_text.t",
+      "other"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "select.mode": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "hello",
+        "bye"
+       ],
+       "friendly_name": "Mode"
+      }
+     },
+     "select.numbers": {
+      "state": "2",
+      "attributes": {
+       "options": [
+        "1",
+        "2",
+        "3"
+       ],
+       "friendly_name": "Numbers"
+      }
+     },
+     "select.opt": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_option",
+      {
+       "entity_id": "select.opt",
+       "option": "b"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "select.mode": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "hello",
+        "bye"
+       ],
+       "friendly_name": "Mode"
+      }
+     },
+     "select.numbers": {
+      "state": "2",
+      "attributes": {
+       "options": [
+        "1",
+        "2",
+        "3"
+       ],
+       "friendly_name": "Numbers"
+      }
+     },
+     "select.opt": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_option",
+      {
+       "entity_id": "select.opt",
+       "option": "z"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: not_valid_option",
+    "logs": [],
+    "states": {
+     "select.mode": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "hello",
+        "bye"
+       ],
+       "friendly_name": "Mode"
+      }
+     },
+     "select.numbers": {
+      "state": "2",
+      "attributes": {
+       "options": [
+        "1",
+        "2",
+        "3"
+       ],
+       "friendly_name": "Numbers"
+      }
+     },
+     "select.opt": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_next",
+      {
+       "entity_id": "select.opt"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "select.mode": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "hello",
+        "bye"
+       ],
+       "friendly_name": "Mode"
+      }
+     },
+     "select.numbers": {
+      "state": "2",
+      "attributes": {
+       "options": [
+        "1",
+        "2",
+        "3"
+       ],
+       "friendly_name": "Numbers"
+      }
+     },
+     "select.opt": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_option",
+      {
+       "entity_id": "select.mode",
+       "option": "hello"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "select.mode": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "hello",
+        "bye"
+       ],
+       "friendly_name": "Mode"
+      }
+     },
+     "select.numbers": {
+      "state": "2",
+      "attributes": {
+       "options": [
+        "1",
+        "2",
+        "3"
+       ],
+       "friendly_name": "Numbers"
+      }
+     },
+     "select.opt": {
+      "state": "c",
+      "attributes": {
+       "options": [
+        "a",
+        "b",
+        "c"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "button",
+  "yaml": "template:\n  - button:\n      - name: Ring\n        unique_id: ring\n        device_class: restart\n        icon: mdi:bell\n        press: []\n      - press:\n          - action: input_boolean.turn_on\n            target:\n              entity_id: input_boolean.b\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "states": {
+     "button.ring": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "restart",
+       "icon": "mdi:bell",
+       "friendly_name": "Ring"
+      }
+     },
+     "button.template_button": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Template Button"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "button",
+      "press",
+      {
+       "entity_id": "button.ring"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "button.ring": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "device_class": "restart",
+       "icon": "mdi:bell",
+       "friendly_name": "Ring"
+      }
+     },
+     "button.template_button": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Template Button"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "advance": 5
+    },
+    "logs": [],
+    "states": {
+     "button.ring": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "device_class": "restart",
+       "icon": "mdi:bell",
+       "friendly_name": "Ring"
+      }
+     },
+     "button.template_button": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Template Button"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "platform config errors",
+  "yaml": "template:\n  - number:\n      - name: No set value\n        state: 1\n  - select:\n      - name: No options\n        state: a\n  - button:\n      - name: No press\n  - number:\n      - name: Blocked\n        set_value: []\n        attributes:\n          min: 3\n  - select:\n      - name: Blocked select\n        options: \"{{ ['a'] }}\"\n        attributes:\n          options: x\n  - button:\n      - name: Bad class\n        press: []\n        device_class: nope\n  - number:\n      - name: Bad number class\n        set_value: []\n        device_class: nope\n  - select:\n      - name: Fine\n        options: \"{{ ['a'] }}\"\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [
+     "Invalid config for 'template' at configuration.yaml, line 3: required key 'set_value' not provided",
+     "Invalid config for 'template' at configuration.yaml, line 6: required key 'options' not provided",
+     "Invalid config for 'template' at configuration.yaml, line 9: required key 'press' not provided",
+     "Invalid config for 'template' at configuration.yaml, line 13: Unsupported attribute(s) found for Template Number: min for dictionary value 'number->0->attributes', got {'min': 3}",
+     "Invalid config for 'template' at configuration.yaml, line 18: Unsupported attribute(s) found for Template Select: options for dictionary value 'select->0->attributes', got {'options': 'x'}",
+     "Invalid config for 'template' at configuration.yaml, line 23: expected ButtonDeviceClass or one of 'identify', 'restart', 'update' for dictionary value 'button->0->device_class', got 'nope'",
+     "Invalid config for 'template' at configuration.yaml, line 27: expected NumberDeviceClass or one of 'absolute_humidity', 'apparent_power', 'aqi', 'area', 'atmospheric_pressure', 'battery', 'blood_glucose_concentration', 'carbon_monoxide', 'carbon_dioxide', 'conductivity', 'current', 'data_rate', 'data_size', 'distance', 'duration', 'energy', 'energy_distance', 'energy_storage', 'frequency', 'gas', 'humidity', 'illuminance', 'irradiance', 'moisture', 'monetary', 'nitrogen_dioxide', 'nitrogen_monoxide', 'nitrous_oxide', 'ozone', 'ph', 'pm1', 'pm10', 'pm25', 'pm4', 'power_factor', 'power', 'precipitation', 'precipitation_intensity', 'pressure', 'radon', 'reactive_energy', 'reactive_power', 'signal_strength', 'sound_pressure', 'speed', 'sulphur_dioxide', 'temperature', 'temperature_delta', 'volatile_organic_compounds', 'volatile_organic_compounds_parts', 'voltage', 'volume', 'volume_storage', 'volume_flow_rate', 'water', 'weight', 'wind_direction', 'wind_speed' for dictionary value 'number->0->device_class', got 'nope'"
+    ],
+    "states": {
+     "select.fine": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Fine"
+      }
+     }
+    }
+   }
+  ]
  }
 ]

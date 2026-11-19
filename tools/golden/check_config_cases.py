@@ -56,6 +56,9 @@ CASES = {
     "template_ok": "template:\n  - sensor:\n      - name: S\n        state: '{{ 1 }}'\n",
     "template_bad": "template:\n  - sensor:\n      - name: S\n        state: '{{ x'\n"
     + "  - binary_sensor:\n      - state: 1\n        bogus: 2\n",
+    "template_platforms": "template:\n  - number:\n      - name: N\n        set_value: []\n        step: 0.5\n"
+    + "    select:\n      - name: S\n        options: \"{{ ['a'] }}\"\n    button:\n      - press: []\n"
+    + "        device_class: restart\n  - number:\n      - name: Bad\n",
     "template_dict": "template:\n  sensor:\n    - name: S\n      state: 1\n      device_class: nope\n",
     "zone_ok": "zone:\n  - name: Work\n    latitude: 52.1\n    longitude: '4.3'\n    radius: '200'\n"
     + "  - name: Gym\n    latitude: 1\n    longitude: 2\n    passive: yes\n    icon: mdi:dumbbell\n",
