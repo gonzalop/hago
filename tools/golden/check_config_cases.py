@@ -60,6 +60,23 @@ CASES = {
     + "  - id: bob\n    name: Bob\n    user_id: nope\n    picture: /local/bob.png\n",
     "person_bad": "person:\n  - id: ann\n    device_trackers: [light.x]\n    bogus: 1\n  - name: 5\n",
     "person_not_list": "person:\n  id: ann\n  name: Ann\n",
+    "helpers_ok": "input_boolean:\n  a:\n    name: A\n    initial: 'on'\n  b:\ninput_button:\n  a:\n    icon: mdi:x\n"
+    + "input_number:\n  a:\n    min: 0\n    max: '10'\n    step: 0.5\n    unit_of_measurement: '%'\n"
+    + "input_text:\n  a:\n    initial: hi\n    max: 5\n  b: ''\n"
+    + "input_select:\n  a:\n    options: [x, y, x]\n    initial: y\n  b:\n    options: z\n"
+    + "input_datetime:\n  a:\n    has_date: true\n    initial: '2024-01-02'\n  b:\n    has_time: true\n    initial: '07:30'\n"
+    + "counter:\n  a:\n  b:\n    initial: '3'\n    maximum: 9\n    step: 2\n"
+    + "timer:\n  a:\n    duration: 90\n  b:\n    duration: '01:02:03.5'\n    restore: true\n  c:\n"
+    + "schedule:\n  a:\n    name: A\n    monday:\n      - from: '07:00'\n        to: '24:00'\n",
+    "helpers_bad": "input_boolean:\n  Bad Key: {}\ninput_button:\n  a:\n    initial: 1\n"
+    + "input_number:\n  a:\n    min: 5\n    max: 1\n  b:\n    max: 1\n  c:\n    min: 0\n    max: 9\n    initial: 10\n"
+    + "input_text:\n  a:\n    min: 5\n    max: 2\n  b:\n    max: 2\n    initial: long\n"
+    + "input_select:\n  a:\n    options: [x]\n    initial: y\n  b:\n    options: []\n"
+    + "input_datetime:\n  a:\n    name: A\n  b:\n    has_date: true\n    initial: nope\n"
+    + "counter:\n  a:\n    step: -1\n  b: 5\n"
+    + "timer:\n  a:\n    duration: abc\n"
+    + "schedule:\n  a:\n    icon: mdi:x\n  b:\n    name: B\n    monday:\n      - from: '09:00'\n        to: '08:00'\n",
+    "helpers_not_dict": "input_boolean: 5\ncounter: [1]\ninput_select:\n  a:\n",
 }
 
 

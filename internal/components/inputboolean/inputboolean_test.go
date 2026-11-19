@@ -27,7 +27,7 @@ func TestRestore(t *testing.T) {
 			if tc.initial != nil {
 				_ = item.Set("initial", tc.initial)
 			}
-			if err := c.AddEntities(context.Background(), []entity.Entity{newInputBoolean(item)}, false); err != nil {
+			if err := c.AddEntities(context.Background(), []entity.Entity{newInputBoolean(item, true)}, false); err != nil {
 				t.Fatal(err)
 			}
 			if s := env.Hass.States.Get("input_boolean.b"); s == nil || s.State != tc.want {

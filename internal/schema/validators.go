@@ -533,6 +533,25 @@ func StrKeyed(value Validator) Validator {
 	}
 }
 
+// SlugKeys is cv.schema_with_slug_keys: a dict whose keys are slugs,
+// validated as {str: value}.
+func SlugKeys(value Validator) Validator {
+	keyed := StrKeyed(value)
+	return func(v any) (any, error) {
+		d, ok := v.(*pyval.Dict)
+		if !ok {
+			return nil, Errorf("expected dictionary")
+		}
+		for i := range d.Len() {
+			k, _ := d.At(i)
+			if _, err := Slug(k); err != nil {
+				return nil, err
+			}
+		}
+		return keyed(d)
+	}
+}
+
 // ExactSequence validates a list or tuple position by position, keeping
 // its type.
 func ExactSequence(vs ...Validator) Validator {

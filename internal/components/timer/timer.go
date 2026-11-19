@@ -5,16 +5,16 @@ package timer
 import (
 	"context"
 	"fmt"
+	"log/slog"
 	"math"
 	"time"
 
-	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/collection"
+	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
-	"github.com/gonzalop/hago/internal/wsapi"
 )
 
 // Domain is the component's domain.
@@ -33,6 +33,16 @@ var storageFields = []schema.Field{
 	schema.F(schema.Default("duration", int64(0)), schema.TimePeriod),
 	schema.F(schema.Default("restore", false), schema.Boolean),
 }
+
+// yamlItem is the value schema of CONFIG_SCHEMA.
+var yamlItem = schema.All(collection.NoneToEmpty, schema.NewDict(schema.PreventExtra,
+	schema.F(schema.Optional("name"), schema.String),
+	schema.F(schema.Optional("icon"), schema.Icon),
+	schema.F(schema.Default("duration", int64(0)), schema.All(schema.TimePeriod, func(v any) (any, error) {
+		return formatDuration(v.(pyval.TimeDelta).Duration()), nil
+	})),
+	schema.F(schema.Default("restore", false), schema.Boolean),
+).Validate)
 
 // formatDuration is _format_timedelta: H:MM:SS, the fraction dropped.
 func formatDuration(d time.Duration) string {
@@ -79,10 +89,11 @@ type Timer struct {
 	lastTransition *string
 	restore        bool
 	cancel         func() // the finish listener
+	editable       bool
 }
 
-func newTimer(config *pyval.Dict) collection.Entity {
-	e := &Timer{state: idle}
+func newTimer(config *pyval.Dict, editable bool) collection.Entity {
+	e := &Timer{state: idle, editable: editable}
 	e.applyConfig(config)
 	e.running = e.configured
 	e.Attr.ForceUpdate = entity.Set(true)
@@ -90,7 +101,7 @@ func newTimer(config *pyval.Dict) collection.Entity {
 }
 
 func (e *Timer) applyConfig(config *pyval.Dict) {
-	collection.HelperAttrs(&e.Base, config)
+	collection.HelperAttrs(&e.Base, config, e.editable)
 	e.configured = configured(config)
 	e.restore = restoreOf(config)
 }
@@ -104,7 +115,7 @@ func (e *Timer) ExtraStateAttributes() *pyval.Dict {
 	if e.lastTransition != nil {
 		last = *e.lastTransition
 	}
-	d := pyval.DictOf("duration", formatDuration(e.running), "editable", true, "last_transition", last)
+	d := pyval.DictOf("duration", formatDuration(e.running), "editable", e.editable, "last_transition", last)
 	if e.end != nil {
 		_ = d.Set("finishes_at", isoformat(*e.end))
 	}
@@ -390,11 +401,16 @@ func formatHook(d *pyval.Dict) *pyval.Dict {
 	return d
 }
 
+// Check is CONFIG_SCHEMA for check_config.
+func Check(c *config.Config, _ *slog.Logger) (any, error) {
+	return collection.ConfigSchema(Domain, yamlItem)(c.Data)
+}
+
 // Setup sets up the component (async_setup).
 //
-// shortcut: YAML timers, the timer conditions and triggers and
-// reproduce_state arrive with YAML config, automations and scenes.
-func Setup(m *entity.Manager, am *auth.Manager, ws *wsapi.API) (*collection.Collection, error) {
+// shortcut: the timer conditions and triggers and reproduce_state arrive
+// with automations and scenes.
+func Setup(env collection.Env) (*collection.Collection, error) {
 	hooks := collection.SchemaHooks(schema.NewDict(schema.PreventExtra, storageFields...).Validate)
 	create, update := hooks.Create, hooks.Update
 	hooks.Create = func(d *pyval.Dict) (*pyval.Dict, error) {
@@ -411,11 +427,11 @@ func Setup(m *entity.Manager, am *auth.Manager, ws *wsapi.API) (*collection.Coll
 		}
 		return formatHook(out), nil
 	}
-	comp, coll, err := collection.SetupHelper(m, ws, Domain, 1, hooks, storageFields, newTimer)
-	if err != nil {
+	comp, coll, err := collection.SetupHelper(env, collection.Helper{Domain: Domain, Minor: 1, Hooks: hooks, Fields: storageFields,
+		Item: yamlItem, Create: newTimer})
+	if comp == nil {
 		return nil, err
 	}
-	collection.RegisterReload(am, Domain)
 	call := func(f func(e *Timer, d time.Duration) error) entity.ServiceFunc {
 		return func(_ context.Context, en entity.Entity, c *core.ServiceCall) (any, error) {
 			e, ok := en.(*Timer)

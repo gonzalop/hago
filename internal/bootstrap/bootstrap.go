@@ -229,10 +229,11 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		for _, setup := range []func(*entity.Manager, *auth.Manager, *wsapi.API) (*collection.Collection, error){
+		helperEnv := collection.Env{Entities: m, Auth: am, WS: in.WS, YAML: yamlCfg, Load: loadYAML}
+		for _, setup := range []func(collection.Env) (*collection.Collection, error){
 			inputboolean.Setup, inputbutton.Setup, inputnumber.Setup, inputtext.Setup, inputselect.Setup, inputdatetime.Setup, counter.Setup, timer.Setup, schedule.Setup,
 		} {
-			if _, err := setup(m, am, in.WS); err != nil {
+			if _, err := setup(helperEnv); err != nil {
 				in.Stop(context.Background())
 				return nil, err
 			}

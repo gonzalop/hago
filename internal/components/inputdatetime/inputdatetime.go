@@ -4,18 +4,18 @@ package inputdatetime
 
 import (
 	"context"
+	"log/slog"
 	"math"
 	"strings"
 	"time"
 
-	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/collection"
+	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/dtutil"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
-	"github.com/gonzalop/hago/internal/wsapi"
 )
 
 // Domain is the component's domain.
@@ -43,6 +43,21 @@ func hasDateOrTime(v any) (any, error) {
 	}
 	return nil, schema.Errorf("Entity needs at least a date or a time")
 }
+
+// validInitial is valid_initial.
+func validInitial(v any) (any, error) {
+	cfg := v.(*pyval.Dict)
+	if initial, _ := cfg.GetStr("initial"); pyval.Truthy(initial) {
+		if _, err := parseInitial(cfg, pyval.Date{Year: 2000, Month: 1, Day: 1}); err != nil {
+			return nil, err
+		}
+	}
+	return cfg, nil
+}
+
+// yamlItem is the value schema of CONFIG_SCHEMA.
+var yamlItem = schema.All(schema.NewDict(schema.PreventExtra, collection.YAMLFields(storageFields)...).Validate,
+	hasDateOrTime, validInitial)
 
 // combine is datetime.combine(d, t, tz).
 func combine(d pyval.Date, t pyval.Time, tz *pyval.TZInfo) pyval.DateTime {
@@ -86,9 +101,10 @@ func parseInitial(cfg *pyval.Dict, today pyval.Date) (pyval.DateTime, error) {
 type InputDatetime struct {
 	entity.Base
 	entity.Restore
-	h      *core.Hass
-	config *pyval.Dict     // guarded by the attribute lock
-	cur    *pyval.DateTime // guarded by the attribute lock
+	h        *core.Hass
+	editable bool
+	config   *pyval.Dict     // guarded by the attribute lock
+	cur      *pyval.DateTime // guarded by the attribute lock
 }
 
 // newInputDatetime is InputDatetime.__init__ and from_storage.
@@ -96,8 +112,8 @@ type InputDatetime struct {
 // shortcut: HA raises for an initial value it cannot parse, after the
 // storage collection (whose schema does not check it) has kept the item,
 // and so creates no entity; here the entity starts without the value.
-func newInputDatetime(h *core.Hass, config *pyval.Dict) collection.Entity {
-	e := &InputDatetime{h: h}
+func newInputDatetime(h *core.Hass, config *pyval.Dict, editable bool) collection.Entity {
+	e := &InputDatetime{h: h, editable: editable}
 	e.applyConfig(config)
 	if v, _ := config.GetStr("initial"); !pyval.Truthy(v) {
 		return e
@@ -120,7 +136,7 @@ func (e *InputDatetime) zone() *pyval.TZInfo { return dtutil.Zone(e.h.TimeZone()
 
 func (e *InputDatetime) applyConfig(config *pyval.Dict) {
 	e.config = config
-	collection.HelperAttrs(&e.Base, config)
+	collection.HelperAttrs(&e.Base, config, e.editable)
 }
 
 func (e *InputDatetime) hasDate() bool { return flag(e.config, "has_date") }
@@ -148,7 +164,7 @@ func (e *InputDatetime) CapabilityAttributes() *pyval.Dict {
 
 // ExtraStateAttributes implements entity.Entity.
 func (e *InputDatetime) ExtraStateAttributes() *pyval.Dict {
-	attrs := pyval.DictOf("editable", true)
+	attrs := pyval.DictOf("editable", e.editable)
 	if e.cur == nil {
 		return attrs
 	}
@@ -330,17 +346,22 @@ func validateSetAttrs(data *pyval.Dict) (*pyval.Dict, error) {
 
 var atLeastOne = schema.AtLeastOneKey("date", "time", "datetime", "timestamp")
 
+// Check is CONFIG_SCHEMA for check_config.
+func Check(c *config.Config, _ *slog.Logger) (any, error) {
+	return collection.ConfigSchema(Domain, yamlItem)(c.Data)
+}
+
 // Setup sets up the component (async_setup).
-func Setup(m *entity.Manager, am *auth.Manager, ws *wsapi.API) (*collection.Collection, error) {
-	h := m.Hass()
+func Setup(env collection.Env) (*collection.Collection, error) {
+	h := env.Entities.Hass()
 	hooks := collection.SchemaHooks(schema.All(schema.NewDict(schema.PreventExtra, storageFields...).Validate, hasDateOrTime))
-	comp, coll, err := collection.SetupHelper(m, ws, Domain, 1, hooks, storageFields, func(item *pyval.Dict) collection.Entity {
-		return newInputDatetime(h, item)
-	})
-	if err != nil {
+	comp, coll, err := collection.SetupHelper(env, collection.Helper{Domain: Domain, Minor: 1, Hooks: hooks, Fields: storageFields,
+		Item: yamlItem, Create: func(item *pyval.Dict, editable bool) collection.Entity {
+			return newInputDatetime(h, item, editable)
+		}})
+	if comp == nil {
 		return nil, err
 	}
-	collection.RegisterReload(am, Domain)
 	comp.RegisterEntityService("set_datetime", entity.Service{
 		Fields: []schema.Field{
 			schema.F(schema.Optional("date"), schema.Date),

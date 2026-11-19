@@ -109,3 +109,30 @@ func TestRefusedDirNotStamped(t *testing.T) {
 		t.Errorf("%s rewritten to %q", VersionFile, b)
 	}
 }
+
+// Helpers from configuration.yaml are set up at start (the WS golden
+// cannot show counter's, which has no reload service); a helper whose
+// section is invalid is not set up.
+func TestYAMLHelpers(t *testing.T) {
+	d, _ := httpInstance(t, nil, "counter:\n  y_count:\n    initial: 5\n    step: 2\n  y_plain:\n"+
+		"input_number:\n  bad:\n    min: 5\n    max: 1\n")
+	in := d.in
+	for id, want := range map[string]string{"counter.y_count": "5", "counter.y_plain": "0"} {
+		s := in.Hass.States.Get(id)
+		if s == nil || s.State != want {
+			t.Fatalf("%s = %v, want %s", id, s, want)
+		}
+		if v, _ := s.Attributes.GetStr("editable"); v != false {
+			t.Errorf("%s editable = %v", id, v)
+		}
+	}
+	if e := in.Registries.Entities.Get("counter.y_count"); e == nil || e.UniqueID != "y_count" {
+		t.Errorf("registry entry %+v", e)
+	}
+	if in.Hass.Services.Has("counter", "reload") {
+		t.Error("counter has a reload service")
+	}
+	if in.Hass.Services.Has("input_number", "set_value") || !in.Hass.Services.Has("input_boolean", "reload") {
+		t.Error("input_number set up with an invalid section, or input_boolean not set up")
+	}
+}

@@ -90,11 +90,12 @@ func TestGolden(t *testing.T) {
 				t.Errorf("logged errors:\n got %q\nwant %q", logged, c.Logs)
 			}
 			r.Warnings = warnings
+			// HA checks the domains in set order: compare them sorted.
 			errs, warns := r.Grouped()
-			if got, want := dumps(t, errs), dumps(t, fromJSON(t, c.Errors)); got != want {
+			if got, want := dumps(t, sortedKeys(errs)), dumps(t, sortedKeys(fromJSON(t, c.Errors))); got != want {
 				t.Errorf("errors:\n got %s\nwant %s", got, want)
 			}
-			if got, want := dumps(t, warns), dumps(t, fromJSON(t, c.Warnings)); got != want {
+			if got, want := dumps(t, sortedKeys(warns)), dumps(t, sortedKeys(fromJSON(t, c.Warnings))); got != want {
 				t.Errorf("warnings:\n got %s\nwant %s", got, want)
 			}
 			var comps []string
@@ -109,4 +110,20 @@ func TestGolden(t *testing.T) {
 			}
 		})
 	}
+}
+
+// sortedKeys returns d with its keys sorted.
+func sortedKeys(d *pyval.Dict) *pyval.Dict {
+	keys := make([]string, 0, d.Len())
+	for i := range d.Len() {
+		k, _ := d.At(i)
+		keys = append(keys, k.(string))
+	}
+	slices.Sort(keys)
+	out := pyval.NewDict()
+	for _, k := range keys {
+		v, _ := d.GetStr(k)
+		_ = out.Set(k, v)
+	}
+	return out
 }

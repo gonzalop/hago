@@ -4,17 +4,17 @@ package inputnumber
 
 import (
 	"context"
+	"log/slog"
 	"sort"
 
-	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/collection"
 	"github.com/gonzalop/hago/internal/components/number"
+	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/storage"
-	"github.com/gonzalop/hago/internal/wsapi"
 )
 
 // Domain is the component's domain.
@@ -82,10 +82,14 @@ func validate(v any) (any, error) {
 		"'; expected one of " + pyval.Repr(l))
 }
 
+// yamlItem is the value schema of CONFIG_SCHEMA.
+var yamlItem = schema.All(schema.NewDict(schema.PreventExtra, collection.YAMLFields(storageFields)...).Validate, validate)
+
 // InputNumber is an input_number entity.
 type InputNumber struct {
 	number.RestoreEntity
-	initial *float64
+	editable bool
+	initial  *float64
 }
 
 func optFloat(d *pyval.Dict, k string) *float64 {
@@ -96,8 +100,8 @@ func optFloat(d *pyval.Dict, k string) *float64 {
 	return nil
 }
 
-func newInputNumber(config *pyval.Dict) collection.Entity {
-	e := &InputNumber{initial: optFloat(config, "initial")}
+func newInputNumber(config *pyval.Dict, editable bool) collection.Entity {
+	e := &InputNumber{editable: editable, initial: optFloat(config, "initial")}
 	if e.initial != nil {
 		v := *e.initial
 		e.AttrNativeValue = &v
@@ -108,7 +112,7 @@ func newInputNumber(config *pyval.Dict) collection.Entity {
 
 // applyConfig is _update_config_attributes.
 func (e *InputNumber) applyConfig(config *pyval.Dict) {
-	collection.HelperAttrs(&e.Base, config)
+	collection.HelperAttrs(&e.Base, config, e.editable)
 	mode, _ := config.GetStr("mode")
 	e.AttrMode = entity.Set(pyval.Str(mode))
 	e.AttrNativeMinValue = entity.Set(num(config, "min"))
@@ -120,7 +124,7 @@ func (e *InputNumber) applyConfig(config *pyval.Dict) {
 	if e.initial != nil {
 		initial = *e.initial
 	}
-	e.Attr.ExtraStateAttributes = entity.Set(pyval.DictOf("initial", initial, "editable", true))
+	e.Attr.ExtraStateAttributes = entity.Set(pyval.DictOf("initial", initial, "editable", e.editable))
 }
 
 func optStr(d *pyval.Dict, k string) *string {
@@ -268,15 +272,20 @@ func loadData(s *storage.Store) (any, error) {
 	return raw, err
 }
 
+// Check is CONFIG_SCHEMA for check_config.
+func Check(c *config.Config, _ *slog.Logger) (any, error) {
+	return collection.ConfigSchema(Domain, yamlItem)(c.Data)
+}
+
 // Setup sets up the component (async_setup).
-func Setup(m *entity.Manager, am *auth.Manager, ws *wsapi.API) (*collection.Collection, error) {
+func Setup(env collection.Env) (*collection.Collection, error) {
 	hooks := collection.SchemaHooks(schema.All(schema.NewDict(schema.PreventExtra, storageFields...).Validate, validate))
 	hooks.LoadData = loadData
-	comp, coll, err := collection.SetupHelper(m, ws, Domain, 1, hooks, storageFields, newInputNumber)
-	if err != nil {
+	comp, coll, err := collection.SetupHelper(env, collection.Helper{Domain: Domain, Minor: 1, Hooks: hooks, Fields: storageFields,
+		Item: yamlItem, Create: newInputNumber})
+	if comp == nil {
 		return nil, err
 	}
-	collection.RegisterReload(am, Domain)
 	comp.RegisterEntityService("set_value", entity.Service{
 		Fields: []schema.Field{schema.F(schema.Required("value"), schema.CoerceFloat)},
 		Func:   setValue,

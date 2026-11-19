@@ -11,9 +11,18 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/gonzalop/hago/internal/components/counter"
 	"github.com/gonzalop/hago/internal/components/group"
+	"github.com/gonzalop/hago/internal/components/inputboolean"
+	"github.com/gonzalop/hago/internal/components/inputbutton"
+	"github.com/gonzalop/hago/internal/components/inputdatetime"
+	"github.com/gonzalop/hago/internal/components/inputnumber"
+	"github.com/gonzalop/hago/internal/components/inputselect"
+	"github.com/gonzalop/hago/internal/components/inputtext"
 	"github.com/gonzalop/hago/internal/components/person"
+	"github.com/gonzalop/hago/internal/components/schedule"
 	templatecomp "github.com/gonzalop/hago/internal/components/template"
+	"github.com/gonzalop/hago/internal/components/timer"
 	"github.com/gonzalop/hago/internal/components/zone"
 	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/metadata"
@@ -98,8 +107,15 @@ func (r *Result) addWarning(msg, domain string, conf any) {
 
 // checkers are the CONFIG_SCHEMA checks of the integrations hago
 // validates.
-var checkers = map[string]func(*config.Config) (any, error){
-	group.Domain: group.Check, person.Domain: person.Check, zone.Domain: zone.Check,
+var checkers = map[string]func(*config.Config, *slog.Logger) (any, error){
+	group.Domain: noLog(group.Check), person.Domain: noLog(person.Check), zone.Domain: noLog(zone.Check),
+	counter.Domain: counter.Check, inputboolean.Domain: inputboolean.Check, inputbutton.Domain: inputbutton.Check,
+	inputdatetime.Domain: inputdatetime.Check, inputnumber.Domain: inputnumber.Check, inputselect.Domain: inputselect.Check,
+	inputtext.Domain: inputtext.Check, schedule.Domain: schedule.Check, timer.Domain: timer.Check,
+}
+
+func noLog(f func(*config.Config) (any, error)) func(*config.Config, *slog.Logger) (any, error) {
+	return func(c *config.Config, _ *slog.Logger) (any, error) { return f(c) }
 }
 
 // emptySchema are the integrations hago sets up whose CONFIG_SCHEMA is
@@ -114,7 +130,8 @@ var emptySchema = map[string]bool{
 // HA logs while loading.
 //
 // shortcut: of the integrations HA knows, hago validates group, person,
-// template, zone and the ones without options; every other section, and the
+// template, zone, the helpers (input_*, counter, timer, schedule) and the
+// ones without options; every other section, and the
 // homeassistant options other than packages, are reported as not
 // supported (hago ignores them). None of the validated integrations is a
 // frontend dependency, so their errors are warnings, as in HA. Domains
@@ -156,7 +173,7 @@ func Check(dir string, log *slog.Logger) *Result {
 		case !metadata.Integration(d):
 			r.addWarning("Integration error: "+d+" - Integration '"+d+"' not found.", "", nil)
 		case checkers[d] != nil:
-			v, err := checkers[d](c)
+			v, err := checkers[d](c, log)
 			if err != nil {
 				r.addWarning(c.SchemaError(err, d, ""), d, c.Domain(d))
 				continue

@@ -48,7 +48,7 @@ func TestRestoreAndFinish(t *testing.T) {
 			}, nil)
 			c := env.M.NewComponent(Domain, 0)
 			item := pyval.DictOf("id", "tea", "name", "Tea", "duration", "0:01:00", "restore", tc.restore)
-			if err := c.AddEntities(context.Background(), []entity.Entity{newTimer(item)}, false); err != nil {
+			if err := c.AddEntities(context.Background(), []entity.Entity{newTimer(item, true)}, false); err != nil {
 				t.Fatal(err)
 			}
 			check := func(want, wantEvents string) {

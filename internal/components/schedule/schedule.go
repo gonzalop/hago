@@ -4,20 +4,20 @@ package schedule
 
 import (
 	"context"
+	"log/slog"
 	"math/big"
 	"sort"
 	"strings"
 	"time"
 
-	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/collection"
+	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/dtutil"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/storage"
-	"github.com/gonzalop/hago/internal/wsapi"
 )
 
 // Domain is the component's domain.
@@ -140,6 +140,10 @@ var baseFields = []schema.Field{
 // storageFields is BASE_SCHEMA | STORAGE_SCHEDULE_SCHEMA.
 var storageFields = append(append([]schema.Field{}, baseFields...), dayFields(true)...)
 
+// yamlItem is the value schema of CONFIG_SCHEMA: BASE_SCHEMA |
+// SCHEDULE_SCHEMA.
+var yamlItem = schema.NewDict(schema.PreventExtra, append(append([]schema.Field{}, baseFields...), dayFields(false)...)...).Validate
+
 // entitySchema is ENTITY_SCHEMA.
 var entitySchema = schema.NewDict(schema.PreventExtra,
 	append(append([]schema.Field{schema.F(schema.Required("id"), schema.String)}, baseFields...), dayFields(false)...)...).Validate
@@ -158,10 +162,10 @@ type Schedule struct {
 	cancel     func()      // guarded by the attribute lock
 }
 
-func newSchedule(item *pyval.Dict) collection.Entity {
+func newSchedule(item *pyval.Dict, editable bool) collection.Entity {
 	e := &Schedule{state: "off"}
 	e.Attr.HasEntityName = entity.Set(true)
-	e.Attr.CapabilityAttributes = pyval.DictOf("editable", true)
+	e.Attr.CapabilityAttributes = pyval.DictOf("editable", editable)
 	e.applyConfig(item)
 	return e
 }
@@ -169,7 +173,7 @@ func newSchedule(item *pyval.Dict) collection.Entity {
 // applyConfig validates the item for the entity. Call it with the
 // attribute lock held.
 func (e *Schedule) applyConfig(item *pyval.Dict) {
-	collection.HelperAttrs(&e.Base, item)
+	collection.HelperAttrs(&e.Base, item, false) // the extra attributes are replaced
 	e.Attr.ExtraStateAttributes = entity.Opt[*pyval.Dict]{}
 	if v, err := entitySchema(item); err == nil {
 		e.config = v.(*pyval.Dict)
@@ -341,11 +345,16 @@ func loadData(s *storage.Store) (any, error) {
 	return raw, nil
 }
 
+// Check is CONFIG_SCHEMA for check_config.
+func Check(c *config.Config, _ *slog.Logger) (any, error) {
+	return collection.ConfigSchema(Domain, yamlItem)(c.Data)
+}
+
 // Setup sets up the component (async_setup).
 //
-// shortcut: YAML schedules and the schedule conditions and triggers
-// arrive with YAML config and automations.
-func Setup(m *entity.Manager, am *auth.Manager, ws *wsapi.API) (*collection.Collection, error) {
+// shortcut: the schedule conditions and triggers arrive with
+// automations.
+func Setup(env collection.Env) (*collection.Collection, error) {
 	validate := schema.NewDict(schema.PreventExtra, storageFields...).Validate
 	hooks := collection.SchemaHooks(validate)
 	// _process_create_data and _update_data validate but keep the data
@@ -369,11 +378,11 @@ func Setup(m *entity.Manager, am *auth.Manager, ws *wsapi.API) (*collection.Coll
 		return out, nil
 	}
 	hooks.LoadData = loadData
-	comp, coll, err := collection.SetupHelper(m, ws, Domain, 1, hooks, storageFields, newSchedule)
-	if err != nil {
+	comp, coll, err := collection.SetupHelper(env, collection.Helper{Domain: Domain, Minor: 1, Hooks: hooks, Fields: storageFields,
+		Item: yamlItem, Create: newSchedule})
+	if comp == nil {
 		return nil, err
 	}
-	collection.RegisterReload(am, Domain)
 	comp.RegisterEntityService("get_schedule", entity.Service{
 		SupportsResponse: core.ResponseOnly,
 		Func: func(_ context.Context, en entity.Entity, _ *core.ServiceCall) (any, error) {

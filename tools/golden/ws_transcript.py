@@ -786,6 +786,73 @@ def yaml_people() -> list[dict[str, Any]]:
     ]
 
 
+YAML_HELPERS = """\
+input_boolean:
+  y_bool:
+    name: YAML bool
+    initial: true
+  y_bare:
+input_button:
+  y_button:
+input_number:
+  y_num:
+    min: 0
+    max: 10
+    step: 0.5
+    initial: 3
+input_text:
+  y_text:
+    name: YAML text
+    initial: hi
+  y_empty:
+input_select:
+  y_sel:
+    options: [a, b, a]
+    initial: b
+input_datetime:
+  y_date:
+    has_date: true
+    initial: "2024-01-02"
+timer:
+  y_timer:
+    duration: 90
+schedule:
+  y_sched:
+    name: YAML schedule
+"""
+
+HELPER_DOMAINS = ["input_boolean", "input_button", "input_number", "input_text", "input_select",
+                  "input_datetime", "timer", "schedule"]
+
+
+def yaml_helpers() -> list[dict[str, Any]]:
+    """The helpers from configuration.yaml, through their reload services
+    (counter has none: its YAML counters, set up at start, are gone with
+    the states the recorder removes)."""
+    ents = nid()
+
+    def reload() -> list[dict[str, Any]]:
+        return [cmd("call_service", domain=d, service="reload") for d in HELPER_DOMAINS]
+
+    changed = YAML_HELPERS.replace("name: YAML bool", "name: YAML bool 2").replace("  y_bare:\n", "")
+    return [
+        {"send": json.dumps({"id": ents, "type": "subscribe_entities", "include": {"domains": HELPER_DOMAINS}})},
+        cmd("call_service", domain="counter", service="reload"),
+        {"config_yaml": YAML_HELPERS},
+        *reload(),
+        cmd("input_boolean/list"),
+        cmd("input_boolean/create", name="Y bool"),
+        cmd("input_boolean/delete", input_boolean_id="y_bool_2"),
+        cmd("call_service", domain="input_boolean", service="toggle", target={"entity_id": "input_boolean.y_bool"}),
+        {"config_yaml": changed},
+        *reload(),
+        {"config_yaml": "input_number:\n  y_num:\n    min: 5\n    max: 1\n"},
+        cmd("call_service", domain="input_number", service="reload"),
+        {"config_yaml": None},
+        *reload(),
+    ]
+
+
 def templates() -> list[dict[str, Any]]:
     return [
         cmd("input_boolean/create", name="Tpl"),
@@ -894,6 +961,7 @@ def scenarios() -> list[dict[str, Any]]:
         {"name": "groups", "auth": "token", "steps": groups()},
         {"name": "templates", "auth": "token", "steps": templates()},
         {"name": "yaml_people", "auth": "token", "steps": yaml_people()},
+        {"name": "yaml_helpers", "auth": "token", "steps": yaml_helpers()},
         {"name": "core_config", "auth": "token", "steps": core_config()},
         {"name": "revoke", "auth": "token2", "steps": revoke()},
         {"name": "revoke_all", "auth": "token3", "steps": revoke_all()},

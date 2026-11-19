@@ -28,7 +28,7 @@ func TestRestore(t *testing.T) {
 			c := env.M.NewComponent(Domain, 0)
 			item := pyval.DictOf("id", "visits", "name", "Visits", "initial", int64(1), "step", int64(1),
 				"minimum", int64(0), "maximum", int64(6), "restore", tc.restore)
-			_ = c.AddEntities(context.Background(), []entity.Entity{newCounter(item)}, false)
+			_ = c.AddEntities(context.Background(), []entity.Entity{newCounter(item, true)}, false)
 			s := env.Hass.States.Get("counter.visits")
 			switch {
 			case tc.want == "" && s != nil:

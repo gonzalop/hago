@@ -5,17 +5,17 @@ package inputtext
 import (
 	"context"
 	"fmt"
+	"log/slog"
 	"unicode/utf8"
 
-	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/collection"
 	"github.com/gonzalop/hago/internal/components/text"
+	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyre"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
-	"github.com/gonzalop/hago/internal/wsapi"
 )
 
 // Domain is the component's domain.
@@ -64,14 +64,23 @@ func validate(v any) (any, error) {
 	return cfg, nil
 }
 
+// yamlItem is the value schema of CONFIG_SCHEMA.
+var yamlItem = schema.All(func(v any) (any, error) { // lambda value: value or {}
+	if !pyval.Truthy(v) {
+		return pyval.NewDict(), nil
+	}
+	return v, nil
+}, schema.NewDict(schema.PreventExtra, collection.YAMLFields(storageFields)...).Validate, validate)
+
 // InputText is an input_text entity.
 type InputText struct {
 	text.Entity
 	entity.Restore
+	editable bool
 }
 
-func newInputText(config *pyval.Dict) collection.Entity {
-	e := &InputText{}
+func newInputText(config *pyval.Dict, editable bool) collection.Entity {
+	e := &InputText{editable: editable}
 	e.AttrNativeValue = entity.Set(optStr(config, "initial"))
 	e.applyConfig(config)
 	return e
@@ -79,7 +88,7 @@ func newInputText(config *pyval.Dict) collection.Entity {
 
 // applyConfig is _update_config_attributes.
 func (e *InputText) applyConfig(config *pyval.Dict) {
-	collection.HelperAttrs(&e.Base, config)
+	collection.HelperAttrs(&e.Base, config, e.editable)
 	mode, _ := config.GetStr("mode")
 	e.AttrMode = entity.Set(pyval.Str(mode))
 	e.AttrNativeMin = entity.Set(integer(config, "min"))
@@ -169,14 +178,19 @@ func (e *InputText) UpdateConfig(config *pyval.Dict) {
 	})
 }
 
+// Check is CONFIG_SCHEMA for check_config.
+func Check(c *config.Config, _ *slog.Logger) (any, error) {
+	return collection.ConfigSchema(Domain, yamlItem)(c.Data)
+}
+
 // Setup sets up the component (async_setup).
-func Setup(m *entity.Manager, am *auth.Manager, ws *wsapi.API) (*collection.Collection, error) {
+func Setup(env collection.Env) (*collection.Collection, error) {
 	hooks := collection.SchemaHooks(schema.All(schema.NewDict(schema.PreventExtra, storageFields...).Validate, validate))
-	comp, coll, err := collection.SetupHelper(m, ws, Domain, 1, hooks, storageFields, newInputText)
-	if err != nil {
+	comp, coll, err := collection.SetupHelper(env, collection.Helper{Domain: Domain, Minor: 1, Hooks: hooks, Fields: storageFields,
+		Item: yamlItem, Create: newInputText})
+	if comp == nil {
 		return nil, err
 	}
-	collection.RegisterReload(am, Domain)
 	comp.RegisterEntityService(text.ServiceSetValue, entity.Service{
 		Fields: []schema.Field{schema.F(schema.Required(text.AttrValue), schema.String)},
 		Func: func(ctx context.Context, en entity.Entity, call *core.ServiceCall) (any, error) {

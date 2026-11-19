@@ -14,6 +14,9 @@ func NewYAML(ids *IDManager) *Collection { return New(nil, Hooks{}, ids) }
 
 // LoadYAML is YamlCollection.async_load: data replaces the items; an id
 // another item already has is skipped.
+//
+// shortcut: the items gone are removed in their load order; HA removes
+// them in the order of a set of their ids.
 func (c *Collection) LoadYAML(log *slog.Logger, data []*pyval.Dict) {
 	c.opMu.Lock()
 	defer c.opMu.Unlock()

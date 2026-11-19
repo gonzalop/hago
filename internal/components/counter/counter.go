@@ -6,14 +6,14 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log/slog"
 
-	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/collection"
+	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
-	"github.com/gonzalop/hago/internal/wsapi"
 )
 
 // Domain is the component's domain.
@@ -32,16 +32,20 @@ var storageFields = []schema.Field{
 	schema.F(schema.Default("step", int64(1)), schema.PositiveInt),
 }
 
+// yamlItem is the value schema of CONFIG_SCHEMA.
+var yamlItem = schema.All(collection.NoneToEmpty, schema.NewDict(schema.PreventExtra, collection.YAMLFields(storageFields)...).Validate)
+
 // Counter is a counter entity.
 type Counter struct {
 	entity.Base
 	entity.Restore
-	config *pyval.Dict // guarded by the attribute lock
-	state  int64       // guarded by the attribute lock
+	editable bool
+	config   *pyval.Dict // guarded by the attribute lock
+	state    int64       // guarded by the attribute lock
 }
 
-func newCounter(config *pyval.Dict) collection.Entity {
-	e := &Counter{state: get(config, "initial")}
+func newCounter(config *pyval.Dict, editable bool) collection.Entity {
+	e := &Counter{editable: editable, state: get(config, "initial")}
 	e.applyConfig(config)
 	return e
 }
@@ -55,8 +59,8 @@ func get(config *pyval.Dict, k string) int64 {
 
 func (e *Counter) applyConfig(config *pyval.Dict) {
 	e.config = config
-	collection.HelperAttrs(&e.Base, config)
-	attrs := pyval.DictOf("editable", true, "initial", get(config, "initial"), "step", get(config, "step"))
+	collection.HelperAttrs(&e.Base, config, e.editable)
+	attrs := pyval.DictOf("editable", e.editable, "initial", get(config, "initial"), "step", get(config, "step"))
 	for _, k := range []string{"minimum", "maximum"} {
 		if v, _ := config.GetStr(k); v != nil {
 			_ = attrs.Set(k, v)
@@ -140,13 +144,19 @@ func (e *Counter) UpdateConfig(config *pyval.Dict) {
 	})
 }
 
+// Check is CONFIG_SCHEMA for check_config.
+func Check(c *config.Config, _ *slog.Logger) (any, error) {
+	return collection.ConfigSchema(Domain, yamlItem)(c.Data)
+}
+
 // Setup sets up the component (async_setup).
 //
 // shortcut: the counter conditions and triggers arrive with automations.
-func Setup(m *entity.Manager, _ *auth.Manager, ws *wsapi.API) (*collection.Collection, error) {
+func Setup(env collection.Env) (*collection.Collection, error) {
 	hooks := collection.SchemaHooks(schema.NewDict(schema.PreventExtra, storageFields...).Validate)
-	comp, coll, err := collection.SetupHelper(m, ws, Domain, 1, hooks, storageFields, newCounter)
-	if err != nil {
+	comp, coll, err := collection.SetupHelper(env, collection.Helper{Domain: Domain, Minor: 1, Hooks: hooks, Fields: storageFields,
+		Item: yamlItem, NoReload: true, Create: newCounter})
+	if comp == nil {
 		return nil, err
 	}
 	call := func(f func(e *Counter, c *core.ServiceCall) error) entity.ServiceFunc {

@@ -109,6 +109,7 @@ var wsKnownDiffs = map[string]string{}
 // compared as a set, and why.
 var wsUnordered = map[string]string{
 	"core_services/step 5": "entity service calls run concurrently; asyncio.gather runs these in target order",
+	"yaml_helpers/step 30": "YamlCollection.async_load removes the items in the order of a set of their ids",
 }
 
 // wsSetOrder are the steps whose JSON objects HA builds in set order (a

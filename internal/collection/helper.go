@@ -2,6 +2,7 @@ package collection
 
 import (
 	"github.com/gonzalop/hago/internal/auth"
+	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -10,35 +11,122 @@ import (
 	"github.com/gonzalop/hago/internal/wsapi"
 )
 
-// SetupHelper is the async_setup the input_* helpers share: a component
-// whose entities follow the domain's storage collection (version 1.minor), the
-// collection's WS commands taking fields. The services are left to the
-// caller.
-func SetupHelper(m *entity.Manager, ws *wsapi.API, domain string, minor int, hooks Hooks,
-	fields []schema.Field, create func(item *pyval.Dict) Entity) (*entity.Component, *Collection, error) {
-	comp := m.NewComponent(domain, 0)
-	coll := New(storage.New(m.Hass(), 1, minor, domain, storage.Options{}), hooks, nil)
-	SyncEntities(coll, m, comp, create)
+// Env is what the helpers take from the instance.
+type Env struct {
+	Entities *entity.Manager
+	Auth     *auth.Manager
+	WS       *wsapi.API
+	// YAML is configuration.yaml; Load reads it again, for reload.
+	YAML *config.Config
+	Load func() (*config.Config, error)
+}
+
+// Helper describes one of the helpers SetupHelper sets up.
+type Helper struct {
+	Domain string
+	// Minor is the minor version of the version 1 store.
+	Minor  int
+	Hooks  Hooks
+	Fields []schema.Field
+	// Item validates the value of one entry of the domain's
+	// configuration.yaml section.
+	Item schema.Validator
+	// NoReload is true for the helpers without a reload service.
+	NoReload bool
+	// Create makes the entity of an item; editable is false for the
+	// items from configuration.yaml.
+	Create func(item *pyval.Dict, editable bool) Entity
+}
+
+// ConfigSchema is a helper's CONFIG_SCHEMA: the domain's section, if
+// any, maps slugs to items validated by item. It returns the section.
+func ConfigSchema(domain string, item schema.Validator) schema.Validator {
+	keyed := schema.SlugKeys(item)
+	return func(c any) (any, error) {
+		sec, ok := c.(*pyval.Dict).GetStr(domain)
+		if !ok {
+			return pyval.NewDict(), nil
+		}
+		out, err := keyed(sec)
+		if err != nil {
+			return nil, schema.Prepend(err, domain)
+		}
+		return out, nil
+	}
+}
+
+// yamlItems is [{CONF_ID: id_, **(conf or {})} for id_, conf in
+// section.items()].
+func yamlItems(section any) []*pyval.Dict {
+	sec := section.(*pyval.Dict)
+	out := make([]*pyval.Dict, 0, sec.Len())
+	for i := range sec.Len() {
+		id, conf := sec.At(i)
+		item := pyval.DictOf("id", id)
+		if d, ok := conf.(*pyval.Dict); ok {
+			for j := range d.Len() {
+				k, v := d.At(j)
+				_ = item.Set(k, v)
+			}
+		}
+		out = append(out, item)
+	}
+	return out
+}
+
+// SetupHelper is the async_setup the helpers share: a component whose
+// entities follow the domain's YAML collection, from configuration.yaml,
+// and its storage collection, version 1.Minor; the storage collection's WS
+// commands and the reload service. The entity services are left to the
+// caller. It returns nils, having logged why, when the domain's section
+// is invalid: the helper is not set up.
+func SetupHelper(env Env, h Helper) (*entity.Component, *Collection, error) {
+	m := env.Entities
+	hass := m.Hass()
+	sch := ConfigSchema(h.Domain, h.Item)
+	conf, ok := env.YAML.Process(hass.Log, h.Domain, sch)
+	if !ok {
+		return nil, nil, nil
+	}
+	log := hass.Log.With("logger", "homeassistant.components."+h.Domain+".yaml_collection")
+	comp := m.NewComponent(h.Domain, 0)
+	ids := &IDManager{}
+	yaml := NewYAML(ids)
+	SyncEntities(yaml, m, comp, func(item *pyval.Dict) Entity {
+		e := h.Create(item, false)
+		id, _ := item.GetStr("id")
+		e.EntityBase().SetEntityID(h.Domain + "." + pyval.Str(id))
+		return e
+	})
+	coll := New(storage.New(hass, 1, h.Minor, h.Domain, storage.Options{}), h.Hooks, ids)
+	SyncEntities(coll, m, comp, func(item *pyval.Dict) Entity { return h.Create(item, true) })
+	yaml.LoadYAML(log, yamlItems(conf))
 	if err := coll.Load(); err != nil {
 		return nil, nil, err
 	}
-	coll.Register(ws, WS{Prefix: domain, Model: domain, CreateFields: fields, UpdateFields: fields})
+	coll.Register(env.WS, WS{Prefix: h.Domain, Model: h.Domain, CreateFields: h.Fields, UpdateFields: h.Fields})
+	if !h.NoReload {
+		// _async_reload_service.
+		env.Auth.RegisterAdminService(h.Domain, "reload", nil, func(*core.ServiceCall) error {
+			c, err := env.Load()
+			if err != nil {
+				return config.LoadError(err)
+			}
+			conf, err := c.ProcessReload(hass.Log, h.Domain, sch)
+			if err != nil {
+				return err
+			}
+			yaml.LoadYAML(log, yamlItems(conf))
+			return nil
+		})
+	}
 	return comp, coll, nil
 }
 
-// RegisterReload registers the reload admin service of a helper's YAML
-// collection.
-//
-// shortcut: helpers from configuration.yaml arrive with the YAML loader;
-// until then reload finds none and changes nothing.
-func RegisterReload(am *auth.Manager, domain string) {
-	am.RegisterAdminService(domain, "reload", nil, func(*core.ServiceCall) error { return nil })
-}
-
-// HelperAttrs sets the attributes a helper entity takes from its storage
-// item: name, icon, unique id, no polling and editable. Call it with the
+// HelperAttrs sets the attributes a helper entity takes from its item:
+// name, icon, unique id, no polling and editable. Call it with the
 // attribute lock held once the entity is added.
-func HelperAttrs(b *entity.Base, config *pyval.Dict) {
+func HelperAttrs(b *entity.Base, config *pyval.Dict, editable bool) {
 	opt := func(k string) *string {
 		if v, ok := config.GetStr(k); ok && v != nil {
 			s := pyval.Str(v)
@@ -50,5 +138,25 @@ func HelperAttrs(b *entity.Base, config *pyval.Dict) {
 	b.Attr.Icon = entity.Set(opt("icon"))
 	b.Attr.UniqueID = opt("id")
 	b.Attr.ShouldPoll = entity.Set(false)
-	b.Attr.ExtraStateAttributes = entity.Set(pyval.DictOf("editable", true))
+	b.Attr.ExtraStateAttributes = entity.Set(pyval.DictOf("editable", editable))
+}
+
+// YAMLFields are a helper's storage fields for its configuration.yaml
+// items, whose name is an optional cv.string.
+func YAMLFields(fields []schema.Field) []schema.Field {
+	out := append([]schema.Field{}, fields...)
+	for i, f := range out {
+		if f.Key.Name == "name" {
+			out[i] = schema.F(schema.Optional("name"), schema.String)
+		}
+	}
+	return out
+}
+
+// NoneToEmpty is _none_to_empty_dict: None is {}.
+func NoneToEmpty(v any) (any, error) {
+	if v == nil {
+		return pyval.NewDict(), nil
+	}
+	return v, nil
 }

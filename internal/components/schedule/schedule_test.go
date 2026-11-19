@@ -26,7 +26,7 @@ func TestTransitions(t *testing.T) {
 		"monday", pyval.NewList(r("07:00:00", "13:00:00", pyval.DictOf("mode", "eco"))),
 		"tuesday", pyval.NewList(r("22:00:00", "24:00:00", nil)))
 	c := env.M.NewComponent(Domain, 0)
-	if err := c.AddEntities(context.Background(), []entity.Entity{newSchedule(item)}, false); err != nil {
+	if err := c.AddEntities(context.Background(), []entity.Entity{newSchedule(item, true)}, false); err != nil {
 		t.Fatal(err)
 	}
 	for _, step := range []struct {

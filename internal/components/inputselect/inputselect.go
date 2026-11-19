@@ -4,17 +4,17 @@ package inputselect
 
 import (
 	"context"
+	"log/slog"
 	"slices"
 	"strings"
 
-	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/collection"
 	selectcomp "github.com/gonzalop/hago/internal/components/select"
+	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
-	"github.com/gonzalop/hago/internal/wsapi"
 )
 
 // Domain is the component's domain.
@@ -95,14 +95,43 @@ func validate(v any) (any, error) {
 	return cfg, nil
 }
 
+// yamlItem is the value schema of CONFIG_SCHEMA: duplicate options are
+// dropped with a warning.
+func yamlItem(log *slog.Logger) schema.Validator {
+	return schema.All(schema.NewDict(schema.PreventExtra,
+		schema.F(schema.Optional("name"), schema.String),
+		schema.F(schema.Required("options"), schema.All(schema.EnsureList, schema.NonEmpty, schema.ListOf(schema.String))),
+		schema.F(schema.Optional("initial"), schema.String),
+		schema.F(schema.Optional("icon"), schema.Icon),
+	).Validate, func(v any) (any, error) {
+		cfg := v.(*pyval.Dict)
+		if opts := options(cfg); len(removeDuplicates(opts)) != len(opts) {
+			name := "<unnamed>"
+			if n, _ := cfg.GetStr("name"); pyval.Truthy(n) {
+				name = pyval.Str(n)
+			}
+			o, _ := cfg.GetStr("options")
+			log.Warn("Input select '"+name+"' with options "+pyval.Repr(o)+" had duplicated options, the duplicates have been removed",
+				"logger", "homeassistant.components."+Domain)
+		}
+		return validate(cfg)
+	})
+}
+
+// Check is CONFIG_SCHEMA for check_config.
+func Check(c *config.Config, log *slog.Logger) (any, error) {
+	return collection.ConfigSchema(Domain, yamlItem(log))(c.Data)
+}
+
 // InputSelect is an input_select entity.
 type InputSelect struct {
 	selectcomp.Entity
 	entity.Restore
+	editable bool
 }
 
-func newInputSelect(config *pyval.Dict) collection.Entity {
-	e := &InputSelect{}
+func newInputSelect(config *pyval.Dict, editable bool) collection.Entity {
+	e := &InputSelect{editable: editable}
 	if initial, ok := config.GetStr("initial"); ok && initial != nil {
 		s := pyval.Str(initial)
 		e.AttrCurrentOption = &s
@@ -112,7 +141,7 @@ func newInputSelect(config *pyval.Dict) collection.Entity {
 }
 
 func (e *InputSelect) applyConfig(config *pyval.Dict) {
-	collection.HelperAttrs(&e.Base, config)
+	collection.HelperAttrs(&e.Base, config, e.editable)
 	e.AttrOptions = options(config)
 }
 
@@ -200,13 +229,13 @@ func (e *InputSelect) UpdateConfig(config *pyval.Dict) {
 // shortcut: the store is version 1.2; files of 1.1 (before HA 2022.3),
 // which InputSelectStore migrates by dropping duplicate options, are
 // refused until storage supports migrations.
-func Setup(m *entity.Manager, am *auth.Manager, ws *wsapi.API) (*collection.Collection, error) {
+func Setup(env collection.Env) (*collection.Collection, error) {
 	hooks := collection.SchemaHooks(schema.All(schema.NewDict(schema.PreventExtra, storageFields...).Validate, validate))
-	comp, coll, err := collection.SetupHelper(m, ws, Domain, 2, hooks, storageFields, newInputSelect)
-	if err != nil {
+	comp, coll, err := collection.SetupHelper(env, collection.Helper{Domain: Domain, Minor: 2, Hooks: hooks, Fields: storageFields,
+		Item: yamlItem(env.Entities.Hass().Log), Create: newInputSelect})
+	if comp == nil {
 		return nil, err
 	}
-	collection.RegisterReload(am, Domain)
 	call := func(f func(ctx context.Context, e *InputSelect, call *core.ServiceCall) error) entity.ServiceFunc {
 		return func(ctx context.Context, en entity.Entity, c *core.ServiceCall) (any, error) {
 			e, ok := en.(*InputSelect)

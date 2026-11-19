@@ -4,13 +4,13 @@ package inputboolean
 
 import (
 	"context"
+	"log/slog"
 
-	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/collection"
+	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
-	"github.com/gonzalop/hago/internal/wsapi"
 )
 
 // Domain is the component's domain.
@@ -23,15 +23,19 @@ var storageFields = []schema.Field{
 	schema.F(schema.Optional("icon"), schema.Icon),
 }
 
+// yamlItem is the value schema of CONFIG_SCHEMA.
+var yamlItem = schema.Any(schema.NewDict(schema.PreventExtra, collection.YAMLFields(storageFields)...).Validate, schema.Literal(nil))
+
 // InputBoolean is an input_boolean entity.
 type InputBoolean struct {
 	entity.Toggle
 	entity.Restore
-	config *pyval.Dict // guarded by the attribute lock
+	editable bool
+	config   *pyval.Dict // guarded by the attribute lock
 }
 
-func newInputBoolean(config *pyval.Dict) collection.Entity {
-	e := &InputBoolean{}
+func newInputBoolean(config *pyval.Dict, editable bool) collection.Entity {
+	e := &InputBoolean{editable: editable}
 	initial, _ := config.GetStr("initial")
 	on, _ := initial.(bool)
 	e.AttrIsOn = &on
@@ -41,7 +45,7 @@ func newInputBoolean(config *pyval.Dict) collection.Entity {
 
 func (e *InputBoolean) applyConfig(config *pyval.Dict) {
 	e.config = config
-	collection.HelperAttrs(&e.Base, config)
+	collection.HelperAttrs(&e.Base, config, e.editable)
 }
 
 // UnrecordedAttributes implements entity.UnrecordedAttributes.
@@ -80,14 +84,19 @@ func (e *InputBoolean) UpdateConfig(config *pyval.Dict) {
 	entity.Apply(e, func() { e.applyConfig(config) })
 }
 
+// Check is CONFIG_SCHEMA for check_config.
+func Check(c *config.Config, _ *slog.Logger) (any, error) {
+	return collection.ConfigSchema(Domain, yamlItem)(c.Data)
+}
+
 // Setup sets up the component (async_setup).
-func Setup(m *entity.Manager, am *auth.Manager, ws *wsapi.API) (*collection.Collection, error) {
+func Setup(env collection.Env) (*collection.Collection, error) {
 	hooks := collection.SchemaHooks(schema.NewDict(schema.PreventExtra, storageFields...).Validate)
-	comp, coll, err := collection.SetupHelper(m, ws, Domain, 1, hooks, storageFields, newInputBoolean)
-	if err != nil {
+	comp, coll, err := collection.SetupHelper(env, collection.Helper{Domain: Domain, Minor: 1, Hooks: hooks, Fields: storageFields,
+		Item: yamlItem, Create: newInputBoolean})
+	if comp == nil {
 		return nil, err
 	}
-	collection.RegisterReload(am, Domain)
 	entity.ToggleServices(comp)
 	return coll, nil
 }

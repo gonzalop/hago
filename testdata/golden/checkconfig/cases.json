@@ -404,5 +404,166 @@
    "person"
   ],
   "logs": []
+ },
+ {
+  "name": "helpers_ok",
+  "yaml": "input_boolean:\n  a:\n    name: A\n    initial: 'on'\n  b:\ninput_button:\n  a:\n    icon: mdi:x\ninput_number:\n  a:\n    min: 0\n    max: '10'\n    step: 0.5\n    unit_of_measurement: '%'\ninput_text:\n  a:\n    initial: hi\n    max: 5\n  b: ''\ninput_select:\n  a:\n    options: [x, y, x]\n    initial: y\n  b:\n    options: z\ninput_datetime:\n  a:\n    has_date: true\n    initial: '2024-01-02'\n  b:\n    has_time: true\n    initial: '07:30'\ncounter:\n  a:\n  b:\n    initial: '3'\n    maximum: 9\n    step: 2\ntimer:\n  a:\n    duration: 90\n  b:\n    duration: '01:02:03.5'\n    restore: true\n  c:\nschedule:\n  a:\n    name: A\n    monday:\n      - from: '07:00'\n        to: '24:00'\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "input_boolean",
+   "timer",
+   "input_select",
+   "counter",
+   "input_datetime",
+   "input_number",
+   "input_button",
+   "schedule",
+   "input_text"
+  ],
+  "logs": []
+ },
+ {
+  "name": "helpers_bad",
+  "yaml": "input_boolean:\n  Bad Key: {}\ninput_button:\n  a:\n    initial: 1\ninput_number:\n  a:\n    min: 5\n    max: 1\n  b:\n    max: 1\n  c:\n    min: 0\n    max: 9\n    initial: 10\ninput_text:\n  a:\n    min: 5\n    max: 2\n  b:\n    max: 2\n    initial: long\ninput_select:\n  a:\n    options: [x]\n    initial: y\n  b:\n    options: []\ninput_datetime:\n  a:\n    name: A\n  b:\n    has_date: true\n    initial: nope\ncounter:\n  a:\n    step: -1\n  b: 5\ntimer:\n  a:\n    duration: abc\nschedule:\n  a:\n    icon: mdi:x\n  b:\n    name: B\n    monday:\n      - from: '09:00'\n        to: '08:00'\n",
+  "errors": {},
+  "warnings": {
+   "input_boolean": [
+    "Invalid config for 'input_boolean' at configuration.yaml, line 1: invalid slug Bad Key (try bad_key) for dictionary value 'input_boolean', got {'Bad Key': {}}",
+    {
+     "Bad Key": {}
+    }
+   ],
+   "timer": [
+    "Invalid config for 'timer' at configuration.yaml, line 41: offset abc should be format 'HH:MM', 'HH:MM:SS' or 'HH:MM:SS.F' for dictionary value 'timer->a->duration', got 'abc'",
+    {
+     "a": {
+      "duration": "abc"
+     }
+    }
+   ],
+   "input_select": [
+    "Invalid config for 'input_select' at configuration.yaml, line 24: initial state y is not part of the options: x for dictionary value 'input_select->a', got {'options': ['x'], 'initial': 'y'}\nInvalid config for 'input_select' at configuration.yaml, line 28: value must not be empty for dictionary value 'input_select->b->options', got []",
+    {
+     "a": {
+      "options": [
+       "x"
+      ],
+      "initial": "y"
+     },
+     "b": {
+      "options": []
+     }
+    }
+   ],
+   "counter": [
+    "Invalid config for 'counter' at configuration.yaml, line 37: value must be at least 0 for dictionary value 'counter->a->step', got -1\nInvalid config for 'counter' at configuration.yaml, line 38: expected a mapping for dictionary value 'counter->b', got 5",
+    {
+     "a": {
+      "step": -1
+     },
+     "b": 5
+    }
+   ],
+   "input_datetime": [
+    "Invalid config for 'input_datetime' at configuration.yaml, line 30: Entity needs at least a date or a time for dictionary value 'input_datetime->a', got {'name': 'A'}\nInvalid config for 'input_datetime' at configuration.yaml, line 32: Initial value 'nope' can't be parsed as a date for dictionary value 'input_datetime->b', got {'has_date': True, 'initial': 'nope'}",
+    {
+     "a": {
+      "name": "A"
+     },
+     "b": {
+      "has_date": true,
+      "initial": "nope"
+     }
+    }
+   ],
+   "input_number": [
+    "Invalid config for 'input_number' at configuration.yaml, line 10: required key 'min' not provided\nInvalid config for 'input_number' at configuration.yaml, line 12: Initial value 10.0 not in range 0.0-9.0 for dictionary value 'input_number->c', got {'min': 0, 'max': 9, 'initial': 10}\nInvalid config for 'input_number' at configuration.yaml, line 7: Maximum (5.0) is not greater than minimum (1.0) for dictionary value 'input_number->a', got {'min': 5, 'max': 1}",
+    {
+     "a": {
+      "min": 5,
+      "max": 1
+     },
+     "b": {
+      "max": 1
+     },
+     "c": {
+      "min": 0,
+      "max": 9,
+      "initial": 10
+     }
+    }
+   ],
+   "input_button": [
+    "Invalid config for 'input_button' at configuration.yaml, line 5: 'initial' is an invalid option for 'input_button', check: input_button->a->initial",
+    {
+     "a": {
+      "initial": 1
+     }
+    }
+   ],
+   "schedule": [
+    "Invalid config for 'schedule' at configuration.yaml, line 43: required key 'name' not provided\nInvalid config for 'schedule' at configuration.yaml, line 47: Invalid time range, from 09:00:00 is after 08:00:00 for dictionary value 'schedule->b->monday', got [{'from': '09:00', 'to': '08:00'}]",
+    {
+     "a": {
+      "icon": "mdi:x"
+     },
+     "b": {
+      "name": "B",
+      "monday": [
+       {
+        "from": "09:00",
+        "to": "08:00"
+       }
+      ]
+     }
+    }
+   ],
+   "input_text": [
+    "Invalid config for 'input_text' at configuration.yaml, line 17: Max len (5) is not greater than min len (2) for dictionary value 'input_text->a', got {'min': 5, 'max': 2}\nInvalid config for 'input_text' at configuration.yaml, line 20: Initial value long length not in range 0-2 for dictionary value 'input_text->b', got {'max': 2, 'initial': 'long'}",
+    {
+     "a": {
+      "min": 5,
+      "max": 2
+     },
+     "b": {
+      "max": 2,
+      "initial": "long"
+     }
+    }
+   ]
+  },
+  "components": [
+   "homeassistant"
+  ],
+  "logs": []
+ },
+ {
+  "name": "helpers_not_dict",
+  "yaml": "input_boolean: 5\ncounter: [1]\ninput_select:\n  a:\n",
+  "errors": {},
+  "warnings": {
+   "input_select": [
+    "Invalid config for 'input_select' at configuration.yaml, line 4: expected a mapping for dictionary value 'input_select->a', got None",
+    {
+     "a": null
+    }
+   ],
+   "counter": [
+    "Invalid config for 'counter' at configuration.yaml, line 2: expected dictionary for dictionary value 'counter', got [1]",
+    [
+     1
+    ]
+   ],
+   "input_boolean": [
+    "Invalid config for 'input_boolean' at configuration.yaml, line 1: expected dictionary for dictionary value 'input_boolean', got 5",
+    5
+   ]
+  },
+  "components": [
+   "homeassistant"
+  ],
+  "logs": []
  }
 ]
