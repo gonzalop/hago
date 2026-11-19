@@ -443,3 +443,19 @@ func flatten(out map[string]string, prefix string, v map[string]any) {
 		}
 	}
 }
+
+// EntityOptions returns the registry options of an entity, nil when it is
+// not registered (template.Entities).
+func (m *Manager) EntityOptions(entityID string) *pyval.Dict {
+	if e := m.reg.Entities.Get(entityID); e != nil {
+		return e.Options
+	}
+	return nil
+}
+
+// EntityDomain returns the integration that added an entity, "" when
+// unknown (template.Entities).
+func (m *Manager) EntityDomain(entityID string) string {
+	s, _ := m.Source(entityID)
+	return s.Domain
+}

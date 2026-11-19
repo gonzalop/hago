@@ -20,33 +20,18 @@ var renderTemplateCommand = []schema.Field{
 	schema.F(schema.Default("report_errors", false), schema.Bool),
 }
 
-// templates returns the environment templates render in: the hass clock,
-// time zone, states, location and registries.
-// shortcut: built here until a second user (template entities) needs it.
+// templates returns the environment templates render in: Options.Templates,
+// or one built from the hass instance.
 func (a *API) templates() *template.Env {
 	a.tplOnce.Do(func() {
-		h := &template.Hass{States: a.hass.States, Location: a.config.Location, Units: a.config.Units}
-		if m := a.entities; m != nil {
-			h.EntityOptions = func(id string) *pyval.Dict {
-				if e := m.Registries().Entities.Get(id); e != nil {
-					return e.Options
-				}
-				return nil
-			}
-			h.EntityDomain = func(id string) string {
-				s, _ := m.Source(id)
-				return s.Domain
-			}
+		if a.tpl != nil {
+			return
 		}
-		e := template.NewHassEnv(h)
-		e.Now = a.hass.Now
-		e.Zone = func() *pyval.TZInfo {
-			if z, err := pyval.ZoneInfo(a.config.TimeZone()); err == nil {
-				return z
-			}
-			return pyval.UTC
+		var ents template.Entities
+		if a.entities != nil {
+			ents = a.entities
 		}
-		a.tpl = e
+		a.tpl = template.NewProductionEnv(a.hass, a.config, ents)
 	})
 	return a.tpl
 }

@@ -1,0 +1,561 @@
+package templatecomp
+
+import (
+	"errors"
+	"fmt"
+	"slices"
+	"sync"
+
+	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/entity"
+	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/schema"
+	"github.com/gonzalop/hago/internal/slug"
+	"github.com/gonzalop/hago/internal/template"
+)
+
+// entityTemplate is EntityTemplate: a template the entity tracks, by
+// option.
+type entityTemplate struct {
+	option      string
+	attribute   string
+	t           *Template
+	validator   schema.Validator
+	onUpdate    func(any)
+	set         func(any)
+	noneOnError bool
+}
+
+// templateAttribute is _TemplateAttribute: one consumer of a template's
+// results. The handlers run with the attribute lock held.
+type templateAttribute struct {
+	attribute   string
+	t           *Template
+	validator   schema.Validator
+	onUpdate    func(any) // a validated result, nil, or a *template.Error
+	set         func(any) // _default_update's setattr
+	noneOnError bool
+}
+
+// templateGroup is the entry of _template_attrs: the attributes that share
+// a template (Templates are equal by source).
+type templateGroup struct {
+	t     *Template
+	attrs []*templateAttribute
+}
+
+// common is TemplateEntity with AbstractTemplateEntity: the template
+// machinery shared by the platforms. Its fields after construction are
+// guarded by mu, except the Attr-like ones (available, icon, picture,
+// name, extra), which are guarded by the entity's attribute lock.
+type common struct {
+	self entity.Entity
+	b    *entity.Base
+	env  *template.Env
+	conf *pyval.Dict
+	log  logger
+
+	idFormat string // the domain, for async_generate_entity_id
+
+	templates     []*entityTemplate
+	attrTemplates *pyval.Dict // name -> *Template
+	attrsTemplate *Template
+	availability  *Template
+	blocked       []string
+	runVars       *scriptVariables
+	assumedState  bool
+	stateOption   string
+
+	// Guarded by the attribute lock.
+	available bool
+	icon      *string
+	picture   *string
+	name      *string
+	extra     *pyval.Dict
+
+	mu           sync.Mutex
+	groups       []*templateGroup
+	tracked      []*templateGroup // groups in tracker order
+	tracker      *template.Tracker
+	cleanupSet   bool
+	selfRefCount int
+	writing      bool
+	renderStates []*core.State
+}
+
+// logger is the hass log, for the messages HA's loggers print.
+type logger interface {
+	Error(msg string, args ...any)
+	Warn(msg string, args ...any)
+}
+
+// init is AbstractTemplateEntity.__init__ and TemplateEntity.__init__.
+// optimistic is _optimistic_entity, stateOption _state_option.
+func (c *common) init(self entity.Entity, env *template.Env, h *core.Hass, conf *pyval.Dict, domain string, blocked []string, optimistic bool, stateOption string) {
+	c.self, c.b, c.env, c.conf, c.log, c.idFormat = self, self.EntityBase(), env, conf, h.Log, domain
+	c.blocked, c.stateOption, c.available = blocked, stateOption, true
+	c.extra = pyval.NewDict()
+	if v, _ := conf.GetStr("attributes"); v != nil {
+		switch x := v.(type) {
+		case *pyval.Dict:
+			if x.Len() > 0 {
+				c.attrTemplates = x
+			}
+		case *Template:
+			c.attrsTemplate = x
+		}
+	}
+	if optimistic {
+		opt, has := conf.GetStr("optimistic")
+		state, _ := conf.GetStr(stateOption)
+		assumed := state == nil
+		c.assumedState = opt == true || (!has && assumed)
+	}
+	if v, _ := conf.GetStr("default_entity_id"); v != nil {
+		_, objectID, _ := cutDot(v.(string))
+		c.b.SetEntityID(generateEntityID(h, domain, objectID))
+	}
+	if v, _ := conf.GetStr("variables"); v != nil {
+		c.runVars = v.(*scriptVariables)
+	}
+	c.availability, _ = c.confTemplate("availability")
+	c.addTemplate("availability", "_attr_available", nil, c.updateAvailable, func(v any) {
+		c.available = v == nil || template.ResultAsBoolean(v)
+	}, false, true)
+	// shortcut: the dummy this of the early renders is an unknown state of
+	// unknown.unknown, without HA's entity_id None and name "<None>".
+	vars := c.renderVariables(env.StateFromEntityID("unknown.unknown"))
+	for _, o := range []struct {
+		option, attribute string
+		validator         schema.Validator
+		set               func(any)
+	}{
+		{"icon", "_attr_icon", schema.Any(whitespace, schema.Icon), func(v any) { c.icon = optStr(v) }},
+		{"picture", "_attr_entity_picture", schema.String, func(v any) { c.picture = optStr(v) }},
+		{"name", "_attr_name", schema.String, func(v any) { c.name = optStr(v) }},
+	} {
+		t := c.addTemplate(o.option, o.attribute, o.validator, nil, o.set, false, o.option != "name")
+		if t == nil {
+			continue
+		}
+		t.renders++
+		if res, _, err := env.RenderHA(t.Src, vars, template.RenderOptions{}); err == nil {
+			o.set(res)
+		}
+	}
+}
+
+func cutDot(s string) (string, string, bool) {
+	for i := range len(s) {
+		if s[i] == '.' {
+			return s[:i], s[i+1:], true
+		}
+	}
+	return s, "", false
+}
+
+func optStr(v any) *string {
+	if v == nil {
+		return nil
+	}
+	s := pyval.Str(v)
+	return &s
+}
+
+// generateEntityID is async_generate_entity_id.
+func generateEntityID(h *core.Hass, domain, name string) string {
+	preferred := domain + "." + slug.Slugify(name, "_")
+	id := preferred
+	for tries := 2; h.States.Get(id) != nil; tries++ {
+		id = fmt.Sprintf("%s_%d", preferred, tries)
+	}
+	return id
+}
+
+func (c *common) confTemplate(option string) (*Template, bool) {
+	v, _ := c.conf.GetStr(option)
+	t, ok := v.(*Template)
+	return t, ok
+}
+
+// addTemplate is add_template. set is the attribute's setattr.
+func (c *common) addTemplate(option, attribute string, validator schema.Validator, onUpdate, set func(any), noneOnError, addIfStatic bool) *Template {
+	t, ok := c.confTemplate(option)
+	if !ok {
+		return nil
+	}
+	if addIfStatic || !t.static() {
+		et := &entityTemplate{option, attribute, t, validator, onUpdate, set, noneOnError}
+		if i := slices.IndexFunc(c.templates, func(x *entityTemplate) bool { return x.option == option }); i >= 0 {
+			c.templates[i] = et
+		} else {
+			c.templates = append(c.templates, et)
+		}
+	}
+	return t
+}
+
+// setupTemplate is TemplateEntity.setup_template.
+func (c *common) setupTemplate(option, attribute string, validator schema.Validator, set func(any)) {
+	c.addTemplate(option, attribute, validator, nil, set, true, true)
+}
+
+// setupStateTemplate is setup_state_template: onUpdate (or set, when nil)
+// receives the validated result; set receives nil after an error.
+func (c *common) setupStateTemplate(attribute string, validator func(any) any, onUpdate, set func(any)) {
+	if onUpdate == nil {
+		onUpdate = set
+	}
+	c.addTemplate(c.stateOption, attribute, nil, func(res any) {
+		if _, isErr := res.(*template.Error); isErr {
+			set(nil)
+			if c.availability == nil {
+				c.available = false
+			}
+			return
+		}
+		if c.availability == nil && !c.available {
+			c.available = true
+		}
+		if validator != nil {
+			res = validator(res)
+		}
+		onUpdate(res)
+	}, set, false, true)
+}
+
+// updateAvailable is _update_available.
+func (c *common) updateAvailable(res any) {
+	if _, isErr := res.(*template.Error); isErr {
+		c.available = true
+		return
+	}
+	c.available = template.ResultAsBoolean(res)
+}
+
+// renderVariables is the variables of a render: this plus the rendered
+// script variables (_render_script_variables).
+func (c *common) renderVariables(this any) map[string]any {
+	vars := map[string]any{"this": this}
+	if c.runVars == nil {
+		return vars
+	}
+	for i := range c.runVars.vars.Len() {
+		k, v := c.runVars.vars.At(i)
+		key := k.(string)
+		if _, ok := vars[key]; ok {
+			continue
+		}
+		vars[key] = c.renderComplex(v, vars)
+	}
+	return vars
+}
+
+// renderComplex is template.render_complex. A render error is the value
+// HA would raise; it renders as the error.
+// shortcut: HA raises the TemplateError out of the entity setup.
+func (c *common) renderComplex(v any, vars map[string]any) any {
+	switch x := v.(type) {
+	case *pyval.List:
+		out := pyval.NewList()
+		for _, item := range x.Items {
+			out.Items = append(out.Items, c.renderComplex(item, vars))
+		}
+		return out
+	case *pyval.Dict:
+		out := pyval.NewDict()
+		for i := range x.Len() {
+			k, item := x.At(i)
+			_ = out.Set(c.renderComplex(k, vars), c.renderComplex(item, vars))
+		}
+		return out
+	case *Template:
+		x.renders++
+		res, _, err := c.env.RenderHA(x.Src, vars, template.RenderOptions{ParseResult: true})
+		if err != nil {
+			return err
+		}
+		return res
+	}
+	return v
+}
+
+// addTemplateAttribute is add_template_attribute.
+func (c *common) addTemplateAttribute(a *templateAttribute) {
+	for _, g := range c.groups {
+		if g.t.Src == a.t.Src {
+			g.attrs = append(g.attrs, a)
+			return
+		}
+	}
+	c.groups = append(c.groups, &templateGroup{t: a.t, attrs: []*templateAttribute{a}})
+}
+
+// setupTemplates is _async_setup_templates.
+func (c *common) setupTemplates() {
+	c.groups = nil
+	if c.attrTemplates != nil {
+		for i := range c.attrTemplates.Len() {
+			k, v := c.attrTemplates.At(i)
+			key := k.(string)
+			set := func(res any) {
+				if _, isErr := res.(*template.Error); isErr {
+					res = nil
+				}
+				_ = c.extra.Set(key, res)
+			}
+			c.addTemplateAttribute(&templateAttribute{attribute: key, t: v.(*Template), onUpdate: set, set: set})
+		}
+	} else if t := c.attrsTemplate; t != nil {
+		update := func(res any) {
+			if _, isErr := res.(*template.Error); isErr {
+				c.extra = pyval.NewDict()
+				return
+			}
+			d, ok := res.(*pyval.Dict)
+			var err error
+			if !ok {
+				err = schema.Errorf("expected dict")
+			} else {
+				var v any
+				if v, err = validateAttributes(c.b.EntityID(), c.blocked)(d); err == nil {
+					c.extra = v.(*pyval.Dict)
+					return
+				}
+			}
+			c.logValidationError(res, t, "attributes", err)
+			c.extra = pyval.NewDict()
+		}
+		c.addTemplateAttribute(&templateAttribute{attribute: "attributes", t: t, onUpdate: update})
+	}
+	for _, et := range c.templates {
+		c.addTemplateAttribute(&templateAttribute{attribute: et.attribute, t: et.t, validator: et.validator,
+			onUpdate: et.onUpdate, set: et.set, noneOnError: et.noneOnError})
+	}
+}
+
+// handleResult is _TemplateAttribute.handle_result.
+func (c *common) handleResult(a *templateAttribute, res any) {
+	onUpdate := a.onUpdate
+	if onUpdate == nil {
+		onUpdate = func(v any) {
+			if _, isErr := v.(*template.Error); isErr {
+				v = nil
+			}
+			a.set(v)
+		}
+	}
+	if err, isErr := res.(*template.Error); isErr {
+		c.log.Error(fmt.Sprintf("TemplateError('%s') while processing template '%s' for attribute '%s' in entity '%s'",
+			err.Error(), a.t, a.attribute, c.b.EntityID()))
+		if a.noneOnError {
+			a.set(nil)
+		} else {
+			onUpdate(res)
+		}
+		return
+	}
+	if a.validator == nil {
+		onUpdate(res)
+		return
+	}
+	v, err := a.validator(res)
+	if err != nil {
+		c.logValidationError(res, a.t, a.attribute, err)
+		onUpdate(nil)
+		return
+	}
+	onUpdate(v)
+}
+
+// logValidationError is log_validation_error.
+func (c *common) logValidationError(res any, t *Template, attribute string, err error) {
+	msg := err.Error()
+	if iv, ok := errors.AsType[*schema.Invalid](err); ok {
+		msg = iv.Msg
+	}
+	c.log.Error(fmt.Sprintf("Error validating template result '%s' from template '%s' for attribute '%s' in entity %s validation message '%s'",
+		pyval.Str(res), t, attribute, c.b.EntityID(), msg))
+}
+
+// logResultError is log_validation_result_error.
+func (c *common) logResultError(attribute string, value any, expected string) {
+	id := c.b.EntityID()
+	domain, _, _ := cutDot(id)
+	c.log.Error(fmt.Sprintf("Received invalid %s %s: %s for entity %s, %s", domain, attribute, pyval.Str(value), id, expected))
+}
+
+// addedToHass is TemplateEntity.async_added_to_hass: the templates start
+// tracking once hass starts.
+// shortcut: no restore of the last state (RestoreEntity).
+func (c *common) addedToHass() {
+	c.mu.Lock()
+	c.b.Mutate(c.setupTemplates)
+	c.mu.Unlock()
+	h := c.b.Hass()
+	if s := h.State(); s == core.StateStarting || s == core.StateRunning {
+		c.startup()
+		return
+	}
+	unsub := h.Bus.ListenOnce(core.EventHomeAssistantStart, func(*core.Event) { c.startup() })
+	c.b.OnRemove(unsub)
+}
+
+// startup is _async_template_startup.
+func (c *common) startup() {
+	c.mu.Lock()
+	vars := c.renderVariables(c.env.StateFromEntityID(c.b.EntityID()))
+	var tts []template.TrackTemplate
+	c.tracked = nil
+	super := false
+	for _, g := range c.groups {
+		t := g.t
+		tt := template.TrackTemplate{Src: t.Src, Vars: vars, OnRender: t.renderedToInfo, Repr: t.String}
+		if slices.ContainsFunc(g.attrs, func(a *templateAttribute) bool { return a.attribute == "_attr_available" }) {
+			super = true
+			tts = slices.Insert(tts, 0, tt)
+			c.tracked = slices.Insert(c.tracked, 0, g)
+		} else {
+			tts = append(tts, tt)
+			c.tracked = append(c.tracked, g)
+		}
+	}
+	if !c.cleanupSet {
+		c.cleanupSet = true
+		c.b.OnRemove(c.removeTracker)
+	}
+	c.mu.Unlock()
+	tr := c.env.TrackTemplates(c.b.Hass(), tts, super, template.RenderOptions{}, c.handleResults)
+	c.mu.Lock()
+	c.tracker = tr
+	c.mu.Unlock()
+	tr.Refresh()
+}
+
+func (c *common) removeTracker() {
+	c.mu.Lock()
+	tr := c.tracker
+	c.tracker = nil
+	c.mu.Unlock()
+	if tr != nil {
+		tr.Remove()
+	}
+}
+
+// handleResults is _handle_results.
+func (c *common) handleResults(ev *core.Event, updates []template.TrackResult) {
+	if ev != nil {
+		c.b.SetContext(ev.Context)
+	}
+	c.mu.Lock()
+	id := c.b.EntityID()
+	if ev != nil && entityIDOf(ev) == id {
+		newState, _ := ev.Data.GetStr("new_state")
+		st, _ := newState.(*core.State)
+		switch {
+		case c.writing:
+			c.addRenderState(st)
+			c.selfRefCount++
+		case st != nil && slices.Contains(c.renderStates, st):
+			c.selfRefCount++
+		default:
+			c.selfRefCount = 1
+		}
+	} else {
+		c.selfRefCount = 0
+	}
+	if c.selfRefCount > len(c.groups) {
+		for _, u := range updates {
+			c.log.Warn(fmt.Sprintf("Template loop detected while processing event: %s, skipping template render for Template[%s]",
+				eventRepr(ev), c.tracked[u.Index].t.Src))
+		}
+		c.mu.Unlock()
+		return
+	}
+	c.b.Mutate(func() {
+		for _, u := range updates {
+			for _, a := range c.tracked[u.Index].attrs {
+				c.handleResult(a, u.Result)
+			}
+		}
+	})
+	c.mu.Unlock()
+	c.writeRenderState()
+}
+
+func entityIDOf(ev *core.Event) string {
+	v, _ := ev.Data.GetStr("entity_id")
+	s, _ := v.(string)
+	return s
+}
+
+// eventRepr approximates Event.__repr__.
+func eventRepr(ev *core.Event) string {
+	if ev == nil {
+		return "None"
+	}
+	return "<Event " + ev.Type + "[" + string(ev.Origin)[:1] + "]: " + pyval.Str(ev.Data) + ">"
+}
+
+// writeRenderState is _async_write_render_state.
+func (c *common) writeRenderState() {
+	c.mu.Lock()
+	prev := c.writing
+	c.writing = true
+	c.mu.Unlock()
+	entity.WriteState(c.self)
+	c.mu.Lock()
+	c.writing = prev
+	c.addRenderState(c.b.Hass().States.Get(c.b.EntityID()))
+	c.mu.Unlock()
+}
+
+// addRenderState is _add_render_state; mu is held.
+func (c *common) addRenderState(st *core.State) {
+	if st == nil || slices.Contains(c.renderStates, st) {
+		return
+	}
+	c.renderStates = append(c.renderStates, st)
+	if n := len(c.groups) + 1; len(c.renderStates) > n {
+		c.renderStates = c.renderStates[len(c.renderStates)-n:]
+	}
+}
+
+// entityIDChanged is async_entity_id_changed: the templates track again,
+// their this was bound to the old entity id.
+func (c *common) entityIDChanged() {
+	entity.WriteState(c.self)
+	c.mu.Lock()
+	tr := c.tracker
+	c.mu.Unlock()
+	if tr == nil {
+		return
+	}
+	tr.Remove()
+	c.startup()
+}
+
+// The entity properties TemplateEntity sets; they run with the attribute
+// lock held.
+
+func (c *common) Available() bool           { return c.available }
+func (c *common) Icon() *string             { return c.icon }
+func (c *common) EntityPicture() *string    { return c.picture }
+func (c *common) Name() entity.Opt[*string] { return entity.Set(c.name) }
+func (c *common) ExtraStateAttributes() *pyval.Dict {
+	return c.extra
+}
+func (c *common) AssumedState() bool { return c.assumedState }
+
+// UniqueID is the unique id with the section prefix.
+func uniqueID(conf *pyval.Dict, prefix any) *string {
+	v, _ := conf.GetStr("unique_id")
+	id, _ := v.(string)
+	if id == "" {
+		return nil
+	}
+	if p, _ := prefix.(string); p != "" {
+		id = p + "-" + id
+	}
+	return &id
+}

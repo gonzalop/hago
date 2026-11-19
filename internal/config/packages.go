@@ -99,7 +99,7 @@ func (c *Config) mergePackagesConfig(log *slog.Logger, packages any) error {
 				continue
 			}
 			name := comp.(string)
-			domain := domainOf(name)
+			domain := DomainOf(name)
 			if !metadata.Integration(domain) {
 				pkgErr("Integration '" + domain + "' not found.")
 				continue
@@ -162,8 +162,8 @@ func validatePackage(name, conf any) error {
 	return nil
 }
 
-// domainOf is cv.domain_key for a valid key.
-func domainOf(key string) string {
+// DomainOf is the domain of a valid domain key (cv.domain_key).
+func DomainOf(key string) string {
 	for i := range len(key) {
 		if key[i] == ' ' {
 			return key[:i]

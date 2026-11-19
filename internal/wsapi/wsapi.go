@@ -84,6 +84,8 @@ type Options struct {
 	// Progress returns the bootstrap progress summary sent to
 	// subscribe_bootstrap_progress; nil sends none.
 	Progress func() *pyval.Dict
+	// Templates is the environment templates render in; nil builds one.
+	Templates *template.Env
 }
 
 // API is the set-up websocket_api component.
@@ -109,7 +111,7 @@ func Setup(h *core.Hass, o Options) (*API, error) {
 	if o.Log == nil {
 		o.Log = h.Log
 	}
-	a := &API{hass: h, auth: o.Auth, http: o.HTTP, config: o.Config, entities: o.Entities, progress: o.Progress,
+	a := &API{hass: h, auth: o.Auth, http: o.HTTP, config: o.Config, entities: o.Entities, progress: o.Progress, tpl: o.Templates,
 		log:      o.Log.With("component", Domain),
 		commands: map[string]*Command{}, unknown: map[string]int{}}
 	if err := o.HTTP.RegisterView(&httpapi.View{

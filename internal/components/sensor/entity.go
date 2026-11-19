@@ -371,6 +371,13 @@ func numericStateExpected(dc, stateClass, native *string, precision *int) bool {
 	return dc != nil
 }
 
+// NumericStateExpected is the _numeric_state_expected property; call it
+// with the attribute lock held.
+func (e *Entity) NumericStateExpected() bool {
+	p := e.props()
+	return numericStateExpected(parseDeviceClass(e.deviceClass()), p.StateClass(), p.NativeUnitOfMeasurement(), p.SuggestedDisplayPrecision())
+}
+
 func truthy(s *string) bool { return s != nil && *s != "" }
 
 // State implements entity.Entity: the native value validated and converted

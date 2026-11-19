@@ -59,6 +59,11 @@ group:
     entities: input_boolean.ga, cover.x
   Kitchen Stuff: input_boolean.gb
   plain:
+template:
+  - sensor:
+      - name: WS template
+        state: "{{{{ states('input_boolean.tpl') }}}}"
+        icon: "{{{{ 'mdi:check' if is_state('input_boolean.tpl', 'on') else 'mdi:close' }}}}"
 """
 
 STORAGE_KEYS = ["auth", "auth_provider.homeassistant", "core.config", "http.auth", "onboarding"]
@@ -724,6 +729,16 @@ def groups() -> list[dict[str, Any]]:
     ]
 
 
+def templates() -> list[dict[str, Any]]:
+    return [
+        cmd("input_boolean/create", name="Tpl"),
+        cmd("call_service", domain="template", service="reload"),
+        {"send": json.dumps({"id": nid(), "type": "subscribe_entities", "entity_ids": ["sensor.ws_template"]})},
+        cmd("call_service", domain="input_boolean", service="turn_on", target={"entity_id": "input_boolean.tpl"}),
+        cmd("input_boolean/delete", input_boolean_id="tpl"),
+    ]
+
+
 def core_config() -> list[dict[str, Any]]:
     upd = "config/core/update"
     return [
@@ -821,6 +836,7 @@ def scenarios() -> list[dict[str, Any]]:
         {"name": "helpers", "auth": "token", "steps": helpers()},
         {"name": "core_services", "auth": "token", "steps": core_services()},
         {"name": "groups", "auth": "token", "steps": groups()},
+        {"name": "templates", "auth": "token", "steps": templates()},
         {"name": "core_config", "auth": "token", "steps": core_config()},
         {"name": "revoke", "auth": "token2", "steps": revoke()},
         {"name": "revoke_all", "auth": "token3", "steps": revoke_all()},

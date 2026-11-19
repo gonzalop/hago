@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"maps"
 	"math/big"
 	"slices"
 	"strings"
@@ -25,6 +26,11 @@ type Loader func(name string) (src string, ok bool)
 // Env is a configured template environment. It is safe for concurrent use
 // once configured.
 type Env struct {
+	// hass is the instance behind the state functions, nil without them.
+	hass *Hass
+	// Logger receives the undefined-value messages of renders without
+	// RenderOptions.Log (HA's template logger); nil drops them.
+	Logger  *slog.Logger
 	Globals map[string]any
 	Filters map[string]FilterFunc
 	Tests   map[string]TestFunc
@@ -176,6 +182,21 @@ func (e *RenderError) Error() string { return e.Err.Error() }
 
 func (e *RenderError) Unwrap() error { return e.Err }
 
+// bindVars binds the host values among vars to r, copying vars only
+// when there are any.
+func bindVars(vars map[string]any, r *Renderer) map[string]any {
+	out, copied := vars, false
+	for k, v := range vars {
+		if b, ok := v.(hostBinder); ok {
+			if !copied {
+				out, copied = maps.Clone(vars), true
+			}
+			out[k] = b.bind(r)
+		}
+	}
+	return out
+}
+
 // Render executes the template with vars as the top-level context and
 // returns the raw output (not stripped or parsed).
 func (t *Template) Render(vars map[string]any, setup func(*Renderer)) (string, error) {
@@ -184,7 +205,7 @@ func (t *Template) Render(vars map[string]any, setup func(*Renderer)) (string, e
 		setup(r)
 	}
 	root := &scope{vars: map[string]any{}, globals: t.env.Globals, r: r}
-	ctx := &scope{vars: vars, parent: root}
+	ctx := &scope{vars: bindVars(vars, r), parent: root}
 	if ctx.vars == nil {
 		ctx.vars = map[string]any{}
 	}

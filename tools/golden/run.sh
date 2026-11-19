@@ -8,6 +8,7 @@
 #   tools/golden/run.sh platform [domain]  # testdata/golden/platform/<domain>.json
 #   tools/golden/run.sh core       # testdata/golden/core/config.json
 #   tools/golden/run.sh config     # testdata/golden/config/cases.json
+#   tools/golden/run.sh templates  # testdata/golden/template_integration/cases.json
 #   tools/golden/run.sh http       # testdata/golden/http/*.json
 #   tools/golden/run.sh auth       # testdata/golden/auth/{cases,transcript}.json
 #   tools/golden/run.sh ws         # testdata/golden/ws/transcript.json
@@ -210,6 +211,20 @@ run_config() {
 	echo ">> wrote $out" >&2
 }
 
+run_templates() {
+	local out="$REPO/testdata/golden/template_integration"
+	common_env
+	mkdir -p "$out"
+	echo ">> recording template_cases" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/template_cases.py" "$out/cases.json") \
+		>"$TMP/templates.log" 2>&1 || {
+		tail -n 30 "$TMP/templates.log" >&2
+		echo "template_cases failed; see $TMP/templates.log" >&2
+		exit 1
+	}
+	echo ">> wrote $out" >&2
+}
+
 run_core() {
 	local out="$REPO/testdata/golden/core"
 	common_env
@@ -341,6 +356,7 @@ schema) ensure_venv && run_schema ;;
 platform) ensure_venv && run_platform "${2:-}" ;;
 core) ensure_venv && run_core ;;
 config) ensure_venv && run_config ;;
+templates) ensure_venv && run_templates ;;
 http) ensure_venv && run_http ;;
 auth) ensure_venv && run_auth ;;
 ws) ensure_venv && run_ws ;;
@@ -348,9 +364,9 @@ onboarding) ensure_venv && run_onboarding ;;
 rest) ensure_venv && run_rest ;;
 browser) ensure_venv && run_browser ;;
 browser-hago) ensure_venv && run_browser_hago ;;
-all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser ;;
+all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser ;;
 *)
-	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|http|auth|ws|onboarding|rest|browser|browser-hago|all}" >&2
+	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|all}" >&2
 	exit 2
 	;;
 esac

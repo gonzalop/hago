@@ -121,6 +121,13 @@ const maxSubErrorLength = 500
 // SchemaError is format_schema_error: one line per error, sorted. link is
 // the integration's documentation URL.
 func (c *Config) SchemaError(err error, domain, link string) string {
+	return c.SchemaErrorAt(err, nil, domain, link)
+}
+
+// SchemaErrorAt is SchemaError for an error of a validator run on the
+// value at base (async_log_schema_error with a part of the config): the
+// error paths are relative to it.
+func (c *Config) SchemaErrorAt(err error, base []any, domain, link string) string {
 	var iv *schema.Invalid
 	if !errors.As(err, &iv) {
 		return err.Error()
@@ -131,14 +138,15 @@ func (c *Config) SchemaError(err error, domain, link string) string {
 	}
 	lines := make([]string, len(leaves))
 	for i, l := range leaves {
-		lines[i] = c.stringifyInvalid(l, domain, link)
+		lines[i] = c.stringifyInvalid(l, base, domain, link)
 	}
 	slices.Sort(lines)
 	return strings.Join(lines, "\n")
 }
 
 // stringifyInvalid is stringify_invalid.
-func (c *Config) stringifyInvalid(e *schema.Invalid, domain, link string) string {
+func (c *Config) stringifyInvalid(e *schema.Invalid, base []any, domain, link string) string {
+	full := append(slices.Clone(base), e.Path...)
 	var prefix string
 	if integration, platform, ok := strings.Cut(domain, "."); ok {
 		prefix = "Invalid config for '" + platform + "' from integration '" + integration + "'"
@@ -149,7 +157,7 @@ func (c *Config) stringifyInvalid(e *schema.Invalid, domain, link string) string
 	if domain != "homeassistant" && link != "" {
 		suffix = ", please check the docs at " + link
 	}
-	if p, ok := c.findAnnotation(e.Path); ok {
+	if p, ok := c.findAnnotation(full); ok {
 		prefix += c.at(p)
 	}
 	parts := make([]string, len(e.Path))
@@ -181,7 +189,7 @@ func (c *Config) stringifyInvalid(e *schema.Invalid, domain, link string) string
 			output += " for dictionary value" // probatio's error_type
 		}
 	}
-	got, _ := c.byPath(e.Path)
+	got, _ := c.byPath(full)
 	summary := pyval.Repr(got)
 	if len(summary) > maxSubErrorLength {
 		summary = summary[:maxSubErrorLength-3] + "..."
@@ -190,8 +198,11 @@ func (c *Config) stringifyInvalid(e *schema.Invalid, domain, link string) string
 }
 
 func pathStr(m any) string {
-	if g, ok := m.(schema.Group); ok {
-		return g.PyRepr()
+	switch x := m.(type) {
+	case schema.Group:
+		return x.PyRepr()
+	case int:
+		return pyval.Str(int64(x))
 	}
 	return pyval.Str(m)
 }

@@ -1,0 +1,215 @@
+package templatecomp
+
+import (
+	"context"
+	"encoding/json"
+	"log/slog"
+	"os"
+	"path/filepath"
+	"regexp"
+	"slices"
+	"sync"
+	"testing"
+	"time"
+
+	"github.com/gonzalop/hago/internal/config"
+	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/entity"
+	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/registry"
+	"github.com/gonzalop/hago/internal/storage"
+	"github.com/gonzalop/hago/internal/template"
+	"github.com/gonzalop/hago/internal/units"
+)
+
+type goldenStep struct {
+	Step   json.RawMessage
+	Error  string
+	Logs   []string
+	States map[string]struct {
+		State      string
+		Attributes json.RawMessage
+	}
+}
+
+type goldenCase struct {
+	Name, YAML string
+	Inputs     [][]string
+	Steps      []goldenStep
+}
+
+// capture collects the messages of warnings and errors.
+type capture struct {
+	mu   sync.Mutex
+	msgs []string
+}
+
+func (c *capture) Enabled(_ context.Context, l slog.Level) bool { return l >= slog.LevelWarn }
+func (c *capture) Handle(_ context.Context, r slog.Record) error {
+	c.mu.Lock()
+	msg := r.Message
+	if os.Getenv("HAGO_LOG_ATTRS") != "" {
+		r.Attrs(func(a slog.Attr) bool { msg += " " + a.String(); return true })
+	}
+	msg = loopEvent.ReplaceAllString(msg, "processing event: <event>, skipping")
+	c.msgs = append(c.msgs, msg)
+	c.mu.Unlock()
+	return nil
+}
+func (c *capture) WithAttrs([]slog.Attr) slog.Handler { return c }
+func (c *capture) WithGroup(string) slog.Handler      { return c }
+
+func (c *capture) take() []string {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	out := c.msgs
+	c.msgs = nil
+	return out
+}
+
+// loopEvent is the event repr of a loop warning, which has random
+// context ids.
+var loopEvent = regexp.MustCompile(`processing event: <Event .*>, skipping`)
+
+type testConfig struct{}
+
+func (testConfig) Location() (float64, float64) { return 32.87336, -117.22743 }
+func (testConfig) Units() *units.System         { return units.Metric }
+func (testConfig) TimeZone() string             { return "US/Pacific" }
+
+// TestGolden replays testdata/golden/template_integration/cases.json
+// (tools/golden/run.sh templates).
+func TestGolden(t *testing.T) {
+	raw, err := os.ReadFile("../../../testdata/golden/template_integration/cases.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var cases []goldenCase
+	if err := json.Unmarshal(raw, &cases); err != nil {
+		t.Fatal(err)
+	}
+	for _, gc := range cases {
+		t.Run(gc.Name, func(t *testing.T) { replay(t, gc) })
+	}
+}
+
+func replay(t *testing.T, gc goldenCase) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, config.YAMLFile)
+	write := func(s string) {
+		if err := os.WriteFile(path, []byte(s), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(gc.YAML)
+	logs := &capture{}
+	log := slog.New(logs)
+	clk := core.NewManualClock(time.Date(2026, 6, 15, 12, 0, 0, 0, time.UTC))
+	h := core.New(core.Options{ConfigDir: dir, Clock: clk, Timers: clk, Log: log})
+	noTimers := func(time.Duration, func()) func() bool { return func() bool { return true } }
+	reg := registry.New(h, registry.Options{HAVersion: "2026.12.0.dev0", Store: storage.Options{AfterFunc: noTimers}})
+	if err := reg.Load(); err != nil {
+		t.Fatal(err)
+	}
+	inputs := map[string]bool{"sensor.missing": true}
+	for _, in := range gc.Inputs {
+		inputs[in[0]] = true
+		if err := h.States.Set(in[0], in[1], nil, core.SetOptions{}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	m := entity.NewManager(h, reg, entity.Options{Log: log, Translator: func(string, string, string) map[string]string { return nil }})
+	env := template.NewProductionEnv(h, testConfig{}, m)
+	load := func() (*config.Config, error) { return config.Load(dir, log) }
+	cfg, err := load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx := context.Background()
+	if _, err := Setup(ctx, Options{Entities: m, Templates: env, Config: cfg, Load: load}); err != nil {
+		t.Fatal(err)
+	}
+	h.Start()
+	for i, gs := range gc.Steps {
+		var errText string
+		if i > 0 {
+			var step struct {
+				Set     []any
+				Remove  string
+				Call    []json.RawMessage
+				Advance float64
+				Reload  *string
+			}
+			if err := json.Unmarshal(gs.Step, &step); err != nil {
+				t.Fatal(err)
+			}
+			var stepErr error
+			switch {
+			case step.Set != nil:
+				var attrs *pyval.Dict
+				if len(step.Set) > 2 {
+					b, _ := json.Marshal(step.Set[2])
+					v, _ := pyval.FromJSON(b)
+					attrs = v.(*pyval.Dict)
+				}
+				stepErr = h.States.Set(step.Set[0].(string), step.Set[1].(string), attrs, core.SetOptions{})
+			case step.Remove != "":
+				h.States.Remove(step.Remove, nil)
+			case step.Call != nil:
+				var domain, service string
+				_ = json.Unmarshal(step.Call[0], &domain)
+				_ = json.Unmarshal(step.Call[1], &service)
+				v, _ := pyval.FromJSON(step.Call[2])
+				_, stepErr = h.Services.Call(ctx, domain, service, v.(*pyval.Dict), core.CallOptions{Blocking: true})
+			case step.Advance != 0:
+				clk.Advance(time.Duration(step.Advance * float64(time.Second)))
+			case step.Reload != nil:
+				write(*step.Reload)
+				_, stepErr = h.Services.Call(ctx, Domain, "reload", pyval.NewDict(), core.CallOptions{Blocking: true})
+			}
+			if stepErr != nil {
+				errText = stepErr.Error()
+			}
+		}
+		where := string(gs.Step)
+		if errText != gs.Error {
+			t.Errorf("%s: error %q, want %q", where, errText, gs.Error)
+		}
+		if got := logs.take(); !slices.Equal(got, gs.Logs) {
+			t.Errorf("%s: logs\n got %q\nwant %q", where, got, gs.Logs)
+		}
+		var ids []string
+		for _, st := range h.States.All() {
+			if !inputs[st.EntityID] {
+				ids = append(ids, st.EntityID)
+			}
+		}
+		slices.Sort(ids)
+		var want []string
+		for id := range gs.States {
+			want = append(want, id)
+		}
+		slices.Sort(want)
+		if !slices.Equal(ids, want) {
+			t.Errorf("%s: entities %v, want %v", where, ids, want)
+			continue
+		}
+		for _, id := range ids {
+			st := h.States.Get(id)
+			w := gs.States[id]
+			if st.State != w.State {
+				t.Errorf("%s: %s state %q, want %q", where, id, st.State, w.State)
+			}
+			gotJSON, err := pyval.JSONDumps(st.Attributes, pyval.JSONOptions{Indent: -1})
+			if err != nil {
+				t.Fatal(err)
+			}
+			g, _ := pyval.FromJSON([]byte(gotJSON))
+			wv, _ := pyval.FromJSON(w.Attributes)
+			if pyval.Repr(g) != pyval.Repr(wv) {
+				t.Errorf("%s: %s attributes\n got %s\nwant %s", where, id, pyval.Repr(g), pyval.Repr(wv))
+			}
+		}
+	}
+	h.Stop(ctx)
+}

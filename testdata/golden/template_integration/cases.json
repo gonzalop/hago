@@ -1,0 +1,1643 @@
+[
+ {
+  "name": "sensor basic",
+  "yaml": "template:\n  - sensor:\n      - name: Temp F\n        unique_id: temp_f\n        state: \"{{ states('sensor.c') | float * 9 / 5 + 32 }}\"\n        unit_of_measurement: \"°F\"\n        device_class: temperature\n        state_class: measurement\n      - name: Plain\n        state: \"{{ states('sensor.c') }} degrees\"\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "states": {
+     "sensor.plain": {
+      "state": "20 degrees",
+      "attributes": {
+       "friendly_name": "Plain"
+      }
+     },
+     "sensor.temp_f": {
+      "state": "20.0",
+      "attributes": {
+       "state_class": "measurement",
+       "unit_of_measurement": "°C",
+       "device_class": "temperature",
+       "friendly_name": "Temp F"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.c",
+      "25.5"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "sensor.plain": {
+      "state": "25.5 degrees",
+      "attributes": {
+       "friendly_name": "Plain"
+      }
+     },
+     "sensor.temp_f": {
+      "state": "25.5",
+      "attributes": {
+       "state_class": "measurement",
+       "unit_of_measurement": "°C",
+       "device_class": "temperature",
+       "friendly_name": "Temp F"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.c",
+      "abc"
+     ]
+    },
+    "logs": [
+     "TemplateError('ValueError: Template error: float got invalid input 'abc' when rendering template '{{ states('sensor.c') | float * 9 / 5 + 32 }}' but no default was specified') while processing template 'Template<template=({{ states('sensor.c') | float * 9 / 5 + 32 }}) renders=8>' for attribute '_attr_native_value' in entity 'sensor.temp_f'"
+    ],
+    "states": {
+     "sensor.plain": {
+      "state": "abc degrees",
+      "attributes": {
+       "friendly_name": "Plain"
+      }
+     },
+     "sensor.temp_f": {
+      "state": "unavailable",
+      "attributes": {
+       "state_class": "measurement",
+       "unit_of_measurement": "°C",
+       "device_class": "temperature",
+       "friendly_name": "Temp F"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.c",
+      "10"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "sensor.plain": {
+      "state": "10 degrees",
+      "attributes": {
+       "friendly_name": "Plain"
+      }
+     },
+     "sensor.temp_f": {
+      "state": "10.0",
+      "attributes": {
+       "state_class": "measurement",
+       "unit_of_measurement": "°C",
+       "device_class": "temperature",
+       "friendly_name": "Temp F"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "sensor validation",
+  "yaml": "template:\n  - sensor:\n      - name: Numeric\n        state: \"{{ states('input_text.t') }}\"\n        state_class: measurement\n      - name: Stamp\n        state: \"{{ states('input_text.t') }}\"\n        device_class: timestamp\n      - name: Day\n        state: \"{{ states('input_text.t') }}\"\n        device_class: date\n      - name: Total\n        state: \"{{ 5 }}\"\n        state_class: total\n        last_reset: \"{{ states('input_text.t') }}\"\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [
+     "Received invalid sensor state: hello for entity sensor.numeric, expected a number",
+     "Received invalid sensor state: hello for entity sensor.stamp, expected a valid timestamp",
+     "Received invalid sensor state: hello for entity sensor.day, expected a valid date",
+     "Received invalid sensor last_reset: hello for entity sensor.total, expected a valid timestamp"
+    ],
+    "states": {
+     "sensor.day": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "date",
+       "friendly_name": "Day"
+      }
+     },
+     "sensor.numeric": {
+      "state": "unknown",
+      "attributes": {
+       "state_class": "measurement",
+       "friendly_name": "Numeric"
+      }
+     },
+     "sensor.stamp": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "timestamp",
+       "friendly_name": "Stamp"
+      }
+     },
+     "sensor.total": {
+      "state": "5",
+      "attributes": {
+       "state_class": "total",
+       "friendly_name": "Total"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_text.t",
+      "2024-01-02T03:04:05+00:00"
+     ]
+    },
+    "logs": [
+     "Received invalid sensor state: 2024-01-02T03:04:05+00:00 for entity sensor.numeric, expected a number",
+     "Received invalid sensor state: 2024-01-02T03:04:05+00:00 for entity sensor.day, expected a valid date"
+    ],
+    "states": {
+     "sensor.day": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "date",
+       "friendly_name": "Day"
+      }
+     },
+     "sensor.numeric": {
+      "state": "unknown",
+      "attributes": {
+       "state_class": "measurement",
+       "friendly_name": "Numeric"
+      }
+     },
+     "sensor.stamp": {
+      "state": "2024-01-02T03:04:05+00:00",
+      "attributes": {
+       "device_class": "timestamp",
+       "friendly_name": "Stamp"
+      }
+     },
+     "sensor.total": {
+      "state": "5",
+      "attributes": {
+       "state_class": "total",
+       "last_reset": "2024-01-02T03:04:05+00:00",
+       "friendly_name": "Total"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_text.t",
+      "2024-01-02 03:04"
+     ]
+    },
+    "logs": [
+     "Received invalid sensor state: 2024-01-02 03:04 for entity sensor.numeric, expected a number",
+     "Received invalid sensor state: 2024-01-02 03:04 for entity sensor.stamp, expected a valid timestamp with a timezone",
+     "Received invalid sensor state: 2024-01-02 03:04 for entity sensor.day, expected a valid date"
+    ],
+    "states": {
+     "sensor.day": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "date",
+       "friendly_name": "Day"
+      }
+     },
+     "sensor.numeric": {
+      "state": "unknown",
+      "attributes": {
+       "state_class": "measurement",
+       "friendly_name": "Numeric"
+      }
+     },
+     "sensor.stamp": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "timestamp",
+       "friendly_name": "Stamp"
+      }
+     },
+     "sensor.total": {
+      "state": "5",
+      "attributes": {
+       "state_class": "total",
+       "last_reset": "2024-01-02T03:04:00",
+       "friendly_name": "Total"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_text.t",
+      "2024-01-02"
+     ]
+    },
+    "logs": [
+     "Received invalid sensor state: 2024-01-02 for entity sensor.numeric, expected a number",
+     "Received invalid sensor state: 2024-01-02 for entity sensor.stamp, expected a valid timestamp with a timezone"
+    ],
+    "states": {
+     "sensor.day": {
+      "state": "2024-01-02",
+      "attributes": {
+       "device_class": "date",
+       "friendly_name": "Day"
+      }
+     },
+     "sensor.numeric": {
+      "state": "unknown",
+      "attributes": {
+       "state_class": "measurement",
+       "friendly_name": "Numeric"
+      }
+     },
+     "sensor.stamp": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "timestamp",
+       "friendly_name": "Stamp"
+      }
+     },
+     "sensor.total": {
+      "state": "5",
+      "attributes": {
+       "state_class": "total",
+       "last_reset": "2024-01-02T00:00:00",
+       "friendly_name": "Total"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_text.t",
+      "abc"
+     ]
+    },
+    "logs": [
+     "Received invalid sensor state: abc for entity sensor.numeric, expected a number",
+     "Received invalid sensor state: abc for entity sensor.stamp, expected a valid timestamp",
+     "Received invalid sensor state: abc for entity sensor.day, expected a valid date",
+     "Received invalid sensor last_reset: abc for entity sensor.total, expected a valid timestamp"
+    ],
+    "states": {
+     "sensor.day": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "date",
+       "friendly_name": "Day"
+      }
+     },
+     "sensor.numeric": {
+      "state": "unknown",
+      "attributes": {
+       "state_class": "measurement",
+       "friendly_name": "Numeric"
+      }
+     },
+     "sensor.stamp": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "timestamp",
+       "friendly_name": "Stamp"
+      }
+     },
+     "sensor.total": {
+      "state": "5",
+      "attributes": {
+       "state_class": "total",
+       "friendly_name": "Total"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "binary sensor",
+  "yaml": "template:\n  - binary_sensor:\n      - name: Motion\n        state: \"{{ is_state('input_boolean.b', 'on') }}\"\n        device_class: motion\n        icon: \"{{ 'mdi:run' if is_state('input_boolean.b', 'on') else 'mdi:walk' }}\"\n        picture: \"/local/{{ states('input_boolean.b') }}.png\"\n        attributes:\n          source: \"{{ states('input_boolean.b') }}\"\n          fixed: hello\n          me: \"{{ this.entity_id }}\"\n      - name: Words\n        state: \"{{ states('input_text.t') }}\"\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "states": {
+     "binary_sensor.motion": {
+      "state": "off",
+      "attributes": {
+       "source": "off",
+       "fixed": "hello",
+       "me": "binary_sensor.motion",
+       "device_class": "motion",
+       "entity_picture": "/local/off.png",
+       "icon": "mdi:walk",
+       "friendly_name": "Motion"
+      }
+     },
+     "binary_sensor.words": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Words"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_boolean.b",
+      "on"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.motion": {
+      "state": "on",
+      "attributes": {
+       "source": "on",
+       "fixed": "hello",
+       "me": "binary_sensor.motion",
+       "device_class": "motion",
+       "entity_picture": "/local/on.png",
+       "icon": "mdi:run",
+       "friendly_name": "Motion"
+      }
+     },
+     "binary_sensor.words": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Words"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_text.t",
+      "yes"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.motion": {
+      "state": "on",
+      "attributes": {
+       "source": "on",
+       "fixed": "hello",
+       "me": "binary_sensor.motion",
+       "device_class": "motion",
+       "entity_picture": "/local/on.png",
+       "icon": "mdi:run",
+       "friendly_name": "Motion"
+      }
+     },
+     "binary_sensor.words": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Words"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_text.t",
+      "0"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.motion": {
+      "state": "on",
+      "attributes": {
+       "source": "on",
+       "fixed": "hello",
+       "me": "binary_sensor.motion",
+       "device_class": "motion",
+       "entity_picture": "/local/on.png",
+       "icon": "mdi:run",
+       "friendly_name": "Motion"
+      }
+     },
+     "binary_sensor.words": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Words"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_boolean.b",
+      "off"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.motion": {
+      "state": "off",
+      "attributes": {
+       "source": "off",
+       "fixed": "hello",
+       "me": "binary_sensor.motion",
+       "device_class": "motion",
+       "entity_picture": "/local/off.png",
+       "icon": "mdi:walk",
+       "friendly_name": "Motion"
+      }
+     },
+     "binary_sensor.words": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Words"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "availability",
+  "yaml": "template:\n  - sensor:\n      - name: Avail\n        state: \"{{ states('sensor.src') | int * 2 }}\"\n        availability: \"{{ has_value('sensor.src') }}\"\n        icon: mdi:numeric\n      - name: Broken avail\n        state: \"1\"\n        availability: \"{{ states.sensor.nope.state }}\"\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [
+     "Template variable warning: 'None' has no attribute 'state' when rendering '{{ states.sensor.nope.state }}'",
+     "Template variable warning: 'None' has no attribute 'state' when rendering '{{ states.sensor.nope.state }}'"
+    ],
+    "states": {
+     "sensor.avail": {
+      "state": "14",
+      "attributes": {
+       "icon": "mdi:numeric",
+       "friendly_name": "Avail"
+      }
+     },
+     "sensor.broken_avail": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Broken avail"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.src",
+      "unavailable"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "sensor.avail": {
+      "state": "unavailable",
+      "attributes": {
+       "icon": "mdi:numeric",
+       "friendly_name": "Avail"
+      }
+     },
+     "sensor.broken_avail": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Broken avail"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.src",
+      "4"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "sensor.avail": {
+      "state": "8",
+      "attributes": {
+       "icon": "mdi:numeric",
+       "friendly_name": "Avail"
+      }
+     },
+     "sensor.broken_avail": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Broken avail"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "remove": "sensor.src"
+    },
+    "logs": [],
+    "states": {
+     "sensor.avail": {
+      "state": "unavailable",
+      "attributes": {
+       "icon": "mdi:numeric",
+       "friendly_name": "Avail"
+      }
+     },
+     "sensor.broken_avail": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Broken avail"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.src",
+      "9"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "sensor.avail": {
+      "state": "18",
+      "attributes": {
+       "icon": "mdi:numeric",
+       "friendly_name": "Avail"
+      }
+     },
+     "sensor.broken_avail": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Broken avail"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "binary sensor delays",
+  "yaml": "template:\n  - binary_sensor:\n      - name: Delayed\n        state: \"{{ is_state('input_boolean.b', 'on') }}\"\n        delay_on: 5\n        delay_off: \"00:00:03\"\n      - name: Templated delay\n        state: \"{{ is_state('input_boolean.b', 'on') }}\"\n        delay_on: \"{{ states('sensor.src') | int }}\"\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Delayed"
+      }
+     },
+     "binary_sensor.templated_delay": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Templated delay"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_boolean.b",
+      "on"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Delayed"
+      }
+     },
+     "binary_sensor.templated_delay": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Templated delay"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "advance": 2
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Delayed"
+      }
+     },
+     "binary_sensor.templated_delay": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Templated delay"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "advance": 6
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Delayed"
+      }
+     },
+     "binary_sensor.templated_delay": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Templated delay"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_boolean.b",
+      "off"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Delayed"
+      }
+     },
+     "binary_sensor.templated_delay": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Templated delay"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Delayed"
+      }
+     },
+     "binary_sensor.templated_delay": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Templated delay"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_boolean.b",
+      "on"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Delayed"
+      }
+     },
+     "binary_sensor.templated_delay": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Templated delay"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "advance": 10
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Delayed"
+      }
+     },
+     "binary_sensor.templated_delay": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Templated delay"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_boolean.b",
+      "off"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Delayed"
+      }
+     },
+     "binary_sensor.templated_delay": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Templated delay"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "advance": 4
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Delayed"
+      }
+     },
+     "binary_sensor.templated_delay": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Templated delay"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "switch",
+  "yaml": "template:\n  - switch:\n      - name: Optimistic\n      - name: Follows\n        state: \"{{ is_state('input_boolean.b', 'on') }}\"\n      - name: Forced\n        state: \"{{ is_state('input_boolean.b', 'on') }}\"\n        optimistic: true\n      - name: Words\n        state: \"{{ states('input_text.t') }}\"\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [
+     "Received invalid switch state: hello for entity switch.words, expected one of 1, true, yes, on, enable, 0, false, no, off, disable"
+    ],
+    "states": {
+     "switch.follows": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Follows"
+      }
+     },
+     "switch.forced": {
+      "state": "off",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Forced"
+      }
+     },
+     "switch.optimistic": {
+      "state": "unknown",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Optimistic"
+      }
+     },
+     "switch.words": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Words"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "switch",
+      "turn_on",
+      {
+       "entity_id": "all"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "switch.follows": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Follows"
+      }
+     },
+     "switch.forced": {
+      "state": "on",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Forced"
+      }
+     },
+     "switch.optimistic": {
+      "state": "on",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Optimistic"
+      }
+     },
+     "switch.words": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Words"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_boolean.b",
+      "on"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "switch.follows": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Follows"
+      }
+     },
+     "switch.forced": {
+      "state": "on",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Forced"
+      }
+     },
+     "switch.optimistic": {
+      "state": "on",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Optimistic"
+      }
+     },
+     "switch.words": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Words"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "switch",
+      "toggle",
+      {
+       "entity_id": [
+        "switch.optimistic",
+        "switch.follows",
+        "switch.forced"
+       ]
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "switch.follows": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Follows"
+      }
+     },
+     "switch.forced": {
+      "state": "off",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Forced"
+      }
+     },
+     "switch.optimistic": {
+      "state": "off",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Optimistic"
+      }
+     },
+     "switch.words": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Words"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_text.t",
+      "on"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "switch.follows": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Follows"
+      }
+     },
+     "switch.forced": {
+      "state": "off",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Forced"
+      }
+     },
+     "switch.optimistic": {
+      "state": "off",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Optimistic"
+      }
+     },
+     "switch.words": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Words"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_text.t",
+      "maybe"
+     ]
+    },
+    "logs": [
+     "Received invalid switch state: maybe for entity switch.words, expected one of 1, true, yes, on, enable, 0, false, no, off, disable"
+    ],
+    "states": {
+     "switch.follows": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Follows"
+      }
+     },
+     "switch.forced": {
+      "state": "off",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Forced"
+      }
+     },
+     "switch.optimistic": {
+      "state": "off",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Optimistic"
+      }
+     },
+     "switch.words": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Words"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "names and ids",
+  "yaml": "template:\n  - unique_id: sec\n    sensor:\n      - unique_id: a\n        name: \"{{ 'Dyn' ~ 'amic' }}\"\n        state: 1\n      - state: 2\n      - state: 3\n      - default_entity_id: sensor.custom_id\n        name: Custom\n        state: 4\n  - binary_sensor:\n      name: Single\n      state: \"on\"\ntemplate more:\n  - switch:\n      - name: Extra\n        unique_id: extra\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "states": {
+     "binary_sensor.single": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Single"
+      }
+     },
+     "sensor.custom_id": {
+      "state": "4",
+      "attributes": {
+       "friendly_name": "Custom"
+      }
+     },
+     "sensor.dynamic": {
+      "state": "1",
+      "attributes": {
+       "friendly_name": "Dynamic"
+      }
+     },
+     "sensor.template_sensor": {
+      "state": "2",
+      "attributes": {
+       "friendly_name": "Template Sensor"
+      }
+     },
+     "sensor.template_sensor_2": {
+      "state": "3",
+      "attributes": {
+       "friendly_name": "Template Sensor"
+      }
+     },
+     "switch.extra": {
+      "state": "unknown",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Extra"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "attributes and errors",
+  "yaml": "template:\n  - sensor:\n      - name: Attr template\n        state: ok\n        attributes: \"{{ {'a': 1, 'c': states('sensor.c')} }}\"\n      - name: Attr bad\n        state: ok\n        attributes: \"{{ [1, 2] }}\"\n      - name: Attr error\n        state: ok\n        attributes:\n          x: \"{{ states.sensor.missing.state }}\"\n      - name: State error\n        state: \"{{ states.sensor.missing.state }}\"\n      - name: Icon bad\n        state: ok\n        icon: \"{{ 'bad icon' }}\"\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [
+     "Error validating template result '[1, 2]' from template 'Template<template=({{ [1, 2] }}) renders=4>' for attribute 'attributes' in entity sensor.attr_bad validation message 'expected dict'",
+     "Template variable warning: 'None' has no attribute 'state' when rendering '{{ states.sensor.missing.state }}'",
+     "Template variable warning: 'None' has no attribute 'state' when rendering '{{ states.sensor.missing.state }}'",
+     "Template variable warning: 'None' has no attribute 'state' when rendering '{{ states.sensor.missing.state }}'",
+     "Template variable warning: 'None' has no attribute 'state' when rendering '{{ states.sensor.missing.state }}'",
+     "Error validating template result 'bad icon' from template 'Template<template=({{ 'bad icon' }}) renders=5>' for attribute '_attr_icon' in entity sensor.icon_bad validation message 'contains non-whitespace: bad icon'"
+    ],
+    "states": {
+     "sensor.attr_bad": {
+      "state": "ok",
+      "attributes": {
+       "friendly_name": "Attr bad"
+      }
+     },
+     "sensor.attr_error": {
+      "state": "ok",
+      "attributes": {
+       "x": "",
+       "friendly_name": "Attr error"
+      }
+     },
+     "sensor.attr_template": {
+      "state": "ok",
+      "attributes": {
+       "a": 1,
+       "c": "20",
+       "friendly_name": "Attr template"
+      }
+     },
+     "sensor.icon_bad": {
+      "state": "ok",
+      "attributes": {
+       "friendly_name": "Icon bad"
+      }
+     },
+     "sensor.state_error": {
+      "state": "",
+      "attributes": {
+       "friendly_name": "State error"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.c",
+      "21"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "sensor.attr_bad": {
+      "state": "ok",
+      "attributes": {
+       "friendly_name": "Attr bad"
+      }
+     },
+     "sensor.attr_error": {
+      "state": "ok",
+      "attributes": {
+       "x": "",
+       "friendly_name": "Attr error"
+      }
+     },
+     "sensor.attr_template": {
+      "state": "ok",
+      "attributes": {
+       "a": 1,
+       "c": "21",
+       "friendly_name": "Attr template"
+      }
+     },
+     "sensor.icon_bad": {
+      "state": "ok",
+      "attributes": {
+       "friendly_name": "Icon bad"
+      }
+     },
+     "sensor.state_error": {
+      "state": "",
+      "attributes": {
+       "friendly_name": "State error"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.missing",
+      "here"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "sensor.attr_bad": {
+      "state": "ok",
+      "attributes": {
+       "friendly_name": "Attr bad"
+      }
+     },
+     "sensor.attr_error": {
+      "state": "ok",
+      "attributes": {
+       "x": "here",
+       "friendly_name": "Attr error"
+      }
+     },
+     "sensor.attr_template": {
+      "state": "ok",
+      "attributes": {
+       "a": 1,
+       "c": "21",
+       "friendly_name": "Attr template"
+      }
+     },
+     "sensor.icon_bad": {
+      "state": "ok",
+      "attributes": {
+       "friendly_name": "Icon bad"
+      }
+     },
+     "sensor.state_error": {
+      "state": "here",
+      "attributes": {
+       "friendly_name": "State error"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "variables",
+  "yaml": "template:\n  - variables:\n      factor: 2\n      label: \"{{ 'L' ~ factor }}\"\n    sensor:\n      - name: Scaled\n        variables:\n          offset: \"{{ 10 }}\"\n        state: \"{{ states('sensor.c') | float * factor + offset }}\"\n        attributes:\n          label: \"{{ label }}\"\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "states": {
+     "sensor.scaled": {
+      "state": "50.0",
+      "attributes": {
+       "label": "L2",
+       "friendly_name": "Scaled"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.c",
+      "1"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "sensor.scaled": {
+      "state": "12.0",
+      "attributes": {
+       "label": "L2",
+       "friendly_name": "Scaled"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "self reference",
+  "yaml": "template:\n  - sensor:\n      - name: Counter\n        state: \"{{ (this.state | int(0)) + 1 }}\"\n        attributes:\n          seen: \"{{ this.state }}\"\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [
+     "Template loop detected while processing event: <event>, skipping template render for Template[{{ this.state }}]",
+     "Template loop detected while processing event: <event>, skipping template render for Template[{{ (this.state | int(0)) + 1 }}]"
+    ],
+    "states": {
+     "sensor.counter": {
+      "state": "3",
+      "attributes": {
+       "seen": 2,
+       "friendly_name": "Counter"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.c",
+      "1"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "sensor.counter": {
+      "state": "3",
+      "attributes": {
+       "seen": 2,
+       "friendly_name": "Counter"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "config errors",
+  "yaml": "template:\n  - sensor:\n      - name: No state\n  - sensor:\n      - name: Bad class\n        state: 1\n        device_class: nope\n  - binary_sensor:\n      - name: Auto off\n        state: \"on\"\n        auto_off: 5\n  - sensor:\n      - name: Extra key\n        state: 1\n        colour: red\n  - sensor:\n      - name: Bad syntax\n        state: \"{{ x\"\n  - sensor:\n      - name: Wrong domain\n        state: 1\n        default_entity_id: switch.x\n  - switch:\n      - name: Blocked\n        attributes:\n          device_class: outlet\n  - sensor:\n      - name: Reset\n        state: 1\n        last_reset: \"{{ now() }}\"\n  - sensor:\n      - name: Fine\n        state: 1\n  - trigger_variables:\n      a: 1\n    sensor:\n      - state: 1\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [
+     "Invalid config for 'template' at configuration.yaml, line 3: required key 'state' not provided",
+     "Invalid config for 'template' at configuration.yaml, line 7: expected SensorDeviceClass or one of 'date', 'enum', 'timestamp', 'uptime', 'absolute_humidity', 'apparent_power', 'aqi', 'area', 'atmospheric_pressure', 'battery', 'blood_glucose_concentration', 'carbon_monoxide', 'carbon_dioxide', 'conductivity', 'current', 'data_rate', 'data_size', 'distance', 'duration', 'energy', 'energy_distance', 'energy_storage', 'frequency', 'gas', 'humidity', 'illuminance', 'irradiance', 'moisture', 'monetary', 'nitrogen_dioxide', 'nitrogen_monoxide', 'nitrous_oxide', 'ozone', 'ph', 'pm1', 'pm10', 'pm25', 'pm4', 'power_factor', 'power', 'precipitation', 'precipitation_intensity', 'pressure', 'radon', 'reactive_energy', 'reactive_power', 'signal_strength', 'sound_pressure', 'speed', 'sulphur_dioxide', 'temperature', 'temperature_delta', 'volatile_organic_compounds', 'volatile_organic_compounds_parts', 'voltage', 'volume', 'volume_storage', 'volume_flow_rate', 'water', 'weight', 'wind_direction', 'wind_speed' for dictionary value 'sensor->0->device_class', got 'nope'",
+     "Invalid config for 'template' at configuration.yaml, line 8: The auto_off option for template binary sensor: name: Auto off requires a trigger, remove the auto_off option or rewrite configuration to use a trigger '', got {'binary_sensor': [{'name': 'Auto off', 'state': 'on', 'auto_off': 5}]}",
+     "Invalid config for 'template' at configuration.yaml, line 15: 'colour' is an invalid option for 'template', check: sensor->0->colour",
+     "Invalid config for 'template' at configuration.yaml, line 18: invalid template (TemplateSyntaxError: unexpected end of template, expected 'end of print statement'.) for dictionary value 'sensor->0->state', got '{{ x'",
+     "Invalid config for 'template' at configuration.yaml, line 22: Entity ID 'switch.x' does not belong to domain 'sensor' for dictionary value 'sensor->0->default_entity_id', got 'switch.x'",
+     "Invalid config for 'template' at configuration.yaml, line 25: Unsupported attribute(s) found for Template Switch: device_class for dictionary value 'switch->0->attributes', got {'device_class': 'outlet'}",
+     "Invalid config for 'template' at configuration.yaml, line 28: last_reset is only valid for template sensors with state_class 'total' 'sensor->0', got {'name': 'Reset', 'state': 1, 'last_reset': '{{ now() }}'}",
+     "Invalid config for 'template' at configuration.yaml, line 34: The trigger_variables option requires a trigger, remove the trigger_variables option or rewrite configuration to use a trigger '', got {'trigger_variables': {'a': 1}, 'sensor': [{'state': 1}]}"
+    ],
+    "states": {
+     "sensor.fine": {
+      "state": "1",
+      "attributes": {
+       "friendly_name": "Fine"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "reload",
+  "yaml": "template:\n  - sensor:\n      - name: Kept\n        unique_id: kept\n        state: \"{{ states('sensor.c') }}\"\n      - name: Dropped\n        state: 1\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "states": {
+     "sensor.dropped": {
+      "state": "1",
+      "attributes": {
+       "friendly_name": "Dropped"
+      }
+     },
+     "sensor.kept": {
+      "state": "20",
+      "attributes": {
+       "friendly_name": "Kept"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "reload": "\ntemplate:\n  - sensor:\n      - name: Kept\n        unique_id: kept\n        state: \"{{ states('sensor.c') | int + 100 }}\"\n      - name: Added\n        state: 2\n"
+    },
+    "logs": [],
+    "states": {
+     "sensor.added": {
+      "state": "2",
+      "attributes": {
+       "friendly_name": "Added"
+      }
+     },
+     "sensor.kept": {
+      "state": "120",
+      "attributes": {
+       "friendly_name": "Kept"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.c",
+      "5"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "sensor.added": {
+      "state": "2",
+      "attributes": {
+       "friendly_name": "Added"
+      }
+     },
+     "sensor.kept": {
+      "state": "105",
+      "attributes": {
+       "friendly_name": "Kept"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "reload": "template:\n  - sensor:\n      - name: Broken\n"
+    },
+    "logs": [
+     "Invalid config for 'template' at configuration.yaml, line 3: required key 'state' not provided"
+    ],
+    "states": {
+     "sensor.kept": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "Kept",
+       "supported_features": 0
+      }
+     }
+    }
+   }
+  ]
+ }
+]

@@ -1,6 +1,6 @@
 {
  "client_id": "http://127.0.0.1:8123/",
- "configuration_yaml": "homeassistant:\n  auth_mfa_modules: []\n  packages:\n    pk:\n      group:\n        pkg_g:\n          name: Package group\n          entities: input_boolean.ga\nhttp:\n  server_host: 127.0.0.1\n  server_port: {port}\nauth:\nconfig:\nfrontend:\nlovelace:\nwebsocket_api:\ninput_boolean:\ninput_button:\ninput_number:\ninput_text:\ninput_select:\ninput_datetime:\ncounter:\ntag:\ntimer:\nschedule:\ngroup:\n  yaml_g:\n    name: YAML group\n    entities: input_boolean.ga, cover.x\n  Kitchen Stuff: input_boolean.gb\n  plain:\n",
+ "configuration_yaml": "homeassistant:\n  auth_mfa_modules: []\n  packages:\n    pk:\n      group:\n        pkg_g:\n          name: Package group\n          entities: input_boolean.ga\nhttp:\n  server_host: 127.0.0.1\n  server_port: {port}\nauth:\nconfig:\nfrontend:\nlovelace:\nwebsocket_api:\ninput_boolean:\ninput_button:\ninput_number:\ninput_text:\ninput_select:\ninput_datetime:\ncounter:\ntag:\ntimer:\nschedule:\ngroup:\n  yaml_g:\n    name: YAML group\n    entities: input_boolean.ga, cover.x\n  Kitchen Stuff: input_boolean.gb\n  plain:\ntemplate:\n  - sensor:\n      - name: WS template\n        state: \"{{{{ states('input_boolean.tpl') }}}}\"\n        icon: \"{{{{ 'mdi:check' if is_state('input_boolean.tpl', 'on') else 'mdi:close' }}}}\"\n",
  "scenarios": [
   {
    "name": "auth_no_token",
@@ -5057,167 +5057,221 @@
    }
   },
   {
+   "name": "templates",
+   "steps": [
+    {
+     "send": "{\"id\": 55600, \"type\": \"input_boolean/create\", \"name\": \"Tpl\"}",
+     "barrier": 55601,
+     "recv": [
+      "{\"id\":55600,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"tpl\",\"name\":\"Tpl\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 55700, \"type\": \"call_service\", \"domain\": \"template\", \"service\": \"reload\"}",
+     "barrier": 55701,
+     "recv": [
+      "{\"id\":55700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid177}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 55800, \"type\": \"subscribe_entities\", \"entity_ids\": [\"sensor.ws_template\"]}",
+     "barrier": 55801,
+     "recv": [
+      "{\"id\":55800,\"type\":\"result\",\"success\":true,\"result\":null}",
+      "{\"id\":55800,\"type\":\"event\",\"event\":{\"a\":{\"sensor.ws_template\":{\"s\":\"off\",\"a\":{\"icon\":\"mdi:close\",\"friendly_name\":\"WS template\"},\"c\":\"{ulid178}\",\"lc\":{ts}}}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 55900, \"type\": \"call_service\", \"domain\": \"input_boolean\", \"service\": \"turn_on\", \"target\": {\"entity_id\": \"input_boolean.tpl\"}}",
+     "barrier": 55901,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"sensor.ws_template\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid179}\"},\"a\":{\"icon\":\"mdi:check\"}}}}},\"id\":55800}",
+      "{\"id\":55900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid179}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 56000, \"type\": \"input_boolean/delete\", \"input_boolean_id\": \"tpl\"}",
+     "barrier": 56001,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"sensor.ws_template\":{\"+\":{\"s\":\"unknown\",\"lc\":{ts},\"a\":{\"icon\":\"mdi:close\"}}}}},\"id\":55800}",
+      "{\"id\":56000,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    }
+   ],
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "auth": {
+    "recv": [
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+    ]
+   }
+  },
+  {
    "name": "core_config",
    "steps": [
     {
-     "send": "{\"id\": 55600, \"type\": \"subscribe_events\", \"event_type\": \"core_config_updated\"}",
-     "barrier": 55601,
-     "recv": [
-      "{\"id\":55600,\"type\":\"result\",\"success\":true,\"result\":null}"
-     ],
-     "closed": false
-    },
-    {
-     "send": "{\"id\": 55700, \"type\": \"config/core/update\", \"latitude\": 100}",
-     "barrier": 55701,
-     "recv": [
-      "{\"id\":55700,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid latitude at 'latitude'. Got 100\"}}"
-     ],
-     "closed": false
-    },
-    {
-     "send": "{\"id\": 55800, \"type\": \"config/core/update\", \"country\": \"XX\"}",
-     "barrier": 55801,
-     "recv": [
-      "{\"id\":55800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid ISO 3166 formatted country at 'country'. Got 'XX'\"}}"
-     ],
-     "closed": false
-    },
-    {
-     "send": "{\"id\": 55900, \"type\": \"config/core/update\", \"currency\": \"ABC\"}",
-     "barrier": 55901,
-     "recv": [
-      "{\"id\":55900,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid ISO 4217 formatted currency at 'currency'. Got 'ABC'\"}}"
-     ],
-     "closed": false
-    },
-    {
-     "send": "{\"id\": 56000, \"type\": \"config/core/update\", \"language\": \"xx\"}",
-     "barrier": 56001,
-     "recv": [
-      "{\"id\":56000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid RFC 5646 formatted language at 'language'. Got 'xx'\"}}"
-     ],
-     "closed": false
-    },
-    {
-     "send": "{\"id\": 56100, \"type\": \"config/core/update\", \"external_url\": \"ftp://x.example.com\"}",
+     "send": "{\"id\": 56100, \"type\": \"subscribe_events\", \"event_type\": \"core_config_updated\"}",
      "barrier": 56101,
      "recv": [
-      "{\"id\":56100,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid url at 'external_url'. Got 'ftp://x.example.com'\"}}"
+      "{\"id\":56100,\"type\":\"result\",\"success\":true,\"result\":null}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 56200, \"type\": \"config/core/update\", \"external_url\": \"http://x.example.com/path\"}",
+     "send": "{\"id\": 56200, \"type\": \"config/core/update\", \"latitude\": 100}",
      "barrier": 56201,
      "recv": [
-      "{\"id\":56200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"url is not allowed to have a path component at 'external_url'. Got 'http://x.example.com/path'\"}}"
+      "{\"id\":56200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid latitude at 'latitude'. Got 100\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 56300, \"type\": \"config/core/update\", \"internal_url\": \"http://\"}",
+     "send": "{\"id\": 56300, \"type\": \"config/core/update\", \"country\": \"XX\"}",
      "barrier": 56301,
      "recv": [
-      "{\"id\":56300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected a URL at 'internal_url'. Got 'http://'\"}}"
+      "{\"id\":56300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid ISO 3166 formatted country at 'country'. Got 'XX'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 56400, \"type\": \"config/core/update\", \"radius\": -1}",
+     "send": "{\"id\": 56400, \"type\": \"config/core/update\", \"currency\": \"ABC\"}",
      "barrier": 56401,
      "recv": [
-      "{\"id\":56400,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"value must be at least 0 at 'radius'. Got -1\"}}"
+      "{\"id\":56400,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid ISO 4217 formatted currency at 'currency'. Got 'ABC'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 56500, \"type\": \"config/core/update\", \"elevation\": \"high\"}",
+     "send": "{\"id\": 56500, \"type\": \"config/core/update\", \"language\": \"xx\"}",
      "barrier": 56501,
      "recv": [
-      "{\"id\":56500,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected int at 'elevation'. Got 'high'\"}}"
+      "{\"id\":56500,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid RFC 5646 formatted language at 'language'. Got 'xx'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 56600, \"type\": \"config/core/update\", \"unit_system\": \"foo\"}",
+     "send": "{\"id\": 56600, \"type\": \"config/core/update\", \"external_url\": \"ftp://x.example.com\"}",
      "barrier": 56601,
      "recv": [
-      "{\"id\":56600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected 'metric' or 'us_customary' at 'unit_system'. Got 'foo'\"}}"
+      "{\"id\":56600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid url at 'external_url'. Got 'ftp://x.example.com'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 56700, \"type\": \"config/core/update\", \"foo\": 1}",
+     "send": "{\"id\": 56700, \"type\": \"config/core/update\", \"external_url\": \"http://x.example.com/path\"}",
      "barrier": 56701,
      "recv": [
-      "{\"id\":56700,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"not a valid option at 'foo'. Got 1\"}}"
+      "{\"id\":56700,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"url is not allowed to have a path component at 'external_url'. Got 'http://x.example.com/path'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 56800, \"type\": \"config/core/update\", \"time_zone\": \"Mars/Base\"}",
+     "send": "{\"id\": 56800, \"type\": \"config/core/update\", \"internal_url\": \"http://\"}",
      "barrier": 56801,
      "recv": [
-      "{\"id\":56800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_info\",\"message\":\"Received invalid time zone Mars/Base\"}}"
+      "{\"id\":56800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected a URL at 'internal_url'. Got 'http://'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 56900, \"type\": \"config/core/update\", \"location_name\": \"Moved\", \"latitude\": \"40.5\", \"elevation\": \"10\", \"external_url\": \" https://ext.example.com/ \", \"internal_url\": null, \"unit_system\": \"Imperial\", \"update_units\": true, \"country\": \"ES\", \"currency\": \"USD\", \"language\": \"es\", \"radius\": 200, \"time_zone\": \"Europe/Madrid\"}",
+     "send": "{\"id\": 56900, \"type\": \"config/core/update\", \"radius\": -1}",
      "barrier": 56901,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Moved\",\"latitude\":40.5,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"unit_system\":\"us_customary\",\"country\":\"ES\",\"currency\":\"USD\",\"language\":\"es\",\"radius\":200,\"time_zone\":\"Europe/Madrid\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid177}\",\"parent_id\":null,\"user_id\":null}},\"id\":55600}",
-      "{\"id\":56900,\"type\":\"result\",\"success\":true,\"result\":null}"
+      "{\"id\":56900,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"value must be at least 0 at 'radius'. Got -1\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 57000, \"type\": \"get_config\"}",
+     "send": "{\"id\": 57000, \"type\": \"config/core/update\", \"elevation\": \"high\"}",
      "barrier": 57001,
      "recv": [
-      "{\"id\":57000,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"ES\",\"currency\":\"USD\",\"debug\":false,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"language\":\"es\",\"latitude\":40.5,\"location_name\":\"Moved\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":200,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Madrid\",\"unit_system\":{\"length\":\"mi\",\"accumulated_precipitation\":\"in\",\"area\":\"ft²\",\"mass\":\"lb\",\"pressure\":\"psi\",\"temperature\":\"°F\",\"volume\":\"gal\",\"wind_speed\":\"mph\"},\"version\":\"2026.12.0.dev0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "{\"id\":57000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected int at 'elevation'. Got 'high'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 57100, \"type\": \"config/core/update\", \"location_name\": \"Hago Golden\", \"latitude\": 52.3731, \"elevation\": 2, \"external_url\": null, \"unit_system\": \"metric\", \"country\": \"NL\", \"currency\": \"EUR\", \"language\": \"en\", \"radius\": 150, \"time_zone\": \"Europe/Amsterdam\"}",
+     "send": "{\"id\": 57100, \"type\": \"config/core/update\", \"unit_system\": \"foo\"}",
      "barrier": 57101,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Hago Golden\",\"latitude\":52.3731,\"elevation\":2,\"external_url\":null,\"unit_system\":\"metric\",\"country\":\"NL\",\"currency\":\"EUR\",\"language\":\"en\",\"radius\":150,\"time_zone\":\"Europe/Amsterdam\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid178}\",\"parent_id\":null,\"user_id\":null}},\"id\":55600}",
-      "{\"id\":57100,\"type\":\"result\",\"success\":true,\"result\":null}"
+      "{\"id\":57100,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected 'metric' or 'us_customary' at 'unit_system'. Got 'foo'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 57200, \"type\": \"network/configure\", \"config\": {\"configured_adapters\": 5}}",
+     "send": "{\"id\": 57200, \"type\": \"config/core/update\", \"foo\": 1}",
      "barrier": 57201,
      "recv": [
-      "{\"id\":57200,\"type\":\"result\",\"success\":true,\"result\":{\"configured_adapters\":[\"5\"]}}"
+      "{\"id\":57200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"not a valid option at 'foo'. Got 1\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 57300, \"type\": \"network/configure\", \"config\": {\"foo\": 1}}",
+     "send": "{\"id\": 57300, \"type\": \"config/core/update\", \"time_zone\": \"Mars/Base\"}",
      "barrier": 57301,
      "recv": [
-      "{\"id\":57300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"not a valid option at 'config.foo'. Got 1\"}}"
+      "{\"id\":57300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_info\",\"message\":\"Received invalid time zone Mars/Base\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 57400, \"type\": \"network/configure\", \"config\": []}",
+     "send": "{\"id\": 57400, \"type\": \"config/core/update\", \"location_name\": \"Moved\", \"latitude\": \"40.5\", \"elevation\": \"10\", \"external_url\": \" https://ext.example.com/ \", \"internal_url\": null, \"unit_system\": \"Imperial\", \"update_units\": true, \"country\": \"ES\", \"currency\": \"USD\", \"language\": \"es\", \"radius\": 200, \"time_zone\": \"Europe/Madrid\"}",
      "barrier": 57401,
      "recv": [
-      "{\"id\":57400,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected a mapping at 'config'. Got []\"}}"
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Moved\",\"latitude\":40.5,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"unit_system\":\"us_customary\",\"country\":\"ES\",\"currency\":\"USD\",\"language\":\"es\",\"radius\":200,\"time_zone\":\"Europe/Madrid\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid180}\",\"parent_id\":null,\"user_id\":null}},\"id\":56100}",
+      "{\"id\":57400,\"type\":\"result\",\"success\":true,\"result\":null}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 57500, \"type\": \"network/configure\"}",
+     "send": "{\"id\": 57500, \"type\": \"get_config\"}",
      "barrier": 57501,
      "recv": [
-      "{\"id\":57500,\"type\":\"result\",\"success\":true,\"result\":{\"configured_adapters\":[]}}"
+      "{\"id\":57500,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"ES\",\"currency\":\"USD\",\"debug\":false,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"language\":\"es\",\"latitude\":40.5,\"location_name\":\"Moved\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":200,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Madrid\",\"unit_system\":{\"length\":\"mi\",\"accumulated_precipitation\":\"in\",\"area\":\"ft²\",\"mass\":\"lb\",\"pressure\":\"psi\",\"temperature\":\"°F\",\"volume\":\"gal\",\"wind_speed\":\"mph\"},\"version\":\"2026.12.0.dev0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 57600, \"type\": \"config/core/update\", \"location_name\": \"Hago Golden\", \"latitude\": 52.3731, \"elevation\": 2, \"external_url\": null, \"unit_system\": \"metric\", \"country\": \"NL\", \"currency\": \"EUR\", \"language\": \"en\", \"radius\": 150, \"time_zone\": \"Europe/Amsterdam\"}",
+     "barrier": 57601,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Hago Golden\",\"latitude\":52.3731,\"elevation\":2,\"external_url\":null,\"unit_system\":\"metric\",\"country\":\"NL\",\"currency\":\"EUR\",\"language\":\"en\",\"radius\":150,\"time_zone\":\"Europe/Amsterdam\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid181}\",\"parent_id\":null,\"user_id\":null}},\"id\":56100}",
+      "{\"id\":57600,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 57700, \"type\": \"network/configure\", \"config\": {\"configured_adapters\": 5}}",
+     "barrier": 57701,
+     "recv": [
+      "{\"id\":57700,\"type\":\"result\",\"success\":true,\"result\":{\"configured_adapters\":[\"5\"]}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 57800, \"type\": \"network/configure\", \"config\": {\"foo\": 1}}",
+     "barrier": 57801,
+     "recv": [
+      "{\"id\":57800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"not a valid option at 'config.foo'. Got 1\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 57900, \"type\": \"network/configure\", \"config\": []}",
+     "barrier": 57901,
+     "recv": [
+      "{\"id\":57900,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected a mapping at 'config'. Got []\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 58000, \"type\": \"network/configure\"}",
+     "barrier": 58001,
+     "recv": [
+      "{\"id\":58000,\"type\":\"result\",\"success\":true,\"result\":{\"configured_adapters\":[]}}"
      ],
      "closed": false
     }
@@ -5233,19 +5287,19 @@
    "name": "revoke",
    "steps": [
     {
-     "send": "{\"id\": 57600, \"type\": \"auth/refresh_tokens\"}",
+     "send": "{\"id\": 58100, \"type\": \"auth/refresh_tokens\"}",
      "capture": {
       "current_token_id": "cur"
      },
-     "barrier": 57601,
+     "barrier": 58101,
      "recv": [
-      "{\"id\":57600,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+      "{\"id\":58100,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\":57700,\"type\":\"auth/delete_refresh_token\",\"refresh_token_id\":\"{cur}\"}",
-     "barrier": 57701,
+     "send": "{\"id\":58200,\"type\":\"auth/delete_refresh_token\",\"refresh_token_id\":\"{cur}\"}",
+     "barrier": 58201,
      "recv": [],
      "closed": true
     }
@@ -5261,10 +5315,10 @@
    "name": "revoke_all",
    "steps": [
     {
-     "send": "{\"id\": 57800, \"type\": \"auth/delete_all_refresh_tokens\"}",
-     "barrier": 57801,
+     "send": "{\"id\": 58300, \"type\": \"auth/delete_all_refresh_tokens\"}",
+     "barrier": 58301,
      "recv": [
-      "{\"id\":57800,\"type\":\"result\",\"success\":true,\"result\":{}}"
+      "{\"id\":58300,\"type\":\"result\",\"success\":true,\"result\":{}}"
      ],
      "closed": true
     }

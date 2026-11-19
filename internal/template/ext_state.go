@@ -5,6 +5,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/units"
 )
 
 // NewHassEnv returns an environment like NewHAEnv plus the functions that
@@ -43,6 +44,7 @@ func entityIDArg(v any) (string, error) {
 // shortcut: state_translated and state_attr_translated are missing; they
 // need the translations of entity states.
 func registerState(e *Env, h *Hass) {
+	e.hass = h
 	e.Globals["states"] = allStatesGlobal{h}
 	e.notLimited["states"] = true
 	e.Filters["states"] = func(r *Renderer, v any, args []any, kwargs []pyval.Kwarg) (any, error) {
@@ -426,4 +428,41 @@ func Vincenty(lat1, lon1, lat2, lon2 float64) (km float64, ok bool) {
 	deltaSigma := b * sinSigma * (cos2SigmaM + b/4*(cosSigma*(-1+2*cos2SigmaM*cos2SigmaM)-b/6*cos2SigmaM*(-3+4*sinSigma*sinSigma)*(-3+4*cos2SigmaM*cos2SigmaM)))
 	s := axisB * a * (sigma - deltaSigma) / 1000
 	return pyval.Round(s, 6), true
+}
+
+// Config is what a production environment reads from the core config.
+type Config interface {
+	Location() (lat, lon float64)
+	Units() *units.System
+	TimeZone() string
+}
+
+// Entities is what a production environment reads from the entity layer;
+// nil when there is none.
+type Entities interface {
+	// EntityOptions returns the registry options of an entity, nil when
+	// it is not registered.
+	EntityOptions(entityID string) *pyval.Dict
+	// EntityDomain returns the integration that added an entity, "" when
+	// unknown.
+	EntityDomain(entityID string) string
+}
+
+// NewProductionEnv returns the environment templates render in: the hass
+// clock, time zone, states, location and registries.
+func NewProductionEnv(hass *core.Hass, cfg Config, ents Entities) *Env {
+	h := &Hass{States: hass.States, Location: cfg.Location, Units: cfg.Units}
+	if ents != nil {
+		h.EntityOptions, h.EntityDomain = ents.EntityOptions, ents.EntityDomain
+	}
+	e := NewHassEnv(h)
+	e.Logger = hass.Log
+	e.Now = hass.Now
+	e.Zone = func() *pyval.TZInfo {
+		if z, err := pyval.ZoneInfo(cfg.TimeZone()); err == nil {
+			return z
+		}
+		return pyval.UTC
+	}
+	return e
 }

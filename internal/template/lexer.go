@@ -289,7 +289,8 @@ func (l *lexer) lexTag(end string, endKind tokenKind) (strip bool, err error) {
 			l.advance(1)
 		}
 		if l.pos >= len(l.src) {
-			return false, l.errorf(l.line, "unexpected end of template")
+			// Like Jinja, the parser reports what it expected instead.
+			return false, nil
 		}
 		rest := l.src[l.pos:]
 		if len(balance) == 0 {

@@ -1,0 +1,432 @@
+"""Record template integration goldens: python tools/golden/template_cases.py <out.json>.
+
+Every case writes a configuration.yaml, sets the input states, sets up the
+template integration on a stopped instance and starts it, then runs the
+steps. After the start and after each step it records the states the
+template entities own (every state but the inputs) and the log lines.
+
+Steps:
+    {"set": [entity_id, state, attributes?]}  hass.states.async_set
+    {"remove": entity_id}                      hass.states.async_remove
+    {"call": [domain, service, data]}          blocking service call
+    {"advance": seconds}                       move the (frozen) clock forward
+    {"reload": yaml}                           rewrite the file, template.reload
+
+Output: a list of {"name", "yaml", "inputs", "steps": [{"step", "error"?,
+"logs": [...], "states": {entity_id: {"state", "attributes"}}}]}.
+"""
+
+import asyncio
+from datetime import UTC, datetime, timedelta
+import json
+import logging
+import os
+import re
+import sys
+import tempfile
+
+sys.path.insert(0, ".")
+
+# Makes dt_util.utcnow and the loop clock follow freezegun; it must come
+# before any Home Assistant import.
+import pytest_homeassistant.patch_time  # noqa: E402, F401
+
+from freezegun import freeze_time  # noqa: E402
+from pytest_homeassistant.common import (  # noqa: E402
+    async_fire_time_changed,
+    async_test_home_assistant,
+)
+
+from homeassistant import config as conf_util  # noqa: E402
+from homeassistant.core import CoreState  # noqa: E402
+from homeassistant.helpers import frame  # noqa: E402
+from homeassistant.setup import async_setup_component  # noqa: E402
+
+INPUTS = [
+    ["sensor.c", "20"],
+    ["input_boolean.b", "off"],
+    ["input_text.t", "hello"],
+    ["sensor.src", "7"],
+]
+
+CASES = [
+    {
+        "name": "sensor basic",
+        "yaml": """
+template:
+  - sensor:
+      - name: Temp F
+        unique_id: temp_f
+        state: "{{ states('sensor.c') | float * 9 / 5 + 32 }}"
+        unit_of_measurement: "°F"
+        device_class: temperature
+        state_class: measurement
+      - name: Plain
+        state: "{{ states('sensor.c') }} degrees"
+""",
+        "steps": [
+            {"set": ["sensor.c", "25.5"]},
+            {"set": ["sensor.c", "abc"]},
+            {"set": ["sensor.c", "10"]},
+        ],
+    },
+    {
+        "name": "sensor validation",
+        "yaml": """
+template:
+  - sensor:
+      - name: Numeric
+        state: "{{ states('input_text.t') }}"
+        state_class: measurement
+      - name: Stamp
+        state: "{{ states('input_text.t') }}"
+        device_class: timestamp
+      - name: Day
+        state: "{{ states('input_text.t') }}"
+        device_class: date
+      - name: Total
+        state: "{{ 5 }}"
+        state_class: total
+        last_reset: "{{ states('input_text.t') }}"
+""",
+        "steps": [
+            {"set": ["input_text.t", "2024-01-02T03:04:05+00:00"]},
+            {"set": ["input_text.t", "2024-01-02 03:04"]},
+            {"set": ["input_text.t", "2024-01-02"]},
+            {"set": ["input_text.t", "abc"]},
+        ],
+    },
+    {
+        "name": "binary sensor",
+        "yaml": """
+template:
+  - binary_sensor:
+      - name: Motion
+        state: "{{ is_state('input_boolean.b', 'on') }}"
+        device_class: motion
+        icon: "{{ 'mdi:run' if is_state('input_boolean.b', 'on') else 'mdi:walk' }}"
+        picture: "/local/{{ states('input_boolean.b') }}.png"
+        attributes:
+          source: "{{ states('input_boolean.b') }}"
+          fixed: hello
+          me: "{{ this.entity_id }}"
+      - name: Words
+        state: "{{ states('input_text.t') }}"
+""",
+        "steps": [
+            {"set": ["input_boolean.b", "on"]},
+            {"set": ["input_text.t", "yes"]},
+            {"set": ["input_text.t", "0"]},
+            {"set": ["input_boolean.b", "off"]},
+        ],
+    },
+    {
+        "name": "availability",
+        "yaml": """
+template:
+  - sensor:
+      - name: Avail
+        state: "{{ states('sensor.src') | int * 2 }}"
+        availability: "{{ has_value('sensor.src') }}"
+        icon: mdi:numeric
+      - name: Broken avail
+        state: "1"
+        availability: "{{ states.sensor.nope.state }}"
+""",
+        "steps": [
+            {"set": ["sensor.src", "unavailable"]},
+            {"set": ["sensor.src", "4"]},
+            {"remove": "sensor.src"},
+            {"set": ["sensor.src", "9"]},
+        ],
+    },
+    {
+        "name": "binary sensor delays",
+        "yaml": """
+template:
+  - binary_sensor:
+      - name: Delayed
+        state: "{{ is_state('input_boolean.b', 'on') }}"
+        delay_on: 5
+        delay_off: "00:00:03"
+      - name: Templated delay
+        state: "{{ is_state('input_boolean.b', 'on') }}"
+        delay_on: "{{ states('sensor.src') | int }}"
+""",
+        "steps": [
+            {"set": ["input_boolean.b", "on"]},
+            {"advance": 2},
+            {"advance": 6},
+            {"set": ["input_boolean.b", "off"]},
+            {"advance": 1},
+            {"set": ["input_boolean.b", "on"]},
+            {"advance": 10},
+            {"set": ["input_boolean.b", "off"]},
+            {"advance": 4},
+        ],
+    },
+    {
+        "name": "switch",
+        "yaml": """
+template:
+  - switch:
+      - name: Optimistic
+      - name: Follows
+        state: "{{ is_state('input_boolean.b', 'on') }}"
+      - name: Forced
+        state: "{{ is_state('input_boolean.b', 'on') }}"
+        optimistic: true
+      - name: Words
+        state: "{{ states('input_text.t') }}"
+""",
+        "steps": [
+            {"call": ["switch", "turn_on", {"entity_id": "all"}]},
+            {"set": ["input_boolean.b", "on"]},
+            {"call": ["switch", "toggle", {"entity_id": ["switch.optimistic", "switch.follows", "switch.forced"]}]},
+            {"set": ["input_text.t", "on"]},
+            {"set": ["input_text.t", "maybe"]},
+        ],
+    },
+    {
+        "name": "names and ids",
+        "yaml": """
+template:
+  - unique_id: sec
+    sensor:
+      - unique_id: a
+        name: "{{ 'Dyn' ~ 'amic' }}"
+        state: 1
+      - state: 2
+      - state: 3
+      - default_entity_id: sensor.custom_id
+        name: Custom
+        state: 4
+  - binary_sensor:
+      name: Single
+      state: "on"
+template more:
+  - switch:
+      - name: Extra
+        unique_id: extra
+""",
+        "steps": [],
+    },
+    {
+        "name": "attributes and errors",
+        "yaml": """
+template:
+  - sensor:
+      - name: Attr template
+        state: ok
+        attributes: "{{ {'a': 1, 'c': states('sensor.c')} }}"
+      - name: Attr bad
+        state: ok
+        attributes: "{{ [1, 2] }}"
+      - name: Attr error
+        state: ok
+        attributes:
+          x: "{{ states.sensor.missing.state }}"
+      - name: State error
+        state: "{{ states.sensor.missing.state }}"
+      - name: Icon bad
+        state: ok
+        icon: "{{ 'bad icon' }}"
+""",
+        "steps": [
+            {"set": ["sensor.c", "21"]},
+            {"set": ["sensor.missing", "here"]},
+        ],
+    },
+    {
+        "name": "variables",
+        "yaml": """
+template:
+  - variables:
+      factor: 2
+      label: "{{ 'L' ~ factor }}"
+    sensor:
+      - name: Scaled
+        variables:
+          offset: "{{ 10 }}"
+        state: "{{ states('sensor.c') | float * factor + offset }}"
+        attributes:
+          label: "{{ label }}"
+""",
+        "steps": [
+            {"set": ["sensor.c", "1"]},
+        ],
+    },
+    {
+        "name": "self reference",
+        "yaml": """
+template:
+  - sensor:
+      - name: Counter
+        state: "{{ (this.state | int(0)) + 1 }}"
+        attributes:
+          seen: "{{ this.state }}"
+""",
+        "steps": [
+            {"set": ["sensor.c", "1"]},
+        ],
+    },
+    {
+        "name": "config errors",
+        "yaml": """
+template:
+  - sensor:
+      - name: No state
+  - sensor:
+      - name: Bad class
+        state: 1
+        device_class: nope
+  - binary_sensor:
+      - name: Auto off
+        state: "on"
+        auto_off: 5
+  - sensor:
+      - name: Extra key
+        state: 1
+        colour: red
+  - sensor:
+      - name: Bad syntax
+        state: "{{ x"
+  - sensor:
+      - name: Wrong domain
+        state: 1
+        default_entity_id: switch.x
+  - switch:
+      - name: Blocked
+        attributes:
+          device_class: outlet
+  - sensor:
+      - name: Reset
+        state: 1
+        last_reset: "{{ now() }}"
+  - sensor:
+      - name: Fine
+        state: 1
+  - trigger_variables:
+      a: 1
+    sensor:
+      - state: 1
+""",
+        "steps": [],
+    },
+    {
+        "name": "reload",
+        "yaml": """
+template:
+  - sensor:
+      - name: Kept
+        unique_id: kept
+        state: "{{ states('sensor.c') }}"
+      - name: Dropped
+        state: 1
+""",
+        "steps": [
+            {"reload": """
+template:
+  - sensor:
+      - name: Kept
+        unique_id: kept
+        state: "{{ states('sensor.c') | int + 100 }}"
+      - name: Added
+        state: 2
+"""},
+            {"set": ["sensor.c", "5"]},
+            {"reload": "template:\n  - sensor:\n      - name: Broken\n"},
+        ],
+    },
+]
+
+
+class Capture(logging.Handler):
+    """Collect log messages."""
+
+    def __init__(self) -> None:
+        super().__init__(logging.WARNING)
+        self.lines: list[str] = []
+
+    def emit(self, record: logging.LogRecord) -> None:
+        msg = record.getMessage()
+        # The event repr has random context ids.
+        msg = re.sub(r"processing event: <Event .*>, skipping", "processing event: <event>, skipping", msg)
+        self.lines.append(msg)
+
+
+def snapshot(hass) -> dict:
+    """The states the template entities own."""
+    inputs = {i[0] for i in INPUTS} | {"sensor.missing"}
+    out = {}
+    for s in sorted(hass.states.async_all(), key=lambda s: s.entity_id):
+        if s.entity_id in inputs:
+            continue
+        attrs = {}
+        for k, v in s.attributes.items():
+            attrs[k] = v.isoformat() if hasattr(v, "isoformat") else v
+        out[s.entity_id] = {"state": s.state, "attributes": attrs}
+    return out
+
+
+START = datetime(2026, 6, 15, 12, 0, 0, tzinfo=UTC)
+
+
+async def run_case(case: dict, cap: Capture) -> dict:
+    with tempfile.TemporaryDirectory() as cfg, freeze_time(START) as frozen:
+        path = os.path.join(cfg, "configuration.yaml")
+        with open(path, "w") as f:
+            f.write(case["yaml"].lstrip())
+        async with async_test_home_assistant(
+            config_dir=cfg, initial_state=CoreState.not_running
+        ) as hass:
+            frame.async_setup(hass)
+            for entity_id, state in INPUTS:
+                hass.states.async_set(entity_id, state)
+            cap.lines.clear()
+            conf = await conf_util.async_hass_config_yaml(hass)
+            await async_setup_component(hass, "template", conf)
+            await hass.async_block_till_done()
+            await hass.async_start()
+            await hass.async_block_till_done()
+            steps = [{"step": None, "logs": list(cap.lines), "states": snapshot(hass)}]
+            for step in case["steps"]:
+                cap.lines.clear()
+                rec: dict = {"step": step}
+                try:
+                    if "set" in step:
+                        entity_id, state, *attrs = step["set"]
+                        hass.states.async_set(entity_id, state, attrs[0] if attrs else None)
+                    elif "remove" in step:
+                        hass.states.async_remove(step["remove"])
+                    elif "call" in step:
+                        domain, service, data = step["call"]
+                        await hass.services.async_call(domain, service, data, blocking=True)
+                    elif "advance" in step:
+                        frozen.tick(timedelta(seconds=step["advance"]))
+                        async_fire_time_changed(hass)
+                    elif "reload" in step:
+                        with open(path, "w") as f:
+                            f.write(step["reload"].lstrip())
+                        await hass.services.async_call("template", "reload", {}, blocking=True)
+                except Exception as err:  # noqa: BLE001
+                    rec["error"] = f"{type(err).__name__}: {err}"
+                await hass.async_block_till_done()
+                rec["logs"] = list(cap.lines)
+                rec["states"] = snapshot(hass)
+                steps.append(rec)
+            await hass.async_stop(force=True)
+    return {"name": case["name"], "yaml": case["yaml"].lstrip(), "inputs": INPUTS, "steps": steps}
+
+
+async def main() -> None:
+    cap = Capture()
+    logging.getLogger().addHandler(cap)
+    out = [await run_case(c, cap) for c in CASES]
+    with open(sys.argv[1], "w") as f:
+        json.dump(out, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

@@ -1,12 +1,14 @@
 package template
 
 import (
+	"context"
 	"errors"
 	"log/slog"
 	"strings"
 	"time"
 
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/schema"
 )
 
 // MaxTemplateOutput is MAX_TEMPLATE_OUTPUT in homeassistant.helpers.template.
@@ -82,6 +84,16 @@ func (e *Env) RenderHA(src string, vars map[string]any, o RenderOptions) (result
 		}
 		r.limited = o.Limited
 		r.Log = o.Log
+		if r.Log == nil && e.Logger != nil {
+			// _log_with_logger
+			r.Log = func(level slog.Level, msg string) {
+				name := "warning"
+				if level >= slog.LevelError {
+					name = "error"
+				}
+				e.Logger.Log(context.Background(), level, "Template variable "+name+": "+msg+" when rendering '"+src+"'")
+			}
+		}
 		if o.Timeout > 0 {
 			r.deadline = time.Now().Add(o.Timeout)
 		}
@@ -200,4 +212,14 @@ func (e *Env) WillTimeout(src string, vars map[string]any, o RenderOptions, time
 	_, _, err := e.RenderHA(src, vars, o)
 	te, ok := errors.AsType[*Error](err)
 	return ok && te.Class == "TimeoutError"
+}
+
+// ResultAsBoolean is result_as_boolean: cv.boolean of a render result,
+// false when it is None or not a boolean.
+func ResultAsBoolean(v any) bool {
+	if v == nil {
+		return false
+	}
+	b, err := schema.Boolean(v)
+	return err == nil && b == true
 }

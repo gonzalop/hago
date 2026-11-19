@@ -168,12 +168,18 @@ type templateState struct {
 	h       *Hass
 	st      *core.State
 	collect bool
+	fromID  bool // TemplateStateFromEntityId
 }
 
 func (*templateState) PyType() string   { return "TemplateState" }
 func (*templateState) PyModule() string { return statesModule }
 
-func (t *templateState) PyRepr() string { return "<template TemplateState(" + t.stateRepr() + ")>" }
+func (t *templateState) PyRepr() string {
+	if t.fromID {
+		return "<template TemplateStateFromEntityId(" + t.st.EntityID + ")>"
+	}
+	return "<template TemplateState(" + t.stateRepr() + ")>"
+}
 
 func (t *templateState) PyStr() string { return t.PyRepr() }
 
@@ -376,6 +382,34 @@ func (r *Renderer) state(h *Hass, entityID string) *templateState {
 		return nil
 	}
 	return &templateState{r: r, h: h, st: st, collect: true}
+}
+
+// StateFromEntityID is TemplateStateFromEntityId, for a variable such as
+// a template entity's this: the state of entityID when a render starts,
+// an unknown state when there is none. It needs an environment with the
+// state functions.
+func (e *Env) StateFromEntityID(entityID string) any {
+	return stateFromEntityID{h: e.hass, id: entityID}
+}
+
+type stateFromEntityID struct {
+	h  *Hass
+	id string
+}
+
+func (s stateFromEntityID) bind(r *Renderer) any {
+	st := s.h.States.Get(s.id)
+	if st == nil {
+		now := time.Now()
+		if r.env.Now != nil {
+			now = r.env.Now()
+		}
+		var err error
+		if st, err = core.NewState(s.id, "unknown", nil, time.Time{}, time.Time{}, time.Time{}, nil, now); err != nil {
+			return nil
+		}
+	}
+	return &templateState{r: r, h: s.h, st: st, collect: true, fromID: true}
 }
 
 // stateIfValid is _get_state_if_valid; a missing state is None.

@@ -44,6 +44,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/systemhealth"
 	"github.com/gonzalop/hago/internal/components/systemlog"
 	"github.com/gonzalop/hago/internal/components/tag"
+	templatecomp "github.com/gonzalop/hago/internal/components/template"
 	"github.com/gonzalop/hago/internal/components/timer"
 	"github.com/gonzalop/hago/internal/components/webhook"
 	"github.com/gonzalop/hago/internal/components/zone"
@@ -56,6 +57,7 @@ import (
 	"github.com/gonzalop/hago/internal/httpapi/httpws"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
+	"github.com/gonzalop/hago/internal/template"
 	"github.com/gonzalop/hago/internal/wsapi"
 )
 
@@ -173,7 +175,8 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		in.WS, err = wsapi.Setup(h, wsapi.Options{Auth: am, HTTP: srv, Config: cfg, Entities: m, Log: o.Log,
+		templates := template.NewProductionEnv(h, cfg, m)
+		in.WS, err = wsapi.Setup(h, wsapi.Options{Auth: am, HTTP: srv, Config: cfg, Entities: m, Log: o.Log, Templates: templates,
 			Progress: func() *pyval.Dict { return runningProgress(cfg, started, in.running) }})
 		if err != nil {
 			in.Stop(context.Background())
@@ -231,6 +234,16 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
+		var extra []string
+		if templatecomp.HasConfig(yamlCfg) {
+			ti, err := templatecomp.Setup(context.Background(), templatecomp.Options{Entities: m, Auth: am, Templates: templates,
+				Config: yamlCfg, Load: loadYAML})
+			if err != nil {
+				in.Stop(context.Background())
+				return nil, err
+			}
+			extra = append(append(extra, templatecomp.Domain), ti.Components...)
+		}
 		if err := tag.Setup(m, in.WS); err != nil {
 			in.Stop(context.Background())
 			return nil, err
@@ -281,6 +294,9 @@ func Start(o Options) (*Instance, error) {
 		for _, c := range []string{"homeassistant", "http", "auth", "websocket_api", "api", "webhook", "persistent_notification", "system_log",
 			"system_health", "network", "map_tiles", "logger", "blueprint", "zone", "person", "input_boolean", "input_button", "input_number", "input_text", "input_select", "input_datetime", "counter", "tag", "timer", "schedule", "group", "analytics", "onboarding", "repairs", "brands", "labs", "config", "lovelace",
 			"frontend"} {
+			cfg.Components().Add(c)
+		}
+		for _, c := range extra {
 			cfg.Components().Add(c)
 		}
 		if err := in.Frontend.Setup(frontend.Options{HTTP: srv, WS: in.WS, Auth: am, Config: cfg, Log: o.Log,

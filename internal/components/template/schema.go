@@ -1,0 +1,428 @@
+package templatecomp
+
+import (
+	"fmt"
+	"slices"
+	"strings"
+
+	"github.com/gonzalop/hago/internal/components/binarysensor"
+	"github.com/gonzalop/hago/internal/components/sensor"
+	"github.com/gonzalop/hago/internal/entity"
+	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/schema"
+	"github.com/gonzalop/hago/internal/template"
+)
+
+// Platforms is PLATFORMS: the entity domains a section can hold, in the
+// order their entities are set up.
+var Platforms = []string{"alarm_control_panel", "binary_sensor", "button", "climate", "cover", "device_tracker", "event",
+	"fan", "image", "light", "lock", "media_player", "number", "select", "sensor", "switch", "update", "vacuum",
+	"water_heater", "weather"}
+
+// supported are the platforms hago implements.
+var supported = map[string]bool{"binary_sensor": true, "sensor": true, "switch": true}
+
+// defaultNames is DEFAULT_NAMES.
+var defaultNames = func() map[string]string {
+	m := map[string]string{}
+	for _, p := range Platforms {
+		words := strings.Split(p, "_")
+		for i, w := range words {
+			words[i] = strings.ToUpper(w[:1]) + w[1:]
+		}
+		m[p] = "Template " + strings.Join(words, " ")
+	}
+	return m
+}()
+
+// Template is a template config value (helpers.template.Template). It
+// counts its renders for HA's log messages; the count is guarded by the
+// entity's template lock.
+type Template struct {
+	Src     string
+	renders int
+}
+
+// static is Template.is_static.
+func (t *Template) static() bool { return !template.IsTemplateString(t.Src) }
+
+// String is Template.__repr__.
+func (t *Template) String() string {
+	return fmt.Sprintf("Template<template=(%s) renders=%d>", t.Src, t.renders)
+}
+
+// rendered counts an async_render_to_info, which renders twice unless
+// static.
+func (t *Template) renderedToInfo() {
+	t.renders++
+	if !t.static() {
+		t.renders++
+	}
+}
+
+// templateV is cv.template.
+func templateV(env *template.Env) schema.Validator {
+	return func(v any) (any, error) {
+		switch v.(type) {
+		case nil:
+			return nil, schema.Errorf("template value is None")
+		case *pyval.List, *pyval.Dict, *Template:
+			return nil, schema.Errorf("template value should be a string")
+		}
+		t := &Template{Src: pyval.Str(v)}
+		if !t.static() {
+			if _, err := env.Compile(t.Src); err != nil {
+				return nil, schema.Errorf("invalid template (" + template.AsError(err).Error() + ")")
+			}
+		}
+		return t, nil
+	}
+}
+
+// templateComplex is cv.template_complex.
+func templateComplex(env *template.Env) schema.Validator {
+	tv := templateV(env)
+	var walk schema.Validator
+	walk = func(v any) (any, error) {
+		switch x := v.(type) {
+		case *pyval.List:
+			out := pyval.NewList()
+			for i, item := range x.Items {
+				nv, err := walk(item)
+				if err != nil {
+					return nil, schema.Prepend(err, int64(i))
+				}
+				out.Items = append(out.Items, nv)
+			}
+			return out, nil
+		case *pyval.Dict:
+			out := pyval.NewDict()
+			for i := range x.Len() {
+				k, item := x.At(i)
+				nk, err := walk(k)
+				if err != nil {
+					return nil, err
+				}
+				nv, err := walk(item)
+				if err != nil {
+					return nil, schema.Prepend(err, k)
+				}
+				if err := out.Set(nk, nv); err != nil {
+					return nil, schema.Errorf(err.Error())
+				}
+			}
+			return out, nil
+		case string:
+			return tv(x)
+		}
+		return v, nil
+	}
+	return walk
+}
+
+// scriptVariables is a validated SCRIPT_VARIABLES_SCHEMA value
+// (ScriptVariables).
+type scriptVariables struct{ vars *pyval.Dict }
+
+// scriptVariablesV is cv.SCRIPT_VARIABLES_SCHEMA.
+func scriptVariablesV(env *template.Env) schema.Validator {
+	return schema.All(schema.StrKeyed(templateComplex(env)), func(v any) (any, error) {
+		return &scriptVariables{v.(*pyval.Dict)}, nil
+	})
+}
+
+// whitespace is cv.whitespace.
+func whitespace(v any) (any, error) {
+	if s, ok := v.(string); ok && strings.TrimSpace(s) == "" && strings.TrimFunc(s, isPySpace) == "" {
+		return s, nil
+	}
+	return nil, schema.Errorf("contains non-whitespace: " + pyval.Str(v))
+}
+
+func isPySpace(r rune) bool { return strings.ContainsRune(" \t\n\r\v\f\x1c\x1d\x1e\x1f\x85 ", r) }
+
+// positiveTimePeriod is cv.positive_time_period.
+var positiveTimePeriod = schema.All(schema.TimePeriod, func(v any) (any, error) {
+	if v.(pyval.TimeDelta).Duration() < 0 {
+		return nil, schema.Errorf("Time period should be positive")
+	}
+	return v, nil
+})
+
+// entityDomain is cv.entity_domain for one domain.
+func entityDomain(domain string) schema.Validator {
+	return func(v any) (any, error) {
+		id := v.(string)
+		if d, _, _ := strings.Cut(id, "."); d != domain {
+			return nil, schema.Errorf(fmt.Sprintf("Entity ID '%s' does not belong to domain '%s'", id, domain))
+		}
+		return id, nil
+	}
+}
+
+// stringKeyed is {cv.string: value}.
+func stringKeyed(value schema.Validator) schema.Validator {
+	return func(v any) (any, error) {
+		d, ok := v.(*pyval.Dict)
+		if !ok {
+			return nil, schema.Errorf("expected a dictionary")
+		}
+		out := pyval.NewDict()
+		var errs []*schema.Invalid
+		for i := range d.Len() {
+			k, x := d.At(i)
+			sk, err := schema.String(k)
+			if err != nil {
+				errs = append(errs, schema.Prepend(err, k).Leaves()...)
+				continue
+			}
+			nx, err := value(x)
+			if err != nil {
+				errs = append(errs, schema.Prepend(err, k).Leaves()...)
+				continue
+			}
+			_ = out.Set(sk, nx)
+		}
+		if errs != nil {
+			return nil, schema.Multiple(errs)
+		}
+		return out, nil
+	}
+}
+
+// validateAttributes is validate_attributes; blocked are the
+// BlockedTemplateAttributes.
+func validateAttributes(breadcrumb string, blocked []string) schema.Validator {
+	return func(v any) (any, error) {
+		d := v.(*pyval.Dict)
+		out := pyval.NewDict()
+		for i := range d.Len() {
+			k, x := d.At(i)
+			sk, err := schema.String(k)
+			if err != nil {
+				return nil, err
+			}
+			_ = out.Set(sk, x)
+		}
+		var found []string
+		for i := range out.Len() {
+			k, _ := out.At(i)
+			if slices.Contains(blocked, k.(string)) {
+				found = append(found, k.(string))
+			}
+		}
+		if len(found) > 0 {
+			return nil, schema.Errorf("Unsupported attribute(s) found for " + breadcrumb + ": " + strings.Join(found, ", "))
+		}
+		return out, nil
+	}
+}
+
+// anyValue accepts any value: options hago validates no further.
+// shortcut: actions (SCRIPT_SCHEMA), conditions and triggers are not
+// validated until the script engine (stage 5).
+func anyValue(v any) (any, error) { return v, nil }
+
+// schemas are the template integration's validators, bound to the
+// environment cv.template compiles with.
+type schemas struct {
+	section schema.Validator
+}
+
+func newSchemas(env *template.Env) *schemas {
+	f, opt, req := schema.F, schema.Optional, schema.Required
+	tpl := templateV(env)
+	common := func(domain string, blocked []string) []schema.Field {
+		def := defaultNames[domain]
+		return []schema.Field{
+			f(opt("availability"), tpl),
+			f(opt("default_entity_id"), schema.All(entity.ID, entityDomain(domain))),
+			f(opt("icon"), tpl),
+			f(schema.Default("name", def), tpl),
+			f(opt("picture"), tpl),
+			f(opt("unique_id"), schema.String),
+			f(opt("variables"), scriptVariablesV(env)),
+			f(opt("conditions"), anyValue),
+			f(opt("attributes"), schema.Any(schema.All(stringKeyed(tpl), validateAttributes(def, blocked)), tpl)),
+		}
+	}
+	fields := func(groups ...[]schema.Field) []schema.Field { return slices.Concat(groups...) }
+	sensorSchema := schema.All(schema.NewDict(schema.PreventExtra, fields(
+		[]schema.Field{
+			f(opt("last_reset"), tpl),
+			f(req("state"), tpl),
+			f(opt("device_class"), sensor.DeviceClassesSchema),
+			f(opt("state_class"), sensor.StateClassesSchema),
+			f(opt("unit_of_measurement"), schema.String),
+		}, common("sensor", nil))...).Validate, validateLastReset)
+	delay := schema.Any(positiveTimePeriod, tpl)
+	binarySchema := schema.NewDict(schema.PreventExtra, fields(
+		[]schema.Field{
+			f(opt("auto_off"), delay),
+			f(opt("delay_off"), delay),
+			f(opt("delay_on"), delay),
+			f(opt("device_class"), binarysensor.DeviceClassesSchema),
+			f(req("state"), tpl),
+			f(opt("unit_of_measurement"), schema.String),
+		}, common("binary_sensor", nil))...).Validate
+	switchSchema := schema.NewDict(schema.PreventExtra, fields(
+		[]schema.Field{
+			f(opt("state"), tpl),
+			f(opt("turn_off"), anyValue),
+			f(opt("turn_on"), anyValue),
+			f(opt("optimistic"), schema.Boolean),
+		}, common("switch", []string{"device_class"}))...).Validate
+	platform := map[string]schema.Validator{"sensor": sensorSchema, "binary_sensor": binarySchema, "switch": switchSchema}
+	sectionFields := []schema.Field{
+		f(opt("actions"), anyValue),
+		f(opt("conditions"), anyValue),
+		f(opt("triggers"), anyValue),
+		f(opt("trigger_variables"), scriptVariablesV(env)),
+		f(opt("unique_id"), schema.String),
+		f(opt("variables"), scriptVariablesV(env)),
+	}
+	for _, p := range Platforms {
+		v := anyValue // shortcut: platforms hago lacks are not validated
+		if s, ok := platform[p]; ok {
+			v = schema.All(schema.EnsureList, schema.ListOf(s))
+		}
+		sectionFields = append(sectionFields, f(opt(p), v))
+	}
+	return &schemas{section: schema.All(backwardCompat, schema.NewDict(schema.PreventExtra, sectionFields...).Validate,
+		noTriggerOrActionFor("button"), autoOffHasTrigger, conditionsHaveTrigger, triggerVariablesHaveTrigger)}
+}
+
+// validateLastReset is validate_last_reset.
+func validateLastReset(v any) (any, error) {
+	d := v.(*pyval.Dict)
+	lr, _ := d.GetStr("last_reset")
+	sc, _ := d.GetStr("state_class")
+	if lr != nil && sc != "total" {
+		return nil, schema.Errorf("last_reset is only valid for template sensors with state_class 'total'")
+	}
+	return v, nil
+}
+
+// backwardCompat is _backward_compat_schema: cv.renamed for trigger,
+// action and condition. Like cv.renamed it changes the dict in place.
+func backwardCompat(v any) (any, error) {
+	d, ok := v.(*pyval.Dict)
+	if !ok {
+		return v, nil
+	}
+	for _, r := range [][2]string{{"trigger", "triggers"}, {"action", "actions"}, {"condition", "conditions"}} {
+		old, ok := d.GetStr(r[0])
+		if !ok {
+			continue
+		}
+		if _, ok := d.GetStr(r[1]); ok {
+			return nil, schema.Errorf(fmt.Sprintf("Cannot specify both '%s' and '%s'. Please use '%s' only.", r[0], r[1], r[1]))
+		}
+		d.Delete(r[0])
+		_ = d.Set(r[1], old)
+	}
+	return v, nil
+}
+
+// identifier is entity_config_identifier.
+func identifier(platform string, conf *pyval.Dict) string {
+	def := defaultNames[platform]
+	if n, _ := conf.GetStr("name"); n != nil {
+		if t, ok := n.(*Template); ok && t.Src != def {
+			return "name: " + t.Src
+		}
+	}
+	if id, _ := conf.GetStr("default_entity_id"); pyval.Truthy(id) {
+		return "default_entity_id: " + pyval.Str(id)
+	}
+	if id, _ := conf.GetStr("unique_id"); pyval.Truthy(id) {
+		return "unique_id: " + pyval.Str(id)
+	}
+	return "name: " + def
+}
+
+// requiresTrigger is _identify_entity_config_requires_trigger.
+func requiresTrigger(platform, option string, conf *pyval.Dict) error {
+	if _, ok := conf.GetStr(option); !ok {
+		return nil
+	}
+	return schema.Errorf(fmt.Sprintf("The %s option for template %s: %s requires a trigger, remove the %s option or rewrite configuration to use a trigger",
+		option, strings.ReplaceAll(platform, "_", " "), identifier(platform, conf), option))
+}
+
+func entityConfigs(d *pyval.Dict, platform string) []*pyval.Dict {
+	v, _ := d.GetStr(platform)
+	l, ok := v.(*pyval.List)
+	if !ok {
+		return nil
+	}
+	out := make([]*pyval.Dict, 0, len(l.Items))
+	for _, x := range l.Items {
+		if c, ok := x.(*pyval.Dict); ok {
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
+// autoOffHasTrigger is validate_binary_sensor_auto_off_has_trigger.
+func autoOffHasTrigger(v any) (any, error) {
+	d := v.(*pyval.Dict)
+	if _, ok := d.GetStr("triggers"); !ok {
+		for _, c := range entityConfigs(d, "binary_sensor") {
+			if err := requiresTrigger("binary_sensor", "auto_off", c); err != nil {
+				return nil, err
+			}
+		}
+	}
+	return v, nil
+}
+
+// conditionsHaveTrigger is
+// validate_entity_config_with_conditions_has_trigger.
+func conditionsHaveTrigger(v any) (any, error) {
+	d := v.(*pyval.Dict)
+	if _, ok := d.GetStr("triggers"); !ok {
+		for _, p := range Platforms {
+			for _, c := range entityConfigs(d, p) {
+				if err := requiresTrigger(p, "conditions", c); err != nil {
+					return nil, err
+				}
+			}
+		}
+	}
+	return v, nil
+}
+
+// triggerVariablesHaveTrigger is validate_trigger_variables_has_trigger.
+func triggerVariablesHaveTrigger(v any) (any, error) {
+	d := v.(*pyval.Dict)
+	_, tv := d.GetStr("trigger_variables")
+	_, tr := d.GetStr("triggers")
+	if tv && !tr {
+		return nil, schema.Errorf("The trigger_variables option requires a trigger, remove the trigger_variables option or rewrite configuration to use a trigger")
+	}
+	return v, nil
+}
+
+// noTriggerOrActionFor is ensure_domains_do_not_have_trigger_or_action.
+func noTriggerOrActionFor(domains ...string) schema.Validator {
+	return func(v any) (any, error) {
+		d := v.(*pyval.Dict)
+		for _, dom := range domains {
+			if _, ok := d.GetStr(dom); !ok {
+				continue
+			}
+			var found []string
+			for _, k := range []string{"triggers", "trigger_variables", "actions"} {
+				if _, ok := d.GetStr(k); ok {
+					found = append(found, k)
+				}
+			}
+			if len(found) > 0 {
+				return nil, schema.Errorf(fmt.Sprintf("Unsupported option(s) found for domain %s, please remove (%s) from your configuration", dom, strings.Join(found, ", ")))
+			}
+		}
+		return v, nil
+	}
+}
