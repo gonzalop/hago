@@ -147,7 +147,7 @@ func registerBuiltinTests(e *Env) {
 	t["integer"] = one(pyval.IsInt)
 	t["float"] = one(func(v any) bool { _, ok := v.(float64); return ok })
 	t["number"] = one(pyval.IsNumber)
-	t["string"] = one(func(v any) bool { _, ok := v.(string); return ok })
+	t["string"] = one(func(v any) bool { _, ok := pyval.AsStr(v); return ok })
 	t["mapping"] = one(func(v any) bool {
 		switch v.(type) {
 		case *pyval.Dict, *Namespace:

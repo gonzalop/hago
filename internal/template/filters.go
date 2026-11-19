@@ -863,7 +863,7 @@ func (r *Renderer) mapAttribute(items []any, attribute, def any) ([]any, error) 
 }
 
 func ignoreCase(v any, caseSensitive bool) any {
-	if s, ok := v.(string); ok && !caseSensitive {
+	if s, ok := pyval.AsStr(v); ok && !caseSensitive {
 		return strings.ToLower(s)
 	}
 	return v

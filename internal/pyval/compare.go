@@ -173,6 +173,14 @@ func orderError(op string, a, b any) error {
 // positive. unordered is true when the values are comparable but have no
 // order (NaN), in which case every ordering operator is false.
 func Compare(op string, a, b any) (cmp int, unordered bool, err error) {
+	if x, ok := a.(RichOrderer); ok {
+		r, err := x.PyOrder(op, b)
+		return orderCmp(op, r), false, err
+	}
+	if y, ok := b.(RichOrderer); ok {
+		r, err := y.PyOrder(swapOp[op], a)
+		return orderCmp(op, r), false, err
+	}
 	switch x := a.(type) {
 	case bool, int64, *big.Int, float64:
 		if IsNumber(b) {
@@ -202,6 +210,16 @@ func Compare(op string, a, b any) (cmp int, unordered bool, err error) {
 		}
 	}
 	return 0, false, orderError(op, a, b)
+}
+
+var swapOp = map[string]string{"<": ">", "<=": ">=", ">": "<", ">=": "<="}
+
+// orderCmp is a cmp result that op turns into r.
+func orderCmp(op string, r bool) int {
+	if (op == "<" || op == "<=") == r {
+		return -1
+	}
+	return 1
 }
 
 func compareSlices(op string, a, b []any) (int, bool, error) {

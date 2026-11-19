@@ -1102,6 +1102,13 @@ extensions_type_cast:test_string_like[hello-True0]#1
 extensions_type_cast:test_string_like[hello-True1]#1
 extensions_type_cast:test_string_like[value2-True]#1
 extensions_type_cast:test_string_like[value4-False]#1
+extensions_version:test_version#1
+extensions_version:test_version#2
+extensions_version:test_version#3
+extensions_version:test_version#4
+extensions_version:test_version#5
+extensions_version:test_version#6
+extensions_version:test_version#7
 init:test_async_render_to_info_in_conditional#1
 init:test_async_render_to_info_in_conditional#2
 init:test_async_render_to_info_in_conditional#3

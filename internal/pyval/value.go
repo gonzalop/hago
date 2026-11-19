@@ -71,6 +71,15 @@ type (
 	Orderer interface {
 		PyCompare(other any) (cmp int, ok bool)
 	}
+	// RichOrderer answers one ordering operator ("<", "<=", ">", ">=")
+	// with the receiver on the left, for types whose operators are not a
+	// total order or can raise. It takes precedence over Orderer.
+	RichOrderer interface {
+		PyOrder(op string, other any) (bool, error)
+	}
+	// StrSubclass is a str subclass: its str value (what str methods
+	// see) for code that accepts any str.
+	StrSubclass interface{ PyStrValue() string }
 	// Hasher returns a comparable Go value identifying the value as a dict key.
 	Hasher interface{ PyHash() (any, error) }
 	// Stringer overrides str().
@@ -121,6 +130,17 @@ func (f *Func) PyType() string { return "function" }
 
 // PyRepr implements Reprer.
 func (f *Func) PyRepr() string { return "<function " + f.Name + ">" }
+
+// AsStr is isinstance(v, str): v's str value.
+func AsStr(v any) (string, bool) {
+	switch v := v.(type) {
+	case string:
+		return v, true
+	case StrSubclass:
+		return v.PyStrValue(), true
+	}
+	return "", false
+}
 
 // TypeName returns the Python type name of v.
 func TypeName(v any) string {
