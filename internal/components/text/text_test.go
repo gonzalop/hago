@@ -125,13 +125,13 @@ func TestSetValueErrors(t *testing.T) {
 
 	wantSVE(t, set(env, "text.a", "日"), "value_too_short",
 		map[string]string{"value": "日", "entity_id": "text.a", "min": "2"},
-		"Value 日 for text.a is too short (minimum length 2).")
+		"Value 日 for text.a is too short (minimum length 2)")
 	wantSVE(t, set(env, "text.a", "abcde"), "value_too_long",
 		map[string]string{"value": "abcde", "entity_id": "text.a", "max": "4"},
-		"Value abcde for text.a is too long (maximum length 4).")
+		"Value abcde for text.a is too long (maximum length 4)")
 	wantSVE(t, set(env, "text.p", "a1"), "value_pattern_mismatch",
 		map[string]string{"value": "a1", "entity_id": "text.p", "pattern": "^[a-z]+$"},
-		"Value a1 for text.p doesn't match pattern ^[a-z]+$.")
+		"Value a1 for text.p doesn't match pattern ^[a-z]+$")
 	if err := set(env, "text.bad", "a"); err == nil || !strings.Contains(err.Error(), "unsupported regular expression") {
 		t.Fatalf("unsupported pattern: %v", err)
 	}

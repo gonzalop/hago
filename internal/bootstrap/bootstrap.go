@@ -273,10 +273,12 @@ func Start(o Options) (*Instance, error) {
 				default: // already requested
 				}
 			}})
-		if _, err := homeassistant.SetupExposedEntities(h, reg.Entities, in.WS); err != nil {
+		exposed, err := homeassistant.SetupExposedEntities(h, reg.Entities, in.WS)
+		if err != nil {
 			in.Stop(context.Background())
 			return nil, err
 		}
+		exposed.TrackConversation()
 		if in.Frontend, err = frontend.New(h); err != nil {
 			in.Stop(context.Background())
 			return nil, err

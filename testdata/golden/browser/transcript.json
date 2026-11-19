@@ -201,6 +201,36 @@
       "text": "{\"id\":1,\"type\":\"result\",\"success\":true,\"result\":null}"
      },
      {
+      "d": "r",
+      "id": 3,
+      "type": "result",
+      "text": "{\"id\":3,\"type\":\"result\",\"success\":true,\"result\":null}"
+     },
+     {
+      "d": "r",
+      "id": 3,
+      "type": "event",
+      "text": "{\"id\":3,\"type\":\"event\",\"event\":{\"a\":{\"zone.home\":{\"s\":\"0\",\"a\":{\"latitude\":0,\"longitude\":0,\"radius\":100,\"passive\":false,\"persons\":[],\"device_trackers\":[],\"editable\":true,\"icon\":\"mdi:home\",\"friendly_name\":\"Home\"},\"c\":\"{ulid1}\",\"lc\":{ts}},\"person.golden_owner\":{\"s\":\"unknown\",\"a\":{\"editable\":true,\"id\":\"golden_owner\",\"device_trackers\":[],\"in_zones\":[],\"user_id\":\"{hex1}\",\"friendly_name\":\"Golden Owner\"},\"c\":\"{ulid2}\",\"lc\":{ts}}}}}"
+     },
+     {
+      "d": "r",
+      "id": 4,
+      "type": "result",
+      "text": "{\"id\":4,\"type\":\"result\",\"success\":true,\"result\":null}"
+     },
+     {
+      "d": "r",
+      "id": 5,
+      "type": "result",
+      "text": "{\"id\":5,\"type\":\"result\",\"success\":true,\"result\":{\"entity_categories\":{\"0\":\"config\",\"1\":\"diagnostic\"},\"entities\":[{\"ei\":\"person.golden_owner\",\"pl\":\"person\",\"lb\":[],\"en\":\"Golden Owner\"}]}}"
+     },
+     {
+      "d": "r",
+      "id": 6,
+      "type": "result",
+      "text": "{\"id\":6,\"type\":\"result\",\"success\":true,\"result\":null}"
+     },
+     {
       "d": "s",
       "id": 29,
       "type": "frontend/subscribe_user_data",
@@ -247,36 +277,6 @@
       "id": 36,
       "type": "frontend/get_translations",
       "text": "{\"type\":\"frontend/get_translations\",\"language\":\"en\",\"category\":\"entity\",\"id\":36}"
-     },
-     {
-      "d": "r",
-      "id": 3,
-      "type": "result",
-      "text": "{\"id\":3,\"type\":\"result\",\"success\":true,\"result\":null}"
-     },
-     {
-      "d": "r",
-      "id": 3,
-      "type": "event",
-      "text": "{\"id\":3,\"type\":\"event\",\"event\":{\"a\":{\"zone.home\":{\"s\":\"0\",\"a\":{\"latitude\":0,\"longitude\":0,\"radius\":100,\"passive\":false,\"persons\":[],\"device_trackers\":[],\"editable\":true,\"icon\":\"mdi:home\",\"friendly_name\":\"Home\"},\"c\":\"{ulid1}\",\"lc\":{ts}},\"person.golden_owner\":{\"s\":\"unknown\",\"a\":{\"editable\":true,\"id\":\"golden_owner\",\"device_trackers\":[],\"in_zones\":[],\"user_id\":\"{hex1}\",\"friendly_name\":\"Golden Owner\"},\"c\":\"{ulid2}\",\"lc\":{ts}}}}}"
-     },
-     {
-      "d": "r",
-      "id": 4,
-      "type": "result",
-      "text": "{\"id\":4,\"type\":\"result\",\"success\":true,\"result\":null}"
-     },
-     {
-      "d": "r",
-      "id": 5,
-      "type": "result",
-      "text": "{\"id\":5,\"type\":\"result\",\"success\":true,\"result\":{\"entity_categories\":{\"0\":\"config\",\"1\":\"diagnostic\"},\"entities\":[{\"ei\":\"person.golden_owner\",\"pl\":\"person\",\"lb\":[],\"en\":\"Golden Owner\"}]}}"
-     },
-     {
-      "d": "r",
-      "id": 6,
-      "type": "result",
-      "text": "{\"id\":6,\"type\":\"result\",\"success\":true,\"result\":null}"
      },
      {
       "d": "r",
@@ -450,7 +450,7 @@
       "d": "r",
       "id": 31,
       "type": "result",
-      "text": "{\"id\":31,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"a943d114433cc612abb12cbfbf1646ca922d3e998c4003f0f9a8edebbce3fed2\"}}"
+      "text": "{\"id\":31,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"3df686d69ff108a7a823aa7e5a4dda7146072ad1a723da4b38fd10df21bb29a3\"}}"
      },
      {
       "d": "r",
@@ -1081,7 +1081,7 @@
       "d": "r",
       "id": 29,
       "type": "result",
-      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"a943d114433cc612abb12cbfbf1646ca922d3e998c4003f0f9a8edebbce3fed2\"}}"
+      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"3df686d69ff108a7a823aa7e5a4dda7146072ad1a723da4b38fd10df21bb29a3\"}}"
      },
      {
       "d": "r",
@@ -1261,13 +1261,13 @@
       "d": "r",
       "id": 44,
       "type": "result",
-      "text": "{\"id\":44,\"type\": \"result\",\"success\":true,\"result\": [{\"area_id\":null,\"categories\":{},\"config_entry_id\":null,\"config_subentry_id\":null,\"created_at\":{ts},\"device_id\":null,\"disabled_by\":null,\"entity_category\":null,\"entity_id\":\"person.golden_owner\",\"hidden_by\":null,\"icon\":null,\"id\":\"{hex2}\",\"labels\":[],\"modified_at\":{ts},\"name\":null,\"next_name_part\":null,\"options\":{},\"original_name\":\"Golden Owner\",\"platform\":\"person\",\"translation_key\":null,\"unique_id\":\"golden_owner\"}]}"
+      "text": "{\"id\":44,\"type\": \"result\",\"success\":true,\"result\": [{\"area_id\":null,\"categories\":{},\"config_entry_id\":null,\"config_subentry_id\":null,\"created_at\":{ts},\"device_id\":null,\"disabled_by\":null,\"entity_category\":null,\"entity_id\":\"person.golden_owner\",\"hidden_by\":null,\"icon\":null,\"id\":\"{hex2}\",\"labels\":[],\"modified_at\":{ts},\"name\":null,\"next_name_part\":null,\"options\":{\"conversation\":{\"should_expose\":false}},\"original_name\":\"Golden Owner\",\"platform\":\"person\",\"translation_key\":null,\"unique_id\":\"golden_owner\"}]}"
      },
      {
       "d": "r",
       "id": 45,
       "type": "result",
-      "text": "{\"id\":45,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"2daf69b2f9dba7bbaa940e18fc4023f76f67fd8d0e0ab48c8f41d101c3264bde\"}}"
+      "text": "{\"id\":45,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"2be7d23cc0375b7996a80ea1b9dc99b17b775264e6d2ba35a780077a22c2501a\"}}"
      }
     ]
    ]
@@ -1451,6 +1451,54 @@
       "text": "{\"id\":1,\"type\":\"result\",\"success\":true,\"result\":null}"
      },
      {
+      "d": "s",
+      "id": 27,
+      "type": "frontend/subscribe_user_data",
+      "text": "{\"type\":\"frontend/subscribe_user_data\",\"key\":\"core\",\"id\":27}"
+     },
+     {
+      "d": "s",
+      "id": 28,
+      "type": "frontend/subscribe_system_data",
+      "text": "{\"type\":\"frontend/subscribe_system_data\",\"key\":\"core\",\"id\":28}"
+     },
+     {
+      "d": "s",
+      "id": 29,
+      "type": "brands/access_token",
+      "text": "{\"type\":\"brands/access_token\",\"id\":29}"
+     },
+     {
+      "d": "s",
+      "id": 30,
+      "type": "frontend/subscribe_user_data",
+      "text": "{\"type\":\"frontend/subscribe_user_data\",\"key\":\"language\",\"id\":30}"
+     },
+     {
+      "d": "s",
+      "id": 31,
+      "type": "subscribe_events",
+      "text": "{\"type\":\"subscribe_events\",\"event_type\":\"component_loaded\",\"id\":31}"
+     },
+     {
+      "d": "s",
+      "id": 32,
+      "type": "frontend/subscribe_user_data",
+      "text": "{\"type\":\"frontend/subscribe_user_data\",\"key\":\"theme\",\"id\":32}"
+     },
+     {
+      "d": "s",
+      "id": 33,
+      "type": "frontend/get_translations",
+      "text": "{\"type\":\"frontend/get_translations\",\"language\":\"en\",\"category\":\"entity_component\",\"id\":33}"
+     },
+     {
+      "d": "s",
+      "id": 34,
+      "type": "frontend/get_translations",
+      "text": "{\"type\":\"frontend/get_translations\",\"language\":\"en\",\"category\":\"entity\",\"id\":34}"
+     },
+     {
       "d": "r",
       "id": 3,
       "type": "result",
@@ -1608,57 +1656,27 @@
      },
      {
       "d": "s",
-      "id": 27,
-      "type": "frontend/subscribe_user_data",
-      "text": "{\"type\":\"frontend/subscribe_user_data\",\"key\":\"core\",\"id\":27}"
-     },
-     {
-      "d": "s",
-      "id": 28,
-      "type": "frontend/subscribe_system_data",
-      "text": "{\"type\":\"frontend/subscribe_system_data\",\"key\":\"core\",\"id\":28}"
-     },
-     {
-      "d": "s",
-      "id": 29,
-      "type": "brands/access_token",
-      "text": "{\"type\":\"brands/access_token\",\"id\":29}"
-     },
-     {
-      "d": "s",
-      "id": 30,
-      "type": "frontend/subscribe_user_data",
-      "text": "{\"type\":\"frontend/subscribe_user_data\",\"key\":\"language\",\"id\":30}"
-     },
-     {
-      "d": "s",
-      "id": 31,
-      "type": "subscribe_events",
-      "text": "{\"type\":\"subscribe_events\",\"event_type\":\"component_loaded\",\"id\":31}"
-     },
-     {
-      "d": "s",
-      "id": 32,
-      "type": "frontend/subscribe_user_data",
-      "text": "{\"type\":\"frontend/subscribe_user_data\",\"key\":\"theme\",\"id\":32}"
-     },
-     {
-      "d": "s",
-      "id": 33,
-      "type": "frontend/get_translations",
-      "text": "{\"type\":\"frontend/get_translations\",\"language\":\"en\",\"category\":\"entity_component\",\"id\":33}"
-     },
-     {
-      "d": "s",
-      "id": 34,
-      "type": "frontend/get_translations",
-      "text": "{\"type\":\"frontend/get_translations\",\"language\":\"en\",\"category\":\"entity\",\"id\":34}"
-     },
-     {
-      "d": "s",
       "id": 35,
       "type": "http/config",
       "text": "{\"type\":\"http/config\",\"id\":35}"
+     },
+     {
+      "d": "s",
+      "id": 36,
+      "type": "persistent_notification/subscribe",
+      "text": "{\"type\":\"persistent_notification/subscribe\",\"id\":36}"
+     },
+     {
+      "d": "s",
+      "id": 37,
+      "type": "frontend/subscribe_user_data",
+      "text": "{\"type\":\"frontend/subscribe_user_data\",\"key\":\"sidebar\",\"id\":37}"
+     },
+     {
+      "d": "s",
+      "id": 38,
+      "type": "labs/subscribe",
+      "text": "{\"type\":\"labs/subscribe\",\"domain\":\"frontend\",\"preview_feature\":\"winter_mode\",\"id\":38}"
      },
      {
       "d": "r",
@@ -1688,7 +1706,7 @@
       "d": "r",
       "id": 29,
       "type": "result",
-      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"a943d114433cc612abb12cbfbf1646ca922d3e998c4003f0f9a8edebbce3fed2\"}}"
+      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"3df686d69ff108a7a823aa7e5a4dda7146072ad1a723da4b38fd10df21bb29a3\"}}"
      },
      {
       "d": "r",
@@ -1731,24 +1749,6 @@
       "id": 34,
       "type": "result",
       "text": "{\"id\":34,\"type\":\"result\",\"success\":true,\"result\":{\"resources\":{}}}"
-     },
-     {
-      "d": "s",
-      "id": 36,
-      "type": "persistent_notification/subscribe",
-      "text": "{\"type\":\"persistent_notification/subscribe\",\"id\":36}"
-     },
-     {
-      "d": "s",
-      "id": 37,
-      "type": "frontend/subscribe_user_data",
-      "text": "{\"type\":\"frontend/subscribe_user_data\",\"key\":\"sidebar\",\"id\":37}"
-     },
-     {
-      "d": "s",
-      "id": 38,
-      "type": "labs/subscribe",
-      "text": "{\"type\":\"labs/subscribe\",\"domain\":\"frontend\",\"preview_feature\":\"winter_mode\",\"id\":38}"
      },
      {
       "d": "r",
@@ -2211,7 +2211,7 @@
       "d": "r",
       "id": 29,
       "type": "result",
-      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"a943d114433cc612abb12cbfbf1646ca922d3e998c4003f0f9a8edebbce3fed2\"}}"
+      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"3df686d69ff108a7a823aa7e5a4dda7146072ad1a723da4b38fd10df21bb29a3\"}}"
      },
      {
       "d": "r",
@@ -2527,12 +2527,6 @@
       "text": "{\"type\":\"recorder/info\",\"id\":26}"
      },
      {
-      "d": "r",
-      "id": 1,
-      "type": "result",
-      "text": "{\"id\":1,\"type\":\"result\",\"success\":true,\"result\":null}"
-     },
-     {
       "d": "s",
       "id": 27,
       "type": "frontend/subscribe_user_data",
@@ -2579,6 +2573,12 @@
       "id": 34,
       "type": "frontend/get_translations",
       "text": "{\"type\":\"frontend/get_translations\",\"language\":\"en\",\"category\":\"entity\",\"id\":34}"
+     },
+     {
+      "d": "r",
+      "id": 1,
+      "type": "result",
+      "text": "{\"id\":1,\"type\":\"result\",\"success\":true,\"result\":null}"
      },
      {
       "d": "r",
@@ -2788,7 +2788,7 @@
       "d": "r",
       "id": 29,
       "type": "result",
-      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"a943d114433cc612abb12cbfbf1646ca922d3e998c4003f0f9a8edebbce3fed2\"}}"
+      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"3df686d69ff108a7a823aa7e5a4dda7146072ad1a723da4b38fd10df21bb29a3\"}}"
      },
      {
       "d": "r",
@@ -3317,7 +3317,7 @@
       "d": "r",
       "id": 29,
       "type": "result",
-      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"a943d114433cc612abb12cbfbf1646ca922d3e998c4003f0f9a8edebbce3fed2\"}}"
+      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"3df686d69ff108a7a823aa7e5a4dda7146072ad1a723da4b38fd10df21bb29a3\"}}"
      },
      {
       "d": "r",
@@ -3509,7 +3509,7 @@
       "d": "r",
       "id": 44,
       "type": "result",
-      "text": "{\"id\":44,\"type\": \"result\",\"success\":true,\"result\": [{\"area_id\":null,\"categories\":{},\"config_entry_id\":null,\"config_subentry_id\":null,\"created_at\":{ts},\"device_id\":null,\"disabled_by\":null,\"entity_category\":null,\"entity_id\":\"person.golden_owner\",\"hidden_by\":null,\"icon\":null,\"id\":\"{hex2}\",\"labels\":[],\"modified_at\":{ts},\"name\":null,\"next_name_part\":null,\"options\":{},\"original_name\":\"Golden Owner\",\"platform\":\"person\",\"translation_key\":null,\"unique_id\":\"golden_owner\"}]}"
+      "text": "{\"id\":44,\"type\": \"result\",\"success\":true,\"result\": [{\"area_id\":null,\"categories\":{},\"config_entry_id\":null,\"config_subentry_id\":null,\"created_at\":{ts},\"device_id\":null,\"disabled_by\":null,\"entity_category\":null,\"entity_id\":\"person.golden_owner\",\"hidden_by\":null,\"icon\":null,\"id\":\"{hex2}\",\"labels\":[],\"modified_at\":{ts},\"name\":null,\"next_name_part\":null,\"options\":{\"conversation\":{\"should_expose\":false}},\"original_name\":\"Golden Owner\",\"platform\":\"person\",\"translation_key\":null,\"unique_id\":\"golden_owner\"}]}"
      },
      {
       "d": "r",
@@ -3921,6 +3921,24 @@
       "text": "{\"type\":\"http/config\",\"id\":35}"
      },
      {
+      "d": "s",
+      "id": 36,
+      "type": "persistent_notification/subscribe",
+      "text": "{\"type\":\"persistent_notification/subscribe\",\"id\":36}"
+     },
+     {
+      "d": "s",
+      "id": 37,
+      "type": "frontend/subscribe_user_data",
+      "text": "{\"type\":\"frontend/subscribe_user_data\",\"key\":\"sidebar\",\"id\":37}"
+     },
+     {
+      "d": "s",
+      "id": 38,
+      "type": "labs/subscribe",
+      "text": "{\"type\":\"labs/subscribe\",\"domain\":\"frontend\",\"preview_feature\":\"winter_mode\",\"id\":38}"
+     },
+     {
       "d": "r",
       "id": 27,
       "type": "event",
@@ -3948,7 +3966,7 @@
       "d": "r",
       "id": 29,
       "type": "result",
-      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"a943d114433cc612abb12cbfbf1646ca922d3e998c4003f0f9a8edebbce3fed2\"}}"
+      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"3df686d69ff108a7a823aa7e5a4dda7146072ad1a723da4b38fd10df21bb29a3\"}}"
      },
      {
       "d": "r",
@@ -3991,24 +4009,6 @@
       "id": 34,
       "type": "result",
       "text": "{\"id\":34,\"type\":\"result\",\"success\":true,\"result\":{\"resources\":{}}}"
-     },
-     {
-      "d": "s",
-      "id": 36,
-      "type": "persistent_notification/subscribe",
-      "text": "{\"type\":\"persistent_notification/subscribe\",\"id\":36}"
-     },
-     {
-      "d": "s",
-      "id": 37,
-      "type": "frontend/subscribe_user_data",
-      "text": "{\"type\":\"frontend/subscribe_user_data\",\"key\":\"sidebar\",\"id\":37}"
-     },
-     {
-      "d": "s",
-      "id": 38,
-      "type": "labs/subscribe",
-      "text": "{\"type\":\"labs/subscribe\",\"domain\":\"frontend\",\"preview_feature\":\"winter_mode\",\"id\":38}"
      },
      {
       "d": "r",
@@ -4122,7 +4122,7 @@
       "d": "r",
       "id": 42,
       "type": "result",
-      "text": "{\"id\":42,\"type\": \"result\",\"success\":true,\"result\": [{\"area_id\":null,\"categories\":{},\"config_entry_id\":null,\"config_subentry_id\":null,\"created_at\":{ts},\"device_id\":null,\"disabled_by\":null,\"entity_category\":null,\"entity_id\":\"person.golden_owner\",\"hidden_by\":null,\"icon\":null,\"id\":\"{hex2}\",\"labels\":[],\"modified_at\":{ts},\"name\":null,\"next_name_part\":null,\"options\":{},\"original_name\":\"Golden Owner\",\"platform\":\"person\",\"translation_key\":null,\"unique_id\":\"golden_owner\"}]}"
+      "text": "{\"id\":42,\"type\": \"result\",\"success\":true,\"result\": [{\"area_id\":null,\"categories\":{},\"config_entry_id\":null,\"config_subentry_id\":null,\"created_at\":{ts},\"device_id\":null,\"disabled_by\":null,\"entity_category\":null,\"entity_id\":\"person.golden_owner\",\"hidden_by\":null,\"icon\":null,\"id\":\"{hex2}\",\"labels\":[],\"modified_at\":{ts},\"name\":null,\"next_name_part\":null,\"options\":{\"conversation\":{\"should_expose\":false}},\"original_name\":\"Golden Owner\",\"platform\":\"person\",\"translation_key\":null,\"unique_id\":\"golden_owner\"}]}"
      },
      {
       "d": "r",
@@ -4564,6 +4564,24 @@
       "text": "{\"type\":\"http/config\",\"id\":35}"
      },
      {
+      "d": "s",
+      "id": 36,
+      "type": "persistent_notification/subscribe",
+      "text": "{\"type\":\"persistent_notification/subscribe\",\"id\":36}"
+     },
+     {
+      "d": "s",
+      "id": 37,
+      "type": "frontend/subscribe_user_data",
+      "text": "{\"type\":\"frontend/subscribe_user_data\",\"key\":\"sidebar\",\"id\":37}"
+     },
+     {
+      "d": "s",
+      "id": 38,
+      "type": "labs/subscribe",
+      "text": "{\"type\":\"labs/subscribe\",\"domain\":\"frontend\",\"preview_feature\":\"winter_mode\",\"id\":38}"
+     },
+     {
       "d": "r",
       "id": 27,
       "type": "event",
@@ -4591,7 +4609,7 @@
       "d": "r",
       "id": 29,
       "type": "result",
-      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"a943d114433cc612abb12cbfbf1646ca922d3e998c4003f0f9a8edebbce3fed2\"}}"
+      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"3df686d69ff108a7a823aa7e5a4dda7146072ad1a723da4b38fd10df21bb29a3\"}}"
      },
      {
       "d": "r",
@@ -4634,24 +4652,6 @@
       "id": 34,
       "type": "result",
       "text": "{\"id\":34,\"type\":\"result\",\"success\":true,\"result\":{\"resources\":{}}}"
-     },
-     {
-      "d": "s",
-      "id": 36,
-      "type": "persistent_notification/subscribe",
-      "text": "{\"type\":\"persistent_notification/subscribe\",\"id\":36}"
-     },
-     {
-      "d": "s",
-      "id": 37,
-      "type": "frontend/subscribe_user_data",
-      "text": "{\"type\":\"frontend/subscribe_user_data\",\"key\":\"sidebar\",\"id\":37}"
-     },
-     {
-      "d": "s",
-      "id": 38,
-      "type": "labs/subscribe",
-      "text": "{\"type\":\"labs/subscribe\",\"domain\":\"frontend\",\"preview_feature\":\"winter_mode\",\"id\":38}"
      },
      {
       "d": "r",
@@ -5162,7 +5162,7 @@
       "d": "r",
       "id": 29,
       "type": "result",
-      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"a943d114433cc612abb12cbfbf1646ca922d3e998c4003f0f9a8edebbce3fed2\"}}"
+      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"3df686d69ff108a7a823aa7e5a4dda7146072ad1a723da4b38fd10df21bb29a3\"}}"
      },
      {
       "d": "r",
@@ -5372,7 +5372,7 @@
       "d": "r",
       "id": 44,
       "type": "result",
-      "text": "{\"id\":44,\"type\": \"result\",\"success\":true,\"result\": [{\"area_id\":null,\"categories\":{},\"config_entry_id\":null,\"config_subentry_id\":null,\"created_at\":{ts},\"device_id\":null,\"disabled_by\":null,\"entity_category\":null,\"entity_id\":\"person.golden_owner\",\"hidden_by\":null,\"icon\":null,\"id\":\"{hex2}\",\"labels\":[],\"modified_at\":{ts},\"name\":null,\"next_name_part\":null,\"options\":{},\"original_name\":\"Golden Owner\",\"platform\":\"person\",\"translation_key\":null,\"unique_id\":\"golden_owner\"}]}"
+      "text": "{\"id\":44,\"type\": \"result\",\"success\":true,\"result\": [{\"area_id\":null,\"categories\":{},\"config_entry_id\":null,\"config_subentry_id\":null,\"created_at\":{ts},\"device_id\":null,\"disabled_by\":null,\"entity_category\":null,\"entity_id\":\"person.golden_owner\",\"hidden_by\":null,\"icon\":null,\"id\":\"{hex2}\",\"labels\":[],\"modified_at\":{ts},\"name\":null,\"next_name_part\":null,\"options\":{\"conversation\":{\"should_expose\":false}},\"original_name\":\"Golden Owner\",\"platform\":\"person\",\"translation_key\":null,\"unique_id\":\"golden_owner\"}]}"
      },
      {
       "d": "r",
@@ -5835,7 +5835,7 @@
       "d": "r",
       "id": 29,
       "type": "result",
-      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"a943d114433cc612abb12cbfbf1646ca922d3e998c4003f0f9a8edebbce3fed2\"}}"
+      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"3df686d69ff108a7a823aa7e5a4dda7146072ad1a723da4b38fd10df21bb29a3\"}}"
      },
      {
       "d": "r",
@@ -6394,7 +6394,7 @@
       "d": "r",
       "id": 29,
       "type": "result",
-      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"a943d114433cc612abb12cbfbf1646ca922d3e998c4003f0f9a8edebbce3fed2\"}}"
+      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"3df686d69ff108a7a823aa7e5a4dda7146072ad1a723da4b38fd10df21bb29a3\"}}"
      },
      {
       "d": "r",
@@ -6556,7 +6556,7 @@
       "d": "r",
       "id": 43,
       "type": "result",
-      "text": "{\"id\":43,\"type\": \"result\",\"success\":true,\"result\": [{\"area_id\":null,\"categories\":{},\"config_entry_id\":null,\"config_subentry_id\":null,\"created_at\":{ts},\"device_id\":null,\"disabled_by\":null,\"entity_category\":null,\"entity_id\":\"person.golden_owner\",\"hidden_by\":null,\"icon\":null,\"id\":\"{hex2}\",\"labels\":[],\"modified_at\":{ts},\"name\":null,\"next_name_part\":null,\"options\":{},\"original_name\":\"Golden Owner\",\"platform\":\"person\",\"translation_key\":null,\"unique_id\":\"golden_owner\"}]}"
+      "text": "{\"id\":43,\"type\": \"result\",\"success\":true,\"result\": [{\"area_id\":null,\"categories\":{},\"config_entry_id\":null,\"config_subentry_id\":null,\"created_at\":{ts},\"device_id\":null,\"disabled_by\":null,\"entity_category\":null,\"entity_id\":\"person.golden_owner\",\"hidden_by\":null,\"icon\":null,\"id\":\"{hex2}\",\"labels\":[],\"modified_at\":{ts},\"name\":null,\"next_name_part\":null,\"options\":{\"conversation\":{\"should_expose\":false}},\"original_name\":\"Golden Owner\",\"platform\":\"person\",\"translation_key\":null,\"unique_id\":\"golden_owner\"}]}"
      },
      {
       "d": "s",
@@ -6568,7 +6568,7 @@
       "d": "r",
       "id": 44,
       "type": "result",
-      "text": "{\"id\":44,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"2daf69b2f9dba7bbaa940e18fc4023f76f67fd8d0e0ab48c8f41d101c3264bde\"}}"
+      "text": "{\"id\":44,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"2be7d23cc0375b7996a80ea1b9dc99b17b775264e6d2ba35a780077a22c2501a\"}}"
      }
     ]
    ]
@@ -6746,6 +6746,12 @@
       "text": "{\"type\":\"recorder/info\",\"id\":26}"
      },
      {
+      "d": "r",
+      "id": 1,
+      "type": "result",
+      "text": "{\"id\":1,\"type\":\"result\",\"success\":true,\"result\":null}"
+     },
+     {
       "d": "s",
       "id": 27,
       "type": "frontend/subscribe_user_data",
@@ -6792,12 +6798,6 @@
       "id": 34,
       "type": "frontend/get_translations",
       "text": "{\"type\":\"frontend/get_translations\",\"language\":\"en\",\"category\":\"entity\",\"id\":34}"
-     },
-     {
-      "d": "r",
-      "id": 1,
-      "type": "result",
-      "text": "{\"id\":1,\"type\":\"result\",\"success\":true,\"result\":null}"
      },
      {
       "d": "r",
@@ -6962,6 +6962,24 @@
       "text": "{\"type\":\"http/config\",\"id\":35}"
      },
      {
+      "d": "s",
+      "id": 36,
+      "type": "persistent_notification/subscribe",
+      "text": "{\"type\":\"persistent_notification/subscribe\",\"id\":36}"
+     },
+     {
+      "d": "s",
+      "id": 37,
+      "type": "frontend/subscribe_user_data",
+      "text": "{\"type\":\"frontend/subscribe_user_data\",\"key\":\"sidebar\",\"id\":37}"
+     },
+     {
+      "d": "s",
+      "id": 38,
+      "type": "labs/subscribe",
+      "text": "{\"type\":\"labs/subscribe\",\"domain\":\"frontend\",\"preview_feature\":\"winter_mode\",\"id\":38}"
+     },
+     {
       "d": "r",
       "id": 27,
       "type": "event",
@@ -6989,7 +7007,7 @@
       "d": "r",
       "id": 29,
       "type": "result",
-      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"a943d114433cc612abb12cbfbf1646ca922d3e998c4003f0f9a8edebbce3fed2\"}}"
+      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"3df686d69ff108a7a823aa7e5a4dda7146072ad1a723da4b38fd10df21bb29a3\"}}"
      },
      {
       "d": "r",
@@ -7032,24 +7050,6 @@
       "id": 34,
       "type": "result",
       "text": "{\"id\":34,\"type\":\"result\",\"success\":true,\"result\":{\"resources\":{}}}"
-     },
-     {
-      "d": "s",
-      "id": 36,
-      "type": "persistent_notification/subscribe",
-      "text": "{\"type\":\"persistent_notification/subscribe\",\"id\":36}"
-     },
-     {
-      "d": "s",
-      "id": 37,
-      "type": "frontend/subscribe_user_data",
-      "text": "{\"type\":\"frontend/subscribe_user_data\",\"key\":\"sidebar\",\"id\":37}"
-     },
-     {
-      "d": "s",
-      "id": 38,
-      "type": "labs/subscribe",
-      "text": "{\"type\":\"labs/subscribe\",\"domain\":\"frontend\",\"preview_feature\":\"winter_mode\",\"id\":38}"
      },
      {
       "d": "r",
@@ -7127,7 +7127,7 @@
       "d": "r",
       "id": 41,
       "type": "result",
-      "text": "{\"id\":41,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"2daf69b2f9dba7bbaa940e18fc4023f76f67fd8d0e0ab48c8f41d101c3264bde\"}}"
+      "text": "{\"id\":41,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"2be7d23cc0375b7996a80ea1b9dc99b17b775264e6d2ba35a780077a22c2501a\"}}"
      },
      {
       "d": "s",
@@ -7151,7 +7151,7 @@
       "d": "r",
       "id": 43,
       "type": "result",
-      "text": "{\"id\":43,\"type\": \"result\",\"success\":true,\"result\": [{\"area_id\":null,\"categories\":{},\"config_entry_id\":null,\"config_subentry_id\":null,\"created_at\":{ts},\"device_id\":null,\"disabled_by\":null,\"entity_category\":null,\"entity_id\":\"person.golden_owner\",\"hidden_by\":null,\"icon\":null,\"id\":\"{hex2}\",\"labels\":[],\"modified_at\":{ts},\"name\":null,\"next_name_part\":null,\"options\":{},\"original_name\":\"Golden Owner\",\"platform\":\"person\",\"translation_key\":null,\"unique_id\":\"golden_owner\"}]}"
+      "text": "{\"id\":43,\"type\": \"result\",\"success\":true,\"result\": [{\"area_id\":null,\"categories\":{},\"config_entry_id\":null,\"config_subentry_id\":null,\"created_at\":{ts},\"device_id\":null,\"disabled_by\":null,\"entity_category\":null,\"entity_id\":\"person.golden_owner\",\"hidden_by\":null,\"icon\":null,\"id\":\"{hex2}\",\"labels\":[],\"modified_at\":{ts},\"name\":null,\"next_name_part\":null,\"options\":{\"conversation\":{\"should_expose\":false}},\"original_name\":\"Golden Owner\",\"platform\":\"person\",\"translation_key\":null,\"unique_id\":\"golden_owner\"}]}"
      }
     ]
    ]
@@ -7572,7 +7572,7 @@
       "d": "r",
       "id": 29,
       "type": "result",
-      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"a943d114433cc612abb12cbfbf1646ca922d3e998c4003f0f9a8edebbce3fed2\"}}"
+      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"3df686d69ff108a7a823aa7e5a4dda7146072ad1a723da4b38fd10df21bb29a3\"}}"
      },
      {
       "d": "r",
@@ -8179,7 +8179,7 @@
       "d": "r",
       "id": 29,
       "type": "result",
-      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"a943d114433cc612abb12cbfbf1646ca922d3e998c4003f0f9a8edebbce3fed2\"}}"
+      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"3df686d69ff108a7a823aa7e5a4dda7146072ad1a723da4b38fd10df21bb29a3\"}}"
      },
      {
       "d": "r",
@@ -8738,7 +8738,7 @@
       "d": "r",
       "id": 29,
       "type": "result",
-      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"a943d114433cc612abb12cbfbf1646ca922d3e998c4003f0f9a8edebbce3fed2\"}}"
+      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"3df686d69ff108a7a823aa7e5a4dda7146072ad1a723da4b38fd10df21bb29a3\"}}"
      },
      {
       "d": "r",
@@ -9297,7 +9297,7 @@
       "d": "r",
       "id": 29,
       "type": "result",
-      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"a943d114433cc612abb12cbfbf1646ca922d3e998c4003f0f9a8edebbce3fed2\"}}"
+      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"3df686d69ff108a7a823aa7e5a4dda7146072ad1a723da4b38fd10df21bb29a3\"}}"
      },
      {
       "d": "r",
@@ -9447,7 +9447,7 @@
       "d": "r",
       "id": 42,
       "type": "result",
-      "text": "{\"id\":42,\"type\":\"result\",\"success\":true,\"result\":[{\"name\":\"aiohttp_fast_zlib\",\"message\":[\"zlib_ng and isal are not available, falling back to zlib, performance will be degraded.\"],\"level\":\"WARNING\",\"source\":[\"components/http/__init__.py\",169],\"timestamp\":1794982309.3253694,\"exception\":\"\",\"count\":1,\"first_occurred\":1794982309.3253694}]}"
+      "text": "{\"id\":42,\"type\":\"result\",\"success\":true,\"result\":[{\"name\":\"aiohttp_fast_zlib\",\"message\":[\"zlib_ng and isal are not available, falling back to zlib, performance will be degraded.\"],\"level\":\"WARNING\",\"source\":[\"components/http/__init__.py\",169],\"timestamp\":1795034954.261789,\"exception\":\"\",\"count\":1,\"first_occurred\":1795034954.261789}]}"
      }
     ]
    ]
@@ -9868,7 +9868,7 @@
       "d": "r",
       "id": 29,
       "type": "result",
-      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"a943d114433cc612abb12cbfbf1646ca922d3e998c4003f0f9a8edebbce3fed2\"}}"
+      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"3df686d69ff108a7a823aa7e5a4dda7146072ad1a723da4b38fd10df21bb29a3\"}}"
      },
      {
       "d": "r",
@@ -10451,7 +10451,7 @@
       "d": "r",
       "id": 29,
       "type": "result",
-      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"a943d114433cc612abb12cbfbf1646ca922d3e998c4003f0f9a8edebbce3fed2\"}}"
+      "text": "{\"id\":29,\"type\":\"result\",\"success\":true,\"result\":{\"token\":\"3df686d69ff108a7a823aa7e5a4dda7146072ad1a723da4b38fd10df21bb29a3\"}}"
      },
      {
       "d": "r",

@@ -24,6 +24,7 @@ import sys
 from typing import Any
 
 C = "http://127.0.0.1:8123/"
+TRANSLATED = ["homeassistant", "input_select", "timer"]
 OWNER = ("owner", "hago-golden-password")
 
 CONFIGURATION_YAML = """\
@@ -879,8 +880,7 @@ def scenarios() -> list[dict[str, Any]]:
     ]
     out += [
         # First, before other scenarios add states: HA's conversation
-        # stores the default exposure of every new entity, and hago has no
-        # conversation.
+        # stores the default exposure of every new entity.
         {"name": "exposed", "auth": "token", "steps": exposed()},
         {"name": "main1", "auth": "token", "steps": main_part1()},
         {"name": "nonadmin", "auth": "kidtoken", "steps": nonadmin()},
@@ -1137,6 +1137,7 @@ def known_hex(storage: Path) -> set[str]:
 
 def main() -> int:
     from homeassistant import runner  # noqa: PLC0415
+    from onboarding_transcript import english_translations  # noqa: PLC0415
 
     out_path, pinned, work = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
     with socket.socket() as sock:
@@ -1153,11 +1154,14 @@ def main() -> int:
     shutil.copy(pinned / ".HA_VERSION", work / ".HA_VERSION")
     (work / "configuration.yaml").write_text(CONFIGURATION_YAML.format(port=port))
     norm = Normalizer(known_hex(pinned / ".storage"), str(work.resolve()))
-    loop = runner.create_event_loop()
-    asyncio.set_event_loop(loop)
-    recs = loop.run_until_complete(_main(work, port, norm))
-    loop.close()
-    asyncio.set_event_loop(None)
+    # The service errors' messages come from these domains' translations,
+    # as in a release.
+    with english_translations(TRANSLATED):
+        loop = runner.create_event_loop()
+        asyncio.set_event_loop(loop)
+        recs = loop.run_until_complete(_main(work, port, norm))
+        loop.close()
+        asyncio.set_event_loop(None)
     fd = os.open(out_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
     os.write(fd, (json.dumps({"client_id": C, "configuration_yaml": CONFIGURATION_YAML, "scenarios": recs}, indent=1, ensure_ascii=False) + "\n").encode())
     os.close(fd)

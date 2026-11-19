@@ -214,6 +214,32 @@ async def run_pages(port: int, norm: Normalizer) -> list[dict[str, Any]]:
     return out
 
 
+def store_default_exposure(hass: Any) -> None:
+    """Do what conversation's async_setup_default_agent does for exposure.
+
+    conversation is a default integration (a base platform) that hago does
+    not set up; hago stores the default exposure of new entities as it
+    does, so the recording does too.
+    """
+    from homeassistant.components.homeassistant.exposed_entities import async_should_expose  # noqa: PLC0415
+    from homeassistant.const import MATCH_ALL  # noqa: PLC0415
+    from homeassistant.core import callback  # noqa: PLC0415
+    from homeassistant.helpers.event import async_track_state_added_domain  # noqa: PLC0415
+    from homeassistant.helpers.start import async_at_started  # noqa: PLC0415
+
+    @callback
+    def added(event: Any) -> None:
+        async_should_expose(hass, "conversation", event.data["entity_id"])
+
+    @callback
+    def started(hass: Any) -> None:
+        for state in hass.states.async_all():
+            async_should_expose(hass, "conversation", state.entity_id)
+        async_track_state_added_domain(hass, MATCH_ALL, added)
+
+    async_at_started(hass, started)
+
+
 async def _main(config_dir: Path, port: int, norm: Normalizer) -> list[dict[str, Any]]:
     from homeassistant import bootstrap, config_entries  # noqa: PLC0415
     from homeassistant.runner import RuntimeConfig  # noqa: PLC0415
@@ -230,6 +256,7 @@ async def _main(config_dir: Path, port: int, norm: Normalizer) -> list[dict[str,
 
     hass = await bootstrap.async_setup_hass(RuntimeConfig(config_dir=str(config_dir), skip_pip=True))
     assert hass is not None, "Home Assistant failed to set up"
+    store_default_exposure(hass)
     await hass.async_start()
     try:
         return await run_pages(port, norm)

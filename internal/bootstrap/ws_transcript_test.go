@@ -103,40 +103,34 @@ func (n *normalizer) subst(s string) string {
 // wsKnownDiffs are the steps ("scenario/step N") where hago is known to
 // answer differently from HA, and why. A listed step that matches fails
 // the test, so the list only shrinks.
-//
-// shortcut: these date from parts 3a-3o, when a bug in replayScenario
-// stopped the replay after the exposed scenario.
-var wsKnownDiffs = map[string]string{
-	"helpers/step 19":     "device_class repr: HA has a NumberDeviceClass member in the error's data",
-	"helpers/step 20":     "device_class repr: HA has a NumberDeviceClass member in the error's data",
-	"helpers/step 58":     "HA sends the translation key as the message, hago the English text",
-	"helpers/step 60":     "HA sends the translation key as the message, hago the English text; placeholders in another order",
-	"helpers/step 80":     "Python's ZeroDivisionError text",
-	"helpers/step 122":    "no conversation should_expose option on new registry entries",
-	"helpers/step 131":    "timer/create: HA writes the state twice",
-	"helpers/step 132":    "timer/create: HA writes the state twice",
-	"helpers/step 133":    "timer/create: HA writes the state twice",
-	"helpers/step 134":    "timer/create: HA writes the state twice; negative duration in the result",
-	"helpers/step 147":    "HA sends the translation key as the message, hago the English text",
-	"helpers/step 148":    "HA sends the translation key as the message, hago the English text",
-	"helpers/step 151":    "HA sends the translation key as the message, hago the English text",
-	"helpers/step 157":    "timer/update: HA writes the state twice",
-	"helpers/step 158":    "timer/update: HA writes the state twice",
-	"helpers/step 164":    "schedule: Invalid JSON in response for the new entity's event",
-	"helpers/step 182":    "schedule: Invalid JSON in response for get_schedule",
-	"helpers/step 183":    "HA sends the translation key as the message, hago the English text",
-	"helpers/step 184":    "no conversation should_expose option on new registry entries",
-	"templates/step 2":    "sensor.ws_template has no state after template.reload",
-	"templates/step 3":    "sensor.ws_template has no state after template.reload",
-	"templates/step 4":    "sensor.ws_template has no state after template.reload",
-	"yaml_people/step 14": "HA sends the translation key as the message, hago the English text",
-	"yaml_people/step 15": "HA sends the translation key as the message, hago the English text",
-}
+var wsKnownDiffs = map[string]string{}
 
 // wsUnordered are the steps whose frames hago sends in no fixed order,
 // compared as a set, and why.
 var wsUnordered = map[string]string{
 	"core_services/step 5": "entity service calls run concurrently; asyncio.gather runs these in target order",
+}
+
+// wsSetOrder are the steps whose JSON objects HA builds in set order (a
+// hash order that hago does not reproduce), compared with sorted keys,
+// and why.
+var wsSetOrder = map[string]string{
+	"helpers/step 182": "the response's entities come from all_referenced.intersection(entities)",
+}
+
+// canonSorted is canonStep with every frame's object keys sorted.
+func canonSorted(frames []string) string {
+	out := make([]string, len(frames))
+	for i, f := range frames {
+		out[i] = f
+		var v any
+		if json.Unmarshal([]byte(f), &v) == nil {
+			if b, err := json.Marshal(v); err == nil {
+				out[i] = string(b)
+			}
+		}
+	}
+	return canonStep(out)
 }
 
 var (
@@ -300,7 +294,8 @@ func httpInstance(t *testing.T, keys []string, yaml string) (*wsDir, string) {
 		t.Fatal(err)
 	}
 	if yaml != "" {
-		yaml = strings.ReplaceAll(yaml, "{port}", strconv.Itoa(port))
+		// It is a str.format template: {port}, and doubled braces.
+		yaml = strings.NewReplacer("{port}", strconv.Itoa(port), "{{", "{", "}}", "}").Replace(yaml)
 		if err := os.WriteFile(filepath.Join(dir, "configuration.yaml"), []byte(yaml), 0o600); err != nil {
 			t.Fatal(err)
 		}
@@ -447,6 +442,9 @@ func replayScenario(t *testing.T, d *wsDir, base, clientID string, n *normalizer
 		canon := canonStep
 		if _, ok := wsUnordered[key]; ok {
 			canon = canonUnordered
+		}
+		if _, ok := wsSetOrder[key]; ok {
+			canon = canonSorted
 		}
 		same := canon(got) == canon(want) && gotClosed == wantClosed
 		switch {

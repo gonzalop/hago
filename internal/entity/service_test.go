@@ -70,7 +70,7 @@ func TestEntityServiceCall(t *testing.T) {
 	}
 	_, err = call(t, e.hass, "light", "flash", pyval.DictOf("entity_id", "light.a"), false)
 	var sve *core.ServiceValidationError
-	if !errors.As(err, &sve) || err.Error() != "Entity light.a does not support action light.flash." {
+	if !errors.As(err, &sve) || err.Error() != "Entity light.a does not support action light.flash" {
 		t.Fatalf("explicit unsupported: %v", err)
 	}
 	// Unavailable and unknown entities match nothing; asking for a response

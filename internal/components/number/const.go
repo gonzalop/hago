@@ -230,4 +230,5 @@ var AmbiguousUnits = map[string]string{
 }
 
 // DeviceClassesSchema validates a device class (DEVICE_CLASSES_SCHEMA).
-var DeviceClassesSchema = schema.All(schema.Lower, schema.CoerceEnum("NumberDeviceClass", DeviceClasses...))
+var DeviceClassesSchema = schema.All(schema.Lower, schema.CoerceStrEnum("NumberDeviceClass",
+	map[string]string{"carbon_dioxide": "CO2", "carbon_monoxide": "CO"}, DeviceClasses...))

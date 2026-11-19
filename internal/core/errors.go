@@ -79,15 +79,16 @@ type Unauthorized struct {
 
 func (e *Unauthorized) Error() string { return "Unauthorized" }
 
-// MaxLengthExceeded is raised when a property value is too long. Like HA
-// without cached exception translations, its message is the translation
-// key.
+// MaxLengthExceeded is raised when a property value is too long.
 type MaxLengthExceeded struct {
 	Value, Property string
 	Max             int
 }
 
-func (e *MaxLengthExceeded) Error() string { return "max_length_exceeded" }
+func (e *MaxLengthExceeded) Error() string {
+	t := e.Translation()
+	return Translate(t.Domain, "exceptions", t.Key, t.Placeholders)
+}
 
 // Translation returns the translation key and its placeholders, in HA's
 // order.

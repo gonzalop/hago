@@ -195,9 +195,9 @@ func TestServices(t *testing.T) {
 	_, errs["nonblocking"] = h.Services.Call(ctx, "test", "echo", nil, CallOptions{ReturnResponse: true})
 	_, errs["only"] = h.Services.Call(ctx, "test", "only", nil, CallOptions{Blocking: true})
 	want := map[string]string{
-		"missing":     "Action test.nope not found.",
-		"nonblocking": "A non-blocking action call with argument blocking=False can't be used together with argument return_response=True.",
-		"only":        "The action requires responses and must be called with return_response=True.",
+		"missing":     "Action test.nope not found",
+		"nonblocking": "A non-blocking action call with argument blocking=False can't be used together with argument return_response=True",
+		"only":        "The action requires responses and must be called with return_response=True",
 	}
 	for k, w := range want {
 		if errs[k] == nil || errs[k].Error() != w {

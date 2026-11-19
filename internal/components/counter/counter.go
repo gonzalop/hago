@@ -117,7 +117,7 @@ func (e *Counter) setValue(value int64) error {
 		} else if lo, ok := e.bound("minimum"); ok && value < lo {
 			err = fmt.Errorf("Value %d for %s exceeding the minimum value of %d", value, id, lo)
 		} else if step := get(e.config, "step"); step == 0 {
-			err = errors.New("integer modulo by zero")
+			err = errors.New("division by zero") // Python 3.14's ZeroDivisionError
 		} else if pymod(value, step) != 0 {
 			err = fmt.Errorf("Value %d for %s is not a multiple of the step size %d", value, id, step)
 		}

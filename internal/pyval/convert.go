@@ -97,6 +97,9 @@ type JSONOptions struct {
 	// null, non-string keys stringified and orjson's float format.
 	// With SortKeys it sorts by the stringified keys.
 	Orjson bool
+	// PassthroughDatetime is orjson's OPT_PASSTHROUGH_DATETIME: datetime,
+	// date and time go to Default instead of being serialized.
+	PassthroughDatetime bool
 	// StrKeys sorts by the stringified keys and writes NaN and Infinity
 	// as null: json.dumps after a json round trip that maps non-finite
 	// floats to None, as to_json(ensure_ascii=True) does.
@@ -234,6 +237,22 @@ func jsonEncode(b *strings.Builder, v any, o JSONOptions, pretty bool, depth int
 		return jsonEncode(b, x.PyJSON(), o, pretty, depth+1)
 	case time.Time:
 		jsonString(b, IsoFormat(x), false)
+	// orjson serializes these natively, as isoformat().
+	case DateTime:
+		if !o.Orjson || o.PassthroughDatetime {
+			return jsonDefault(b, v, o, pretty, depth)
+		}
+		orjsonString(b, x.IsoFormat("T"))
+	case Date:
+		if !o.Orjson || o.PassthroughDatetime {
+			return jsonDefault(b, v, o, pretty, depth)
+		}
+		orjsonString(b, x.PyStr())
+	case Time:
+		if !o.Orjson || o.PassthroughDatetime {
+			return jsonDefault(b, v, o, pretty, depth)
+		}
+		orjsonString(b, x.iso())
 	case *List:
 		return jsonArray(b, x.Items, o, pretty, depth)
 	case Tuple:
@@ -241,16 +260,21 @@ func jsonEncode(b *strings.Builder, v any, o JSONOptions, pretty bool, depth int
 	case *Dict:
 		return jsonObject(b, x, o, pretty, depth)
 	default:
-		if o.Default != nil {
-			conv, err := o.Default(v)
-			if err != nil {
-				return err
-			}
-			return jsonEncode(b, conv, o, pretty, depth)
-		}
-		return TypeError("Object of type %s is not JSON serializable", TypeName(v))
+		return jsonDefault(b, v, o, pretty, depth)
 	}
 	return nil
+}
+
+// jsonDefault encodes what the encoder does not know with o.Default.
+func jsonDefault(b *strings.Builder, v any, o JSONOptions, pretty bool, depth int) error {
+	if o.Default != nil {
+		conv, err := o.Default(v)
+		if err != nil {
+			return err
+		}
+		return jsonEncode(b, conv, o, pretty, depth)
+	}
+	return TypeError("Object of type %s is not JSON serializable", TypeName(v))
 }
 
 func jsonArray(b *strings.Builder, items []any, o JSONOptions, pretty bool, depth int) error {

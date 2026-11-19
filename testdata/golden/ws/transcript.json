@@ -621,7 +621,7 @@
      "send": "{\"id\": 4800, \"type\": \"fire_event\", \"event_type\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}",
      "barrier": 4801,
      "recv": [
-      "{\"id\":4800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"home_assistant_error\",\"message\":\"max_length_exceeded\",\"translation_key\":\"max_length_exceeded\",\"translation_placeholders\":{\"value\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"property_name\":\"event_type\",\"max_length\":\"64\"},\"translation_domain\":\"homeassistant\"}}"
+      "{\"id\":4800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"home_assistant_error\",\"message\":\"Value xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx for property event_type has a maximum length of 64 characters\",\"translation_key\":\"max_length_exceeded\",\"translation_placeholders\":{\"value\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"property_name\":\"event_type\",\"max_length\":\"64\"},\"translation_domain\":\"homeassistant\"}}"
      ],
      "closed": false
     },
@@ -3272,7 +3272,7 @@
      "send": "{\"id\": 35600, \"type\": \"call_service\", \"domain\": \"input_select\", \"service\": \"select_option\", \"target\": {\"entity_id\": \"input_select.mode\"}, \"service_data\": {\"option\": \"z\"}}",
      "barrier": 35601,
      "recv": [
-      "{\"id\":35600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"service_validation_error\",\"message\":\"Validation error: invalid_option\",\"translation_key\":\"invalid_option\",\"translation_placeholders\":{\"entity_id\":\"input_select.mode\",\"option\":\"z\",\"options\":\"a, b, c\"},\"translation_domain\":\"input_select\"}}"
+      "{\"id\":35600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"service_validation_error\",\"message\":\"Validation error: Option z is not valid for input_select.mode. Valid options are: a, b, c\",\"translation_key\":\"invalid_option\",\"translation_placeholders\":{\"entity_id\":\"input_select.mode\",\"option\":\"z\",\"options\":\"a, b, c\"},\"translation_domain\":\"input_select\"}}"
      ],
      "closed": false
     },
@@ -3289,7 +3289,7 @@
      "send": "{\"id\": 35800, \"type\": \"call_service\", \"domain\": \"input_select\", \"service\": \"set_options\", \"target\": {\"entity_id\": \"input_select.mode\"}, \"service_data\": {\"options\": [\"x\", \"y\", \"x\"]}}",
      "barrier": 35801,
      "recv": [
-      "{\"id\":35800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"service_validation_error\",\"message\":\"Validation error: duplicate_options\",\"translation_key\":\"duplicate_options\",\"translation_placeholders\":{\"entity_id\":\"input_select.mode\",\"duplicates\":\"x\"},\"translation_domain\":\"input_select\"}}"
+      "{\"id\":35800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"service_validation_error\",\"message\":\"Validation error: Options for input_select.mode contain duplicates: x\",\"translation_key\":\"duplicate_options\",\"translation_placeholders\":{\"entity_id\":\"input_select.mode\",\"duplicates\":\"x\"},\"translation_domain\":\"input_select\"}}"
      ],
      "closed": false
     },
@@ -4036,7 +4036,7 @@
      "send": "{\"id\": 44500, \"type\": \"call_service\", \"domain\": \"timer\", \"service\": \"change\", \"target\": {\"entity_id\": \"timer.tea\"}, \"service_data\": {\"duration\": 600}}",
      "barrier": 44501,
      "recv": [
-      "{\"id\":44500,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"service_validation_error\",\"message\":\"Validation error: change_beyond_duration\",\"translation_key\":\"change_beyond_duration\",\"translation_placeholders\":{\"entity_id\":\"timer.tea\"},\"translation_domain\":\"timer\"}}"
+      "{\"id\":44500,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"service_validation_error\",\"message\":\"Validation error: Cannot change timer timer.tea beyond its duration\",\"translation_key\":\"change_beyond_duration\",\"translation_placeholders\":{\"entity_id\":\"timer.tea\"},\"translation_domain\":\"timer\"}}"
      ],
      "closed": false
     },
@@ -4044,7 +4044,7 @@
      "send": "{\"id\": 44600, \"type\": \"call_service\", \"domain\": \"timer\", \"service\": \"change\", \"target\": {\"entity_id\": \"timer.tea\"}, \"service_data\": {\"duration\": \"-1:00:00\"}}",
      "barrier": 44601,
      "recv": [
-      "{\"id\":44600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"service_validation_error\",\"message\":\"Validation error: change_negative_remaining\",\"translation_key\":\"change_negative_remaining\",\"translation_placeholders\":{\"entity_id\":\"timer.tea\"},\"translation_domain\":\"timer\"}}"
+      "{\"id\":44600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"service_validation_error\",\"message\":\"Validation error: Cannot change timer timer.tea to a negative remaining time\",\"translation_key\":\"change_negative_remaining\",\"translation_placeholders\":{\"entity_id\":\"timer.tea\"},\"translation_domain\":\"timer\"}}"
      ],
      "closed": false
     },
@@ -4070,7 +4070,7 @@
      "send": "{\"id\": 44900, \"type\": \"call_service\", \"domain\": \"timer\", \"service\": \"change\", \"target\": {\"entity_id\": \"timer.tea\"}, \"service_data\": {\"duration\": 10}}",
      "barrier": 44901,
      "recv": [
-      "{\"id\":44900,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"service_validation_error\",\"message\":\"Validation error: timer_not_running\",\"translation_key\":\"timer_not_running\",\"translation_placeholders\":{\"entity_id\":\"timer.tea\"},\"translation_domain\":\"timer\"}}"
+      "{\"id\":44900,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"service_validation_error\",\"message\":\"Validation error: Timer timer.tea is not running. Only active timers can be changed\",\"translation_key\":\"timer_not_running\",\"translation_placeholders\":{\"entity_id\":\"timer.tea\"},\"translation_domain\":\"timer\"}}"
      ],
      "closed": false
     },
@@ -4342,7 +4342,7 @@
      "send": "{\"id\": 48100, \"type\": \"call_service\", \"domain\": \"schedule\", \"service\": \"get_schedule\", \"target\": {\"entity_id\": \"schedule.week\"}}",
      "barrier": 48101,
      "recv": [
-      "{\"id\":48100,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"service_validation_error\",\"message\":\"Validation error: service_lacks_response_request\",\"translation_key\":\"service_lacks_response_request\",\"translation_placeholders\":{\"return_response\":\"return_response=True\"},\"translation_domain\":\"homeassistant\"}}"
+      "{\"id\":48100,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"service_validation_error\",\"message\":\"Validation error: The action requires responses and must be called with return_response=True\",\"translation_key\":\"service_lacks_response_request\",\"translation_placeholders\":{\"return_response\":\"return_response=True\"},\"translation_domain\":\"homeassistant\"}}"
      ],
      "closed": false
     },
@@ -5247,7 +5247,7 @@
      "send": "{\"id\": 57100, \"type\": \"call_service\", \"domain\": \"zone\", \"service\": \"reload\"}",
      "barrier": 57101,
      "recv": [
-      "{\"id\":57100,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"service_validation_error\",\"message\":\"Validation error: config_validation_err\",\"translation_key\":\"config_validation_err\",\"translation_placeholders\":{\"domain\":\"zone\",\"error\":\"invalid latitude at 'zone[0].latitude'\",\"p_name\":\"zone\",\"config_file\":\"configuration.yaml\",\"line\":\"3\"},\"translation_domain\":\"homeassistant\"}}"
+      "{\"id\":57100,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"service_validation_error\",\"message\":\"Validation error: Invalid config for integration zone at configuration.yaml, line 3: invalid latitude at 'zone[0].latitude'\",\"translation_key\":\"config_validation_err\",\"translation_placeholders\":{\"domain\":\"zone\",\"error\":\"invalid latitude at 'zone[0].latitude'\",\"p_name\":\"zone\",\"config_file\":\"configuration.yaml\",\"line\":\"3\"},\"translation_domain\":\"homeassistant\"}}"
      ],
      "closed": false
     },
@@ -5255,7 +5255,7 @@
      "send": "{\"id\": 57200, \"type\": \"call_service\", \"domain\": \"person\", \"service\": \"reload\"}",
      "barrier": 57201,
      "recv": [
-      "{\"id\":57200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"service_validation_error\",\"message\":\"Validation error: config_validation_err\",\"translation_key\":\"config_validation_err\",\"translation_placeholders\":{\"domain\":\"person\",\"error\":\"required key not provided at 'person[0].id'\",\"p_name\":\"person\",\"config_file\":\"configuration.yaml\",\"line\":\"6\"},\"translation_domain\":\"homeassistant\"}}"
+      "{\"id\":57200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"service_validation_error\",\"message\":\"Validation error: Invalid config for integration person at configuration.yaml, line 6: required key not provided at 'person[0].id'\",\"translation_key\":\"config_validation_err\",\"translation_placeholders\":{\"domain\":\"person\",\"error\":\"required key not provided at 'person[0].id'\",\"p_name\":\"person\",\"config_file\":\"configuration.yaml\",\"line\":\"6\"},\"translation_domain\":\"homeassistant\"}}"
      ],
      "closed": false
     },

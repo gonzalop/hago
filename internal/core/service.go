@@ -279,13 +279,14 @@ func (r *ServiceRegistry) Call(ctx context.Context, domain, service string, data
 }
 
 // Translate renders an English message from embedded strings.json:
-// <domain>.<category>.<key>.message with {placeholders} substituted.
+// <domain>.<category>.<key>.message with {placeholders} substituted; as
+// in async_get_exception_message, the message loses its trailing periods.
 func Translate(domain, category, key string, placeholders map[string]string) string {
 	msg := key
 	if b, ok := metadata.File(domain, "strings.json"); ok {
 		if v, err := pyval.FromJSON(b); err == nil {
 			if m, ok := lookupPath(v, category, key, "message"); ok {
-				msg = m
+				msg = strings.TrimRight(m, ".")
 			}
 		}
 	}

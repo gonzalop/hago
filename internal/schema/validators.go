@@ -220,6 +220,9 @@ func CoerceTuple(v any) (any, error) {
 
 // CoerceEnum is Coerce(<StrEnum>): the value must equal one of the enum
 // values; name is the enum class name used in the message.
+//
+// shortcut: the result is the plain value; CoerceStrEnum gives the member,
+// whose repr shows in error messages, for the schemas that need it.
 func CoerceEnum(name string, values ...string) Validator {
 	quoted := make([]string, len(values))
 	for i, s := range values {
@@ -233,6 +236,27 @@ func CoerceEnum(name string, values ...string) Validator {
 			}
 		}
 		return nil, suggest(Errorf(msg), v, values)
+	}
+}
+
+// CoerceStrEnum is CoerceEnum giving the enum member. names maps the
+// values whose member name is not the upper-cased value.
+func CoerceStrEnum(class string, names map[string]string, values ...string) Validator {
+	coerce := CoerceEnum(class, values...)
+	return func(v any) (any, error) {
+		if s, ok := pyval.AsStr(v); ok {
+			v = s
+		}
+		out, err := coerce(v)
+		if err != nil {
+			return nil, err
+		}
+		s := out.(string)
+		name, ok := names[s]
+		if !ok {
+			name = strings.ToUpper(s)
+		}
+		return pyval.StrEnum{Class: class, Name: name, Value: s}, nil
 	}
 }
 

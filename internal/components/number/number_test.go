@@ -143,7 +143,7 @@ func TestExtraGolden(t *testing.T) {
 }
 
 func TestDeviceClassesSchema(t *testing.T) {
-	if v, err := DeviceClassesSchema("Temperature"); err != nil || v != "temperature" {
+	if v, err := DeviceClassesSchema("Temperature"); err != nil || pyval.Repr(v) != "<NumberDeviceClass.TEMPERATURE: 'temperature'>" {
 		t.Fatal(v, err)
 	}
 }

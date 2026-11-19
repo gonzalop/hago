@@ -39,9 +39,8 @@ var defaultExposedDeviceClasses = map[string]map[string]bool{
 // shortcut: the legacy records of unregistered entities are never purged
 // (HA drops them after 30 days without a state), and their orphan
 // timestamps are not kept. Nothing listens for setting changes, as hago
-// has no assistants yet; without conversation, nothing stores the default
-// exposure of new entities either, so expose_entity/list only has the
-// entities set explicitly.
+// has no assistants yet; of conversation, only its default agent's storing
+// of the default exposure of new entities is done (TrackConversation).
 type ExposedEntities struct {
 	hass     *core.Hass
 	entities *registry.EntityRegistry
@@ -172,6 +171,34 @@ func (e *ExposedEntities) ShouldExpose(assistant, entityID string) bool {
 		return v == true
 	}
 	return e.ExposeNew(assistant) && e.defaultExposed(entityID)
+}
+
+// ExposeDefault is async_should_expose: the stored setting, else the
+// default, which is then stored.
+func (e *ExposedEntities) ExposeDefault(assistant, entityID string) bool {
+	if v := option(e.settings(entityID), assistant, "should_expose"); v != nil {
+		return v == true
+	}
+	on := e.ExposeNew(assistant) && e.defaultExposed(entityID)
+	if err := e.SetOption(assistant, entityID, "should_expose", on); err != nil {
+		e.hass.Log.Error("Storing the exposure of "+entityID+" failed", "error", err)
+	}
+	return on
+}
+
+// TrackConversation is what conversation's async_setup_default_agent does
+// for exposure: once started, the default exposure of every entity with a
+// state, and then of each new one, is stored.
+func (e *ExposedEntities) TrackConversation() {
+	e.hass.Bus.ListenOnce(core.EventHomeAssistantStarted, func(*core.Event) {
+		for _, s := range e.hass.States.All() {
+			e.ExposeDefault("conversation", s.EntityID)
+		}
+		e.hass.TrackStateAddedDomain([]string{core.MatchAll}, func(ev *core.Event) {
+			id, _ := ev.Data.GetStr("entity_id")
+			e.ExposeDefault("conversation", pyval.Str(id))
+		})
+	})
 }
 
 // defaultExposed is _is_default_exposed.

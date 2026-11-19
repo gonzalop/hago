@@ -52,7 +52,7 @@ func validate(v any) (any, error) {
 		}
 	}
 	dc, _ := cfg.GetStr("device_class")
-	dcs, ok := dc.(string)
+	dcs, ok := pyval.AsStr(dc)
 	if !ok {
 		return cfg, nil
 	}

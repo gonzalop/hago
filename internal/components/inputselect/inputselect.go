@@ -137,8 +137,15 @@ func (e *InputSelect) AddedToHass(ctx context.Context) error {
 	return e.Entity.AddedToHass(ctx)
 }
 
-func (e *InputSelect) svError(key string, ph map[string]string) error {
-	return &core.ServiceValidationError{TranslationDomain: Domain, TranslationKey: key, Placeholders: ph}
+// svError is a ServiceValidationError; kv are the placeholders' keys and
+// values, in HA's order.
+func (e *InputSelect) svError(key string, kv ...string) error {
+	ph, order := map[string]string{}, []string{}
+	for i := 0; i < len(kv); i += 2 {
+		ph[kv[i]] = kv[i+1]
+		order = append(order, kv[i])
+	}
+	return &core.ServiceValidationError{TranslationDomain: Domain, TranslationKey: key, Placeholders: ph, Order: order}
 }
 
 // SelectOption implements selectcomp.OptionSelecter.
@@ -146,9 +153,7 @@ func (e *InputSelect) SelectOption(_ context.Context, option string) error {
 	var opts []string
 	e.Mutate(func() { opts = e.AttrOptions })
 	if !slices.Contains(opts, option) {
-		return e.svError("invalid_option", map[string]string{
-			"entity_id": e.EntityID(), "option": option, "options": strings.Join(opts, ", "),
-		})
+		return e.svError("invalid_option", "entity_id", e.EntityID(), "option", option, "options", strings.Join(opts, ", "))
 	}
 	entity.Apply(e, func() { e.AttrCurrentOption = &option })
 	return nil
@@ -163,9 +168,7 @@ func (e *InputSelect) setOptions(opts []string) error {
 		}
 	}
 	if len(dups) > 0 {
-		return e.svError("duplicate_options", map[string]string{
-			"entity_id": e.EntityID(), "duplicates": strings.Join(dups, ", "),
-		})
+		return e.svError("duplicate_options", "entity_id", e.EntityID(), "duplicates", strings.Join(dups, ", "))
 	}
 	var warn string
 	entity.Apply(e, func() {

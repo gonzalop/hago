@@ -514,7 +514,7 @@ func registerSerialization(e *Env) {
 			o.EnsureASCII, o.StrKeys = true, true
 			return pyval.JSONDumps(a[0], o)
 		}
-		o.Orjson = true
+		o.Orjson, o.PassthroughDatetime = true, true
 		o.Default = func(v any) (any, error) {
 			// orjson prints the C type name: module-qualified for the
 			// datetime types, bare for builtins.

@@ -2,6 +2,8 @@ package collection
 
 import (
 	"context"
+	"crypto/md5"
+	"encoding/hex"
 	"sync"
 
 	"github.com/gonzalop/hago/internal/entity"
@@ -52,9 +54,18 @@ func SyncEntities(c *Collection, m *entity.Manager, comp *entity.Component, crea
 				delete(entities, ch.ID)
 				mu.Unlock()
 			case Updated:
-				if e := get(ch.ID); e != nil {
-					e.UpdateConfig(ch.Item)
+				e := get(ch.ID)
+				if e == nil {
+					continue
 				}
+				// A storage collection's change carries the item's hash,
+				// which goes to the registry options first.
+				if eid := e.EntityBase().EntityID(); c.store != nil && reg.Get(eid) != nil {
+					if _, err := reg.UpdateEntityOptions(eid, "collection", pyval.DictOf("hash", itemHash(ch.Item))); err != nil {
+						m.Hass().Log.Error("Error storing the collection hash", "entity_id", eid, "err", err)
+					}
+				}
+				e.UpdateConfig(ch.Item)
 			}
 		}
 		if len(added) > 0 {
@@ -63,4 +74,11 @@ func SyncEntities(c *Collection, m *entity.Manager, comp *entity.Component, crea
 			}
 		}
 	})
+}
+
+// itemHash is _hash_item: the md5 of the item's compact JSON.
+func itemHash(item *pyval.Dict) string {
+	b, _ := pyval.Orjson(item)
+	sum := md5.Sum(b)
+	return hex.EncodeToString(sum[:])
 }

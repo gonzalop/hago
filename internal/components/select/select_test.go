@@ -123,7 +123,7 @@ func TestValidationErrors(t *testing.T) {
 
 	err := call(env, ServiceSelectOption, pyval.DictOf("entity_id", "select.s", "option", int64(5)))
 	wantSVE(t, err, "not_valid_option", map[string]string{"entity_id": "select.s", "option": "5", "options": "a, b"})
-	if err.Error() != "Option 5 is not valid for entity select.s, valid options are: a, b." {
+	if err.Error() != "Option 5 is not valid for entity select.s, valid options are: a, b" {
 		t.Fatalf("message %q", err)
 	}
 	err = call(env, ServiceSelectOption, pyval.DictOf("entity_id", "select.e", "option", "a"))
@@ -132,7 +132,7 @@ func TestValidationErrors(t *testing.T) {
 		err = call(env, svc, pyval.DictOf("entity_id", "select.e"))
 		wantSVE(t, err, "no_options", map[string]string{"entity_id": "select.e"})
 	}
-	if err.Error() != "Entity select.e has no options to select from." {
+	if err.Error() != "Entity select.e has no options to select from" {
 		t.Fatalf("message %q", err)
 	}
 	if len(s.got)+len(e.got) != 0 {
