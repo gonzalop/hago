@@ -21,6 +21,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/logger"
 	"github.com/gonzalop/hago/internal/components/lovelace"
 	"github.com/gonzalop/hago/internal/components/person"
+	"github.com/gonzalop/hago/internal/components/platforms"
 	"github.com/gonzalop/hago/internal/components/schedule"
 	"github.com/gonzalop/hago/internal/components/systemlog"
 	templatecomp "github.com/gonzalop/hago/internal/components/template"
@@ -153,7 +154,9 @@ var frontendSchemas = map[string]func(c *config.Config, logErr func(string)) sch
 //
 // shortcut: of the integrations HA knows, hago validates group, person,
 // template, zone, frontend, lovelace, http, logger, system_log, the
-// helpers (input_*, counter, timer, schedule) and the ones without options; every other section is
+// helpers (input_*, counter, timer, schedule), the platform entries of the
+// entity domains hago has (against PLATFORM_SCHEMA_BASE only, see
+// platforms.Check) and the ones without options; every other section is
 // reported as not supported (hago ignores it). Domains are checked in
 // config order (HA uses a set).
 func Check(dir string, log *slog.Logger) *Result {
@@ -222,6 +225,25 @@ func Check(dir string, log *slog.Logger) *Result {
 				l.Items = append(l.Items, s)
 			}
 			_ = r.Components.Set(d, l)
+		case platforms.Domains[d] != nil:
+			l := pyval.NewList()
+			for _, e := range platforms.Check(c, d) {
+				switch e.Kind {
+				case platforms.Invalid:
+					r.addWarning(c.SchemaErrorAt(e.Err, e.Item.Path, d, ""), d, e.Item.Config)
+					continue
+				case platforms.NotFound:
+					r.addWarning(platformError(d, e.Platform, platforms.NotFoundMsg(e.Platform)), "", nil)
+					continue
+				case platforms.NoModule:
+					r.addWarning(platformError(d, e.Platform, platforms.NoModuleMsg(e.Platform, d)), "", nil)
+					continue
+				case platforms.Unsupported:
+					r.addWarning(platforms.UnsupportedMsg(e.Platform, d), "", nil)
+				}
+				l.Items = append(l.Items, e.Config)
+			}
+			_ = r.Components.Set(d, l)
 		case emptySchema[d]:
 			if v := c.Domain(d); pyval.Truthy(v) {
 				r.addWarning(fmt.Sprintf("The %s integration does not support any configuration parameters, got %s. "+
@@ -233,6 +255,10 @@ func Check(dir string, log *slog.Logger) *Result {
 		}
 	}
 	return r
+}
+
+func platformError(domain, p, msg string) string {
+	return "Platform error '" + domain + "' from integration '" + p + "' - " + msg
 }
 
 // checkCore validates the homeassistant section (CORE_CONFIG_SCHEMA) and

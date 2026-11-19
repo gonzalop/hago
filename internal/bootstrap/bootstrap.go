@@ -40,6 +40,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/onboarding"
 	"github.com/gonzalop/hago/internal/components/persistentnotification"
 	"github.com/gonzalop/hago/internal/components/person"
+	"github.com/gonzalop/hago/internal/components/platforms"
 	"github.com/gonzalop/hago/internal/components/repairs"
 	"github.com/gonzalop/hago/internal/components/schedule"
 	"github.com/gonzalop/hago/internal/components/systemhealth"
@@ -248,15 +249,35 @@ func Start(o Options) (*Instance, error) {
 			return nil, err
 		}
 		var extra []string
-		if templatecomp.HasConfig(yamlCfg) {
+		templateUp := false
+		setupTemplate := func() error {
+			if templateUp {
+				return nil
+			}
+			templateUp = true
 			ti, err := templatecomp.Setup(context.Background(), templatecomp.Options{Entities: m, Auth: am, Templates: templates,
 				Config: yamlCfg, Load: loadYAML})
 			if err != nil {
+				return err
+			}
+			extra = append(append(extra, templatecomp.Domain), ti.Components...)
+			return nil
+		}
+		if templatecomp.HasConfig(yamlCfg) {
+			if err := setupTemplate(); err != nil {
 				in.Stop(context.Background())
 				return nil, err
 			}
-			extra = append(append(extra, templatecomp.Domain), ti.Components...)
 		}
+		// The entity domains with a section, and their platform entries
+		// (a platform's integration, such as template, is set up first).
+		comps, err := platforms.Setup(platforms.Options{Entities: m, Config: yamlCfg, Issues: reg.Issues, Log: o.Log,
+			NotifySetupError: notifications.NotifySetupError, Template: setupTemplate})
+		if err != nil {
+			in.Stop(context.Background())
+			return nil, err
+		}
+		extra = append(extra, comps...)
 		if err := tag.Setup(m, in.WS); err != nil {
 			in.Stop(context.Background())
 			return nil, err

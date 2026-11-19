@@ -1592,5 +1592,185 @@
    }
   },
   "logs": []
+ },
+ {
+  "name": "platform_template",
+  "yaml": "sensor:\n  - platform: template\n    sensors:\n      a:\n        value_template: '{{ 1 }}'\nbinary_sensor:\n  - platform: template\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "sensor",
+   "binary_sensor"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "sensor": [
+    {
+     "platform": "template",
+     "sensors": {
+      "a": {
+       "value_template": "{{ 1 }}"
+      }
+     }
+    }
+   ],
+   "binary_sensor": [
+    {
+     "platform": "template"
+    }
+   ]
+  },
+  "logs": []
+ },
+ {
+  "name": "platform_unknown",
+  "yaml": "sensor:\n  - platform: nonexistent_xyz\n",
+  "errors": {},
+  "warnings": {
+   "General Warnings": [
+    "Platform error 'sensor' from integration 'nonexistent_xyz' - Integration 'nonexistent_xyz' not found."
+   ]
+  },
+  "components": [
+   "homeassistant",
+   "sensor"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "sensor": []
+  },
+  "logs": []
+ },
+ {
+  "name": "platform_missing",
+  "yaml": "sensor:\n  - name: x\n  - platform: [a]\n",
+  "errors": {},
+  "warnings": {
+   "sensor": [
+    "Invalid config for 'sensor' at configuration.yaml, line 2: required key 'platform' not provided",
+    {
+     "name": "x"
+    },
+    "Invalid config for 'sensor' at configuration.yaml, line 3: value should be a string for dictionary value 'platform', got ['a']",
+    {
+     "platform": [
+      "a"
+     ]
+    }
+   ]
+  },
+  "components": [
+   "homeassistant",
+   "sensor"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "sensor": []
+  },
+  "logs": []
+ },
+ {
+  "name": "platform_scan_interval",
+  "yaml": "switch:\n  - platform: template\n    scan_interval: abc\n    entity_namespace: 5\n  - platform: template\n    scan_interval: 30\n    entity_namespace: ns\n",
+  "errors": {},
+  "warnings": {
+   "switch": [
+    "Invalid config for 'switch' at configuration.yaml, line 3: offset abc should be format 'HH:MM', 'HH:MM:SS' or 'HH:MM:SS.F' for dictionary value 'scan_interval', got 'abc'",
+    {
+     "platform": "template",
+     "scan_interval": "abc",
+     "entity_namespace": 5
+    }
+   ]
+  },
+  "components": [
+   "homeassistant",
+   "switch"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "switch": [
+    {
+     "platform": "template",
+     "scan_interval": "0:00:30",
+     "entity_namespace": "ns"
+    }
+   ]
+  },
+  "logs": []
+ },
+ {
+  "name": "platform_numbered",
+  "yaml": "sensor:\n  platform: template\nsensor 2:\n  - platform: template\n    scan_interval: '00:01'\nsensor 3:\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "sensor"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "sensor": [
+    {
+     "platform": "template"
+    },
+    {
+     "platform": "template",
+     "scan_interval": "0:01:00"
+    }
+   ]
+  },
+  "logs": []
+ },
+ {
+  "name": "platform_no_module",
+  "yaml": "text:\n  - platform: template\nlight:\n  - platform: template\n    lights: {}\n",
+  "errors": {},
+  "warnings": {
+   "General Warnings": [
+    "Platform error 'text' from integration 'template' - No module named 'homeassistant.components.template.text'"
+   ]
+  },
+  "components": [
+   "homeassistant",
+   "light",
+   "text"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "light": [
+    {
+     "platform": "template",
+     "lights": {}
+    }
+   ],
+   "text": []
+  },
+  "logs": []
  }
 ]

@@ -258,3 +258,11 @@ func timeDelta(v any) (any, error) {
 
 // TimePeriod is cv.time_period: a string, seconds, a timedelta or a dict.
 var TimePeriod = Any(TimePeriodStr, TimePeriodSeconds, timeDelta, TimePeriodDict)
+
+// PlatformSchemaBase is cv.PLATFORM_SCHEMA_BASE: an entity platform entry
+// of an entity domain's section, its other options kept.
+var PlatformSchemaBase = NewDict(AllowExtra,
+	F(Required("platform"), String),
+	F(Optional("entity_namespace"), String),
+	F(Optional("scan_interval"), TimePeriod),
+)

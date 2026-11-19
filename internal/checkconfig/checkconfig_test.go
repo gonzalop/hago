@@ -2,6 +2,7 @@ package checkconfig
 
 import (
 	"encoding/json"
+	"fmt"
 	"io"
 	"log/slog"
 	"os"
@@ -23,7 +24,7 @@ type goldenCase struct {
 	// Core is the validated homeassistant section, null when invalid.
 	Core json.RawMessage `json:"core"`
 	// Sections are the validated frontend, lovelace, http, logger and
-	// system_log sections.
+	// system_log sections, and the entity domains' platform entries.
 	Sections map[string]json.RawMessage `json:"sections"`
 }
 
@@ -39,7 +40,14 @@ var differs = map[string]string{
 
 func dumps(t *testing.T, v any) string {
 	t.Helper()
-	s, err := pyval.JSONDumps(v, pyval.JSONOptions{Indent: -1})
+	// The recorder writes a timedelta as its str().
+	timedelta := func(v any) (any, error) {
+		if d, ok := v.(pyval.TimeDelta); ok {
+			return pyval.Str(d), nil
+		}
+		return nil, fmt.Errorf("%T is not JSON serializable", v)
+	}
+	s, err := pyval.JSONDumps(v, pyval.JSONOptions{Indent: -1, Default: timedelta})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -122,7 +130,7 @@ func TestGolden(t *testing.T) {
 			if got, want := dumps(t, core), dumps(t, want); got != want {
 				t.Errorf("core:\n got %s\nwant %s", got, want)
 			}
-			for _, d := range []string{"frontend", "lovelace", "http", "logger", "system_log"} {
+			for _, d := range []string{"frontend", "lovelace", "http", "logger", "system_log", "sensor", "binary_sensor", "switch", "light", "text"} {
 				got, _ := r.Components.GetStr(d)
 				want, err := pyval.FromJSON(c.Sections[d])
 				if c.Sections[d] == nil {

@@ -11,6 +11,7 @@ problems, such as invalid template sections). hago's internal/checkconfig
 tests replay it.
 """
 
+import datetime
 import ipaddress
 import json
 import logging
@@ -25,6 +26,9 @@ from homeassistant.scripts import check_config  # noqa: E402
 
 # The fatal error path prints with colorlog, which the venv lacks.
 check_config.color = lambda _color, *args, reset=None: " ".join(args)
+
+# The sections whose validated config the golden keeps.
+SECTIONS = ("frontend", "lovelace", "http", "logger", "system_log", "sensor", "binary_sensor", "switch", "light", "text")
 
 PKG = "homeassistant:\n  packages:\n"
 
@@ -142,10 +146,21 @@ CASES = {
     "system_log_ok": "system_log:\n  max_entries: '10'\n  fire_event: yes\n",
     "system_log_bad": "default_config:\nsystem_log:\n  max_entries: -1\n  fire_event: maybe\n  x: 1\n",
     "system_log_null": "system_log:\n",
+    "platform_template": "sensor:\n  - platform: template\n    sensors:\n      a:\n        value_template: '{{ 1 }}'\n"
+    + "binary_sensor:\n  - platform: template\n",
+    "platform_unknown": "sensor:\n  - platform: nonexistent_xyz\n",
+    "platform_missing": "sensor:\n  - name: x\n  - platform: [a]\n",
+    "platform_scan_interval": "switch:\n  - platform: template\n    scan_interval: abc\n    entity_namespace: 5\n"
+    + "  - platform: template\n    scan_interval: 30\n    entity_namespace: ns\n",
+    "platform_numbered": "sensor:\n  platform: template\nsensor 2:\n  - platform: template\n    scan_interval: '00:01'\n"
+    + "sensor 3:\n",
+    "platform_no_module": "text:\n  - platform: template\nlight:\n  - platform: template\n    lights: {}\n",
 }
 
 
 def plain(v):
+    if isinstance(v, datetime.timedelta):
+        return str(v)
     if isinstance(v, re.Pattern):
         return v.pattern
     if isinstance(v, (ipaddress.IPv4Network, ipaddress.IPv6Network)):
@@ -188,7 +203,7 @@ def main():
                 "core": plain(res.get("components", {}).get("homeassistant")),
                 "sections": {
                     k: plain(res["components"][k])
-                    for k in ("frontend", "lovelace", "http", "logger", "system_log")
+                    for k in SECTIONS
                     if k in res.get("components", {})
                 },
                 "logs": capture.lines,

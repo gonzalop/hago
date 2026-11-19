@@ -1,0 +1,204 @@
+[
+ {
+  "name": "template",
+  "yaml": "sensor:\n  - platform: template\n    sensors:\n      a:\n        value_template: '{{ 1 }}'\n  - platform: template\nbinary_sensor:\n  - platform: template\n",
+  "logs": [
+   [
+    "ERROR",
+    "homeassistant.components.template.helpers",
+    "Configuring the template integration under the sensor platform key is not supported, it must be configured under its own template key instead"
+   ],
+   [
+    "ERROR",
+    "homeassistant.components.template.helpers",
+    "Configuring the template integration under the sensor platform key is not supported, it must be configured under its own template key instead"
+   ],
+   [
+    "ERROR",
+    "homeassistant.components.template.helpers",
+    "Configuring the template integration under the binary_sensor platform key is not supported, it must be configured under its own template key instead"
+   ]
+  ],
+  "issues": [
+   {
+    "issue_id": "platform_integration_no_support_sensor_template",
+    "issue_domain": "template",
+    "is_fixable": false,
+    "learn_more_url": "https://www.home-assistant.io/integrations/template/#sensor",
+    "severity": "error",
+    "translation_key": "platform_config_not_supported",
+    "translation_placeholders": {
+     "platform_domain": "sensor",
+     "integration_domain": "template",
+     "platform_key": "platform: template",
+     "yaml_example": "```yaml\nsensor:\n  - platform: template\n```"
+    }
+   },
+   {
+    "issue_id": "platform_integration_no_support_binary_sensor_template",
+    "issue_domain": "template",
+    "is_fixable": false,
+    "learn_more_url": "https://www.home-assistant.io/integrations/template/#binary-sensor",
+    "severity": "error",
+    "translation_key": "platform_config_not_supported",
+    "translation_placeholders": {
+     "platform_domain": "binary_sensor",
+     "integration_domain": "template",
+     "platform_key": "platform: template",
+     "yaml_example": "```yaml\nbinary_sensor:\n  - platform: template\n```"
+    }
+   }
+  ],
+  "notifications": {},
+  "components": [
+   "binary_sensor",
+   "sensor",
+   "template",
+   "template.binary_sensor",
+   "template.sensor"
+  ]
+ },
+ {
+  "name": "template_with_section",
+  "yaml": "template:\n  - sensor:\n      - name: S\n        state: '{{ 1 }}'\nswitch:\n  - platform: template\n",
+  "logs": [
+   [
+    "ERROR",
+    "homeassistant.components.template.helpers",
+    "Configuring the template integration under the switch platform key is not supported, it must be configured under its own template key instead"
+   ]
+  ],
+  "issues": [
+   {
+    "issue_id": "platform_integration_no_support_switch_template",
+    "issue_domain": "template",
+    "is_fixable": false,
+    "learn_more_url": "https://www.home-assistant.io/integrations/template/#switch",
+    "severity": "error",
+    "translation_key": "platform_config_not_supported",
+    "translation_placeholders": {
+     "platform_domain": "switch",
+     "integration_domain": "template",
+     "platform_key": "platform: template",
+     "yaml_example": "```yaml\nswitch:\n  - platform: template\n```"
+    }
+   }
+  ],
+  "notifications": {},
+  "components": [
+   "sensor",
+   "switch",
+   "template",
+   "template.sensor",
+   "template.switch"
+  ]
+ },
+ {
+  "name": "unknown",
+  "yaml": "sensor:\n  - platform: nonexistent_xyz\n",
+  "logs": [
+   [
+    "ERROR",
+    "homeassistant.config",
+    "Platform error: sensor - Integration 'nonexistent_xyz' not found."
+   ]
+  ],
+  "issues": [],
+  "notifications": {},
+  "components": [
+   "sensor"
+  ]
+ },
+ {
+  "name": "invalid",
+  "yaml": "sensor:\n  - name: x\n  - platform: template\n    scan_interval: abc\n",
+  "logs": [
+   [
+    "ERROR",
+    "homeassistant.config",
+    "Invalid config for 'sensor' at configuration.yaml, line 2: required key 'platform' not provided, please check the docs at https://www.home-assistant.io/integrations/sensor"
+   ],
+   [
+    "ERROR",
+    "homeassistant.config",
+    "Invalid config for 'sensor' at configuration.yaml, line 4: offset abc should be format 'HH:MM', 'HH:MM:SS' or 'HH:MM:SS.F' for dictionary value 'scan_interval', got 'abc', please check the docs at https://www.home-assistant.io/integrations/sensor"
+   ]
+  ],
+  "issues": [],
+  "notifications": {
+   "invalid_config": {
+    "title": "Invalid config",
+    "message": "The following integrations and platforms could not be set up:\n\n - [sensor](https://www.home-assistant.io/integrations/sensor) ([Show logs](/config/logs?filter=sensor))\n\nPlease check your config and [logs](/config/logs)."
+   }
+  },
+  "components": [
+   "sensor"
+  ]
+ },
+ {
+  "name": "numbered",
+  "yaml": "light:\n  platform: template\nlight 2:\n  - platform: template\nlight 3:\nbutton:\n",
+  "logs": [
+   [
+    "ERROR",
+    "homeassistant.components.template.helpers",
+    "Configuring the template integration under the light platform key is not supported, it must be configured under its own template key instead"
+   ],
+   [
+    "ERROR",
+    "homeassistant.components.template.helpers",
+    "Configuring the template integration under the light platform key is not supported, it must be configured under its own template key instead"
+   ]
+  ],
+  "issues": [
+   {
+    "issue_id": "platform_integration_no_support_light_template",
+    "issue_domain": "template",
+    "is_fixable": false,
+    "learn_more_url": "https://www.home-assistant.io/integrations/template/#light",
+    "severity": "error",
+    "translation_key": "platform_config_not_supported",
+    "translation_placeholders": {
+     "platform_domain": "light",
+     "integration_domain": "template",
+     "platform_key": "platform: template",
+     "yaml_example": "```yaml\nlight:\n  - platform: template\n```"
+    }
+   }
+  ],
+  "notifications": {},
+  "components": [
+   "button",
+   "light",
+   "template",
+   "template.light"
+  ]
+ },
+ {
+  "name": "no_module",
+  "yaml": "text:\n  - platform: template\n",
+  "logs": [
+   [
+    "ERROR",
+    "homeassistant.config",
+    "Platform error: text - No module named 'homeassistant.components.template.text'"
+   ]
+  ],
+  "issues": [],
+  "notifications": {},
+  "components": [
+   "text"
+  ]
+ },
+ {
+  "name": "empty",
+  "yaml": "number:\nselect: []\n",
+  "logs": [],
+  "issues": [],
+  "notifications": {},
+  "components": [
+   "number",
+   "select"
+  ]
+ }
+]

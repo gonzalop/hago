@@ -5,6 +5,8 @@ package persistentnotification
 
 import (
 	"context"
+	"slices"
+	"strings"
 	"sync"
 
 	"github.com/gonzalop/hago/internal/auth"
@@ -33,6 +35,10 @@ type Notifications struct {
 	order []string
 	items map[string]*pyval.Dict
 	subs  []*func(string, *pyval.Dict)
+
+	// setupErrors are the components async_notify_setup_error listed,
+	// in order, with their links.
+	setupErrors [][2]string
 }
 
 // New returns an empty set of notifications; Setup adds the services and
@@ -67,6 +73,32 @@ func (n *Notifications) Create(message string, title *string, id string) {
 // Notify is Create with the httpapi.Notifier signature.
 func (n *Notifications) Notify(message, title, id string) { n.Create(message, &title, id) }
 
+// NotifySetupError is setup.async_notify_setup_error: the "Invalid
+// config" notification listing every component or platform that could
+// not be set up, with its documentation link when known.
+func (n *Notifications) NotifySetupError(component, link string) {
+	n.mu.Lock()
+	i := slices.IndexFunc(n.setupErrors, func(e [2]string) bool { return e[0] == component })
+	switch {
+	case i < 0:
+		n.setupErrors = append(n.setupErrors, [2]string{component, link})
+	case n.setupErrors[i][1] == "":
+		n.setupErrors[i][1] = link
+	}
+	var b strings.Builder
+	b.WriteString("The following integrations and platforms could not be set up:\n\n")
+	for _, e := range n.setupErrors {
+		part := e[0]
+		if e[1] != "" {
+			part = "[" + e[0] + "](" + e[1] + ")"
+		}
+		b.WriteString(" - " + part + " ([Show logs](/config/logs?filter=" + e[0] + "))\n")
+	}
+	n.mu.Unlock()
+	b.WriteString("\nPlease check your config and [logs](/config/logs).")
+	n.Notify(b.String(), "Invalid config", "invalid_config")
+}
+
 // Dismiss removes a notification (async_dismiss).
 func (n *Notifications) Dismiss(id string) {
 	n.mu.Lock()
@@ -93,6 +125,13 @@ func (n *Notifications) DismissAll() {
 	n.order, n.items = nil, map[string]*pyval.Dict{}
 	n.mu.Unlock()
 	n.send(Removed, all)
+}
+
+// All returns the notifications by id, in creation order.
+func (n *Notifications) All() *pyval.Dict {
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	return n.snapshotLocked()
 }
 
 func (n *Notifications) snapshotLocked() *pyval.Dict {

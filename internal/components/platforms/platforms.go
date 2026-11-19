@@ -1,0 +1,215 @@
+// Package platforms is the entity platform sections of configuration.yaml
+// (sensor:, light:, ... with "- platform: <integration>" entries): their
+// validation (the platform part of async_process_component_config and
+// check_config) and their setup (EntityComponent.async_setup).
+//
+// shortcut: hago has no YAML platforms yet. platform: template gets HA's
+// repair issue (the pinned release no longer sets it up); every other
+// integration's platform is reported as not supported, without its
+// PLATFORM_SCHEMA.
+package platforms
+
+import (
+	"log/slog"
+	"slices"
+	"strings"
+
+	"github.com/gonzalop/hago/internal/components/binarysensor"
+	"github.com/gonzalop/hago/internal/components/button"
+	"github.com/gonzalop/hago/internal/components/light"
+	"github.com/gonzalop/hago/internal/components/number"
+	selectcomp "github.com/gonzalop/hago/internal/components/select"
+	"github.com/gonzalop/hago/internal/components/sensor"
+	switchcomp "github.com/gonzalop/hago/internal/components/switch"
+	"github.com/gonzalop/hago/internal/components/text"
+	"github.com/gonzalop/hago/internal/config"
+	"github.com/gonzalop/hago/internal/entity"
+	"github.com/gonzalop/hago/internal/metadata"
+	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/registry"
+	"github.com/gonzalop/hago/internal/schema"
+)
+
+// Domains are the entity domains hago has, with their component setup.
+var Domains = map[string]func(*entity.Manager) *entity.Component{
+	binarysensor.Domain: binarysensor.Setup,
+	button.Domain:       button.Setup,
+	light.Domain:        light.Setup,
+	number.Domain:       number.Setup,
+	selectcomp.Domain:   selectcomp.Setup,
+	sensor.Domain:       sensor.Setup,
+	switchcomp.Domain:   switchcomp.Setup,
+	text.Domain:         text.Setup,
+}
+
+const templateDomain = "template"
+
+// templatePlatforms are the entity domains with a platform module in the
+// template integration (of those in Domains).
+var templatePlatforms = map[string]bool{
+	binarysensor.Domain: true, button.Domain: true, light.Domain: true, number.Domain: true,
+	selectcomp.Domain: true, sensor.Domain: true, switchcomp.Domain: true,
+}
+
+// Result kinds of an entry.
+const (
+	Valid       = iota // validated, its integration's platform loads
+	Invalid            // PLATFORM_SCHEMA_BASE failed: Err
+	NotFound           // no such integration
+	NoModule           // the integration has no platform for the domain
+	Unsupported        // an integration hago lacks the platform of
+)
+
+// Entry is one platform entry of a domain's sections, checked.
+type Entry struct {
+	Item config.PlatformItem
+	Kind int
+	// Platform is the validated platform name; Config the validated entry.
+	Platform string
+	Config   *pyval.Dict
+	Err      error
+}
+
+// Check validates domain's platform entries against PLATFORM_SCHEMA_BASE
+// and finds their integrations.
+//
+// shortcut: the platform name is the validated one; HA looks up the raw
+// value (and its check crashes on a non-string one).
+func Check(c *config.Config, domain string) []Entry {
+	var out []Entry
+	for _, it := range c.PerPlatform(domain) {
+		e := Entry{Item: it}
+		v, err := schema.PlatformSchemaBase.Validate(it.Config)
+		if err != nil {
+			e.Kind, e.Err = Invalid, err
+			out = append(out, e)
+			continue
+		}
+		e.Config = v.(*pyval.Dict)
+		p, _ := e.Config.GetStr("platform")
+		e.Platform = p.(string)
+		switch {
+		case !metadata.Integration(e.Platform):
+			e.Kind = NotFound
+		case e.Platform != templateDomain:
+			e.Kind = Unsupported
+		case !templatePlatforms[domain]:
+			e.Kind = NoModule
+		}
+		out = append(out, e)
+	}
+	return out
+}
+
+// NotFoundMsg is IntegrationNotFound's message.
+func NotFoundMsg(p string) string { return "Integration '" + p + "' not found." }
+
+// NoModuleMsg is the ModuleNotFoundError of a missing platform module.
+func NoModuleMsg(p, domain string) string {
+	return "No module named 'homeassistant.components." + p + "." + domain + "'"
+}
+
+// UnsupportedMsg is hago's message for a platform it lacks.
+func UnsupportedMsg(p, domain string) string {
+	return "hago does not support the " + domain + " platform of the " + p + " integration yet; its configuration is ignored"
+}
+
+// Options configure Setup.
+type Options struct {
+	Entities *entity.Manager
+	Config   *config.Config
+	Issues   *registry.IssueRegistry
+	// NotifySetupError is async_notify_setup_error.
+	NotifySetupError func(component, link string)
+	Log              *slog.Logger
+	// Template sets the template integration up if it is not (a
+	// platform's integration is set up before its platforms).
+	Template func() error
+}
+
+// Setup sets up the entity domains with a section in the config, in
+// config order, and their platform entries. It returns the components it
+// set up (domains, and <integration>.<domain> per platform).
+func Setup(o Options) ([]string, error) {
+	var comps []string
+	for i := range o.Config.Data.Len() {
+		k, _ := o.Config.Data.At(i)
+		s, ok := k.(string)
+		if !ok {
+			continue
+		}
+		domain := config.DomainOf(s)
+		if Domains[domain] == nil || slices.Contains(comps, domain) {
+			continue
+		}
+		if o.Entities.Component(domain) == nil {
+			Domains[domain](o.Entities)
+		}
+		comps = append(comps, domain)
+		added, err := setupDomain(o, domain)
+		if err != nil {
+			return nil, err
+		}
+		for _, c := range added {
+			if !slices.Contains(comps, c) {
+				comps = append(comps, c)
+			}
+		}
+	}
+	return comps, nil
+}
+
+// setupDomain is the platform part of async_process_component_config and
+// async_handle_component_errors, then EntityComponent.async_setup.
+func setupDomain(o Options, domain string) ([]string, error) {
+	docs := metadata.Documentation(domain)
+	entries := Check(o.Config, domain)
+	for _, e := range entries {
+		switch e.Kind {
+		case Invalid:
+			o.Log.Error(o.Config.SchemaErrorAt(e.Err, e.Item.Path, domain, docs))
+			if o.NotifySetupError != nil {
+				o.NotifySetupError(domain, docs)
+			}
+		case NotFound:
+			o.Log.Error("Platform error: " + domain + " - " + NotFoundMsg(e.Platform))
+		case NoModule:
+			o.Log.Error("Platform error: " + domain + " - " + NoModuleMsg(e.Platform, domain))
+		}
+	}
+	var comps []string
+	for _, e := range entries {
+		switch e.Kind {
+		case Valid:
+			if err := o.Template(); err != nil {
+				return nil, err
+			}
+			legacyTemplate(o, domain)
+			if full := templateDomain + "." + domain; !slices.Contains(comps, full) {
+				comps = append(comps, full)
+			}
+		case Unsupported:
+			o.Log.Warn(UnsupportedMsg(e.Platform, domain))
+		}
+	}
+	return comps, nil
+}
+
+// legacyTemplate is the legacy branch of async_setup_template_platform:
+// async_create_platform_template_not_supported_issue.
+func legacyTemplate(o Options, domain string) {
+	o.Log.Error("Configuring the " + templateDomain + " integration under the " + domain +
+		" platform key is not supported, it must be configured under its own " + templateDomain + " key instead")
+	if o.Issues == nil {
+		return
+	}
+	platformKey := "platform: " + templateDomain
+	_, _ = o.Issues.GetOrCreate("homeassistant", "platform_integration_no_support_"+domain+"_"+templateDomain, registry.IssueCreate{
+		IssueDomain:    new(templateDomain),
+		LearnMoreURL:   new("https://www.home-assistant.io/integrations/template/#" + strings.ReplaceAll(domain, "_", "-")),
+		Severity:       registry.SeverityError,
+		TranslationKey: "platform_config_not_supported",
+		TranslationPlaceholders: pyval.DictOf("platform_domain", domain, "integration_domain", templateDomain,
+			"platform_key", platformKey, "yaml_example", "```yaml\n"+domain+":\n  - "+platformKey+"\n```"),
+	})
+}

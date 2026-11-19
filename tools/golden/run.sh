@@ -219,6 +219,16 @@ run_config() {
 		exit 1
 	}
 	echo ">> wrote $out" >&2
+	out="$REPO/testdata/golden/platforms"
+	mkdir -p "$out"
+	echo ">> recording platform_cases" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/platform_cases.py" "$out/cases.json") \
+		>"$TMP/platforms.log" 2>&1 || {
+		tail -n 30 "$TMP/platforms.log" >&2
+		echo "platform_cases failed; see $TMP/platforms.log" >&2
+		exit 1
+	}
+	echo ">> wrote $out" >&2
 }
 
 run_templates() {
