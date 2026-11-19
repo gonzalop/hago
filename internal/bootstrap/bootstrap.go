@@ -167,8 +167,10 @@ func Start(o Options) (*Instance, error) {
 	in.Auth = am
 	if o.HTTP {
 		notifications := persistentnotification.New(h)
+		httpYAML, httpOK := yamlCfg.Process(o.Log, httpapi.Domain, httpapi.ConfigSchema(func(m string) { o.Log.Warn(m) }, yamlCfg.Near))
+		httpSection, _ := httpYAML.(*pyval.Dict)
 		srv, store, err := httpapi.Setup(h, httpapi.Options{Log: o.Log, Issues: reg.Issues, Config: cfg, Auth: am.HTTPAuth(),
-			Notify: notifications.Notify})
+			Notify: notifications.Notify, YAML: httpSection, InvalidYAML: !httpOK})
 		if err != nil {
 			return nil, err
 		}
@@ -209,7 +211,7 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		systemlog.Setup(h, logStore, in.WS)
+		systemlog.Setup(h, logStore, in.WS, section(yamlCfg, o.Log, systemlog.Domain, systemlog.ConfigSchema))
 		health := systemhealth.Setup(h, cfg, in.WS)
 		netw := network.Setup(h, srv, in.WS)
 		health.Register("network", "/config/network", netw.SystemHealthInfo)
@@ -217,7 +219,8 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		logger.Setup(h, cfg, logger.Options{Auth: am, WS: in.WS, Level: o.LogLevel})
+		logger.Setup(h, cfg, logger.Options{Auth: am, WS: in.WS, Level: o.LogLevel, Issues: reg.Issues,
+			YAML: section(yamlCfg, o.Log, logger.Domain, logger.ConfigSchema), SetFilters: logStore.SetFilters})
 		blueprint.Setup(in.WS)
 		loadYAML := func() (*config.Config, error) { return config.Load(o.ConfigDir, o.Log) }
 		logErr := func(m string) { o.Log.Error(m) }
@@ -296,7 +299,7 @@ func Start(o Options) (*Instance, error) {
 			return nil, err
 		}
 		ll, err := lovelace.Setup(h, lovelace.Options{Auth: am, WS: in.WS, Frontend: in.Frontend, Log: o.Log,
-			Config:   section(yamlCfg, o.Log, lovelace.Domain, lovelace.ConfigSchema(logErr, lovelace.Near(yamlCfg))),
+			Config:   section(yamlCfg, o.Log, lovelace.Domain, lovelace.ConfigSchema(logErr, yamlCfg.Near)),
 			LoadYAML: loadYAML})
 		if err != nil {
 			in.Stop(context.Background())
@@ -381,7 +384,8 @@ func section(c *config.Config, log *slog.Logger, domain string, sch schema.Valid
 	if !ok {
 		return nil
 	}
-	return v.(*pyval.Dict)
+	d, _ := v.(*pyval.Dict) // nil for an absent section
+	return d
 }
 
 // processCoreConfig applies the homeassistant section of configuration.yaml

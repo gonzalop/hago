@@ -616,6 +616,49 @@ func IsDir(v any) (any, error) {
 	return nil, Errorf("not a directory")
 }
 
+// IsFile is cv.isfile: the path, with "~" expanded, of a readable file.
+func IsFile(v any) (any, error) {
+	if v == nil {
+		return nil, Errorf("None is not file")
+	}
+	p := pyval.Str(v)
+	if p == "~" || strings.HasPrefix(p, "~/") {
+		if home, err := os.UserHomeDir(); err == nil {
+			p = home + p[1:]
+		}
+	}
+	if st, err := os.Stat(p); err != nil || !st.Mode().IsRegular() {
+		return nil, Errorf("not a file")
+	}
+	f, err := os.Open(p)
+	if err != nil {
+		return nil, Errorf("file not readable")
+	}
+	_ = f.Close()
+	return p, nil
+}
+
+// Port is probatio.Port: a TCP/UDP port number as an int.
+func Port(v any) (any, error) {
+	bad := Errorf("expected a port number between 1 and 65535")
+	switch x := v.(type) {
+	case bool:
+		return nil, bad
+	case float64:
+		if x != math.Trunc(x) {
+			return nil, bad
+		}
+	}
+	n, err := CoerceInt(v)
+	if err != nil {
+		return nil, bad
+	}
+	if p, ok := n.(int64); !ok || p < 1 || p > 65535 {
+		return nil, bad
+	}
+	return n, nil
+}
+
 // ExactSequence validates a list or tuple position by position, keeping
 // its type.
 func ExactSequence(vs ...Validator) Validator {

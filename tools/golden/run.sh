@@ -255,7 +255,7 @@ run_http() {
 	common_env
 	mkdir -p "$out"
 	local script
-	for script in jwt_cases:jwt http_middleware_cases:middleware; do
+	for script in jwt_cases:jwt http_middleware_cases:middleware http_config_cases:yaml; do
 		echo ">> recording ${script%%:*}" >&2
 		(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/${script%%:*}.py" "$out/${script##*:}.json") \
 			>"$TMP/http.log" 2>&1 || {

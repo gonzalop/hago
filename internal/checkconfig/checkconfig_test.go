@@ -22,7 +22,8 @@ type goldenCase struct {
 	Logs       []string        `json:"logs"`
 	// Core is the validated homeassistant section, null when invalid.
 	Core json.RawMessage `json:"core"`
-	// Sections are the validated frontend and lovelace sections.
+	// Sections are the validated frontend, lovelace, http, logger and
+	// system_log sections.
 	Sections map[string]json.RawMessage `json:"sections"`
 }
 
@@ -121,7 +122,7 @@ func TestGolden(t *testing.T) {
 			if got, want := dumps(t, core), dumps(t, want); got != want {
 				t.Errorf("core:\n got %s\nwant %s", got, want)
 			}
-			for _, d := range []string{"frontend", "lovelace"} {
+			for _, d := range []string{"frontend", "lovelace", "http", "logger", "system_log"} {
 				got, _ := r.Components.GetStr(d)
 				want, err := pyval.FromJSON(c.Sections[d])
 				if c.Sections[d] == nil {

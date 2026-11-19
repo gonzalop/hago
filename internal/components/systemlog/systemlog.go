@@ -10,9 +10,11 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/pyre"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/wsapi"
@@ -21,10 +23,33 @@ import (
 // Domain is the component's domain.
 const Domain = "system_log"
 
-// maxEntries is DEFAULT_MAX_ENTRIES; maxMessages is LogEntry's deque.
+// defaultMaxEntries is DEFAULT_MAX_ENTRIES; maxMessages is LogEntry's
+// deque.
 const (
-	maxEntries  = 50
-	maxMessages = 5
+	defaultMaxEntries = 50
+	maxMessages       = 5
+)
+
+// eventSystemLog is EVENT_SYSTEM_LOG.
+const eventSystemLog = "system_log_event"
+
+// ConfigSchema is CONFIG_SCHEMA: the validated system_log section, with
+// its defaults when absent.
+func ConfigSchema(c any) (any, error) {
+	sec, ok := c.(*pyval.Dict).GetStr(Domain)
+	if !ok {
+		sec = pyval.NewDict()
+	}
+	out, err := sectionSchema.Validate(sec)
+	if err != nil {
+		return nil, schema.Prepend(err, Domain)
+	}
+	return out, nil
+}
+
+var sectionSchema = schema.NewDict(schema.PreventExtra,
+	schema.F(schema.Default("max_entries", int64(defaultMaxEntries)), schema.PositiveInt),
+	schema.F(schema.Default("fire_event", false), schema.Boolean),
 )
 
 type key struct {
@@ -47,16 +72,62 @@ type Store struct {
 	mu      sync.Mutex
 	entries map[key]*entry
 	order   []*entry // oldest first
+	max     int
+	// fire, when set, gets each new record as system_log_event data.
+	fire func(*pyval.Dict)
+	// filters are the logger: filters, by logger name.
+	filters atomic.Pointer[map[string][]*pyre.Regexp]
 }
 
-// NewStore returns an empty store.
-func NewStore() *Store { return &Store{entries: map[key]*entry{}} }
+// SetFilters sets the logger filters (the logger: filters option): a
+// record of a logger with a pattern that matches its message is dropped,
+// as a filter on that logging.Logger does (not on its children).
+func (s *Store) SetFilters(f map[string][]*pyre.Regexp) { s.filters.Store(&f) }
+
+func (s *Store) filtered(name, msg string) bool {
+	f := s.filters.Load()
+	if f == nil {
+		return false
+	}
+	for _, p := range (*f)[name] {
+		if m, err := p.Search(msg); err == nil && m != nil {
+			return true
+		}
+	}
+	return false
+}
+
+// NewStore returns an empty store of DEFAULT_MAX_ENTRIES.
+func NewStore() *Store { return &Store{entries: map[key]*entry{}, max: defaultMaxEntries} }
+
+// configure sets max_entries and fire_event, dropping the oldest entries
+// past the new limit.
+func (s *Store) configure(maxEntries int, fire func(*pyval.Dict)) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.max, s.fire = maxEntries, fire
+	s.trim()
+}
+
+func (s *Store) trim() {
+	for len(s.order) > s.max {
+		delete(s.entries, s.order[0].key)
+		s.order = s.order[1:]
+	}
+}
 
 func (s *Store) add(name, file string, line int, level, msg string, at time.Time) {
 	ts := float64(at.UnixMicro()) / 1e6
 	k := key{name, file, line}
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	if s.fire != nil {
+		fire := s.fire
+		data := (&entry{key: k, level: level, messages: []string{msg}, firstAt: ts, lastAt: ts, count: 1}).dict()
+		// Not under the lock, and not from the logging call: a listener
+		// may log.
+		go fire(data)
+	}
 	if e, ok := s.entries[k]; ok {
 		e.count++
 		e.lastAt = ts
@@ -81,10 +152,7 @@ func (s *Store) add(name, file string, line int, level, msg string, at time.Time
 	e := &entry{key: k, level: level, messages: []string{msg}, firstAt: ts, lastAt: ts, count: 1}
 	s.entries[k] = e
 	s.order = append(s.order, e)
-	if len(s.order) > maxEntries {
-		delete(s.entries, s.order[0].key)
-		s.order = s.order[1:]
-	}
+	s.trim()
 }
 
 func (s *Store) clear() {
@@ -99,18 +167,22 @@ func (s *Store) list() *pyval.List {
 	defer s.mu.Unlock()
 	out := pyval.NewList()
 	for _, e := range slices.Backward(s.order) {
-
-		msgs := pyval.NewList()
-		for _, m := range e.messages {
-			msgs.Items = append(msgs.Items, m)
-		}
-		out.Items = append(out.Items, pyval.DictOf(
-			"name", e.key.name, "message", msgs, "level", e.level,
-			"source", pyval.NewList(e.key.file, int64(e.key.line)), "timestamp", e.lastAt, "exception", "",
-			"count", e.count, "first_occurred", e.firstAt,
-		))
+		out.Items = append(out.Items, e.dict())
 	}
 	return out
+}
+
+// dict is LogEntry.to_dict.
+func (e *entry) dict() *pyval.Dict {
+	msgs := pyval.NewList()
+	for _, m := range e.messages {
+		msgs.Items = append(msgs.Items, m)
+	}
+	return pyval.DictOf(
+		"name", e.key.name, "message", msgs, "level", e.level,
+		"source", pyval.NewList(e.key.file, int64(e.key.line)), "timestamp", e.lastAt, "exception", "",
+		"count", e.count, "first_occurred", e.firstAt,
+	)
 }
 
 // levelName is logging's level name of a slog level.
@@ -129,7 +201,7 @@ func levelName(l slog.Level) string {
 }
 
 // Handler records warnings and errors in a Store, then passes every
-// record on (LogErrorHandler on the root logger).
+// record the logger filters keep on (LogErrorHandler on the root logger).
 type Handler struct {
 	next  slog.Handler
 	store *Store
@@ -146,29 +218,32 @@ func (h *Handler) Enabled(ctx context.Context, l slog.Level) bool {
 
 // Handle implements slog.Handler.
 func (h *Handler) Handle(ctx context.Context, r slog.Record) error {
+	name := "hago"
+	var extra []string
+	add := func(a slog.Attr) bool {
+		switch a.Key {
+		case "component":
+			name = "homeassistant.components." + a.Value.String()
+		case "logger":
+			name = a.Value.String()
+		case "connid":
+		default:
+			extra = append(extra, a.Key+"="+a.Value.String())
+		}
+		return true
+	}
+	for _, a := range h.attrs {
+		add(a)
+	}
+	r.Attrs(add)
+	msg := r.Message
+	if len(extra) > 0 {
+		msg += " " + strings.Join(extra, " ")
+	}
+	if h.store.filtered(name, msg) {
+		return nil
+	}
 	if r.Level >= slog.LevelWarn {
-		name := "hago"
-		var extra []string
-		add := func(a slog.Attr) bool {
-			switch a.Key {
-			case "component":
-				name = "homeassistant.components." + a.Value.String()
-			case "logger":
-				name = a.Value.String()
-			case "connid":
-			default:
-				extra = append(extra, a.Key+"="+a.Value.String())
-			}
-			return true
-		}
-		for _, a := range h.attrs {
-			add(a)
-		}
-		r.Attrs(add)
-		msg := r.Message
-		if len(extra) > 0 {
-			msg += " " + strings.Join(extra, " ")
-		}
 		file, line := source(r.PC)
 		h.store.add(name, file, line, levelName(r.Level), msg, r.Time)
 	}
@@ -203,12 +278,24 @@ func source(pc uintptr) (string, int) {
 	return file, f.Line
 }
 
-// Setup registers system_log/list and the clear and write services.
+// Setup applies the validated section (ConfigSchema; nil for the
+// defaults) and registers system_log/list and the clear and write
+// services.
 //
-// shortcut: no raw log stream (system_log/subscribe_raw_logs) and no
-// system_log_event yet; Go errors carry no traceback, so exception is
-// always empty.
-func Setup(h *core.Hass, store *Store, ws *wsapi.API) {
+// shortcut: no raw log stream (system_log/subscribe_raw_logs); Go errors
+// carry no traceback, so exception is always empty. The store keeps what
+// was logged before Setup (HA's handler starts at setup).
+func Setup(h *core.Hass, store *Store, ws *wsapi.API, conf *pyval.Dict) {
+	if conf == nil {
+		v, _ := ConfigSchema(pyval.NewDict())
+		conf = v.(*pyval.Dict)
+	}
+	maxEntries, _ := conf.GetStr("max_entries")
+	var fire func(*pyval.Dict)
+	if f, _ := conf.GetStr("fire_event"); f == true {
+		fire = func(d *pyval.Dict) { _ = h.Bus.Fire(eventSystemLog, d, core.OriginLocal, nil) }
+	}
+	store.configure(int(maxEntries.(int64)), fire)
 	ws.Register(&wsapi.Command{Type: "system_log/list", Admin: true, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
 		c.SendResult(m.ID, store.list())
 		return nil

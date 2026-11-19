@@ -1286,5 +1286,311 @@
    }
   },
   "logs": []
+ },
+ {
+  "name": "http_ok",
+  "yaml": "http:\n  server_host: 0.0.0.0\n  server_port: '8124'\n  base_url: http://x\n  ssl_certificate: /etc/passwd\n  cors_allowed_origins: https://a.example.com\n  use_x_forwarded_for: true\n  trusted_proxies: [10.0.0.0/24, '::1']\n  login_attempts_threshold: 5\n  ip_ban_enabled: no\n  ssl_profile: intermediate\n  use_x_frame_options: false\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "http"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "http": {
+    "server_host": [
+     "0.0.0.0"
+    ],
+    "server_port": 8124,
+    "base_url": "http://x",
+    "ssl_certificate": "/etc/passwd",
+    "cors_allowed_origins": [
+     "https://a.example.com"
+    ],
+    "use_x_forwarded_for": true,
+    "trusted_proxies": [
+     "10.0.0.0/24",
+     "::1/128"
+    ],
+    "login_attempts_threshold": 5,
+    "ip_ban_enabled": false,
+    "ssl_profile": "intermediate",
+    "use_x_frame_options": false
+   }
+  },
+  "logs": []
+ },
+ {
+  "name": "http_bad",
+  "yaml": "frontend:\nhttp:\n  server_host: []\n  server_port: 0\n  ssl_key: /nonexistent_xyz\n  use_x_forwarded_for: maybe\n  trusted_proxies: [nope]\n  login_attempts_threshold: 0\n  ssl_profile: old\n  bogus: 1\n",
+  "errors": {
+   "http": [
+    "Invalid config for 'http' at configuration.yaml, line 10: 'bogus' is an invalid option for 'http', check: http->bogus\nInvalid config for 'http' at configuration.yaml, line 3: value must not be empty for dictionary value 'http->server_host', got []\nInvalid config for 'http' at configuration.yaml, line 4: expected a port number between 1 and 65535 for dictionary value 'http->server_port', got 0\nInvalid config for 'http' at configuration.yaml, line 5: not a file for dictionary value 'http->ssl_key', got '/nonexistent_xyz'\nInvalid config for 'http' at configuration.yaml, line 6: invalid boolean value maybe for dictionary value 'http->use_x_forwarded_for', got 'maybe'\nInvalid config for 'http' at configuration.yaml, line 7: not a valid value: 'nope' does not appear to be an IPv4 or IPv6 network 'http->trusted_proxies->0', got 'nope'\nInvalid config for 'http' at configuration.yaml, line 9: value must be one of ['intermediate', 'modern'] for dictionary value 'http->ssl_profile', got 'old'",
+    {
+     "server_host": [],
+     "server_port": 0,
+     "ssl_key": "/nonexistent_xyz",
+     "use_x_forwarded_for": "maybe",
+     "trusted_proxies": [
+      "nope"
+     ],
+     "login_attempts_threshold": 0,
+     "ssl_profile": "old",
+     "bogus": 1
+    }
+   ]
+  },
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "frontend"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "frontend": {}
+  },
+  "logs": []
+ },
+ {
+  "name": "http_bad_values",
+  "yaml": "http:\n  server_port: 8080.5\n  ssl_peer_certificate: /tmp\n  cors_allowed_origins: {a: 1}\n",
+  "errors": {},
+  "warnings": {
+   "http": [
+    "Invalid config for 'http' at configuration.yaml, line 2: expected a port number between 1 and 65535 for dictionary value 'http->server_port', got 8080.5\nInvalid config for 'http' at configuration.yaml, line 3: not a file for dictionary value 'http->ssl_peer_certificate', got '/tmp'\nInvalid config for 'http' at configuration.yaml, line 4: value should be a string 'http->cors_allowed_origins->0', got None",
+    {
+     "server_port": 8080.5,
+     "ssl_peer_certificate": "/tmp",
+     "cors_allowed_origins": {
+      "a": 1
+     }
+    }
+   ]
+  },
+  "components": [
+   "homeassistant"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "http_proxy_alone",
+  "yaml": "http:\n  trusted_proxies: 10.0.0.1/24\n",
+  "errors": {},
+  "warnings": {
+   "http": [
+    "Invalid config for 'http' at configuration.yaml, line 1: some but not all values in the same group of inclusion 'proxy' 'http-><proxy>', got None\nInvalid config for 'http' at configuration.yaml, line 2: not a valid value: 10.0.0.1/24 has host bits set 'http->trusted_proxies->0', got '1'",
+    {
+     "trusted_proxies": "10.0.0.1/24"
+    }
+   ]
+  },
+  "components": [
+   "homeassistant"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "http_null",
+  "yaml": "http:\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "http"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "http": {
+    "cors_allowed_origins": [
+     "https://cast.home-assistant.io"
+    ],
+    "login_attempts_threshold": -1,
+    "ip_ban_enabled": true,
+    "ssl_profile": "modern",
+    "use_x_frame_options": true
+   }
+  },
+  "logs": []
+ },
+ {
+  "name": "logger_ok",
+  "yaml": "logger:\n  default: warning\n  logs:\n    homeassistant.components.x: debug\n    httpx: info\n  filters:\n    httpcore:\n      - 'a+'\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "logger"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "logger": {
+    "default": 30,
+    "logs": {
+     "homeassistant.components.x": 10,
+     "httpx": 20
+    },
+    "filters": {
+     "httpcore": [
+      "a+"
+     ]
+    }
+   }
+  },
+  "logs": []
+ },
+ {
+  "name": "logger_bad",
+  "yaml": "frontend:\nlogger:\n  default: loud\n  logs:\n    x: 5\n  filters:\n    y: '[('\n    z:\n      - '[('\n      - 3\n  bogus: 1\n",
+  "errors": {},
+  "warnings": {
+   "logger": [
+    "Invalid config for 'logger' at configuration.yaml, line 11: 'bogus' is an invalid option for 'logger', check: logger->bogus\nInvalid config for 'logger' at configuration.yaml, line 3: value must be one of ['CRITICAL', 'DEBUG', 'ERROR', 'FATAL', 'INFO', 'NOTSET', 'WARN', 'WARNING'] for dictionary value 'logger->default', got 'loud'\nInvalid config for 'logger' at configuration.yaml, line 5: value must be one of ['CRITICAL', 'DEBUG', 'ERROR', 'FATAL', 'INFO', 'NOTSET', 'WARN', 'WARNING'] for dictionary value 'logger->logs->x', got 5\nInvalid config for 'logger' at configuration.yaml, line 7: expected a list for dictionary value 'logger->filters->y', got '[('\nInvalid config for 'logger' at configuration.yaml, line 8: value 3 is of the wrong type for a regular expression 'logger->filters->z->1', got 3\nInvalid config for 'logger' at configuration.yaml, line 9: value [( is not a valid regular expression 'logger->filters->z->0', got '[('",
+    {
+     "default": "loud",
+     "logs": {
+      "x": 5
+     },
+     "filters": {
+      "y": "[(",
+      "z": [
+       "[(",
+       3
+      ]
+     },
+     "bogus": 1
+    }
+   ]
+  },
+  "components": [
+   "homeassistant",
+   "frontend"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "frontend": {}
+  },
+  "logs": []
+ },
+ {
+  "name": "logger_null",
+  "yaml": "logger:\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "logger"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "logger": {}
+  },
+  "logs": []
+ },
+ {
+  "name": "system_log_ok",
+  "yaml": "system_log:\n  max_entries: '10'\n  fire_event: yes\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "system_log"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "system_log": {
+    "max_entries": 10,
+    "fire_event": true
+   }
+  },
+  "logs": []
+ },
+ {
+  "name": "system_log_bad",
+  "yaml": "default_config:\nsystem_log:\n  max_entries: -1\n  fire_event: maybe\n  x: 1\n",
+  "errors": {
+   "system_log": [
+    "Invalid config for 'system_log' at configuration.yaml, line 3: value must be at least 0 for dictionary value 'system_log->max_entries', got -1\nInvalid config for 'system_log' at configuration.yaml, line 4: invalid boolean value maybe for dictionary value 'system_log->fire_event', got 'maybe'\nInvalid config for 'system_log' at configuration.yaml, line 5: 'x' is an invalid option for 'system_log', check: system_log->x",
+    {
+     "max_entries": -1,
+     "fire_event": "maybe",
+     "x": 1
+    }
+   ]
+  },
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "default_config"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "system_log_null",
+  "yaml": "system_log:\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "system_log"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "system_log": {
+    "max_entries": 50,
+    "fire_event": false
+   }
+  },
+  "logs": []
  }
 ]

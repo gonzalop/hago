@@ -126,6 +126,15 @@ func validDomainKey(k any) bool {
 	return domain != "" && strings.Trim(domain, " ") == domain
 }
 
+// Near is cv._deprecated_or_removed's "near <file>:<line> " for a
+// mapping of the config, "" for a value without a source.
+func (c *Config) Near(v any) string {
+	if p, ok := c.Refs.Of(v); ok {
+		return "near " + p.File + ":" + pyval.Str(int64(p.Line)) + " "
+	}
+	return ""
+}
+
 // Domain is config.get(domain): the section, or nil.
 func (c *Config) Domain(domain string) any {
 	v, _ := c.Data.GetStr(domain)

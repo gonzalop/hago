@@ -227,12 +227,8 @@ func (s *ConfigStore) YAMLMigrationDone() bool {
 }
 
 // Activate picks the config to apply at start (async_activate_config): the
-// pending one unless it already failed a trial, else stable. A pending
-// config starts its trial.
-//
-// shortcut: the http: YAML section is neither migrated nor marked migrated
-// until hago reads configuration.yaml (stage 3), so HA or a later hago
-// still migrates it; a fresh dir keeps no .storage/http until a change.
+// pending one unless it already failed a trial, else stable. LoadConfig
+// starts the trial of a pending one.
 func (s *ConfigStore) Activate() *pyval.Dict {
 	s.mu.Lock()
 	conf := s.stable
@@ -242,14 +238,7 @@ func (s *ConfigStore) Activate() *pyval.Dict {
 			conf, s.active = s.pending, ActivePending
 		}
 	}
-	active := s.active
 	s.mu.Unlock()
-	if active == ActivePending {
-		s.hass.Log.Info("Using pending HTTP config")
-		s.ScheduleRevert()
-	} else {
-		s.hass.Log.Info("Using stable HTTP config")
-	}
 	return conf.Copy()
 }
 

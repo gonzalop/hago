@@ -10,7 +10,9 @@ import (
 	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
+	"github.com/gonzalop/hago/internal/pyre"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/wsapi"
 )
@@ -37,6 +39,13 @@ type Options struct {
 	// Level is the level of hago's log output, which set_default_level
 	// changes; nil leaves it alone.
 	Level *slog.LevelVar
+	// YAML is the validated logger section (ConfigSchema); nil for none.
+	YAML *pyval.Dict
+	// Issues gets the renamed_loggers issue; nil skips it.
+	Issues *registry.IssueRegistry
+	// SetFilters installs the filters option on hago's log handler; nil
+	// ignores it.
+	SetFilters func(map[string][]*pyre.Regexp)
 }
 
 // Logger is the component.
@@ -48,15 +57,37 @@ type Logger struct {
 	overrides map[string]int64 // logger name: level, as set_level sets them
 }
 
-// Setup registers logger/log_info and the set_default_level and set_level
-// services.
+// Setup applies the logger: YAML and registers logger/log_info and the
+// set_default_level and set_level services.
 //
-// shortcut: hago's log records carry no logger names, so set_level only
-// changes what logger/log_info reports, and only set_default_level changes
-// hago's log output. Per-integration levels from the frontend
-// (logger/integration_log_level) and the logger: YAML are not supported.
+// shortcut: most of hago's log records carry no logger names, so the
+// per-logger levels (set_level, the logs option) only change what
+// logger/log_info reports, and only the default level changes hago's log
+// output; the filters apply to the records that carry a logger name.
+// Per-integration levels from the frontend (logger/integration_log_level,
+// .storage/core.logger) are not supported.
 func Setup(h *core.Hass, cfg *coreconfig.Config, o Options) *Logger {
 	l := &Logger{level: o.Level, root: levelInfo, overrides: map[string]int64{}}
+	conf := o.YAML
+	if conf == nil {
+		conf = pyval.NewDict()
+	}
+	checkRenamedLoggers(conf, o.Issues)
+	if lv, ok := conf.GetStr("default"); ok {
+		l.setDefault(lv.(int64))
+		_ = h.Bus.Fire(core.EventLoggingChanged, nil, core.OriginLocal, nil)
+	}
+	if o.SetFilters != nil {
+		o.SetFilters(filters(conf))
+	}
+	// LoggerSettings.async_get_levels without stored settings: each YAML
+	// level against the CRITICAL default.
+	logs := section(conf, "logs")
+	for i := range logs.Len() {
+		k, v := logs.At(i)
+		l.overrides[k.(string)] = chattiest(levelCritical, v.(int64))
+	}
+	_ = h.Bus.Fire(core.EventLoggingChanged, nil, core.OriginLocal, nil)
 	o.WS.Register(&wsapi.Command{Type: "logger/log_info", Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
 		out := pyval.NewList()
 		for _, d := range cfg.Components().All() {

@@ -11,9 +11,11 @@ problems, such as invalid template sections). hago's internal/checkconfig
 tests replay it.
 """
 
+import ipaddress
 import json
 import logging
 import os
+import re
 import sys
 import tempfile
 
@@ -121,10 +123,33 @@ CASES = {
     + "      filename: ../x\n      title: A\n      icon: nope\n      bogus: 1\n    other-dash: 5\n",
     "lovelace_null": "lovelace:\n",
     "lovelace_empty": "lovelace: {}\n",
+    "http_ok": "http:\n  server_host: 0.0.0.0\n  server_port: '8124'\n  base_url: http://x\n"
+    + "  ssl_certificate: /etc/passwd\n  cors_allowed_origins: https://a.example.com\n"
+    + "  use_x_forwarded_for: true\n  trusted_proxies: [10.0.0.0/24, '::1']\n"
+    + "  login_attempts_threshold: 5\n  ip_ban_enabled: no\n  ssl_profile: intermediate\n"
+    + "  use_x_frame_options: false\n",
+    "http_bad": "frontend:\nhttp:\n  server_host: []\n  server_port: 0\n  ssl_key: /nonexistent_xyz\n"
+    + "  use_x_forwarded_for: maybe\n  trusted_proxies: [nope]\n  login_attempts_threshold: 0\n"
+    + "  ssl_profile: old\n  bogus: 1\n",
+    "http_bad_values": "http:\n  server_port: 8080.5\n  ssl_peer_certificate: /tmp\n  cors_allowed_origins: {a: 1}\n",
+    "http_proxy_alone": "http:\n  trusted_proxies: 10.0.0.1/24\n",
+    "http_null": "http:\n",
+    "logger_ok": "logger:\n  default: warning\n  logs:\n    homeassistant.components.x: debug\n    httpx: info\n"
+    + "  filters:\n    httpcore:\n      - 'a+'\n",
+    "logger_bad": "frontend:\nlogger:\n  default: loud\n  logs:\n    x: 5\n  filters:\n    y: '[('\n"
+    + "    z:\n      - '[('\n      - 3\n  bogus: 1\n",
+    "logger_null": "logger:\n",
+    "system_log_ok": "system_log:\n  max_entries: '10'\n  fire_event: yes\n",
+    "system_log_bad": "default_config:\nsystem_log:\n  max_entries: -1\n  fire_event: maybe\n  x: 1\n",
+    "system_log_null": "system_log:\n",
 }
 
 
 def plain(v):
+    if isinstance(v, re.Pattern):
+        return v.pattern
+    if isinstance(v, (ipaddress.IPv4Network, ipaddress.IPv6Network)):
+        return str(v)
     if isinstance(v, dict):
         return {str(k): plain(x) for k, x in v.items()}
     if isinstance(v, list):
@@ -163,7 +188,7 @@ def main():
                 "core": plain(res.get("components", {}).get("homeassistant")),
                 "sections": {
                     k: plain(res["components"][k])
-                    for k in ("frontend", "lovelace")
+                    for k in ("frontend", "lovelace", "http", "logger", "system_log")
                     if k in res.get("components", {})
                 },
                 "logs": capture.lines,

@@ -10,7 +10,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/hayaml"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -75,17 +74,6 @@ func ConfigSchema(logErr func(string), near func(any) string) schema.Validator {
 			return nil, schema.Prepend(err, Domain)
 		}
 		return out, nil
-	}
-}
-
-// Near is cv._deprecated_or_removed's "near <file>:<line> " for a
-// mapping of c.
-func Near(c *config.Config) func(any) string {
-	return func(v any) string {
-		if p, ok := c.Refs.Of(v); ok {
-			return "near " + p.File + ":" + pyval.Str(int64(p.Line)) + " "
-		}
-		return ""
 	}
 }
 
@@ -214,7 +202,7 @@ func (l *Lovelace) reloadResources(*core.ServiceCall) error {
 	if err != nil {
 		return translated("failed_to_reload")
 	}
-	v, ok := c.Process(l.log, Domain, ConfigSchema(func(m string) { l.log.Error(m) }, Near(c)))
+	v, ok := c.Process(l.log, Domain, ConfigSchema(func(m string) { l.log.Error(m) }, c.Near))
 	if !ok {
 		return &core.HomeAssistantError{Msg: "Config validation failed"}
 	}

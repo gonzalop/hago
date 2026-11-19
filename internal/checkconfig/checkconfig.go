@@ -18,15 +18,18 @@ import (
 	"github.com/gonzalop/hago/internal/components/inputnumber"
 	"github.com/gonzalop/hago/internal/components/inputselect"
 	"github.com/gonzalop/hago/internal/components/inputtext"
+	"github.com/gonzalop/hago/internal/components/logger"
 	"github.com/gonzalop/hago/internal/components/lovelace"
 	"github.com/gonzalop/hago/internal/components/person"
 	"github.com/gonzalop/hago/internal/components/schedule"
+	"github.com/gonzalop/hago/internal/components/systemlog"
 	templatecomp "github.com/gonzalop/hago/internal/components/template"
 	"github.com/gonzalop/hago/internal/components/timer"
 	"github.com/gonzalop/hago/internal/components/zone"
 	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/frontend"
+	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/metadata"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
@@ -114,6 +117,7 @@ var checkers = map[string]func(*config.Config, *slog.Logger) (any, error){
 	counter.Domain: counter.Check, inputboolean.Domain: inputboolean.Check, inputbutton.Domain: inputbutton.Check,
 	inputdatetime.Domain: inputdatetime.Check, inputnumber.Domain: inputnumber.Check, inputselect.Domain: inputselect.Check,
 	inputtext.Domain: inputtext.Check, schedule.Domain: schedule.Check, timer.Domain: timer.Check,
+	logger.Domain: func(c *config.Config, _ *slog.Logger) (any, error) { return logger.ConfigSchema(c.Data) },
 }
 
 func noLog(f func(*config.Config) (any, error)) func(*config.Config, *slog.Logger) (any, error) {
@@ -129,22 +133,27 @@ var emptySchema = map[string]bool{
 }
 
 // frontendSchemas are the CONFIG_SCHEMAs of the frontend and of its
-// dependencies hago validates (lovelace): with frontend or default_config
+// dependencies hago validates (lovelace, http, system_log): with frontend or default_config
 // in the config, their errors are errors, not warnings. logErr gets what
 // they log.
 var frontendSchemas = map[string]func(c *config.Config, logErr func(string)) schema.Validator{
 	frontend.Domain: func(_ *config.Config, logErr func(string)) schema.Validator { return frontend.ConfigSchema(logErr) },
 	lovelace.Domain: func(c *config.Config, logErr func(string)) schema.Validator {
-		return lovelace.ConfigSchema(logErr, lovelace.Near(c))
+		return lovelace.ConfigSchema(logErr, c.Near)
 	},
+	// The base_url warning is a WARNING log line, which check_config leaves out.
+	httpapi.Domain: func(c *config.Config, _ func(string)) schema.Validator {
+		return httpapi.ConfigSchema(func(string) {}, c.Near)
+	},
+	systemlog.Domain: func(*config.Config, func(string)) schema.Validator { return systemlog.ConfigSchema },
 }
 
 // Check is async_check_ha_config_file for the config dir. log gets what
 // HA logs while loading.
 //
 // shortcut: of the integrations HA knows, hago validates group, person,
-// template, zone, frontend, lovelace, the helpers (input_*, counter,
-// timer, schedule) and the ones without options; every other section is
+// template, zone, frontend, lovelace, http, logger, system_log, the
+// helpers (input_*, counter, timer, schedule) and the ones without options; every other section is
 // reported as not supported (hago ignores it). Domains are checked in
 // config order (HA uses a set).
 func Check(dir string, log *slog.Logger) *Result {

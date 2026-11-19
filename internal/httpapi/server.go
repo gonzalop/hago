@@ -34,6 +34,13 @@ type Options struct {
 	// Issues and Config raise the SSL repair issues; both optional.
 	Issues *registry.IssueRegistry
 	Config *coreconfig.Config
+	// YAML is the validated http: section of configuration.yaml (see
+	// ConfigSchema), nil when there is none; Setup migrates it into the
+	// store once.
+	YAML *pyval.Dict
+	// InvalidYAML is set when the http: section failed validation: the
+	// store is used and nothing is migrated.
+	InvalidYAML bool
 }
 
 // Server is HomeAssistantHTTP.
@@ -323,7 +330,7 @@ func (s *Server) Stop(ctx context.Context) error {
 	return err
 }
 
-// Setup is the http integration's async_setup: activate the stored config,
+// Setup is the http integration's async_setup: load the config (LoadConfig),
 // bind with fallback from pending to stable, raise the SSL issues and stop
 // with the instance. The caller registers views, then calls Start.
 func Setup(h *core.Hass, o Options) (*Server, *ConfigStore, error) {
@@ -331,7 +338,7 @@ func Setup(h *core.Hass, o Options) (*Server, *ConfigStore, error) {
 	if err != nil {
 		return nil, nil, err
 	}
-	conf := store.Activate()
+	conf := store.LoadConfig(o.YAML, o.InvalidYAML, o.Issues)
 	var srv *Server
 	for {
 		sc, err := ParseServerConfig(conf)

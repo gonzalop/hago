@@ -49,7 +49,7 @@ func TestConfigStorePinned(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	conf := s.Activate()
+	conf := s.LoadConfig(nil, false, nil)
 	if s.ActiveType() != ActivePending {
 		t.Fatalf("active %s", s.ActiveType())
 	}
@@ -87,7 +87,7 @@ func TestConfigStorePinned(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if s2.Activate(); s2.ActiveType() != ActiveStable {
+	if s2.LoadConfig(nil, false, nil); s2.ActiveType() != ActiveStable {
 		t.Errorf("after revert: active %s", s2.ActiveType())
 	}
 }

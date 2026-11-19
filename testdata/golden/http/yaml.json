@@ -1,0 +1,691 @@
+[
+ {
+  "name": "fresh_no_yaml",
+  "conf": {
+   "server_port": 8123,
+   "cors_allowed_origins": [
+    "https://cast.home-assistant.io"
+   ],
+   "login_attempts_threshold": -1,
+   "ip_ban_enabled": true,
+   "ssl_profile": "intermediate_v6",
+   "use_x_frame_options": true,
+   "created_at": "2026-11-17T12:00:00+00:00",
+   "error": null,
+   "error_message": null
+  },
+  "issues": [],
+  "logs": [
+   [
+    "INFO",
+    "Using stable HTTP config"
+   ]
+  ],
+  "stored": {
+   "version": 3,
+   "minor_version": 1,
+   "key": "http",
+   "data": {
+    "stable": {
+     "server_port": 8123,
+     "cors_allowed_origins": [
+      "https://cast.home-assistant.io"
+     ],
+     "login_attempts_threshold": -1,
+     "ip_ban_enabled": true,
+     "ssl_profile": "intermediate_v6",
+     "use_x_frame_options": true,
+     "created_at": "2026-11-17T12:00:00+00:00",
+     "error": null,
+     "error_message": null
+    },
+    "pending": null,
+    "yaml_migration_done": true
+   }
+  }
+ },
+ {
+  "name": "fresh_yaml",
+  "yaml": {
+   "server_port": "8124",
+   "base_url": "http://x",
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "10.0.0.0/24",
+    "::1"
+   ],
+   "ssl_profile": "modern",
+   "cors_allowed_origins": "https://a.example.com"
+  },
+  "conf": {
+   "server_port": 8124,
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "10.0.0.0/24",
+    "::1/128"
+   ],
+   "ssl_profile": "intermediate_v6",
+   "cors_allowed_origins": [
+    "https://a.example.com"
+   ],
+   "login_attempts_threshold": -1,
+   "ip_ban_enabled": true,
+   "use_x_frame_options": true,
+   "created_at": "2026-11-17T12:00:00+00:00",
+   "error": null,
+   "error_message": null
+  },
+  "issues": [
+   {
+    "issue_id": "deprecated_yaml",
+    "breaks_in_ha_version": "2027.2.0",
+    "is_fixable": false,
+    "severity": "warning",
+    "translation_key": "deprecated_yaml"
+   }
+  ],
+  "logs": [
+   [
+    "INFO",
+    "Using pending HTTP config"
+   ]
+  ],
+  "stored": {
+   "version": 3,
+   "minor_version": 1,
+   "key": "http",
+   "data": {
+    "stable": {
+     "server_port": 8123,
+     "cors_allowed_origins": [
+      "https://cast.home-assistant.io"
+     ],
+     "login_attempts_threshold": -1,
+     "ip_ban_enabled": true,
+     "ssl_profile": "intermediate_v6",
+     "use_x_frame_options": true,
+     "created_at": "2026-11-17T12:00:00+00:00",
+     "error": null,
+     "error_message": null
+    },
+    "pending": {
+     "server_port": 8124,
+     "use_x_forwarded_for": true,
+     "trusted_proxies": [
+      "10.0.0.0/24",
+      "::1/128"
+     ],
+     "ssl_profile": "intermediate_v6",
+     "cors_allowed_origins": [
+      "https://a.example.com"
+     ],
+     "login_attempts_threshold": -1,
+     "ip_ban_enabled": true,
+     "use_x_frame_options": true,
+     "created_at": "2026-11-17T12:00:00+00:00",
+     "error": null,
+     "error_message": null
+    },
+    "yaml_migration_done": true
+   }
+  }
+ },
+ {
+  "name": "fresh_yaml_default",
+  "yaml": {},
+  "conf": {
+   "server_port": 8123,
+   "cors_allowed_origins": [
+    "https://cast.home-assistant.io"
+   ],
+   "login_attempts_threshold": -1,
+   "ip_ban_enabled": true,
+   "ssl_profile": "intermediate_v6",
+   "use_x_frame_options": true,
+   "created_at": "2026-11-17T12:00:00+00:00",
+   "error": null,
+   "error_message": null
+  },
+  "issues": [
+   {
+    "issue_id": "deprecated_yaml",
+    "breaks_in_ha_version": "2027.2.0",
+    "is_fixable": false,
+    "severity": "warning",
+    "translation_key": "deprecated_yaml"
+   }
+  ],
+  "logs": [
+   [
+    "INFO",
+    "Using stable HTTP config"
+   ]
+  ],
+  "stored": {
+   "version": 3,
+   "minor_version": 1,
+   "key": "http",
+   "data": {
+    "stable": {
+     "server_port": 8123,
+     "cors_allowed_origins": [
+      "https://cast.home-assistant.io"
+     ],
+     "login_attempts_threshold": -1,
+     "ip_ban_enabled": true,
+     "ssl_profile": "intermediate_v6",
+     "use_x_frame_options": true,
+     "created_at": "2026-11-17T12:00:00+00:00",
+     "error": null,
+     "error_message": null
+    },
+    "pending": null,
+    "yaml_migration_done": true
+   }
+  }
+ },
+ {
+  "name": "yaml_ssl",
+  "cert": true,
+  "yaml": {
+   "ssl_certificate": "<config>/cert.pem",
+   "ssl_key": "<config>/cert.pem",
+   "ssl_profile": "intermediate"
+  },
+  "conf": {
+   "server_port": 8123,
+   "ssl_certificate": "<config>/cert.pem",
+   "ssl_key": "<config>/cert.pem",
+   "ssl_profile": "intermediate_v4",
+   "cors_allowed_origins": [
+    "https://cast.home-assistant.io"
+   ],
+   "login_attempts_threshold": -1,
+   "ip_ban_enabled": true,
+   "use_x_frame_options": true,
+   "created_at": "2026-11-17T12:00:00+00:00",
+   "error": null,
+   "error_message": null
+  },
+  "issues": [
+   {
+    "issue_id": "deprecated_yaml",
+    "breaks_in_ha_version": "2027.2.0",
+    "is_fixable": false,
+    "severity": "warning",
+    "translation_key": "deprecated_yaml"
+   }
+  ],
+  "logs": [
+   [
+    "INFO",
+    "Using pending HTTP config"
+   ]
+  ],
+  "stored": {
+   "version": 3,
+   "minor_version": 1,
+   "key": "http",
+   "data": {
+    "stable": {
+     "server_port": 8123,
+     "cors_allowed_origins": [
+      "https://cast.home-assistant.io"
+     ],
+     "login_attempts_threshold": -1,
+     "ip_ban_enabled": true,
+     "ssl_profile": "intermediate_v6",
+     "use_x_frame_options": true,
+     "created_at": "2026-11-17T12:00:00+00:00",
+     "error": null,
+     "error_message": null
+    },
+    "pending": {
+     "server_port": 8123,
+     "ssl_certificate": "<config>/cert.pem",
+     "ssl_key": "<config>/cert.pem",
+     "ssl_profile": "intermediate_v4",
+     "cors_allowed_origins": [
+      "https://cast.home-assistant.io"
+     ],
+     "login_attempts_threshold": -1,
+     "ip_ban_enabled": true,
+     "use_x_frame_options": true,
+     "created_at": "2026-11-17T12:00:00+00:00",
+     "error": null,
+     "error_message": null
+    },
+    "yaml_migration_done": true
+   }
+  }
+ },
+ {
+  "name": "store_no_yaml",
+  "store": {
+   "version": 3,
+   "minor_version": 1,
+   "key": "http",
+   "data": {
+    "stable": {
+     "server_port": 8200,
+     "cors_allowed_origins": [
+      "https://cast.home-assistant.io"
+     ],
+     "login_attempts_threshold": -1,
+     "ip_ban_enabled": true,
+     "ssl_profile": "intermediate_v6",
+     "use_x_frame_options": true,
+     "created_at": "2026-01-01T00:00:00+00:00",
+     "error": null,
+     "error_message": null
+    },
+    "pending": null,
+    "yaml_migration_done": false
+   }
+  },
+  "conf": {
+   "server_port": 8200,
+   "cors_allowed_origins": [
+    "https://cast.home-assistant.io"
+   ],
+   "login_attempts_threshold": -1,
+   "ip_ban_enabled": true,
+   "ssl_profile": "intermediate_v6",
+   "use_x_frame_options": true,
+   "created_at": "2026-01-01T00:00:00+00:00",
+   "error": null,
+   "error_message": null
+  },
+  "issues": [],
+  "logs": [
+   [
+    "INFO",
+    "Using stable HTTP config"
+   ]
+  ],
+  "stored": {
+   "version": 3,
+   "minor_version": 1,
+   "key": "http",
+   "data": {
+    "stable": {
+     "server_port": 8200,
+     "cors_allowed_origins": [
+      "https://cast.home-assistant.io"
+     ],
+     "login_attempts_threshold": -1,
+     "ip_ban_enabled": true,
+     "ssl_profile": "intermediate_v6",
+     "use_x_frame_options": true,
+     "created_at": "2026-01-01T00:00:00+00:00",
+     "error": null,
+     "error_message": null
+    },
+    "pending": null,
+    "yaml_migration_done": true
+   }
+  }
+ },
+ {
+  "name": "store_yaml_same",
+  "store": {
+   "version": 3,
+   "minor_version": 1,
+   "key": "http",
+   "data": {
+    "stable": {
+     "server_port": 8200,
+     "cors_allowed_origins": [
+      "https://cast.home-assistant.io"
+     ],
+     "login_attempts_threshold": -1,
+     "ip_ban_enabled": true,
+     "ssl_profile": "intermediate_v6",
+     "use_x_frame_options": true,
+     "created_at": "2026-01-01T00:00:00+00:00",
+     "error": null,
+     "error_message": null
+    },
+    "pending": null,
+    "yaml_migration_done": false
+   }
+  },
+  "yaml": {
+   "server_port": 8200
+  },
+  "conf": {
+   "server_port": 8200,
+   "cors_allowed_origins": [
+    "https://cast.home-assistant.io"
+   ],
+   "login_attempts_threshold": -1,
+   "ip_ban_enabled": true,
+   "ssl_profile": "intermediate_v6",
+   "use_x_frame_options": true,
+   "created_at": "2026-01-01T00:00:00+00:00",
+   "error": null,
+   "error_message": null
+  },
+  "issues": [
+   {
+    "issue_id": "deprecated_yaml",
+    "breaks_in_ha_version": "2027.2.0",
+    "is_fixable": false,
+    "severity": "warning",
+    "translation_key": "deprecated_yaml"
+   }
+  ],
+  "logs": [
+   [
+    "INFO",
+    "Using stable HTTP config"
+   ]
+  ],
+  "stored": {
+   "version": 3,
+   "minor_version": 1,
+   "key": "http",
+   "data": {
+    "stable": {
+     "server_port": 8200,
+     "cors_allowed_origins": [
+      "https://cast.home-assistant.io"
+     ],
+     "login_attempts_threshold": -1,
+     "ip_ban_enabled": true,
+     "ssl_profile": "intermediate_v6",
+     "use_x_frame_options": true,
+     "created_at": "2026-01-01T00:00:00+00:00",
+     "error": null,
+     "error_message": null
+    },
+    "pending": null,
+    "yaml_migration_done": true
+   }
+  }
+ },
+ {
+  "name": "done_yaml_present",
+  "store": {
+   "version": 3,
+   "minor_version": 1,
+   "key": "http",
+   "data": {
+    "stable": {
+     "server_port": 8123,
+     "cors_allowed_origins": [
+      "https://cast.home-assistant.io"
+     ],
+     "login_attempts_threshold": -1,
+     "ip_ban_enabled": true,
+     "ssl_profile": "intermediate_v6",
+     "use_x_frame_options": true,
+     "created_at": "2026-01-01T00:00:00+00:00",
+     "error": null,
+     "error_message": null
+    },
+    "pending": null,
+    "yaml_migration_done": true
+   }
+  },
+  "yaml": {
+   "server_port": 9000
+  },
+  "conf": {
+   "server_port": 8123,
+   "cors_allowed_origins": [
+    "https://cast.home-assistant.io"
+   ],
+   "login_attempts_threshold": -1,
+   "ip_ban_enabled": true,
+   "ssl_profile": "intermediate_v6",
+   "use_x_frame_options": true,
+   "created_at": "2026-01-01T00:00:00+00:00",
+   "error": null,
+   "error_message": null
+  },
+  "issues": [
+   {
+    "issue_id": "yaml_still_present_after_migration",
+    "breaks_in_ha_version": "2027.2.0",
+    "is_fixable": false,
+    "severity": "warning",
+    "translation_key": "yaml_still_present_after_migration"
+   }
+  ],
+  "logs": [
+   [
+    "INFO",
+    "Using stable HTTP config"
+   ]
+  ],
+  "stored": {
+   "version": 3,
+   "minor_version": 1,
+   "key": "http",
+   "data": {
+    "stable": {
+     "server_port": 8123,
+     "cors_allowed_origins": [
+      "https://cast.home-assistant.io"
+     ],
+     "login_attempts_threshold": -1,
+     "ip_ban_enabled": true,
+     "ssl_profile": "intermediate_v6",
+     "use_x_frame_options": true,
+     "created_at": "2026-01-01T00:00:00+00:00",
+     "error": null,
+     "error_message": null
+    },
+    "pending": null,
+    "yaml_migration_done": true
+   }
+  }
+ },
+ {
+  "name": "done_no_yaml_clears",
+  "store": {
+   "version": 3,
+   "minor_version": 1,
+   "key": "http",
+   "data": {
+    "stable": {
+     "server_port": 8123,
+     "cors_allowed_origins": [
+      "https://cast.home-assistant.io"
+     ],
+     "login_attempts_threshold": -1,
+     "ip_ban_enabled": true,
+     "ssl_profile": "intermediate_v6",
+     "use_x_frame_options": true,
+     "created_at": "2026-01-01T00:00:00+00:00",
+     "error": null,
+     "error_message": null
+    },
+    "pending": null,
+    "yaml_migration_done": true
+   }
+  },
+  "pre_issues": [
+   "deprecated_yaml",
+   "deprecated_yaml_import_error",
+   "yaml_still_present_after_migration"
+  ],
+  "conf": {
+   "server_port": 8123,
+   "cors_allowed_origins": [
+    "https://cast.home-assistant.io"
+   ],
+   "login_attempts_threshold": -1,
+   "ip_ban_enabled": true,
+   "ssl_profile": "intermediate_v6",
+   "use_x_frame_options": true,
+   "created_at": "2026-01-01T00:00:00+00:00",
+   "error": null,
+   "error_message": null
+  },
+  "issues": [],
+  "logs": [
+   [
+    "INFO",
+    "Using stable HTTP config"
+   ]
+  ],
+  "stored": {
+   "version": 3,
+   "minor_version": 1,
+   "key": "http",
+   "data": {
+    "stable": {
+     "server_port": 8123,
+     "cors_allowed_origins": [
+      "https://cast.home-assistant.io"
+     ],
+     "login_attempts_threshold": -1,
+     "ip_ban_enabled": true,
+     "ssl_profile": "intermediate_v6",
+     "use_x_frame_options": true,
+     "created_at": "2026-01-01T00:00:00+00:00",
+     "error": null,
+     "error_message": null
+    },
+    "pending": null,
+    "yaml_migration_done": true
+   }
+  }
+ },
+ {
+  "name": "lost_masks",
+  "store": {
+   "version": 3,
+   "minor_version": 1,
+   "key": "http",
+   "data": {
+    "stable": {
+     "server_port": 8123,
+     "cors_allowed_origins": [
+      "https://cast.home-assistant.io"
+     ],
+     "login_attempts_threshold": -1,
+     "ip_ban_enabled": true,
+     "ssl_profile": "intermediate_v6",
+     "use_x_frame_options": true,
+     "created_at": "2026-01-01T00:00:00+00:00",
+     "error": null,
+     "error_message": null,
+     "use_x_forwarded_for": true,
+     "trusted_proxies": [
+      "10.0.0.0/32"
+     ]
+    },
+    "pending": null,
+    "yaml_migration_done": false
+   }
+  },
+  "yaml": {
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "10.0.0.0/24"
+   ]
+  },
+  "conf": {
+   "server_port": 8123,
+   "use_x_forwarded_for": true,
+   "trusted_proxies": [
+    "10.0.0.0/24"
+   ],
+   "cors_allowed_origins": [
+    "https://cast.home-assistant.io"
+   ],
+   "login_attempts_threshold": -1,
+   "ip_ban_enabled": true,
+   "ssl_profile": "intermediate_v6",
+   "use_x_frame_options": true,
+   "created_at": "2026-01-01T00:00:00+00:00",
+   "error": null,
+   "error_message": null
+  },
+  "issues": [
+   {
+    "issue_id": "deprecated_yaml",
+    "breaks_in_ha_version": "2027.2.0",
+    "is_fixable": false,
+    "severity": "warning",
+    "translation_key": "deprecated_yaml"
+   }
+  ],
+  "logs": [
+   [
+    "INFO",
+    "Using stable HTTP config"
+   ]
+  ],
+  "stored": {
+   "version": 3,
+   "minor_version": 1,
+   "key": "http",
+   "data": {
+    "stable": {
+     "server_port": 8123,
+     "use_x_forwarded_for": true,
+     "trusted_proxies": [
+      "10.0.0.0/24"
+     ],
+     "cors_allowed_origins": [
+      "https://cast.home-assistant.io"
+     ],
+     "login_attempts_threshold": -1,
+     "ip_ban_enabled": true,
+     "ssl_profile": "intermediate_v6",
+     "use_x_frame_options": true,
+     "created_at": "2026-01-01T00:00:00+00:00",
+     "error": null,
+     "error_message": null
+    },
+    "pending": null,
+    "yaml_migration_done": true
+   }
+  }
+ },
+ {
+  "name": "migrate_error",
+  "cert": true,
+  "remove_cert": true,
+  "yaml": {
+   "ssl_certificate": "<config>/cert.pem"
+  },
+  "conf": {
+   "server_port": 8123,
+   "cors_allowed_origins": [
+    "https://cast.home-assistant.io"
+   ],
+   "login_attempts_threshold": -1,
+   "ip_ban_enabled": true,
+   "ssl_profile": "intermediate_v6",
+   "use_x_frame_options": true,
+   "created_at": "2026-11-17T12:00:00+00:00",
+   "error": null,
+   "error_message": null
+  },
+  "issues": [
+   {
+    "issue_id": "deprecated_yaml_import_error",
+    "breaks_in_ha_version": "2027.2.0",
+    "is_fixable": false,
+    "severity": "error",
+    "translation_key": "deprecated_yaml_import_error"
+   }
+  ],
+  "logs": [
+   [
+    "ERROR",
+    "Failed to migrate HTTP YAML configuration to storage"
+   ],
+   [
+    "INFO",
+    "Using stable HTTP config"
+   ]
+  ],
+  "stored": null
+ }
+]
