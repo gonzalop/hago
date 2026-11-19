@@ -104,7 +104,8 @@
       "subentries": [],
       "title": "",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      }
     ]
    }
@@ -247,7 +248,8 @@
       "subentries": [],
       "title": "",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      },
      {
       "created_at": "2026-06-15T12:34:56.789012+00:00",
@@ -265,7 +267,8 @@
       "subentries": [],
       "title": "Mock bridge 2",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      }
     ]
    }
@@ -482,7 +485,8 @@
       "subentries": [],
       "title": "",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      },
      {
       "created_at": "2026-06-15T12:34:56.789012+00:00",
@@ -500,7 +504,8 @@
       "subentries": [],
       "title": "Mock bridge 2",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      },
      {
       "created_at": "2026-06-15T12:34:56.789012+00:00",
@@ -518,7 +523,8 @@
       "subentries": [],
       "title": "Not unique",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      },
      {
       "created_at": "2026-06-15T12:34:56.789012+00:00",
@@ -536,12 +542,291 @@
       "subentries": [],
       "title": "Not unique",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      }
     ]
    }
   },
   "f4": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "entity_sources": {
+    "light.test_entity": "entryless_integration"
+   },
+   "registries": {
+    "entity": {
+     "entities": [
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": "01KV5ME84N0000000000000001",
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": null,
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.mock_untitled",
+       "hidden_by": null,
+       "icon": null,
+       "id": "e3e70682c2094cac629f6fbed82c07cd",
+       "has_entity_name": false,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": null,
+       "platform": "mock",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "untitled",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      },
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": "01KV5ME84N0000000000000003",
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": null,
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.mock_test",
+       "hidden_by": null,
+       "icon": null,
+       "id": "f728b4fa42485e3a0a5d2f346baa9455",
+       "has_entity_name": false,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": null,
+       "platform": "mock",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "test",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      },
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": "01KV5ME84N0000000000000005",
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": null,
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.mock_not_unique_1",
+       "hidden_by": null,
+       "icon": null,
+       "id": "eb1167b367a9c3787c65c1e582e2e662",
+       "has_entity_name": false,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": null,
+       "platform": "mock",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "not_unique_1",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      },
+      {
+       "aliases": [],
+       "aliases_v2": [
+        null
+       ],
+       "area_id": null,
+       "categories": {},
+       "capabilities": null,
+       "compat_name": null,
+       "config_entry_id": "01KV5ME84N0000000000000007",
+       "config_subentry_id": null,
+       "created_at": "2026-06-15T12:34:56.789012+00:00",
+       "device_class": null,
+       "device_id": null,
+       "disabled_by": null,
+       "entity_category": null,
+       "entity_id": "sensor.mock_not_unique_2",
+       "hidden_by": null,
+       "icon": null,
+       "id": "f7c1bd874da5e709d4713d60c8a70639",
+       "has_entity_name": false,
+       "labels": [],
+       "modified_at": "2026-06-15T12:34:56.789012+00:00",
+       "name": null,
+       "object_id_base": null,
+       "options": {},
+       "original_device_class": null,
+       "original_icon": null,
+       "original_name": null,
+       "platform": "mock",
+       "suggested_object_id": null,
+       "supported_features": 0,
+       "translation_key": null,
+       "unique_id": "not_unique_2",
+       "previous_unique_id": null,
+       "unit_of_measurement": null
+      }
+     ],
+     "deleted_entities": [],
+     "settings": {
+      "entity_id_parts": null
+     }
+    },
+    "config_entries": [
+     {
+      "created_at": "2026-06-15T12:34:56.789012+00:00",
+      "data": {},
+      "discovery_keys": {},
+      "disabled_by": null,
+      "domain": "mock",
+      "entry_id": "01KV5ME84N0000000000000001",
+      "minor_version": 1,
+      "modified_at": "2026-06-15T12:34:56.789012+00:00",
+      "options": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "source": "user",
+      "subentries": [],
+      "title": "",
+      "unique_id": null,
+      "version": 1,
+      "$state": "not_loaded"
+     },
+     {
+      "created_at": "2026-06-15T12:34:56.789012+00:00",
+      "data": {},
+      "discovery_keys": {},
+      "disabled_by": null,
+      "domain": "mock",
+      "entry_id": "01KV5ME84N0000000000000003",
+      "minor_version": 1,
+      "modified_at": "2026-06-15T12:34:56.789012+00:00",
+      "options": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "source": "user",
+      "subentries": [],
+      "title": "Mock bridge 2",
+      "unique_id": null,
+      "version": 1,
+      "$state": "not_loaded"
+     },
+     {
+      "created_at": "2026-06-15T12:34:56.789012+00:00",
+      "data": {},
+      "discovery_keys": {},
+      "disabled_by": null,
+      "domain": "mock",
+      "entry_id": "01KV5ME84N0000000000000005",
+      "minor_version": 1,
+      "modified_at": "2026-06-15T12:34:56.789012+00:00",
+      "options": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "source": "user",
+      "subentries": [],
+      "title": "Not unique",
+      "unique_id": null,
+      "version": 1,
+      "$state": "not_loaded"
+     },
+     {
+      "created_at": "2026-06-15T12:34:56.789012+00:00",
+      "data": {},
+      "discovery_keys": {},
+      "disabled_by": null,
+      "domain": "mock",
+      "entry_id": "01KV5ME84N0000000000000007",
+      "minor_version": 1,
+      "modified_at": "2026-06-15T12:34:56.789012+00:00",
+      "options": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "source": "user",
+      "subentries": [],
+      "title": "Not unique",
+      "unique_id": null,
+      "version": 1,
+      "$state": "not_loaded"
+     }
+    ]
+   }
+  },
+  "f5": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -642,12 +927,13 @@
       "subentries": [],
       "title": "Some integration",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      }
     ]
    }
   },
-  "f5": {
+  "f6": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -703,7 +989,8 @@
       "subentries": [],
       "title": "mock title",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      }
     ]
    }
@@ -818,7 +1105,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f3",
+   "fixture": "f4",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -850,7 +1137,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f3",
+   "fixture": "f4",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -880,7 +1167,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f4",
+   "fixture": "f5",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -910,7 +1197,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f4",
+   "fixture": "f5",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -940,7 +1227,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f4",
+   "fixture": "f5",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -970,7 +1257,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f4",
+   "fixture": "f5",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -1000,7 +1287,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f5",
+   "fixture": "f6",
    "outcome": {
     "result": "mock_light",
     "result_type": "str",
@@ -1020,7 +1307,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f5",
+   "fixture": "f6",
    "outcome": {
     "result": "mock title",
     "result_type": "str",
@@ -1040,7 +1327,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f5",
+   "fixture": "f6",
    "outcome": {
     "result": "bluetooth",
     "result_type": "str",
@@ -1060,7 +1347,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f5",
+   "fixture": "f6",
    "outcome": {
     "result": "user",
     "result_type": "str",
@@ -1080,7 +1367,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f5",
+   "fixture": "f6",
    "outcome": {
     "result": "True",
     "result_type": "str",
@@ -1100,7 +1387,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f5",
+   "fixture": "f6",
    "outcome": {
     "result": "not_loaded",
     "result_type": "str",
@@ -1120,7 +1407,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f5",
+   "fixture": "f6",
    "outcome": {
     "error": {
      "class": "TemplateError",
@@ -1147,7 +1434,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f5",
+   "fixture": "f6",
    "outcome": {
     "error": {
      "class": "TemplateError",
@@ -1174,7 +1461,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f5",
+   "fixture": "f6",
    "outcome": {
     "result": "None",
     "result_type": "str",

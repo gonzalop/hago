@@ -5,6 +5,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/units"
 )
 
@@ -13,6 +14,7 @@ import (
 func NewHassEnv(h *Hass) *Env {
 	e := NewHAEnv()
 	registerState(e, h)
+	registerRegistries(e, h)
 	return e
 }
 
@@ -446,6 +448,11 @@ type Entities interface {
 	// EntityDomain returns the integration that added an entity, "" when
 	// unknown.
 	EntityDomain(entityID string) string
+	// IntegrationEntities returns the entities an integration added, in
+	// the order they were added.
+	IntegrationEntities(domain string) []string
+	// Registries returns the registries.
+	Registries() *registry.Registries
 }
 
 // NewProductionEnv returns the environment templates render in: the hass
@@ -454,6 +461,7 @@ func NewProductionEnv(hass *core.Hass, cfg Config, ents Entities) *Env {
 	h := &Hass{States: hass.States, Location: cfg.Location, Units: cfg.Units}
 	if ents != nil {
 		h.EntityOptions, h.EntityDomain = ents.EntityOptions, ents.EntityDomain
+		h.IntegrationEntities, h.Registries = ents.IntegrationEntities, ents.Registries()
 	}
 	e := NewHassEnv(h)
 	e.Logger = hass.Log

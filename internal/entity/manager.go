@@ -453,6 +453,19 @@ func (m *Manager) EntityOptions(entityID string) *pyval.Dict {
 	return nil
 }
 
+// IntegrationEntities returns the entities an integration added, in the
+// order they were added (template.Entities).
+func (m *Manager) IntegrationEntities(domain string) []string {
+	ids, sources := m.Sources()
+	var out []string
+	for _, id := range ids {
+		if sources[id].Domain == domain {
+			out = append(out, id)
+		}
+	}
+	return out
+}
+
 // EntityDomain returns the integration that added an entity, "" when
 // unknown (template.Entities).
 func (m *Manager) EntityDomain(entityID string) string {

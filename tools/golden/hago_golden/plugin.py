@@ -223,17 +223,30 @@ def _snapshot(hass: Any) -> dict[str, Any] | None:
             data = json.loads(json_bytes(reg._data_to_save()))  # noqa: SLF001
         except Exception as err:  # noqa: BLE001
             data = {"$error": f"{type(err).__name__}: {err}"}
+        if name == "issue" and isinstance(data, dict):
+            # Runtime only: which issues are active (not saved).
+            for item in data.get("issues", []):
+                issue = reg.issues.get((item["domain"], item["issue_id"]))
+                item["$active"] = bool(issue and issue.active)
         if _non_empty(data):
             registries[name] = data
     entries = []
     if getattr(hass, "config_entries", None) is not None:
         for entry in hass.config_entries.async_entries():
             try:
-                entries.append(json.loads(json_bytes(entry.as_dict())))
+                item = json.loads(json_bytes(entry.as_dict()))
             except Exception:  # noqa: BLE001
-                entries.append(enc.enc(dict(entry.as_dict())))
+                item = enc.enc(dict(entry.as_dict()))
+            # Runtime only: the entry state (not in as_dict).
+            item["$state"] = entry.state.value
+            entries.append(item)
     if entries:
         registries["config_entries"] = entries
+    from homeassistant.helpers.entity import entity_sources  # noqa: PLC0415
+
+    sources = {k: v["domain"] for k, v in sorted(entity_sources(hass).items())}
+    if sources:
+        snap["entity_sources"] = sources
     snap["registries"] = registries
     return snap
 

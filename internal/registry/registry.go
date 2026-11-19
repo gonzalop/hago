@@ -40,6 +40,18 @@ const (
 	EventIssueRegistryUpdated    = "repairs_issue_registry_updated"
 )
 
+// StorageVersions are the version and minor version of each registry's
+// storage file, by storage key.
+var StorageVersions = map[string][2]int{
+	AreaStorageKey:     {areaVersion, areaMinor},
+	CategoryStorageKey: {categoryVersion, categoryMinor},
+	DeviceStorageKey:   {deviceVersion, deviceMinor},
+	EntityStorageKey:   {entityVersion, entityMinor},
+	FloorStorageKey:    {floorVersion, floorMinor},
+	IssueStorageKey:    {issueVersion, issueMinor},
+	LabelStorageKey:    {labelVersion, labelMinor},
+}
+
 // ConfigEntry is what the registries need to know about a config entry.
 type ConfigEntry struct {
 	EntryID                string

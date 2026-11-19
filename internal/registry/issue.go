@@ -93,6 +93,15 @@ func (ir *IssueRegistry) List() []*IssueEntry {
 	return out
 }
 
+// IsHidden is async_is_hidden: the issue's config entry is disabled.
+func (ir *IssueRegistry) IsHidden(e *IssueEntry) bool {
+	if e.ConfigEntryID == nil {
+		return false
+	}
+	c := ir.r.configEntry(*e.ConfigEntryID)
+	return c != nil && c.DisabledBy != nil
+}
+
 // IssueCreate holds the arguments of GetOrCreate.
 type IssueCreate struct {
 	BreaksInHAVersion       *string
@@ -302,8 +311,8 @@ func (ir *IssueRegistry) decode(data any) error {
 	return top.err
 }
 
-// storageDict is IssueEntry.to_json.
-func (e *IssueEntry) storageDict() *pyval.Dict {
+// ToJSON is IssueEntry.to_json.
+func (e *IssueEntry) ToJSON() *pyval.Dict {
 	d := pyval.DictOf(
 		"config_entry_id", nullable(e.ConfigEntryID),
 		"config_subentry_id", nullable(e.ConfigSubentryID),
@@ -340,7 +349,7 @@ func (ir *IssueRegistry) dataToSave() any {
 	defer ir.mu.RUnlock()
 	issues := &pyval.List{}
 	for _, k := range ir.order {
-		issues.Items = append(issues.Items, ir.issues[k].storageDict())
+		issues.Items = append(issues.Items, ir.issues[k].ToJSON())
 	}
 	return pyval.DictOf("issues", issues)
 }

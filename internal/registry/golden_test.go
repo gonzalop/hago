@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"sync"
 	"testing"
@@ -135,6 +136,9 @@ func firstDiff(a, b []byte) string {
 	return string(a[lo:hi])
 }
 
+// activeMarker is the recorder's runtime-only "$active" issue field.
+var activeMarker = regexp.MustCompile(`,\s*"\$active":\s*(true|false)`)
+
 // TestFixtureRegistries decodes every registry payload recorded in the
 // template goldens and checks that encoding it again reproduces it
 // (compared as order-preserving JSON values).
@@ -168,6 +172,7 @@ func TestFixtureRegistries(t *testing.T) {
 					continue
 				}
 				counts[kind]++
+				payload = activeMarker.ReplaceAll(payload, nil)
 				checkFixture(t, filepath.Base(file)+"/"+fx+"/"+kind, kind, payload)
 			}
 		}

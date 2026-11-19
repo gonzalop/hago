@@ -228,7 +228,8 @@
       "subentries": [],
       "title": "Mock Title",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      }
     ]
    }
@@ -390,7 +391,8 @@
       "subentries": [],
       "title": "Mock Title",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      }
     ]
    }
@@ -565,7 +567,8 @@
       "subentries": [],
       "title": "Mock Title",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      }
     ]
    }
@@ -740,7 +743,8 @@
       "subentries": [],
       "title": "Mock Title",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      }
     ]
    }
@@ -885,7 +889,8 @@
       "subentries": [],
       "title": "Mock Title",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      }
     ]
    }
@@ -1047,7 +1052,8 @@
       "subentries": [],
       "title": "Mock Title",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      }
     ]
    }
@@ -1209,7 +1215,8 @@
       "subentries": [],
       "title": "Mock Title",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      }
     ]
    }
@@ -1332,7 +1339,8 @@
       "subentries": [],
       "title": "Mock Title",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      }
     ]
    }
@@ -1531,7 +1539,8 @@
       "subentries": [],
       "title": "Mock Title",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      }
     ]
    }
@@ -1648,7 +1657,8 @@
       "subentries": [],
       "title": "Mock Title",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      }
     ]
    }
@@ -1862,7 +1872,8 @@
       "subentries": [],
       "title": "Mock Title",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      }
     ]
    }

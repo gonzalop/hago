@@ -70,7 +70,21 @@ type DeviceEntry struct {
 	SWVersion                   *string
 	ViaDeviceID                 *string
 	ParentDeviceID              string
+	// Composite is set only on the read-only composite device Resolve
+	// synthesizes for a pre-migration composite device id: the config
+	// entries of its split devices with their subentries, in order.
+	Composite []CompositeEntry
 }
+
+// CompositeEntry is a config entry of a composite device and its
+// subentries.
+type CompositeEntry struct {
+	ConfigEntryID string
+	Subentries    []*string
+}
+
+// IsComposite reports whether e is a restored composite device.
+func (e *DeviceEntry) IsComposite() bool { return e.Composite != nil }
 
 // IsChild reports whether e is a child device.
 func (e *DeviceEntry) IsChild() bool { return e.ParentDeviceID != "" }
@@ -346,6 +360,61 @@ func (dr *DeviceRegistry) Get(id string) *DeviceEntry {
 	return cp(dr.children[id])
 }
 
+// Resolve is async_get: Get plus, for a pre-migration composite device id,
+// a read-only composite device merged from the devices split from it
+// (never stored). Get leaves composites out.
+func (dr *DeviceRegistry) Resolve(id string) *DeviceEntry {
+	if e := dr.Get(id); e != nil {
+		return e
+	}
+	dr.mu.RLock()
+	defer dr.mu.RUnlock()
+	var splits []*DeviceEntry
+	for _, did := range dr.order {
+		if d := dr.devices[did]; d.CompositeDeviceID != nil && *d.CompositeDeviceID == id {
+			splits = append(splits, d)
+		}
+	}
+	if splits == nil {
+		return nil
+	}
+	// The split owning the composite's former primary config entry is the
+	// base, so config_entry_id reports the composite's primary.
+	base := splits[0]
+	for _, d := range splits {
+		if p := splits[0].CompositePrimaryConfigEntry; p != nil && d.ConfigEntryID == *p {
+			base = d
+			break
+		}
+	}
+	c := cp(base)
+	c.ID = id
+	c.Identifiers, c.Connections, c.Composite = nil, nil, []CompositeEntry{}
+	for _, d := range splits {
+		c.Identifiers = addPairs(c.Identifiers, d.Identifiers)
+		c.Connections = addPairs(c.Connections, d.Connections)
+		i := slices.IndexFunc(c.Composite, func(ce CompositeEntry) bool { return ce.ConfigEntryID == d.ConfigEntryID })
+		if i < 0 {
+			c.Composite = append(c.Composite, CompositeEntry{ConfigEntryID: d.ConfigEntryID})
+			i = len(c.Composite) - 1
+		}
+		if !slices.ContainsFunc(c.Composite[i].Subentries, func(s *string) bool { return strEq(s, d.ConfigSubentryID) }) {
+			c.Composite[i].Subentries = append(c.Composite[i].Subentries, d.ConfigSubentryID)
+		}
+	}
+	return c
+}
+
+// addPairs is set union for identifier and connection lists.
+func addPairs(dst, src [][2]string) [][2]string {
+	for _, p := range src {
+		if !slices.Contains(dst, p) {
+			dst = append(dst, p)
+		}
+	}
+	return dst
+}
+
 // GetDeviceByIdentifier returns the main device of the config entry with
 // the identifier.
 func (dr *DeviceRegistry) GetDeviceByIdentifier(identifier [2]string, configEntryID string) *DeviceEntry {
@@ -479,6 +548,25 @@ func (dr *DeviceRegistry) childrenLocked(parentID string) []*DeviceEntry {
 	for _, id := range dr.childOrder {
 		if dr.parentIdx[parentID][id] {
 			out = append(out, dr.children[id])
+		}
+	}
+	return out
+}
+
+// EntriesForArea is async_entries_for_area: the devices whose effective
+// area is areaID, child devices inheriting it from their parent included.
+func (dr *DeviceRegistry) EntriesForArea(areaID string) []*DeviceEntry {
+	dr.mu.RLock()
+	defer dr.mu.RUnlock()
+	out := dr.listIdx(dr.areaIdx[areaID])
+	for _, d := range out {
+		if d.IsChild() {
+			continue
+		}
+		for _, c := range dr.childrenLocked(d.ID) {
+			if c.AreaID == nil {
+				out = append(out, cp(c))
+			}
 		}
 	}
 	return out

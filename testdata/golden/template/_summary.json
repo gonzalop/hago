@@ -34,7 +34,7 @@
    "source": "tests/helpers/template/extensions/test_config_entries.py",
    "cases": 18,
    "errors": 2,
-   "fixtures": 5,
+   "fixtures": 6,
    "ops": {
     "render": 9,
     "render_to_info": 9
@@ -101,7 +101,7 @@
    "source": "tests/helpers/template/extensions/test_issues.py",
    "cases": 11,
    "errors": 0,
-   "fixtures": 5,
+   "fixtures": 6,
    "ops": {
     "render_to_info": 11
    }

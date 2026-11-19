@@ -7,6 +7,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/units"
 )
 
@@ -31,6 +32,14 @@ type Hass struct {
 	// EntityDomain returns the integration that added a platform entity
 	// (entity_sources), "" when unknown.
 	EntityDomain func(entityID string) string
+	// IntegrationEntities returns the entities an integration added, in
+	// entity_sources order.
+	IntegrationEntities func(domain string) []string
+	// Registries are the area, floor, label, device, entity and issue
+	// registries; nil leaves the registry functions out.
+	Registries *registry.Registries
+	// ConfigEntries returns the config entries; nil when there are none.
+	ConfigEntries func() []ConfigEntry
 }
 
 const statesModule = "homeassistant.helpers.template.states"

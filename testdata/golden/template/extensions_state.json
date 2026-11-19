@@ -848,7 +848,8 @@
       "subentries": [],
       "title": "Mock Title",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      }
     ]
    }
@@ -1629,6 +1630,9 @@
      }
     }
    ],
+   "entity_sources": {
+    "group.new_group": "group"
+   },
    "registries": {}
   },
   "f25": {
@@ -1830,6 +1834,10 @@
      }
     }
    ],
+   "entity_sources": {
+    "group.new_group": "group",
+    "group.power_sensors": "group"
+   },
    "registries": {}
   },
   "f26": {
@@ -2149,6 +2157,11 @@
      }
     }
    ],
+   "entity_sources": {
+    "group.new_group": "group",
+    "group.power_sensors": "group",
+    "light.grouped": "group"
+   },
    "registries": {}
   },
   "f27": {
@@ -2688,6 +2701,13 @@
      }
     }
    ],
+   "entity_sources": {
+    "group.new_group": "group",
+    "group.power_sensors": "group",
+    "light.grouped": "group",
+    "zone.home": "zone",
+    "zone.test": "zone"
+   },
    "registries": {}
   },
   "f28": {
@@ -3246,6 +3266,13 @@
      }
     }
    ],
+   "entity_sources": {
+    "group.new_group": "group",
+    "group.power_sensors": "group",
+    "light.grouped": "group",
+    "zone.home": "zone",
+    "zone.test": "zone"
+   },
    "registries": {}
   },
   "f29": {
@@ -3822,6 +3849,13 @@
      }
     }
    ],
+   "entity_sources": {
+    "group.new_group": "group",
+    "group.power_sensors": "group",
+    "light.grouped": "group",
+    "zone.home": "zone",
+    "zone.test": "zone"
+   },
    "registries": {}
   },
   "f30": {
@@ -4795,6 +4829,9 @@
      }
     }
    ],
+   "entity_sources": {
+    "group.location_group": "group"
+   },
    "registries": {}
   }
  },

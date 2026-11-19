@@ -281,7 +281,7 @@ func (m *Manager) extractReferenced(t *TargetSelection, expandGroup, primaryOnly
 	}
 	byArea := IDSet{}
 	for id := range sel.ReferencedAreas {
-		for _, d := range reg.Devices.ForArea(id) {
+		for _, d := range reg.Devices.EntriesForArea(id) {
 			byArea[d.ID] = struct{}{}
 		}
 	}

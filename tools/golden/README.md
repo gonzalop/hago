@@ -180,7 +180,8 @@ call. Identical fixtures within a file are shared.
     "area": {...}, "category": {...}, "device": {...}, "entity": {...},
     "floor": {...}, "issue": {...}, "label": {...},
     "config_entries": [ {...} ]
-  }
+  },
+  "entity_sources": { "light.x": "hue", ... }  // entity_id -> domain, when any
 }
 ```
 
@@ -190,6 +191,9 @@ exactly as HA would save it at that moment (`core.area_registry`,
 `core.floor_registry`, `repairs.issue_registry`, `core.label_registry`), so
 the Go storage decoders can load it. `config_entries` is a list of
 `ConfigEntry.as_dict()`. Registry JSON is plain JSON, **not** Value-encoded.
+Two runtime-only fields are added: `"$active"` on each issue (whether it is
+active; storage drops it) and `"$state"` on each config entry (its
+`ConfigEntryState` value).
 
 HA's test defaults: time zone `US/Pacific`, latitude 32.87336, longitude
 -117.22743, metric units, language `en`.

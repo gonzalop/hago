@@ -101,7 +101,8 @@
        "translation_key": "abc_1234",
        "translation_placeholders": {
         "abc": "123"
-       }
+       },
+       "$active": true
       }
      ]
     }
@@ -155,7 +156,8 @@
        "dismissed_version": null,
        "domain": "test",
        "is_persistent": false,
-       "issue_id": "issue 2"
+       "issue_id": "issue 2",
+       "$active": false
       }
      ]
     }
@@ -203,45 +205,17 @@
     "issue": {
      "issues": [
       {
-       "config_entry_id": "01KV5ME84N0000000000000001",
-       "config_subentry_id": null,
-       "created": "2026-06-15T12:34:56.789012+00:00",
-       "dismissed_version": null,
-       "domain": "test",
-       "is_persistent": false,
-       "issue_id": "entry_issue"
-      },
-      {
        "config_entry_id": null,
        "config_subentry_id": null,
        "created": "2026-06-15T12:34:56.789012+00:00",
        "dismissed_version": null,
        "domain": "test",
        "is_persistent": false,
-       "issue_id": "other_issue"
+       "issue_id": "issue 2",
+       "$active": true
       }
      ]
-    },
-    "config_entries": [
-     {
-      "created_at": "2026-06-15T12:34:56.789012+00:00",
-      "data": {},
-      "discovery_keys": {},
-      "disabled_by": null,
-      "domain": "test",
-      "entry_id": "01KV5ME84N0000000000000001",
-      "minor_version": 1,
-      "modified_at": "2026-06-15T12:34:56.789012+00:00",
-      "options": {},
-      "pref_disable_new_entities": false,
-      "pref_disable_polling": false,
-      "source": "user",
-      "subentries": [],
-      "title": "Mock Title",
-      "unique_id": null,
-      "version": 1
-     }
-    ]
+    }
    }
   },
   "f5": {
@@ -292,7 +266,8 @@
        "dismissed_version": null,
        "domain": "test",
        "is_persistent": false,
-       "issue_id": "entry_issue"
+       "issue_id": "entry_issue",
+       "$active": true
       },
       {
        "config_entry_id": null,
@@ -301,7 +276,94 @@
        "dismissed_version": null,
        "domain": "test",
        "is_persistent": false,
-       "issue_id": "other_issue"
+       "issue_id": "other_issue",
+       "$active": true
+      }
+     ]
+    },
+    "config_entries": [
+     {
+      "created_at": "2026-06-15T12:34:56.789012+00:00",
+      "data": {},
+      "discovery_keys": {},
+      "disabled_by": null,
+      "domain": "test",
+      "entry_id": "01KV5ME84N0000000000000001",
+      "minor_version": 1,
+      "modified_at": "2026-06-15T12:34:56.789012+00:00",
+      "options": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "source": "user",
+      "subentries": [],
+      "title": "Mock Title",
+      "unique_id": null,
+      "version": 1,
+      "$state": "not_loaded"
+     }
+    ]
+   }
+  },
+  "f6": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [],
+   "registries": {
+    "issue": {
+     "issues": [
+      {
+       "config_entry_id": "01KV5ME84N0000000000000001",
+       "config_subentry_id": null,
+       "created": "2026-06-15T12:34:56.789012+00:00",
+       "dismissed_version": null,
+       "domain": "test",
+       "is_persistent": false,
+       "issue_id": "entry_issue",
+       "$active": true
+      },
+      {
+       "config_entry_id": null,
+       "config_subentry_id": null,
+       "created": "2026-06-15T12:34:56.789012+00:00",
+       "dismissed_version": null,
+       "domain": "test",
+       "is_persistent": false,
+       "issue_id": "other_issue",
+       "$active": true
       }
      ]
     },
@@ -322,7 +384,8 @@
       "subentries": [],
       "title": "Mock Title",
       "unique_id": null,
-      "version": 1
+      "version": 1,
+      "$state": "not_loaded"
      }
     ]
    }
@@ -480,7 +543,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f3",
+   "fixture": "f4",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -596,7 +659,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f4",
+   "fixture": "f5",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -666,7 +729,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f4",
+   "fixture": "f5",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -704,7 +767,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f5",
+   "fixture": "f6",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -756,7 +819,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f5",
+   "fixture": "f6",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,

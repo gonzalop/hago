@@ -21,6 +21,7 @@ import (
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/dtutil"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/units"
 )
 
@@ -350,14 +351,79 @@ type goldenFixture struct {
 		UnitSystemName string            `json:"unit_system_name"`
 		UnitSystem     map[string]string `json:"unit_system"`
 	} `json:"config"`
-	Registries struct {
-		Entity struct {
-			Entities []struct {
-				EntityID string          `json:"entity_id"`
-				Options  json.RawMessage `json:"options"`
-			} `json:"entities"`
-		} `json:"entity"`
-	} `json:"registries"`
+	Registries    map[string]json.RawMessage `json:"registries"`
+	EntitySources map[string]string          `json:"entity_sources"`
+}
+
+// fixtureEntries are a fixture's config entries.
+type fixtureEntries []ConfigEntry
+
+func (f fixtureEntries) Get(id string) *registry.ConfigEntry {
+	for _, c := range f {
+		if c.EntryID == id {
+			return &registry.ConfigEntry{EntryID: c.EntryID, Domain: c.Domain, Title: c.Title, DisabledBy: c.DisabledBy,
+				PrefDisablePolling: c.PrefDisablePolling}
+		}
+	}
+	return nil
+}
+
+// fixtureRegistries loads a fixture's registries from .storage files in a
+// temporary directory, activating the issues the fixture marks active.
+func fixtureRegistries(f *goldenFixture, entries fixtureEntries) (*registry.Registries, error) {
+	dir, err := os.MkdirTemp("", "hago-golden-")
+	if err != nil {
+		return nil, err
+	}
+	defer os.RemoveAll(dir)
+	if err := os.Mkdir(filepath.Join(dir, ".storage"), 0o755); err != nil {
+		return nil, err
+	}
+	keys := map[string]string{"area": registry.AreaStorageKey, "category": registry.CategoryStorageKey,
+		"device": registry.DeviceStorageKey, "entity": registry.EntityStorageKey, "floor": registry.FloorStorageKey,
+		"issue": registry.IssueStorageKey, "label": registry.LabelStorageKey}
+	type issue struct {
+		Domain        string  `json:"domain"`
+		IssueID       string  `json:"issue_id"`
+		ConfigEntryID *string `json:"config_entry_id"`
+		Persistent    bool    `json:"is_persistent"`
+		Active        bool    `json:"$active"`
+	}
+	var issues struct {
+		Issues []issue `json:"issues"`
+	}
+	for name, data := range f.Registries {
+		key, ok := keys[name]
+		if !ok {
+			continue
+		}
+		if name == "issue" {
+			if err := json.Unmarshal(data, &issues); err != nil {
+				return nil, err
+			}
+		}
+		v := registry.StorageVersions[key]
+		b, err := json.Marshal(map[string]any{"version": v[0], "minor_version": v[1], "key": key, "data": data})
+		if err != nil {
+			return nil, err
+		}
+		if err := os.WriteFile(filepath.Join(dir, ".storage", key), b, 0o600); err != nil {
+			return nil, err
+		}
+	}
+	h := core.New(core.Options{ConfigDir: dir})
+	regs := registry.New(h, registry.Options{ReadOnly: true, ConfigEntries: entries})
+	if err := regs.Load(); err != nil {
+		return nil, err
+	}
+	for _, is := range issues.Issues {
+		if is.Active && !is.Persistent {
+			if _, err := regs.Issues.GetOrCreate(is.Domain, is.IssueID, registry.IssueCreate{ConfigEntryID: is.ConfigEntryID}); err != nil {
+				return nil, err
+			}
+		}
+	}
+	return regs, nil
 }
 
 // fixtureStates is a state machine holding a fixture's states in order.
@@ -416,19 +482,51 @@ func fixtureHass(f *goldenFixture) (*Hass, error) {
 	if err != nil {
 		return nil, err
 	}
-	options := map[string]*pyval.Dict{}
-	for _, e := range f.Registries.Entity.Entities {
-		v, err := decodeGoldenValue(e.Options)
-		if err != nil {
+	var entries fixtureEntries
+	if raw := f.Registries["config_entries"]; raw != nil {
+		var list []struct {
+			EntryID            string  `json:"entry_id"`
+			Domain             string  `json:"domain"`
+			Title              string  `json:"title"`
+			State              string  `json:"$state"`
+			Source             string  `json:"source"`
+			DisabledBy         *string `json:"disabled_by"`
+			PrefDisablePolling bool    `json:"pref_disable_polling"`
+		}
+		if err := json.Unmarshal(raw, &list); err != nil {
 			return nil, err
 		}
-		options[e.EntityID], _ = v.(*pyval.Dict)
+		for _, c := range list {
+			entries = append(entries, ConfigEntry(c))
+		}
 	}
+	regs, err := fixtureRegistries(f, entries)
+	if err != nil {
+		return nil, err
+	}
+	sources := slices.Sorted(maps.Keys(f.EntitySources))
 	return &Hass{
-		States:        states,
-		Location:      func() (float64, float64) { return lat, lon },
-		Units:         func() *units.System { return sys },
-		EntityOptions: func(id string) *pyval.Dict { return options[id] },
+		States:   states,
+		Location: func() (float64, float64) { return lat, lon },
+		Units:    func() *units.System { return sys },
+		EntityOptions: func(id string) *pyval.Dict {
+			if e := regs.Entities.Get(id); e != nil && e.EntityID == id {
+				return e.Options
+			}
+			return nil
+		},
+		EntityDomain: func(id string) string { return f.EntitySources[id] },
+		IntegrationEntities: func(domain string) []string {
+			var out []string
+			for _, id := range sources {
+				if f.EntitySources[id] == domain {
+					out = append(out, id)
+				}
+			}
+			return out
+		},
+		Registries:    regs,
+		ConfigEntries: func() []ConfigEntry { return entries },
 	}, nil
 }
 
