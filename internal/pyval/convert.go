@@ -95,7 +95,12 @@ type JSONOptions struct {
 	// Orjson selects orjson's output, which Home Assistant uses for its
 	// APIs and storage: compact separators, raw UTF-8, NaN/Infinity as
 	// null, non-string keys stringified and orjson's float format.
+	// With SortKeys it sorts by the stringified keys.
 	Orjson bool
+	// StrKeys sorts by the stringified keys and writes NaN and Infinity
+	// as null: json.dumps after a json round trip that maps non-finite
+	// floats to None, as to_json(ensure_ascii=True) does.
+	StrKeys bool
 }
 
 // JSONMarshaler lets host values (states, events) encode themselves; the
@@ -209,9 +214,12 @@ func jsonEncode(b *strings.Builder, v any, o JSONOptions, pretty bool, depth int
 		}
 		b.WriteString(Repr(x))
 	case float64:
-		if o.Orjson {
+		switch {
+		case o.Orjson:
 			b.WriteString(orjsonFloat(x))
-		} else {
+		case o.StrKeys && (math.IsNaN(x) || math.IsInf(x, 0)):
+			b.WriteString("null")
+		default:
 			b.WriteString(jsonFloat(x))
 		}
 	case string:
@@ -300,6 +308,11 @@ func jsonObject(b *strings.Builder, d *Dict, o JSONOptions, pretty bool, depth i
 	if o.SortKeys {
 		var err error
 		sort.SliceStable(order, func(i, j int) bool {
+			if o.Orjson || o.StrKeys {
+				ki, _, _ := jsonKey(d.keys[order[i]])
+				kj, _, _ := jsonKey(d.keys[order[j]])
+				return ki < kj
+			}
 			less, e := Less(d.keys[order[i]], d.keys[order[j]])
 			if e != nil && err == nil {
 				err = e

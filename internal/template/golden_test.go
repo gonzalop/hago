@@ -559,9 +559,9 @@ func renderWithPossibleJSON(env *Env, c *goldenCase, parse bool) (any, string, e
 	if err != nil {
 		if c.ErrorValue != nil {
 			ev, derr := decodeGoldenValue(c.ErrorValue)
-			return ev, "", derr
+			return ev, pyval.Str(ev), derr
 		}
-		return value, "", nil
+		return value, pyval.Str(value), nil
 	}
 	return result, rendered, nil
 }

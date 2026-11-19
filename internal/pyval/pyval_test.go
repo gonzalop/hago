@@ -201,3 +201,16 @@ func TestOrjson(t *testing.T) {
 		t.Errorf("non-str keys: %s", got)
 	}
 }
+
+func TestBytesHashable(t *testing.T) {
+	s, err := NewSet(Bytes("a"), Bytes("a"), "a")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if s.Len() != 2 || !s.Has(Bytes("a")) {
+		t.Fatalf("set %s", Repr(s))
+	}
+	if got := Repr(Bytes("it's\x00")); got != `b"it's\x00"` {
+		t.Fatalf("repr %s", got)
+	}
+}

@@ -232,6 +232,17 @@ func (p *litParser) parseAtom() (any, error) {
 			return true, nil
 		case "False":
 			return false, nil
+		case "set": // the empty set: set()
+			p.skip(false)
+			if p.peek() == '(' {
+				p.pos++
+				p.skip(true)
+				if p.peek() == ')' {
+					p.pos++
+					return NewSet()
+				}
+			}
+			return nil, malformed()
 		}
 		if p.peek() == '(' || p.peek() == '.' || p.peek() == '[' {
 			return nil, malformed()
@@ -462,7 +473,7 @@ func (p *litParser) parseStrings() (any, error) {
 			return nil, Errorf("SyntaxError", "cannot mix bytes and nonbytes literals")
 		}
 		isBytes, first = b, false
-		s, err := p.parseStringBody(strings.Contains(prefix, "r"))
+		s, err := p.parseStringBody(strings.Contains(prefix, "r"), b)
 		if err != nil {
 			return nil, err
 		}
@@ -474,7 +485,7 @@ func (p *litParser) parseStrings() (any, error) {
 	return sb.String(), nil
 }
 
-func (p *litParser) parseStringBody(raw bool) (string, error) {
+func (p *litParser) parseStringBody(raw, isBytes bool) (string, error) {
 	q := p.src[p.pos]
 	delim := string(q)
 	if strings.HasPrefix(p.src[p.pos:], strings.Repeat(delim, 3)) {
@@ -500,14 +511,15 @@ func (p *litParser) parseStringBody(raw bool) (string, error) {
 			if raw {
 				return body, nil
 			}
-			return unescape(body)
+			return unescape(body, isBytes)
 		}
 		p.pos++
 	}
 }
 
-// unescape decodes Python string escapes.
-func unescape(s string) (string, error) {
+// unescape decodes Python string escapes; in bytes literals octal and \x
+// escapes are raw bytes and \u and \U are not escapes.
+func unescape(s string, isBytes bool) (string, error) {
 	if !strings.Contains(s, "\\") {
 		return s, nil
 	}
@@ -543,9 +555,18 @@ func unescape(s string) (string, error) {
 				v = v*8 + int(s[j]-'0')
 				j++
 			}
-			b.WriteRune(rune(v))
+			if isBytes {
+				b.WriteByte(byte(v))
+			} else {
+				b.WriteRune(rune(v))
+			}
 			i = j - 1
 		case 'x', 'u', 'U':
+			if isBytes && e != 'x' {
+				b.WriteByte('\\')
+				b.WriteByte(e)
+				continue
+			}
 			n := map[byte]int{'x': 2, 'u': 4, 'U': 8}[e]
 			if i+n >= len(s) {
 				return "", Errorf("SyntaxError", "truncated \\%c escape", e)
@@ -554,7 +575,11 @@ func unescape(s string) (string, error) {
 			if err != nil {
 				return "", Errorf("SyntaxError", "truncated \\%c escape", e)
 			}
-			b.WriteRune(rune(v))
+			if isBytes {
+				b.WriteByte(byte(v))
+			} else {
+				b.WriteRune(rune(v))
+			}
 			i += n
 		default:
 			b.WriteByte('\\')

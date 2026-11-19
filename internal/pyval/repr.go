@@ -39,6 +39,8 @@ func Repr(v any) string {
 		return reprFloat(v)
 	case string:
 		return reprString(v)
+	case Bytes:
+		return reprBytes(v)
 	case *List:
 		return "[" + reprJoin(v.Items) + "]"
 	case Tuple:
@@ -145,5 +147,36 @@ func reprString(s string) string {
 		}
 	}
 	b.WriteByte(quote)
+	return b.String()
+}
+
+// reprBytes is repr(bytes): single quotes unless the value has a single
+// quote and no double quote; non-printable bytes as \xhh.
+func reprBytes(v Bytes) string {
+	q := byte('\'')
+	if strings.IndexByte(string(v), '\'') >= 0 && strings.IndexByte(string(v), '"') < 0 {
+		q = '"'
+	}
+	var b strings.Builder
+	b.WriteString("b")
+	b.WriteByte(q)
+	for _, c := range v {
+		switch {
+		case c == q || c == '\\':
+			b.WriteByte('\\')
+			b.WriteByte(c)
+		case c == '\t':
+			b.WriteString(`\t`)
+		case c == '\n':
+			b.WriteString(`\n`)
+		case c == '\r':
+			b.WriteString(`\r`)
+		case c < 0x20 || c >= 0x7f:
+			fmt.Fprintf(&b, `\x%02x`, c)
+		default:
+			b.WriteByte(c)
+		}
+	}
+	b.WriteByte(q)
 	return b.String()
 }

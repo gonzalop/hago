@@ -53,6 +53,8 @@ func Key(v any) (any, error) {
 			writeKey(&b, k)
 		}
 		return tupleKey(b.String()), nil
+	case Bytes:
+		return bytesKey(v), nil
 	case Hasher:
 		return v.PyHash()
 	case *List, *Dict, *Set:
@@ -83,6 +85,11 @@ func writeKey(b *strings.Builder, k any) {
 		b.WriteString(big.NewInt(int64(len(k))).String())
 		b.WriteByte(':')
 		b.WriteString(k)
+	case bytesKey:
+		b.WriteString("b")
+		b.WriteString(big.NewInt(int64(len(k))).String())
+		b.WriteByte(':')
+		b.WriteString(string(k))
 	case tupleKey:
 		b.WriteString("(")
 		b.WriteString(string(k))
@@ -93,6 +100,9 @@ func writeKey(b *strings.Builder, k any) {
 		b.WriteByte(';')
 	}
 }
+
+// bytesKey is the key of a bytes value.
+type bytesKey string
 
 // Dict is a Python dict: a hash map that preserves insertion order.
 type Dict struct {

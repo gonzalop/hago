@@ -23,6 +23,9 @@ func Equal(a, b any) bool {
 			return equalReflected(a, b)
 		}
 		return x == y
+	case Bytes:
+		y, ok := b.(Bytes)
+		return ok && string(x) == string(y)
 	case *List:
 		y, ok := b.(*List)
 		return ok && equalSlices(x.Items, y.Items)

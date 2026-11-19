@@ -539,6 +539,13 @@ func (r *Renderer) assign(target Expr, v any, sc *scope) error {
 	return fmt.Errorf("cannot assign to %T", target)
 }
 
+// logWarn logs msg as a warning of HA's template logger.
+func (e *Env) logWarn(msg string) {
+	if e.Logger != nil {
+		e.Logger.Warn(msg)
+	}
+}
+
 // macro is a callable template macro.
 type macro struct {
 	name     string

@@ -88,6 +88,9 @@ func NewHAEnv() *Env {
 	registerString(e)
 	registerBase64Crypto(e)
 	registerDatetime(e)
+	registerCollection(e)
+	registerFunctional(e)
+	registerSerialization(e)
 	return e
 }
 
