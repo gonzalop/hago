@@ -1,0 +1,112 @@
+package checkconfig
+
+import (
+	"encoding/json"
+	"io"
+	"log/slog"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/gonzalop/hago/internal/pyval"
+)
+
+type goldenCase struct {
+	Name       string          `json:"name"`
+	YAML       *string         `json:"yaml"`
+	Errors     json.RawMessage `json:"errors"`
+	Warnings   json.RawMessage `json:"warnings"`
+	Components []string        `json:"components"`
+	Logs       []string        `json:"logs"`
+}
+
+// differs are the cases hago does not match, and why.
+var differs = map[string]string{
+	// The script's mocks load with load_yaml, not load_yaml_dict, so the
+	// check crashes on a non-dict file; hago reports it like the
+	// homeassistant.check_config service would, and loads an empty
+	// file as empty (as config.Load does).
+	"empty":    "script mock crash",
+	"not_dict": "script mock crash",
+}
+
+func dumps(t *testing.T, v any) string {
+	t.Helper()
+	s, err := pyval.JSONDumps(v, pyval.JSONOptions{Indent: -1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return s
+}
+
+func fromJSON(t *testing.T, raw json.RawMessage) *pyval.Dict {
+	t.Helper()
+	v, err := pyval.FromJSON(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return v.(*pyval.Dict)
+}
+
+// TestGolden replays testdata/golden/checkconfig/cases.json
+// (tools/golden/check_config_cases.py). The errors HA only logs are
+// warnings in hago; hago's own "not supported" warnings are left out.
+func TestGolden(t *testing.T) {
+	b, err := os.ReadFile("../../testdata/golden/checkconfig/cases.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var cases []goldenCase
+	if err := json.Unmarshal(b, &cases); err != nil {
+		t.Fatal(err)
+	}
+	log := slog.New(slog.NewTextHandler(io.Discard, nil))
+	for _, c := range cases {
+		t.Run(c.Name, func(t *testing.T) {
+			if why, ok := differs[c.Name]; ok {
+				t.Skip(why)
+			}
+			dir := t.TempDir()
+			if c.YAML != nil {
+				if err := os.WriteFile(filepath.Join(dir, "configuration.yaml"), []byte(*c.YAML), 0o644); err != nil {
+					t.Fatal(err)
+				}
+			}
+			r := Check(dir, log)
+			var warnings []Item
+			var logged []string
+			for _, w := range r.Warnings {
+				switch {
+				case strings.Contains(w.Message, "hago does not support"):
+				case slices.Contains(c.Logs, w.Message):
+					logged = append(logged, w.Message)
+				default:
+					warnings = append(warnings, w)
+				}
+			}
+			if !slices.Equal(logged, c.Logs) {
+				t.Errorf("logged errors:\n got %q\nwant %q", logged, c.Logs)
+			}
+			r.Warnings = warnings
+			errs, warns := r.Grouped()
+			if got, want := dumps(t, errs), dumps(t, fromJSON(t, c.Errors)); got != want {
+				t.Errorf("errors:\n got %s\nwant %s", got, want)
+			}
+			if got, want := dumps(t, warns), dumps(t, fromJSON(t, c.Warnings)); got != want {
+				t.Errorf("warnings:\n got %s\nwant %s", got, want)
+			}
+			var comps []string
+			for i := range r.Components.Len() {
+				k, _ := r.Components.At(i)
+				comps = append(comps, k.(string))
+			}
+			slices.Sort(comps)
+			slices.Sort(c.Components)
+			if !slices.Equal(comps, c.Components) {
+				t.Errorf("components: got %q, want %q", comps, c.Components)
+			}
+		})
+	}
+}

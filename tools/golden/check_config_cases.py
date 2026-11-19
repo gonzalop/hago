@@ -1,0 +1,100 @@
+"""Record check_config goldens from the pinned Home Assistant.
+
+Usage (from the core checkout, see run.sh common_env):
+    python tools/golden/check_config_cases.py <out.json>
+
+Each case writes a configuration.yaml (or none) to a fresh config dir and
+runs scripts/check_config.check, as `hass --script check_config` does. The
+golden keeps the grouped errors and warnings (res["except"], res["warn"]),
+the validated component names and the ERROR log lines (HA only logs some
+problems, such as invalid template sections). hago's internal/checkconfig
+tests replay it.
+"""
+
+import json
+import logging
+import os
+import sys
+import tempfile
+
+sys.path.insert(0, ".")
+
+from homeassistant.scripts import check_config  # noqa: E402
+
+# The fatal error path prints with colorlog, which the venv lacks.
+check_config.color = lambda _color, *args, reset=None: " ".join(args)
+
+PKG = "homeassistant:\n  packages:\n"
+
+CASES = {
+    "missing": None,
+    "empty": "",
+    "not_dict": "- 1\n",
+    "invalid_domain": 'group:\n"hue ": 1\n',
+    "unknown": "nonexistent_xyz:\ngroup:\n",
+    "group_ok": "group:\n  g:\n    name: G\n    entities: [light.a, light.b]\n",
+    "group_bad": "group:\n  g:\n    entities: 5\n    bogus: 1\n  h:\n    icon: 3\n",
+    "group_suffix": "group:\n  g:\n    entities: light.a\ngroup 2:\n  h: {}\n",
+    "core_not_dict": "homeassistant: 5\n",
+    "packages_not_dict": PKG.replace("\n  packages:\n", "\n  packages: 5\n"),
+    "package_int": PKG + "    p: 4\n",
+    "package_bad_slug": PKG + "    Bad Name: {}\n",
+    "package_not_found": PKG + "    p:\n      nonexistent_xyz: {}\n",
+    "package_comp_not_dict": PKG + "    p:\n      input_boolean: [1]\n",
+    "package_duplicate": "group:\n  a:\n    entities: [x.y]\n"
+    + PKG
+    + "    p:\n      group:\n        a:\n          entities: [z.w]\n",
+    "package_group_bad": PKG + "    p:\n      group:\n        g:\n          entities: 5\n",
+    "empty_schema": "api:\n  foo: 1\n  bar: 2\nconfig:\ndefault_config:\n",
+    "empty_schema_list": "webhook:\n  - a: 1\n  - b: 2\n",
+    "template_ok": "template:\n  - sensor:\n      - name: S\n        state: '{{ 1 }}'\n",
+    "template_bad": "template:\n  - sensor:\n      - name: S\n        state: '{{ x'\n"
+    + "  - binary_sensor:\n      - state: 1\n        bogus: 2\n",
+    "template_dict": "template:\n  sensor:\n    - name: S\n      state: 1\n      device_class: nope\n",
+}
+
+
+def plain(v):
+    if isinstance(v, dict):
+        return {str(k): plain(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [plain(x) for x in v]
+    return v
+
+
+class Capture(logging.Handler):
+    def __init__(self):
+        super().__init__(logging.ERROR)
+        self.lines = []
+
+    def emit(self, record):
+        self.lines.append(record.getMessage())
+
+
+def main():
+    out = []
+    capture = Capture()
+    logging.getLogger().addHandler(capture)
+    for name, yaml in CASES.items():
+        capture.lines = []
+        with tempfile.TemporaryDirectory() as d:
+            if yaml is not None:
+                with open(os.path.join(d, "configuration.yaml"), "w") as f:
+                    f.write(yaml)
+            res = check_config.check(d)
+        out.append(
+            {
+                "name": name,
+                "yaml": yaml,
+                "errors": plain(res["except"]),
+                "warnings": plain(res["warn"]),
+                "components": [str(k) for k in res.get("components", {})],
+                "logs": capture.lines,
+            }
+        )
+    with open(sys.argv[1], "w") as f:
+        json.dump(out, f, indent=1)
+        f.write("\n")
+
+
+main()

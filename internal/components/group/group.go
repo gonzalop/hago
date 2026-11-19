@@ -130,6 +130,15 @@ func Setup(ctx context.Context, m *entity.Manager, cfg *config.Config, load func
 	return g, nil
 }
 
+// Check is CONFIG_SCHEMA for check_config: the validated group section,
+// nil when there is none.
+func Check(cfg *config.Config) (any, error) {
+	if _, ok := cfg.Data.GetStr(Domain); !ok {
+		return nil, nil
+	}
+	return configSchema(cfg.Data)
+}
+
 // confPreprocess is _conf_preprocess.
 func confPreprocess(v any) (any, error) {
 	if _, ok := v.(*pyval.Dict); !ok {

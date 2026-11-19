@@ -9,6 +9,7 @@ import (
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/frontend"
+	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/schema"
@@ -22,6 +23,11 @@ type Options struct {
 	WS         *wsapi.API
 	Frontend   *frontend.Frontend
 	Config     *coreconfig.Config
+	// HTTP serves /api/config/core/check_config when not nil.
+	HTTP *httpapi.Server
+	// CheckConfig is check_config.async_check_ha_config_file: its
+	// error_str and warning_str ("" for none).
+	CheckConfig func() (errors, warnings string)
 }
 
 // Component is the set-up config component.
@@ -78,6 +84,11 @@ func Setup(o Options) (*Component, error) {
 	c.registerDeviceEntity(o.WS)
 	registerConfigEntries(o.WS)
 	c.registerCore(o.WS, o.Config)
+	if o.HTTP != nil {
+		if err := registerCheckConfig(o.HTTP, o.CheckConfig); err != nil {
+			return nil, err
+		}
+	}
 	return c, nil
 }
 

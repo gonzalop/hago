@@ -34,3 +34,31 @@ func TestStopRestart(t *testing.T) {
 		t.Errorf("stop handler calls %v, want [false true]", got)
 	}
 }
+
+// With an invalid configuration, check_config, restart and reload_all
+// fail and the stop handler is not called.
+func TestInvalidConfig(t *testing.T) {
+	env := platformtest.NewEnv(t)
+	am, err := auth.New(env.Hass, auth.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	stops, notes := 0, 0
+	SetupServices(Options{Auth: am, Entities: env.M, Stop: func(bool) { stops++ },
+		CheckConfig: func() string { return "bad" },
+		Notify:      func(string, string, string) { notes++ }})
+	for service, want := range map[string]string{
+		"check_config": "The system cannot check_config because the configuration is not valid: bad",
+		"restart":      "The system cannot restart because the configuration is not valid: bad",
+		"reload_all":   "Cannot quick reload all YAML configurations because the configuration is not valid: bad",
+	} {
+		_, err := env.Hass.Services.Call(context.Background(), Domain, service, nil,
+			core.CallOptions{Blocking: true, Context: core.NewContext("", "")})
+		if err == nil || err.Error() != want {
+			t.Errorf("%s: err = %v, want %q", service, err, want)
+		}
+	}
+	if stops != 0 || notes != 2 {
+		t.Errorf("stops = %d, notifications = %d; want 0 and 2", stops, notes)
+	}
+}

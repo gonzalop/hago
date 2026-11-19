@@ -33,13 +33,41 @@ type Config struct {
 // shortcut: a missing configuration.yaml loads as empty (HA writes a
 // default one).
 func Load(dir string, log *slog.Logger) (*Config, error) {
+	c, err := LoadFile(dir, log)
+	if errors.Is(err, fs.ErrNotExist) {
+		return &Config{Dir: dir, Data: pyval.NewDict(), Refs: hayaml.NewRefs()}, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	var invalid []any
+	for i := range c.Data.Len() {
+		k, _ := c.Data.At(i)
+		if !validDomainKey(k) {
+			suffix := ""
+			if p, ok := c.findAnnotation([]any{k}); ok {
+				suffix = c.at(p)
+			}
+			log.Error("Invalid domain '" + pyval.Str(k) + "'" + suffix)
+			invalid = append(invalid, k)
+		}
+	}
+	for _, k := range invalid {
+		c.Data.Delete(k)
+	}
+	if err := c.mergePackages(log); err != nil {
+		return nil, err
+	}
+	return c, nil
+}
+
+// LoadFile is load_yaml_config_file: configuration.yaml with None
+// sections made empty dicts. A missing file is an fs.ErrNotExist error.
+func LoadFile(dir string, log *slog.Logger) (*Config, error) {
 	c := &Config{Dir: dir, Data: pyval.NewDict(), Refs: hayaml.NewRefs()}
 	path := filepath.Join(dir, YAMLFile)
 	l := &hayaml.Loader{ConfigDir: dir}
 	v, err := l.LoadFile(path)
-	if errors.Is(err, fs.ErrNotExist) {
-		return c, nil
-	}
 	if err != nil {
 		var ye *hayaml.Error
 		if errors.As(err, &ye) && ye.Pos.File != "" {
@@ -64,31 +92,24 @@ func Load(dir string, log *slog.Logger) (*Config, error) {
 	}
 	c.Data = py.(*pyval.Dict)
 	// Convert values to dictionaries if they are None.
-	var invalid []any
 	for i := range c.Data.Len() {
 		k, val := c.Data.At(i)
 		if !pyval.Truthy(val) {
 			_ = c.Data.Set(k, pyval.NewDict())
 		}
-		if !validDomainKey(k) {
-			suffix := ""
-			if p, ok := c.findAnnotation([]any{k}); ok {
-				suffix = c.at(p)
-			}
-			log.Error("Invalid domain '" + pyval.Str(k) + "'" + suffix)
-			invalid = append(invalid, k)
-		}
-	}
-	for _, k := range invalid {
-		c.Data.Delete(k)
-	}
-	if err := c.mergePackages(log); err != nil {
-		return nil, err
 	}
 	return c, nil
 }
 
-// validDomainKey is cv.domain_key: "domain" or "domain label", with no
+// DomainKey is cv.domain_key: the domain of a top level key.
+func DomainKey(k any) (string, error) {
+	if !validDomainKey(k) {
+		return "", &schema.Invalid{Msg: "invalid domain", Path: []any{k}}
+	}
+	return DomainOf(k.(string)), nil
+}
+
+// validDomainKey reports whether k is "domain" or "domain label", with no
 // empty label and no surrounding spaces.
 func validDomainKey(k any) bool {
 	s, ok := k.(string)

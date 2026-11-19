@@ -1,0 +1,301 @@
+[
+ {
+  "name": "missing",
+  "yaml": null,
+  "errors": {
+   "General Errors": [
+    "File configuration.yaml not found."
+   ]
+  },
+  "warnings": {},
+  "components": [],
+  "logs": []
+ },
+ {
+  "name": "empty",
+  "yaml": "",
+  "errors": {
+   "General Errors": [
+    "'NoneType' object has no attribute 'items'"
+   ]
+  },
+  "warnings": {},
+  "components": [],
+  "logs": []
+ },
+ {
+  "name": "not_dict",
+  "yaml": "- 1\n",
+  "errors": {
+   "General Errors": [
+    "'NodeListClass' object has no attribute 'items'"
+   ]
+  },
+  "warnings": {},
+  "components": [],
+  "logs": []
+ },
+ {
+  "name": "invalid_domain",
+  "yaml": "group:\n\"hue \": 1\n",
+  "errors": {
+   "General Errors": [
+    "invalid domain at '['hue ']'"
+   ]
+  },
+  "warnings": {},
+  "components": [],
+  "logs": []
+ },
+ {
+  "name": "unknown",
+  "yaml": "nonexistent_xyz:\ngroup:\n",
+  "errors": {},
+  "warnings": {
+   "General Warnings": [
+    "Integration error: nonexistent_xyz - Integration 'nonexistent_xyz' not found."
+   ]
+  },
+  "components": [
+   "homeassistant",
+   "group"
+  ],
+  "logs": []
+ },
+ {
+  "name": "group_ok",
+  "yaml": "group:\n  g:\n    name: G\n    entities: [light.a, light.b]\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "group"
+  ],
+  "logs": []
+ },
+ {
+  "name": "group_bad",
+  "yaml": "group:\n  g:\n    entities: 5\n    bogus: 1\n  h:\n    icon: 3\n",
+  "errors": {},
+  "warnings": {
+   "group": [
+    "Invalid config for 'group' at configuration.yaml, line 3: Entity IDs must be a string or a list for dictionary value 'group->g->entities', got 5\nInvalid config for 'group' at configuration.yaml, line 4: 'bogus' is an invalid option for 'group', check: group->g->bogus\nInvalid config for 'group' at configuration.yaml, line 6: Icons should be specified in the form \"prefix:name\" for dictionary value 'group->h->icon', got 3",
+    {
+     "g": {
+      "entities": 5,
+      "bogus": 1
+     },
+     "h": {
+      "icon": 3
+     }
+    }
+   ]
+  },
+  "components": [
+   "homeassistant"
+  ],
+  "logs": []
+ },
+ {
+  "name": "group_suffix",
+  "yaml": "group:\n  g:\n    entities: light.a\ngroup 2:\n  h: {}\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "group"
+  ],
+  "logs": []
+ },
+ {
+  "name": "core_not_dict",
+  "yaml": "homeassistant: 5\n",
+  "errors": {
+   "homeassistant": [
+    "Invalid config for 'homeassistant': expected a mapping '', got 5",
+    5
+   ]
+  },
+  "warnings": {},
+  "components": [],
+  "logs": []
+ },
+ {
+  "name": "packages_not_dict",
+  "yaml": "homeassistant:\n  packages: 5\n",
+  "errors": {
+   "homeassistant": [
+    "Invalid config for 'homeassistant' at configuration.yaml, line 2: expected a mapping for dictionary value 'packages', got 5",
+    {
+     "packages": 5
+    }
+   ]
+  },
+  "warnings": {},
+  "components": [],
+  "logs": []
+ },
+ {
+  "name": "package_int",
+  "yaml": "homeassistant:\n  packages:\n    p: 4\n",
+  "errors": {
+   "homeassistant": [
+    "Invalid config for 'homeassistant' at configuration.yaml, line 3: expected dict or list for dictionary value 'packages->p', got 4",
+    {
+     "packages": {
+      "p": 4
+     }
+    }
+   ]
+  },
+  "warnings": {},
+  "components": [],
+  "logs": []
+ },
+ {
+  "name": "package_bad_slug",
+  "yaml": "homeassistant:\n  packages:\n    Bad Name: {}\n",
+  "errors": {},
+  "warnings": {
+   "homeassistant.packages.Bad Name": [
+    "Setup of package 'Bad Name' failed: Invalid package definition 'Bad Name': invalid slug Bad Name (try bad_name). Package will not be initialized"
+   ]
+  },
+  "components": [
+   "homeassistant"
+  ],
+  "logs": []
+ },
+ {
+  "name": "package_not_found",
+  "yaml": "homeassistant:\n  packages:\n    p:\n      nonexistent_xyz: {}\n",
+  "errors": {},
+  "warnings": {
+   "homeassistant.packages.p.nonexistent_xyz": [
+    "Setup of package 'p' failed: Integration 'nonexistent_xyz' not found.",
+    {
+     "nonexistent_xyz": {}
+    }
+   ]
+  },
+  "components": [
+   "homeassistant"
+  ],
+  "logs": []
+ },
+ {
+  "name": "package_comp_not_dict",
+  "yaml": "homeassistant:\n  packages:\n    p:\n      input_boolean: [1]\n",
+  "errors": {},
+  "warnings": {
+   "homeassistant.packages.p.input_boolean": [
+    "Setup of package 'p' failed: integration 'input_boolean' cannot be merged, expected a dict",
+    {
+     "input_boolean": [
+      1
+     ]
+    }
+   ]
+  },
+  "components": [
+   "homeassistant"
+  ],
+  "logs": []
+ },
+ {
+  "name": "package_duplicate",
+  "yaml": "group:\n  a:\n    entities: [x.y]\nhomeassistant:\n  packages:\n    p:\n      group:\n        a:\n          entities: [z.w]\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "group"
+  ],
+  "logs": []
+ },
+ {
+  "name": "package_group_bad",
+  "yaml": "homeassistant:\n  packages:\n    p:\n      group:\n        g:\n          entities: 5\n",
+  "errors": {},
+  "warnings": {
+   "group": [
+    "Invalid config for 'group' at configuration.yaml, line 6: Entity IDs must be a string or a list for dictionary value 'group->g->entities', got 5",
+    {
+     "g": {
+      "entities": 5
+     }
+    }
+   ]
+  },
+  "components": [
+   "homeassistant"
+  ],
+  "logs": []
+ },
+ {
+  "name": "empty_schema",
+  "yaml": "api:\n  foo: 1\n  bar: 2\nconfig:\ndefault_config:\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "config",
+   "default_config",
+   "api"
+  ],
+  "logs": [
+   "The api integration does not support any configuration parameters, got bar, foo. Please remove the configuration parameters from your configuration."
+  ]
+ },
+ {
+  "name": "empty_schema_list",
+  "yaml": "webhook:\n  - a: 1\n  - b: 2\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "webhook"
+  ],
+  "logs": [
+   "The webhook integration does not support any configuration parameters, got a, b. Please remove the configuration parameters from your configuration."
+  ]
+ },
+ {
+  "name": "template_ok",
+  "yaml": "template:\n  - sensor:\n      - name: S\n        state: '{{ 1 }}'\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "template"
+  ],
+  "logs": []
+ },
+ {
+  "name": "template_bad",
+  "yaml": "template:\n  - sensor:\n      - name: S\n        state: '{{ x'\n  - binary_sensor:\n      - state: 1\n        bogus: 2\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "template"
+  ],
+  "logs": [
+   "Invalid config for 'template' at configuration.yaml, line 4: invalid template (TemplateSyntaxError: unexpected end of template, expected 'end of print statement'.) for dictionary value 'sensor->0->state', got '{{ x'",
+   "Invalid config for 'template' at configuration.yaml, line 7: 'bogus' is an invalid option for 'template', check: binary_sensor->0->bogus"
+  ]
+ },
+ {
+  "name": "template_dict",
+  "yaml": "template:\n  sensor:\n    - name: S\n      state: 1\n      device_class: nope\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "template"
+  ],
+  "logs": [
+   "Invalid config for 'template' at configuration.yaml, line 5: expected SensorDeviceClass or one of 'date', 'enum', 'timestamp', 'uptime', 'absolute_humidity', 'apparent_power', 'aqi', 'area', 'atmospheric_pressure', 'battery', 'blood_glucose_concentration', 'carbon_monoxide', 'carbon_dioxide', 'conductivity', 'current', 'data_rate', 'data_size', 'distance', 'duration', 'energy', 'energy_distance', 'energy_storage', 'frequency', 'gas', 'humidity', 'illuminance', 'irradiance', 'moisture', 'monetary', 'nitrogen_dioxide', 'nitrogen_monoxide', 'nitrous_oxide', 'ozone', 'ph', 'pm1', 'pm10', 'pm25', 'pm4', 'power_factor', 'power', 'precipitation', 'precipitation_intensity', 'pressure', 'radon', 'reactive_energy', 'reactive_power', 'signal_strength', 'sound_pressure', 'speed', 'sulphur_dioxide', 'temperature', 'temperature_delta', 'volatile_organic_compounds', 'volatile_organic_compounds_parts', 'voltage', 'volume', 'volume_storage', 'volume_flow_rate', 'water', 'weight', 'wind_direction', 'wind_speed' for dictionary value 'sensor->0->device_class', got 'nope'"
+  ]
+ }
+]

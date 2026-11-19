@@ -34,6 +34,7 @@ golden:
 | `summary.py` | prints the table from `_summary.json` |
 | `storage_seed.py` | seeds a throwaway HA instance for `.storage` fixtures |
 | `pyre_cases.py` | Python `re` results for `internal/pyre` (`python3 -I tools/golden/pyre_cases.py testdata/golden/pyre/re.json`) |
+| `check_config_cases.py` | `hass --script check_config` results for `internal/checkconfig` (recorded by `run.sh config`) |
 | `awesomeversion_cases.py` | AwesomeVersion results for `internal/awesomeversion` (`scratch/venv/bin/python -I tools/golden/awesomeversion_cases.py testdata/golden/awesomeversion/cases.json`; needs the venv's awesomeversion) |
 
 ## Template goldens

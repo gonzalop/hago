@@ -40,7 +40,14 @@ func (c *Config) mergePackages(log *slog.Logger) error {
 	if !ok {
 		return nil
 	}
-	if err := c.mergePackagesConfig(log, packages); err != nil {
+	logErr := func(name, _ any, msg string) {
+		prefix := "Setup of package '" + pyval.Str(name) + "'"
+		if p, ok := c.findAnnotation([]any{"homeassistant", "packages", name}); ok {
+			prefix += c.at(p)
+		}
+		log.Error(prefix + " failed: " + msg)
+	}
+	if err := c.MergePackagesConfig(packages, logErr); err != nil {
 		var iv *schema.Invalid
 		if !errors.As(err, &iv) {
 			return err
@@ -59,8 +66,11 @@ func (c *Config) at(p hayaml.Pos) string {
 	return " at " + c.rel(p.File) + ", line " + strconv.Itoa(p.Line)
 }
 
-// mergePackagesConfig is merge_packages_config.
-func (c *Config) mergePackagesConfig(log *slog.Logger, packages any) error {
+// MergePackagesConfig is merge_packages_config: the packages merge into
+// c.Data. pkgErr is _log_pkg_error, given the package name, the
+// integration key (nil for the whole package) and the message. A
+// *schema.Invalid error means packages itself is invalid.
+func (c *Config) MergePackagesConfig(packages any, pkgErr func(name, comp any, msg string)) error {
 	pkgs, ok := packages.(*pyval.Dict)
 	if !ok {
 		return schema.Errorf("expected a mapping")
@@ -76,15 +86,8 @@ func (c *Config) mergePackagesConfig(log *slog.Logger, packages any) error {
 	var invalid []any
 	for i := range pkgs.Len() {
 		name, v := pkgs.At(i)
-		pkgErr := func(msg string) {
-			prefix := "Setup of package '" + pyval.Str(name) + "'"
-			if p, ok := c.findAnnotation([]any{"homeassistant", "packages", name}); ok {
-				prefix += c.at(p)
-			}
-			log.Error(prefix + " failed: " + msg)
-		}
 		if err := validatePackage(name, v); err != nil {
-			pkgErr(fmt.Sprintf("Invalid package definition '%s': %s. Package will not be initialized", pyval.Str(name), err))
+			pkgErr(name, nil, fmt.Sprintf("Invalid package definition '%s': %s. Package will not be initialized", pyval.Str(name), err))
 			invalid = append(invalid, name)
 			continue
 		}
@@ -95,18 +98,18 @@ func (c *Config) mergePackagesConfig(log *slog.Logger, packages any) error {
 				continue
 			}
 			if !validDomainKey(comp) {
-				pkgErr("Invalid domain '" + pyval.Str(comp) + "'")
+				pkgErr(name, comp, "Invalid domain '"+pyval.Str(comp)+"'")
 				continue
 			}
-			name := comp.(string)
-			domain := DomainOf(name)
+			key := comp.(string)
+			domain := DomainOf(key)
 			if !metadata.Integration(domain) {
-				pkgErr("Integration '" + domain + "' not found.")
+				pkgErr(name, comp, "Integration '"+domain+"' not found.")
 				continue
 			}
 			if mergeList(domain) {
-				main, _ := c.Data.GetStr(name)
-				_ = c.setNew(c.Data, name, c.joinLists(c.Data, name, main, pack, name, conf), pack)
+				main, _ := c.Data.GetStr(key)
+				_ = c.setNew(c.Data, key, c.joinLists(c.Data, key, main, pack, key, conf), pack)
 				continue
 			}
 			if conf == nil {
@@ -114,17 +117,17 @@ func (c *Config) mergePackagesConfig(log *slog.Logger, packages any) error {
 			}
 			compConf, ok := conf.(*pyval.Dict)
 			if !ok {
-				pkgErr("integration '" + name + "' cannot be merged, expected a dict")
+				pkgErr(name, comp, "integration '"+key+"' cannot be merged, expected a dict")
 				continue
 			}
-			main, ok := c.Data.GetStr(name)
+			main, ok := c.Data.GetStr(key)
 			if !ok || main == nil {
 				main = pyval.NewDict()
-				_ = c.setNew(c.Data, name, main, pack)
+				_ = c.setNew(c.Data, key, main, pack)
 			}
 			mainConf, ok := main.(*pyval.Dict)
 			if !ok {
-				pkgErr("integration '" + name + "' cannot be merged, dict expected in main config")
+				pkgErr(name, comp, "integration '"+key+"' cannot be merged, dict expected in main config")
 				continue
 			}
 			dup, err := c.recursiveMerge(mainConf, compConf)
@@ -132,7 +135,7 @@ func (c *Config) mergePackagesConfig(log *slog.Logger, packages any) error {
 				return &schema.Raise{Err: err}
 			}
 			if dup != nil {
-				pkgErr("integration '" + name + "' has duplicate key '" + pyval.Str(dup) + "'")
+				pkgErr(name, comp, "integration '"+key+"' has duplicate key '"+pyval.Str(dup)+"'")
 			}
 		}
 	}

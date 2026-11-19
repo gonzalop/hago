@@ -209,6 +209,16 @@ run_config() {
 		exit 1
 	}
 	echo ">> wrote $out" >&2
+	out="$REPO/testdata/golden/checkconfig"
+	mkdir -p "$out"
+	echo ">> recording check_config_cases" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/check_config_cases.py" "$out/cases.json") \
+		>"$TMP/checkconfig.log" 2>&1 || {
+		tail -n 30 "$TMP/checkconfig.log" >&2
+		echo "check_config_cases failed; see $TMP/checkconfig.log" >&2
+		exit 1
+	}
+	echo ">> wrote $out" >&2
 }
 
 run_templates() {

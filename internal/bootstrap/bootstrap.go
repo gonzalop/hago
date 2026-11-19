@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/gonzalop/hago/internal/auth"
+	"github.com/gonzalop/hago/internal/checkconfig"
 	"github.com/gonzalop/hago/internal/collection"
 	"github.com/gonzalop/hago/internal/compat"
 	"github.com/gonzalop/hago/internal/components/analytics"
@@ -263,12 +264,14 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		homeassistant.SetupServices(homeassistant.Options{Auth: am, Entities: m, Config: cfg, CustomTemplates: customTemplates, Stop: func(restart bool) {
-			select {
-			case in.stopReq <- restart:
-			default: // already requested
-			}
-		}})
+		checkConfig := func() *checkconfig.Result { return checkconfig.Check(o.ConfigDir, o.Log) }
+		homeassistant.SetupServices(homeassistant.Options{Auth: am, Entities: m, Config: cfg, CustomTemplates: customTemplates,
+			CheckConfig: func() string { return checkConfig().ErrorStr() }, Notify: notifications.Notify, Stop: func(restart bool) {
+				select {
+				case in.stopReq <- restart:
+				default: // already requested
+				}
+			}})
 		if _, err := homeassistant.SetupExposedEntities(h, reg.Entities, in.WS); err != nil {
 			in.Stop(context.Background())
 			return nil, err
@@ -278,7 +281,10 @@ func Start(o Options) (*Instance, error) {
 			return nil, err
 		}
 		if _, err := configcomp.Setup(configcomp.Options{Auth: am, Registries: reg, WS: in.WS, Frontend: in.Frontend,
-			Config: cfg}); err != nil {
+			Config: cfg, HTTP: srv, CheckConfig: func() (string, string) {
+				r := checkConfig()
+				return r.ErrorStr(), r.WarningStr()
+			}}); err != nil {
 			in.Stop(context.Background())
 			return nil, err
 		}

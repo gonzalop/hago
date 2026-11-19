@@ -1,10 +1,14 @@
 package config
 
 import (
+	"net/http"
 	"slices"
 
+	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/components/sensor"
+	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
+	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/metadata"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
@@ -55,8 +59,7 @@ var (
 // registerCore registers config/core/update and config/core/detect.
 //
 // shortcut: detect never asks the Home Assistant location service and
-// returns no suggestions; /api/config/core/check_config arrives with the
-// YAML loader (stage 3).
+// returns no suggestions.
 func (c *Component) registerCore(ws *wsapi.API, cfg *coreconfig.Config) {
 	ws.Register(&wsapi.Command{Type: "config/core/update", Admin: true, Async: true, Fields: coreUpdKeys,
 		Handler: func(conn *wsapi.Conn, m *wsapi.Msg) error {
@@ -81,4 +84,29 @@ func (c *Component) registerCore(ws *wsapi.API, cfg *coreconfig.Config) {
 			conn.SendResult(m.ID, pyval.NewDict())
 			return nil
 		}})
+}
+
+// registerCheckConfig is CheckConfigView.
+func registerCheckConfig(srv *httpapi.Server, check func() (string, string)) error {
+	orNone := func(s string) any {
+		if s == "" {
+			return nil
+		}
+		return s
+	}
+	return srv.RegisterView(&httpapi.View{URL: "/api/config/core/check_config", Name: "api:config:core:check_config",
+		Methods: map[string]httpapi.HandlerFunc{"POST": func(w http.ResponseWriter, r *http.Request) error {
+			if u, _ := httpapi.Info(r).User.(*auth.User); u == nil || !u.IsAdmin() {
+				return &core.Unauthorized{}
+			}
+			var errs, warns string
+			if check != nil {
+				errs, warns = check()
+			}
+			state := "valid"
+			if errs != "" {
+				state = "invalid"
+			}
+			return httpapi.JSON(w, r, http.StatusOK, pyval.DictOf("result", state, "errors", orNone(errs), "warnings", orNone(warns)))
+		}}})
 }

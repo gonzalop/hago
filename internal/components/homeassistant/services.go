@@ -25,6 +25,11 @@ type Options struct {
 	Stop func(restart bool)
 	// CustomTemplates is what reload_custom_templates reloads.
 	CustomTemplates *template.CustomTemplates
+	// CheckConfig is conf_util.async_check_ha_config_file: the errors
+	// of configuration.yaml, "" when it is valid. nil finds none.
+	CheckConfig func() string
+	// Notify creates a persistent notification; nil drops it.
+	Notify func(message, title, id string)
 }
 
 // RestartExitCode is RESTART_EXIT_CODE.
@@ -32,10 +37,10 @@ const RestartExitCode = 100
 
 // SetupServices is async_setup_services.
 //
-// shortcut: hago has no YAML loader or config entries yet, so
-// check_config finds no errors, reload_core_config has nothing to
-// reload, reload_config_entry
-// never finds an entry, and restart ignores safe_mode. HA's startup checks
+// shortcut: hago has no config entries yet and reads no core config
+// from YAML, so reload_core_config has nothing to reload,
+// reload_config_entry never finds an entry, and restart ignores
+// safe_mode. HA's startup checks
 // (deprecated install methods, the legacy almond user) are about HA's
 // installs, not hago's.
 func SetupServices(o Options) {
@@ -59,10 +64,24 @@ func SetupServices(o Options) {
 		reg(s, turn, func(ctx context.Context, call *core.ServiceCall) error { return turnService(ctx, o.Entities, call) })
 	}
 
+	checkConfig := func() string {
+		if o.CheckConfig == nil {
+			return ""
+		}
+		return o.CheckConfig()
+	}
 	shutdown := func(call *core.ServiceCall) error {
 		if call.Service == "stop" {
 			o.Stop(false)
 			return nil
+		}
+		if errs := checkConfig(); errs != "" {
+			h.Log.Error("The system cannot " + call.Service + " because the configuration is not valid: " + errs)
+			if o.Notify != nil {
+				o.Notify("Config error. See [the logs](/config/logs) for details.", "Config validating", Domain+".check_config")
+			}
+			return &core.HomeAssistantError{Msg: "The system cannot " + call.Service +
+				" because the configuration is not valid: " + errs}
 		}
 		if call.Service == "restart" {
 			o.Stop(true)
@@ -110,7 +129,12 @@ func SetupServices(o Options) {
 			}
 			return errors.New("There were no matching config entries to reload")
 		})
-	admin("reload_all", nil, func(call *core.ServiceCall) error { return reloadAll(h, call) })
+	admin("reload_all", nil, func(call *core.ServiceCall) error {
+		if errs := checkConfig(); errs != "" {
+			return &core.HomeAssistantError{Msg: "Cannot quick reload all YAML configurations because the configuration is not valid: " + errs}
+		}
+		return reloadAll(h, call)
+	})
 }
 
 const reloadEntryTargetMsg = "at least one of [<HomeAssistantServiceArgument.ENTRY_ID: 'entry_id'>, " +

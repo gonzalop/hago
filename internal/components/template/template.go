@@ -75,16 +75,40 @@ type Options struct {
 // Setup is async_setup.
 func Setup(ctx context.Context, o Options) (*Integration, error) {
 	t := &Integration{m: o.Entities, env: o.Templates, load: o.Load, schemas: newSchemas(o.Templates), log: o.Entities.Hass().Log}
-	if err := t.processConfig(ctx, t.validateConfig(o.Config)); err != nil {
+	sections := validateConfig(t.schemas, o.Config, func(msg string) { t.log.Error(msg) })
+	if err := t.processConfig(ctx, sections); err != nil {
 		return nil, err
 	}
 	t.registerServices(o.Auth)
 	return t, nil
 }
 
+// Check is the template part of check_config: the valid sections, and
+// the errors async_validate_config logs followed by what hago skips.
+func Check(env *template.Env, cfg *config.Config) ([]*pyval.Dict, []string) {
+	var msgs []string
+	sections := validateConfig(newSchemas(env), cfg, func(msg string) { msgs = append(msgs, msg) })
+	for _, s := range sections {
+		if _, ok := s.GetStr("triggers"); ok {
+			msgs = append(msgs, msgTriggers)
+			continue
+		}
+		for _, p := range Platforms {
+			if _, ok := s.GetStr(p); ok && !supported[p] {
+				msgs = append(msgs, msgPlatform(p))
+			}
+		}
+	}
+	return sections, msgs
+}
+
+const msgTriggers = "hago does not support trigger-based template entities yet; skipping a template section"
+
+func msgPlatform(p string) string { return "hago does not support template " + p + " entities yet" }
+
 // validateConfig is async_validate_config: the valid sections of every
-// template key; invalid ones are logged and dropped.
-func (t *Integration) validateConfig(cfg *config.Config) []*pyval.Dict {
+// template key; invalid ones go to logErr and are dropped.
+func validateConfig(schemas *schemas, cfg *config.Config, logErr func(string)) []*pyval.Dict {
 	var out []*pyval.Dict
 	for i := range cfg.Data.Len() {
 		k, v := cfg.Data.At(i)
@@ -106,9 +130,9 @@ func (t *Integration) validateConfig(cfg *config.Config) []*pyval.Dict {
 			items, bases = nil, nil
 		}
 		for j, item := range items {
-			conf, err := t.resolve(item)
+			conf, err := resolve(schemas, item)
 			if err != nil {
-				t.log.Error(cfg.SchemaErrorAt(err, bases[j], Domain, ""))
+				logErr(cfg.SchemaErrorAt(err, bases[j], Domain, ""))
 				continue
 			}
 			out = append(out, conf)
@@ -119,7 +143,7 @@ func (t *Integration) validateConfig(cfg *config.Config) []*pyval.Dict {
 
 // resolve is _async_resolve_template_config. Like HA it changes the raw
 // section in place (renamed keys, merged variables).
-func (t *Integration) resolve(raw any) (*pyval.Dict, error) {
+func resolve(schemas *schemas, raw any) (*pyval.Dict, error) {
 	v, err := backwardCompat(raw)
 	if err != nil {
 		return nil, err
@@ -148,7 +172,7 @@ func (t *Integration) resolve(raw any) (*pyval.Dict, error) {
 			}
 		}
 	}
-	out, err := t.schemas.section(v)
+	out, err := schemas.section(v)
 	if err != nil {
 		return nil, err
 	}
@@ -182,7 +206,7 @@ func (t *Integration) processConfig(ctx context.Context, sections []*pyval.Dict)
 	h := t.m.Hass()
 	for _, s := range sections {
 		if _, ok := s.GetStr("triggers"); ok {
-			t.log.Error("hago does not support trigger-based template entities yet; skipping a template section")
+			t.log.Error(msgTriggers)
 			continue
 		}
 		prefix, _ := s.GetStr("unique_id")
@@ -192,7 +216,7 @@ func (t *Integration) processConfig(ctx context.Context, sections []*pyval.Dict)
 				continue
 			}
 			if !supported[p] {
-				t.log.Error("hago does not support template " + p + " entities yet")
+				t.log.Error(msgPlatform(p))
 				continue
 			}
 			l, _ := v.(*pyval.List)
@@ -250,7 +274,7 @@ func (t *Integration) reload(ctx context.Context, call *core.ServiceCall) error 
 	if err != nil {
 		return &reloadFailed{err}
 	}
-	sections := t.validateConfig(cfg)
+	sections := validateConfig(t.schemas, cfg, func(msg string) { t.log.Error(msg) })
 	for _, p := range t.m.Platforms(Domain) {
 		p.Reset(ctx)
 	}

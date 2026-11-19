@@ -1,0 +1,259 @@
+// Package checkconfig is helpers/check_config.py: validating
+// configuration.yaml without setting anything up.
+package checkconfig
+
+import (
+	"errors"
+	"fmt"
+	"log/slog"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+
+	"github.com/gonzalop/hago/internal/components/group"
+	templatecomp "github.com/gonzalop/hago/internal/components/template"
+	"github.com/gonzalop/hago/internal/config"
+	"github.com/gonzalop/hago/internal/metadata"
+	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/schema"
+	"github.com/gonzalop/hago/internal/template"
+)
+
+// Item is CheckConfigError. Domain is "" and Config nil when there are
+// none.
+type Item struct {
+	Message string
+	Domain  string
+	Config  any
+}
+
+// Result is HomeAssistantConfig.
+type Result struct {
+	Errors, Warnings []Item
+	// Components are the validated sections by domain.
+	Components *pyval.Dict
+	// Config is the loaded configuration.yaml (nil if it did not load),
+	// for the source of each value.
+	Config *config.Config
+}
+
+// ErrorStr is error_str.
+func (r *Result) ErrorStr() string { return joinMessages(r.Errors) }
+
+// WarningStr is warning_str.
+func (r *Result) WarningStr() string { return joinMessages(r.Warnings) }
+
+func joinMessages(items []Item) string {
+	msgs := make([]string, len(items))
+	for i, it := range items {
+		msgs[i] = it.Message
+	}
+	return strings.Join(msgs, "\n")
+}
+
+// The domains of the items without one in Grouped.
+const (
+	GeneralErrors   = "General Errors"
+	GeneralWarnings = "General Warnings"
+)
+
+// Grouped is the script's res["except"] and res["warn"]: the messages and
+// attached configs by domain.
+func (r *Result) Grouped() (errs, warns *pyval.Dict) {
+	return byDomain(r.Errors, GeneralErrors), byDomain(r.Warnings, GeneralWarnings)
+}
+
+func byDomain(items []Item, general string) *pyval.Dict {
+	out := pyval.NewDict()
+	for _, it := range items {
+		dom := it.Domain
+		if dom == "" {
+			dom = general
+		}
+		v, ok := out.GetStr(dom)
+		if !ok {
+			v = pyval.NewList()
+			_ = out.Set(dom, v)
+		}
+		l := v.(*pyval.List)
+		l.Items = append(l.Items, it.Message)
+		if pyval.Truthy(it.Config) {
+			l.Items = append(l.Items, it.Config)
+		}
+	}
+	return out
+}
+
+func (r *Result) addError(msg, domain string, conf any) *Result {
+	r.Errors = append(r.Errors, Item{msg, domain, conf})
+	return r
+}
+
+func (r *Result) addWarning(msg, domain string, conf any) {
+	r.Warnings = append(r.Warnings, Item{msg, domain, conf})
+}
+
+// emptySchema are the integrations hago sets up whose CONFIG_SCHEMA is
+// cv.empty_config_schema: they take no options.
+var emptySchema = map[string]bool{
+	"api": true, "auth": true, "blueprint": true, "brands": true, "config": true, "default_config": true,
+	"map_tiles": true, "network": true, "onboarding": true, "persistent_notification": true, "repairs": true,
+	"system_health": true, "tag": true, "webhook": true, "websocket_api": true,
+}
+
+// Check is async_check_ha_config_file for the config dir. log gets what
+// HA logs while loading.
+//
+// shortcut: of the integrations HA knows, hago validates group,
+// template and the ones without options; every other section, and the
+// homeassistant options other than packages, are reported as not
+// supported (hago ignores them). None of the validated integrations is a
+// frontend dependency, so their errors are warnings, as in HA. Domains
+// are checked in config order (HA uses a set).
+func Check(dir string, log *slog.Logger) *Result {
+	r := &Result{Components: pyval.NewDict()}
+	path := filepath.Join(dir, config.YAMLFile)
+	if st, err := os.Stat(path); err != nil || !st.Mode().IsRegular() {
+		return r.addError("File configuration.yaml not found.", "", nil)
+	}
+	c, err := config.LoadFile(dir, log)
+	if err != nil {
+		return r.addError("Error loading "+path+": "+err.Error(), "", nil)
+	}
+	r.Config = c
+
+	if !r.checkCore(c) {
+		return r
+	}
+	var domains []string
+	for i := range c.Data.Len() {
+		k, _ := c.Data.At(i)
+		d, err := config.DomainKey(k)
+		if err != nil {
+			// HA's check raises here; the script reports it as a
+			// general error.
+			r.Components = pyval.NewDict()
+			r.Warnings = nil
+			r.Errors = []Item{{Message: err.Error()}}
+			return r
+		}
+		if d != "homeassistant" && !slices.Contains(domains, d) {
+			domains = append(domains, d)
+		}
+	}
+	env := template.NewHAEnv()
+	for _, d := range domains {
+		switch {
+		case !metadata.Integration(d):
+			r.addWarning("Integration error: "+d+" - Integration '"+d+"' not found.", "", nil)
+		case d == group.Domain:
+			v, err := group.Check(c)
+			if err != nil {
+				r.addWarning(c.SchemaError(err, d, ""), d, c.Domain(d))
+				continue
+			}
+			if v != nil {
+				_ = r.Components.Set(d, v)
+			}
+		case d == templatecomp.Domain:
+			sections, msgs := templatecomp.Check(env, c)
+			for _, m := range msgs {
+				r.addWarning(m, d, nil)
+			}
+			l := pyval.NewList()
+			for _, s := range sections {
+				l.Items = append(l.Items, s)
+			}
+			_ = r.Components.Set(d, l)
+		case emptySchema[d]:
+			if v := c.Domain(d); pyval.Truthy(v) {
+				r.addWarning(fmt.Sprintf("The %s integration does not support any configuration parameters, got %s. "+
+					"Please remove the configuration parameters from your configuration.", d, describeKeys(v)), d, nil)
+			}
+			_ = r.Components.Set(d, c.Domain(d))
+		default:
+			r.addWarning("Integration error: "+d+" - hago does not support this integration yet; its configuration is ignored", "", nil)
+		}
+	}
+	return r
+}
+
+// checkCore validates the homeassistant section (CORE_CONFIG_SCHEMA) and
+// merges the packages. It is false when the check cannot go on.
+func (r *Result) checkCore(c *config.Config) bool {
+	const domain = "homeassistant"
+	v, ok := c.Data.GetStr(domain)
+	if !ok {
+		_ = r.Components.Set(domain, pyval.NewDict())
+		return true
+	}
+	core, ok := v.(*pyval.Dict)
+	if !ok {
+		// HA formats it against the section itself, which has no source.
+		r.addError("Invalid config for 'homeassistant': expected a mapping '', got "+pyval.Repr(v), domain, v)
+		return true
+	}
+	var ignored []string
+	for i := range core.Len() {
+		if k, _ := core.At(i); k != "packages" {
+			ignored = append(ignored, pyval.Str(k))
+		}
+	}
+	if len(ignored) > 0 {
+		r.addWarning("hago does not support these homeassistant options yet; they are ignored: "+strings.Join(ignored, ", "), domain, nil)
+	}
+	packages, ok := core.GetStr("packages")
+	if !ok {
+		_ = r.Components.Set(domain, core)
+		return true
+	}
+	pkgs, _ := packages.(*pyval.Dict)
+	packErr := func(name, comp any, msg string) {
+		d := domain + ".packages." + pyval.Str(name)
+		if comp != nil {
+			d += "." + pyval.Str(comp)
+		}
+		var conf any
+		if pkgs != nil {
+			conf, _ = pkgs.Get(name)
+		}
+		r.addWarning("Setup of package '"+pyval.Str(name)+"' failed: "+msg, d, conf)
+	}
+	err := c.MergePackagesConfig(packages, packErr)
+	var iv *schema.Invalid
+	switch {
+	case errors.As(err, &iv):
+		r.addError(c.SchemaErrorAt(schema.Prepend(err, "packages"), []any{domain}, domain, ""), domain, core)
+	case err != nil:
+		r.Errors = []Item{{Message: err.Error()}}
+		return false
+	default:
+		_ = r.Components.Set(domain, core)
+	}
+	return true
+}
+
+// describeKeys is _describe_config_keys: the key names, never the values.
+func describeKeys(v any) string {
+	items := []any{v}
+	if l, ok := v.(*pyval.List); ok {
+		items = l.Items
+	}
+	var keys []string
+	for _, it := range items {
+		if d, ok := it.(*pyval.Dict); ok {
+			for i := range d.Len() {
+				k, _ := d.At(i)
+				if s := pyval.Str(k); !slices.Contains(keys, s) {
+					keys = append(keys, s)
+				}
+			}
+		}
+	}
+	if len(keys) == 0 {
+		return "a value of type " + pyval.TypeName(v)
+	}
+	slices.Sort(keys)
+	return strings.Join(keys, ", ")
+}
