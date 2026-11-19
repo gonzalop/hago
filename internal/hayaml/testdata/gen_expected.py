@@ -1,9 +1,9 @@
-"""Generate ground-truth fixtures for the hago YAML spike.
+"""Generate ground-truth fixtures for internal/hayaml.
 
 Uses the exact stack Home Assistant uses: PyYAML's (C)SafeLoader/SafeDumper
 driven by annotatedyaml. Run from the repo root:
 
-    scratch/venv-yaml/bin/python spikes/yaml/testdata/gen_expected.py
+    scratch/venv-yaml/bin/python internal/hayaml/testdata/gen_expected.py
 
 Writes scalars.json, tree.json and dump.json next to this file.
 """

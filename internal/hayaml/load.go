@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"slices"
 	"sort"
 	"strings"
 	"unicode/utf8"
@@ -221,8 +222,8 @@ func (d *doc) flatten(n *yaml.Node, depth int) ([]*yaml.Node, error) {
 			}
 			merge = append(merge, sub...)
 		case yaml.SequenceNode:
-			for j := len(v.Content) - 1; j >= 0; j-- {
-				m := v.Content[j]
+			for _, m := range slices.Backward(v.Content) {
+
 				if m.Kind == yaml.AliasNode {
 					m = m.Alias
 				}

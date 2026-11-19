@@ -47,6 +47,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/timer"
 	"github.com/gonzalop/hago/internal/components/webhook"
 	"github.com/gonzalop/hago/internal/components/zone"
+	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/entity"
@@ -122,6 +123,10 @@ func Start(o Options) (*Instance, error) {
 	logStore := systemlog.NewStore()
 	o.Log = slog.New(systemlog.NewHandler(o.Log.Handler(), logStore))
 	h := core.New(core.Options{ConfigDir: o.ConfigDir, Log: o.Log})
+	yamlCfg, err := config.Load(o.ConfigDir, o.Log)
+	if err != nil {
+		return nil, err
+	}
 	reg := registry.New(h, registry.Options{HAVersion: compat.HAVersion})
 	if err := reg.Load(); err != nil {
 		return nil, err
@@ -221,7 +226,11 @@ func Start(o Options) (*Instance, error) {
 				return nil, err
 			}
 		}
-		group.Setup(m)
+		loadYAML := func() (*config.Config, error) { return config.Load(o.ConfigDir, o.Log) }
+		if _, err := group.Setup(context.Background(), m, yamlCfg, loadYAML); err != nil {
+			in.Stop(context.Background())
+			return nil, err
+		}
 		if err := tag.Setup(m, in.WS); err != nil {
 			in.Stop(context.Background())
 			return nil, err

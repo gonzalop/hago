@@ -1,7 +1,7 @@
 // Command libprobe decodes every case of testdata/scalars.json with the stock
 // decoders of the candidate libraries and lists where they differ from PyYAML.
 //
-//	go run ./cmd/libprobe testdata/scalars.json
+//	go run ./cmd/libprobe ../../internal/hayaml/testdata/scalars.json
 package main
 
 import (

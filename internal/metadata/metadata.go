@@ -8,6 +8,7 @@ package metadata
 
 import (
 	"embed"
+	"encoding/json"
 	"io/fs"
 	"sort"
 )
@@ -41,4 +42,19 @@ func Domains() []string {
 	}
 	sort.Strings(out)
 	return out
+}
+
+// Documentation is the manifest's documentation URL, or "".
+func Documentation(domain string) string {
+	b, ok := File(domain, "manifest.json")
+	if !ok {
+		return ""
+	}
+	var m struct {
+		Documentation string `json:"documentation"`
+	}
+	if json.Unmarshal(b, &m) != nil {
+		return ""
+	}
+	return m.Documentation
 }

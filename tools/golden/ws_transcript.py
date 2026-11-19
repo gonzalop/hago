@@ -48,6 +48,11 @@ tag:
 timer:
 schedule:
 group:
+  yaml_g:
+    name: YAML group
+    entities: input_boolean.ga, cover.x
+  Kitchen Stuff: input_boolean.gb
+  plain:
 """
 
 STORAGE_KEYS = ["auth", "auth_provider.homeassistant", "core.config", "http.auth", "onboarding"]
@@ -1070,7 +1075,7 @@ def main() -> int:
     loop.close()
     asyncio.set_event_loop(None)
     fd = os.open(out_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
-    os.write(fd, (json.dumps({"client_id": C, "scenarios": recs}, indent=1, ensure_ascii=False) + "\n").encode())
+    os.write(fd, (json.dumps({"client_id": C, "configuration_yaml": CONFIGURATION_YAML, "scenarios": recs}, indent=1, ensure_ascii=False) + "\n").encode())
     os.close(fd)
     return 0
 

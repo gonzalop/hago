@@ -1,10 +1,9 @@
 // Package group is the group integration's old-style groups: group.*
-// entities whose state summarises their members, made by the set and
-// remove services.
+// entities whose state summarises their members, from configuration.yaml
+// or made by the set and remove services.
 //
-// shortcut: no YAML groups (they arrive with the YAML loader; reload only
-// keeps service-made groups until then) and no helper groups (light,
-// switch, ... groups are config entries, stage 4).
+// shortcut: no helper groups (light, switch, ... groups are config
+// entries, stage 4).
 package group
 
 import (
@@ -14,6 +13,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -91,6 +91,7 @@ type Groups struct {
 	reg   *registry
 	mu    sync.Mutex // the service lock
 	order int64      // GROUP_ORDER
+	load  func() (*config.Config, error)
 }
 
 // Group is an old-style group entity. Its fields are guarded by the
@@ -113,11 +114,118 @@ type Group struct {
 	unsub            func()
 }
 
-// Setup sets up the group integration.
-func Setup(m *entity.Manager) *Groups {
-	g := &Groups{m: m, comp: m.NewComponent(Domain, 0), reg: newRegistry()}
+// Setup is async_setup: the groups in cfg, then the services. load
+// reads configuration.yaml again for reload. It returns nil, having
+// logged why, when the config is invalid.
+func Setup(ctx context.Context, m *entity.Manager, cfg *config.Config, load func() (*config.Config, error)) (*Groups, error) {
+	conf, ok := cfg.Process(m.Hass().Log, Domain, configSchema)
+	if !ok {
+		return nil, nil
+	}
+	g := &Groups{m: m, comp: m.NewComponent(Domain, 0), reg: newRegistry(), load: load}
+	if err := g.processConfig(ctx, conf.(*pyval.Dict)); err != nil {
+		return nil, err
+	}
 	g.registerServices()
-	return g
+	return g, nil
+}
+
+// confPreprocess is _conf_preprocess.
+func confPreprocess(v any) (any, error) {
+	if _, ok := v.(*pyval.Dict); !ok {
+		return pyval.DictOf("entities", v), nil
+	}
+	return v, nil
+}
+
+// configSchema is CONFIG_SCHEMA.
+var configSchema = func() schema.Validator {
+	f, opt := schema.F, schema.Optional
+	group := schema.All(confPreprocess, schema.NewDict(schema.PreventExtra,
+		f(opt("entities"), schema.Any(entity.EntityIDs, schema.Literal(nil))),
+		f(opt("name"), schema.String),
+		f(opt("icon"), schema.Icon),
+		f(opt("all"), schema.Boolean)).Validate)
+	section := func(v any) (any, error) { // {cv.match_all: group}
+		d, ok := v.(*pyval.Dict)
+		if !ok {
+			return nil, schema.Errorf("expected a mapping")
+		}
+		out := pyval.NewDict()
+		var errs []*schema.Invalid
+		for i := range d.Len() {
+			k, x := d.At(i)
+			nx, err := group(x)
+			if err != nil {
+				errs = append(errs, schema.Prepend(err, k).Leaves()...)
+				continue
+			}
+			_ = out.Set(k, nx)
+		}
+		if errs != nil {
+			return nil, schema.Multiple(errs)
+		}
+		return out, nil
+	}
+	return func(v any) (any, error) {
+		d := v.(*pyval.Dict)
+		sec, ok := d.GetStr(Domain)
+		if !ok {
+			return pyval.NewDict(), nil
+		}
+		out, err := section(sec)
+		if err != nil {
+			return nil, schema.Prepend(err, Domain)
+		}
+		return out, nil
+	}
+}()
+
+// processConfig is async_process_config: the groups of the validated
+// group: section.
+func (g *Groups) processConfig(ctx context.Context, conf *pyval.Dict) error {
+	var entities []entity.Entity
+	for i := range conf.Len() {
+		k, v := conf.At(i)
+		c := v.(*pyval.Dict)
+		objectID := pyval.Str(k)
+		name := objectID
+		if n, ok := c.GetStr("name"); ok {
+			name = n.(string)
+		}
+		ids, _ := c.GetStr("entities")
+		var icon *string
+		if v, ok := c.GetStr("icon"); ok {
+			s := v.(string)
+			icon = &s
+		}
+		all, _ := c.GetStr("all")
+		entities = append(entities, g.newGroup(name, strs(ids), icon, all == true, objectID, false))
+	}
+	if len(entities) == 0 {
+		return nil
+	}
+	return g.comp.AddEntities(ctx, entities, false)
+}
+
+// reload is _async_reload_service: the groups not made by services are
+// set up again from configuration.yaml.
+func (g *Groups) reload(ctx context.Context) error {
+	cfg, err := g.load()
+	if err != nil {
+		g.m.Hass().Log.Error(err.Error())
+		return nil
+	}
+	conf, ok := cfg.Process(g.m.Hass().Log, Domain, configSchema)
+	if !ok {
+		return nil
+	}
+	for _, e := range g.comp.Entities() {
+		if grp, ok := e.(*Group); ok && !grp.createdByService {
+			g.comp.RemoveEntity(ctx, grp.EntityID())
+		}
+	}
+	return g.processConfig(ctx, conf.(*pyval.Dict))
 }
 
 // State implements entity.Entity.
@@ -361,15 +469,21 @@ func (g *Groups) generateEntityID(name string) string {
 	return id
 }
 
-// create is Group.async_create_group for a service-made group.
-func (g *Groups) create(ctx context.Context, name string, ids []string, icon *string, all bool, objectID string,
-	cctx *core.Context) error {
-	e := &Group{g: g, members: ids, all: all, order: g.order, createdByService: true}
+// newGroup is Group.async_create_group_entity.
+func (g *Groups) newGroup(name string, ids []string, icon *string, all bool, objectID string, byService bool) *Group {
+	e := &Group{g: g, members: ids, all: all, order: g.order, createdByService: byService}
 	g.order++
 	e.Attr.Name = entity.Set(&name)
 	e.Attr.Icon = entity.Set(icon)
 	e.Attr.ShouldPoll = entity.Set(false)
 	e.SetEntityID(g.generateEntityID(objectID))
+	return e
+}
+
+// create is Group.async_create_group for a service-made group.
+func (g *Groups) create(ctx context.Context, name string, ids []string, icon *string, all bool, objectID string,
+	cctx *core.Context) error {
+	e := g.newGroup(name, ids, icon, all, objectID, true)
 	if cctx != nil {
 		e.SetContext(cctx)
 	}
@@ -414,7 +528,7 @@ func (g *Groups) registerServices() {
 			},
 			Handler: func(ctx context.Context, call *core.ServiceCall) (*pyval.Dict, error) { return nil, fn(ctx, call) }})
 	}
-	reg("reload", schema.NewDict(schema.PreventExtra), func(context.Context, *core.ServiceCall) error { return nil })
+	reg("reload", schema.NewDict(schema.PreventExtra), func(ctx context.Context, _ *core.ServiceCall) error { return g.reload(ctx) })
 	reg("set", setSchema, func(ctx context.Context, call *core.ServiceCall) error {
 		g.mu.Lock()
 		defer g.mu.Unlock()

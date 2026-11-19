@@ -1,0 +1,307 @@
+// Package config is config.py: loading configuration.yaml and reporting
+// component config errors the way HA words them.
+package config
+
+import (
+	"errors"
+	"fmt"
+	"io/fs"
+	"log/slog"
+	"path/filepath"
+	"slices"
+	"strconv"
+	"strings"
+
+	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/hayaml"
+	"github.com/gonzalop/hago/internal/metadata"
+	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/schema"
+)
+
+// YAMLFile is YAML_CONFIG_FILE.
+const YAMLFile = "configuration.yaml"
+
+// Config is a loaded configuration.yaml.
+type Config struct {
+	Dir  string
+	Data *pyval.Dict
+	Refs *hayaml.Refs
+}
+
+// Load is async_hass_config_yaml.
+//
+// shortcut: a missing configuration.yaml loads as empty (HA writes a
+// default one), and packages are not merged yet.
+func Load(dir string, log *slog.Logger) (*Config, error) {
+	c := &Config{Dir: dir, Data: pyval.NewDict(), Refs: hayaml.NewRefs()}
+	path := filepath.Join(dir, YAMLFile)
+	l := &hayaml.Loader{ConfigDir: dir}
+	v, err := l.LoadFile(path)
+	if errors.Is(err, fs.ErrNotExist) {
+		return c, nil
+	}
+	if err != nil {
+		var ye *hayaml.Error
+		if errors.As(err, &ye) && ye.Pos.File != "" {
+			ye.Pos.File = c.rel(ye.Pos.File)
+		}
+		return nil, err
+	}
+	for _, w := range l.Warnings {
+		log.Warn(w.Pos.String() + ": " + w.Msg)
+	}
+	if v.Kind == hayaml.Null {
+		return c, nil
+	}
+	if v.Kind != hayaml.Map {
+		msg := "The configuration file " + YAMLFile + " does not contain a dictionary"
+		log.Error(msg)
+		return nil, &core.HomeAssistantError{Msg: msg}
+	}
+	py, err := hayaml.ToPy(v, c.Refs)
+	if err != nil {
+		return nil, err
+	}
+	c.Data = py.(*pyval.Dict)
+	// Convert values to dictionaries if they are None.
+	var invalid []any
+	for i := range c.Data.Len() {
+		k, val := c.Data.At(i)
+		if !pyval.Truthy(val) {
+			_ = c.Data.Set(k, pyval.NewDict())
+		}
+		if !validDomainKey(k) {
+			suffix := ""
+			if p, ok := c.Refs.Key(c.Data, k); ok {
+				suffix = " at " + c.rel(p.File) + ", line " + strconv.Itoa(p.Line)
+			}
+			log.Error("Invalid domain '" + pyval.Str(k) + "'" + suffix)
+			invalid = append(invalid, k)
+		}
+	}
+	for _, k := range invalid {
+		c.Data.Delete(k)
+	}
+	return c, nil
+}
+
+// validDomainKey is cv.domain_key: "domain" or "domain label", with no
+// empty label and no surrounding spaces.
+func validDomainKey(k any) bool {
+	s, ok := k.(string)
+	if !ok {
+		return false
+	}
+	domain, label, _ := strings.Cut(s, " ")
+	if strings.Trim(label, " ") == "" {
+		domain = s
+	}
+	return domain != "" && strings.Trim(domain, " ") == domain
+}
+
+// Domain is config.get(domain): the section, or nil.
+func (c *Config) Domain(domain string) any {
+	v, _ := c.Data.GetStr(domain)
+	return v
+}
+
+func (c *Config) rel(path string) string {
+	if r, err := filepath.Rel(c.Dir, path); err == nil {
+		return r
+	}
+	return path
+}
+
+// maxSubErrorLength is MAX_VALIDATION_ERROR_ITEM_LENGTH.
+const maxSubErrorLength = 500
+
+// SchemaError is format_schema_error: one line per error, sorted. link is
+// the integration's documentation URL.
+func (c *Config) SchemaError(err error, domain, link string) string {
+	var iv *schema.Invalid
+	if !errors.As(err, &iv) {
+		return err.Error()
+	}
+	leaves := iv.Errors
+	if len(leaves) == 0 {
+		leaves = []*schema.Invalid{iv}
+	}
+	lines := make([]string, len(leaves))
+	for i, l := range leaves {
+		lines[i] = c.stringifyInvalid(l, domain, link)
+	}
+	slices.Sort(lines)
+	return strings.Join(lines, "\n")
+}
+
+// stringifyInvalid is stringify_invalid.
+func (c *Config) stringifyInvalid(e *schema.Invalid, domain, link string) string {
+	var prefix string
+	if integration, platform, ok := strings.Cut(domain, "."); ok {
+		prefix = "Invalid config for '" + platform + "' from integration '" + integration + "'"
+	} else {
+		prefix = "Invalid config for '" + domain + "'"
+	}
+	suffix := ""
+	if domain != "homeassistant" && link != "" {
+		suffix = ", please check the docs at " + link
+	}
+	if p, ok := c.findAnnotation(e.Path); ok {
+		prefix += " at " + c.rel(p.File) + ", line " + strconv.Itoa(p.Line)
+	}
+	parts := make([]string, len(e.Path))
+	for i, m := range e.Path {
+		parts[i] = pathStr(m)
+	}
+	path := strings.Join(parts, "->")
+	var last string
+	if len(e.Path) > 0 {
+		last = pathStr(e.Path[len(e.Path)-1])
+	}
+	switch {
+	case e.Code == schema.CodeExtraKeys:
+		msg := prefix + ": '" + last + "' is an invalid option for '" + domain + "'"
+		if len(e.Candidates) > 0 {
+			quoted := make([]string, len(e.Candidates))
+			for i, cand := range e.Candidates {
+				quoted[i] = "'" + cand + "'"
+			}
+			msg += " (did you mean " + strings.Join(quoted, " or ") + "?)"
+		}
+		return msg + ", check: " + path + suffix
+	case e.Msg == "required key not provided":
+		return prefix + ": required key '" + last + "' not provided" + suffix
+	}
+	output := e.Msg
+	if len(e.Path) > 0 {
+		if _, ok := e.Path[len(e.Path)-1].(string); ok {
+			output += " for dictionary value" // probatio's error_type
+		}
+	}
+	got, _ := c.byPath(e.Path)
+	summary := pyval.Repr(got)
+	if len(summary) > maxSubErrorLength {
+		summary = summary[:maxSubErrorLength-3] + "..."
+	}
+	return fmt.Sprintf("%s: %s '%s', got %s%s", prefix, output, path, summary, suffix)
+}
+
+func pathStr(m any) string {
+	if g, ok := m.(schema.Group); ok {
+		return g.PyRepr()
+	}
+	return pyval.Str(m)
+}
+
+// byPath is _get_by_path: the value at path, or nil.
+func (c *Config) byPath(path []any) (any, bool) {
+	var v any = c.Data
+	for _, k := range path {
+		switch x := v.(type) {
+		case *pyval.Dict:
+			var ok bool
+			if v, ok = x.Get(k); !ok {
+				return nil, false
+			}
+		case *pyval.List:
+			i, ok := k.(int64)
+			if !ok {
+				if n, isInt := k.(int); isInt {
+					i, ok = int64(n), true
+				}
+			}
+			if !ok || i < -int64(len(x.Items)) || i >= int64(len(x.Items)) {
+				return nil, false
+			}
+			if i < 0 {
+				i += int64(len(x.Items))
+			}
+			v = x.Items[i]
+		default:
+			return nil, false
+		}
+	}
+	return v, true
+}
+
+// annotation is _get_annotation of the item at path.
+func (c *Config) annotation(path []any) (hayaml.Pos, bool) {
+	item, ok := c.byPath(path)
+	if !ok {
+		return hayaml.Pos{}, false
+	}
+	switch item.(type) {
+	case *pyval.Dict, *pyval.List:
+		return c.Refs.Of(item)
+	case string:
+		if len(path) == 0 {
+			return hayaml.Pos{}, false
+		}
+		parent, _ := c.byPath(path[:len(path)-1])
+		k := path[len(path)-1]
+		if n, ok := k.(int); ok {
+			k = int64(n)
+		}
+		return c.Refs.Item(parent, k)
+	}
+	return hayaml.Pos{}, false
+}
+
+// keyAnnotation is find_annotation_for_key.
+func (c *Config) keyAnnotation(path []any, tail any) (hayaml.Pos, bool) {
+	d, _ := c.byPath(path)
+	if dict, ok := d.(*pyval.Dict); ok {
+		return c.Refs.Key(dict, tail)
+	}
+	return hayaml.Pos{}, false
+}
+
+// findAnnotation is find_annotation.
+func (c *Config) findAnnotation(path []any) (hayaml.Pos, bool) {
+	return c.findRec(slices.Clone(path), nil, false)
+}
+
+func (c *Config) findRec(path []any, tail any, hasTail bool) (hayaml.Pos, bool) {
+	item, _ := c.byPath(path)
+	if _, ok := item.(*pyval.Dict); ok && hasTail {
+		if p, ok := c.keyAnnotation(path, tail); ok {
+			return p, true
+		}
+	}
+	switch item.(type) {
+	case *pyval.Dict, *pyval.List:
+		if len(path) > 0 {
+			if p, ok := c.keyAnnotation(path[:len(path)-1], path[len(path)-1]); ok {
+				return p, true
+			}
+		}
+	}
+	if p, ok := c.annotation(path); ok {
+		return p, true
+	}
+	if len(path) == 0 {
+		return hayaml.Pos{}, false
+	}
+	here := slices.Clone(path)
+	tail = path[len(path)-1]
+	if p, ok := c.findRec(path[:len(path)-1], tail, true); ok {
+		return p, true
+	}
+	return c.annotation(here)
+}
+
+// Process is the schema step of async_process_component_config: section
+// through sch, logging HA's error when it fails; ok is false then, and
+// the integration does not set up.
+//
+// shortcut: only the one-schema case (CONFIG_SCHEMA); no platforms and no
+// config.py validators yet.
+func (c *Config) Process(log *slog.Logger, domain string, sch schema.Validator) (any, bool) {
+	out, err := sch(c.Data)
+	if err != nil {
+		log.Error(c.SchemaError(err, domain, metadata.Documentation(domain)))
+		return nil, false
+	}
+	return out, true
+}

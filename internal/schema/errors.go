@@ -23,7 +23,9 @@ type Invalid struct {
 	Path []any // string keys, int indexes and Group segments
 	// Candidates are the "did you mean" suggestions already in Msg.
 	Candidates []string
-	Errors     []*Invalid
+	// Code is probatio's error code where config.py reads it.
+	Code   string
+	Errors []*Invalid
 }
 
 // Group is the path segment of an Exclusive or Inclusive group
@@ -63,7 +65,7 @@ func prepend(err error, prefix ...any) *Invalid {
 	iv := asInvalid(err)
 	var out []*Invalid
 	for _, l := range iv.leaves() {
-		out = append(out, &Invalid{Msg: l.Msg, Candidates: l.Candidates, Path: append(append([]any{}, prefix...), l.Path...)})
+		out = append(out, &Invalid{Msg: l.Msg, Candidates: l.Candidates, Code: l.Code, Path: append(append([]any{}, prefix...), l.Path...)})
 	}
 	return multiple(out)
 }
@@ -151,3 +153,20 @@ func suggest(e *Invalid, value any, pool []string) *Invalid {
 	e.Candidates = c
 	return e
 }
+
+// CodeExtraKeys is probatio's extra_keys_not_allowed code.
+const CodeExtraKeys = "extra_keys_not_allowed"
+
+// Prepend returns err as an Invalid with prefix added to every leaf's path.
+func Prepend(err error, prefix ...any) *Invalid { return prepend(err, prefix...) }
+
+// Multiple returns the MultipleInvalid of errs (nil when errs is empty).
+func Multiple(errs []*Invalid) *Invalid {
+	if len(errs) == 0 {
+		return nil
+	}
+	return multiple(errs)
+}
+
+// Leaves returns the individual errors of e.
+func (e *Invalid) Leaves() []*Invalid { return e.leaves() }

@@ -1,4 +1,5 @@
-// Package hayaml is a spike of hago's Home Assistant compatible YAML loader.
+// Package hayaml is the Home Assistant compatible YAML loader (util/yaml,
+// i.e. annotatedyaml on PyYAML) and dumper.
 //
 // The YAML library (go.yaml.in/yaml/v4) is used only as a parser/composer
 // (text -> yaml.Node) and as an emitter (yaml.Node -> text). Scalar typing,

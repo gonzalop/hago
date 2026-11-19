@@ -186,7 +186,7 @@ func (d *Dict) Validate(v any) (any, error) {
 			_ = out.Set(k, val)
 		case RemoveExtra:
 		default:
-			e := &Invalid{Msg: "not a valid option", Path: []any{k}}
+			e := &Invalid{Msg: "not a valid option", Path: []any{k}, Code: CodeExtraKeys}
 			pool := make([]string, 0, len(d.names))
 			for _, n := range d.names {
 				if n != ks {

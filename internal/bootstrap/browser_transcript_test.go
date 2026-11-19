@@ -138,7 +138,7 @@ func TestGoldenBrowserTranscript(t *testing.T) {
 	if err := json.Unmarshal(b, &golden); err != nil {
 		t.Fatal(err)
 	}
-	dir, base := httpInstance(t, nil)
+	dir, base := httpInstance(t, nil, "")
 	hv, _ := os.ReadFile(filepath.Join(pinnedDir, ".HA_VERSION"))
 	n := &normalizer{version: strings.NewReplacer(`"`+compat.HAVersion+`"`, `"`+strings.TrimSpace(string(hv))+`"`),
 		known: map[string]bool{}, configDir: dir.dir,

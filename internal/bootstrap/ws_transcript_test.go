@@ -14,6 +14,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -129,12 +130,13 @@ func TestGoldenWSTranscript(t *testing.T) {
 	}
 	var golden struct {
 		ClientID  string       `json:"client_id"`
+		YAML      string       `json:"configuration_yaml"`
 		Scenarios []wsScenario `json:"scenarios"`
 	}
 	if err := json.Unmarshal(b, &golden); err != nil {
 		t.Fatal(err)
 	}
-	dir, base := wsInstance(t)
+	dir, base := wsInstance(t, golden.YAML)
 	known := map[string]bool{}
 	entries, _ := os.ReadDir(filepath.Join(pinnedDir, ".storage"))
 	for _, e := range entries {
@@ -175,12 +177,15 @@ type wsDir struct {
 }
 
 // wsInstance starts hago with HTTP on a free localhost port, on the
-// transcript's storage.
-func wsInstance(t *testing.T) (*wsDir, string) { return httpInstance(t, wsStorageKeys) }
+// transcript's storage and configuration.yaml.
+func wsInstance(t *testing.T, yaml string) (*wsDir, string) {
+	return httpInstance(t, wsStorageKeys, yaml)
+}
 
 // httpInstance starts hago with HTTP on a free localhost port, with the
-// pinned storage files keys.
-func httpInstance(t *testing.T, keys []string) (*wsDir, string) {
+// pinned storage files keys and, when not empty, configuration.yaml
+// (with {port} replaced).
+func httpInstance(t *testing.T, keys []string, yaml string) (*wsDir, string) {
 	t.Helper()
 	dir := t.TempDir()
 	sd := filepath.Join(dir, ".storage")
@@ -209,6 +214,12 @@ func httpInstance(t *testing.T, keys []string) (*wsDir, string) {
 		`"pending":null,"yaml_migration_done":true}}`, port)
 	if err := os.WriteFile(filepath.Join(sd, "http"), []byte(conf), 0o600); err != nil {
 		t.Fatal(err)
+	}
+	if yaml != "" {
+		yaml = strings.ReplaceAll(yaml, "{port}", strconv.Itoa(port))
+		if err := os.WriteFile(filepath.Join(dir, "configuration.yaml"), []byte(yaml), 0o600); err != nil {
+			t.Fatal(err)
+		}
 	}
 	in, err := Start(Options{ConfigDir: dir, HTTP: true, Log: slog.New(slog.DiscardHandler)})
 	if err != nil {

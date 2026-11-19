@@ -1,5 +1,6 @@
 {
  "client_id": "http://127.0.0.1:8123/",
+ "configuration_yaml": "homeassistant:\n  auth_mfa_modules: []\nhttp:\n  server_host: 127.0.0.1\n  server_port: {port}\nauth:\nconfig:\nfrontend:\nlovelace:\nwebsocket_api:\ninput_boolean:\ninput_button:\ninput_number:\ninput_text:\ninput_select:\ninput_datetime:\ncounter:\ntag:\ntimer:\nschedule:\ngroup:\n  yaml_g:\n    name: YAML group\n    entities: input_boolean.ga, cover.x\n  Kitchen Stuff: input_boolean.gb\n  plain:\n",
  "scenarios": [
   {
    "name": "auth_no_token",
@@ -4775,7 +4776,7 @@
      "barrier": 53001,
      "recv": [
       "{\"id\":53000,\"type\":\"result\",\"success\":true,\"result\":null}",
-      "{\"id\":53000,\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.guest_2\":{\"s\":\"on\",\"a\":{\"editable\":true,\"friendly_name\":\"Guest\"},\"c\":{\"id\":\"{ulid38}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}}}"
+      "{\"id\":53000,\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.guest_2\":{\"s\":\"on\",\"a\":{\"editable\":true,\"friendly_name\":\"Guest\"},\"c\":{\"id\":\"{ulid38}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}},\"group.yaml_g\":{\"s\":\"unknown\",\"a\":{\"entity_id\":[\"input_boolean.ga\",\"cover.x\"],\"order\":3,\"friendly_name\":\"YAML group\"},\"c\":\"{ulid147}\",\"lc\":{ts}},\"group.kitchen_stuff\":{\"s\":\"unknown\",\"a\":{\"entity_id\":[\"input_boolean.gb\"],\"order\":4,\"friendly_name\":\"Kitchen Stuff\"},\"c\":\"{ulid148}\",\"lc\":{ts}},\"group.plain\":{\"s\":\"unknown\",\"a\":{\"entity_id\":[],\"order\":5,\"friendly_name\":\"plain\"},\"c\":\"{ulid149}\",\"lc\":{ts}}}}}"
      ],
      "closed": false
     },
@@ -4783,7 +4784,8 @@
      "send": "{\"id\": 53100, \"type\": \"input_boolean/create\", \"name\": \"Ga\"}",
      "barrier": 53101,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.ga\":{\"s\":\"off\",\"a\":{\"editable\":true,\"friendly_name\":\"Ga\"},\"c\":\"{ulid147}\",\"lc\":{ts}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.ga\":{\"s\":\"off\",\"a\":{\"editable\":true,\"friendly_name\":\"Ga\"},\"c\":\"{ulid150}\",\"lc\":{ts}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.yaml_g\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid150}\"}}}},\"id\":53000}",
       "{\"id\":53100,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"ga\",\"name\":\"Ga\"}}"
      ],
      "closed": false
@@ -4792,7 +4794,8 @@
      "send": "{\"id\": 53200, \"type\": \"input_boolean/create\", \"name\": \"Gb\"}",
      "barrier": 53201,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.gb\":{\"s\":\"off\",\"a\":{\"editable\":true,\"friendly_name\":\"Gb\"},\"c\":\"{ulid148}\",\"lc\":{ts}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.gb\":{\"s\":\"off\",\"a\":{\"editable\":true,\"friendly_name\":\"Gb\"},\"c\":\"{ulid151}\",\"lc\":{ts}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.kitchen_stuff\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid151}\"}}}},\"id\":53000}",
       "{\"id\":53200,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"gb\",\"name\":\"Gb\"}}"
      ],
      "closed": false
@@ -4804,15 +4807,17 @@
       {}
      ],
      "barrier": 53202,
-     "recv": [],
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.yaml_g\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":\"{ulid152}\"}}}},\"id\":53000}"
+     ],
      "closed": false
     },
     {
      "send": "{\"id\": 53300, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"g\", \"name\": \"My Group\", \"entities\": [\"input_boolean.ga\", \"Input_Boolean.gb\"]}}",
      "barrier": 53301,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"group.g\":{\"s\":\"off\",\"a\":{\"entity_id\":[\"input_boolean.ga\",\"input_boolean.gb\"],\"order\":0,\"auto\":true,\"friendly_name\":\"My Group\"},\"c\":{\"id\":\"{ulid149}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
-      "{\"id\":53300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid149}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.g\":{\"s\":\"off\",\"a\":{\"entity_id\":[\"input_boolean.ga\",\"input_boolean.gb\"],\"order\":6,\"auto\":true,\"friendly_name\":\"My Group\"},\"c\":{\"id\":\"{ulid153}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
+      "{\"id\":53300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid153}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4820,9 +4825,9 @@
      "send": "{\"id\": 53400, \"type\": \"call_service\", \"domain\": \"input_boolean\", \"service\": \"turn_on\", \"target\": {\"entity_id\": \"input_boolean.ga\"}}",
      "barrier": 53401,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"input_boolean.ga\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid150}\"}}}}},\"id\":53000}",
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.g\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":\"{ulid150}\"}}}},\"id\":53000}",
-      "{\"id\":53400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid150}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_boolean.ga\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid154}\"}}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.g\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":\"{ulid154}\"}}}},\"id\":53000}",
+      "{\"id\":53400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid154}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4830,8 +4835,8 @@
      "send": "{\"id\": 53500, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"nested\", \"entities\": [\"group.g\"]}}",
      "barrier": 53501,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"group.nested\":{\"s\":\"on\",\"a\":{\"entity_id\":[\"group.g\"],\"order\":1,\"auto\":true,\"friendly_name\":\"nested\"},\"c\":{\"id\":\"{ulid151}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
-      "{\"id\":53500,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid151}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.nested\":{\"s\":\"on\",\"a\":{\"entity_id\":[\"group.g\"],\"order\":7,\"auto\":true,\"friendly_name\":\"nested\"},\"c\":{\"id\":\"{ulid155}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
+      "{\"id\":53500,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid155}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4839,8 +4844,8 @@
      "send": "{\"id\": 53600, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"covers\", \"entities\": [\"cover.x\", \"sensor.y\"]}}",
      "barrier": 53601,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"group.covers\":{\"s\":\"on\",\"a\":{\"entity_id\":[\"cover.x\",\"sensor.y\"],\"order\":2,\"auto\":true,\"friendly_name\":\"covers\"},\"c\":{\"id\":\"{ulid152}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
-      "{\"id\":53600,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid152}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.covers\":{\"s\":\"on\",\"a\":{\"entity_id\":[\"cover.x\",\"sensor.y\"],\"order\":8,\"auto\":true,\"friendly_name\":\"covers\"},\"c\":{\"id\":\"{ulid156}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
+      "{\"id\":53600,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid156}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4848,8 +4853,8 @@
      "send": "{\"id\": 53700, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"mixed\", \"entities\": [\"cover.x\", \"group.g\"], \"all\": true}}",
      "barrier": 53701,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"group.mixed\":{\"s\":\"on\",\"a\":{\"entity_id\":[\"cover.x\",\"group.g\"],\"order\":3,\"auto\":true,\"friendly_name\":\"mixed\"},\"c\":{\"id\":\"{ulid153}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
-      "{\"id\":53700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid153}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.mixed\":{\"s\":\"on\",\"a\":{\"entity_id\":[\"cover.x\",\"group.g\"],\"order\":9,\"auto\":true,\"friendly_name\":\"mixed\"},\"c\":{\"id\":\"{ulid157}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
+      "{\"id\":53700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid157}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4857,8 +4862,8 @@
      "send": "{\"id\": 53800, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"empty\"}}",
      "barrier": 53801,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"a\":{\"group.empty\":{\"s\":\"unknown\",\"a\":{\"entity_id\":[],\"order\":4,\"auto\":true,\"friendly_name\":\"empty\"},\"c\":{\"id\":\"{ulid154}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
-      "{\"id\":53800,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid154}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.empty\":{\"s\":\"unknown\",\"a\":{\"entity_id\":[],\"order\":10,\"auto\":true,\"friendly_name\":\"empty\"},\"c\":{\"id\":\"{ulid158}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
+      "{\"id\":53800,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid158}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4872,8 +4877,9 @@
      ],
      "barrier": 53802,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.covers\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":{\"user_id\":null,\"id\":\"{ulid155}\"},\"a\":{\"assumed_state\":true}}}}},\"id\":53000}",
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.mixed\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":{\"user_id\":null,\"id\":\"{ulid155}\"},\"a\":{\"assumed_state\":true}}}}},\"id\":53000}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.yaml_g\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid159}\",\"a\":{\"assumed_state\":true}}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.covers\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":{\"user_id\":null,\"id\":\"{ulid159}\"},\"a\":{\"assumed_state\":true}}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.mixed\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":{\"user_id\":null,\"id\":\"{ulid159}\"},\"a\":{\"assumed_state\":true}}}}},\"id\":53000}"
      ],
      "closed": false
     },
@@ -4881,10 +4887,10 @@
      "send": "{\"id\": 53900, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"g\", \"remove_entities\": [\"input_boolean.ga\"]}}",
      "barrier": 53901,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.g\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid156}\",\"a\":{\"entity_id\":[\"input_boolean.gb\"]}}}}},\"id\":53000}",
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.nested\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid156}\"}}}},\"id\":53000}",
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.mixed\":{\"+\":{\"lu\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid156}\"}},\"-\":{\"a\":[\"assumed_state\"]}}}},\"id\":53000}",
-      "{\"id\":53900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid156}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.g\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid160}\",\"a\":{\"entity_id\":[\"input_boolean.gb\"]}}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.nested\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid160}\"}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.mixed\":{\"+\":{\"lu\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid160}\"}},\"-\":{\"a\":[\"assumed_state\"]}}}},\"id\":53000}",
+      "{\"id\":53900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid160}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4892,7 +4898,7 @@
      "send": "{\"id\": 54000, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"g\", \"add_entities\": [\"input_boolean.gb\"]}}",
      "barrier": 54001,
      "recv": [
-      "{\"id\":54000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid157}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":54000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid161}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4900,8 +4906,8 @@
      "send": "{\"id\": 54100, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"g\", \"icon\": \"mdi:x\", \"all\": true, \"name\": \"Renamed\"}}",
      "barrier": 54101,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"c\":{\"group.g\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid158}\",\"a\":{\"icon\":\"mdi:x\",\"friendly_name\":\"Renamed\"}}}}},\"id\":53000}",
-      "{\"id\":54100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid158}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.g\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid162}\",\"a\":{\"icon\":\"mdi:x\",\"friendly_name\":\"Renamed\"}}}}},\"id\":53000}",
+      "{\"id\":54100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid162}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4909,7 +4915,7 @@
      "send": "{\"id\": 54200, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"turn_off\", \"target\": {\"entity_id\": \"group.g\"}}",
      "barrier": 54201,
      "recv": [
-      "{\"id\":54200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid159}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":54200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid163}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4949,7 +4955,7 @@
      "send": "{\"id\": 54700, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"remove\", \"service_data\": {\"object_id\": \"nope\"}}",
      "barrier": 54701,
      "recv": [
-      "{\"id\":54700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid160}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":54700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid164}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4957,14 +4963,22 @@
      "send": "{\"id\": 54800, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"reload\", \"service_data\": {}}",
      "barrier": 54801,
      "recv": [
-      "{\"id\":54800,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid161}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"type\":\"event\",\"event\":{\"r\":[\"group.yaml_g\"]},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"r\":[\"group.kitchen_stuff\"]},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"r\":[\"group.plain\"]},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.yaml_g\":{\"s\":\"on\",\"a\":{\"entity_id\":[\"input_boolean.ga\",\"cover.x\"],\"order\":11,\"assumed_state\":true,\"friendly_name\":\"YAML group\"},\"c\":\"{ulid165}\",\"lc\":{ts}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.kitchen_stuff\":{\"s\":\"off\",\"a\":{\"entity_id\":[\"input_boolean.gb\"],\"order\":12,\"friendly_name\":\"Kitchen Stuff\"},\"c\":\"{ulid166}\",\"lc\":{ts}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.plain\":{\"s\":\"unknown\",\"a\":{\"entity_id\":[],\"order\":13,\"friendly_name\":\"plain\"},\"c\":\"{ulid167}\",\"lc\":{ts}}}},\"id\":53000}",
+      "{\"id\":54800,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid168}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
     {
      "remove_state": "cover.x",
      "barrier": 54802,
-     "recv": [],
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.yaml_g\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid169}\"},\"-\":{\"a\":[\"assumed_state\"]}}}},\"id\":53000}"
+     ],
      "closed": false
     },
     {
@@ -4972,7 +4986,7 @@
      "barrier": 54901,
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"group.g\"]},\"id\":53000}",
-      "{\"id\":54900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid162}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":54900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid170}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4981,7 +4995,7 @@
      "barrier": 55001,
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"group.nested\"]},\"id\":53000}",
-      "{\"id\":55000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid163}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":55000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid171}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4990,7 +5004,7 @@
      "barrier": 55101,
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"group.covers\"]},\"id\":53000}",
-      "{\"id\":55100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid164}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":55100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid172}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -4999,7 +5013,7 @@
      "barrier": 55201,
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"group.mixed\"]},\"id\":53000}",
-      "{\"id\":55200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid165}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":55200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid173}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5008,7 +5022,7 @@
      "barrier": 55301,
      "recv": [
       "{\"type\":\"event\",\"event\":{\"r\":[\"group.empty\"]},\"id\":53000}",
-      "{\"id\":55300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid166}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+      "{\"id\":55300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid174}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
      ],
      "closed": false
     },
@@ -5149,7 +5163,7 @@
      "send": "{\"id\": 56900, \"type\": \"config/core/update\", \"location_name\": \"Moved\", \"latitude\": \"40.5\", \"elevation\": \"10\", \"external_url\": \" https://ext.example.com/ \", \"internal_url\": null, \"unit_system\": \"Imperial\", \"update_units\": true, \"country\": \"ES\", \"currency\": \"USD\", \"language\": \"es\", \"radius\": 200, \"time_zone\": \"Europe/Madrid\"}",
      "barrier": 56901,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Moved\",\"latitude\":40.5,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"unit_system\":\"us_customary\",\"country\":\"ES\",\"currency\":\"USD\",\"language\":\"es\",\"radius\":200,\"time_zone\":\"Europe/Madrid\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid167}\",\"parent_id\":null,\"user_id\":null}},\"id\":55600}",
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Moved\",\"latitude\":40.5,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"unit_system\":\"us_customary\",\"country\":\"ES\",\"currency\":\"USD\",\"language\":\"es\",\"radius\":200,\"time_zone\":\"Europe/Madrid\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid175}\",\"parent_id\":null,\"user_id\":null}},\"id\":55600}",
       "{\"id\":56900,\"type\":\"result\",\"success\":true,\"result\":null}"
      ],
      "closed": false
@@ -5166,7 +5180,7 @@
      "send": "{\"id\": 57100, \"type\": \"config/core/update\", \"location_name\": \"Hago Golden\", \"latitude\": 52.3731, \"elevation\": 2, \"external_url\": null, \"unit_system\": \"metric\", \"country\": \"NL\", \"currency\": \"EUR\", \"language\": \"en\", \"radius\": 150, \"time_zone\": \"Europe/Amsterdam\"}",
      "barrier": 57101,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Hago Golden\",\"latitude\":52.3731,\"elevation\":2,\"external_url\":null,\"unit_system\":\"metric\",\"country\":\"NL\",\"currency\":\"EUR\",\"language\":\"en\",\"radius\":150,\"time_zone\":\"Europe/Amsterdam\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid168}\",\"parent_id\":null,\"user_id\":null}},\"id\":55600}",
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Hago Golden\",\"latitude\":52.3731,\"elevation\":2,\"external_url\":null,\"unit_system\":\"metric\",\"country\":\"NL\",\"currency\":\"EUR\",\"language\":\"en\",\"radius\":150,\"time_zone\":\"Europe/Amsterdam\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid176}\",\"parent_id\":null,\"user_id\":null}},\"id\":55600}",
       "{\"id\":57100,\"type\":\"result\",\"success\":true,\"result\":null}"
      ],
      "closed": false

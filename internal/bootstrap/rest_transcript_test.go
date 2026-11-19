@@ -49,7 +49,7 @@ func TestGoldenRESTTranscript(t *testing.T) {
 	if len(golden.Steps) < 30 {
 		t.Fatalf("%d steps", len(golden.Steps))
 	}
-	dir, base := wsInstance(t)
+	dir, base := wsInstance(t, "")
 	known := map[string]bool{}
 	entries, _ := os.ReadDir(filepath.Join(pinnedDir, ".storage"))
 	for _, e := range entries {

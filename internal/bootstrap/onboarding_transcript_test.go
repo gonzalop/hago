@@ -46,7 +46,7 @@ func TestGoldenOnboardingTranscript(t *testing.T) {
 	if len(golden.Steps) < 20 {
 		t.Fatalf("%d steps", len(golden.Steps))
 	}
-	dir, base := httpInstance(t, nil)
+	dir, base := httpInstance(t, nil, "")
 	abs, _ := filepath.Abs(dir.dir)
 	n := &normalizer{version: strings.NewReplacer(), known: map[string]bool{}, configDir: abs, ulids: map[string]int{},
 		hexes: map[string]int{}, env: map[string]string{}}
