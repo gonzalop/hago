@@ -49,6 +49,7 @@ type goldenCase struct {
 	Fixture    string          `json:"fixture"`
 	Value      json.RawMessage `json:"value"`
 	ErrorValue json.RawMessage `json:"error_value"`
+	ValueJSON  json.RawMessage `json:"value_json"`
 	Hints      []string        `json:"hints"`
 	RenderInfo *goldenInfo     `json:"render_info"`
 	Outcome    struct {
@@ -353,6 +354,8 @@ type goldenFixture struct {
 	} `json:"config"`
 	Registries    map[string]json.RawMessage `json:"registries"`
 	EntitySources map[string]string          `json:"entity_sources"`
+	// CustomTemplates are the HassLoader sources (custom_templates).
+	CustomTemplates map[string]string `json:"custom_templates"`
 }
 
 // fixtureEntries are a fixture's config entries.
@@ -546,6 +549,9 @@ func fixtureEnv(raw json.RawMessage) (*Env, error) {
 			return nil, err
 		}
 		env = NewHassEnv(h)
+		ct := &CustomTemplates{}
+		ct.Set(f.CustomTemplates)
+		env.Loader = ct.Get
 	}
 	if f.DefaultTimeZone != "" {
 		z, err := pyval.ZoneInfo(f.DefaultTimeZone)
@@ -648,7 +654,18 @@ func renderWithPossibleJSON(env *Env, c *goldenCase, parse bool) (any, string, e
 		return nil, "", err
 	}
 	vars := map[string]any{"value": value}
-	if s, ok := value.(string); ok {
+	if c.ValueJSON != nil {
+		// The caller passed value_json; a sentinel means "not JSON".
+		var probe struct {
+			T string `json:"$t"`
+		}
+		_ = json.Unmarshal(c.ValueJSON, &probe)
+		if probe.T != "sentinel" {
+			if vars["value_json"], err = decodeGoldenValue(c.ValueJSON); err != nil {
+				return nil, "", err
+			}
+		}
+	} else if s, ok := value.(string); ok {
 		if v, err := pyval.FromJSON([]byte(s)); err == nil {
 			vars["value_json"] = v
 		}

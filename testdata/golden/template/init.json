@@ -98,7 +98,7 @@
    "registries": {}
   },
   "f3": {
-   "now": "2000-01-01T10:00:00+00:00",
+   "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
    "hass": true,
@@ -135,6 +135,10 @@
     "components": []
    },
    "states": [],
+   "custom_templates": {
+    "inner/inner_test.jinja": "{% macro test_macro() -%}\ninner macro\n{%- endmacro %}\n\n{% set test_variable = \"inner variable\" %}",
+    "test.jinja": "{% macro test_macro() -%}\nmacro\n{%- endmacro %}\n\n{% set test_variable = \"variable\" %}"
+   },
    "registries": {}
   },
   "f4": {
@@ -174,51 +178,14 @@
     },
     "components": []
    },
-   "states": [
-    {
-     "entity_id": "light.a",
-     "state": "off",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000001",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "light.b",
-     "state": "on",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000002",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "light.c",
-     "state": "off",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000003",
-      "parent_id": null,
-      "user_id": null
-     }
-    }
-   ],
+   "states": [],
+   "custom_templates": {
+    "test.jinja": "\n            {% macro test_macro() -%}\n            macro2\n            {%- endmacro %}\n\n            {% set test_variable = \"variable2\" %}\n            "
+   },
    "registries": {}
   },
   "f5": {
-   "now": "2026-06-15T12:34:56.789012+00:00",
+   "now": "2000-01-01T10:00:00+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
    "hass": true,
@@ -254,125 +221,7 @@
     },
     "components": []
    },
-   "states": [
-    {
-     "entity_id": "binary_sensor.a",
-     "state": "off",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000009",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "device_tracker.a",
-     "state": "off",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000005",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "device_tracker.b",
-     "state": "off",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000006",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "light.a",
-     "state": "off",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000001",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "light.b",
-     "state": "on",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000002",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "light.c",
-     "state": "off",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000003",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "lock.a",
-     "state": "off",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000007",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "sensor.a",
-     "state": "off",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000008",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "vacuum.a",
-     "state": "off",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000004",
-      "parent_id": null,
-      "user_id": null
-     }
-    }
-   ],
+   "states": [],
    "registries": {}
   },
   "f6": {
@@ -414,8 +263,8 @@
    },
    "states": [
     {
-     "entity_id": "cover.office_drapes",
-     "state": "closed",
+     "entity_id": "light.a",
+     "state": "off",
      "attributes": {},
      "last_changed": "2026-06-15T12:34:56.789012+00:00",
      "last_reported": "2026-06-15T12:34:56.789012+00:00",
@@ -427,27 +276,27 @@
      }
     },
     {
-     "entity_id": "cover.office_skylight",
-     "state": "open",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000003",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "cover.office_window",
-     "state": "closed",
+     "entity_id": "light.b",
+     "state": "on",
      "attributes": {},
      "last_changed": "2026-06-15T12:34:56.789012+00:00",
      "last_reported": "2026-06-15T12:34:56.789012+00:00",
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.c",
+     "state": "off",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
       "parent_id": null,
       "user_id": null
      }
@@ -494,21 +343,8 @@
    },
    "states": [
     {
-     "entity_id": "binary_sensor.door",
-     "state": "on",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000005",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "cover.office_drapes",
-     "state": "closed",
+     "entity_id": "light.a",
+     "state": "off",
      "attributes": {},
      "last_changed": "2026-06-15T12:34:56.789012+00:00",
      "last_reported": "2026-06-15T12:34:56.789012+00:00",
@@ -520,21 +356,8 @@
      }
     },
     {
-     "entity_id": "cover.office_skylight",
-     "state": "open",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000003",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "cover.office_window",
-     "state": "closed",
+     "entity_id": "light.b",
+     "state": "on",
      "attributes": {},
      "last_changed": "2026-06-15T12:34:56.789012+00:00",
      "last_reported": "2026-06-15T12:34:56.789012+00:00",
@@ -546,14 +369,92 @@
      }
     },
     {
-     "entity_id": "cover.x_skylight",
-     "state": "open",
+     "entity_id": "light.c",
+     "state": "off",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "vacuum.a",
+     "state": "off",
      "attributes": {},
      "last_changed": "2026-06-15T12:34:56.789012+00:00",
      "last_reported": "2026-06-15T12:34:56.789012+00:00",
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000004",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "device_tracker.a",
+     "state": "off",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000005",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "device_tracker.b",
+     "state": "off",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000006",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "lock.a",
+     "state": "off",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000007",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.a",
+     "state": "off",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000008",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "binary_sensor.a",
+     "state": "off",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000009",
       "parent_id": null,
       "user_id": null
      }
@@ -600,19 +501,6 @@
    },
    "states": [
     {
-     "entity_id": "binary_sensor.door",
-     "state": "off",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000006",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
      "entity_id": "cover.office_drapes",
      "state": "closed",
      "attributes": {},
@@ -621,19 +509,6 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000001",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "cover.office_skylight",
-     "state": "open",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000003",
       "parent_id": null,
       "user_id": null
      }
@@ -652,14 +527,14 @@
      }
     },
     {
-     "entity_id": "cover.x_skylight",
+     "entity_id": "cover.office_skylight",
      "state": "open",
      "attributes": {},
      "last_changed": "2026-06-15T12:34:56.789012+00:00",
      "last_reported": "2026-06-15T12:34:56.789012+00:00",
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
-      "id": "01KV5ME84N0000000000000004",
+      "id": "01KV5ME84N0000000000000003",
       "parent_id": null,
       "user_id": null
      }
@@ -706,19 +581,6 @@
    },
    "states": [
     {
-     "entity_id": "binary_sensor.door",
-     "state": "off",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000006",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
      "entity_id": "cover.office_drapes",
      "state": "closed",
      "attributes": {},
@@ -727,19 +589,6 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000001",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "cover.office_skylight",
-     "state": "open",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000003",
       "parent_id": null,
       "user_id": null
      }
@@ -758,6 +607,231 @@
      }
     },
     {
+     "entity_id": "cover.office_skylight",
+     "state": "open",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "cover.x_skylight",
+     "state": "open",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000004",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "binary_sensor.door",
+     "state": "on",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000005",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f10": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "cover.office_drapes",
+     "state": "closed",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "cover.office_window",
+     "state": "closed",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "cover.office_skylight",
+     "state": "open",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "cover.x_skylight",
+     "state": "open",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000004",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "binary_sensor.door",
+     "state": "off",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000006",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "registries": {}
+  },
+  "f11": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": []
+   },
+   "states": [
+    {
+     "entity_id": "cover.office_drapes",
+     "state": "closed",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "cover.office_window",
+     "state": "closed",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "cover.office_skylight",
+     "state": "open",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
      "entity_id": "cover.x_skylight",
      "state": "closed",
      "attributes": {},
@@ -769,11 +843,24 @@
       "parent_id": null,
       "user_id": null
      }
+    },
+    {
+     "entity_id": "binary_sensor.door",
+     "state": "off",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000006",
+      "parent_id": null,
+      "user_id": null
+     }
     }
    ],
    "registries": {}
   },
-  "f10": {
+  "f12": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -840,7 +927,7 @@
    ],
    "registries": {}
   },
-  "f11": {
+  "f13": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -878,19 +965,6 @@
     "components": []
    },
    "states": [
-    {
-     "entity_id": "sensor.cow",
-     "state": "True",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000002",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
     {
      "entity_id": "sensor.xyz",
      "state": "dog",
@@ -903,11 +977,24 @@
       "parent_id": null,
       "user_id": null
      }
+    },
+    {
+     "entity_id": "sensor.cow",
+     "state": "True",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
     }
    ],
    "registries": {}
   },
-  "f12": {
+  "f14": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -945,6 +1032,19 @@
     "components": []
    },
    "states": [
+    {
+     "entity_id": "sensor.xyz",
+     "state": "sheep",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
     {
      "entity_id": "sensor.cow",
      "state": "True",
@@ -970,24 +1070,11 @@
       "parent_id": null,
       "user_id": null
      }
-    },
-    {
-     "entity_id": "sensor.xyz",
-     "state": "sheep",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000003",
-      "parent_id": null,
-      "user_id": null
-     }
     }
    ],
    "registries": {}
   },
-  "f13": {
+  "f15": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1041,7 +1128,7 @@
    ],
    "registries": {}
   },
-  "f14": {
+  "f16": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1095,7 +1182,7 @@
    ],
    "registries": {}
   },
-  "f15": {
+  "f17": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1240,7 +1327,7 @@
     }
    }
   },
-  "f16": {
+  "f18": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1385,7 +1472,7 @@
     }
    }
   },
-  "f17": {
+  "f19": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1423,6 +1510,22 @@
     "components": []
    },
    "states": [
+    {
+     "entity_id": "sun.sun",
+     "state": "above",
+     "attributes": {
+      "elevation": 50,
+      "next_rising": "2022-05-12T03:00:08.503651+00:00"
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
     {
      "entity_id": "sensor.sensor0",
      "state": "on",
@@ -1448,27 +1551,11 @@
       "parent_id": null,
       "user_id": null
      }
-    },
-    {
-     "entity_id": "sun.sun",
-     "state": "above",
-     "attributes": {
-      "elevation": 50,
-      "next_rising": "2022-05-12T03:00:08.503651+00:00"
-     },
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000001",
-      "parent_id": null,
-      "user_id": null
-     }
     }
    ],
    "registries": {}
   },
-  "f18": {
+  "f20": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1507,14 +1594,17 @@
    },
    "states": [
     {
-     "entity_id": "sensor.new",
-     "state": "off",
-     "attributes": {},
+     "entity_id": "sun.sun",
+     "state": "below",
+     "attributes": {
+      "elevation": 60,
+      "next_rising": "later"
+     },
      "last_changed": "2026-06-15T12:34:56.789012+00:00",
      "last_reported": "2026-06-15T12:34:56.789012+00:00",
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
-      "id": "01KV5ME84N0000000000000008",
+      "id": "01KV5ME84N0000000000000005",
       "parent_id": null,
       "user_id": null
      }
@@ -1546,17 +1636,14 @@
      }
     },
     {
-     "entity_id": "sun.sun",
-     "state": "below",
-     "attributes": {
-      "elevation": 60,
-      "next_rising": "later"
-     },
+     "entity_id": "sensor.new",
+     "state": "off",
+     "attributes": {},
      "last_changed": "2026-06-15T12:34:56.789012+00:00",
      "last_reported": "2026-06-15T12:34:56.789012+00:00",
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
-      "id": "01KV5ME84N0000000000000005",
+      "id": "01KV5ME84N0000000000000008",
       "parent_id": null,
       "user_id": null
      }
@@ -1564,7 +1651,7 @@
    ],
    "registries": {}
   },
-  "f19": {
+  "f21": {
    "now": null,
    "time_frozen": false,
    "default_time_zone": "US/Pacific",
@@ -1631,7 +1718,7 @@
    ],
    "registries": {}
   },
-  "f20": {
+  "f22": {
    "now": null,
    "time_frozen": false,
    "default_time_zone": "US/Pacific",
@@ -1671,7 +1758,7 @@
    "states": [],
    "registries": {}
   },
-  "f21": {
+  "f23": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1842,7 +1929,7 @@
    ],
    "registries": {}
   },
-  "f22": {
+  "f24": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1896,7 +1983,7 @@
    ],
    "registries": {}
   },
-  "f23": {
+  "f25": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -1974,7 +2061,7 @@
    ],
    "registries": {}
   },
-  "f24": {
+  "f26": {
    "now": "2026-06-15T12:34:56.789012+00:00",
    "time_frozen": true,
    "default_time_zone": "US/Pacific",
@@ -2232,7 +2319,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f2",
+   "fixture": "f3",
    "outcome": {
     "result": "macro variable",
     "result_type": "str",
@@ -2252,7 +2339,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f2",
+   "fixture": "f3",
    "outcome": {
     "result": "inner macro inner variable",
     "result_type": "str",
@@ -2272,7 +2359,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f2",
+   "fixture": "f3",
    "outcome": {
     "error": {
      "class": "TemplateError",
@@ -2299,7 +2386,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f2",
+   "fixture": "f3",
    "outcome": {
     "result": "macro variable",
     "result_type": "str",
@@ -2319,7 +2406,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f2",
+   "fixture": "f4",
    "outcome": {
     "result": "macro2 variable2",
     "result_type": "str",
@@ -2912,7 +2999,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f3",
+   "fixture": "f5",
    "hints": [
     "mock:is_safe_callable"
    ],
@@ -2935,7 +3022,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f3",
+   "fixture": "f5",
    "hints": [
     "mock:is_safe_callable"
    ],
@@ -2958,7 +3045,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f3",
+   "fixture": "f5",
    "hints": [
     "mock:is_safe_callable"
    ],
@@ -2981,7 +3068,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f3",
+   "fixture": "f5",
    "hints": [
     "mock:is_safe_callable"
    ],
@@ -3004,7 +3091,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f3",
+   "fixture": "f5",
    "hints": [
     "mock:is_safe_callable"
    ],
@@ -3027,7 +3114,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f3",
+   "fixture": "f5",
    "hints": [
     "mock:is_safe_callable"
    ],
@@ -3050,7 +3137,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f3",
+   "fixture": "f5",
    "hints": [
     "mock:is_safe_callable"
    ],
@@ -3073,7 +3160,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f4",
+   "fixture": "f6",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -3106,7 +3193,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f4",
+   "fixture": "f6",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -3141,7 +3228,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f5",
+   "fixture": "f7",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -3183,7 +3270,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f6",
+   "fixture": "f8",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -3218,7 +3305,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f7",
+   "fixture": "f9",
    "render_info": {
     "all_states": true,
     "all_states_lifecycle": false,
@@ -3251,7 +3338,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f8",
+   "fixture": "f10",
    "render_info": {
     "all_states": true,
     "all_states_lifecycle": false,
@@ -3284,7 +3371,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f9",
+   "fixture": "f11",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -3319,7 +3406,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f10",
+   "fixture": "f12",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -3384,7 +3471,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f11",
+   "fixture": "f13",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -3417,7 +3504,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f12",
+   "fixture": "f14",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -3450,7 +3537,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f13",
+   "fixture": "f15",
    "outcome": {
     "result": "a value",
     "result_type": "str",
@@ -3470,7 +3557,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f14",
+   "fixture": "f16",
    "outcome": {
     "result": "another value",
     "result_type": "str",
@@ -3490,7 +3577,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f15",
+   "fixture": "f17",
    "outcome": {
     "result": 23,
     "result_type": "int",
@@ -3510,7 +3597,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f15",
+   "fixture": "f17",
    "outcome": {
     "result": 23,
     "result_type": "int",
@@ -3530,7 +3617,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f16",
+   "fixture": "f18",
    "outcome": {
     "result": {
      "$t": "float",
@@ -3553,7 +3640,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f16",
+   "fixture": "f18",
    "outcome": {
     "result": {
      "$t": "float",
@@ -3576,7 +3663,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f15",
+   "fixture": "f17",
    "outcome": {
     "result": "23 beers",
     "result_type": "str",
@@ -3596,7 +3683,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f15",
+   "fixture": "f17",
    "outcome": {
     "result": "23 beers",
     "result_type": "str",
@@ -3616,7 +3703,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f16",
+   "fixture": "f18",
    "outcome": {
     "result": "23.015 beers",
     "result_type": "str",
@@ -3636,7 +3723,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f16",
+   "fixture": "f18",
    "outcome": {
     "result": "23.015 beers",
     "result_type": "str",
@@ -3656,7 +3743,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f15",
+   "fixture": "f17",
    "outcome": {
     "result": {
      "$t": "float",
@@ -3679,7 +3766,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f15",
+   "fixture": "f17",
    "outcome": {
     "result": 23,
     "result_type": "int",
@@ -3699,7 +3786,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f16",
+   "fixture": "f18",
    "outcome": {
     "result": {
      "$t": "float",
@@ -3722,7 +3809,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f16",
+   "fixture": "f18",
    "outcome": {
     "result": {
      "$t": "float",
@@ -3745,7 +3832,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f15",
+   "fixture": "f17",
    "outcome": {
     "result": "23.00 beers",
     "result_type": "str",
@@ -3765,7 +3852,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f15",
+   "fixture": "f17",
    "outcome": {
     "result": "23 beers",
     "result_type": "str",
@@ -3785,7 +3872,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f16",
+   "fixture": "f18",
    "outcome": {
     "result": "23.02 beers",
     "result_type": "str",
@@ -3805,7 +3892,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f16",
+   "fixture": "f18",
    "outcome": {
     "result": "23.015 beers",
     "result_type": "str",
@@ -4004,7 +4091,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f17",
+   "fixture": "f19",
    "outcome": {
     "result": "The temperature is 25 °C.\n\nThe sun will rise at 2022-05-11T20:00:08.503651-07:00.\n\nFor loop example getting 3 entity values:\n\nThe sun is above, the sensor0 is on and the sensor1 is on.",
     "result_type": "str",
@@ -4024,7 +4111,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f18",
+   "fixture": "f20",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": true,
@@ -4052,7 +4139,7 @@
     "limited": false,
     "strict": false
    },
-   "fixture": "f19",
+   "fixture": "f21",
    "hints": [
     "unfrozen_time"
    ],
@@ -4071,7 +4158,7 @@
     "limited": false,
     "strict": false
    },
-   "fixture": "f19",
+   "fixture": "f21",
    "hints": [
     "unfrozen_time"
    ],
@@ -4090,7 +4177,7 @@
     "limited": false,
     "strict": false
    },
-   "fixture": "f19",
+   "fixture": "f21",
    "hints": [
     "unfrozen_time"
    ],
@@ -4109,7 +4196,7 @@
     "limited": false,
     "strict": false
    },
-   "fixture": "f20",
+   "fixture": "f22",
    "hints": [
     "unfrozen_time"
    ],
@@ -4130,7 +4217,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f21",
+   "fixture": "f23",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,
@@ -4281,7 +4368,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f22",
+   "fixture": "f24",
    "outcome": {
     "result": "12",
     "result_type": "str",
@@ -4301,7 +4388,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f22",
+   "fixture": "f24",
    "outcome": {
     "result": "False",
     "result_type": "str",
@@ -4321,7 +4408,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f22",
+   "fixture": "f24",
    "outcome": {
     "result": "[1, 2, 3]",
     "result_type": "str",
@@ -7038,7 +7125,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f23",
+   "fixture": "f25",
    "outcome": {
     "result": {
      "red": "rainbow",
@@ -7527,7 +7614,7 @@
     "strict": false,
     "log_fn": false
    },
-   "fixture": "f24",
+   "fixture": "f26",
    "render_info": {
     "all_states": false,
     "all_states_lifecycle": false,

@@ -136,19 +136,6 @@
    },
    "states": [
     {
-     "entity_id": "sensor.temperature",
-     "state": "10",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000002",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
      "entity_id": "test.object",
      "state": "happy",
      "attributes": {},
@@ -157,6 +144,19 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.temperature",
+     "state": "10",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
       "parent_id": null,
       "user_id": null
      }
@@ -257,19 +257,6 @@
    },
    "states": [
     {
-     "entity_id": "sensor.temperature",
-     "state": "10",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000003",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
      "entity_id": "test.object",
      "state": "unknown",
      "attributes": {},
@@ -278,6 +265,19 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.temperature",
+     "state": "10",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
       "parent_id": null,
       "user_id": null
      }
@@ -324,6 +324,19 @@
    },
    "states": [
     {
+     "entity_id": "test.object",
+     "state": "happy",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
      "entity_id": "sensor.back_door",
      "state": "open",
      "attributes": {},
@@ -345,19 +358,6 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000003",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "test.object",
-     "state": "happy",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000001",
       "parent_id": null,
       "user_id": null
      }
@@ -893,19 +893,6 @@
    },
    "states": [
     {
-     "entity_id": "test.unavailable",
-     "state": "unavailable",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000002",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
      "entity_id": "test.value1",
      "state": "1",
      "attributes": {},
@@ -914,6 +901,19 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "test.unavailable",
+     "state": "unavailable",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
       "parent_id": null,
       "user_id": null
      }
@@ -1393,28 +1393,6 @@
    },
    "states": [
     {
-     "entity_id": "not_test_domain.but_closer",
-     "state": "happy",
-     "attributes": {
-      "latitude": {
-       "$t": "float",
-       "v": 32.87336
-      },
-      "longitude": {
-       "$t": "float",
-       "v": -117.22743
-      }
-     },
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000002",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
      "entity_id": "test_domain.object",
      "state": "happy",
      "attributes": {
@@ -1432,6 +1410,28 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "not_test_domain.but_closer",
+     "state": "happy",
+     "attributes": {
+      "latitude": {
+       "$t": "float",
+       "v": 32.87336
+      },
+      "longitude": {
+       "$t": "float",
+       "v": -117.22743
+      }
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
       "parent_id": null,
       "user_id": null
      }
@@ -1565,6 +1565,19 @@
    },
    "states": [
     {
+     "entity_id": "test.object",
+     "state": "happy",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
      "entity_id": "group.new_group",
      "state": "unknown",
      "attributes": {
@@ -1612,19 +1625,6 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000003",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "test.object",
-     "state": "happy",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000001",
       "parent_id": null,
       "user_id": null
      }
@@ -1676,6 +1676,19 @@
    },
    "states": [
     {
+     "entity_id": "test.object",
+     "state": "happy",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
      "entity_id": "group.new_group",
      "state": "unknown",
      "attributes": {
@@ -1723,6 +1736,45 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_1",
+     "state": "0",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000004",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_2",
+     "state": "200.2",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000005",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_3",
+     "state": "400.4",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000006",
       "parent_id": null,
       "user_id": null
      }
@@ -1780,58 +1832,6 @@
       "parent_id": null,
       "user_id": null
      }
-    },
-    {
-     "entity_id": "sensor.power_1",
-     "state": "0",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000004",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "sensor.power_2",
-     "state": "200.2",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000005",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "sensor.power_3",
-     "state": "400.4",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000006",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "test.object",
-     "state": "happy",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000001",
-      "parent_id": null,
-      "user_id": null
-     }
     }
    ],
    "entity_sources": {
@@ -1883,6 +1883,19 @@
    },
    "states": [
     {
+     "entity_id": "test.object",
+     "state": "happy",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
      "entity_id": "group.new_group",
      "state": "unknown",
      "attributes": {
@@ -1930,6 +1943,45 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_1",
+     "state": "0",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000004",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_2",
+     "state": "200.2",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000005",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_3",
+     "state": "400.4",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000006",
       "parent_id": null,
       "user_id": null
      }
@@ -1997,6 +2049,19 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000008",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.second",
+     "state": "off",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000009",
       "parent_id": null,
       "user_id": null
      }
@@ -2087,71 +2152,6 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N000000000000000A",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "light.second",
-     "state": "off",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000009",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "sensor.power_1",
-     "state": "0",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000004",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "sensor.power_2",
-     "state": "200.2",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000005",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "sensor.power_3",
-     "state": "400.4",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000006",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "test.object",
-     "state": "happy",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000001",
       "parent_id": null,
       "user_id": null
      }
@@ -2208,6 +2208,19 @@
    },
    "states": [
     {
+     "entity_id": "test.object",
+     "state": "happy",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
      "entity_id": "group.new_group",
      "state": "unknown",
      "attributes": {
@@ -2255,6 +2268,45 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_1",
+     "state": "0",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000004",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_2",
+     "state": "200.2",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000005",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_3",
+     "state": "400.4",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000006",
       "parent_id": null,
       "user_id": null
      }
@@ -2322,6 +2374,19 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000008",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.second",
+     "state": "off",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000009",
       "parent_id": null,
       "user_id": null
      }
@@ -2412,184 +2477,6 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N000000000000000A",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "light.second",
-     "state": "off",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000009",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "sensor.power_1",
-     "state": "0",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000004",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "sensor.power_2",
-     "state": "200.2",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000005",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "sensor.power_3",
-     "state": "400.4",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000006",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "test.object",
-     "state": "happy",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000001",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "zone.home",
-     "state": "0",
-     "attributes": {
-      "$t": "dict",
-      "v": [
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "EntityStateAttribute",
-         "name": "LATITUDE",
-         "v": "latitude"
-        },
-        {
-         "$t": "float",
-         "v": 32.87336
-        }
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "EntityStateAttribute",
-         "name": "LONGITUDE",
-         "v": "longitude"
-        },
-        {
-         "$t": "float",
-         "v": -117.22743
-        }
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "ZoneEntityStateAttribute",
-         "name": "RADIUS",
-         "v": "radius"
-        },
-        100
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "ZoneEntityStateAttribute",
-         "name": "PASSIVE",
-         "v": "passive"
-        },
-        false
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "ZoneEntityStateAttribute",
-         "name": "PERSONS",
-         "v": "persons"
-        },
-        []
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "ZoneEntityStateAttribute",
-         "name": "DEVICE_TRACKERS",
-         "v": "device_trackers"
-        },
-        []
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "ZoneEntityStateAttribute",
-         "name": "EDITABLE",
-         "v": "editable"
-        },
-        true
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "EntityStateAttribute",
-         "name": "ICON",
-         "v": "icon"
-        },
-        "mdi:home"
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "EntityStateAttribute",
-         "name": "FRIENDLY_NAME",
-         "v": "friendly_name"
-        },
-        "test home"
-       ]
-      ]
-     },
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N000000000000000D",
       "parent_id": null,
       "user_id": null
      }
@@ -2699,350 +2586,6 @@
       "parent_id": null,
       "user_id": null
      }
-    }
-   ],
-   "entity_sources": {
-    "group.new_group": "group",
-    "group.power_sensors": "group",
-    "light.grouped": "group",
-    "zone.home": "zone",
-    "zone.test": "zone"
-   },
-   "registries": {}
-  },
-  "f28": {
-   "now": "2026-06-15T12:34:56.789012+00:00",
-   "time_frozen": true,
-   "default_time_zone": "US/Pacific",
-   "hass": true,
-   "config": {
-    "time_zone": "US/Pacific",
-    "latitude": {
-     "$t": "float",
-     "v": 32.87336
-    },
-    "longitude": {
-     "$t": "float",
-     "v": -117.22743
-    },
-    "elevation": 0,
-    "radius": 100,
-    "location_name": "test home",
-    "language": "en",
-    "country": null,
-    "currency": "EUR",
-    "internal_url": null,
-    "external_url": null,
-    "legacy_templates": false,
-    "unit_system_name": "metric",
-    "unit_system": {
-     "length": "km",
-     "accumulated_precipitation": "mm",
-     "area": "m²",
-     "mass": "g",
-     "pressure": "Pa",
-     "temperature": "°C",
-     "volume": "L",
-     "wind_speed": "m/s"
-    },
-    "components": [
-     "group",
-     "group.light",
-     "light",
-     "zone"
-    ]
-   },
-   "states": [
-    {
-     "entity_id": "group.new_group",
-     "state": "unknown",
-     "attributes": {
-      "$t": "dict",
-      "v": [
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "GroupEntityStateAttribute",
-         "name": "ENTITY_ID",
-         "v": "entity_id"
-        },
-        {
-         "$t": "tuple",
-         "v": [
-          "test.object"
-         ]
-        }
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "GroupEntityStateAttribute",
-         "name": "ORDER",
-         "v": "order"
-        },
-        0
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "EntityStateAttribute",
-         "name": "FRIENDLY_NAME",
-         "v": "friendly_name"
-        },
-        "new group"
-       ]
-      ]
-     },
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000003",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "group.power_sensors",
-     "state": "unknown",
-     "attributes": {
-      "$t": "dict",
-      "v": [
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "GroupEntityStateAttribute",
-         "name": "ENTITY_ID",
-         "v": "entity_id"
-        },
-        {
-         "$t": "tuple",
-         "v": [
-          "sensor.power_1",
-          "sensor.power_2",
-          "sensor.power_3"
-         ]
-        }
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "GroupEntityStateAttribute",
-         "name": "ORDER",
-         "v": "order"
-        },
-        1
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "EntityStateAttribute",
-         "name": "FRIENDLY_NAME",
-         "v": "friendly_name"
-        },
-        "power sensors"
-       ]
-      ]
-     },
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000007",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "light.first",
-     "state": "on",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000008",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "light.grouped",
-     "state": "on",
-     "attributes": {
-      "$t": "dict",
-      "v": [
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "LightEntityCapabilityAttribute",
-         "name": "SUPPORTED_COLOR_MODES",
-         "v": "supported_color_modes"
-        },
-        [
-         {
-          "$t": "enum",
-          "kind": "StrEnum",
-          "class": "ColorMode",
-          "name": "ONOFF",
-          "v": "onoff"
-         }
-        ]
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "LightEntityStateAttribute",
-         "name": "COLOR_MODE",
-         "v": "color_mode"
-        },
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "ColorMode",
-         "name": "UNKNOWN",
-         "v": "unknown"
-        }
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "GroupEntityStateAttribute",
-         "name": "ENTITY_ID",
-         "v": "entity_id"
-        },
-        [
-         "light.first",
-         "light.second"
-        ]
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "EntityStateAttribute",
-         "name": "FRIENDLY_NAME",
-         "v": "friendly_name"
-        },
-        "Grouped"
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "EntityStateAttribute",
-         "name": "SUPPORTED_FEATURES",
-         "v": "supported_features"
-        },
-        {
-         "$t": "enum",
-         "kind": "IntFlag",
-         "class": "LightEntityFeature",
-         "name": null,
-         "v": 0
-        }
-       ]
-      ]
-     },
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N000000000000000A",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "light.second",
-     "state": "off",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000009",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "person.person1",
-     "state": "test",
-     "attributes": {
-      "in_zones": [
-       "zone.test"
-      ]
-     },
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N000000000000000F",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "sensor.power_1",
-     "state": "0",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000004",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "sensor.power_2",
-     "state": "200.2",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000005",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "sensor.power_3",
-     "state": "400.4",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000006",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "test.object",
-     "state": "happy",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000001",
-      "parent_id": null,
-      "user_id": null
-     }
     },
     {
      "entity_id": "zone.home",
@@ -3153,6 +2696,333 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N000000000000000D",
+      "parent_id": null,
+      "user_id": null
+     }
+    }
+   ],
+   "entity_sources": {
+    "group.new_group": "group",
+    "group.power_sensors": "group",
+    "light.grouped": "group",
+    "zone.home": "zone",
+    "zone.test": "zone"
+   },
+   "registries": {}
+  },
+  "f28": {
+   "now": "2026-06-15T12:34:56.789012+00:00",
+   "time_frozen": true,
+   "default_time_zone": "US/Pacific",
+   "hass": true,
+   "config": {
+    "time_zone": "US/Pacific",
+    "latitude": {
+     "$t": "float",
+     "v": 32.87336
+    },
+    "longitude": {
+     "$t": "float",
+     "v": -117.22743
+    },
+    "elevation": 0,
+    "radius": 100,
+    "location_name": "test home",
+    "language": "en",
+    "country": null,
+    "currency": "EUR",
+    "internal_url": null,
+    "external_url": null,
+    "legacy_templates": false,
+    "unit_system_name": "metric",
+    "unit_system": {
+     "length": "km",
+     "accumulated_precipitation": "mm",
+     "area": "m²",
+     "mass": "g",
+     "pressure": "Pa",
+     "temperature": "°C",
+     "volume": "L",
+     "wind_speed": "m/s"
+    },
+    "components": [
+     "group",
+     "group.light",
+     "light",
+     "zone"
+    ]
+   },
+   "states": [
+    {
+     "entity_id": "test.object",
+     "state": "happy",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "group.new_group",
+     "state": "unknown",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ENTITY_ID",
+         "v": "entity_id"
+        },
+        {
+         "$t": "tuple",
+         "v": [
+          "test.object"
+         ]
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ORDER",
+         "v": "order"
+        },
+        0
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "new group"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_1",
+     "state": "0",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000004",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_2",
+     "state": "200.2",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000005",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_3",
+     "state": "400.4",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000006",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "group.power_sensors",
+     "state": "unknown",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ENTITY_ID",
+         "v": "entity_id"
+        },
+        {
+         "$t": "tuple",
+         "v": [
+          "sensor.power_1",
+          "sensor.power_2",
+          "sensor.power_3"
+         ]
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ORDER",
+         "v": "order"
+        },
+        1
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "power sensors"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000007",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.first",
+     "state": "on",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000008",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.second",
+     "state": "off",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000009",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.grouped",
+     "state": "on",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "LightEntityCapabilityAttribute",
+         "name": "SUPPORTED_COLOR_MODES",
+         "v": "supported_color_modes"
+        },
+        [
+         {
+          "$t": "enum",
+          "kind": "StrEnum",
+          "class": "ColorMode",
+          "name": "ONOFF",
+          "v": "onoff"
+         }
+        ]
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "LightEntityStateAttribute",
+         "name": "COLOR_MODE",
+         "v": "color_mode"
+        },
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ColorMode",
+         "name": "UNKNOWN",
+         "v": "unknown"
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "GroupEntityStateAttribute",
+         "name": "ENTITY_ID",
+         "v": "entity_id"
+        },
+        [
+         "light.first",
+         "light.second"
+        ]
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "Grouped"
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "SUPPORTED_FEATURES",
+         "v": "supported_features"
+        },
+        {
+         "$t": "enum",
+         "kind": "IntFlag",
+         "class": "LightEntityFeature",
+         "name": null,
+         "v": 0
+        }
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000A",
       "parent_id": null,
       "user_id": null
      }
@@ -3264,6 +3134,136 @@
       "parent_id": null,
       "user_id": null
      }
+    },
+    {
+     "entity_id": "zone.home",
+     "state": "0",
+     "attributes": {
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "LATITUDE",
+         "v": "latitude"
+        },
+        {
+         "$t": "float",
+         "v": 32.87336
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "LONGITUDE",
+         "v": "longitude"
+        },
+        {
+         "$t": "float",
+         "v": -117.22743
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "RADIUS",
+         "v": "radius"
+        },
+        100
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "PASSIVE",
+         "v": "passive"
+        },
+        false
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "PERSONS",
+         "v": "persons"
+        },
+        []
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "DEVICE_TRACKERS",
+         "v": "device_trackers"
+        },
+        []
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "EDITABLE",
+         "v": "editable"
+        },
+        true
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "ICON",
+         "v": "icon"
+        },
+        "mdi:home"
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "test home"
+       ]
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000D",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "person.person1",
+     "state": "test",
+     "attributes": {
+      "in_zones": [
+       "zone.test"
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000F",
+      "parent_id": null,
+      "user_id": null
+     }
     }
    ],
    "entity_sources": {
@@ -3319,6 +3319,19 @@
    },
    "states": [
     {
+     "entity_id": "test.object",
+     "state": "happy",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
      "entity_id": "group.new_group",
      "state": "unknown",
      "attributes": {
@@ -3366,6 +3379,45 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000003",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_1",
+     "state": "0",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000004",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_2",
+     "state": "200.2",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000005",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "sensor.power_3",
+     "state": "400.4",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000006",
       "parent_id": null,
       "user_id": null
      }
@@ -3433,6 +3485,19 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000008",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.second",
+     "state": "off",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000009",
       "parent_id": null,
       "user_id": null
      }
@@ -3528,100 +3593,110 @@
      }
     },
     {
-     "entity_id": "light.second",
-     "state": "off",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000009",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "person.person1",
-     "state": "test",
+     "entity_id": "zone.test",
+     "state": "2",
      "attributes": {
-      "in_zones": [
-       "zone.test"
+      "$t": "dict",
+      "v": [
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "LATITUDE",
+         "v": "latitude"
+        },
+        {
+         "$t": "float",
+         "v": 32.880837
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "LONGITUDE",
+         "v": "longitude"
+        },
+        {
+         "$t": "float",
+         "v": -117.237561
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "RADIUS",
+         "v": "radius"
+        },
+        {
+         "$t": "float",
+         "v": 250.0
+        }
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "PASSIVE",
+         "v": "passive"
+        },
+        false
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "PERSONS",
+         "v": "persons"
+        },
+        [
+         "person.person1",
+         "person.person2"
+        ]
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "DEVICE_TRACKERS",
+         "v": "device_trackers"
+        },
+        []
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "ZoneEntityStateAttribute",
+         "name": "EDITABLE",
+         "v": "editable"
+        },
+        false
+       ],
+       [
+        {
+         "$t": "enum",
+         "kind": "StrEnum",
+         "class": "EntityStateAttribute",
+         "name": "FRIENDLY_NAME",
+         "v": "friendly_name"
+        },
+        "Test"
+       ]
       ]
      },
      "last_changed": "2026-06-15T12:34:56.789012+00:00",
      "last_reported": "2026-06-15T12:34:56.789012+00:00",
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
-      "id": "01KV5ME84N000000000000000F",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "person.person2",
-     "state": "test",
-     "attributes": {
-      "in_zones": [
-       "zone.test"
-      ]
-     },
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N000000000000000H",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "sensor.power_1",
-     "state": "0",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000004",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "sensor.power_2",
-     "state": "200.2",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000005",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "sensor.power_3",
-     "state": "400.4",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000006",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "test.object",
-     "state": "happy",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000001",
+      "id": "01KV5ME84N000000000000000J",
       "parent_id": null,
       "user_id": null
      }
@@ -3740,110 +3815,35 @@
      }
     },
     {
-     "entity_id": "zone.test",
-     "state": "2",
+     "entity_id": "person.person1",
+     "state": "test",
      "attributes": {
-      "$t": "dict",
-      "v": [
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "EntityStateAttribute",
-         "name": "LATITUDE",
-         "v": "latitude"
-        },
-        {
-         "$t": "float",
-         "v": 32.880837
-        }
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "EntityStateAttribute",
-         "name": "LONGITUDE",
-         "v": "longitude"
-        },
-        {
-         "$t": "float",
-         "v": -117.237561
-        }
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "ZoneEntityStateAttribute",
-         "name": "RADIUS",
-         "v": "radius"
-        },
-        {
-         "$t": "float",
-         "v": 250.0
-        }
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "ZoneEntityStateAttribute",
-         "name": "PASSIVE",
-         "v": "passive"
-        },
-        false
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "ZoneEntityStateAttribute",
-         "name": "PERSONS",
-         "v": "persons"
-        },
-        [
-         "person.person1",
-         "person.person2"
-        ]
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "ZoneEntityStateAttribute",
-         "name": "DEVICE_TRACKERS",
-         "v": "device_trackers"
-        },
-        []
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "ZoneEntityStateAttribute",
-         "name": "EDITABLE",
-         "v": "editable"
-        },
-        false
-       ],
-       [
-        {
-         "$t": "enum",
-         "kind": "StrEnum",
-         "class": "EntityStateAttribute",
-         "name": "FRIENDLY_NAME",
-         "v": "friendly_name"
-        },
-        "Test"
-       ]
+      "in_zones": [
+       "zone.test"
       ]
      },
      "last_changed": "2026-06-15T12:34:56.789012+00:00",
      "last_reported": "2026-06-15T12:34:56.789012+00:00",
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
-      "id": "01KV5ME84N000000000000000J",
+      "id": "01KV5ME84N000000000000000F",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "person.person2",
+     "state": "test",
+     "attributes": {
+      "in_zones": [
+       "zone.test"
+      ]
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000H",
       "parent_id": null,
       "user_id": null
      }
@@ -4733,6 +4733,50 @@
    },
    "states": [
     {
+     "entity_id": "test_domain.object",
+     "state": "happy",
+     "attributes": {
+      "latitude": {
+       "$t": "float",
+       "v": 32.97336
+      },
+      "longitude": {
+       "$t": "float",
+       "v": -117.12743
+      }
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000001",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "not_in_group.but_closer",
+     "state": "happy",
+     "attributes": {
+      "latitude": {
+       "$t": "float",
+       "v": 32.87336
+      },
+      "longitude": {
+       "$t": "float",
+       "v": -117.22743
+      }
+     },
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
      "entity_id": "group.location_group",
      "state": "unknown",
      "attributes": {
@@ -4780,50 +4824,6 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000004",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "not_in_group.but_closer",
-     "state": "happy",
-     "attributes": {
-      "latitude": {
-       "$t": "float",
-       "v": 32.87336
-      },
-      "longitude": {
-       "$t": "float",
-       "v": -117.22743
-      }
-     },
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000002",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
-     "entity_id": "test_domain.object",
-     "state": "happy",
-     "attributes": {
-      "latitude": {
-       "$t": "float",
-       "v": 32.97336
-      },
-      "longitude": {
-       "$t": "float",
-       "v": -117.12743
-      }
-     },
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000001",
       "parent_id": null,
       "user_id": null
      }

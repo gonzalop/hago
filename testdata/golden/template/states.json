@@ -82,19 +82,6 @@
    },
    "states": [
     {
-     "entity_id": "climate.test2",
-     "state": "cooling",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N0000000000000003",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
-    {
      "entity_id": "sensor.test",
      "state": "23",
      "attributes": {},
@@ -116,6 +103,19 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N0000000000000002",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "climate.test2",
+     "state": "cooling",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N0000000000000003",
       "parent_id": null,
       "user_id": null
      }
@@ -215,19 +215,6 @@
     "components": []
    },
    "states": [
-    {
-     "entity_id": "light.none",
-     "state": "none",
-     "attributes": {},
-     "last_changed": "2026-06-15T12:34:56.789012+00:00",
-     "last_reported": "2026-06-15T12:34:56.789012+00:00",
-     "last_updated": "2026-06-15T12:34:56.789012+00:00",
-     "context": {
-      "id": "01KV5ME84N000000000000000D",
-      "parent_id": null,
-      "user_id": null
-     }
-    },
     {
      "entity_id": "light.sensor0",
      "state": "on",
@@ -380,6 +367,19 @@
      "last_updated": "2026-06-15T12:34:56.789012+00:00",
      "context": {
       "id": "01KV5ME84N000000000000000C",
+      "parent_id": null,
+      "user_id": null
+     }
+    },
+    {
+     "entity_id": "light.none",
+     "state": "none",
+     "attributes": {},
+     "last_changed": "2026-06-15T12:34:56.789012+00:00",
+     "last_reported": "2026-06-15T12:34:56.789012+00:00",
+     "last_updated": "2026-06-15T12:34:56.789012+00:00",
+     "context": {
+      "id": "01KV5ME84N000000000000000D",
       "parent_id": null,
       "user_id": null
      }

@@ -199,7 +199,8 @@ def _snapshot(hass: Any) -> dict[str, Any] | None:
     }
     snap["states"] = [
         _enc_state(enc, s)
-        for s in sorted(hass.states.async_all(), key=lambda s: s.entity_id)
+        # In hass.states order: templates iterate states in that order.
+        for s in hass.states.async_all()
     ]
     if not frozen:
         # Wall-clock timestamps would make the file differ between runs.
@@ -247,6 +248,10 @@ def _snapshot(hass: Any) -> dict[str, Any] | None:
     sources = {k: v["domain"] for k, v in sorted(entity_sources(hass).items())}
     if sources:
         snap["entity_sources"] = sources
+    # The custom_templates loader (template._get_hass_loader's singleton).
+    loader = hass.data.get("template.hass_loader")
+    if loader is not None and loader.sources:
+        snap["custom_templates"] = dict(sorted(loader.sources.items()))
     snap["registries"] = registries
     return snap
 

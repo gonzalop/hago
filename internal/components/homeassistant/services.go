@@ -12,6 +12,7 @@ import (
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
+	"github.com/gonzalop/hago/internal/template"
 )
 
 // Options are what the core services act on.
@@ -22,6 +23,8 @@ type Options struct {
 	// Stop asks the process to stop, and with restart to start again
 	// (the stop handler); it must not block.
 	Stop func(restart bool)
+	// CustomTemplates is what reload_custom_templates reloads.
+	CustomTemplates *template.CustomTemplates
 }
 
 // RestartExitCode is RESTART_EXIT_CODE.
@@ -30,8 +33,8 @@ const RestartExitCode = 100
 // SetupServices is async_setup_services.
 //
 // shortcut: hago has no YAML loader or config entries yet, so
-// check_config finds no errors, reload_core_config and
-// reload_custom_templates have nothing to reload, reload_config_entry
+// check_config finds no errors, reload_core_config has nothing to
+// reload, reload_config_entry
 // never finds an entry, and restart ignores safe_mode. HA's startup checks
 // (deprecated install methods, the legacy almond user) are about HA's
 // installs, not hago's.
@@ -87,7 +90,12 @@ func SetupServices(o Options) {
 			}
 			return o.Config.Update(kw)
 		})
-	admin("reload_custom_templates", nil, func(*core.ServiceCall) error { return nil })
+	admin("reload_custom_templates", nil, func(*core.ServiceCall) error {
+		if o.CustomTemplates == nil {
+			return nil
+		}
+		return o.CustomTemplates.Load(h.ConfigDir)
+	})
 	admin("reload_config_entry", schema.All(
 		schema.NewDict(schema.PreventExtra, append([]schema.Field{schema.F(schema.Optional("entry_id"), schema.Str)},
 			entity.ServiceFields()...)...).Validate,

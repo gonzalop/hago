@@ -184,7 +184,7 @@
    "source": "tests/helpers/template/test_init.py",
    "cases": 177,
    "errors": 20,
-   "fixtures": 24,
+   "fixtures": 26,
    "ops": {
     "ensure_valid": 9,
     "render": 139,

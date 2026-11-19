@@ -427,12 +427,19 @@ func (p *litParser) parseNumber() (any, error) {
 	if len(clean) > 1 && clean[0] == '0' && strings.Trim(clean, "0") != "" {
 		return nil, Errorf("SyntaxError", "leading zeros in decimal integer literals are not permitted")
 	}
+	if len(clean) > MaxStrDigits {
+		// CPython's int_max_str_digits limit.
+		return nil, Errorf("ValueError", "Exceeds the limit (%d digits) for integer string conversion: value has %d digits; use sys.set_int_max_str_digits() to increase the limit", MaxStrDigits, len(clean))
+	}
 	b, ok := new(big.Int).SetString(clean, 10)
 	if !ok {
 		return nil, syntaxErr()
 	}
 	return normInt(b), nil
 }
+
+// MaxStrDigits is CPython's default sys.get_int_max_str_digits().
+const MaxStrDigits = 4300
 
 func validUnderscores(s string) bool {
 	for i := 0; i < len(s); i++ {

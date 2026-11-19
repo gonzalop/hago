@@ -170,7 +170,7 @@ call. Identical fixtures within a file are shared.
     "unit_system": { "length": "km", "temperature": "°C", ... },
     "components": ["group", "sensor", ...]    // sorted hass.config.components
   },
-  "states": [                                 // whole state machine, sorted by entity_id
+  "states": [                                 // whole state machine, in hass.states (insertion) order
     { "entity_id": "sensor.x", "state": "12",
       "attributes": <Value object>,
       "last_changed": "<ISO 8601 UTC>", "last_reported": "...", "last_updated": "...",
@@ -182,6 +182,7 @@ call. Identical fixtures within a file are shared.
     "config_entries": [ {...} ]
   },
   "entity_sources": { "light.x": "hue", ... }  // entity_id -> domain, when any
+  "custom_templates": { "test.jinja": "..." },  // HassLoader sources, when any
 }
 ```
 

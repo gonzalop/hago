@@ -1070,7 +1070,7 @@ func (r *Renderer) GetAttr(x any, name string) (any, error) {
 	if u, ok := x.(*Undefined); ok {
 		return nil, u.failLogged()
 	}
-	if strings.HasPrefix(name, "_") || isMutatingMethod(x, name) {
+	if strings.HasPrefix(name, "_") && hasPrivateAttr(x, name) || isMutatingMethod(x, name) {
 		return r.unsafeUndefined(x, name), nil
 	}
 	if l, ok := x.(lookuper); ok {
@@ -1102,7 +1102,7 @@ func (r *Renderer) GetItem(x, key any) (any, error) {
 		return nil, err
 	}
 	if s, ok := key.(string); ok {
-		if strings.HasPrefix(s, "_") || isMutatingMethod(x, s) {
+		if strings.HasPrefix(s, "_") && hasPrivateAttr(x, s) || isMutatingMethod(x, s) {
 			return r.unsafeUndefined(x, s), nil
 		}
 		if v, ok := pyval.GetAttr(x, s); ok {

@@ -155,3 +155,7 @@
 {"line": 157, "out": "True", "t": "{{ x == x }}"}
 {"err": "UndefinedError", "line": 158, "msg": "'x' is undefined", "t": "{{ x < 1 }}"}
 {"err": "TemplateAssertionError", "line": 159, "msg": "No filter named 'bool'.", "t": "{{ x|bool }}"}
+{"line": 160, "out": "1|1|False|False", "t": "{{ d._x }}|{{ d['_x'] }}|{{ d.__len__ is defined }}|{{ d._y is defined }}"}
+{"err": "UndefinedError", "line": 161, "msg": "'None' has no attribute '__getattr__'", "t": "{{ n.__getattr__('x') }}"}
+{"err": "SecurityError", "line": 162, "msg": "access to attribute '__len__' of 'dict' object is unsafe.", "t": "{{ d.__len__() }}"}
+{"line": 163, "out": "", "t": "{{ l._x }}"}

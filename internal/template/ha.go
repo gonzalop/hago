@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
@@ -30,7 +31,14 @@ type Error struct {
 	Err   error
 }
 
-func (e *Error) Error() string { return e.Class + ": " + e.Msg }
+// Error is str(TemplateError): "Class: message" for a wrapped exception,
+// the bare message when Class is empty (TemplateError raised with a str).
+func (e *Error) Error() string {
+	if e.Class == "" {
+		return e.Msg
+	}
+	return e.Class + ": " + e.Msg
+}
 
 func (e *Error) Unwrap() error { return e.Err }
 
@@ -104,8 +112,8 @@ func (e *Env) RenderHA(src string, vars map[string]any, o RenderOptions) (result
 	if err != nil {
 		return nil, "", AsError(err)
 	}
-	if len(out) > MaxTemplateOutput {
-		return nil, "", &Error{Class: "TemplateError", Msg: "Template output exceeded maximum size of 262144 characters"}
+	if len(out) > MaxTemplateOutput && utf8.RuneCountInString(out) > MaxTemplateOutput {
+		return nil, "", &Error{Msg: "Template output exceeded maximum size of 262144 characters"}
 	}
 	rendered = strings.TrimFunc(out, isPyStripSpace)
 	if !o.ParseResult {

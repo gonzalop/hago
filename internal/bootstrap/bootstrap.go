@@ -175,7 +175,12 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
+		customTemplates := &template.CustomTemplates{}
+		if err := customTemplates.Load(h.ConfigDir); err != nil {
+			h.Log.Error("Error loading custom templates", "error", err)
+		}
 		templates := template.NewProductionEnv(h, cfg, m)
+		templates.Loader = customTemplates.Get
 		in.WS, err = wsapi.Setup(h, wsapi.Options{Auth: am, HTTP: srv, Config: cfg, Entities: m, Log: o.Log, Templates: templates,
 			Progress: func() *pyval.Dict { return runningProgress(cfg, started, in.running) }})
 		if err != nil {
@@ -258,7 +263,7 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		homeassistant.SetupServices(homeassistant.Options{Auth: am, Entities: m, Config: cfg, Stop: func(restart bool) {
+		homeassistant.SetupServices(homeassistant.Options{Auth: am, Entities: m, Config: cfg, CustomTemplates: customTemplates, Stop: func(restart bool) {
 			select {
 			case in.stopReq <- restart:
 			default: // already requested
