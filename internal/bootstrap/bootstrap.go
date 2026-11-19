@@ -113,6 +113,9 @@ type Options struct {
 	// FrontendDir serves a hass_frontend directory instead of the
 	// embedded frontend.
 	FrontendDir string
+	// Clock and Timers replace the real ones (tests).
+	Clock  core.Clock
+	Timers core.Timers
 }
 
 // Start loads the config dir and starts the instance. The config dir is
@@ -127,7 +130,7 @@ func Start(o Options) (*Instance, error) {
 	started := time.Now()
 	logStore := systemlog.NewStore()
 	o.Log = slog.New(systemlog.NewHandler(o.Log.Handler(), logStore))
-	h := core.New(core.Options{ConfigDir: o.ConfigDir, Log: o.Log})
+	h := core.New(core.Options{ConfigDir: o.ConfigDir, Log: o.Log, Clock: o.Clock, Timers: o.Timers})
 	yamlCfg, err := config.Load(o.ConfigDir, o.Log)
 	if err != nil {
 		return nil, err
@@ -168,6 +171,7 @@ func Start(o Options) (*Instance, error) {
 	in.Auth = am
 	if o.HTTP {
 		notifications := persistentnotification.New(h)
+		yamlCfg.NotifySetupError = notifications.NotifySetupError
 		httpYAML, httpOK := yamlCfg.Process(o.Log, httpapi.Domain, httpapi.ConfigSchema(func(m string) { o.Log.Warn(m) }, yamlCfg.Near))
 		httpSection, _ := httpYAML.(*pyval.Dict)
 		srv, store, err := httpapi.Setup(h, httpapi.Options{Log: o.Log, Issues: reg.Issues, Config: cfg, Auth: am.HTTPAuth(),

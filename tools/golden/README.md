@@ -35,6 +35,8 @@ golden:
 | `storage_seed.py` | seeds a throwaway HA instance for `.storage` fixtures |
 | `pyre_cases.py` | Python `re` results for `internal/pyre` (`python3 -I tools/golden/pyre_cases.py testdata/golden/pyre/re.json`) |
 | `check_config_cases.py` | `hass --script check_config` results for `internal/checkconfig` (recorded by `run.sh config`) |
+| `exitcheck.py` | stage 3 exit check: check_config, states after start and the config's templates from the pinned HA on a copy of a config dir (only the stage 3 integrations, time frozen, no pip); `run.sh exitcheck` records the fixture `testdata/exitcheck/config` for `internal/bootstrap` TestExitCheck |
+| `exitcheck.sh <dir>` | the same check on any config dir (a copy of a real house): records into `scratch/tmp-golden/exitcheck` and runs TestExitCheck against it; nothing is committed |
 | `awesomeversion_cases.py` | AwesomeVersion results for `internal/awesomeversion` (`scratch/venv/bin/python -I tools/golden/awesomeversion_cases.py testdata/golden/awesomeversion/cases.json`; needs the venv's awesomeversion) |
 
 ## Template goldens

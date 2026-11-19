@@ -1,0 +1,34 @@
+- sensor:
+    - name: House power
+      unique_id: house_power
+      state: "{{ (states('input_number.target_temp') | float(0) * 100) | round(1) }}"
+      unit_of_measurement: W
+      device_class: power
+      state_class: measurement
+    - name: Mode summary
+      state: >
+        {% if is_state('input_boolean.guest_mode', 'on') %}
+          guests ({{ states('input_select.house_mode') }})
+        {% else %}
+          {{ states('input_select.house_mode') | title }}
+        {% endif %}
+      icon: "{{ 'mdi:account-group' if is_state('input_boolean.guest_mode', 'on') else 'mdi:account' }}"
+      attributes:
+        visitors: "{{ states('counter.visitors') | int }}"
+        greeting: "{{ states('input_text.greeting') | upper }}"
+    - name: Wake up in
+      state: "{{ state_attr('input_datetime.wake_up', 'timestamp') }}"
+      availability: "{{ has_value('input_datetime.wake_up') }}"
+    - name: Now
+      state: "{{ now().isoformat() }}"
+    - name: Group count
+      state: "{{ expand('group.everything') | count }}"
+    - name: Broken
+      state: "{{ states('sensor.nothing') | float }}"
+  binary_sensor:
+    - name: Heating on
+      state: "{{ is_state('schedule.heating', 'on') }}"
+      device_class: heat
+    - name: Busy
+      state: "{{ states('counter.visitors') | int > 2 }}"
+      delay_on: "00:00:05"

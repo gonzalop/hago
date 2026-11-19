@@ -1,0 +1,117 @@
+homeassistant:
+  name: Exit check
+  latitude: 40.4168
+  longitude: -3.7038
+  elevation: 650
+  unit_system: metric
+  time_zone: Europe/Madrid
+  currency: EUR
+  country: ES
+  customize:
+    input_boolean.guest_mode:
+      icon: mdi:account-plus
+  customize_glob:
+    "sensor.*_power":
+      unit_of_measurement: W
+  packages: !include_dir_named packages
+
+frontend:
+  themes: !include_dir_merge_named themes
+
+lovelace:
+  resource_mode: yaml
+  resources:
+    - url: https://cards.example.com/card.js
+      type: module
+  dashboards:
+    lovelace-house:
+      mode: yaml
+      title: House
+      icon: mdi:home
+      filename: house.yaml
+
+logger:
+  default: warning
+  logs:
+    homeassistant.components.template: error
+
+system_log:
+  max_entries: 20
+
+zone:
+  - name: Office
+    latitude: 40.43
+    longitude: -3.69
+    radius: 150
+    icon: mdi:briefcase
+
+person:
+  - name: Ana
+    id: ana
+    device_trackers:
+      - device_tracker.ana_phone
+
+input_boolean: !include helpers/input_boolean.yaml
+input_number:
+  target_temp:
+    name: Target temperature
+    min: 15
+    max: 30
+    step: 0.5
+    initial: 21
+    unit_of_measurement: "°C"
+  volume:
+    min: 0
+    max: 100
+    mode: box
+  broken:
+    min: 10
+    max: 5
+input_text:
+  greeting:
+    initial: hola
+    max: 20
+  secret_code:
+    initial: !secret door_code
+    mode: password
+input_select:
+  house_mode:
+    name: House mode
+    options: [home, away, night]
+    initial: home
+input_datetime:
+  wake_up:
+    has_time: true
+    initial: "07:30"
+  holiday:
+    has_date: true
+    initial: "2026-12-24"
+input_button:
+  doorbell:
+    icon: mdi:bell
+counter:
+  visitors:
+    initial: 3
+    step: 2
+timer:
+  laundry:
+    duration: "00:45:00"
+    restore: true
+schedule:
+  heating:
+    name: Heating
+    wednesday:
+      - from: "06:00:00"
+        to: "08:00:00"
+      - from: "11:00:00"
+        to: "14:00:00"
+
+group: !include groups.yaml
+
+template: !include_dir_merge_list templates
+
+sensor:
+  - platform: template
+    sensors:
+      old_style:
+        value_template: "{{ 1 }}"

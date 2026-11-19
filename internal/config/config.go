@@ -28,6 +28,9 @@ type Config struct {
 	Dir  string
 	Data *pyval.Dict
 	Refs *hayaml.Refs
+	// NotifySetupError, when set, is async_notify_setup_error for
+	// ProcessSetup.
+	NotifySetupError func(component, link string)
 }
 
 // Load is async_hass_config_yaml.
@@ -371,6 +374,20 @@ func (c *Config) Process(log *slog.Logger, domain string, sch schema.Validator) 
 		return nil, false
 	}
 	return out, true
+}
+
+// ProcessSetup is Process at an integration's setup: an invalid section
+// also fails the setup (_async_setup_component's "Invalid config."),
+// logged and notified.
+func (c *Config) ProcessSetup(log *slog.Logger, domain string, sch schema.Validator) (any, bool) {
+	out, ok := c.Process(log, domain, sch)
+	if !ok {
+		log.Error("Setup failed for '" + domain + "': Invalid config.")
+		if c.NotifySetupError != nil {
+			c.NotifySetupError(domain, metadata.Documentation(domain))
+		}
+	}
+	return out, ok
 }
 
 // ProcessReload is the validation of EntityComponent.async_prepare_reload:

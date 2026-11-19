@@ -84,7 +84,7 @@ func SetupHelper(env Env, h Helper) (*entity.Component, *Collection, error) {
 	m := env.Entities
 	hass := m.Hass()
 	sch := ConfigSchema(h.Domain, h.Item)
-	conf, ok := env.YAML.Process(hass.Log, h.Domain, sch)
+	conf, ok := env.YAML.ProcessSetup(hass.Log, h.Domain, sch)
 	if !ok {
 		return nil, nil, nil
 	}

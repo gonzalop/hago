@@ -248,7 +248,7 @@ type Options struct {
 func Setup(o Options) (*collection.Collection, error) {
 	m, cfg := o.Entities, o.Core
 	h := m.Hass()
-	conf, ok := o.YAML.Process(h.Log, Domain, configSchema)
+	conf, ok := o.YAML.ProcessSetup(h.Log, Domain, configSchema)
 	if !ok {
 		return nil, nil
 	}

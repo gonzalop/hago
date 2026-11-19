@@ -1,0 +1,12 @@
+living_room:
+  name: Living room
+  entities:
+    - input_boolean.guest_mode
+    - light.lamp
+everything:
+  name: Everything
+  icon: mdi:home
+  entities:
+    - group.living_room
+    - input_boolean.holiday_lights
+empty_group:

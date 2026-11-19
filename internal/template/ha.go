@@ -76,6 +76,7 @@ type RenderOptions struct {
 // size-limited, and with ParseResult the output is parsed into a value.
 // rendered is the stripped output before parsing.
 func (e *Env) RenderHA(src string, vars map[string]any, o RenderOptions) (result any, rendered string, err error) {
+	src = strings.TrimFunc(src, isPyStripSpace) // Template.__init__ strips the source
 	if !IsTemplateString(src) {
 		if !o.ParseResult {
 			return src, src, nil

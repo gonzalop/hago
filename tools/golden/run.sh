@@ -245,6 +245,31 @@ run_templates() {
 	echo ">> wrote $out" >&2
 }
 
+# run_exitcheck [<config dir>]: the stage 3 exit check (exitcheck.py) on
+# the fixture config dir, or on <config dir> into $TMP/exitcheck (with the
+# upgraded copy hago starts from; see exitcheck.sh).
+run_exitcheck() {
+	local src="${1:-$REPO/testdata/exitcheck/config}" out
+	if [[ -n "${1:-}" ]]; then
+		mkdir -p "$TMP/exitcheck"
+		out="$TMP/exitcheck/result.json"
+	else
+		out="$REPO/testdata/golden/exitcheck/result.json"
+		mkdir -p "$(dirname "$out")"
+	fi
+	src="$(cd "$src" && pwd)"
+	common_env
+	echo ">> recording exitcheck ($src)" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/exitcheck.py" "$src" "$out") >"$TMP/exitcheck.log" 2>&1 || {
+		tail -n 30 "$TMP/exitcheck.log" >&2
+		echo "exitcheck failed; see $TMP/exitcheck.log" >&2
+		exit 1
+	}
+	# The fixture has no older storage to upgrade: hago starts from it.
+	[[ -n "${1:-}" ]] || rm -rf "${out%.json}.config"
+	echo ">> wrote $out" >&2
+}
+
 run_core() {
 	local out="$REPO/testdata/golden/core"
 	common_env
@@ -384,9 +409,10 @@ onboarding) ensure_venv && run_onboarding ;;
 rest) ensure_venv && run_rest ;;
 browser) ensure_venv && run_browser ;;
 browser-hago) ensure_venv && run_browser_hago ;;
-all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser ;;
+exitcheck) ensure_venv && run_exitcheck "${2:-}" ;;
+all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser && run_exitcheck ;;
 *)
-	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|all}" >&2
+	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|exitcheck [dir]|all}" >&2
 	exit 2
 	;;
 esac

@@ -1,0 +1,475 @@
+{
+ "time": "2026-11-18T12:00:00+00:00",
+ "check": {
+  "errors": {},
+  "warnings": {
+   "input_number": [
+    "Invalid config for 'input_number' at configuration.yaml, line 67: Maximum (10.0) is not greater than minimum (5.0) for dictionary value 'input_number->broken', got {'min': 10, 'max': 5}",
+    {
+     "target_temp": {
+      "name": "Target temperature",
+      "min": 15,
+      "max": 30,
+      "step": 0.5,
+      "initial": 21,
+      "unit_of_measurement": "°C"
+     },
+     "volume": {
+      "min": 0,
+      "max": 100,
+      "mode": "box"
+     },
+     "broken": {
+      "min": 10,
+      "max": 5
+     },
+     "tariff": {
+      "name": "Tariff",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "initial": 0.15
+     }
+    }
+   ]
+  },
+  "logs": [
+   "Invalid config for 'template' at templates/devices.yaml, line 37: required key 'state' not provided\nInvalid config for 'template' at templates/devices.yaml, line 38: 'stat' is an invalid option for 'template' (did you mean 'state'?), check: sensor->0->stat"
+  ]
+ },
+ "states": {
+  "binary_sensor.busy": {
+   "state": "unknown",
+   "attributes": {
+    "friendly_name": "Busy"
+   }
+  },
+  "binary_sensor.heating_on": {
+   "state": "on",
+   "attributes": {
+    "device_class": "heat",
+    "friendly_name": "Heating on"
+   }
+  },
+  "button.restart_thing": {
+   "state": "unknown",
+   "attributes": {
+    "friendly_name": "Restart thing"
+   }
+  },
+  "counter.visitors": {
+   "state": "3",
+   "attributes": {
+    "editable": false,
+    "initial": 3,
+    "step": 2
+   }
+  },
+  "cover.garage_door": {
+   "state": "closed",
+   "attributes": {
+    "is_closed": true,
+    "current_position": 0.0,
+    "device_class": "garage",
+    "friendly_name": "Garage door",
+    "supported_features": 7
+   }
+  },
+  "group.empty_group": {
+   "state": "unknown",
+   "attributes": {
+    "entity_id": [],
+    "order": 2,
+    "friendly_name": "empty_group"
+   }
+  },
+  "group.energy": {
+   "state": "unknown",
+   "attributes": {
+    "entity_id": [
+     "sensor.house_power"
+    ],
+    "order": 3,
+    "friendly_name": "Energy"
+   }
+  },
+  "group.everything": {
+   "state": "on",
+   "attributes": {
+    "entity_id": [
+     "group.living_room",
+     "input_boolean.holiday_lights"
+    ],
+    "order": 1,
+    "icon": "mdi:home",
+    "friendly_name": "Everything"
+   }
+  },
+  "group.living_room": {
+   "state": "on",
+   "attributes": {
+    "entity_id": [
+     "input_boolean.guest_mode",
+     "light.lamp"
+    ],
+    "order": 0,
+    "friendly_name": "Living room"
+   }
+  },
+  "input_boolean.guest_mode": {
+   "state": "on",
+   "attributes": {
+    "editable": false,
+    "friendly_name": "Guest mode",
+    "icon": "mdi:account-plus"
+   }
+  },
+  "input_boolean.holiday_lights": {
+   "state": "off",
+   "attributes": {
+    "editable": false,
+    "icon": "mdi:string-lights"
+   }
+  },
+  "input_button.doorbell": {
+   "state": "unknown",
+   "attributes": {
+    "editable": false,
+    "icon": "mdi:bell"
+   }
+  },
+  "input_datetime.holiday": {
+   "state": "2026-12-24",
+   "attributes": {
+    "has_date": true,
+    "has_time": false,
+    "editable": false,
+    "year": 2026,
+    "month": 12,
+    "day": 24,
+    "timestamp": 1798066800.0
+   }
+  },
+  "input_datetime.wake_up": {
+   "state": "07:30:00",
+   "attributes": {
+    "has_date": false,
+    "has_time": true,
+    "editable": false,
+    "hour": 7,
+    "minute": 30,
+    "second": 0,
+    "timestamp": 27000
+   }
+  },
+  "input_select.house_mode": {
+   "state": "home",
+   "attributes": {
+    "options": [
+     "home",
+     "away",
+     "night"
+    ],
+    "editable": false,
+    "friendly_name": "House mode"
+   }
+  },
+  "input_text.greeting": {
+   "state": "hola",
+   "attributes": {
+    "mode": "text",
+    "min": 0,
+    "max": 20,
+    "pattern": null,
+    "editable": false
+   }
+  },
+  "input_text.secret_code": {
+   "state": "1234",
+   "attributes": {
+    "mode": "password",
+    "min": 0,
+    "max": 100,
+    "pattern": null,
+    "editable": false
+   }
+  },
+  "light.lamp": {
+   "state": "on",
+   "attributes": {
+    "supported_color_modes": [
+     "brightness"
+    ],
+    "color_mode": "brightness",
+    "brightness": 0,
+    "friendly_name": "Lamp",
+    "supported_features": 0
+   }
+  },
+  "number.setpoint": {
+   "state": "unknown",
+   "attributes": {
+    "min": 15.0,
+    "max": 30.0,
+    "step": 0.5,
+    "mode": "auto",
+    "friendly_name": "Setpoint"
+   }
+  },
+  "person.ana": {
+   "state": "unknown",
+   "attributes": {
+    "editable": false,
+    "id": "ana",
+    "device_trackers": [
+     "device_tracker.ana_phone"
+    ],
+    "in_zones": [],
+    "friendly_name": "Ana"
+   }
+  },
+  "schedule.heating": {
+   "state": "on",
+   "attributes": {
+    "editable": false,
+    "next_event": "2026-11-18T14:00:00+01:00",
+    "friendly_name": "Heating"
+   }
+  },
+  "select.mode_select": {
+   "state": "home",
+   "attributes": {
+    "options": [
+     "home",
+     "away",
+     "night"
+    ],
+    "friendly_name": "Mode select"
+   }
+  },
+  "sensor.broken": {
+   "state": "unavailable",
+   "attributes": {
+    "friendly_name": "Broken"
+   }
+  },
+  "sensor.group_count": {
+   "state": "3",
+   "attributes": {
+    "friendly_name": "Group count"
+   }
+  },
+  "sensor.house_power": {
+   "state": "0.0",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "W",
+    "device_class": "power",
+    "friendly_name": "House power"
+   }
+  },
+  "sensor.mode_summary": {
+   "state": "guests (home)",
+   "attributes": {
+    "visitors": 3,
+    "greeting": "HOLA",
+    "icon": "mdi:account-group",
+    "friendly_name": "Mode summary"
+   }
+  },
+  "sensor.now": {
+   "state": "2026-11-18T13:00:00+01:00",
+   "attributes": {
+    "friendly_name": "Now"
+   }
+  },
+  "sensor.wake_up_in": {
+   "state": "27000",
+   "attributes": {
+    "friendly_name": "Wake up in"
+   }
+  },
+  "switch.optimistic_switch": {
+   "state": "unknown",
+   "attributes": {
+    "assumed_state": true,
+    "friendly_name": "Optimistic switch"
+   }
+  },
+  "switch.pump": {
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Pump"
+   }
+  },
+  "timer.laundry": {
+   "state": "idle",
+   "attributes": {
+    "duration": "0:45:00",
+    "editable": false,
+    "last_transition": null,
+    "restore": true
+   }
+  },
+  "zone.home": {
+   "state": "0",
+   "attributes": {
+    "latitude": 40.4168,
+    "longitude": -3.7038,
+    "radius": 100,
+    "passive": false,
+    "persons": [],
+    "device_trackers": [],
+    "editable": true,
+    "icon": "mdi:home",
+    "friendly_name": "Exit check"
+   }
+  },
+  "zone.office": {
+   "state": "0",
+   "attributes": {
+    "latitude": 40.43,
+    "longitude": -3.69,
+    "radius": 150.0,
+    "passive": false,
+    "persons": [],
+    "device_trackers": [],
+    "editable": false,
+    "icon": "mdi:briefcase",
+    "friendly_name": "Office"
+   }
+  }
+ },
+ "logs": [
+  [
+   "WARNING",
+   "aiohttp_fast_zlib",
+   "zlib_ng and isal are not available, falling back to zlib, performance will be degraded."
+  ],
+  [
+   "ERROR",
+   "homeassistant.config",
+   "Invalid config for 'input_number' at configuration.yaml, line 67: Maximum (10.0) is not greater than minimum (5.0) for dictionary value 'input_number->broken', got {'min': 10, 'max': 5}, please check the docs at https://www.home-assistant.io/integrations/input_number"
+  ],
+  [
+   "ERROR",
+   "homeassistant.setup",
+   "Setup failed for 'input_number': Invalid config."
+  ],
+  [
+   "ERROR",
+   "homeassistant.config",
+   "Invalid config for 'template' at templates/devices.yaml, line 37: required key 'state' not provided\nInvalid config for 'template' at templates/devices.yaml, line 38: 'stat' is an invalid option for 'template' (did you mean 'state'?), check: sensor->0->stat"
+  ],
+  [
+   "ERROR",
+   "homeassistant.components.template.helpers",
+   "Configuring the template integration under the sensor platform key is not supported, it must be configured under its own template key instead"
+  ],
+  [
+   "ERROR",
+   "homeassistant.components.template.validators",
+   "Received invalid number state: unknown for entity number.setpoint, expected a number"
+  ],
+  [
+   "ERROR",
+   "homeassistant.helpers.event",
+   "Error while processing template: Template<template=({{ states('sensor.nothing') | float }}) renders=2>"
+  ],
+  [
+   "ERROR",
+   "homeassistant.components.template.template_entity",
+   "TemplateError('ValueError: Template error: float got invalid input 'unknown' when rendering template '{{ states('sensor.nothing') | float }}' but no default was specified') while processing template 'Template<template=({{ states('sensor.nothing') | float }}) renders=4>' for attribute '_attr_native_value' in entity 'sensor.broken'"
+  ]
+ ],
+ "templates": [
+  {
+   "template": "{{ is_state('input_boolean.holiday_lights', 'on') }}",
+   "result": false
+  },
+  {
+   "template": "{{ is_state('input_boolean.guest_mode', 'on') }}",
+   "result": true
+  },
+  {
+   "template": "{{ states('input_number.volume') | int(0) * 2 }}",
+   "result": 0
+  },
+  {
+   "template": "{{ states('input_number.volume') | int(0) }}",
+   "result": 0
+  },
+  {
+   "template": "{{ states('input_number.target_temp') }}",
+   "result": "unknown"
+  },
+  {
+   "template": "{{ 30 }}",
+   "result": 30
+  },
+  {
+   "template": "{{ states('input_select.house_mode') }}",
+   "result": "home"
+  },
+  {
+   "template": "{{ state_attr('input_select.house_mode', 'options') }}",
+   "result": [
+    "home",
+    "away",
+    "night"
+   ]
+  },
+  {
+   "template": "{{ 1 }}",
+   "result": 1
+  },
+  {
+   "template": "{{ (states('input_number.target_temp') | float(0) * 100) | round(1) }}",
+   "result": 0.0
+  },
+  {
+   "template": "{% if is_state('input_boolean.guest_mode', 'on') %}\n  guests ({{ states('input_select.house_mode') }})\n{% else %}\n  {{ states('input_select.house_mode') | title }}\n{% endif %}\n",
+   "result": "guests (home)"
+  },
+  {
+   "template": "{{ 'mdi:account-group' if is_state('input_boolean.guest_mode', 'on') else 'mdi:account' }}",
+   "result": "mdi:account-group"
+  },
+  {
+   "template": "{{ states('counter.visitors') | int }}",
+   "result": 3
+  },
+  {
+   "template": "{{ states('input_text.greeting') | upper }}",
+   "result": "HOLA"
+  },
+  {
+   "template": "{{ state_attr('input_datetime.wake_up', 'timestamp') }}",
+   "result": 27000
+  },
+  {
+   "template": "{{ has_value('input_datetime.wake_up') }}",
+   "result": true
+  },
+  {
+   "template": "{{ now().isoformat() }}",
+   "result": "2026-11-18T13:00:00+01:00"
+  },
+  {
+   "template": "{{ expand('group.everything') | count }}",
+   "result": 3
+  },
+  {
+   "template": "{{ states('sensor.nothing') | float }}",
+   "error": "TemplateError: ValueError: Template error: float got invalid input 'unknown' when rendering template '{{ states('sensor.nothing') | float }}' but no default was specified"
+  },
+  {
+   "template": "{{ is_state('schedule.heating', 'on') }}",
+   "result": true
+  },
+  {
+   "template": "{{ states('counter.visitors') | int > 2 }}",
+   "result": true
+  }
+ ]
+}

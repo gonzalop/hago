@@ -1,0 +1,7 @@
+title: House
+views:
+  - title: Main
+    cards:
+      - type: entities
+        entities:
+          - input_boolean.guest_mode

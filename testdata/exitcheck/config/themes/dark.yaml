@@ -1,0 +1,5 @@
+midnight:
+  primary-color: "#123456"
+  modes:
+    dark:
+      primary-color: "#000000"

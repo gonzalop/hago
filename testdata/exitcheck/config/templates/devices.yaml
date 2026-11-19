@@ -1,0 +1,38 @@
+- switch:
+    - name: Pump
+      state: "{{ is_state('input_boolean.holiday_lights', 'on') }}"
+      turn_on: []
+      turn_off: []
+    - name: Optimistic switch
+      turn_on: []
+      turn_off: []
+  light:
+    - name: Lamp
+      state: "{{ is_state('input_boolean.guest_mode', 'on') }}"
+      level: "{{ states('input_number.volume') | int(0) * 2 }}"
+      turn_on: []
+      turn_off: []
+      set_level: []
+  cover:
+    - name: Garage door
+      device_class: garage
+      position: "{{ states('input_number.volume') | int(0) }}"
+      set_cover_position: []
+  number:
+    - name: Setpoint
+      state: "{{ states('input_number.target_temp') }}"
+      min: 15
+      max: "{{ 30 }}"
+      step: 0.5
+      set_value: []
+  select:
+    - name: Mode select
+      state: "{{ states('input_select.house_mode') }}"
+      options: "{{ state_attr('input_select.house_mode', 'options') }}"
+      select_option: []
+  button:
+    - name: Restart thing
+      press: []
+- sensor:
+    - name: Bad entry
+      stat: "{{ 1 }}"

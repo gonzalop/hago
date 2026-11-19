@@ -118,7 +118,7 @@ type Group struct {
 // reads configuration.yaml again for reload. It returns nil, having
 // logged why, when the config is invalid.
 func Setup(ctx context.Context, m *entity.Manager, cfg *config.Config, load func() (*config.Config, error)) (*Groups, error) {
-	conf, ok := cfg.Process(m.Hass().Log, Domain, configSchema)
+	conf, ok := cfg.ProcessSetup(m.Hass().Log, Domain, configSchema)
 	if !ok {
 		return nil, nil
 	}

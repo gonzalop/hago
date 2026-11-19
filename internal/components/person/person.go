@@ -355,7 +355,7 @@ func filterYAML(o Options, log *slog.Logger, conf any) []*pyval.Dict {
 func Setup(o Options) (*collection.Collection, error) {
 	m, am, ws := o.Entities, o.Auth, o.WS
 	h := m.Hass()
-	conf, ok := o.YAML.Process(h.Log, Domain, configSchema)
+	conf, ok := o.YAML.ProcessSetup(h.Log, Domain, configSchema)
 	if !ok {
 		return nil, nil
 	}
