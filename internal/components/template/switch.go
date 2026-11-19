@@ -2,13 +2,11 @@ package templatecomp
 
 import (
 	"context"
-	"strings"
 
 	switchcomp "github.com/gonzalop/hago/internal/components/switch"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
-	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/template"
 )
 
@@ -19,15 +17,12 @@ type Switch struct {
 	common
 }
 
-// resultOn and resultOff are RESULT_ON and RESULT_OFF.
-var resultOn, resultOff = []string{"1", "true", "yes", "on", "enable"}, []string{"0", "false", "no", "off", "disable"}
-
 func newSwitch(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string) *Switch {
 	s := &Switch{}
 	s.init(s, env, h, conf, switchcomp.Domain, []string{"device_class"}, true, "state")
 	s.Attr.UniqueID = uid
 	s.Attr.ShouldPoll = entity.Set(false)
-	s.setupStateTemplate("_attr_is_on", s.boolean, nil, func(v any) {
+	s.setupStateTemplate("_attr_is_on", func(v any) any { return s.boolean("state", v) }, nil, func(v any) {
 		b, ok := v.(bool)
 		if !ok {
 			s.AttrIsOn = nil
@@ -37,21 +32,6 @@ func newSwitch(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string) *
 	})
 	s.scripts = scriptOptions(conf, "turn_on", "turn_off")
 	return s
-}
-
-// boolean is tcv.boolean for the state.
-func (s *Switch) boolean(res any) any {
-	if res == nil {
-		return nil
-	}
-	if b, ok := res.(bool); ok {
-		return b
-	}
-	if v, err := schema.Boolean(res); err == nil {
-		return v
-	}
-	s.logResultError("state", res, "expected one of "+strings.Join(append(append([]string{}, resultOn...), resultOff...), ", "))
-	return nil
 }
 
 // TurnOn implements entity.TurnOner.

@@ -552,6 +552,228 @@ template:
         ],
         "steps": [],
     },
+    {
+        "name": "light templates",
+        "yaml": """
+template:
+  - light:
+      - name: Lamp
+        state: "{{ is_state('input_boolean.b', 'on') }}"
+        level: "{{ states('sensor.src') | int * 10 }}"
+        temperature: "{{ states('sensor.c') | int * 10 }}"
+        turn_on: []
+        turn_off: []
+        set_level: []
+        set_temperature: []
+      - name: Hue
+        state: "{{ true }}"
+        hs: "{{ states('input_text.t') }}"
+        turn_on: []
+        turn_off: []
+        set_hs: []
+      - name: Rgb
+        state: "{{ 'on' }}"
+        rgb: "{{ [255, 0, states('sensor.src') | int] }}"
+        rgbw: "{{ (1, 2, 3, 4) }}"
+        turn_on: []
+        turn_off: []
+        set_rgb: []
+        set_rgbw: []
+      - name: Xy
+        state: "{{ states('input_text.t') }}"
+        xy: "{{ (0.3, 0.4) }}"
+        supports_transition: "{{ is_state('input_boolean.b', 'on') }}"
+        turn_on: []
+        turn_off: []
+        set_xy: []
+      - name: Fx
+        state: "{{ true }}"
+        effect_list: "{{ ['rainbow', 'blink'] }}"
+        effect: "{{ states('input_text.t') }}"
+        turn_on: []
+        turn_off: []
+        set_effect: []
+      - name: No effects
+        state: "{{ true }}"
+        effect_list: "{{ [] }}"
+        effect: "{{ 'x' }}"
+        turn_on: []
+        turn_off: []
+        set_effect: []
+      - name: Mireds
+        state: "{{ true }}"
+        min_mireds: "{{ 200 }}"
+        max_mireds: "{{ states('sensor.c') | int * 20 }}"
+        temperature: "{{ 300 }}"
+        turn_on: []
+        turn_off: []
+        set_temperature: []
+""",
+        "steps": [
+            {"set": ["input_boolean.b", "on"]},
+            {"set": ["sensor.c", "100"]},
+            {"set": ["sensor.src", "30"]},
+            {"set": ["input_text.t", "[400, 10]"]},
+            {"set": ["input_text.t", "(200.5, 30.5)"]},
+            {"set": ["input_text.t", "blink"]},
+            {"set": ["input_text.t", "maybe"]},
+            {"set": ["sensor.src", "12.7"]},
+            {"set": ["sensor.c", "20"]},
+        ],
+    },
+    {
+        "name": "light optimistic",
+        "yaml": """
+template:
+  - light:
+      - name: Opt
+        turn_on: []
+        turn_off: []
+        set_level: []
+        set_temperature: []
+        set_hs: []
+        set_rgb: []
+        set_effect: []
+        effect_list: "{{ ['a', 'b'] }}"
+        supports_transition: "{{ true }}"
+      - name: Plain
+        turn_on: []
+        turn_off: []
+      - name: Dimmer
+        state: "{{ is_state('input_boolean.b', 'on') }}"
+        turn_on: []
+        turn_off: []
+        set_level: []
+""",
+        "steps": [
+            {"call": ["light", "turn_on", {"entity_id": "light.opt", "brightness": 100}]},
+            {"call": ["light", "turn_on", {"entity_id": "light.opt", "hs_color": [30, 60]}]},
+            {"call": ["light", "turn_on", {"entity_id": "light.opt", "color_temp_kelvin": 3000}]},
+            {"call": ["light", "turn_on", {"entity_id": "light.opt", "rgb_color": [1, 2, 3]}]},
+            {"call": ["light", "turn_on", {"entity_id": "light.opt", "effect": "b"}]},
+            {"call": ["light", "turn_on", {"entity_id": "light.opt", "effect": "zzz"}]},
+            {"call": ["light", "turn_off", {"entity_id": "light.opt", "transition": 2}]},
+            {"call": ["light", "toggle", {"entity_id": "light.opt"}]},
+            {"call": ["light", "turn_on", {"entity_id": "light.plain"}]},
+            {"call": ["light", "turn_off", {"entity_id": "light.plain"}]},
+            {"call": ["light", "turn_on", {"entity_id": "light.dimmer", "brightness": 50}]},
+            {"call": ["light", "turn_off", {"entity_id": "light.dimmer"}]},
+        ],
+    },
+    {
+        "name": "light config errors",
+        "yaml": """
+template:
+  - light:
+      - name: No turn on
+        turn_off: []
+  - light:
+      - name: Half effect
+        effect_list: "{{ ['a'] }}"
+        turn_on: []
+        turn_off: []
+  - light:
+      - name: Blocked
+        turn_on: []
+        turn_off: []
+        attributes:
+          brightness: "{{ 1 }}"
+  - light:
+      - name: Fine
+        turn_on: []
+        turn_off: []
+""",
+        "steps": [],
+    },
+    {
+        "name": "light restore",
+        "yaml": """
+template:
+  - light:
+      - name: Opt light
+        turn_on: []
+        turn_off: []
+        set_hs: []
+        set_level: []
+      - name: Bad mode
+        turn_on: []
+        turn_off: []
+      - name: Templated
+        state: "{{ is_state('input_boolean.b', 'on') }}"
+        level: "{{ 10 }}"
+        turn_on: []
+        turn_off: []
+        set_level: []
+""",
+        "restore": [
+            [
+                "light.opt_light",
+                "on",
+                {"friendly_name": "Opt light"},
+                {
+                    "is_on": True,
+                    "brightness": 100,
+                    "color_mode": "hs",
+                    "color_temp_kelvin": None,
+                    "effect_list": None,
+                    "effect": None,
+                    "hs_color": [10.5, 20.5],
+                    "max_color_temp_kelvin": 6535,
+                    "min_color_temp_kelvin": 2000,
+                    "rgb_color": None,
+                    "rgbw_color": None,
+                    "rgbww_color": None,
+                    "supported_color_modes": ["hs"],
+                    "xy_color": None,
+                },
+            ],
+            [
+                "light.bad_mode",
+                "on",
+                {},
+                {
+                    "is_on": True,
+                    "brightness": None,
+                    "color_mode": "nope",
+                    "color_temp_kelvin": None,
+                    "effect_list": None,
+                    "effect": None,
+                    "hs_color": None,
+                    "max_color_temp_kelvin": 6535,
+                    "min_color_temp_kelvin": 2000,
+                    "rgb_color": None,
+                    "rgbw_color": None,
+                    "rgbww_color": None,
+                    "supported_color_modes": None,
+                    "xy_color": None,
+                },
+            ],
+            [
+                "light.templated",
+                "on",
+                {},
+                {
+                    "is_on": True,
+                    "brightness": 200,
+                    "color_mode": "brightness",
+                    "color_temp_kelvin": None,
+                    "effect_list": None,
+                    "effect": None,
+                    "hs_color": None,
+                    "max_color_temp_kelvin": 6535,
+                    "min_color_temp_kelvin": 2000,
+                    "rgb_color": None,
+                    "rgbw_color": None,
+                    "rgbww_color": None,
+                    "supported_color_modes": ["brightness"],
+                    "xy_color": None,
+                },
+            ],
+        ],
+        "steps": [
+            {"call": ["light", "turn_on", {"entity_id": "light.opt_light", "brightness": 20}]},
+        ],
+    },
 ]
 
 

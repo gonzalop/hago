@@ -3,7 +3,9 @@ package templatecomp
 import (
 	"errors"
 	"fmt"
+	"math"
 	"slices"
+	"strings"
 	"sync"
 
 	"github.com/gonzalop/hago/internal/core"
@@ -65,7 +67,8 @@ type common struct {
 	runVars       *scriptVariables
 	assumedState  bool
 	stateOption   string
-	scripts       map[string]bool // see scriptOptions
+	scripts       map[string]bool      // see scriptOptions
+	assumed       map[string]func(any) // _assumed_attributes: option -> setattr
 
 	// Guarded by the attribute lock.
 	available bool
@@ -640,7 +643,20 @@ func uniqueID(conf *pyval.Dict, prefix any) *string {
 
 // number is tcv.number with no bounds, returning a float.
 func (c *common) number(attribute string, res any) any {
-	const msg = "expected a number"
+	return c.numberIn(attribute, res, nil, nil, false)
+}
+
+// numberIn is tcv.number; asInt is return_type int.
+func (c *common) numberIn(attribute string, res any, minimum, maximum *float64, asInt bool) any {
+	msg := "expected a number"
+	switch {
+	case minimum != nil && maximum != nil:
+		msg += fmt.Sprintf(" between %.1f and %.1f", *minimum, *maximum)
+	case minimum != nil:
+		msg += fmt.Sprintf(" greater than or equal to %.1f", *minimum)
+	case maximum != nil:
+		msg += fmt.Sprintf(" less than or equal to %.1f", *maximum)
+	}
 	if res == nil {
 		return nil
 	}
@@ -653,7 +669,60 @@ func (c *common) number(attribute string, res any) any {
 		c.logResultError(attribute, res, msg)
 		return nil
 	}
-	return v
+	f := v.(float64)
+	if asInt {
+		f = math.Trunc(f)
+	}
+	if (minimum != nil && f < *minimum) || (maximum != nil && f > *maximum) {
+		c.logResultError(attribute, res, msg)
+		return nil
+	}
+	if asInt {
+		return int64(f)
+	}
+	return f
+}
+
+// boolean is tcv.boolean.
+func (c *common) boolean(attribute string, res any) any {
+	if res == nil {
+		return nil
+	}
+	if b, ok := res.(bool); ok {
+		return b
+	}
+	if v, err := schema.Boolean(res); err == nil {
+		return v
+	}
+	c.logResultError(attribute, res, "expected one of "+strings.Join(slices.Concat(resultOn, resultOff), ", "))
+	return nil
+}
+
+// resultOn and resultOff are RESULT_ON and RESULT_OFF.
+var resultOn, resultOff = []string{"1", "true", "yes", "on", "enable"}, []string{"0", "false", "no", "off", "disable"}
+
+// addAssumed is add_assumed_attribute without optimistic_option: set
+// receives the optimistic values of option.
+func (c *common) addAssumed(option, action string, set func(any)) {
+	if _, ok := c.conf.GetStr(action); !ok {
+		return
+	}
+	if _, ok := c.conf.GetStr(option); ok {
+		return
+	}
+	if c.assumed == nil {
+		c.assumed = map[string]func(any){}
+	}
+	c.assumed[option] = set
+}
+
+// updateAssumed is update_assumed_attribute; the attribute lock is held.
+func (c *common) updateAssumed(option string, v any) bool {
+	set, ok := c.assumed[option]
+	if ok {
+		set(v)
+	}
+	return ok
 }
 
 // numberV is tcv.number as a template validator.

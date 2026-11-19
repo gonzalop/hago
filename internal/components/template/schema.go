@@ -22,7 +22,7 @@ var Platforms = []string{"alarm_control_panel", "binary_sensor", "button", "clim
 	"water_heater", "weather"}
 
 // supported are the platforms hago implements.
-var supported = map[string]bool{"binary_sensor": true, "button": true, "number": true, "select": true, "sensor": true, "switch": true}
+var supported = map[string]bool{"binary_sensor": true, "button": true, "light": true, "number": true, "select": true, "sensor": true, "switch": true}
 
 // defaultNames is DEFAULT_NAMES.
 var defaultNames = func() map[string]string {
@@ -297,8 +297,18 @@ func newSchemas(env *template.Env) *schemas {
 			f(opt("state"), tpl),
 			f(opt("optimistic"), schema.Boolean),
 		}, common("select", []string{"options"}))...).Validate
+	lightFields := []schema.Field{f(req("turn_off"), anyValue), f(req("turn_on"), anyValue), f(opt("optimistic"), schema.Boolean)}
+	for _, k := range []string{"set_effect", "set_hs", "set_level", "set_rgb", "set_rgbw", "set_rgbww", "set_temperature", "set_xy"} {
+		lightFields = append(lightFields, f(opt(k), anyValue))
+	}
+	for _, k := range []string{"effect_list", "effect", "hs", "level", "max_mireds", "min_mireds", "rgb", "rgbw", "rgbww",
+		"state", "supports_transition", "temperature", "xy"} {
+		lightFields = append(lightFields, f(opt(k), tpl))
+	}
+	lightSchema := schema.All(schema.NewDict(schema.PreventExtra, fields(lightFields, common("light", lightBlocked))...).Validate,
+		inclusiveGroup("effect", "effect", "effect_list", "set_effect"))
 	platform := map[string]schema.Validator{"sensor": sensorSchema, "binary_sensor": binarySchema, "switch": switchSchema,
-		"button": buttonSchema, "number": numberSchema, "select": selectSchema}
+		"button": buttonSchema, "light": lightSchema, "number": numberSchema, "select": selectSchema}
 	sectionFields := []schema.Field{
 		f(opt("actions"), anyValue),
 		f(opt("conditions"), anyValue),
@@ -316,6 +326,28 @@ func newSchemas(env *template.Env) *schemas {
 	}
 	return &schemas{section: schema.All(backwardCompat, schema.NewDict(schema.PreventExtra, sectionFields...).Validate,
 		noTriggerOrActionFor("button"), autoOffHasTrigger, conditionsHaveTrigger, triggerVariablesHaveTrigger)}
+}
+
+// inclusiveGroup is tcv.inclusive_group.
+// shortcut: several missing options are listed sorted; HA uses set order.
+func inclusiveGroup(name, optional string, required ...string) schema.Validator {
+	return func(v any) (any, error) {
+		d := v.(*pyval.Dict)
+		var common, missing []string
+		for _, k := range append([]string{optional}, required...) {
+			if _, ok := d.GetStr(k); ok {
+				common = append(common, k)
+			} else if k != optional {
+				missing = append(missing, k)
+			}
+		}
+		if len(common) == 0 || len(missing) == 0 {
+			return v, nil
+		}
+		slices.Sort(missing)
+		return nil, schema.Errorf(fmt.Sprintf("Some required option(s) are missing from inclusive group '%s', expected missing options: %s.",
+			name, strings.Join(missing, ", ")))
+	}
 }
 
 // validateLastReset is validate_last_reset.

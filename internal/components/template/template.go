@@ -1,12 +1,12 @@
 // Package templatecomp is the template integration
 // (homeassistant/components/template) for YAML: state-based template
-// sensors, binary sensors, switches, buttons, numbers and selects whose
+// sensors, binary sensors, switches, buttons, lights, numbers and selects whose
 // state and attributes are templates re-rendered when the entities they
 // read change.
 //
 // shortcut: no trigger-based sections, blueprints, actions or
 // conditions (they need the automation engine, stage 5); no platforms
-// beyond sensor, binary_sensor, switch, button, number and select; no config entries (helpers,
+// beyond sensor, binary_sensor, switch, button, light, number and select; no config entries (helpers,
 // stage 4) or previews; invalid sections
 // are logged without the persistent "Invalid config" notification.
 package templatecomp
@@ -20,6 +20,7 @@ import (
 	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/components/binarysensor"
 	"github.com/gonzalop/hago/internal/components/button"
+	"github.com/gonzalop/hago/internal/components/light"
 	"github.com/gonzalop/hago/internal/components/number"
 	selectcomp "github.com/gonzalop/hago/internal/components/select"
 	"github.com/gonzalop/hago/internal/components/sensor"
@@ -39,6 +40,7 @@ const Domain = "template"
 var componentSetup = map[string]func(*entity.Manager) *entity.Component{
 	binarysensor.Domain: binarysensor.Setup,
 	button.Domain:       button.Setup,
+	light.Domain:        light.Setup,
 	number.Domain:       number.Setup,
 	selectcomp.Domain:   selectcomp.Setup,
 	sensor.Domain:       sensor.Setup,
@@ -243,6 +245,8 @@ func (t *Integration) processConfig(ctx context.Context, sections []*pyval.Dict)
 					ents = append(ents, newSwitch(t.env, h, conf, uid))
 				case button.Domain:
 					ents = append(ents, newButton(t.env, h, conf, uid))
+				case light.Domain:
+					ents = append(ents, newLight(t.env, h, conf, uid))
 				case number.Domain:
 					ents = append(ents, newNumber(t.env, h, conf, uid))
 				case selectcomp.Domain:

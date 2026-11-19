@@ -2855,5 +2855,2807 @@
     }
    }
   }
+ },
+ {
+  "name": "light templates",
+  "yaml": "template:\n  - light:\n      - name: Lamp\n        state: \"{{ is_state('input_boolean.b', 'on') }}\"\n        level: \"{{ states('sensor.src') | int * 10 }}\"\n        temperature: \"{{ states('sensor.c') | int * 10 }}\"\n        turn_on: []\n        turn_off: []\n        set_level: []\n        set_temperature: []\n      - name: Hue\n        state: \"{{ true }}\"\n        hs: \"{{ states('input_text.t') }}\"\n        turn_on: []\n        turn_off: []\n        set_hs: []\n      - name: Rgb\n        state: \"{{ 'on' }}\"\n        rgb: \"{{ [255, 0, states('sensor.src') | int] }}\"\n        rgbw: \"{{ (1, 2, 3, 4) }}\"\n        turn_on: []\n        turn_off: []\n        set_rgb: []\n        set_rgbw: []\n      - name: Xy\n        state: \"{{ states('input_text.t') }}\"\n        xy: \"{{ (0.3, 0.4) }}\"\n        supports_transition: \"{{ is_state('input_boolean.b', 'on') }}\"\n        turn_on: []\n        turn_off: []\n        set_xy: []\n      - name: Fx\n        state: \"{{ true }}\"\n        effect_list: \"{{ ['rainbow', 'blink'] }}\"\n        effect: \"{{ states('input_text.t') }}\"\n        turn_on: []\n        turn_off: []\n        set_effect: []\n      - name: No effects\n        state: \"{{ true }}\"\n        effect_list: \"{{ [] }}\"\n        effect: \"{{ 'x' }}\"\n        turn_on: []\n        turn_off: []\n        set_effect: []\n      - name: Mireds\n        state: \"{{ true }}\"\n        min_mireds: \"{{ 200 }}\"\n        max_mireds: \"{{ states('sensor.c') | int * 20 }}\"\n        temperature: \"{{ 300 }}\"\n        turn_on: []\n        turn_off: []\n        set_temperature: []\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [
+     "Received invalid light hs: hello for entity light.hue, expected a list of numbers: (0-360, 0-100)",
+     "Received invalid light state: hello for entity light.xy, expected one of 1, true, yes, on, enable, 0, false, no, off, disable",
+     "Received invalid light _attr_effect: hello for entity light.fx, expected one of rainbow, blink",
+     "Received invalid light _attr_effect: x for entity light.no_effects, effect_list is empty"
+    ],
+    "states": {
+     "light.fx": {
+      "state": "on",
+      "attributes": {
+       "effect_list": [
+        "rainbow",
+        "blink"
+       ],
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "effect": null,
+       "color_mode": "onoff",
+       "friendly_name": "Fx",
+       "supported_features": 4
+      }
+     },
+     "light.hue": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": "hs",
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Hue",
+       "supported_features": 0
+      }
+     },
+     "light.lamp": {
+      "state": "off",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "supported_color_modes": [
+        "color_temp"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "color_temp_kelvin": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Lamp",
+       "supported_features": 0
+      }
+     },
+     "light.mireds": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2500,
+       "max_color_temp_kelvin": 5000,
+       "supported_color_modes": [
+        "color_temp"
+       ],
+       "color_mode": "color_temp",
+       "brightness": null,
+       "color_temp_kelvin": 3333,
+       "hs_color": [
+        27.355,
+        48.529
+       ],
+       "rgb_color": [
+        255,
+        188,
+        131
+       ],
+       "xy_color": [
+        0.466,
+        0.378
+       ],
+       "friendly_name": "Mireds",
+       "supported_features": 0
+      }
+     },
+     "light.no_effects": {
+      "state": "on",
+      "attributes": {
+       "effect_list": null,
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "effect": null,
+       "color_mode": "onoff",
+       "friendly_name": "No effects",
+       "supported_features": 4
+      }
+     },
+     "light.rgb": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "rgb",
+        "rgbw"
+       ],
+       "color_mode": "rgbw",
+       "brightness": null,
+       "hs_color": [
+        240.0,
+        25.0
+       ],
+       "rgb_color": [
+        3,
+        3,
+        4
+       ],
+       "xy_color": [
+        0.301,
+        0.295
+       ],
+       "rgbw_color": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "friendly_name": "Rgb",
+       "supported_features": 0
+      }
+     },
+     "light.xy": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "xy"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Xy",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_boolean.b",
+      "on"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "light.fx": {
+      "state": "on",
+      "attributes": {
+       "effect_list": [
+        "rainbow",
+        "blink"
+       ],
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "effect": null,
+       "color_mode": "onoff",
+       "friendly_name": "Fx",
+       "supported_features": 4
+      }
+     },
+     "light.hue": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": "hs",
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Hue",
+       "supported_features": 0
+      }
+     },
+     "light.lamp": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "supported_color_modes": [
+        "color_temp"
+       ],
+       "color_mode": "color_temp",
+       "brightness": 70,
+       "color_temp_kelvin": 5000,
+       "hs_color": [
+        27.001,
+        19.243
+       ],
+       "rgb_color": [
+        255,
+        228,
+        206
+       ],
+       "xy_color": [
+        0.371,
+        0.349
+       ],
+       "friendly_name": "Lamp",
+       "supported_features": 0
+      }
+     },
+     "light.mireds": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2500,
+       "max_color_temp_kelvin": 5000,
+       "supported_color_modes": [
+        "color_temp"
+       ],
+       "color_mode": "color_temp",
+       "brightness": null,
+       "color_temp_kelvin": 3333,
+       "hs_color": [
+        27.355,
+        48.529
+       ],
+       "rgb_color": [
+        255,
+        188,
+        131
+       ],
+       "xy_color": [
+        0.466,
+        0.378
+       ],
+       "friendly_name": "Mireds",
+       "supported_features": 0
+      }
+     },
+     "light.no_effects": {
+      "state": "on",
+      "attributes": {
+       "effect_list": null,
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "effect": null,
+       "color_mode": "onoff",
+       "friendly_name": "No effects",
+       "supported_features": 4
+      }
+     },
+     "light.rgb": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "rgb",
+        "rgbw"
+       ],
+       "color_mode": "rgbw",
+       "brightness": null,
+       "hs_color": [
+        240.0,
+        25.0
+       ],
+       "rgb_color": [
+        3,
+        3,
+        4
+       ],
+       "xy_color": [
+        0.301,
+        0.295
+       ],
+       "rgbw_color": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "friendly_name": "Rgb",
+       "supported_features": 0
+      }
+     },
+     "light.xy": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "xy"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Xy",
+       "supported_features": 32
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.c",
+      "100"
+     ]
+    },
+    "logs": [
+     "Received invalid light temperature: 1000 for entity light.lamp, expected a number between 153 and 500"
+    ],
+    "states": {
+     "light.fx": {
+      "state": "on",
+      "attributes": {
+       "effect_list": [
+        "rainbow",
+        "blink"
+       ],
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "effect": null,
+       "color_mode": "onoff",
+       "friendly_name": "Fx",
+       "supported_features": 4
+      }
+     },
+     "light.hue": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": "hs",
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Hue",
+       "supported_features": 0
+      }
+     },
+     "light.lamp": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "supported_color_modes": [
+        "color_temp"
+       ],
+       "color_mode": "color_temp",
+       "brightness": 70,
+       "color_temp_kelvin": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Lamp",
+       "supported_features": 0
+      }
+     },
+     "light.mireds": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 500,
+       "max_color_temp_kelvin": 5000,
+       "supported_color_modes": [
+        "color_temp"
+       ],
+       "color_mode": "color_temp",
+       "brightness": null,
+       "color_temp_kelvin": 3333,
+       "hs_color": [
+        27.355,
+        48.529
+       ],
+       "rgb_color": [
+        255,
+        188,
+        131
+       ],
+       "xy_color": [
+        0.466,
+        0.378
+       ],
+       "friendly_name": "Mireds",
+       "supported_features": 0
+      }
+     },
+     "light.no_effects": {
+      "state": "on",
+      "attributes": {
+       "effect_list": null,
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "effect": null,
+       "color_mode": "onoff",
+       "friendly_name": "No effects",
+       "supported_features": 4
+      }
+     },
+     "light.rgb": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "rgb",
+        "rgbw"
+       ],
+       "color_mode": "rgbw",
+       "brightness": null,
+       "hs_color": [
+        240.0,
+        25.0
+       ],
+       "rgb_color": [
+        3,
+        3,
+        4
+       ],
+       "xy_color": [
+        0.301,
+        0.295
+       ],
+       "rgbw_color": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "friendly_name": "Rgb",
+       "supported_features": 0
+      }
+     },
+     "light.xy": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "xy"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Xy",
+       "supported_features": 32
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.src",
+      "30"
+     ]
+    },
+    "logs": [
+     "Received invalid light level: 300 for entity light.lamp, expected a number between 0.0 and 255.0"
+    ],
+    "states": {
+     "light.fx": {
+      "state": "on",
+      "attributes": {
+       "effect_list": [
+        "rainbow",
+        "blink"
+       ],
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "effect": null,
+       "color_mode": "onoff",
+       "friendly_name": "Fx",
+       "supported_features": 4
+      }
+     },
+     "light.hue": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": "hs",
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Hue",
+       "supported_features": 0
+      }
+     },
+     "light.lamp": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "supported_color_modes": [
+        "color_temp"
+       ],
+       "color_mode": "color_temp",
+       "brightness": null,
+       "color_temp_kelvin": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Lamp",
+       "supported_features": 0
+      }
+     },
+     "light.mireds": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 500,
+       "max_color_temp_kelvin": 5000,
+       "supported_color_modes": [
+        "color_temp"
+       ],
+       "color_mode": "color_temp",
+       "brightness": null,
+       "color_temp_kelvin": 3333,
+       "hs_color": [
+        27.355,
+        48.529
+       ],
+       "rgb_color": [
+        255,
+        188,
+        131
+       ],
+       "xy_color": [
+        0.466,
+        0.378
+       ],
+       "friendly_name": "Mireds",
+       "supported_features": 0
+      }
+     },
+     "light.no_effects": {
+      "state": "on",
+      "attributes": {
+       "effect_list": null,
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "effect": null,
+       "color_mode": "onoff",
+       "friendly_name": "No effects",
+       "supported_features": 4
+      }
+     },
+     "light.rgb": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "rgb",
+        "rgbw"
+       ],
+       "color_mode": "rgb",
+       "brightness": null,
+       "hs_color": [
+        352.941,
+        100.0
+       ],
+       "rgb_color": [
+        255,
+        0,
+        30
+       ],
+       "xy_color": [
+        0.692,
+        0.295
+       ],
+       "rgbw_color": null,
+       "friendly_name": "Rgb",
+       "supported_features": 0
+      }
+     },
+     "light.xy": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "xy"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Xy",
+       "supported_features": 32
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_text.t",
+      "[400, 10]"
+     ]
+    },
+    "logs": [
+     "Received invalid light hs: [400, 10] for entity light.hue, expected a hue value between 0 and 360 and a saturation value between 0 and 100: (0-360, 0-100)",
+     "Received invalid light state: [400, 10] for entity light.xy, expected one of 1, true, yes, on, enable, 0, false, no, off, disable",
+     "Received invalid light _attr_effect: [400, 10] for entity light.fx, expected one of rainbow, blink"
+    ],
+    "states": {
+     "light.fx": {
+      "state": "on",
+      "attributes": {
+       "effect_list": [
+        "rainbow",
+        "blink"
+       ],
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "effect": null,
+       "color_mode": "onoff",
+       "friendly_name": "Fx",
+       "supported_features": 4
+      }
+     },
+     "light.hue": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": "hs",
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Hue",
+       "supported_features": 0
+      }
+     },
+     "light.lamp": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "supported_color_modes": [
+        "color_temp"
+       ],
+       "color_mode": "color_temp",
+       "brightness": null,
+       "color_temp_kelvin": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Lamp",
+       "supported_features": 0
+      }
+     },
+     "light.mireds": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 500,
+       "max_color_temp_kelvin": 5000,
+       "supported_color_modes": [
+        "color_temp"
+       ],
+       "color_mode": "color_temp",
+       "brightness": null,
+       "color_temp_kelvin": 3333,
+       "hs_color": [
+        27.355,
+        48.529
+       ],
+       "rgb_color": [
+        255,
+        188,
+        131
+       ],
+       "xy_color": [
+        0.466,
+        0.378
+       ],
+       "friendly_name": "Mireds",
+       "supported_features": 0
+      }
+     },
+     "light.no_effects": {
+      "state": "on",
+      "attributes": {
+       "effect_list": null,
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "effect": null,
+       "color_mode": "onoff",
+       "friendly_name": "No effects",
+       "supported_features": 4
+      }
+     },
+     "light.rgb": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "rgb",
+        "rgbw"
+       ],
+       "color_mode": "rgb",
+       "brightness": null,
+       "hs_color": [
+        352.941,
+        100.0
+       ],
+       "rgb_color": [
+        255,
+        0,
+        30
+       ],
+       "xy_color": [
+        0.692,
+        0.295
+       ],
+       "rgbw_color": null,
+       "friendly_name": "Rgb",
+       "supported_features": 0
+      }
+     },
+     "light.xy": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "xy"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Xy",
+       "supported_features": 32
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_text.t",
+      "(200.5, 30.5)"
+     ]
+    },
+    "logs": [
+     "Received invalid light state: (200.5, 30.5) for entity light.xy, expected one of 1, true, yes, on, enable, 0, false, no, off, disable",
+     "Received invalid light _attr_effect: (200.5, 30.5) for entity light.fx, expected one of rainbow, blink"
+    ],
+    "states": {
+     "light.fx": {
+      "state": "on",
+      "attributes": {
+       "effect_list": [
+        "rainbow",
+        "blink"
+       ],
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "effect": null,
+       "color_mode": "onoff",
+       "friendly_name": "Fx",
+       "supported_features": 4
+      }
+     },
+     "light.hue": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": "hs",
+       "brightness": null,
+       "hs_color": [
+        200.5,
+        30.5
+       ],
+       "rgb_color": [
+        177,
+        228,
+        255
+       ],
+       "xy_color": [
+        0.249,
+        0.3
+       ],
+       "friendly_name": "Hue",
+       "supported_features": 0
+      }
+     },
+     "light.lamp": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "supported_color_modes": [
+        "color_temp"
+       ],
+       "color_mode": "color_temp",
+       "brightness": null,
+       "color_temp_kelvin": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Lamp",
+       "supported_features": 0
+      }
+     },
+     "light.mireds": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 500,
+       "max_color_temp_kelvin": 5000,
+       "supported_color_modes": [
+        "color_temp"
+       ],
+       "color_mode": "color_temp",
+       "brightness": null,
+       "color_temp_kelvin": 3333,
+       "hs_color": [
+        27.355,
+        48.529
+       ],
+       "rgb_color": [
+        255,
+        188,
+        131
+       ],
+       "xy_color": [
+        0.466,
+        0.378
+       ],
+       "friendly_name": "Mireds",
+       "supported_features": 0
+      }
+     },
+     "light.no_effects": {
+      "state": "on",
+      "attributes": {
+       "effect_list": null,
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "effect": null,
+       "color_mode": "onoff",
+       "friendly_name": "No effects",
+       "supported_features": 4
+      }
+     },
+     "light.rgb": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "rgb",
+        "rgbw"
+       ],
+       "color_mode": "rgb",
+       "brightness": null,
+       "hs_color": [
+        352.941,
+        100.0
+       ],
+       "rgb_color": [
+        255,
+        0,
+        30
+       ],
+       "xy_color": [
+        0.692,
+        0.295
+       ],
+       "rgbw_color": null,
+       "friendly_name": "Rgb",
+       "supported_features": 0
+      }
+     },
+     "light.xy": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "xy"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Xy",
+       "supported_features": 32
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_text.t",
+      "blink"
+     ]
+    },
+    "logs": [
+     "Received invalid light hs: blink for entity light.hue, expected a list of numbers: (0-360, 0-100)",
+     "Received invalid light state: blink for entity light.xy, expected one of 1, true, yes, on, enable, 0, false, no, off, disable"
+    ],
+    "states": {
+     "light.fx": {
+      "state": "on",
+      "attributes": {
+       "effect_list": [
+        "rainbow",
+        "blink"
+       ],
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "effect": "blink",
+       "color_mode": "onoff",
+       "friendly_name": "Fx",
+       "supported_features": 4
+      }
+     },
+     "light.hue": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": "hs",
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Hue",
+       "supported_features": 0
+      }
+     },
+     "light.lamp": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "supported_color_modes": [
+        "color_temp"
+       ],
+       "color_mode": "color_temp",
+       "brightness": null,
+       "color_temp_kelvin": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Lamp",
+       "supported_features": 0
+      }
+     },
+     "light.mireds": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 500,
+       "max_color_temp_kelvin": 5000,
+       "supported_color_modes": [
+        "color_temp"
+       ],
+       "color_mode": "color_temp",
+       "brightness": null,
+       "color_temp_kelvin": 3333,
+       "hs_color": [
+        27.355,
+        48.529
+       ],
+       "rgb_color": [
+        255,
+        188,
+        131
+       ],
+       "xy_color": [
+        0.466,
+        0.378
+       ],
+       "friendly_name": "Mireds",
+       "supported_features": 0
+      }
+     },
+     "light.no_effects": {
+      "state": "on",
+      "attributes": {
+       "effect_list": null,
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "effect": null,
+       "color_mode": "onoff",
+       "friendly_name": "No effects",
+       "supported_features": 4
+      }
+     },
+     "light.rgb": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "rgb",
+        "rgbw"
+       ],
+       "color_mode": "rgb",
+       "brightness": null,
+       "hs_color": [
+        352.941,
+        100.0
+       ],
+       "rgb_color": [
+        255,
+        0,
+        30
+       ],
+       "xy_color": [
+        0.692,
+        0.295
+       ],
+       "rgbw_color": null,
+       "friendly_name": "Rgb",
+       "supported_features": 0
+      }
+     },
+     "light.xy": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "xy"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Xy",
+       "supported_features": 32
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_text.t",
+      "maybe"
+     ]
+    },
+    "logs": [
+     "Received invalid light hs: maybe for entity light.hue, expected a list of numbers: (0-360, 0-100)",
+     "Received invalid light state: maybe for entity light.xy, expected one of 1, true, yes, on, enable, 0, false, no, off, disable",
+     "Received invalid light _attr_effect: maybe for entity light.fx, expected one of rainbow, blink"
+    ],
+    "states": {
+     "light.fx": {
+      "state": "on",
+      "attributes": {
+       "effect_list": [
+        "rainbow",
+        "blink"
+       ],
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "effect": null,
+       "color_mode": "onoff",
+       "friendly_name": "Fx",
+       "supported_features": 4
+      }
+     },
+     "light.hue": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": "hs",
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Hue",
+       "supported_features": 0
+      }
+     },
+     "light.lamp": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "supported_color_modes": [
+        "color_temp"
+       ],
+       "color_mode": "color_temp",
+       "brightness": null,
+       "color_temp_kelvin": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Lamp",
+       "supported_features": 0
+      }
+     },
+     "light.mireds": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 500,
+       "max_color_temp_kelvin": 5000,
+       "supported_color_modes": [
+        "color_temp"
+       ],
+       "color_mode": "color_temp",
+       "brightness": null,
+       "color_temp_kelvin": 3333,
+       "hs_color": [
+        27.355,
+        48.529
+       ],
+       "rgb_color": [
+        255,
+        188,
+        131
+       ],
+       "xy_color": [
+        0.466,
+        0.378
+       ],
+       "friendly_name": "Mireds",
+       "supported_features": 0
+      }
+     },
+     "light.no_effects": {
+      "state": "on",
+      "attributes": {
+       "effect_list": null,
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "effect": null,
+       "color_mode": "onoff",
+       "friendly_name": "No effects",
+       "supported_features": 4
+      }
+     },
+     "light.rgb": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "rgb",
+        "rgbw"
+       ],
+       "color_mode": "rgb",
+       "brightness": null,
+       "hs_color": [
+        352.941,
+        100.0
+       ],
+       "rgb_color": [
+        255,
+        0,
+        30
+       ],
+       "xy_color": [
+        0.692,
+        0.295
+       ],
+       "rgbw_color": null,
+       "friendly_name": "Rgb",
+       "supported_features": 0
+      }
+     },
+     "light.xy": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "xy"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Xy",
+       "supported_features": 32
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.src",
+      "12.7"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "light.fx": {
+      "state": "on",
+      "attributes": {
+       "effect_list": [
+        "rainbow",
+        "blink"
+       ],
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "effect": null,
+       "color_mode": "onoff",
+       "friendly_name": "Fx",
+       "supported_features": 4
+      }
+     },
+     "light.hue": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": "hs",
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Hue",
+       "supported_features": 0
+      }
+     },
+     "light.lamp": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "supported_color_modes": [
+        "color_temp"
+       ],
+       "color_mode": "color_temp",
+       "brightness": 120,
+       "color_temp_kelvin": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Lamp",
+       "supported_features": 0
+      }
+     },
+     "light.mireds": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 500,
+       "max_color_temp_kelvin": 5000,
+       "supported_color_modes": [
+        "color_temp"
+       ],
+       "color_mode": "color_temp",
+       "brightness": null,
+       "color_temp_kelvin": 3333,
+       "hs_color": [
+        27.355,
+        48.529
+       ],
+       "rgb_color": [
+        255,
+        188,
+        131
+       ],
+       "xy_color": [
+        0.466,
+        0.378
+       ],
+       "friendly_name": "Mireds",
+       "supported_features": 0
+      }
+     },
+     "light.no_effects": {
+      "state": "on",
+      "attributes": {
+       "effect_list": null,
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "effect": null,
+       "color_mode": "onoff",
+       "friendly_name": "No effects",
+       "supported_features": 4
+      }
+     },
+     "light.rgb": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "rgb",
+        "rgbw"
+       ],
+       "color_mode": "rgb",
+       "brightness": null,
+       "hs_color": [
+        357.176,
+        100.0
+       ],
+       "rgb_color": [
+        255,
+        0,
+        12
+       ],
+       "xy_color": [
+        0.698,
+        0.298
+       ],
+       "rgbw_color": null,
+       "friendly_name": "Rgb",
+       "supported_features": 0
+      }
+     },
+     "light.xy": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "xy"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Xy",
+       "supported_features": 32
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.c",
+      "20"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "light.fx": {
+      "state": "on",
+      "attributes": {
+       "effect_list": [
+        "rainbow",
+        "blink"
+       ],
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "effect": null,
+       "color_mode": "onoff",
+       "friendly_name": "Fx",
+       "supported_features": 4
+      }
+     },
+     "light.hue": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": "hs",
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Hue",
+       "supported_features": 0
+      }
+     },
+     "light.lamp": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "supported_color_modes": [
+        "color_temp"
+       ],
+       "color_mode": "color_temp",
+       "brightness": 120,
+       "color_temp_kelvin": 5000,
+       "hs_color": [
+        27.001,
+        19.243
+       ],
+       "rgb_color": [
+        255,
+        228,
+        206
+       ],
+       "xy_color": [
+        0.371,
+        0.349
+       ],
+       "friendly_name": "Lamp",
+       "supported_features": 0
+      }
+     },
+     "light.mireds": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2500,
+       "max_color_temp_kelvin": 5000,
+       "supported_color_modes": [
+        "color_temp"
+       ],
+       "color_mode": "color_temp",
+       "brightness": null,
+       "color_temp_kelvin": 3333,
+       "hs_color": [
+        27.355,
+        48.529
+       ],
+       "rgb_color": [
+        255,
+        188,
+        131
+       ],
+       "xy_color": [
+        0.466,
+        0.378
+       ],
+       "friendly_name": "Mireds",
+       "supported_features": 0
+      }
+     },
+     "light.no_effects": {
+      "state": "on",
+      "attributes": {
+       "effect_list": null,
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "effect": null,
+       "color_mode": "onoff",
+       "friendly_name": "No effects",
+       "supported_features": 4
+      }
+     },
+     "light.rgb": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "rgb",
+        "rgbw"
+       ],
+       "color_mode": "rgb",
+       "brightness": null,
+       "hs_color": [
+        357.176,
+        100.0
+       ],
+       "rgb_color": [
+        255,
+        0,
+        12
+       ],
+       "xy_color": [
+        0.698,
+        0.298
+       ],
+       "rgbw_color": null,
+       "friendly_name": "Rgb",
+       "supported_features": 0
+      }
+     },
+     "light.xy": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "xy"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "friendly_name": "Xy",
+       "supported_features": 32
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "light optimistic",
+  "yaml": "template:\n  - light:\n      - name: Opt\n        turn_on: []\n        turn_off: []\n        set_level: []\n        set_temperature: []\n        set_hs: []\n        set_rgb: []\n        set_effect: []\n        effect_list: \"{{ ['a', 'b'] }}\"\n        supports_transition: \"{{ true }}\"\n      - name: Plain\n        turn_on: []\n        turn_off: []\n      - name: Dimmer\n        state: \"{{ is_state('input_boolean.b', 'on') }}\"\n        turn_on: []\n        turn_off: []\n        set_level: []\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "states": {
+     "light.dimmer": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "friendly_name": "Dimmer",
+       "supported_features": 0
+      }
+     },
+     "light.opt": {
+      "state": "unknown",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "effect_list": [
+        "a",
+        "b"
+       ],
+       "supported_color_modes": [
+        "color_temp",
+        "hs",
+        "rgb"
+       ],
+       "effect": null,
+       "color_mode": null,
+       "brightness": null,
+       "color_temp_kelvin": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 36
+      }
+     },
+     "light.plain": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "color_mode": null,
+       "assumed_state": true,
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "light",
+      "turn_on",
+      {
+       "entity_id": "light.opt",
+       "brightness": 100
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "light.dimmer": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "friendly_name": "Dimmer",
+       "supported_features": 0
+      }
+     },
+     "light.opt": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "effect_list": [
+        "a",
+        "b"
+       ],
+       "supported_color_modes": [
+        "color_temp",
+        "hs",
+        "rgb"
+       ],
+       "effect": null,
+       "color_mode": "unknown",
+       "brightness": null,
+       "color_temp_kelvin": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 36
+      }
+     },
+     "light.plain": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "color_mode": null,
+       "assumed_state": true,
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "light",
+      "turn_on",
+      {
+       "entity_id": "light.opt",
+       "hs_color": [
+        30,
+        60
+       ]
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "light.dimmer": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "friendly_name": "Dimmer",
+       "supported_features": 0
+      }
+     },
+     "light.opt": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "effect_list": [
+        "a",
+        "b"
+       ],
+       "supported_color_modes": [
+        "color_temp",
+        "hs",
+        "rgb"
+       ],
+       "effect": null,
+       "color_mode": "hs",
+       "brightness": 100,
+       "color_temp_kelvin": null,
+       "hs_color": [
+        30.0,
+        60.0
+       ],
+       "rgb_color": [
+        255,
+        178,
+        102
+       ],
+       "xy_color": [
+        0.501,
+        0.39
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 36
+      }
+     },
+     "light.plain": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "color_mode": null,
+       "assumed_state": true,
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "light",
+      "turn_on",
+      {
+       "entity_id": "light.opt",
+       "color_temp_kelvin": 3000
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "light.dimmer": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "friendly_name": "Dimmer",
+       "supported_features": 0
+      }
+     },
+     "light.opt": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "effect_list": [
+        "a",
+        "b"
+       ],
+       "supported_color_modes": [
+        "color_temp",
+        "hs",
+        "rgb"
+       ],
+       "effect": null,
+       "color_mode": "color_temp",
+       "brightness": 100,
+       "color_temp_kelvin": 3000,
+       "hs_color": [
+        27.825,
+        56.895
+       ],
+       "rgb_color": [
+        255,
+        177,
+        110
+       ],
+       "xy_color": [
+        0.496,
+        0.383
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 36
+      }
+     },
+     "light.plain": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "color_mode": null,
+       "assumed_state": true,
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "light",
+      "turn_on",
+      {
+       "entity_id": "light.opt",
+       "rgb_color": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "light.dimmer": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "friendly_name": "Dimmer",
+       "supported_features": 0
+      }
+     },
+     "light.opt": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "effect_list": [
+        "a",
+        "b"
+       ],
+       "supported_color_modes": [
+        "color_temp",
+        "hs",
+        "rgb"
+       ],
+       "effect": null,
+       "color_mode": "rgb",
+       "brightness": 100,
+       "color_temp_kelvin": null,
+       "hs_color": [
+        210.0,
+        66.667
+       ],
+       "rgb_color": [
+        1,
+        2,
+        3
+       ],
+       "xy_color": [
+        0.231,
+        0.279
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 36
+      }
+     },
+     "light.plain": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "color_mode": null,
+       "assumed_state": true,
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "light",
+      "turn_on",
+      {
+       "entity_id": "light.opt",
+       "effect": "b"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "light.dimmer": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "friendly_name": "Dimmer",
+       "supported_features": 0
+      }
+     },
+     "light.opt": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "effect_list": [
+        "a",
+        "b"
+       ],
+       "supported_color_modes": [
+        "color_temp",
+        "hs",
+        "rgb"
+       ],
+       "effect": "b",
+       "color_mode": "rgb",
+       "brightness": 100,
+       "color_temp_kelvin": null,
+       "hs_color": [
+        210.0,
+        66.667
+       ],
+       "rgb_color": [
+        1,
+        2,
+        3
+       ],
+       "xy_color": [
+        0.231,
+        0.279
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 36
+      }
+     },
+     "light.plain": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "color_mode": null,
+       "assumed_state": true,
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "light",
+      "turn_on",
+      {
+       "entity_id": "light.opt",
+       "effect": "zzz"
+      }
+     ]
+    },
+    "logs": [
+     "Received invalid effect: zzz for entity light.opt. Expected one of: ['a', 'b']"
+    ],
+    "states": {
+     "light.dimmer": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "friendly_name": "Dimmer",
+       "supported_features": 0
+      }
+     },
+     "light.opt": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "effect_list": [
+        "a",
+        "b"
+       ],
+       "supported_color_modes": [
+        "color_temp",
+        "hs",
+        "rgb"
+       ],
+       "effect": "b",
+       "color_mode": "rgb",
+       "brightness": 100,
+       "color_temp_kelvin": null,
+       "hs_color": [
+        210.0,
+        66.667
+       ],
+       "rgb_color": [
+        1,
+        2,
+        3
+       ],
+       "xy_color": [
+        0.231,
+        0.279
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 36
+      }
+     },
+     "light.plain": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "color_mode": null,
+       "assumed_state": true,
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "light",
+      "turn_off",
+      {
+       "entity_id": "light.opt",
+       "transition": 2
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "light.dimmer": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "friendly_name": "Dimmer",
+       "supported_features": 0
+      }
+     },
+     "light.opt": {
+      "state": "off",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "effect_list": [
+        "a",
+        "b"
+       ],
+       "supported_color_modes": [
+        "color_temp",
+        "hs",
+        "rgb"
+       ],
+       "effect": null,
+       "color_mode": null,
+       "brightness": null,
+       "color_temp_kelvin": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 36
+      }
+     },
+     "light.plain": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "color_mode": null,
+       "assumed_state": true,
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "light",
+      "toggle",
+      {
+       "entity_id": "light.opt"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "light.dimmer": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "friendly_name": "Dimmer",
+       "supported_features": 0
+      }
+     },
+     "light.opt": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "effect_list": [
+        "a",
+        "b"
+       ],
+       "supported_color_modes": [
+        "color_temp",
+        "hs",
+        "rgb"
+       ],
+       "effect": "b",
+       "color_mode": "rgb",
+       "brightness": 100,
+       "color_temp_kelvin": null,
+       "hs_color": [
+        210.0,
+        66.667
+       ],
+       "rgb_color": [
+        1,
+        2,
+        3
+       ],
+       "xy_color": [
+        0.231,
+        0.279
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 36
+      }
+     },
+     "light.plain": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "color_mode": null,
+       "assumed_state": true,
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "light",
+      "turn_on",
+      {
+       "entity_id": "light.plain"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "light.dimmer": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "friendly_name": "Dimmer",
+       "supported_features": 0
+      }
+     },
+     "light.opt": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "effect_list": [
+        "a",
+        "b"
+       ],
+       "supported_color_modes": [
+        "color_temp",
+        "hs",
+        "rgb"
+       ],
+       "effect": "b",
+       "color_mode": "rgb",
+       "brightness": 100,
+       "color_temp_kelvin": null,
+       "hs_color": [
+        210.0,
+        66.667
+       ],
+       "rgb_color": [
+        1,
+        2,
+        3
+       ],
+       "xy_color": [
+        0.231,
+        0.279
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 36
+      }
+     },
+     "light.plain": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "color_mode": "onoff",
+       "assumed_state": true,
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "light",
+      "turn_off",
+      {
+       "entity_id": "light.plain"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "light.dimmer": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "friendly_name": "Dimmer",
+       "supported_features": 0
+      }
+     },
+     "light.opt": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "effect_list": [
+        "a",
+        "b"
+       ],
+       "supported_color_modes": [
+        "color_temp",
+        "hs",
+        "rgb"
+       ],
+       "effect": "b",
+       "color_mode": "rgb",
+       "brightness": 100,
+       "color_temp_kelvin": null,
+       "hs_color": [
+        210.0,
+        66.667
+       ],
+       "rgb_color": [
+        1,
+        2,
+        3
+       ],
+       "xy_color": [
+        0.231,
+        0.279
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 36
+      }
+     },
+     "light.plain": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "color_mode": null,
+       "assumed_state": true,
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "light",
+      "turn_on",
+      {
+       "entity_id": "light.dimmer",
+       "brightness": 50
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "light.dimmer": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "color_mode": "brightness",
+       "brightness": 50,
+       "friendly_name": "Dimmer",
+       "supported_features": 0
+      }
+     },
+     "light.opt": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "effect_list": [
+        "a",
+        "b"
+       ],
+       "supported_color_modes": [
+        "color_temp",
+        "hs",
+        "rgb"
+       ],
+       "effect": "b",
+       "color_mode": "rgb",
+       "brightness": 100,
+       "color_temp_kelvin": null,
+       "hs_color": [
+        210.0,
+        66.667
+       ],
+       "rgb_color": [
+        1,
+        2,
+        3
+       ],
+       "xy_color": [
+        0.231,
+        0.279
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 36
+      }
+     },
+     "light.plain": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "color_mode": null,
+       "assumed_state": true,
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "light",
+      "turn_off",
+      {
+       "entity_id": "light.dimmer"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "light.dimmer": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "color_mode": "brightness",
+       "brightness": 50,
+       "friendly_name": "Dimmer",
+       "supported_features": 0
+      }
+     },
+     "light.opt": {
+      "state": "on",
+      "attributes": {
+       "min_color_temp_kelvin": 2000,
+       "max_color_temp_kelvin": 6535,
+       "effect_list": [
+        "a",
+        "b"
+       ],
+       "supported_color_modes": [
+        "color_temp",
+        "hs",
+        "rgb"
+       ],
+       "effect": "b",
+       "color_mode": "rgb",
+       "brightness": 100,
+       "color_temp_kelvin": null,
+       "hs_color": [
+        210.0,
+        66.667
+       ],
+       "rgb_color": [
+        1,
+        2,
+        3
+       ],
+       "xy_color": [
+        0.231,
+        0.279
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt",
+       "supported_features": 36
+      }
+     },
+     "light.plain": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "color_mode": null,
+       "assumed_state": true,
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "light config errors",
+  "yaml": "template:\n  - light:\n      - name: No turn on\n        turn_off: []\n  - light:\n      - name: Half effect\n        effect_list: \"{{ ['a'] }}\"\n        turn_on: []\n        turn_off: []\n  - light:\n      - name: Blocked\n        turn_on: []\n        turn_off: []\n        attributes:\n          brightness: \"{{ 1 }}\"\n  - light:\n      - name: Fine\n        turn_on: []\n        turn_off: []\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [
+     "Invalid config for 'template' at configuration.yaml, line 3: required key 'turn_on' not provided",
+     "Invalid config for 'template' at configuration.yaml, line 6: Some required option(s) are missing from inclusive group 'effect', expected missing options: set_effect. 'light->0', got {'name': 'Half effect', 'effect_list': \"{{ ['a'] }}\", 'turn_on': [], 'turn_off': []}",
+     "Invalid config for 'template' at configuration.yaml, line 14: Unsupported attribute(s) found for Template Light: brightness for dictionary value 'light->0->attributes', got {'brightness': '{{ 1 }}'}"
+    ],
+    "states": {
+     "light.fine": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "color_mode": null,
+       "assumed_state": true,
+       "friendly_name": "Fine",
+       "supported_features": 0
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "light restore",
+  "yaml": "template:\n  - light:\n      - name: Opt light\n        turn_on: []\n        turn_off: []\n        set_hs: []\n        set_level: []\n      - name: Bad mode\n        turn_on: []\n        turn_off: []\n      - name: Templated\n        state: \"{{ is_state('input_boolean.b', 'on') }}\"\n        level: \"{{ 10 }}\"\n        turn_on: []\n        turn_off: []\n        set_level: []\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "states": {
+     "light.bad_mode": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "color_mode": null,
+       "assumed_state": true,
+       "friendly_name": "Bad mode",
+       "supported_features": 0
+      }
+     },
+     "light.opt_light": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": "hs",
+       "brightness": 100,
+       "hs_color": [
+        10.5,
+        20.5
+       ],
+       "rgb_color": [
+        255,
+        212,
+        203
+       ],
+       "xy_color": [
+        0.383,
+        0.334
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt light",
+       "supported_features": 0
+      }
+     },
+     "light.templated": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "friendly_name": "Templated",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "light",
+      "turn_on",
+      {
+       "entity_id": "light.opt_light",
+       "brightness": 20
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "light.bad_mode": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "onoff"
+       ],
+       "color_mode": null,
+       "assumed_state": true,
+       "friendly_name": "Bad mode",
+       "supported_features": 0
+      }
+     },
+     "light.opt_light": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": "hs",
+       "brightness": 20,
+       "hs_color": [
+        10.5,
+        20.5
+       ],
+       "rgb_color": [
+        255,
+        212,
+        203
+       ],
+       "xy_color": [
+        0.383,
+        0.334
+       ],
+       "assumed_state": true,
+       "friendly_name": "Opt light",
+       "supported_features": 0
+      }
+     },
+     "light.templated": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "friendly_name": "Templated",
+       "supported_features": 0
+      }
+     }
+    }
+   }
+  ],
+  "restore": [
+   [
+    "light.opt_light",
+    "on",
+    {
+     "friendly_name": "Opt light"
+    },
+    {
+     "is_on": true,
+     "brightness": 100,
+     "color_mode": "hs",
+     "color_temp_kelvin": null,
+     "effect_list": null,
+     "effect": null,
+     "hs_color": [
+      10.5,
+      20.5
+     ],
+     "max_color_temp_kelvin": 6535,
+     "min_color_temp_kelvin": 2000,
+     "rgb_color": null,
+     "rgbw_color": null,
+     "rgbww_color": null,
+     "supported_color_modes": [
+      "hs"
+     ],
+     "xy_color": null
+    }
+   ],
+   [
+    "light.bad_mode",
+    "on",
+    {},
+    {
+     "is_on": true,
+     "brightness": null,
+     "color_mode": "nope",
+     "color_temp_kelvin": null,
+     "effect_list": null,
+     "effect": null,
+     "hs_color": null,
+     "max_color_temp_kelvin": 6535,
+     "min_color_temp_kelvin": 2000,
+     "rgb_color": null,
+     "rgbw_color": null,
+     "rgbww_color": null,
+     "supported_color_modes": null,
+     "xy_color": null
+    }
+   ],
+   [
+    "light.templated",
+    "on",
+    {},
+    {
+     "is_on": true,
+     "brightness": 200,
+     "color_mode": "brightness",
+     "color_temp_kelvin": null,
+     "effect_list": null,
+     "effect": null,
+     "hs_color": null,
+     "max_color_temp_kelvin": 6535,
+     "min_color_temp_kelvin": 2000,
+     "rgb_color": null,
+     "rgbw_color": null,
+     "rgbww_color": null,
+     "supported_color_modes": [
+      "brightness"
+     ],
+     "xy_color": null
+    }
+   ]
+  ],
+  "restored": {
+   "logs": [],
+   "states": {
+    "light.bad_mode": {
+     "state": "unknown",
+     "attributes": {
+      "supported_color_modes": [
+       "onoff"
+      ],
+      "color_mode": null,
+      "assumed_state": true,
+      "friendly_name": "Bad mode",
+      "supported_features": 0
+     }
+    },
+    "light.opt_light": {
+     "state": "on",
+     "attributes": {
+      "supported_color_modes": [
+       "hs"
+      ],
+      "color_mode": "hs",
+      "brightness": 100,
+      "hs_color": [
+       10.5,
+       20.5
+      ],
+      "rgb_color": [
+       255,
+       212,
+       203
+      ],
+      "xy_color": [
+       0.383,
+       0.334
+      ],
+      "assumed_state": true,
+      "friendly_name": "Opt light",
+      "supported_features": 0
+     }
+    },
+    "light.templated": {
+     "state": "on",
+     "attributes": {
+      "supported_color_modes": [
+       "brightness"
+      ],
+      "color_mode": "brightness",
+      "brightness": 200,
+      "friendly_name": "Templated",
+      "supported_features": 0
+     }
+    }
+   }
+  }
  }
 ]
