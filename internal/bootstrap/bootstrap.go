@@ -23,6 +23,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/brands"
 	configcomp "github.com/gonzalop/hago/internal/components/config"
 	"github.com/gonzalop/hago/internal/components/counter"
+	"github.com/gonzalop/hago/internal/components/group"
 	"github.com/gonzalop/hago/internal/components/homeassistant"
 	"github.com/gonzalop/hago/internal/components/inputboolean"
 	"github.com/gonzalop/hago/internal/components/inputbutton"
@@ -220,6 +221,7 @@ func Start(o Options) (*Instance, error) {
 				return nil, err
 			}
 		}
+		group.Setup(m)
 		if err := tag.Setup(m, in.WS); err != nil {
 			in.Stop(context.Background())
 			return nil, err
@@ -268,7 +270,7 @@ func Start(o Options) (*Instance, error) {
 			return nil, err
 		}
 		for _, c := range []string{"homeassistant", "http", "auth", "websocket_api", "api", "webhook", "persistent_notification", "system_log",
-			"system_health", "network", "map_tiles", "logger", "blueprint", "zone", "person", "input_boolean", "input_button", "input_number", "input_text", "input_select", "input_datetime", "counter", "tag", "timer", "schedule", "analytics", "onboarding", "repairs", "brands", "labs", "config", "lovelace",
+			"system_health", "network", "map_tiles", "logger", "blueprint", "zone", "person", "input_boolean", "input_button", "input_number", "input_text", "input_select", "input_datetime", "counter", "tag", "timer", "schedule", "group", "analytics", "onboarding", "repairs", "brands", "labs", "config", "lovelace",
 			"frontend"} {
 			cfg.Components().Add(c)
 		}

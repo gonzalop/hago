@@ -10,9 +10,22 @@ import (
 
 	"github.com/gonzalop/hago/internal/dtutil"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/slug"
 )
 
 // Validators of helpers/config_validation.py.
+
+// Slug is cv.slug: a string that slugifies to itself.
+func Slug(v any) (any, error) {
+	if v == nil {
+		return nil, Errorf("Slug should not be None")
+	}
+	s := pyval.Str(v)
+	if sl := slug.Slugify(s, "_"); sl != s {
+		return nil, Errorf(fmt.Sprintf("invalid slug %s (try %s)", s, sl))
+	}
+	return s, nil
+}
 
 // String is cv.string: str(value) except for None, lists and mappings.
 func String(v any) (any, error) {

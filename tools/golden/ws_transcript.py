@@ -47,6 +47,7 @@ counter:
 tag:
 timer:
 schedule:
+group:
 """
 
 STORAGE_KEYS = ["auth", "auth_provider.homeassistant", "core.config", "http.auth", "onboarding"]
@@ -675,6 +676,43 @@ def core_services() -> list[dict[str, Any]]:
     ]
 
 
+def groups() -> list[dict[str, Any]]:
+    def grp(service: str, **data: Any) -> dict[str, Any]:
+        return cmd("call_service", domain="group", service=service, service_data=data)
+
+    return [
+        {"send": json.dumps({"id": nid(), "type": "subscribe_entities", "include": {"domains": ["group", "input_boolean"]}})},
+        cmd("input_boolean/create", name="Ga"),
+        cmd("input_boolean/create", name="Gb"),
+        {"set_state": ["cover.x", "open", {}]},
+        grp("set", object_id="g", name="My Group", entities=["input_boolean.ga", "Input_Boolean.gb"]),
+        cmd("call_service", domain="input_boolean", service="turn_on", target={"entity_id": "input_boolean.ga"}),
+        grp("set", object_id="nested", entities=["group.g"]),
+        grp("set", object_id="covers", entities=["cover.x", "sensor.y"]),
+        grp("set", object_id="mixed", entities=["cover.x", "group.g"], all=True),
+        grp("set", object_id="empty"),
+        {"set_state": ["cover.x", "closed", {"assumed_state": True}]},
+        grp("set", object_id="g", remove_entities=["input_boolean.ga"]),
+        grp("set", object_id="g", add_entities=["input_boolean.gb"]),
+        grp("set", object_id="g", icon="mdi:x", all=True, name="Renamed"),
+        cmd("call_service", domain="homeassistant", service="turn_off", target={"entity_id": "group.g"}),
+        grp("set", object_id="Bad Id"),
+        grp("set", object_id="g", entities=["input_boolean.ga"], add_entities=["input_boolean.gb"]),
+        grp("set", object_id="g", entities="nope"),
+        grp("set"),
+        grp("remove", object_id="nope"),
+        grp("reload"),
+        {"remove_state": "cover.x"},
+        grp("remove", object_id="g"),
+        grp("remove", object_id="nested"),
+        grp("remove", object_id="covers"),
+        grp("remove", object_id="mixed"),
+        grp("remove", object_id="empty"),
+        cmd("input_boolean/delete", input_boolean_id="ga"),
+        cmd("input_boolean/delete", input_boolean_id="gb"),
+    ]
+
+
 def core_config() -> list[dict[str, Any]]:
     upd = "config/core/update"
     return [
@@ -771,6 +809,7 @@ def scenarios() -> list[dict[str, Any]]:
         {"name": "people", "auth": "token", "steps": people()},
         {"name": "helpers", "auth": "token", "steps": helpers()},
         {"name": "core_services", "auth": "token", "steps": core_services()},
+        {"name": "groups", "auth": "token", "steps": groups()},
         {"name": "core_config", "auth": "token", "steps": core_config()},
         {"name": "revoke", "auth": "token2", "steps": revoke()},
         {"name": "revoke_all", "auth": "token3", "steps": revoke_all()},

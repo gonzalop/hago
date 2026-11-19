@@ -238,6 +238,7 @@ func init() {
 				"number", "password", "search", "tel", "text", "time", "url", "week")),
 			f(opt("autocomplete"), schema.Str),
 			f(def("multiple", false), schema.Bool)),
+		"icon":  configSchema(f(opt("placeholder"), schema.Str)),
 		"theme": configSchema(f(def("include_default", false), schema.Boolean)),
 		"time":  configSchema(),
 	}

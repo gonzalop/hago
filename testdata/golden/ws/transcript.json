@@ -4768,167 +4768,438 @@
    }
   },
   {
+   "name": "groups",
+   "steps": [
+    {
+     "send": "{\"id\": 53000, \"type\": \"subscribe_entities\", \"include\": {\"domains\": [\"group\", \"input_boolean\"]}}",
+     "barrier": 53001,
+     "recv": [
+      "{\"id\":53000,\"type\":\"result\",\"success\":true,\"result\":null}",
+      "{\"id\":53000,\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.guest_2\":{\"s\":\"on\",\"a\":{\"editable\":true,\"friendly_name\":\"Guest\"},\"c\":{\"id\":\"{ulid38}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 53100, \"type\": \"input_boolean/create\", \"name\": \"Ga\"}",
+     "barrier": 53101,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.ga\":{\"s\":\"off\",\"a\":{\"editable\":true,\"friendly_name\":\"Ga\"},\"c\":\"{ulid147}\",\"lc\":{ts}}}},\"id\":53000}",
+      "{\"id\":53100,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"ga\",\"name\":\"Ga\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 53200, \"type\": \"input_boolean/create\", \"name\": \"Gb\"}",
+     "barrier": 53201,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"a\":{\"input_boolean.gb\":{\"s\":\"off\",\"a\":{\"editable\":true,\"friendly_name\":\"Gb\"},\"c\":\"{ulid148}\",\"lc\":{ts}}}},\"id\":53000}",
+      "{\"id\":53200,\"type\":\"result\",\"success\":true,\"result\":{\"id\":\"gb\",\"name\":\"Gb\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "set_state": [
+      "cover.x",
+      "open",
+      {}
+     ],
+     "barrier": 53202,
+     "recv": [],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 53300, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"g\", \"name\": \"My Group\", \"entities\": [\"input_boolean.ga\", \"Input_Boolean.gb\"]}}",
+     "barrier": 53301,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.g\":{\"s\":\"off\",\"a\":{\"entity_id\":[\"input_boolean.ga\",\"input_boolean.gb\"],\"order\":0,\"auto\":true,\"friendly_name\":\"My Group\"},\"c\":{\"id\":\"{ulid149}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
+      "{\"id\":53300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid149}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 53400, \"type\": \"call_service\", \"domain\": \"input_boolean\", \"service\": \"turn_on\", \"target\": {\"entity_id\": \"input_boolean.ga\"}}",
+     "barrier": 53401,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"input_boolean.ga\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid150}\"}}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.g\":{\"+\":{\"s\":\"on\",\"lc\":{ts},\"c\":\"{ulid150}\"}}}},\"id\":53000}",
+      "{\"id\":53400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid150}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 53500, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"nested\", \"entities\": [\"group.g\"]}}",
+     "barrier": 53501,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.nested\":{\"s\":\"on\",\"a\":{\"entity_id\":[\"group.g\"],\"order\":1,\"auto\":true,\"friendly_name\":\"nested\"},\"c\":{\"id\":\"{ulid151}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
+      "{\"id\":53500,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid151}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 53600, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"covers\", \"entities\": [\"cover.x\", \"sensor.y\"]}}",
+     "barrier": 53601,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.covers\":{\"s\":\"on\",\"a\":{\"entity_id\":[\"cover.x\",\"sensor.y\"],\"order\":2,\"auto\":true,\"friendly_name\":\"covers\"},\"c\":{\"id\":\"{ulid152}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
+      "{\"id\":53600,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid152}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 53700, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"mixed\", \"entities\": [\"cover.x\", \"group.g\"], \"all\": true}}",
+     "barrier": 53701,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.mixed\":{\"s\":\"on\",\"a\":{\"entity_id\":[\"cover.x\",\"group.g\"],\"order\":3,\"auto\":true,\"friendly_name\":\"mixed\"},\"c\":{\"id\":\"{ulid153}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
+      "{\"id\":53700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid153}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 53800, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"empty\"}}",
+     "barrier": 53801,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"a\":{\"group.empty\":{\"s\":\"unknown\",\"a\":{\"entity_id\":[],\"order\":4,\"auto\":true,\"friendly_name\":\"empty\"},\"c\":{\"id\":\"{ulid154}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"},\"lc\":{ts}}}},\"id\":53000}",
+      "{\"id\":53800,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid154}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "set_state": [
+      "cover.x",
+      "closed",
+      {
+       "assumed_state": true
+      }
+     ],
+     "barrier": 53802,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.covers\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":{\"user_id\":null,\"id\":\"{ulid155}\"},\"a\":{\"assumed_state\":true}}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.mixed\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":{\"user_id\":null,\"id\":\"{ulid155}\"},\"a\":{\"assumed_state\":true}}}}},\"id\":53000}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 53900, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"g\", \"remove_entities\": [\"input_boolean.ga\"]}}",
+     "barrier": 53901,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.g\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid156}\",\"a\":{\"entity_id\":[\"input_boolean.gb\"]}}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.nested\":{\"+\":{\"s\":\"off\",\"lc\":{ts},\"c\":\"{ulid156}\"}}}},\"id\":53000}",
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.mixed\":{\"+\":{\"lu\":{ts},\"c\":{\"user_id\":\"{owner_id}\",\"id\":\"{ulid156}\"}},\"-\":{\"a\":[\"assumed_state\"]}}}},\"id\":53000}",
+      "{\"id\":53900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid156}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 54000, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"g\", \"add_entities\": [\"input_boolean.gb\"]}}",
+     "barrier": 54001,
+     "recv": [
+      "{\"id\":54000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid157}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 54100, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"g\", \"icon\": \"mdi:x\", \"all\": true, \"name\": \"Renamed\"}}",
+     "barrier": 54101,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"c\":{\"group.g\":{\"+\":{\"lu\":{ts},\"c\":\"{ulid158}\",\"a\":{\"icon\":\"mdi:x\",\"friendly_name\":\"Renamed\"}}}}},\"id\":53000}",
+      "{\"id\":54100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid158}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 54200, \"type\": \"call_service\", \"domain\": \"homeassistant\", \"service\": \"turn_off\", \"target\": {\"entity_id\": \"group.g\"}}",
+     "barrier": 54201,
+     "recv": [
+      "{\"id\":54200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid159}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 54300, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"Bad Id\"}}",
+     "barrier": 54301,
+     "recv": [
+      "{\"id\":54300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid slug Bad Id (try bad_id) at 'object_id'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 54400, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"g\", \"entities\": [\"input_boolean.ga\"], \"add_entities\": [\"input_boolean.gb\"]}}",
+     "barrier": 54401,
+     "recv": [
+      "{\"id\":54400,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"two or more values in the same group of exclusion 'entities' at '<entities>'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 54500, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {\"object_id\": \"g\", \"entities\": \"nope\"}}",
+     "barrier": 54501,
+     "recv": [
+      "{\"id\":54500,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"Entity ID nope is an invalid entity ID at 'entities'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 54600, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"set\", \"service_data\": {}}",
+     "barrier": 54601,
+     "recv": [
+      "{\"id\":54600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"required key not provided at 'object_id'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 54700, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"remove\", \"service_data\": {\"object_id\": \"nope\"}}",
+     "barrier": 54701,
+     "recv": [
+      "{\"id\":54700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid160}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 54800, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"reload\", \"service_data\": {}}",
+     "barrier": 54801,
+     "recv": [
+      "{\"id\":54800,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid161}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "remove_state": "cover.x",
+     "barrier": 54802,
+     "recv": [],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 54900, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"remove\", \"service_data\": {\"object_id\": \"g\"}}",
+     "barrier": 54901,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"r\":[\"group.g\"]},\"id\":53000}",
+      "{\"id\":54900,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid162}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 55000, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"remove\", \"service_data\": {\"object_id\": \"nested\"}}",
+     "barrier": 55001,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"r\":[\"group.nested\"]},\"id\":53000}",
+      "{\"id\":55000,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid163}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 55100, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"remove\", \"service_data\": {\"object_id\": \"covers\"}}",
+     "barrier": 55101,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"r\":[\"group.covers\"]},\"id\":53000}",
+      "{\"id\":55100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid164}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 55200, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"remove\", \"service_data\": {\"object_id\": \"mixed\"}}",
+     "barrier": 55201,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"r\":[\"group.mixed\"]},\"id\":53000}",
+      "{\"id\":55200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid165}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 55300, \"type\": \"call_service\", \"domain\": \"group\", \"service\": \"remove\", \"service_data\": {\"object_id\": \"empty\"}}",
+     "barrier": 55301,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"r\":[\"group.empty\"]},\"id\":53000}",
+      "{\"id\":55300,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid166}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 55400, \"type\": \"input_boolean/delete\", \"input_boolean_id\": \"ga\"}",
+     "barrier": 55401,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"r\":[\"input_boolean.ga\"]},\"id\":53000}",
+      "{\"id\":55400,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 55500, \"type\": \"input_boolean/delete\", \"input_boolean_id\": \"gb\"}",
+     "barrier": 55501,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"r\":[\"input_boolean.gb\"]},\"id\":53000}",
+      "{\"id\":55500,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    }
+   ],
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "auth": {
+    "recv": [
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+    ]
+   }
+  },
+  {
    "name": "core_config",
    "steps": [
     {
-     "send": "{\"id\": 53000, \"type\": \"subscribe_events\", \"event_type\": \"core_config_updated\"}",
-     "barrier": 53001,
+     "send": "{\"id\": 55600, \"type\": \"subscribe_events\", \"event_type\": \"core_config_updated\"}",
+     "barrier": 55601,
      "recv": [
-      "{\"id\":53000,\"type\":\"result\",\"success\":true,\"result\":null}"
+      "{\"id\":55600,\"type\":\"result\",\"success\":true,\"result\":null}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 53100, \"type\": \"config/core/update\", \"latitude\": 100}",
-     "barrier": 53101,
+     "send": "{\"id\": 55700, \"type\": \"config/core/update\", \"latitude\": 100}",
+     "barrier": 55701,
      "recv": [
-      "{\"id\":53100,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid latitude at 'latitude'. Got 100\"}}"
+      "{\"id\":55700,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid latitude at 'latitude'. Got 100\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 53200, \"type\": \"config/core/update\", \"country\": \"XX\"}",
-     "barrier": 53201,
+     "send": "{\"id\": 55800, \"type\": \"config/core/update\", \"country\": \"XX\"}",
+     "barrier": 55801,
      "recv": [
-      "{\"id\":53200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid ISO 3166 formatted country at 'country'. Got 'XX'\"}}"
+      "{\"id\":55800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid ISO 3166 formatted country at 'country'. Got 'XX'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 53300, \"type\": \"config/core/update\", \"currency\": \"ABC\"}",
-     "barrier": 53301,
+     "send": "{\"id\": 55900, \"type\": \"config/core/update\", \"currency\": \"ABC\"}",
+     "barrier": 55901,
      "recv": [
-      "{\"id\":53300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid ISO 4217 formatted currency at 'currency'. Got 'ABC'\"}}"
+      "{\"id\":55900,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid ISO 4217 formatted currency at 'currency'. Got 'ABC'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 53400, \"type\": \"config/core/update\", \"language\": \"xx\"}",
-     "barrier": 53401,
+     "send": "{\"id\": 56000, \"type\": \"config/core/update\", \"language\": \"xx\"}",
+     "barrier": 56001,
      "recv": [
-      "{\"id\":53400,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid RFC 5646 formatted language at 'language'. Got 'xx'\"}}"
+      "{\"id\":56000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid RFC 5646 formatted language at 'language'. Got 'xx'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 53500, \"type\": \"config/core/update\", \"external_url\": \"ftp://x.example.com\"}",
-     "barrier": 53501,
+     "send": "{\"id\": 56100, \"type\": \"config/core/update\", \"external_url\": \"ftp://x.example.com\"}",
+     "barrier": 56101,
      "recv": [
-      "{\"id\":53500,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid url at 'external_url'. Got 'ftp://x.example.com'\"}}"
+      "{\"id\":56100,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"invalid url at 'external_url'. Got 'ftp://x.example.com'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 53600, \"type\": \"config/core/update\", \"external_url\": \"http://x.example.com/path\"}",
-     "barrier": 53601,
+     "send": "{\"id\": 56200, \"type\": \"config/core/update\", \"external_url\": \"http://x.example.com/path\"}",
+     "barrier": 56201,
      "recv": [
-      "{\"id\":53600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"url is not allowed to have a path component at 'external_url'. Got 'http://x.example.com/path'\"}}"
+      "{\"id\":56200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"url is not allowed to have a path component at 'external_url'. Got 'http://x.example.com/path'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 53700, \"type\": \"config/core/update\", \"internal_url\": \"http://\"}",
-     "barrier": 53701,
+     "send": "{\"id\": 56300, \"type\": \"config/core/update\", \"internal_url\": \"http://\"}",
+     "barrier": 56301,
      "recv": [
-      "{\"id\":53700,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected a URL at 'internal_url'. Got 'http://'\"}}"
+      "{\"id\":56300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected a URL at 'internal_url'. Got 'http://'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 53800, \"type\": \"config/core/update\", \"radius\": -1}",
-     "barrier": 53801,
+     "send": "{\"id\": 56400, \"type\": \"config/core/update\", \"radius\": -1}",
+     "barrier": 56401,
      "recv": [
-      "{\"id\":53800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"value must be at least 0 at 'radius'. Got -1\"}}"
+      "{\"id\":56400,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"value must be at least 0 at 'radius'. Got -1\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 53900, \"type\": \"config/core/update\", \"elevation\": \"high\"}",
-     "barrier": 53901,
+     "send": "{\"id\": 56500, \"type\": \"config/core/update\", \"elevation\": \"high\"}",
+     "barrier": 56501,
      "recv": [
-      "{\"id\":53900,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected int at 'elevation'. Got 'high'\"}}"
+      "{\"id\":56500,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected int at 'elevation'. Got 'high'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 54000, \"type\": \"config/core/update\", \"unit_system\": \"foo\"}",
-     "barrier": 54001,
+     "send": "{\"id\": 56600, \"type\": \"config/core/update\", \"unit_system\": \"foo\"}",
+     "barrier": 56601,
      "recv": [
-      "{\"id\":54000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected 'metric' or 'us_customary' at 'unit_system'. Got 'foo'\"}}"
+      "{\"id\":56600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected 'metric' or 'us_customary' at 'unit_system'. Got 'foo'\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 54100, \"type\": \"config/core/update\", \"foo\": 1}",
-     "barrier": 54101,
+     "send": "{\"id\": 56700, \"type\": \"config/core/update\", \"foo\": 1}",
+     "barrier": 56701,
      "recv": [
-      "{\"id\":54100,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"not a valid option at 'foo'. Got 1\"}}"
+      "{\"id\":56700,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"not a valid option at 'foo'. Got 1\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 54200, \"type\": \"config/core/update\", \"time_zone\": \"Mars/Base\"}",
-     "barrier": 54201,
+     "send": "{\"id\": 56800, \"type\": \"config/core/update\", \"time_zone\": \"Mars/Base\"}",
+     "barrier": 56801,
      "recv": [
-      "{\"id\":54200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_info\",\"message\":\"Received invalid time zone Mars/Base\"}}"
+      "{\"id\":56800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_info\",\"message\":\"Received invalid time zone Mars/Base\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 54300, \"type\": \"config/core/update\", \"location_name\": \"Moved\", \"latitude\": \"40.5\", \"elevation\": \"10\", \"external_url\": \" https://ext.example.com/ \", \"internal_url\": null, \"unit_system\": \"Imperial\", \"update_units\": true, \"country\": \"ES\", \"currency\": \"USD\", \"language\": \"es\", \"radius\": 200, \"time_zone\": \"Europe/Madrid\"}",
-     "barrier": 54301,
+     "send": "{\"id\": 56900, \"type\": \"config/core/update\", \"location_name\": \"Moved\", \"latitude\": \"40.5\", \"elevation\": \"10\", \"external_url\": \" https://ext.example.com/ \", \"internal_url\": null, \"unit_system\": \"Imperial\", \"update_units\": true, \"country\": \"ES\", \"currency\": \"USD\", \"language\": \"es\", \"radius\": 200, \"time_zone\": \"Europe/Madrid\"}",
+     "barrier": 56901,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Moved\",\"latitude\":40.5,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"unit_system\":\"us_customary\",\"country\":\"ES\",\"currency\":\"USD\",\"language\":\"es\",\"radius\":200,\"time_zone\":\"Europe/Madrid\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid147}\",\"parent_id\":null,\"user_id\":null}},\"id\":53000}",
-      "{\"id\":54300,\"type\":\"result\",\"success\":true,\"result\":null}"
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Moved\",\"latitude\":40.5,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"unit_system\":\"us_customary\",\"country\":\"ES\",\"currency\":\"USD\",\"language\":\"es\",\"radius\":200,\"time_zone\":\"Europe/Madrid\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid167}\",\"parent_id\":null,\"user_id\":null}},\"id\":55600}",
+      "{\"id\":56900,\"type\":\"result\",\"success\":true,\"result\":null}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 54400, \"type\": \"get_config\"}",
-     "barrier": 54401,
+     "send": "{\"id\": 57000, \"type\": \"get_config\"}",
+     "barrier": 57001,
      "recv": [
-      "{\"id\":54400,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"ES\",\"currency\":\"USD\",\"debug\":false,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"language\":\"es\",\"latitude\":40.5,\"location_name\":\"Moved\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":200,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Madrid\",\"unit_system\":{\"length\":\"mi\",\"accumulated_precipitation\":\"in\",\"area\":\"ft²\",\"mass\":\"lb\",\"pressure\":\"psi\",\"temperature\":\"°F\",\"volume\":\"gal\",\"wind_speed\":\"mph\"},\"version\":\"2026.12.0.dev0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
+      "{\"id\":57000,\"type\":\"result\",\"success\":true,\"result\":{\"allowlist_external_dirs\":[\"{config}/www\",\"{config}/media\"],\"allowlist_external_urls\":[],\"components\":[...],\"config_dir\":\"{config}\",\"config_source\":\"storage\",\"country\":\"ES\",\"currency\":\"USD\",\"debug\":false,\"elevation\":10,\"external_url\":\"https://ext.example.com/\",\"internal_url\":null,\"language\":\"es\",\"latitude\":40.5,\"location_name\":\"Moved\",\"logging\":{\"log_file_disabled_reason\":null},\"longitude\":4.8922,\"radius\":200,\"recovery_mode\":false,\"safe_mode\":false,\"state\":\"RUNNING\",\"time_zone\":\"Europe/Madrid\",\"unit_system\":{\"length\":\"mi\",\"accumulated_precipitation\":\"in\",\"area\":\"ft²\",\"mass\":\"lb\",\"pressure\":\"psi\",\"temperature\":\"°F\",\"volume\":\"gal\",\"wind_speed\":\"mph\"},\"version\":\"2026.12.0.dev0\",\"whitelist_external_dirs\":[\"{config}/www\",\"{config}/media\"]}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 54500, \"type\": \"config/core/update\", \"location_name\": \"Hago Golden\", \"latitude\": 52.3731, \"elevation\": 2, \"external_url\": null, \"unit_system\": \"metric\", \"country\": \"NL\", \"currency\": \"EUR\", \"language\": \"en\", \"radius\": 150, \"time_zone\": \"Europe/Amsterdam\"}",
-     "barrier": 54501,
+     "send": "{\"id\": 57100, \"type\": \"config/core/update\", \"location_name\": \"Hago Golden\", \"latitude\": 52.3731, \"elevation\": 2, \"external_url\": null, \"unit_system\": \"metric\", \"country\": \"NL\", \"currency\": \"EUR\", \"language\": \"en\", \"radius\": 150, \"time_zone\": \"Europe/Amsterdam\"}",
+     "barrier": 57101,
      "recv": [
-      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Hago Golden\",\"latitude\":52.3731,\"elevation\":2,\"external_url\":null,\"unit_system\":\"metric\",\"country\":\"NL\",\"currency\":\"EUR\",\"language\":\"en\",\"radius\":150,\"time_zone\":\"Europe/Amsterdam\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid148}\",\"parent_id\":null,\"user_id\":null}},\"id\":53000}",
-      "{\"id\":54500,\"type\":\"result\",\"success\":true,\"result\":null}"
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"core_config_updated\",\"data\":{\"location_name\":\"Hago Golden\",\"latitude\":52.3731,\"elevation\":2,\"external_url\":null,\"unit_system\":\"metric\",\"country\":\"NL\",\"currency\":\"EUR\",\"language\":\"en\",\"radius\":150,\"time_zone\":\"Europe/Amsterdam\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid168}\",\"parent_id\":null,\"user_id\":null}},\"id\":55600}",
+      "{\"id\":57100,\"type\":\"result\",\"success\":true,\"result\":null}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 54600, \"type\": \"network/configure\", \"config\": {\"configured_adapters\": 5}}",
-     "barrier": 54601,
+     "send": "{\"id\": 57200, \"type\": \"network/configure\", \"config\": {\"configured_adapters\": 5}}",
+     "barrier": 57201,
      "recv": [
-      "{\"id\":54600,\"type\":\"result\",\"success\":true,\"result\":{\"configured_adapters\":[\"5\"]}}"
+      "{\"id\":57200,\"type\":\"result\",\"success\":true,\"result\":{\"configured_adapters\":[\"5\"]}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 54700, \"type\": \"network/configure\", \"config\": {\"foo\": 1}}",
-     "barrier": 54701,
+     "send": "{\"id\": 57300, \"type\": \"network/configure\", \"config\": {\"foo\": 1}}",
+     "barrier": 57301,
      "recv": [
-      "{\"id\":54700,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"not a valid option at 'config.foo'. Got 1\"}}"
+      "{\"id\":57300,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"not a valid option at 'config.foo'. Got 1\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 54800, \"type\": \"network/configure\", \"config\": []}",
-     "barrier": 54801,
+     "send": "{\"id\": 57400, \"type\": \"network/configure\", \"config\": []}",
+     "barrier": 57401,
      "recv": [
-      "{\"id\":54800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected a mapping at 'config'. Got []\"}}"
+      "{\"id\":57400,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"invalid_format\",\"message\":\"expected a mapping at 'config'. Got []\"}}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\": 54900, \"type\": \"network/configure\"}",
-     "barrier": 54901,
+     "send": "{\"id\": 57500, \"type\": \"network/configure\"}",
+     "barrier": 57501,
      "recv": [
-      "{\"id\":54900,\"type\":\"result\",\"success\":true,\"result\":{\"configured_adapters\":[]}}"
+      "{\"id\":57500,\"type\":\"result\",\"success\":true,\"result\":{\"configured_adapters\":[]}}"
      ],
      "closed": false
     }
@@ -4944,19 +5215,19 @@
    "name": "revoke",
    "steps": [
     {
-     "send": "{\"id\": 55000, \"type\": \"auth/refresh_tokens\"}",
+     "send": "{\"id\": 57600, \"type\": \"auth/refresh_tokens\"}",
      "capture": {
       "current_token_id": "cur"
      },
-     "barrier": 55001,
+     "barrier": 57601,
      "recv": [
-      "{\"id\":55000,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+      "{\"id\":57600,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\":55100,\"type\":\"auth/delete_refresh_token\",\"refresh_token_id\":\"{cur}\"}",
-     "barrier": 55101,
+     "send": "{\"id\":57700,\"type\":\"auth/delete_refresh_token\",\"refresh_token_id\":\"{cur}\"}",
+     "barrier": 57701,
      "recv": [],
      "closed": true
     }
@@ -4972,10 +5243,10 @@
    "name": "revoke_all",
    "steps": [
     {
-     "send": "{\"id\": 55200, \"type\": \"auth/delete_all_refresh_tokens\"}",
-     "barrier": 55201,
+     "send": "{\"id\": 57800, \"type\": \"auth/delete_all_refresh_tokens\"}",
+     "barrier": 57801,
      "recv": [
-      "{\"id\":55200,\"type\":\"result\",\"success\":true,\"result\":{}}"
+      "{\"id\":57800,\"type\":\"result\",\"success\":true,\"result\":{}}"
      ],
      "closed": true
     }
