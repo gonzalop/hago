@@ -1,14 +1,18 @@
-// Package person is the person component: people from the person
-// storage collection, as entities that follow their device trackers.
+// Package person is the person component: people from configuration.yaml
+// and the person storage collection, as entities that follow their device
+// trackers.
 package person
 
 import (
 	"context"
+	"log/slog"
 	"strings"
 	"sync"
 
 	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/collection"
+	"github.com/gonzalop/hago/internal/components/persistentnotification"
+	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -78,7 +82,42 @@ var (
 	}
 	createSchema = schema.NewDict(schema.PreventExtra, createFields...)
 	updateSchema = schema.NewDict(schema.PreventExtra, updateFields...)
+
+	// personSchema is PERSON_SCHEMA, a person in configuration.yaml.
+	personSchema = schema.NewDict(schema.PreventExtra,
+		schema.F(schema.Required("id"), schema.String),
+		schema.F(schema.Required("name"), schema.String),
+		schema.F(schema.Optional("user_id"), schema.String),
+		schema.F(schema.Default("device_trackers", pyval.NewList()), trackers),
+		schema.F(schema.Optional("picture"), schema.String),
+	)
+	// configSchema is CONFIG_SCHEMA: the person section, a list of persons.
+	configSchema = func(c any) (any, error) {
+		sec, ok := c.(*pyval.Dict).GetStr(Domain)
+		if !ok {
+			return pyval.NewList(), nil
+		}
+		out, err := schema.All(schema.EnsureList, removeFalsy, schema.ListOf(personSchema.Validate))(sec)
+		if err != nil {
+			return nil, schema.Prepend(err, Domain)
+		}
+		return out, nil
+	}
 )
+
+// removeFalsy is cv.remove_falsy.
+func removeFalsy(v any) (any, error) {
+	out := pyval.NewList()
+	for _, x := range v.(*pyval.List).Items {
+		if pyval.Truthy(x) {
+			out.Items = append(out.Items, x)
+		}
+	}
+	return out, nil
+}
+
+// Check is CONFIG_SCHEMA for check_config.
+func Check(cfg *config.Config) (any, error) { return configSchema(cfg.Data) }
 
 // Person is a person entity (RestoreEntity).
 type Person struct {
@@ -96,8 +135,8 @@ type Person struct {
 	unsub    func()
 }
 
-func newPerson(config *pyval.Dict) *Person {
-	p := &Person{editable: true, inZones: pyval.NewList()}
+func newPerson(config *pyval.Dict, editable bool) *Person {
+	p := &Person{editable: editable, inZones: pyval.NewList()}
 	id := pyval.Str(get(config, "id"))
 	p.Attr.UniqueID = &id
 	p.Attr.ShouldPoll = entity.Set(false)
@@ -275,15 +314,54 @@ func (p *Person) UpdateConfig(config *pyval.Dict) {
 	p.track()
 }
 
-// Setup sets up the person component (async_setup).
+// Options are what Setup needs.
+type Options struct {
+	Entities      *entity.Manager
+	Auth          *auth.Manager
+	WS            *wsapi.API
+	Notifications *persistentnotification.Notifications
+	// YAML is configuration.yaml; Load reads it again, for reload.
+	YAML *config.Config
+	Load func() (*config.Config, error)
+}
+
+// filterYAML is filter_yaml_data: the persons whose user exists; the
+// others are logged and listed in a notification.
+func filterYAML(o Options, log *slog.Logger, conf any) []*pyval.Dict {
+	var out []*pyval.Dict
+	var invalid []string
+	for _, x := range conf.(*pyval.List).Items {
+		p := x.(*pyval.Dict)
+		if uid, ok := get(p, "user_id").(string); ok && o.Auth.User(uid) == nil {
+			id := pyval.Str(get(p, "id"))
+			log.Error("Invalid user_id detected for person " + id)
+			invalid = append(invalid, "- Person "+pyval.Str(get(p, "name"))+" (id: "+id+") points at invalid user "+uid)
+			continue
+		}
+		out = append(out, p)
+	}
+	if len(invalid) > 0 {
+		o.Notifications.Notify("\nThe following persons point at invalid users:\n"+strings.Join(invalid, "- ")+"\n            ",
+			"Invalid Person Configuration", Domain)
+	}
+	return out
+}
+
+// Setup sets up the person component (async_setup). It returns nil,
+// having logged why, when the person section is invalid.
 //
-// shortcut: persons from configuration.yaml and the storage version 1
-// migration are not supported, so the reload service finds no YAML
-// persons and changes nothing; pictures need image_upload, so
-// update_own_profile only changes the name.
-func Setup(h *core.Hass, m *entity.Manager, am *auth.Manager, ws *wsapi.API) (*collection.Collection, error) {
+// shortcut: the storage version 1 migration is not supported; pictures
+// need image_upload, so update_own_profile only changes the name.
+func Setup(o Options) (*collection.Collection, error) {
+	m, am, ws := o.Entities, o.Auth, o.WS
+	h := m.Hass()
+	conf, ok := o.YAML.Process(h.Log, Domain, configSchema)
+	if !ok {
+		return nil, nil
+	}
 	comp := m.NewComponent(Domain, 0)
-	am.RegisterAdminService(Domain, "reload", nil, func(*core.ServiceCall) error { return nil })
+	ids := &collection.IDManager{}
+	yamlColl := collection.NewYAML(ids)
 	var coll *collection.Collection
 	validateUser := func(id string, current any) error {
 		if id == "" || id == current {
@@ -292,7 +370,7 @@ func Setup(h *core.Hass, m *entity.Manager, am *auth.Manager, ws *wsapi.API) (*c
 		if am.User(id) == nil {
 			return &collection.ValueError{Msg: "User does not exist"}
 		}
-		for _, p := range coll.Items() {
+		for _, p := range append(coll.Items(), yamlColl.Items()...) {
 			if get(p, "user_id") == id {
 				return &collection.ValueError{Msg: "User already taken"}
 			}
@@ -346,21 +424,40 @@ func Setup(h *core.Hass, m *entity.Manager, am *auth.Manager, ws *wsapi.API) (*c
 			}
 			return v, err
 		},
-	}, nil)
-	collection.SyncEntities(coll, m, comp, func(item *pyval.Dict) collection.Entity { return newPerson(item) })
+	}, ids)
+	collection.SyncEntities(yamlColl, m, comp, func(item *pyval.Dict) collection.Entity { return newPerson(item, false) })
+	collection.SyncEntities(coll, m, comp, func(item *pyval.Dict) collection.Entity { return newPerson(item, true) })
+	yamlLog := h.Log.With("component", Domain)
+	yamlColl.LoadYAML(yamlLog, filterYAML(o, h.Log, conf))
 	if err := coll.Load(); err != nil {
 		return nil, err
 	}
 	coll.Register(ws, collection.WS{Prefix: Domain, Model: Domain, CreateFields: createFields, UpdateFields: updateFields,
 		List: &wsapi.Command{Handler: func(c *wsapi.Conn, msg *wsapi.Msg) error {
-			l := pyval.NewList()
-			for _, it := range coll.Items() {
-				l.Items = append(l.Items, it)
+			list := func(c *collection.Collection) *pyval.List {
+				l := pyval.NewList()
+				for _, it := range c.Items() {
+					l.Items = append(l.Items, it)
+				}
+				return l
 			}
-			c.SendResult(msg.ID, pyval.DictOf("storage", l, "config", pyval.NewList()))
+			c.SendResult(msg.ID, pyval.DictOf("storage", list(coll), "config", list(yamlColl)))
 			return nil
 		}}})
-	registerOwnProfile(ws, coll, am)
+	registerOwnProfile(ws, coll, yamlColl, am)
+	// _async_reload_yaml
+	am.RegisterAdminService(Domain, "reload", nil, func(*core.ServiceCall) error {
+		c, err := o.Load()
+		if err != nil {
+			return config.LoadError(err)
+		}
+		conf, err := c.ProcessReload(h.Log, Domain, configSchema)
+		if err != nil {
+			return err
+		}
+		yamlColl.LoadYAML(yamlLog, filterYAML(o, h.Log, conf))
+		return nil
+	})
 	// A removed device tracker leaves the persons that follow it.
 	if _, err := h.Bus.Listen("entity_registry_updated", func(ev *core.Event) {
 		id := pyval.Str(get(ev.Data, "entity_id"))
@@ -408,7 +505,7 @@ func (e *ownError) Translation() *core.Translation {
 	return &core.Translation{Domain: Domain, Key: e.key}
 }
 
-func registerOwnProfile(ws *wsapi.API, coll *collection.Collection, am *auth.Manager) {
+func registerOwnProfile(ws *wsapi.API, coll, yamlColl *collection.Collection, am *auth.Manager) {
 	stripNonEmpty := func(v any) (any, error) {
 		s, ok := v.(string)
 		if !ok {
@@ -436,7 +533,13 @@ func registerOwnProfile(ws *wsapi.API, coll *collection.Collection, am *auth.Man
 		}
 		if m.Has("picture") {
 			if person == nil {
-				return &ownError{"no_person_linked"}
+				key := "no_person_linked"
+				for _, it := range yamlColl.Items() {
+					if get(it, "user_id") == u.ID {
+						key = "person_not_editable"
+					}
+				}
+				return &ownError{key}
 			}
 			if m.Get("picture") != nil {
 				return &ownError{"invalid_picture"} // no image_upload yet

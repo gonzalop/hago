@@ -9,6 +9,7 @@ import (
 	"log/slog"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/gonzalop/hago/internal/core"
@@ -338,4 +339,31 @@ func (c *Config) Process(log *slog.Logger, domain string, sch schema.Validator) 
 		return nil, false
 	}
 	return out, true
+}
+
+// ProcessReload is the validation of EntityComponent.async_prepare_reload:
+// Process, but an invalid section is a config_validation_err
+// ServiceValidationError for the reload service to raise.
+func (c *Config) ProcessReload(log *slog.Logger, domain string, sch schema.Validator) (any, error) {
+	out, err := sch(c.Data)
+	if err == nil {
+		return out, nil
+	}
+	log.Error(c.SchemaError(err, domain, metadata.Documentation(domain)))
+	ph := map[string]string{"domain": domain, "error": err.Error(), "p_name": domain, "config_file": "?", "line": "?"}
+	if iv, ok := errors.AsType[*schema.Invalid](err); ok {
+		first := iv.Leaves()[0]
+		ph["error"] = first.Error()
+		if p, ok := c.findAnnotation(first.Path); ok {
+			ph["config_file"], ph["line"] = c.rel(p.File), strconv.Itoa(p.Line)
+		}
+	}
+	return nil, &core.ServiceValidationError{TranslationDomain: "homeassistant", TranslationKey: "config_validation_err",
+		Placeholders: ph, Order: []string{"domain", "error", "p_name", "config_file", "line"}}
+}
+
+// LoadError is the ServiceValidationError async_prepare_reload raises
+// when configuration.yaml does not load.
+func LoadError(err error) error {
+	return &core.ServiceValidationError{Message: "Failed to load configuration: " + err.Error()}
 }

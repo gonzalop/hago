@@ -12,7 +12,9 @@ import (
 	"strings"
 
 	"github.com/gonzalop/hago/internal/components/group"
+	"github.com/gonzalop/hago/internal/components/person"
 	templatecomp "github.com/gonzalop/hago/internal/components/template"
+	"github.com/gonzalop/hago/internal/components/zone"
 	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/metadata"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -94,6 +96,12 @@ func (r *Result) addWarning(msg, domain string, conf any) {
 	r.Warnings = append(r.Warnings, Item{msg, domain, conf})
 }
 
+// checkers are the CONFIG_SCHEMA checks of the integrations hago
+// validates.
+var checkers = map[string]func(*config.Config) (any, error){
+	group.Domain: group.Check, person.Domain: person.Check, zone.Domain: zone.Check,
+}
+
 // emptySchema are the integrations hago sets up whose CONFIG_SCHEMA is
 // cv.empty_config_schema: they take no options.
 var emptySchema = map[string]bool{
@@ -105,8 +113,8 @@ var emptySchema = map[string]bool{
 // Check is async_check_ha_config_file for the config dir. log gets what
 // HA logs while loading.
 //
-// shortcut: of the integrations HA knows, hago validates group,
-// template and the ones without options; every other section, and the
+// shortcut: of the integrations HA knows, hago validates group, person,
+// template, zone and the ones without options; every other section, and the
 // homeassistant options other than packages, are reported as not
 // supported (hago ignores them). None of the validated integrations is a
 // frontend dependency, so their errors are warnings, as in HA. Domains
@@ -147,8 +155,8 @@ func Check(dir string, log *slog.Logger) *Result {
 		switch {
 		case !metadata.Integration(d):
 			r.addWarning("Integration error: "+d+" - Integration '"+d+"' not found.", "", nil)
-		case d == group.Domain:
-			v, err := group.Check(c)
+		case checkers[d] != nil:
+			v, err := checkers[d](c)
 			if err != nil {
 				r.addWarning(c.SchemaError(err, d, ""), d, c.Domain(d))
 				continue

@@ -34,10 +34,11 @@ type Hass struct {
 	// Timers schedules callbacks (SystemTimers when nil).
 	Timers Timers
 
-	mu         sync.Mutex
-	tz         *time.Location
-	stateTrack *stateTracker
-	state      RunState
+	mu      sync.Mutex
+	tz      *time.Location
+	trackMu sync.Mutex
+	keyed   map[*keyedKind]*keyedTracker
+	state   RunState
 	// stopHooks run (in registration order) after homeassistant_stop and
 	// before final_write; storage flushes register here.
 	finalWriteHooks []func(context.Context)

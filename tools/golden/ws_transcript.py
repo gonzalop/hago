@@ -729,6 +729,62 @@ def groups() -> list[dict[str, Any]]:
     ]
 
 
+YAML_PEOPLE = """\
+zone:
+  - name: Beach
+    latitude: 1.5
+    longitude: 2.5
+    radius: 50
+    icon: mdi:beach
+  - name: Cave
+    latitude: 3
+    longitude: 4
+    passive: true
+person:
+  - id: yann
+    name: Yann
+    user_id: {owner_id}
+    device_trackers: device_tracker.yphone
+  - id: ghost
+    name: Ghost
+    user_id: nope
+  - id: yann
+    name: Duplicate
+  -
+"""
+
+
+def yaml_people() -> list[dict[str, Any]]:
+    """zone and person from configuration.yaml, through their reload services."""
+    ents = nid()
+
+    def reload() -> list[dict[str, Any]]:
+        return [cmd("call_service", domain=d, service="reload") for d in ("zone", "person")]
+
+    changed = YAML_PEOPLE.replace("radius: 50", "radius: 75").replace("name: Yann", "name: Yann B")
+    changed = changed.replace("    device_trackers: device_tracker.yphone\n", "")
+    return [
+        {"send": json.dumps({"id": ents, "type": "subscribe_entities", "include": {"domains": ["zone", "person"]}})},
+        {"config_yaml": YAML_PEOPLE},
+        *reload(),
+        cmd("person/list"),
+        cmd("zone/list"),
+        cmd("person/create", name="Zed", user_id="{owner_id}"),
+        cmd("person/update_own_profile", picture=None),
+        {"set_state": ["device_tracker.yphone", "home", {"source_type": "gps", "latitude": 1.5, "longitude": 2.5,
+                                                          "gps_accuracy": 5, "in_zones": ["zone.beach"]}]},
+        {"config_yaml": changed},
+        *reload(),
+        cmd("person/list"),
+        {"config_yaml": "zone:\n  - name: Bad\n    latitude: 100\n    longitude: 4\nperson:\n  - name: X\n"},
+        *reload(),
+        {"config_yaml": None},
+        *reload(),
+        cmd("person/list"),
+        {"remove_state": "device_tracker.yphone"},
+    ]
+
+
 def templates() -> list[dict[str, Any]]:
     return [
         cmd("input_boolean/create", name="Tpl"),
@@ -837,6 +893,7 @@ def scenarios() -> list[dict[str, Any]]:
         {"name": "core_services", "auth": "token", "steps": core_services()},
         {"name": "groups", "auth": "token", "steps": groups()},
         {"name": "templates", "auth": "token", "steps": templates()},
+        {"name": "yaml_people", "auth": "token", "steps": yaml_people()},
         {"name": "core_config", "auth": "token", "steps": core_config()},
         {"name": "revoke", "auth": "token2", "steps": revoke()},
         {"name": "revoke_all", "auth": "token3", "steps": revoke_all()},
@@ -1035,6 +1092,11 @@ async def run(hass: Any, port: int, norm: Normalizer) -> list[dict[str, Any]]:
                         hass.states.async_set(*st["set_state"])
                     elif "remove_state" in st:
                         hass.states.async_remove(st["remove_state"])
+                    elif "config_yaml" in st:
+                        # None restores the configuration.yaml of the start.
+                        text = st["config_yaml"]
+                        text = CONFIGURATION_YAML.format(port=port) if text is None else subst(text, env)
+                        (Path(hass.config.config_dir) / "configuration.yaml").write_text(text)
                     else:
                         await ws.send_str(subst(st["send"], env))
                         closed = await recv_answers(ws, answer_ids(st["send"]), frames)

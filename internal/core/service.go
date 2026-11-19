@@ -181,14 +181,21 @@ type CallOptions struct {
 }
 
 // ServiceValidationError is a translatable validation error (HA's
-// ServiceValidationError with a translation key).
+// ServiceValidationError with a translation key), or a plain one with
+// Message when TranslationKey is empty.
 type ServiceValidationError struct {
 	TranslationDomain string
 	TranslationKey    string
 	Placeholders      map[string]string
+	// Order is the placeholders' order (HA's dict order); nil sorts them.
+	Order   []string
+	Message string
 }
 
 func (e *ServiceValidationError) Error() string {
+	if e.TranslationKey == "" {
+		return e.Message
+	}
 	return Translate(e.TranslationDomain, "exceptions", e.TranslationKey, e.Placeholders)
 }
 
@@ -225,11 +232,11 @@ func (r *ServiceRegistry) Call(ctx context.Context, domain, service string, data
 	switch {
 	case o.ReturnResponse && !o.Blocking:
 		return nil, &ServiceValidationError{"homeassistant", "service_should_be_blocking",
-			map[string]string{"return_response": "return_response=True", "non_blocking_argument": "blocking=False"}}
+			map[string]string{"return_response": "return_response=True", "non_blocking_argument": "blocking=False"}, nil, ""}
 	case o.ReturnResponse && h.SupportsResponse == ResponseNone:
-		return nil, &ServiceValidationError{"homeassistant", "service_does_not_support_response", rr}
+		return nil, &ServiceValidationError{"homeassistant", "service_does_not_support_response", rr, nil, ""}
 	case !o.ReturnResponse && h.SupportsResponse == ResponseOnly:
-		return nil, &ServiceValidationError{"homeassistant", "service_lacks_response_request", rr}
+		return nil, &ServiceValidationError{"homeassistant", "service_lacks_response_request", rr, nil, ""}
 	}
 	if o.Target != nil {
 		data = data.Copy()
@@ -266,7 +273,7 @@ func (r *ServiceRegistry) Call(ctx context.Context, domain, service string, data
 	}
 	if resp == nil {
 		return nil, &ServiceValidationError{"homeassistant", "service_reponse_invalid",
-			map[string]string{"response_data_type": "<class 'NoneType'>"}}
+			map[string]string{"response_data_type": "<class 'NoneType'>"}, nil, ""}
 	}
 	return resp, nil
 }

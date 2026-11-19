@@ -297,5 +297,112 @@
   "logs": [
    "Invalid config for 'template' at configuration.yaml, line 5: expected SensorDeviceClass or one of 'date', 'enum', 'timestamp', 'uptime', 'absolute_humidity', 'apparent_power', 'aqi', 'area', 'atmospheric_pressure', 'battery', 'blood_glucose_concentration', 'carbon_monoxide', 'carbon_dioxide', 'conductivity', 'current', 'data_rate', 'data_size', 'distance', 'duration', 'energy', 'energy_distance', 'energy_storage', 'frequency', 'gas', 'humidity', 'illuminance', 'irradiance', 'moisture', 'monetary', 'nitrogen_dioxide', 'nitrogen_monoxide', 'nitrous_oxide', 'ozone', 'ph', 'pm1', 'pm10', 'pm25', 'pm4', 'power_factor', 'power', 'precipitation', 'precipitation_intensity', 'pressure', 'radon', 'reactive_energy', 'reactive_power', 'signal_strength', 'sound_pressure', 'speed', 'sulphur_dioxide', 'temperature', 'temperature_delta', 'volatile_organic_compounds', 'volatile_organic_compounds_parts', 'voltage', 'volume', 'volume_storage', 'volume_flow_rate', 'water', 'weight', 'wind_direction', 'wind_speed' for dictionary value 'sensor->0->device_class', got 'nope'"
   ]
+ },
+ {
+  "name": "zone_ok",
+  "yaml": "zone:\n  - name: Work\n    latitude: 52.1\n    longitude: '4.3'\n    radius: '200'\n  - name: Gym\n    latitude: 1\n    longitude: 2\n    passive: yes\n    icon: mdi:dumbbell\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "zone"
+  ],
+  "logs": []
+ },
+ {
+  "name": "zone_empty",
+  "yaml": "zone: {}\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "zone"
+  ],
+  "logs": []
+ },
+ {
+  "name": "zone_single",
+  "yaml": "zone:\n  name: One\n  latitude: 1\n  longitude: 2\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "zone"
+  ],
+  "logs": []
+ },
+ {
+  "name": "zone_bad",
+  "yaml": "zone:\n  - name: Bad\n    latitude: 100\n    longitude: 4\n    bogus: 1\n  - latitude: 1\n    longitude: 2\n",
+  "errors": {},
+  "warnings": {
+   "zone": [
+    "Invalid config for 'zone' at configuration.yaml, line 3: invalid latitude for dictionary value 'zone->0->latitude', got 100\nInvalid config for 'zone' at configuration.yaml, line 5: 'bogus' is an invalid option for 'zone', check: zone->0->bogus\nInvalid config for 'zone' at configuration.yaml, line 6: required key 'name' not provided",
+    [
+     {
+      "name": "Bad",
+      "latitude": 100,
+      "longitude": 4,
+      "bogus": 1
+     },
+     {
+      "latitude": 1,
+      "longitude": 2
+     }
+    ]
+   ]
+  },
+  "components": [
+   "homeassistant"
+  ],
+  "logs": []
+ },
+ {
+  "name": "person_ok",
+  "yaml": "person:\n  - id: ann\n    name: Ann\n    device_trackers: device_tracker.phone\n  -\n  - id: bob\n    name: Bob\n    user_id: nope\n    picture: /local/bob.png\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "person"
+  ],
+  "logs": []
+ },
+ {
+  "name": "person_bad",
+  "yaml": "person:\n  - id: ann\n    device_trackers: [light.x]\n    bogus: 1\n  - name: 5\n",
+  "errors": {},
+  "warnings": {
+   "person": [
+    "Invalid config for 'person' at configuration.yaml, line 2: required key 'name' not provided\nInvalid config for 'person' at configuration.yaml, line 3: Entity ID 'light.x' does not belong to domain 'device_tracker' for dictionary value 'person->0->device_trackers', got ['light.x']\nInvalid config for 'person' at configuration.yaml, line 4: 'bogus' is an invalid option for 'person', check: person->0->bogus\nInvalid config for 'person' at configuration.yaml, line 5: required key 'id' not provided",
+    [
+     {
+      "id": "ann",
+      "device_trackers": [
+       "light.x"
+      ],
+      "bogus": 1
+     },
+     {
+      "name": 5
+     }
+    ]
+   ]
+  },
+  "components": [
+   "homeassistant"
+  ],
+  "logs": []
+ },
+ {
+  "name": "person_not_list",
+  "yaml": "person:\n  id: ann\n  name: Ann\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "person"
+  ],
+  "logs": []
  }
 ]

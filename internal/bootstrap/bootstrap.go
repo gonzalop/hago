@@ -218,11 +218,13 @@ func Start(o Options) (*Instance, error) {
 		}
 		logger.Setup(h, cfg, logger.Options{Auth: am, WS: in.WS, Level: o.LogLevel})
 		blueprint.Setup(in.WS)
-		if _, err := zone.Setup(h, m, am, cfg, in.WS); err != nil {
+		loadYAML := func() (*config.Config, error) { return config.Load(o.ConfigDir, o.Log) }
+		if _, err := zone.Setup(zone.Options{Entities: m, Auth: am, Core: cfg, WS: in.WS, YAML: yamlCfg, Load: loadYAML}); err != nil {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		persons, err := person.Setup(h, m, am, in.WS)
+		persons, err := person.Setup(person.Options{Entities: m, Auth: am, WS: in.WS, Notifications: notifications,
+			YAML: yamlCfg, Load: loadYAML})
 		if err != nil {
 			in.Stop(context.Background())
 			return nil, err
@@ -235,7 +237,6 @@ func Start(o Options) (*Instance, error) {
 				return nil, err
 			}
 		}
-		loadYAML := func() (*config.Config, error) { return config.Load(o.ConfigDir, o.Log) }
 		if _, err := group.Setup(context.Background(), m, yamlCfg, loadYAML); err != nil {
 			in.Stop(context.Background())
 			return nil, err

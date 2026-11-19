@@ -58,15 +58,17 @@ func (c *Component) AddEntities(ctx context.Context, entities []Entity, updateBe
 	return c.own.AddEntities(ctx, entities, updateBeforeAdd, nil)
 }
 
-// Entities returns all entities of the domain.
+// Entities returns all entities of the domain, in the order they were
+// added.
 func (c *Component) Entities() []Entity {
 	c.m.mu.Lock()
-	defer c.m.mu.Unlock()
 	idx := c.m.domainEntities[c.domain]
 	out := make([]Entity, 0, len(idx))
 	for _, e := range idx {
 		out = append(out, e)
 	}
+	c.m.mu.Unlock()
+	sortByAdd(out)
 	return out
 }
 

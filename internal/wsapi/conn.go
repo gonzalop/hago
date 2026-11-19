@@ -342,7 +342,10 @@ func HAError(err error) (bool, *core.Translation) {
 	case errors.As(err, &tr):
 		return true, tr.Translation()
 	case errors.As(err, &sv):
-		return true, &core.Translation{Domain: sv.TranslationDomain, Key: sv.TranslationKey, Placeholders: sv.Placeholders}
+		if sv.TranslationKey == "" {
+			return true, nil
+		}
+		return true, &core.Translation{Domain: sv.TranslationDomain, Key: sv.TranslationKey, Placeholders: sv.Placeholders, Order: sv.Order}
 	case errors.As(err, &snf):
 		return true, &core.Translation{Domain: "homeassistant", Key: "service_not_found",
 			Placeholders: map[string]string{"domain": snf.Domain, "service": snf.Service},

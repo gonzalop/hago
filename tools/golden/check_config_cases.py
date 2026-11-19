@@ -51,6 +51,15 @@ CASES = {
     "template_bad": "template:\n  - sensor:\n      - name: S\n        state: '{{ x'\n"
     + "  - binary_sensor:\n      - state: 1\n        bogus: 2\n",
     "template_dict": "template:\n  sensor:\n    - name: S\n      state: 1\n      device_class: nope\n",
+    "zone_ok": "zone:\n  - name: Work\n    latitude: 52.1\n    longitude: '4.3'\n    radius: '200'\n"
+    + "  - name: Gym\n    latitude: 1\n    longitude: 2\n    passive: yes\n    icon: mdi:dumbbell\n",
+    "zone_empty": "zone: {}\n",
+    "zone_single": "zone:\n  name: One\n  latitude: 1\n  longitude: 2\n",
+    "zone_bad": "zone:\n  - name: Bad\n    latitude: 100\n    longitude: 4\n    bogus: 1\n  - latitude: 1\n    longitude: 2\n",
+    "person_ok": "person:\n  - id: ann\n    name: Ann\n    device_trackers: device_tracker.phone\n  -\n"
+    + "  - id: bob\n    name: Bob\n    user_id: nope\n    picture: /local/bob.png\n",
+    "person_bad": "person:\n  - id: ann\n    device_trackers: [light.x]\n    bogus: 1\n  - name: 5\n",
+    "person_not_list": "person:\n  id: ann\n  name: Ann\n",
 }
 
 

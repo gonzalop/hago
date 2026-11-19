@@ -6,11 +6,11 @@ package zone
 import (
 	"context"
 	"sort"
-	"strings"
 	"sync"
 
 	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/collection"
+	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/entity"
@@ -53,7 +53,46 @@ var (
 	}
 	createSchema = schema.NewDict(schema.PreventExtra, createFields...)
 	updateSchema = schema.NewDict(schema.PreventExtra, updateFields...)
+
+	// configSchema is CONFIG_SCHEMA: the zone section, a list of zones;
+	// "zone:" alone is no zones.
+	configSchema = section(schema.Any(schema.All(schema.EnsureList, schema.ListOf(createSchema.Validate)), emptyValue))
 )
+
+// emptyValue is empty_value.
+func emptyValue(v any) (any, error) {
+	if d, ok := v.(*pyval.Dict); ok && d.Len() == 0 {
+		return pyval.NewList(), nil
+	}
+	return nil, schema.Errorf("Not a default value")
+}
+
+// section validates config[Domain] with v, [] when there is none.
+func section(v schema.Validator) schema.Validator {
+	return func(c any) (any, error) {
+		sec, ok := c.(*pyval.Dict).GetStr(Domain)
+		if !ok {
+			return pyval.NewList(), nil
+		}
+		out, err := v(sec)
+		if err != nil {
+			return nil, schema.Prepend(err, Domain)
+		}
+		return out, nil
+	}
+}
+
+// Check is CONFIG_SCHEMA for check_config.
+func Check(cfg *config.Config) (any, error) { return configSchema(cfg.Data) }
+
+func items(v any) []*pyval.Dict {
+	l := v.(*pyval.List)
+	out := make([]*pyval.Dict, len(l.Items))
+	for i, x := range l.Items {
+		out[i] = x.(*pyval.Dict)
+	}
+	return out
+}
 
 // Zone is a zone entity.
 type Zone struct {
@@ -164,38 +203,26 @@ func (z *Zone) AddedToHass(context.Context) error {
 	}
 	z.mu.Unlock()
 	entity.Apply(z, z.generateAttrs)
-	unsub, err := h.Bus.Listen(core.EventStateChanged, func(ev *core.Event) {
-		eid, _ := ev.Data.GetStr("entity_id")
-		id, _ := eid.(string)
-		domain, _, _ := strings.Cut(id, ".")
-		var set map[string]bool
-		switch domain {
-		case "person":
-			set = z.persons
-		case "device_tracker":
-			set = z.trackers
-		default:
-			return
+	track := func(set map[string]bool) func(ev *core.Event) {
+		return func(ev *core.Event) {
+			id := pyval.Str(get(ev.Data, "entity_id"))
+			s, _ := get(ev.Data, "new_state").(*core.State)
+			z.mu.Lock()
+			before := len(set)
+			if z.inZone(s) {
+				set[id] = true
+			} else {
+				delete(set, id)
+			}
+			changed := len(set) != before
+			z.mu.Unlock()
+			if changed {
+				entity.Apply(z, z.generateAttrs)
+			}
 		}
-		ns, _ := ev.Data.GetStr("new_state")
-		s, _ := ns.(*core.State)
-		z.mu.Lock()
-		before := len(set)
-		if z.inZone(s) {
-			set[id] = true
-		} else {
-			delete(set, id)
-		}
-		changed := len(set) != before
-		z.mu.Unlock()
-		if changed {
-			entity.Apply(z, z.generateAttrs)
-		}
-	}, nil)
-	if err != nil {
-		return err
 	}
-	z.OnRemove(unsub)
+	z.OnRemove(h.TrackDomainStates([]string{"person"}, track(z.persons)))
+	z.OnRemove(h.TrackDomainStates([]string{"device_tracker"}, track(z.trackers)))
 	return nil
 }
 
@@ -205,13 +232,30 @@ func homeConfig(cfg *coreconfig.Config) *pyval.Dict {
 		"radius", radius, "icon", "mdi:home", "passive", false)
 }
 
-// Setup sets up the zone component (async_setup).
-//
-// shortcut: zones from configuration.yaml arrive with the YAML loader
-// (stage 3); until then the reload service finds none and changes nothing.
-func Setup(h *core.Hass, m *entity.Manager, am *auth.Manager, cfg *coreconfig.Config, ws *wsapi.API) (*collection.Collection, error) {
+// Options are what Setup needs besides the hass.
+type Options struct {
+	Entities *entity.Manager
+	Auth     *auth.Manager
+	Core     *coreconfig.Config
+	WS       *wsapi.API
+	// YAML is configuration.yaml; Load reads it again, for reload.
+	YAML *config.Config
+	Load func() (*config.Config, error)
+}
+
+// Setup sets up the zone component (async_setup). It returns nil, having
+// logged why, when the zone section is invalid.
+func Setup(o Options) (*collection.Collection, error) {
+	m, cfg := o.Entities, o.Core
+	h := m.Hass()
+	conf, ok := o.YAML.Process(h.Log, Domain, configSchema)
+	if !ok {
+		return nil, nil
+	}
 	comp := m.NewComponent(Domain, 0)
-	am.RegisterAdminService(Domain, "reload", nil, func(*core.ServiceCall) error { return nil })
+	ids := &collection.IDManager{}
+	yamlColl := collection.NewYAML(ids)
+	collection.SyncEntities(yamlColl, m, comp, func(item *pyval.Dict) collection.Entity { return newZone(item, false) })
 	coll := collection.New(storage.New(h, 1, 1, Domain, storage.Options{}), collection.Hooks{
 		Create: func(d *pyval.Dict) (*pyval.Dict, error) {
 			v, err := createSchema.Validate(d)
@@ -234,12 +278,28 @@ func Setup(h *core.Hass, m *entity.Manager, am *auth.Manager, cfg *coreconfig.Co
 			}
 			return out, nil
 		},
-	}, nil)
+	}, ids)
 	collection.SyncEntities(coll, m, comp, func(item *pyval.Dict) collection.Entity { return newZone(item, true) })
+	if zones := items(conf); len(zones) > 0 {
+		yamlColl.LoadIDLess(zones)
+	}
 	if err := coll.Load(); err != nil {
 		return nil, err
 	}
-	coll.Register(ws, collection.WS{Prefix: Domain, Model: Domain, CreateFields: createFields, UpdateFields: updateFields})
+	coll.Register(o.WS, collection.WS{Prefix: Domain, Model: Domain, CreateFields: createFields, UpdateFields: updateFields})
+	// _async_reload_service: the YAML zones are set up again.
+	o.Auth.RegisterAdminService(Domain, "reload", nil, func(*core.ServiceCall) error {
+		c, err := o.Load()
+		if err != nil {
+			return config.LoadError(err)
+		}
+		conf, err := c.ProcessReload(h.Log, Domain, configSchema)
+		if err != nil {
+			return err
+		}
+		yamlColl.LoadIDLess(items(conf))
+		return nil
+	})
 	if comp.Entity(HomeEntityID) != nil {
 		return coll, nil
 	}

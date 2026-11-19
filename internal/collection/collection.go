@@ -100,6 +100,12 @@ type IDManager struct {
 	colls []*Collection
 }
 
+func (m *IDManager) hasID(id string) bool {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return m.has(id)
+}
+
 func (m *IDManager) has(id string) bool {
 	for _, c := range m.colls {
 		if c.has(id) {
@@ -121,7 +127,7 @@ func (m *IDManager) generate(suggestion string) string {
 	return proposal
 }
 
-// Collection is a DictStorageCollection.
+// Collection is a DictStorageCollection, or a YamlCollection (NewYAML).
 type Collection struct {
 	store *storage.Store
 	hooks Hooks
@@ -135,6 +141,7 @@ type Collection struct {
 	items     map[string]*pyval.Dict
 	listeners []*func(Change) func()
 	setLs     []*func([]Change)
+	counter   int // IDLessCollection's fake ids
 }
 
 // New returns an empty collection on the store; ids nil gets its own
