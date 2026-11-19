@@ -182,6 +182,7 @@ type wsStep struct {
 	SetState    []json.RawMessage `json:"set_state"`
 	RemoveState *string           `json:"remove_state"`
 	ConfigYAML  json.RawMessage   `json:"config_yaml"`
+	WriteFile   []string          `json:"write_file"`
 	Login       []string          `json:"login"`
 	Capture     json.RawMessage   `json:"capture"`
 	Barrier     int64             `json:"barrier"`
@@ -512,6 +513,10 @@ func replayScenario(t *testing.T, d *wsDir, base, clientID string, n *normalizer
 				yaml = n.subst(*text)
 			}
 			if err := os.WriteFile(filepath.Join(d.dir, "configuration.yaml"), []byte(yaml), 0o600); err != nil {
+				t.Fatal(err)
+			}
+		case st.WriteFile != nil:
+			if err := os.WriteFile(filepath.Join(d.dir, st.WriteFile[0]), []byte(st.WriteFile[1]), 0o600); err != nil {
 				t.Fatal(err)
 			}
 		default:

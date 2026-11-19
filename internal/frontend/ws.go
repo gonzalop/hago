@@ -50,7 +50,7 @@ func (f *Frontend) registerWS(ws *wsapi.API) {
 			return nil
 		}},
 		{Type: "frontend/subscribe_extra_js", Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
-			// shortcut: extra JS URLs come from YAML (stage 3); none change.
+			// No hago integration adds or removes extra JS URLs: none change.
 			c.Subscribe(m.ID, func() {})
 			c.SendResult(m.ID, nil)
 			return nil

@@ -24,7 +24,7 @@ import sys
 from typing import Any
 
 C = "http://127.0.0.1:8123/"
-TRANSLATED = ["homeassistant", "input_select", "timer"]
+TRANSLATED = ["homeassistant", "input_select", "lovelace", "timer"]
 OWNER = ("owner", "hago-golden-password")
 
 CONFIGURATION_YAML = """\
@@ -42,7 +42,17 @@ http:
 auth:
 config:
 frontend:
+  themes:
+    golden:
+      primary-color: '#123456'
 lovelace:
+  dashboards:
+    yaml-dash:
+      mode: yaml
+      title: YAML dash
+      icon: mdi:file
+      filename: yaml-dash.yaml
+      show_in_sidebar: false
 websocket_api:
 input_boolean:
 input_button:
@@ -949,6 +959,46 @@ def yaml_core() -> list[dict[str, Any]]:
     ]
 
 
+def yaml_frontend() -> list[dict[str, Any]]:
+    """The frontend and lovelace sections: a YAML dashboard (file loaded
+    on demand, cached until it changes, read-only) and YAML themes through
+    set_theme and reload_themes."""
+
+    def config(**kw: Any) -> dict[str, Any]:
+        return cmd("lovelace/config", url_path="yaml-dash", **kw)
+
+    def themes(name: str) -> dict[str, Any]:
+        return cmd("call_service", domain="frontend", service=name)
+
+    return [
+        cmd("subscribe_events", event_type="lovelace_updated"),
+        cmd("subscribe_events", event_type="themes_updated"),
+        cmd("lovelace/dashboards/list"),
+        config(),
+        {"write_file": ["yaml-dash.yaml", "title: Hi\nviews:\n  - title: V\n    cards: []\n"]},
+        config(),
+        config(),
+        config(force=True),
+        cmd("lovelace/config/save", url_path="yaml-dash", config={"views": []}),
+        cmd("lovelace/config/delete", url_path="yaml-dash"),
+        cmd("lovelace/dashboards/create", url_path="yaml-dash", title="Dup"),
+        cmd("call_service", domain="lovelace", service="reload_resources"),
+        cmd("frontend/get_themes"),
+        cmd("call_service", domain="frontend", service="set_theme", service_data={"name": "golden"}),
+        cmd("call_service", domain="frontend", service="set_theme", service_data={"name": "golden", "mode": "dark"}),
+        cmd("frontend/get_themes"),
+        {"config_yaml": "frontend:\n  themes:\n    other:\n      app-header-background-color: '#abcdef'\n"
+         + "    5:\n      x: 1\n    bad:\n      modes: {}\n"},
+        themes("reload_themes"),
+        cmd("frontend/get_themes"),
+        {"config_yaml": "frontend:\n  themes:\n    x:\n      a:\n        b: c\n"},
+        themes("reload_themes"),
+        {"config_yaml": None},
+        themes("reload_themes"),
+        cmd("frontend/get_themes"),
+    ]
+
+
 def revoke() -> list[dict[str, Any]]:
     return [
         dict(cmd("auth/refresh_tokens"), capture={"current_token_id": "cur"}),
@@ -1021,6 +1071,7 @@ def scenarios() -> list[dict[str, Any]]:
         {"name": "yaml_helpers", "auth": "token", "steps": yaml_helpers()},
         {"name": "core_config", "auth": "token", "steps": core_config()},
         {"name": "yaml_core", "auth": "token", "steps": yaml_core()},
+        {"name": "yaml_frontend", "auth": "token", "steps": yaml_frontend()},
         {"name": "revoke", "auth": "token2", "steps": revoke()},
         {"name": "revoke_all", "auth": "token3", "steps": revoke_all()},
     ]
@@ -1223,6 +1274,9 @@ async def run(hass: Any, port: int, norm: Normalizer) -> list[dict[str, Any]]:
                         text = st["config_yaml"]
                         text = CONFIGURATION_YAML.format(port=port) if text is None else subst(text, env)
                         (Path(hass.config.config_dir) / "configuration.yaml").write_text(text)
+                    elif "write_file" in st:
+                        name, text = st["write_file"]
+                        (Path(hass.config.config_dir) / name).write_text(text)
                     else:
                         await ws.send_str(subst(st["send"], env))
                         closed = await recv_answers(ws, answer_ids(st["send"]), frames)

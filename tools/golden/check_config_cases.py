@@ -98,6 +98,29 @@ CASES = {
     + "    light.b:\n      assumed_state: maybe\n  customize_domain: 5\n",
     "core_auth": "homeassistant:\n  auth_providers:\n    - type: homeassistant\n"
     + "  auth_mfa_modules:\n    - type: totp\n",
+    "frontend_ok": "frontend:\n  themes:\n    happy:\n      primary-color: red\n      text: 5\n"
+    + "      modes:\n        dark:\n          primary-color: black\n    legacy:\n      a: b\n    7: {}\n"
+    + "  extra_module_url: /local/a.js\n  extra_js_url_es5: [/local/b.js, 3]\n"
+    + "  development_pr: '12'\n  github_token: abc\n  javascript_version: latest\n  extra_html_url: [x]\n",
+    "frontend_null": "frontend:\n",
+    "frontend_theme_modes": "frontend:\n  themes:\n    empty_modes:\n      modes: {}\n"
+    + "    bad_mode:\n      modes:\n        dusk: {}\n    ok:\n      x: y\n",
+    "frontend_theme_bad": "frontend:\n  themes:\n    a:\n      x: y\n    nested:\n      b:\n        c: d\n    num: 5\n",
+    "frontend_themes_list": "frontend:\n  themes: [a]\n",
+    "frontend_bad": "frontend:\n  development_pr: 3\n  development_repo: /nonexistent_xyz\n"
+    + "  extra_module_url:\n    a: 1\n  bogus: 1\n",
+    "lovelace_ok": "frontend:\nlovelace:\n  mode: yaml\n  resource_mode: YAML\n"
+    + "  resources:\n    - url: /local/x.js\n      type: module\n"
+    + "  dashboards:\n    lovelace-test:\n      mode: yaml\n      filename: dash.yaml\n      title: T\n"
+    + "      icon: mdi:x\n      show_in_sidebar: no\n    lovelace:\n      mode: yaml\n      title: 5\n"
+    + "      filename: ui.yaml\n      require_admin: 'on'\n",
+    "lovelace_bad": "frontend:\nlovelace:\n  resource_mode: other\n  resources:\n    - type: x\n      url: y\n    - 5\n"
+    + "  dashboards:\n    nohyphen:\n      mode: yaml\n      title: A\n      filename: a.yaml\n",
+    "lovelace_bad_slug": "lovelace:\n  dashboards:\n    Bad-Slug:\n      mode: yaml\n      title: A\n      filename: a.yaml\n",
+    "lovelace_bad_dashboard": "default_config:\nlovelace:\n  dashboards:\n    my-dash:\n      mode: storage\n"
+    + "      filename: ../x\n      title: A\n      icon: nope\n      bogus: 1\n    other-dash: 5\n",
+    "lovelace_null": "lovelace:\n",
+    "lovelace_empty": "lovelace: {}\n",
 }
 
 
@@ -129,6 +152,7 @@ def main():
                 with open(os.path.join(d, "configuration.yaml"), "w") as f:
                     f.write(yaml)
             res = check_config.check(d)
+        capture.lines = [ln.replace(d, "<config>") for ln in capture.lines]
         out.append(
             {
                 "name": name,
@@ -137,6 +161,11 @@ def main():
                 "warnings": plain(res["warn"]),
                 "components": [str(k) for k in res.get("components", {})],
                 "core": plain(res.get("components", {}).get("homeassistant")),
+                "sections": {
+                    k: plain(res["components"][k])
+                    for k in ("frontend", "lovelace")
+                    if k in res.get("components", {})
+                },
                 "logs": capture.lines,
             }
         )

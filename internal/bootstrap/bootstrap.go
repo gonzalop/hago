@@ -220,6 +220,7 @@ func Start(o Options) (*Instance, error) {
 		logger.Setup(h, cfg, logger.Options{Auth: am, WS: in.WS, Level: o.LogLevel})
 		blueprint.Setup(in.WS)
 		loadYAML := func() (*config.Config, error) { return config.Load(o.ConfigDir, o.Log) }
+		logErr := func(m string) { o.Log.Error(m) }
 		if _, err := zone.Setup(zone.Options{Entities: m, Auth: am, Core: cfg, WS: in.WS, YAML: yamlCfg, Load: loadYAML}); err != nil {
 			in.Stop(context.Background())
 			return nil, err
@@ -294,7 +295,9 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		ll, err := lovelace.Setup(h, lovelace.Options{Auth: am, WS: in.WS, Frontend: in.Frontend, Log: o.Log})
+		ll, err := lovelace.Setup(h, lovelace.Options{Auth: am, WS: in.WS, Frontend: in.Frontend, Log: o.Log,
+			Config:   section(yamlCfg, o.Log, lovelace.Domain, lovelace.ConfigSchema(logErr, lovelace.Near(yamlCfg))),
+			LoadYAML: loadYAML})
 		if err != nil {
 			in.Stop(context.Background())
 			return nil, err
@@ -317,7 +320,8 @@ func Start(o Options) (*Instance, error) {
 			cfg.Components().Add(c)
 		}
 		if err := in.Frontend.Setup(frontend.Options{HTTP: srv, WS: in.WS, Auth: am, Config: cfg, Log: o.Log,
-			Dir: o.FrontendDir, Onboarded: ob.IsOnboarded}); err != nil {
+			Dir: o.FrontendDir, Onboarded: ob.IsOnboarded, LoadYAML: loadYAML,
+			YAML: section(yamlCfg, o.Log, frontend.Domain, frontend.ConfigSchema(logErr))}); err != nil {
 			in.Stop(context.Background())
 			return nil, err
 		}
@@ -365,6 +369,19 @@ func upgradeVersionFile(h *core.Hass) error {
 	}
 	h.Log.Info(fmt.Sprintf("Upgrading configuration directory from %s to %s", prev, compat.HAVersion))
 	return os.WriteFile(path, []byte(compat.HAVersion), 0o644)
+}
+
+// section validates the section of an integration that always sets up
+// (frontend, lovelace).
+//
+// shortcut: in HA an invalid section stops the integration, and with it
+// the frontend; hago logs the error and sets it up with the defaults.
+func section(c *config.Config, log *slog.Logger, domain string, sch schema.Validator) *pyval.Dict {
+	v, ok := c.Process(log, domain, sch)
+	if !ok {
+		return nil
+	}
+	return v.(*pyval.Dict)
 }
 
 // processCoreConfig applies the homeassistant section of configuration.yaml

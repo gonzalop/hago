@@ -1,6 +1,6 @@
-// Package lovelace is the lovelace component (components/lovelace) in
-// storage mode: the default dashboard, the dashboards and resources
-// collections and the lovelace/* websocket commands.
+// Package lovelace is the lovelace component (components/lovelace): the
+// default dashboard, the YAML dashboards, the dashboards and resources
+// collections (or YAML resources) and the lovelace/* websocket commands.
 package lovelace
 
 import (
@@ -9,9 +9,11 @@ import (
 	"os"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/collection"
+	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/frontend"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -39,6 +41,11 @@ type Options struct {
 	WS       *wsapi.API
 	Frontend *frontend.Frontend
 	Log      *slog.Logger
+	// Config is the validated lovelace section (ConfigSchema); nil is
+	// the defaults.
+	Config *pyval.Dict
+	// LoadYAML loads configuration.yaml, for reload_resources.
+	LoadYAML func() (*config.Config, error)
 }
 
 // Lovelace is the set-up component.
@@ -56,17 +63,24 @@ type Lovelace struct {
 	resources  *collection.Collection
 	resLoaded  bool
 	resMu      sync.Mutex
+
+	resourceMode string
+	yamlRes      *pyval.List // the resources in resource_mode yaml
+	loadYAML     func() (*config.Config, error)
 }
 
-// dashboard is LovelaceStorage.
+// dashboard is LovelaceStorage, or LovelaceYAML when yamlPath is set.
 type dashboard struct {
-	hass    *core.Hass
-	urlPath any         // string or nil (the default dashboard)
-	item    *pyval.Dict // the collection item plus url_path; nil for the default
-	store   *storage.Store
+	hass     *core.Hass
+	urlPath  any         // string or nil (the default dashboard)
+	item     *pyval.Dict // the collection item or YAML config plus url_path; nil for the default
+	store    *storage.Store
+	yamlPath string
 
-	mu   sync.Mutex
-	data *pyval.Dict // {"config": ...}; nil until loaded
+	mu       sync.Mutex
+	data     *pyval.Dict // {"config": ...}; nil until loaded
+	cache    *pyval.Dict // the YAML file, loaded at cachedAt
+	cachedAt time.Time
 }
 
 func newDashboard(h *core.Hass, item *pyval.Dict) *dashboard {
@@ -101,7 +115,11 @@ func (d *dashboard) load() (*pyval.Dict, error) {
 	return data, nil
 }
 
-func (d *dashboard) config() (any, error) {
+// config is async_load / async_json.
+func (d *dashboard) config(force bool) (any, error) {
+	if d.yamlPath != "" {
+		return d.yamlConfig(force)
+	}
 	data, err := d.load()
 	if err != nil {
 		return nil, err
@@ -115,7 +133,12 @@ func (d *dashboard) config() (any, error) {
 	return c, nil
 }
 
+var errNotSupported = &core.HomeAssistantError{Msg: "Not supported"}
+
 func (d *dashboard) save(config any) error {
+	if d.yamlPath != "" {
+		return errNotSupported
+	}
 	data, err := d.load()
 	if err != nil {
 		return err
@@ -129,6 +152,9 @@ func (d *dashboard) save(config any) error {
 }
 
 func (d *dashboard) delete() error {
+	if d.yamlPath != "" {
+		return errNotSupported
+	}
 	if err := d.store.Remove(); err != nil && !errors.Is(err, os.ErrNotExist) {
 		return err
 	}
@@ -148,10 +174,39 @@ func Setup(h *core.Hass, o Options) (*Lovelace, error) {
 	if o.Log == nil {
 		o.Log = h.Log
 	}
-	l := &Lovelace{hass: h, fe: o.Frontend, log: o.Log, named: map[string]*dashboard{}}
+	conf := o.Config
+	if conf == nil {
+		conf = pyval.DictOf("resource_mode", modeStorage)
+	}
+	l := &Lovelace{hass: h, fe: o.Frontend, log: o.Log, named: map[string]*dashboard{},
+		resourceMode: pyval.Str(get(conf, "resource_mode")), loadYAML: o.LoadYAML}
 	l.def = newDashboard(h, nil)
-	l.setupResources(o.WS)
+	yamlRes, hasRes := conf.GetStr("resources")
+	if l.resourceMode == modeYAML {
+		l.yamlRes = l.yamlResources(yamlRes)
+		l.registerYAMLResources(o.WS)
+	} else {
+		if hasRes {
+			l.log.Warn("Lovelace is running in storage mode. Define resources via user interface")
+		}
+		l.setupResources(o.WS)
+	}
 	l.registerWS(o.WS)
+	o.Auth.RegisterAdminService(Domain, "reload_resources", nil, l.reloadResources)
+	yamlDashboards, _ := get(conf, "dashboards").(*pyval.Dict)
+	if yamlDashboards == nil {
+		yamlDashboards = pyval.NewDict()
+	}
+	for i := range yamlDashboards.Len() {
+		k, v := yamlDashboards.At(i)
+		url := k.(string)
+		item := v.(*pyval.Dict)
+		l.named[url] = newYAMLDashboard(h, url, item)
+		l.order = append(l.order, url)
+		if err := l.registerPanel(url, item, modeYAML, false); err != nil {
+			l.log.Warn("Panel url path " + url + " is not unique")
+		}
+	}
 	l.dashboards = collection.New(storage.New(h, 1, 1, "lovelace_dashboards", storage.Options{}), collection.Hooks{
 		Create: l.createDashboard, SuggestedID: func(d *pyval.Dict) string { return pyval.Str(get(d, "url_path")) },
 		Update: updateDashboard,
@@ -160,8 +215,11 @@ func Setup(h *core.Hass, o Options) (*Lovelace, error) {
 	if err := l.dashboards.Load(); err != nil {
 		return nil, err
 	}
-	if err := l.migrateDefault(); err != nil {
-		return nil, err
+	// A YAML dashboard at the default url_path replaces the default storage dashboard.
+	if _, ok := yamlDashboards.GetStr(Domain); !ok {
+		if err := l.migrateDefault(); err != nil {
+			return nil, err
+		}
 	}
 	if err := l.ensureDefaultPanel(); err != nil {
 		return nil, err
@@ -169,11 +227,6 @@ func Setup(h *core.Hass, o Options) (*Lovelace, error) {
 	l.dashboards.Register(o.WS, collection.WS{Prefix: "lovelace/dashboards", Model: "dashboard",
 		CreateFields: dashboardCreateFields, UpdateFields: dashboardUpdateFields,
 		List: &wsapi.Command{Handler: l.wsListDashboards}})
-	// shortcut: YAML dashboards and resource_mode yaml come with the YAML
-	// loader; until then reload_resources always finds storage mode.
-	o.Auth.RegisterAdminService(Domain, "reload_resources", nil, func(*core.ServiceCall) error {
-		return &core.ServiceValidationError{TranslationDomain: Domain, TranslationKey: "resources_not_yaml_mode"}
-	})
 	return l, nil
 }
 
@@ -207,8 +260,8 @@ func (l *Lovelace) ensureDefaultPanel() error {
 	return l.fe.RegisterPanel(frontend.Panel{ComponentName: Domain, DefaultVisible: true, ShowInSidebar: true}, false)
 }
 
-// registerPanel is _register_panel for a storage dashboard.
-func (l *Lovelace) registerPanel(urlPath string, item *pyval.Dict, update bool) error {
+// registerPanel is _register_panel.
+func (l *Lovelace) registerPanel(urlPath string, item *pyval.Dict, mode string, update bool) error {
 	title := pyval.Str(get(item, "title"))
 	icon := defaultIcon
 	if v, ok := item.GetStr("icon"); ok {
@@ -216,7 +269,7 @@ func (l *Lovelace) registerPanel(urlPath string, item *pyval.Dict, update bool) 
 	}
 	return l.fe.RegisterPanel(frontend.Panel{
 		ComponentName: Domain, URLPath: urlPath, Title: &title, Icon: &icon, DefaultVisible: true,
-		Config: pyval.DictOf("mode", modeStorage), RequireAdmin: pyval.Truthy(get(item, "require_admin")),
+		Config: pyval.DictOf("mode", mode), RequireAdmin: pyval.Truthy(get(item, "require_admin")),
 		ShowInSidebar: pyval.Truthy(get(item, "show_in_sidebar")),
 	}, update)
 }
@@ -260,7 +313,7 @@ func (l *Lovelace) dashboardChanged(ch collection.Change) func() {
 		}
 		l.mu.Unlock()
 	}
-	if err := l.registerPanel(url, ch.Item, ch.Type == collection.Updated); err != nil {
+	if err := l.registerPanel(url, ch.Item, modeStorage, ch.Type == collection.Updated); err != nil {
 		l.log.Warn("Failed to " + ch.Type + " panel " + url + " from storage")
 	}
 	return nil
@@ -325,11 +378,12 @@ func (l *Lovelace) createDashboard(data *pyval.Dict) (*pyval.Dict, error) {
 	return v.(*pyval.Dict), nil
 }
 
-// urlExists is the url_already_exists HomeAssistantError; like HA
-// without cached exception translations, its message is the key.
+// urlExists is the url_already_exists HomeAssistantError.
 type urlExists struct{ url string }
 
-func (e *urlExists) Error() string { return "url_already_exists" }
+func (e *urlExists) Error() string {
+	return core.Translate(Domain, "exceptions", "url_already_exists", map[string]string{"url": e.url})
+}
 
 func (e *urlExists) Translation() *core.Translation {
 	return &core.Translation{Domain: Domain, Key: "url_already_exists", Placeholders: map[string]string{"url": e.url}}
@@ -459,12 +513,12 @@ var urlPathField = schema.F(schema.Optional("url_path"), schema.Any(schema.Liter
 
 func (l *Lovelace) registerWS(ws *wsapi.API) {
 	ws.Register(&wsapi.Command{Type: "lovelace/info", Async: true, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
-		c.SendResult(m.ID, pyval.DictOf("resource_mode", modeStorage))
+		c.SendResult(m.ID, pyval.DictOf("resource_mode", l.resourceMode))
 		return nil
 	}})
 	ws.Register(&wsapi.Command{Type: "lovelace/config", Async: true, Fields: []schema.Field{
 		schema.F(schema.Default("force", false), schema.Bool), urlPathField,
-	}, Handler: l.withDashboard(func(d *dashboard, _ *wsapi.Msg) (any, error) { return d.config() })})
+	}, Handler: l.withDashboard(func(d *dashboard, m *wsapi.Msg) (any, error) { return d.config(pyval.Truthy(m.Get("force"))) })})
 	ws.Register(&wsapi.Command{Type: "lovelace/config/save", Admin: true, Async: true, Fields: []schema.Field{
 		schema.F(schema.Optional("config"), strOrDict), urlPathField,
 	}, Handler: l.withDashboard(func(d *dashboard, m *wsapi.Msg) (any, error) {
@@ -479,8 +533,16 @@ func (l *Lovelace) registerWS(ws *wsapi.API) {
 
 // SystemHealthInfo is lovelace's system_health_info.
 func (l *Lovelace) SystemHealthInfo() (*pyval.Dict, error) {
-	if err := l.ensureResources(); err != nil {
-		return nil, err
+	var nres int
+	if l.resourceMode == modeYAML {
+		l.resMu.Lock()
+		nres = len(l.yamlRes.Items)
+		l.resMu.Unlock()
+	} else {
+		if err := l.ensureResources(); err != nil {
+			return nil, err
+		}
+		nres = len(l.resources.Items())
 	}
 	l.mu.Lock()
 	ds := []*dashboard{l.def}
@@ -488,36 +550,59 @@ func (l *Lovelace) SystemHealthInfo() (*pyval.Dict, error) {
 		ds = append(ds, l.named[url])
 	}
 	l.mu.Unlock()
-	info := pyval.DictOf("dashboards", int64(len(ds)), "resources", int64(len(l.resources.Items())))
-	var views int64
-	hasViews, storageMode := false, false
+	info := pyval.DictOf("dashboards", int64(len(ds)), "resources", int64(nres))
+	modes := map[string]bool{}
 	for _, d := range ds {
-		data, err := d.load()
+		di, err := d.info()
 		if err != nil {
 			return nil, err
 		}
-		d.mu.Lock()
-		cfg, _ := data.GetStr("config")
-		d.mu.Unlock()
-		c, ok := cfg.(*pyval.Dict)
-		if !ok {
-			continue // {"mode": "auto-gen"}
+		for i := range di.Len() {
+			k, v := di.At(i)
+			switch n, isInt := v.(int64); {
+			case isInt:
+				prev, _ := info.Get(k)
+				p, _ := prev.(int64)
+				_ = info.Set(k, p+n)
+			case k == "mode":
+				modes[v.(string)] = true
+			default:
+				_ = info.Set(k, v)
+			}
 		}
-		storageMode, hasViews = true, true
-		if v, ok := c.GetStr("views"); ok {
-			n, _ := pyval.Len(v)
-			views += int64(n)
-		}
-	}
-	if hasViews {
-		_ = info.Set("views", views)
 	}
 	mode := "auto-gen" // MODE_AUTO
-	if storageMode {
+	if modes[modeStorage] {
 		mode = modeStorage
+	} else if modes[modeYAML] {
+		mode = modeYAML
 	}
 	_ = info.Set("mode", mode)
 	return info, nil
+}
+
+// info is async_get_info.
+func (d *dashboard) info() (*pyval.Dict, error) {
+	mode := modeStorage
+	if d.yamlPath != "" {
+		mode = modeYAML
+	}
+	c, err := d.config(false)
+	switch {
+	case errors.Is(err, errConfigNotFound) && d.yamlPath != "":
+		return pyval.DictOf("mode", mode, "error", d.yamlPath+" not found"), nil
+	case errors.Is(err, errConfigNotFound):
+		return pyval.DictOf("mode", "auto-gen"), nil
+	case err != nil:
+		return nil, err
+	}
+	var views int
+	if conf, ok := c.(*pyval.Dict); ok {
+		if v, ok := conf.GetStr("views"); ok {
+			views, _ = pyval.Len(v)
+		}
+	}
+	return pyval.DictOf("mode", mode, "views", int64(views)), nil
 }
 
 func (l *Lovelace) wsListDashboards(c *wsapi.Conn, m *wsapi.Msg) error {

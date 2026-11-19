@@ -22,6 +22,8 @@ type goldenCase struct {
 	Logs       []string        `json:"logs"`
 	// Core is the validated homeassistant section, null when invalid.
 	Core json.RawMessage `json:"core"`
+	// Sections are the validated frontend and lovelace sections.
+	Sections map[string]json.RawMessage `json:"sections"`
 }
 
 // differs are the cases hago does not match, and why.
@@ -80,6 +82,7 @@ func TestGolden(t *testing.T) {
 			var warnings []Item
 			var logged []string
 			for _, w := range r.Warnings {
+				w.Message = strings.ReplaceAll(w.Message, dir, "<config>")
 				switch {
 				case strings.Contains(w.Message, "hago does not support"):
 				case slices.Contains(c.Logs, w.Message):
@@ -117,6 +120,19 @@ func TestGolden(t *testing.T) {
 			}
 			if got, want := dumps(t, core), dumps(t, want); got != want {
 				t.Errorf("core:\n got %s\nwant %s", got, want)
+			}
+			for _, d := range []string{"frontend", "lovelace"} {
+				got, _ := r.Components.GetStr(d)
+				want, err := pyval.FromJSON(c.Sections[d])
+				if c.Sections[d] == nil {
+					want, err = nil, nil
+				}
+				if err != nil {
+					t.Fatal(err)
+				}
+				if got, want := dumps(t, got), dumps(t, want); got != want {
+					t.Errorf("%s:\n got %s\nwant %s", d, got, want)
+				}
 			}
 		})
 	}

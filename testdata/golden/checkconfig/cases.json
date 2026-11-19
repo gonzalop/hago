@@ -10,6 +10,7 @@
   "warnings": {},
   "components": [],
   "core": null,
+  "sections": {},
   "logs": []
  },
  {
@@ -23,6 +24,7 @@
   "warnings": {},
   "components": [],
   "core": null,
+  "sections": {},
   "logs": []
  },
  {
@@ -36,6 +38,7 @@
   "warnings": {},
   "components": [],
   "core": null,
+  "sections": {},
   "logs": []
  },
  {
@@ -49,6 +52,7 @@
   "warnings": {},
   "components": [],
   "core": null,
+  "sections": {},
   "logs": []
  },
  {
@@ -69,6 +73,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -85,6 +90,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -113,6 +119,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -129,6 +136,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -143,6 +151,7 @@
   "warnings": {},
   "components": [],
   "core": null,
+  "sections": {},
   "logs": []
  },
  {
@@ -159,6 +168,7 @@
   "warnings": {},
   "components": [],
   "core": null,
+  "sections": {},
   "logs": []
  },
  {
@@ -177,6 +187,7 @@
   "warnings": {},
   "components": [],
   "core": null,
+  "sections": {},
   "logs": []
  },
  {
@@ -196,6 +207,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -218,6 +230,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -242,6 +255,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -258,6 +272,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -282,6 +297,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -300,6 +316,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": [
    "The api integration does not support any configuration parameters, got bar, foo. Please remove the configuration parameters from your configuration."
   ]
@@ -318,6 +335,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": [
    "The webhook integration does not support any configuration parameters, got a, b. Please remove the configuration parameters from your configuration."
   ]
@@ -336,6 +354,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -352,6 +371,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": [
    "Invalid config for 'template' at configuration.yaml, line 4: invalid template (TemplateSyntaxError: unexpected end of template, expected 'end of print statement'.) for dictionary value 'sensor->0->state', got '{{ x'",
    "Invalid config for 'template' at configuration.yaml, line 7: 'bogus' is an invalid option for 'template', check: binary_sensor->0->bogus"
@@ -371,6 +391,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": [
    "Invalid config for 'template' at configuration.yaml, line 5: expected SensorDeviceClass or one of 'date', 'enum', 'timestamp', 'uptime', 'absolute_humidity', 'apparent_power', 'aqi', 'area', 'atmospheric_pressure', 'battery', 'blood_glucose_concentration', 'carbon_monoxide', 'carbon_dioxide', 'conductivity', 'current', 'data_rate', 'data_size', 'distance', 'duration', 'energy', 'energy_distance', 'energy_storage', 'frequency', 'gas', 'humidity', 'illuminance', 'irradiance', 'moisture', 'monetary', 'nitrogen_dioxide', 'nitrogen_monoxide', 'nitrous_oxide', 'ozone', 'ph', 'pm1', 'pm10', 'pm25', 'pm4', 'power_factor', 'power', 'precipitation', 'precipitation_intensity', 'pressure', 'radon', 'reactive_energy', 'reactive_power', 'signal_strength', 'sound_pressure', 'speed', 'sulphur_dioxide', 'temperature', 'temperature_delta', 'volatile_organic_compounds', 'volatile_organic_compounds_parts', 'voltage', 'volume', 'volume_storage', 'volume_flow_rate', 'water', 'weight', 'wind_direction', 'wind_speed' for dictionary value 'sensor->0->device_class', got 'nope'"
   ]
@@ -389,6 +410,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -405,6 +427,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -421,6 +444,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -452,6 +476,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -468,6 +493,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -499,6 +525,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -515,6 +542,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -539,6 +567,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -659,6 +688,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -691,6 +721,7 @@
    "customize_domain": {},
    "customize_glob": {}
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -754,6 +785,7 @@
     }
    }
   },
+  "sections": {},
   "logs": []
  },
  {
@@ -787,6 +819,7 @@
   "warnings": {},
   "components": [],
   "core": null,
+  "sections": {},
   "logs": []
  },
  {
@@ -819,6 +852,7 @@
   "warnings": {},
   "components": [],
   "core": null,
+  "sections": {},
   "logs": []
  },
  {
@@ -842,6 +876,7 @@
   "warnings": {},
   "components": [],
   "core": null,
+  "sections": {},
   "logs": []
  },
  {
@@ -866,6 +901,389 @@
    "customize": {},
    "customize_domain": {},
    "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "frontend_ok",
+  "yaml": "frontend:\n  themes:\n    happy:\n      primary-color: red\n      text: 5\n      modes:\n        dark:\n          primary-color: black\n    legacy:\n      a: b\n    7: {}\n  extra_module_url: /local/a.js\n  extra_js_url_es5: [/local/b.js, 3]\n  development_pr: '12'\n  github_token: abc\n  javascript_version: latest\n  extra_html_url: [x]\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "frontend"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "frontend": {
+    "themes": {
+     "happy": {
+      "primary-color": "red",
+      "text": "5",
+      "modes": {
+       "dark": {
+        "primary-color": "black"
+       }
+      }
+     },
+     "legacy": {
+      "a": "b"
+     },
+     "7": {}
+    },
+    "extra_module_url": [
+     "/local/a.js"
+    ],
+    "extra_js_url_es5": [
+     "/local/b.js",
+     "3"
+    ],
+    "development_pr": 12,
+    "github_token": "abc",
+    "javascript_version": "latest",
+    "extra_html_url": [
+     "x"
+    ]
+   }
+  },
+  "logs": []
+ },
+ {
+  "name": "frontend_null",
+  "yaml": "frontend:\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "frontend"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "frontend": {}
+  },
+  "logs": []
+ },
+ {
+  "name": "frontend_theme_modes",
+  "yaml": "frontend:\n  themes:\n    empty_modes:\n      modes: {}\n    bad_mode:\n      modes:\n        dusk: {}\n    ok:\n      x: y\n",
+  "errors": {
+   "frontend": [
+    "Invalid config for 'frontend' at configuration.yaml, line 2: 'dusk' is an invalid option for 'frontend', check: frontend->themes->modes->dusk",
+    {
+     "themes": {
+      "empty_modes": {
+       "modes": {}
+      },
+      "bad_mode": {
+       "modes": {
+        "dusk": {}
+       }
+      },
+      "ok": {
+       "x": "y"
+      }
+     }
+    }
+   ]
+  },
+  "warnings": {},
+  "components": [
+   "homeassistant"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": [
+   "Theme empty_modes is invalid: at least one of ['light', 'dark'] is required at 'modes'"
+  ]
+ },
+ {
+  "name": "frontend_theme_bad",
+  "yaml": "frontend:\n  themes:\n    a:\n      x: y\n    nested:\n      b:\n        c: d\n    num: 5\n",
+  "errors": {
+   "frontend": [
+    "Invalid config for 'frontend' at configuration.yaml, line 2: value should be a string for dictionary value 'frontend->themes->b', got None",
+    {
+     "themes": {
+      "a": {
+       "x": "y"
+      },
+      "nested": {
+       "b": {
+        "c": "d"
+       }
+      },
+      "num": 5
+     }
+    }
+   ]
+  },
+  "warnings": {},
+  "components": [
+   "homeassistant"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "frontend_themes_list",
+  "yaml": "frontend:\n  themes: [a]\n",
+  "errors": {
+   "frontend": [
+    "Invalid config for 'frontend' at configuration.yaml, line 2: expected dict for dictionary value 'frontend->themes', got ['a']",
+    {
+     "themes": [
+      "a"
+     ]
+    }
+   ]
+  },
+  "warnings": {},
+  "components": [
+   "homeassistant"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "frontend_bad",
+  "yaml": "frontend:\n  development_pr: 3\n  development_repo: /nonexistent_xyz\n  extra_module_url:\n    a: 1\n  bogus: 1\n",
+  "errors": {
+   "frontend": [
+    "Invalid config for 'frontend' at configuration.yaml, line 2: some but not all values in the same group of inclusion 'development_pr' 'frontend-><development_pr>', got 3\nInvalid config for 'frontend' at configuration.yaml, line 3: not a directory for dictionary value 'frontend->development_repo', got '/nonexistent_xyz'\nInvalid config for 'frontend' at configuration.yaml, line 4: value should be a string 'frontend->extra_module_url->0', got None\nInvalid config for 'frontend' at configuration.yaml, line 6: 'bogus' is an invalid option for 'frontend', check: frontend->bogus",
+    {
+     "development_pr": 3,
+     "development_repo": "/nonexistent_xyz",
+     "extra_module_url": {
+      "a": 1
+     },
+     "bogus": 1
+    }
+   ]
+  },
+  "warnings": {},
+  "components": [
+   "homeassistant"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "lovelace_ok",
+  "yaml": "frontend:\nlovelace:\n  mode: yaml\n  resource_mode: YAML\n  resources:\n    - url: /local/x.js\n      type: module\n  dashboards:\n    lovelace-test:\n      mode: yaml\n      filename: dash.yaml\n      title: T\n      icon: mdi:x\n      show_in_sidebar: no\n    lovelace:\n      mode: yaml\n      title: 5\n      filename: ui.yaml\n      require_admin: 'on'\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "lovelace",
+   "frontend"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "frontend": {},
+   "lovelace": {
+    "resource_mode": "yaml",
+    "resources": [
+     {
+      "url": "/local/x.js",
+      "type": "module"
+     }
+    ],
+    "dashboards": {
+     "lovelace-test": {
+      "mode": "yaml",
+      "filename": "dash.yaml",
+      "title": "T",
+      "icon": "mdi:x",
+      "show_in_sidebar": false,
+      "require_admin": false
+     },
+     "lovelace": {
+      "mode": "yaml",
+      "title": "5",
+      "filename": "ui.yaml",
+      "require_admin": true,
+      "show_in_sidebar": true
+     }
+    }
+   }
+  },
+  "logs": [
+   "The 'mode' option near <config>/configuration.yaml:3 has been removed, please remove it from your configuration"
+  ]
+ },
+ {
+  "name": "lovelace_bad",
+  "yaml": "frontend:\nlovelace:\n  resource_mode: other\n  resources:\n    - type: x\n      url: y\n    - 5\n  dashboards:\n    nohyphen:\n      mode: yaml\n      title: A\n      filename: a.yaml\n",
+  "errors": {
+   "lovelace": [
+    "Invalid config for 'lovelace' at configuration.yaml, line 3: value must be one of ['storage', 'yaml'] for dictionary value 'lovelace->resource_mode', got 'other'\nInvalid config for 'lovelace' at configuration.yaml, line 4: expected a mapping 'lovelace->resources->1', got 5\nInvalid config for 'lovelace' at configuration.yaml, line 5: value must be one of ['css', 'html', 'js', 'module'] for dictionary value 'lovelace->resources->0->type', got 'x'\nInvalid config for 'lovelace' at configuration.yaml, line 8: Url path needs to contain a hyphen (-) for dictionary value 'lovelace->dashboards', got {'nohyphen': {'mode': 'yaml', 'title': 'A', 'filename': 'a.yaml'}}",
+    {
+     "resource_mode": "other",
+     "resources": [
+      {
+       "type": "x",
+       "url": "y"
+      },
+      5
+     ],
+     "dashboards": {
+      "nohyphen": {
+       "mode": "yaml",
+       "title": "A",
+       "filename": "a.yaml"
+      }
+     }
+    }
+   ]
+  },
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "frontend"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "frontend": {}
+  },
+  "logs": []
+ },
+ {
+  "name": "lovelace_bad_slug",
+  "yaml": "lovelace:\n  dashboards:\n    Bad-Slug:\n      mode: yaml\n      title: A\n      filename: a.yaml\n",
+  "errors": {},
+  "warnings": {
+   "lovelace": [
+    "Invalid config for 'lovelace' at configuration.yaml, line 2: invalid slug Bad-Slug (try bad-slug) for dictionary value 'lovelace->dashboards', got {'Bad-Slug': {'mode': 'yaml', 'title': 'A', 'filename': 'a.yaml'}}",
+    {
+     "dashboards": {
+      "Bad-Slug": {
+       "mode": "yaml",
+       "title": "A",
+       "filename": "a.yaml"
+      }
+     }
+    }
+   ]
+  },
+  "components": [
+   "homeassistant"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "lovelace_bad_dashboard",
+  "yaml": "default_config:\nlovelace:\n  dashboards:\n    my-dash:\n      mode: storage\n      filename: ../x\n      title: A\n      icon: nope\n      bogus: 1\n    other-dash: 5\n",
+  "errors": {
+   "lovelace": [
+    "Invalid config for 'lovelace' at configuration.yaml, line 10: expected a mapping for dictionary value 'lovelace->dashboards->other-dash', got 5\nInvalid config for 'lovelace' at configuration.yaml, line 5: not a valid value for dictionary value 'lovelace->dashboards->my-dash->mode', got 'storage'\nInvalid config for 'lovelace' at configuration.yaml, line 6: Invalid path for dictionary value 'lovelace->dashboards->my-dash->filename', got '../x'\nInvalid config for 'lovelace' at configuration.yaml, line 8: Icons should be specified in the form \"prefix:name\" for dictionary value 'lovelace->dashboards->my-dash->icon', got 'nope'\nInvalid config for 'lovelace' at configuration.yaml, line 9: 'bogus' is an invalid option for 'lovelace', check: lovelace->dashboards->my-dash->bogus",
+    {
+     "dashboards": {
+      "my-dash": {
+       "mode": "storage",
+       "filename": "../x",
+       "title": "A",
+       "icon": "nope",
+       "bogus": 1
+      },
+      "other-dash": 5
+     }
+    }
+   ]
+  },
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "default_config"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "lovelace_null",
+  "yaml": "lovelace:\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "lovelace"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "lovelace": {
+    "resource_mode": "storage"
+   }
+  },
+  "logs": []
+ },
+ {
+  "name": "lovelace_empty",
+  "yaml": "lovelace: {}\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "lovelace"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "lovelace": {
+    "resource_mode": "storage"
+   }
   },
   "logs": []
  }

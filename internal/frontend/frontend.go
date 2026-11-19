@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/gonzalop/hago/internal/auth"
+	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/httpapi"
@@ -58,6 +59,11 @@ type Options struct {
 	// Onboarded reports whether onboarding is done; until then the index
 	// redirects to /onboarding.html. nil counts as done.
 	Onboarded func() bool
+	// YAML is the validated frontend section (ConfigSchema); nil is
+	// empty.
+	YAML *pyval.Dict
+	// LoadYAML loads configuration.yaml, for reload_themes.
+	LoadYAML func() (*config.Config, error)
 }
 
 // Panel is a sidebar panel (Panel).
@@ -83,26 +89,34 @@ type Frontend struct {
 	panelsConfig *pyval.Dict // url_path -> overrides (frontend_panels store)
 	panelsStore  *storage.Store
 
-	themes       *pyval.Dict // themes: YAML, empty until hago reads YAML
+	themes       *pyval.Dict // the YAML themes
 	defaultTheme string
 	defaultDark  any // string or nil
 	themesStore  *storage.Store
+	themeColor   string // MANIFEST_JSON["theme_color"]
+	loadYAML     func() (*config.Config, error)
+
+	// extraModules and extraES5 are the extra_module_url and
+	// extra_js_url_es5 URL managers' sets.
+	extraModules, extraES5 *pyval.List
 
 	userStores  map[string]*dataStore
 	systemStore *dataStore
 
-	fsys      fs.FS
-	dev       bool // serving Options.Dir: the index is re-read each time
-	config    *coreconfig.Config
-	onboarded func() bool
-	index     []byte
+	fsys       fs.FS
+	dev        bool // serving Options.Dir: the index is re-read each time
+	config     *coreconfig.Config
+	onboarded  func() bool
+	index      []byte
+	indexColor string // the theme color index was rendered with
 }
 
 // New returns the frontend with an empty panel registry and the system
 // data loaded.
 func New(h *core.Hass) (*Frontend, error) {
 	f := &Frontend{hass: h, log: h.Log, panelsConfig: pyval.NewDict(), themes: pyval.NewDict(),
-		defaultTheme: DefaultTheme, userStores: map[string]*dataStore{}}
+		defaultTheme: DefaultTheme, themeColor: defaultThemeColor, userStores: map[string]*dataStore{},
+		extraModules: pyval.NewList(), extraES5: pyval.NewList()}
 	f.systemStore = newDataStore(h, "frontend.system_data", time.Second)
 	return f, f.systemStore.load()
 }
@@ -199,6 +213,12 @@ func (f *Frontend) Setup(o Options) error {
 	}
 	f.onboarded = o.Onboarded
 	f.config = o.Config
+	f.loadYAML = o.LoadYAML
+	conf := o.YAML
+	if conf == nil {
+		conf = pyval.NewDict()
+	}
+	o.Dir = f.applyYAML(conf, o.Dir)
 	f.panelsStore = storage.New(f.hass, 1, 1, "frontend_panels", storage.Options{})
 	if v, err := f.panelsStore.Load(); err != nil {
 		return err
@@ -207,7 +227,7 @@ func (f *Frontend) Setup(o Options) error {
 	} else if v != nil {
 		f.log.Warn("Ignoring invalid panel storage data")
 	}
-	if err := f.setupThemes(); err != nil {
+	if err := f.setupThemes(get(conf, "themes")); err != nil {
 		return err
 	}
 	f.registerWS(o.WS)
@@ -232,7 +252,62 @@ func (f *Frontend) Setup(o Options) error {
 	return nil
 }
 
-func (f *Frontend) setupThemes() error {
+func get(d *pyval.Dict, k string) any {
+	v, _ := d.GetStr(k)
+	return v
+}
+
+// applyYAML takes the options of the frontend section and returns the
+// frontend directory to serve.
+//
+// shortcut: development_pr is not downloaded (HA fetches the PR's build
+// from GitHub); the embedded frontend is served instead.
+func (f *Frontend) applyYAML(conf *pyval.Dict, dir string) string {
+	for _, key := range []string{"extra_html_url", "extra_html_url_es5", "javascript_version"} {
+		if _, ok := conf.GetStr(key); ok {
+			f.log.Error("Please remove " + key + " from your frontend config. It is no longer supported")
+		}
+	}
+	repo, _ := get(conf, "development_repo").(string)
+	pr := get(conf, "development_pr")
+	if repo != "" && pr != nil {
+		f.log.Warn("Both development_repo and development_pr are specified for frontend. " +
+			"Using development_repo, remove development_repo to use automatic PR download")
+		pr = nil
+	}
+	if pr != nil {
+		f.log.Error("Failed to download PR #" + pyval.Str(pr) + ": hago does not download frontend builds, falling back to the integrated frontend")
+	}
+	// HA's URL managers keep frozensets; hago keeps the config order.
+	f.extraModules = uniqueURLs(get(conf, "extra_module_url"))
+	f.extraES5 = uniqueURLs(get(conf, "extra_js_url_es5"))
+	if dir == "" && repo != "" {
+		dir = repo + "/hass_frontend" // _frontend_root
+	}
+	return dir
+}
+
+func uniqueURLs(v any) *pyval.List {
+	out := pyval.NewList()
+	l, _ := v.(*pyval.List)
+	if l == nil {
+		return out
+	}
+	seen := map[string]bool{}
+	for _, it := range l.Items {
+		if s := pyval.Str(it); !seen[s] {
+			seen[s] = true
+			out.Items = append(out.Items, s)
+		}
+	}
+	return out
+}
+
+// setupThemes is _async_setup_themes.
+func (f *Frontend) setupThemes(themes any) error {
+	if d, ok := themes.(*pyval.Dict); ok {
+		f.themes = d
+	}
 	f.themesStore = storage.New(f.hass, 1, 1, "frontend_theme", storage.Options{})
 	v, err := f.themesStore.Load()
 	if err != nil {
@@ -332,7 +407,7 @@ func (f *Frontend) setupHTTP(o Options) error {
 	}
 	if err := srv.RegisterView(&httpapi.View{URL: "/manifest.json", Name: "manifestjson", NoAuth: true, CORSAllowed: true,
 		Methods: map[string]httpapi.HandlerFunc{"GET": func(w http.ResponseWriter, r *http.Request) error {
-			return httpapi.WriteBody(w, r, http.StatusOK, "application/manifest+json", manifestJSON())
+			return httpapi.WriteBody(w, r, http.StatusOK, "application/manifest+json", f.manifest())
 		}}}); err != nil {
 		return err
 	}
@@ -363,7 +438,7 @@ func (f *Frontend) serveIndex(w http.ResponseWriter, r *http.Request) error {
 func (f *Frontend) renderIndex() ([]byte, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	if f.index != nil {
+	if f.index != nil && f.indexColor == f.themeColor {
 		return f.index, nil
 	}
 	src, err := readFile(f.fsys, "index.html")
@@ -374,21 +449,19 @@ func (f *Frontend) renderIndex() ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	// shortcut: extra_module_url / extra_js_url_es5 come from YAML (stage 3).
-	out, err := t.Render(map[string]any{"theme_color": defaultThemeColor,
-		"extra_modules": pyval.NewList(), "extra_js_es5": pyval.NewList()}, nil)
+	out, err := t.Render(map[string]any{"theme_color": f.themeColor,
+		"extra_modules": f.extraModules, "extra_js_es5": f.extraES5}, nil)
 	if err != nil {
 		return nil, err
 	}
 	if !f.dev {
-		f.index = []byte(out)
+		f.index, f.indexColor = []byte(out), f.themeColor
 	}
 	return []byte(out), nil
 }
 
-// manifestJSON is MANIFEST_JSON.json: sorted keys. The theme color only
-// changes with a YAML theme, which hago does not load yet.
-func manifestJSON() []byte {
+// manifestJSON is MANIFEST_JSON.json: sorted keys.
+func manifestJSON(themeColor string) []byte {
 	icon := func(kind string, size int) *pyval.Dict {
 		s := pyval.Str(int64(size))
 		return pyval.DictOf("purpose", kind, "sizes", s+"x"+s, "src", "/static/icons/"+map[string]string{
@@ -408,7 +481,7 @@ func manifestJSON() []byte {
 		"lang", "en-US", "name", "Home Assistant", "prefer_related_applications", true,
 		"related_applications", pyval.NewList(pyval.DictOf("id", "io.homeassistant.companion.android", "platform", "play")),
 		"screenshots", pyval.NewList(pyval.DictOf("sizes", "413x792", "src", "/static/images/screenshots/screenshot-1.png", "type", "image/png")),
-		"short_name", "Home Assistant", "start_url", "/?homescreen=1", "theme_color", defaultThemeColor,
+		"short_name", "Home Assistant", "start_url", "/?homescreen=1", "theme_color", themeColor,
 	))
 	return b
 }
@@ -440,19 +513,65 @@ func (f *Frontend) registerServices(am *auth.Manager) {
 		}
 		return v.(*pyval.Dict), nil
 	}, func(call *core.ServiceCall) error { f.setTheme(call.Data); return nil })
-	am.RegisterAdminService(Domain, "reload_themes", nil, func(*core.ServiceCall) error {
-		// shortcut: themes come from YAML (stage 3); reloading finds none.
-		f.mu.Lock()
-		f.themes = pyval.NewDict()
-		if !f.themeExists(f.defaultTheme) {
-			f.defaultTheme = DefaultTheme
+	am.RegisterAdminService(Domain, "reload_themes", nil, func(*core.ServiceCall) error { return f.reloadThemes() })
+}
+
+// reloadThemes is _reload_themes.
+func (f *Frontend) reloadThemes() error {
+	c, err := f.loadYAML()
+	if err != nil {
+		return err
+	}
+	sec, _ := get(c.Data, Domain).(*pyval.Dict)
+	var themes any = pyval.NewDict()
+	if sec != nil {
+		if t, ok := sec.GetStr("themes"); ok {
+			themes = t
 		}
-		if s, ok := f.defaultDark.(string); ok && !f.themeExists(s) {
+	}
+	v, err := validateThemes(func(m string) { f.log.Error(m) })(themes)
+	if err != nil {
+		return &core.HomeAssistantError{Msg: "Failed to reload themes: " + err.Error()}
+	}
+	f.mu.Lock()
+	f.themes = v.(*pyval.Dict)
+	if _, ok := f.themes.GetStr(f.defaultTheme); !ok {
+		f.defaultTheme = DefaultTheme
+	}
+	if s, ok := f.defaultDark.(string); ok && s != "" {
+		if _, ok := f.themes.GetStr(s); !ok {
 			f.defaultDark = nil
 		}
-		f.mu.Unlock()
-		return f.hass.Bus.Fire(eventThemesUpdated, nil, core.OriginLocal, nil)
-	})
+	}
+	f.mu.Unlock()
+	return f.updateThemeAndFire()
+}
+
+// manifest is MANIFEST_JSON.json.
+func (f *Frontend) manifest() []byte {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	return manifestJSON(f.themeColor)
+}
+
+// updateThemeAndFire is async_update_theme_and_fire_event.
+func (f *Frontend) updateThemeAndFire() error {
+	f.mu.Lock()
+	f.themeColor = defaultThemeColor
+	if f.defaultTheme != DefaultTheme {
+		t, _ := f.themes.GetStr(f.defaultTheme)
+		if d, ok := t.(*pyval.Dict); ok {
+			c, ok := d.GetStr("app-header-background-color")
+			if !ok {
+				c, ok = d.GetStr("primary-color")
+			}
+			if ok {
+				f.themeColor = pyval.Str(c)
+			}
+		}
+	}
+	f.mu.Unlock()
+	return f.hass.Bus.Fire(eventThemesUpdated, nil, core.OriginLocal, nil)
 }
 
 // setTheme is _set_theme.
@@ -491,5 +610,5 @@ func (f *Frontend) setTheme(data *pyval.Dict) {
 		defer f.mu.Unlock()
 		return pyval.DictOf(keyDefaultTheme, f.defaultTheme, keyDefaultDark, f.defaultDark)
 	}, themesSaveDelay)
-	_ = f.hass.Bus.Fire(eventThemesUpdated, nil, core.OriginLocal, nil)
+	_ = f.updateThemeAndFire()
 }

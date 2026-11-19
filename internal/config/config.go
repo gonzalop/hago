@@ -235,6 +235,7 @@ func pathStr(m any) string {
 func (c *Config) byPath(path []any) (any, bool) {
 	var v any = c.Data
 	for _, k := range path {
+		k = bareKey(k)
 		switch x := v.(type) {
 		case *pyval.Dict:
 			var ok bool
@@ -296,11 +297,20 @@ func (c *Config) annotation(path []any) (hayaml.Pos, bool) {
 	return hayaml.Pos{}, false
 }
 
+// bareKey is k, with a group's VirtualPathComponent as its name (it
+// compares equal to it in Python).
+func bareKey(k any) any {
+	if g, ok := k.(schema.Group); ok {
+		return string(g)
+	}
+	return k
+}
+
 // keyAnnotation is find_annotation_for_key.
 func (c *Config) keyAnnotation(path []any, tail any) (hayaml.Pos, bool) {
 	d, _ := c.byPath(path)
 	if dict, ok := d.(*pyval.Dict); ok {
-		return c.Refs.Key(dict, tail)
+		return c.Refs.Key(dict, bareKey(tail))
 	}
 	return hayaml.Pos{}, false
 }

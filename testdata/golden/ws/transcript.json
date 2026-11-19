@@ -1,6 +1,6 @@
 {
  "client_id": "http://127.0.0.1:8123/",
- "configuration_yaml": "homeassistant:\n  auth_mfa_modules: []\n  packages:\n    pk:\n      group:\n        pkg_g:\n          name: Package group\n          entities: input_boolean.ga\nhttp:\n  server_host: 127.0.0.1\n  server_port: {port}\nauth:\nconfig:\nfrontend:\nlovelace:\nwebsocket_api:\ninput_boolean:\ninput_button:\ninput_number:\ninput_text:\ninput_select:\ninput_datetime:\ncounter:\ntag:\ntimer:\nschedule:\ngroup:\n  yaml_g:\n    name: YAML group\n    entities: input_boolean.ga, cover.x\n  Kitchen Stuff: input_boolean.gb\n  plain:\ntemplate:\n  - sensor:\n      - name: WS template\n        state: \"{{{{ states('input_boolean.tpl') }}}}\"\n        icon: \"{{{{ 'mdi:check' if is_state('input_boolean.tpl', 'on') else 'mdi:close' }}}}\"\n",
+ "configuration_yaml": "homeassistant:\n  auth_mfa_modules: []\n  packages:\n    pk:\n      group:\n        pkg_g:\n          name: Package group\n          entities: input_boolean.ga\nhttp:\n  server_host: 127.0.0.1\n  server_port: {port}\nauth:\nconfig:\nfrontend:\n  themes:\n    golden:\n      primary-color: '#123456'\nlovelace:\n  dashboards:\n    yaml-dash:\n      mode: yaml\n      title: YAML dash\n      icon: mdi:file\n      filename: yaml-dash.yaml\n      show_in_sidebar: false\nwebsocket_api:\ninput_boolean:\ninput_button:\ninput_number:\ninput_text:\ninput_select:\ninput_datetime:\ncounter:\ntag:\ntimer:\nschedule:\ngroup:\n  yaml_g:\n    name: YAML group\n    entities: input_boolean.ga, cover.x\n  Kitchen Stuff: input_boolean.gb\n  plain:\ntemplate:\n  - sensor:\n      - name: WS template\n        state: \"{{{{ states('input_boolean.tpl') }}}}\"\n        icon: \"{{{{ 'mdi:check' if is_state('input_boolean.tpl', 'on') else 'mdi:close' }}}}\"\n",
  "scenarios": [
   {
    "name": "auth_no_token",
@@ -1284,7 +1284,7 @@
      "send": "{\"id\": 12600, \"type\": \"frontend/get_themes\"}",
      "barrier": 12601,
      "recv": [
-      "{\"id\":12600,\"type\":\"result\",\"success\":true,\"result\":{\"themes\":{},\"default_theme\":\"default\",\"default_dark_theme\":null}}"
+      "{\"id\":12600,\"type\":\"result\",\"success\":true,\"result\":{\"themes\":{\"golden\":{\"primary-color\":\"#123456\"}},\"default_theme\":\"default\",\"default_dark_theme\":null}}"
      ],
      "closed": false
     },
@@ -1540,7 +1540,7 @@
      "send": "{\"id\": 15600, \"type\": \"lovelace/dashboards/list\"}",
      "barrier": 15601,
      "recv": [
-      "{\"id\":15600,\"type\":\"result\",\"success\":true,\"result\":[]}"
+      "{\"id\":15600,\"type\":\"result\",\"success\":true,\"result\":[{\"mode\":\"yaml\",\"title\":\"YAML dash\",\"icon\":\"mdi:file\",\"filename\":\"yaml-dash.yaml\",\"show_in_sidebar\":false,\"require_admin\":false,\"url_path\":\"yaml-dash\"}]}"
      ],
      "closed": false
     },
@@ -1556,7 +1556,7 @@
      "send": "{\"id\": 15800, \"type\": \"lovelace/dashboards/create\", \"url_path\": \"profile\", \"title\": \"Mine\", \"allow_single_word\": true}",
      "barrier": 15801,
      "recv": [
-      "{\"id\":15800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"home_assistant_error\",\"message\":\"url_already_exists\",\"translation_key\":\"url_already_exists\",\"translation_placeholders\":{\"url\":\"profile\"},\"translation_domain\":\"lovelace\"}}"
+      "{\"id\":15800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"home_assistant_error\",\"message\":\"The URL \\\"profile\\\" is already in use. Please choose a different one\",\"translation_key\":\"url_already_exists\",\"translation_placeholders\":{\"url\":\"profile\"},\"translation_domain\":\"lovelace\"}}"
      ],
      "closed": false
     },
@@ -1572,7 +1572,7 @@
      "send": "{\"id\": 16000, \"type\": \"lovelace/dashboards/create\", \"url_path\": \"my-dash\", \"title\": \"Again\"}",
      "barrier": 16001,
      "recv": [
-      "{\"id\":16000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"home_assistant_error\",\"message\":\"url_already_exists\",\"translation_key\":\"url_already_exists\",\"translation_placeholders\":{\"url\":\"my-dash\"},\"translation_domain\":\"lovelace\"}}"
+      "{\"id\":16000,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"home_assistant_error\",\"message\":\"The URL \\\"my-dash\\\" is already in use. Please choose a different one\",\"translation_key\":\"url_already_exists\",\"translation_placeholders\":{\"url\":\"my-dash\"},\"translation_domain\":\"lovelace\"}}"
      ],
      "closed": false
     },
@@ -1588,7 +1588,7 @@
      "send": "{\"id\": 16200, \"type\": \"lovelace/dashboards/list\"}",
      "barrier": 16201,
      "recv": [
-      "{\"id\":16200,\"type\":\"result\",\"success\":true,\"result\":[{\"id\":\"my_dash\",\"url_path\":\"my-dash\",\"title\":\"Mine\",\"icon\":\"mdi:star\",\"require_admin\":false,\"show_in_sidebar\":true,\"mode\":\"storage\"}]}"
+      "{\"id\":16200,\"type\":\"result\",\"success\":true,\"result\":[{\"mode\":\"yaml\",\"title\":\"YAML dash\",\"icon\":\"mdi:file\",\"filename\":\"yaml-dash.yaml\",\"show_in_sidebar\":false,\"require_admin\":false,\"url_path\":\"yaml-dash\"},{\"id\":\"my_dash\",\"url_path\":\"my-dash\",\"title\":\"Mine\",\"icon\":\"mdi:star\",\"require_admin\":false,\"show_in_sidebar\":true,\"mode\":\"storage\"}]}"
      ],
      "closed": false
     },
@@ -5926,22 +5926,225 @@
    }
   },
   {
-   "name": "revoke",
+   "name": "yaml_frontend",
    "steps": [
     {
-     "send": "{\"id\": 63900, \"type\": \"auth/refresh_tokens\"}",
-     "capture": {
-      "current_token_id": "cur"
-     },
+     "send": "{\"id\": 63900, \"type\": \"subscribe_events\", \"event_type\": \"lovelace_updated\"}",
      "barrier": 63901,
      "recv": [
-      "{\"id\":63900,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+      "{\"id\":63900,\"type\":\"result\",\"success\":true,\"result\":null}"
      ],
      "closed": false
     },
     {
-     "send": "{\"id\":64000,\"type\":\"auth/delete_refresh_token\",\"refresh_token_id\":\"{cur}\"}",
+     "send": "{\"id\": 64000, \"type\": \"subscribe_events\", \"event_type\": \"themes_updated\"}",
      "barrier": 64001,
+     "recv": [
+      "{\"id\":64000,\"type\":\"result\",\"success\":true,\"result\":null}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 64100, \"type\": \"lovelace/dashboards/list\"}",
+     "barrier": 64101,
+     "recv": [
+      "{\"id\":64100,\"type\":\"result\",\"success\":true,\"result\":[{\"mode\":\"yaml\",\"title\":\"YAML dash\",\"icon\":\"mdi:file\",\"filename\":\"yaml-dash.yaml\",\"show_in_sidebar\":false,\"require_admin\":false,\"url_path\":\"yaml-dash\"}]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 64200, \"type\": \"lovelace/config\", \"url_path\": \"yaml-dash\"}",
+     "barrier": 64201,
+     "recv": [
+      "{\"id\":64200,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"config_not_found\",\"message\":\"No config found.\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "write_file": [
+      "yaml-dash.yaml",
+      "title: Hi\nviews:\n  - title: V\n    cards: []\n"
+     ],
+     "barrier": 64202,
+     "recv": [],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 64300, \"type\": \"lovelace/config\", \"url_path\": \"yaml-dash\"}",
+     "barrier": 64301,
+     "recv": [
+      "{\"id\":64300,\"type\":\"result\",\"success\":true,\"result\":{\"title\":\"Hi\",\"views\":[{\"title\":\"V\",\"cards\":[]}]}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 64400, \"type\": \"lovelace/config\", \"url_path\": \"yaml-dash\"}",
+     "barrier": 64401,
+     "recv": [
+      "{\"id\":64400,\"type\":\"result\",\"success\":true,\"result\":{\"title\":\"Hi\",\"views\":[{\"title\":\"V\",\"cards\":[]}]}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 64500, \"type\": \"lovelace/config\", \"url_path\": \"yaml-dash\", \"force\": true}",
+     "barrier": 64501,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"lovelace_updated\",\"data\":{\"url_path\":\"yaml-dash\"},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid244}\",\"parent_id\":null,\"user_id\":null}},\"id\":63900}",
+      "{\"id\":64500,\"type\":\"result\",\"success\":true,\"result\":{\"title\":\"Hi\",\"views\":[{\"title\":\"V\",\"cards\":[]}]}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 64600, \"type\": \"lovelace/config/save\", \"url_path\": \"yaml-dash\", \"config\": {\"views\": []}}",
+     "barrier": 64601,
+     "recv": [
+      "{\"id\":64600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"error\",\"message\":\"Not supported\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 64700, \"type\": \"lovelace/config/delete\", \"url_path\": \"yaml-dash\"}",
+     "barrier": 64701,
+     "recv": [
+      "{\"id\":64700,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"error\",\"message\":\"Not supported\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 64800, \"type\": \"lovelace/dashboards/create\", \"url_path\": \"yaml-dash\", \"title\": \"Dup\"}",
+     "barrier": 64801,
+     "recv": [
+      "{\"id\":64800,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"home_assistant_error\",\"message\":\"The URL \\\"yaml-dash\\\" is already in use. Please choose a different one\",\"translation_key\":\"url_already_exists\",\"translation_placeholders\":{\"url\":\"yaml-dash\"},\"translation_domain\":\"lovelace\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 64900, \"type\": \"call_service\", \"domain\": \"lovelace\", \"service\": \"reload_resources\"}",
+     "barrier": 64901,
+     "recv": [
+      "{\"id\":64900,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"service_validation_error\",\"message\":\"Validation error: Dashboard resources can only be reloaded when they are configured in YAML\",\"translation_key\":\"resources_not_yaml_mode\",\"translation_placeholders\":null,\"translation_domain\":\"lovelace\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 65000, \"type\": \"frontend/get_themes\"}",
+     "barrier": 65001,
+     "recv": [
+      "{\"id\":65000,\"type\":\"result\",\"success\":true,\"result\":{\"themes\":{\"golden\":{\"primary-color\":\"#123456\"}},\"default_theme\":\"default\",\"default_dark_theme\":null}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 65100, \"type\": \"call_service\", \"domain\": \"frontend\", \"service\": \"set_theme\", \"service_data\": {\"name\": \"golden\"}}",
+     "barrier": 65101,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"themes_updated\",\"data\":{},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid245}\",\"parent_id\":null,\"user_id\":null}},\"id\":64000}",
+      "{\"id\":65100,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid246}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 65200, \"type\": \"call_service\", \"domain\": \"frontend\", \"service\": \"set_theme\", \"service_data\": {\"name\": \"golden\", \"mode\": \"dark\"}}",
+     "barrier": 65201,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"themes_updated\",\"data\":{},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid247}\",\"parent_id\":null,\"user_id\":null}},\"id\":64000}",
+      "{\"id\":65200,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid248}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 65300, \"type\": \"frontend/get_themes\"}",
+     "barrier": 65301,
+     "recv": [
+      "{\"id\":65300,\"type\":\"result\",\"success\":true,\"result\":{\"themes\":{\"golden\":{\"primary-color\":\"#123456\"}},\"default_theme\":\"golden\",\"default_dark_theme\":\"golden\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "config_yaml": "frontend:\n  themes:\n    other:\n      app-header-background-color: '#abcdef'\n    5:\n      x: 1\n    bad:\n      modes: {}\n",
+     "barrier": 65302,
+     "recv": [],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 65400, \"type\": \"call_service\", \"domain\": \"frontend\", \"service\": \"reload_themes\"}",
+     "barrier": 65401,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"themes_updated\",\"data\":{},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid249}\",\"parent_id\":null,\"user_id\":null}},\"id\":64000}",
+      "{\"id\":65400,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid250}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 65500, \"type\": \"frontend/get_themes\"}",
+     "barrier": 65501,
+     "recv": [
+      "{\"id\":65500,\"type\":\"result\",\"success\":true,\"result\":{\"themes\":{\"other\":{\"app-header-background-color\":\"#abcdef\"},\"5\":{\"x\":\"1\"}},\"default_theme\":\"default\",\"default_dark_theme\":null}}"
+     ],
+     "closed": false
+    },
+    {
+     "config_yaml": "frontend:\n  themes:\n    x:\n      a:\n        b: c\n",
+     "barrier": 65502,
+     "recv": [],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 65600, \"type\": \"call_service\", \"domain\": \"frontend\", \"service\": \"reload_themes\"}",
+     "barrier": 65601,
+     "recv": [
+      "{\"id\":65600,\"type\":\"result\",\"success\":false,\"error\":{\"code\":\"home_assistant_error\",\"message\":\"Failed to reload themes: value should be a string at 'a'\"}}"
+     ],
+     "closed": false
+    },
+    {
+     "config_yaml": null,
+     "barrier": 65602,
+     "recv": [],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 65700, \"type\": \"call_service\", \"domain\": \"frontend\", \"service\": \"reload_themes\"}",
+     "barrier": 65701,
+     "recv": [
+      "{\"type\":\"event\",\"event\":{\"event_type\":\"themes_updated\",\"data\":{},\"origin\":\"LOCAL\",\"time_fired\":\"{time}\",\"context\":{\"id\":\"{ulid251}\",\"parent_id\":null,\"user_id\":null}},\"id\":64000}",
+      "{\"id\":65700,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"{ulid252}\",\"parent_id\":null,\"user_id\":\"{owner_id}\"}}}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\": 65800, \"type\": \"frontend/get_themes\"}",
+     "barrier": 65801,
+     "recv": [
+      "{\"id\":65800,\"type\":\"result\",\"success\":true,\"result\":{\"themes\":{\"golden\":{\"primary-color\":\"#123456\"}},\"default_theme\":\"default\",\"default_dark_theme\":null}}"
+     ],
+     "closed": false
+    }
+   ],
+   "hello": "{\"type\":\"auth_required\",\"ha_version\":\"2026.12.0.dev0\"}",
+   "auth": {
+    "recv": [
+     "{\"type\":\"auth_ok\",\"ha_version\":\"2026.12.0.dev0\"}"
+    ]
+   }
+  },
+  {
+   "name": "revoke",
+   "steps": [
+    {
+     "send": "{\"id\": 65900, \"type\": \"auth/refresh_tokens\"}",
+     "capture": {
+      "current_token_id": "cur"
+     },
+     "barrier": 65901,
+     "recv": [
+      "{\"id\":65900,\"type\":\"result\",\"success\":true,\"result\":[{\"auth_provider_type\":null,\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"328139cde3eb4728874c70c825f41aac\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":null,\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex1}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{cur}\",\"is_current\":true,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"},{\"auth_provider_type\":\"homeassistant\",\"client_icon\":null,\"client_id\":\"http://127.0.0.1:8123/\",\"client_name\":null,\"created_at\":\"{time}\",\"expire_at\":\"{time}\",\"id\":\"{hex3}\",\"is_current\":false,\"last_used_at\":\"{time}\",\"last_used_ip\":\"127.0.0.1\",\"type\":\"normal\"}]}"
+     ],
+     "closed": false
+    },
+    {
+     "send": "{\"id\":66000,\"type\":\"auth/delete_refresh_token\",\"refresh_token_id\":\"{cur}\"}",
+     "barrier": 66001,
      "recv": [],
      "closed": true
     }
@@ -5957,10 +6160,10 @@
    "name": "revoke_all",
    "steps": [
     {
-     "send": "{\"id\": 64100, \"type\": \"auth/delete_all_refresh_tokens\"}",
-     "barrier": 64101,
+     "send": "{\"id\": 66100, \"type\": \"auth/delete_all_refresh_tokens\"}",
+     "barrier": 66101,
      "recv": [
-      "{\"id\":64100,\"type\":\"result\",\"success\":true,\"result\":{}}"
+      "{\"id\":66100,\"type\":\"result\",\"success\":true,\"result\":{}}"
      ],
      "closed": true
     }

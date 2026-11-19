@@ -18,6 +18,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/inputnumber"
 	"github.com/gonzalop/hago/internal/components/inputselect"
 	"github.com/gonzalop/hago/internal/components/inputtext"
+	"github.com/gonzalop/hago/internal/components/lovelace"
 	"github.com/gonzalop/hago/internal/components/person"
 	"github.com/gonzalop/hago/internal/components/schedule"
 	templatecomp "github.com/gonzalop/hago/internal/components/template"
@@ -25,8 +26,10 @@ import (
 	"github.com/gonzalop/hago/internal/components/zone"
 	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/coreconfig"
+	"github.com/gonzalop/hago/internal/frontend"
 	"github.com/gonzalop/hago/internal/metadata"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/template"
 )
 
@@ -125,15 +128,25 @@ var emptySchema = map[string]bool{
 	"system_health": true, "tag": true, "webhook": true, "websocket_api": true,
 }
 
+// frontendSchemas are the CONFIG_SCHEMAs of the frontend and of its
+// dependencies hago validates (lovelace): with frontend or default_config
+// in the config, their errors are errors, not warnings. logErr gets what
+// they log.
+var frontendSchemas = map[string]func(c *config.Config, logErr func(string)) schema.Validator{
+	frontend.Domain: func(_ *config.Config, logErr func(string)) schema.Validator { return frontend.ConfigSchema(logErr) },
+	lovelace.Domain: func(c *config.Config, logErr func(string)) schema.Validator {
+		return lovelace.ConfigSchema(logErr, lovelace.Near(c))
+	},
+}
+
 // Check is async_check_ha_config_file for the config dir. log gets what
 // HA logs while loading.
 //
 // shortcut: of the integrations HA knows, hago validates group, person,
-// template, zone, the helpers (input_*, counter, timer, schedule) and the
-// ones without options; every other section is reported as not
-// supported (hago ignores it). None of the validated integrations is a
-// frontend dependency, so their errors are warnings, as in HA. Domains
-// are checked in config order (HA uses a set).
+// template, zone, frontend, lovelace, the helpers (input_*, counter,
+// timer, schedule) and the ones without options; every other section is
+// reported as not supported (hago ignores it). Domains are checked in
+// config order (HA uses a set).
 func Check(dir string, log *slog.Logger) *Result {
 	r := &Result{Components: pyval.NewDict()}
 	path := filepath.Join(dir, config.YAMLFile)
@@ -166,6 +179,7 @@ func Check(dir string, log *slog.Logger) *Result {
 		}
 	}
 	env := template.NewHAEnv()
+	frontendDeps := slices.Contains(domains, frontend.Domain) || slices.Contains(domains, "default_config")
 	for _, d := range domains {
 		switch {
 		case !metadata.Integration(d):
@@ -177,6 +191,16 @@ func Check(dir string, log *slog.Logger) *Result {
 				continue
 			}
 			if v != nil {
+				_ = r.Components.Set(d, v)
+			}
+		case frontendSchemas[d] != nil:
+			v, err := frontendSchemas[d](c, func(m string) { r.addWarning(m, d, nil) })(c.Data)
+			switch {
+			case err != nil && frontendDeps:
+				r.addError(c.SchemaError(err, d, ""), d, c.Domain(d))
+			case err != nil:
+				r.addWarning(c.SchemaError(err, d, ""), d, c.Domain(d))
+			default:
 				_ = r.Components.Set(d, v)
 			}
 		case d == templatecomp.Domain:

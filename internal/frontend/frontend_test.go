@@ -44,7 +44,7 @@ func TestGzFS(t *testing.T) {
 }
 
 func TestManifestSorted(t *testing.T) {
-	v, err := pyval.FromJSON(manifestJSON())
+	v, err := pyval.FromJSON(manifestJSON(defaultThemeColor))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -56,7 +56,7 @@ func TestManifestSorted(t *testing.T) {
 		}
 		prev = k.(string)
 	}
-	if !strings.Contains(string(manifestJSON()), `{"purpose":"maskable","sizes":"48x48","src":"/static/icons/maskable_icon-48x48.png","type":"image/png"}`) {
+	if !strings.Contains(string(manifestJSON(defaultThemeColor)), `{"purpose":"maskable","sizes":"48x48","src":"/static/icons/maskable_icon-48x48.png","type":"image/png"}`) {
 		t.Fatal("maskable icon")
 	}
 }
@@ -122,5 +122,46 @@ func TestPanels(t *testing.T) {
 	f.RemovePanel("config")
 	if f.HasPanel("config") {
 		t.Fatal("not removed")
+	}
+}
+
+// The YAML options reach the index page and the manifest: extra URLs (in
+// config order, once) and the default theme's color.
+func TestYAMLOptions(t *testing.T) {
+	h := core.New(core.Options{ConfigDir: t.TempDir(), Log: slog.New(slog.DiscardHandler)})
+	f, err := New(h)
+	if err != nil {
+		t.Fatal(err)
+	}
+	conf := pyval.DictOf("extra_module_url", pyval.NewList("/a.js", "/b.js", "/a.js"),
+		"extra_js_url_es5", pyval.NewList("/c.js"), "development_repo", "/repo")
+	if dir := f.applyYAML(conf, ""); dir != "/repo/hass_frontend" {
+		t.Fatalf("dir %q", dir)
+	}
+	if err := f.setupThemes(pyval.DictOf(
+		"plain", pyval.DictOf("primary-color", "#111111"),
+		"header", pyval.DictOf("primary-color", "#111111", "app-header-background-color", "#222222"))); err != nil {
+		t.Fatal(err)
+	}
+	f.fsys = fstest.MapFS{"index.html": {Data: []byte(
+		"{{ theme_color }}|{% for u in extra_modules %}{{ u }},{% endfor %}|{% for u in extra_js_es5 %}{{ u }},{% endfor %}")}}
+	index := func() string {
+		b, err := f.renderIndex()
+		if err != nil {
+			t.Fatal(err)
+		}
+		return string(b)
+	}
+	if got := index(); got != "#2980b9|/a.js,/b.js,|/c.js," {
+		t.Fatalf("index %q", got)
+	}
+	for name, color := range map[string]string{"plain": "#111111", "header": "#222222", DefaultTheme: defaultThemeColor} {
+		f.setTheme(pyval.DictOf("name", name))
+		if got := index(); !strings.HasPrefix(got, color+"|") {
+			t.Errorf("%s: index %q", name, got)
+		}
+		if !strings.Contains(string(f.manifest()), `"theme_color":"`+color+`"`) {
+			t.Errorf("%s: manifest %s", name, f.manifest())
+		}
 	}
 }

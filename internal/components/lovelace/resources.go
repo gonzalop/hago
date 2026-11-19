@@ -74,6 +74,20 @@ func (l *Lovelace) setupResources(ws *wsapi.API) {
 	ws.Register(alias)
 }
 
+// registerYAMLResources registers the resource list commands of
+// resource_mode yaml.
+func (l *Lovelace) registerYAMLResources(ws *wsapi.API) {
+	for _, t := range []string{"lovelace/resources", "lovelace/resources/list"} {
+		ws.Register(&wsapi.Command{Type: t, Async: true, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
+			l.resMu.Lock()
+			res := l.yamlRes
+			l.resMu.Unlock()
+			c.SendResult(m.ID, res)
+			return nil
+		}})
+	}
+}
+
 // renameType moves res_type to type.
 func renameType(d *pyval.Dict) *pyval.Dict {
 	d = d.Copy()
@@ -105,7 +119,7 @@ func (l *Lovelace) loadResources(s *storage.Store) (any, error) {
 	if err != nil || v != nil {
 		return v, err
 	}
-	c, err := l.def.config()
+	c, err := l.def.config(false)
 	if err != nil {
 		return nil, nil
 	}

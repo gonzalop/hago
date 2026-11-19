@@ -536,7 +536,10 @@ func StrKeyed(value Validator) Validator {
 
 // SlugKeys is cv.schema_with_slug_keys: a dict whose keys are slugs,
 // validated as {str: value}.
-func SlugKeys(value Validator) Validator {
+func SlugKeys(value Validator) Validator { return SlugKeysBy(Slug, value) }
+
+// SlugKeysBy is cv.schema_with_slug_keys with its slug_validator.
+func SlugKeysBy(slug, value Validator) Validator {
 	keyed := StrKeyed(value)
 	return func(v any) (any, error) {
 		d, ok := v.(*pyval.Dict)
@@ -545,7 +548,7 @@ func SlugKeys(value Validator) Validator {
 		}
 		for i := range d.Len() {
 			k, _ := d.At(i)
-			if _, err := Slug(k); err != nil {
+			if _, err := slug(k); err != nil {
 				return nil, err
 			}
 		}
@@ -589,6 +592,18 @@ func KeyedBy(key, value Validator) Validator {
 		}
 		return out, nil
 	}
+}
+
+// Path is cv.path: a string without "~" or "..".
+func Path(v any) (any, error) {
+	s, ok := v.(string)
+	if !ok {
+		return nil, Errorf("Expected a string")
+	}
+	if strings.Contains(s, "~") || strings.Contains(s, "..") {
+		return nil, Errorf("Invalid path")
+	}
+	return s, nil
 }
 
 // IsDir is probatio.IsDir: the path of an existing directory.
