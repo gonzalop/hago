@@ -10,6 +10,7 @@ import (
 	"embed"
 	"encoding/json"
 	"io/fs"
+	"slices"
 	"sort"
 )
 
@@ -57,4 +58,11 @@ func Documentation(domain string) string {
 		return ""
 	}
 	return m.Documentation
+}
+
+// Integration reports whether domain is an integration of the pinned Home
+// Assistant release.
+func Integration(domain string) bool {
+	_, ok := slices.BinarySearch(integrations, domain)
+	return ok
 }

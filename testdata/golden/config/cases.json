@@ -1,0 +1,261 @@
+[
+ {
+  "name": "invalid_domains",
+  "yaml": "group:\nfoo: []\n12: x\n\"hue \": 1\nsensor 2: {}\n",
+  "logs": [
+   "Invalid domain '12' at configuration.yaml, line 3",
+   "Invalid domain 'hue ' at configuration.yaml, line 4"
+  ],
+  "config": "{'group': {}, 'foo': {}, 'sensor 2': {}}",
+  "annotations": []
+ },
+ {
+  "name": "packages_not_dict",
+  "yaml": "homeassistant:\n  packages: 5\n",
+  "logs": [
+   "Invalid package configuration 'packages' at configuration.yaml, line 2: expected a mapping"
+  ],
+  "config": "{'homeassistant': {'packages': {}}}",
+  "annotations": []
+ },
+ {
+  "name": "packages_none",
+  "yaml": "homeassistant:\n  packages:\n",
+  "logs": [
+   "Invalid package configuration 'packages' at configuration.yaml, line 2: expected a mapping"
+  ],
+  "config": "{'homeassistant': {'packages': {}}}",
+  "annotations": []
+ },
+ {
+  "name": "package_int",
+  "yaml": "homeassistant:\n  packages:\n    p: 4\n    q: 5\n",
+  "logs": [
+   "Invalid package configuration 'packages' at configuration.yaml, line 3: expected dict or list at 'p'"
+  ],
+  "config": "{'homeassistant': {'packages': {}}}",
+  "annotations": []
+ },
+ {
+  "name": "package_bad_slug",
+  "yaml": "homeassistant:\n  packages:\n    Bad Name: {}\n",
+  "logs": [
+   "Setup of package 'Bad Name' at configuration.yaml, line 3 failed: Invalid package definition 'Bad Name': invalid slug Bad Name (try bad_name). Package will not be initialized"
+  ],
+  "config": "{'homeassistant': {'packages': {}}}",
+  "annotations": []
+ },
+ {
+  "name": "package_list",
+  "yaml": "homeassistant:\n  packages:\n    p: [1]\n",
+  "logs": [
+   "Setup of package 'p' at configuration.yaml, line 3 failed: Invalid package definition 'p': expected a mapping. Package will not be initialized"
+  ],
+  "config": "{'homeassistant': {'packages': {}}}",
+  "annotations": []
+ },
+ {
+  "name": "package_comp_int",
+  "yaml": "homeassistant:\n  packages:\n    p:\n      input_boolean: 5\n      timer: 6\n",
+  "logs": [
+   "Setup of package 'p' at configuration.yaml, line 3 failed: Invalid package definition 'p': expected dict or list or None at 'input_boolean'. Package will not be initialized"
+  ],
+  "config": "{'homeassistant': {'packages': {}}}",
+  "annotations": []
+ },
+ {
+  "name": "package_bad_domain",
+  "yaml": "homeassistant:\n  packages:\n    p:\n      \"hue \": {}\n",
+  "logs": [
+   "Setup of package 'p' at configuration.yaml, line 3 failed: Invalid domain 'hue '"
+  ],
+  "config": "{'homeassistant': {'packages': {'p': {'hue ': {}}}}}",
+  "annotations": []
+ },
+ {
+  "name": "package_not_found",
+  "yaml": "homeassistant:\n  packages:\n    p:\n      nonexistent_xyz: {}\n",
+  "logs": [
+   "Setup of package 'p' at configuration.yaml, line 3 failed: Integration 'nonexistent_xyz' not found."
+  ],
+  "config": "{'homeassistant': {'packages': {'p': {'nonexistent_xyz': {}}}}}",
+  "annotations": []
+ },
+ {
+  "name": "merge_dict",
+  "yaml": "input_boolean:\n  b:\n    name: B\nhomeassistant:\n  packages:\n    p:\n      input_boolean:\n        a:\n          name: A\n    q:\n      input_boolean:\n        c:\n",
+  "logs": [],
+  "config": "{'input_boolean': {'b': {'name': 'B'}, 'a': {'name': 'A'}, 'c': None}, 'homeassistant': {'packages': {'p': {'input_boolean': {'a': {'name': 'A'}}}, 'q': {'input_boolean': {'c': None}}}}}",
+  "annotations": [
+   {
+    "path": [
+     "input_boolean",
+     "a"
+    ],
+    "line": 8
+   },
+   {
+    "path": [
+     "input_boolean",
+     "a",
+     "name"
+    ],
+    "line": 9
+   },
+   {
+    "path": [
+     "input_boolean",
+     "c"
+    ],
+    "line": 12
+   }
+  ]
+ },
+ {
+  "name": "duplicate",
+  "yaml": "input_boolean:\n  a:\n    name: X\nhomeassistant:\n  packages:\n    p:\n      input_boolean:\n        a:\n          name: Y\n          icon: mdi:x\n",
+  "logs": [
+   "Setup of package 'p' at configuration.yaml, line 6 failed: integration 'input_boolean' has duplicate key 'name'"
+  ],
+  "config": "{'input_boolean': {'a': {'name': 'X'}}, 'homeassistant': {'packages': {'p': {'input_boolean': {'a': {'name': 'Y', 'icon': 'mdi:x'}}}}}}",
+  "annotations": []
+ },
+ {
+  "name": "merge_list",
+  "yaml": "sensor:\n  - platform: a\nhomeassistant:\n  packages:\n    p:\n      sensor:\n        platform: b\n      zone: []\n      person: {name: z, id: z}\n",
+  "logs": [],
+  "config": "{'sensor': [{'platform': 'a'}, {'platform': 'b'}], 'homeassistant': {'packages': {'p': {'sensor': {'platform': 'b'}, 'zone': [], 'person': {'name': 'z', 'id': 'z'}}}}, 'zone': [], 'person': [{'name': 'z', 'id': 'z'}]}",
+  "annotations": [
+   {
+    "path": [
+     "sensor",
+     1
+    ],
+    "line": 7
+   },
+   {
+    "path": [
+     "sensor",
+     1,
+     "platform"
+    ],
+    "line": 7
+   },
+   {
+    "path": [
+     "person",
+     0
+    ],
+    "line": 9
+   },
+   {
+    "path": [
+     "person"
+    ],
+    "line": 9
+   }
+  ]
+ },
+ {
+  "name": "list_falsy",
+  "yaml": "zone:\n  - name: a\nhomeassistant:\n  packages:\n    p:\n      zone:\n        - \n        - name: b\n        - ''\n",
+  "logs": [],
+  "config": "{'zone': [{'name': 'a'}, {'name': 'b'}], 'homeassistant': {'packages': {'p': {'zone': [None, {'name': 'b'}, '']}}}}",
+  "annotations": [
+   {
+    "path": [
+     "zone",
+     1,
+     "name"
+    ],
+    "line": 8
+   }
+  ]
+ },
+ {
+  "name": "package_comp_not_dict",
+  "yaml": "homeassistant:\n  packages:\n    p:\n      input_boolean: [1]\n",
+  "logs": [
+   "Setup of package 'p' at configuration.yaml, line 3 failed: integration 'input_boolean' cannot be merged, expected a dict"
+  ],
+  "config": "{'homeassistant': {'packages': {'p': {'input_boolean': [1]}}}}",
+  "annotations": []
+ },
+ {
+  "name": "main_not_dict",
+  "yaml": "input_text: 5\nhomeassistant:\n  packages:\n    p:\n      input_text:\n        a: {}\n",
+  "logs": [
+   "Setup of package 'p' at configuration.yaml, line 4 failed: integration 'input_text' cannot be merged, dict expected in main config"
+  ],
+  "config": "{'input_text': 5, 'homeassistant': {'packages': {'p': {'input_text': {'a': {}}}}}}",
+  "annotations": []
+ },
+ {
+  "name": "none_sections",
+  "yaml": "homeassistant:\n  packages:\n    p:\n      input_boolean:\n      timer: {}\n",
+  "logs": [],
+  "config": "{'homeassistant': {'packages': {'p': {'input_boolean': None, 'timer': {}}}}, 'input_boolean': {}, 'timer': {}}",
+  "annotations": []
+ },
+ {
+  "name": "nested",
+  "yaml": "group:\n  g:\n    entities: [a.b]\nhomeassistant:\n  packages:\n    p:\n      group:\n        g:\n          entities: [c.d]\n          name: G\n        h: x\n",
+  "logs": [],
+  "config": "{'group': {'g': {'entities': ['a.b', 'c.d'], 'name': 'G'}, 'h': 'x'}, 'homeassistant': {'packages': {'p': {'group': {'g': {'entities': ['c.d'], 'name': 'G'}, 'h': 'x'}}}}}",
+  "annotations": [
+   {
+    "path": [
+     "group",
+     "g",
+     "entities",
+     1
+    ],
+    "line": 9
+   },
+   {
+    "path": [
+     "group",
+     "h"
+    ],
+    "line": 11
+   },
+   {
+    "path": [
+     "group",
+     "g",
+     "name"
+    ],
+    "line": 10
+   }
+  ]
+ },
+ {
+  "name": "suffix",
+  "yaml": "homeassistant:\n  packages:\n    p:\n      sensor 2: {platform: x}\n      input_boolean 2: {a: }\n",
+  "logs": [],
+  "config": "{'homeassistant': {'packages': {'p': {'sensor 2': {'platform': 'x'}, 'input_boolean 2': {'a': None}}}}, 'sensor 2': [{'platform': 'x'}], 'input_boolean 2': {'a': None}}",
+  "annotations": [
+   {
+    "path": [
+     "sensor 2",
+     0
+    ],
+    "line": 4
+   },
+   {
+    "path": [
+     "input_boolean 2",
+     "a"
+    ],
+    "line": 5
+   }
+  ]
+ },
+ {
+  "name": "homeassistant_skipped",
+  "yaml": "homeassistant:\n  packages:\n    p:\n      homeassistant:\n        customize: {}\n      timer:\n        t: {}\n",
+  "logs": [],
+  "config": "{'homeassistant': {'packages': {'p': {'homeassistant': {'customize': {}}, 'timer': {'t': {}}}}}, 'timer': {}}",
+  "annotations": []
+ }
+]

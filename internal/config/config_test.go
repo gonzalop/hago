@@ -1,9 +1,11 @@
 package config
 
 import (
+	"encoding/json"
 	"log/slog"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -19,7 +21,7 @@ func load(t *testing.T, yaml string) (*Config, string, error) {
 		}
 	}
 	var b strings.Builder
-	c, err := Load(dir, slog.New(slog.NewTextHandler(&b, nil)))
+	c, err := Load(dir, slog.New(slog.NewJSONHandler(&b, nil)))
 	return c, b.String(), err
 }
 
@@ -32,16 +34,57 @@ func TestLoad(t *testing.T) {
 		err.Error() != "The configuration file configuration.yaml does not contain a dictionary" {
 		t.Fatalf("list: %v", err)
 	}
-	c, logs, err := load(t, "group:\nfoo: []\n12: x\n\"hue \": 1\nsensor 2: {}\n")
+}
+
+// TestGolden replays testdata/golden/config/cases.json
+// (tools/golden/run.sh config).
+func TestGolden(t *testing.T) {
+	b, err := os.ReadFile("../../testdata/golden/config/cases.json")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := pyval.Repr(c.Data); got != "{'group': {}, 'foo': {}, 'sensor 2': {}}" {
-		t.Errorf("data = %s", got)
-	}
-	for _, want := range []string{`"Invalid domain '12'"`, `"Invalid domain 'hue ' at configuration.yaml, line 4"`} {
-		if !strings.Contains(logs, want) {
-			t.Errorf("logs lack %s:\n%s", want, logs)
+	var cases []struct {
+		Name, YAML, Config string
+		Logs               []string
+		Annotations        []struct {
+			Path []any
+			Line int
 		}
+	}
+	if err := json.Unmarshal(b, &cases); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range cases {
+		t.Run(tc.Name, func(t *testing.T) {
+			c, logs, err := load(t, tc.YAML)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := pyval.Repr(c.Data); got != tc.Config {
+				t.Errorf("config\n got %s\nwant %s", got, tc.Config)
+			}
+			var msgs []string
+			for line := range strings.Lines(logs) {
+				var rec struct{ Msg string }
+				if err := json.Unmarshal([]byte(line), &rec); err != nil {
+					t.Fatal(err)
+				}
+				msgs = append(msgs, rec.Msg)
+			}
+			if !slices.Equal(msgs, tc.Logs) {
+				t.Errorf("logs\n got %q\nwant %q", msgs, tc.Logs)
+			}
+			for _, a := range tc.Annotations {
+				for i, seg := range a.Path {
+					if f, ok := seg.(float64); ok {
+						a.Path[i] = int64(f)
+					}
+				}
+				p, _ := c.findAnnotation(a.Path)
+				if p.Line != a.Line {
+					t.Errorf("find_annotation(%v) line = %d, want %d", a.Path, p.Line, a.Line)
+				}
+			}
+		})
 	}
 }

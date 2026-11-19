@@ -117,10 +117,7 @@ func (c *toPy) conv(v *Value) (any, error) {
 				return nil, err
 			}
 			if s, ok := k.(string); ok && c.refs != nil && !p.Key.Ref.IsZero() {
-				if c.refs.key[d] == nil {
-					c.refs.key[d] = map[string]Pos{}
-				}
-				c.refs.key[d][s] = p.Key.Ref
+				c.refs.SetKey(d, s, p.Key.Ref)
 			}
 			c.str(d, k, p.Value)
 		}
@@ -139,11 +136,24 @@ func (c *toPy) ref(x any, p Pos) {
 
 // str records the annotation of a string value at key k of container.
 func (c *toPy) str(container, k any, v *Value) {
-	if c.refs == nil || v.Kind != String || v.Ref.IsZero() {
-		return
+	if c.refs != nil && v.Kind == String && !v.Ref.IsZero() {
+		c.refs.SetItem(container, k, v.Ref)
 	}
-	if c.refs.item[container] == nil {
-		c.refs.item[container] = map[any]Pos{}
+}
+
+// SetKey sets the annotation of the string key k of d.
+func (r *Refs) SetKey(d *pyval.Dict, k string, p Pos) {
+	if r.key[d] == nil {
+		r.key[d] = map[string]Pos{}
 	}
-	c.refs.item[container][k] = v.Ref
+	r.key[d][k] = p
+}
+
+// SetItem sets the annotation of the string at key or index k of a dict
+// or list.
+func (r *Refs) SetItem(container, k any, p Pos) {
+	if r.item[container] == nil {
+		r.item[container] = map[any]Pos{}
+	}
+	r.item[container][k] = p
 }

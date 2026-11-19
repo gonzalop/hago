@@ -9,7 +9,6 @@ import (
 	"log/slog"
 	"path/filepath"
 	"slices"
-	"strconv"
 	"strings"
 
 	"github.com/gonzalop/hago/internal/core"
@@ -32,7 +31,7 @@ type Config struct {
 // Load is async_hass_config_yaml.
 //
 // shortcut: a missing configuration.yaml loads as empty (HA writes a
-// default one), and packages are not merged yet.
+// default one).
 func Load(dir string, log *slog.Logger) (*Config, error) {
 	c := &Config{Dir: dir, Data: pyval.NewDict(), Refs: hayaml.NewRefs()}
 	path := filepath.Join(dir, YAMLFile)
@@ -73,8 +72,8 @@ func Load(dir string, log *slog.Logger) (*Config, error) {
 		}
 		if !validDomainKey(k) {
 			suffix := ""
-			if p, ok := c.Refs.Key(c.Data, k); ok {
-				suffix = " at " + c.rel(p.File) + ", line " + strconv.Itoa(p.Line)
+			if p, ok := c.findAnnotation([]any{k}); ok {
+				suffix = c.at(p)
 			}
 			log.Error("Invalid domain '" + pyval.Str(k) + "'" + suffix)
 			invalid = append(invalid, k)
@@ -82,6 +81,9 @@ func Load(dir string, log *slog.Logger) (*Config, error) {
 	}
 	for _, k := range invalid {
 		c.Data.Delete(k)
+	}
+	if err := c.mergePackages(log); err != nil {
+		return nil, err
 	}
 	return c, nil
 }
@@ -148,7 +150,7 @@ func (c *Config) stringifyInvalid(e *schema.Invalid, domain, link string) string
 		suffix = ", please check the docs at " + link
 	}
 	if p, ok := c.findAnnotation(e.Path); ok {
-		prefix += " at " + c.rel(p.File) + ", line " + strconv.Itoa(p.Line)
+		prefix += c.at(p)
 	}
 	parts := make([]string, len(e.Path))
 	for i, m := range e.Path {

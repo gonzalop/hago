@@ -29,6 +29,12 @@ OWNER = ("owner", "hago-golden-password")
 CONFIGURATION_YAML = """\
 homeassistant:
   auth_mfa_modules: []
+  packages:
+    pk:
+      group:
+        pkg_g:
+          name: Package group
+          entities: input_boolean.ga
 http:
   server_host: 127.0.0.1
   server_port: {port}
