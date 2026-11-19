@@ -66,3 +66,15 @@ func Integration(domain string) bool {
 	_, ok := slices.BinarySearch(integrations, domain)
 	return ok
 }
+
+// IntegrationType is the manifest's integration_type of an integration of
+// the pinned release ("hub" when unset); ok is false for other domains.
+func IntegrationType(domain string) (t string, ok bool) {
+	if !Integration(domain) {
+		return "", false
+	}
+	if t, ok := integrationTypes[domain]; ok {
+		return t, true
+	}
+	return "hub", true
+}

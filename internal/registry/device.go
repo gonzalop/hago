@@ -1581,20 +1581,7 @@ func (dr *DeviceRegistry) ClearConfigEntry(configEntryID string, domain *string)
 		if d == nil || !strEq(d.ConfigEntryID, &configEntryID) {
 			continue
 		}
-		if domain != nil {
-			for _, oid := range slices.Clone(dr.deletedOrder) {
-				o := dr.deleted[oid]
-				if o == nil || oid == id || o.ConfigEntryID != nil || !strEq(o.Domain, domain) {
-					continue
-				}
-				if pairsOverlap(o.Identifiers, d.Identifiers) || pairsOverlap(o.Connections, d.Connections) {
-					dr.dropDeleted(oid)
-				}
-			}
-		}
-		c := *d
-		c.ConfigEntryID, c.ConfigSubentryID, c.OrphanedTimestamp, c.Domain = nil, nil, now, domain
-		dr.deleted[id] = &c
+		dr.orphanDeletedLocked(id, domain, now)
 		changed = true
 	}
 	dr.mu.Unlock()
@@ -1602,6 +1589,26 @@ func (dr *DeviceRegistry) ClearConfigEntry(configEntryID string, domain *string)
 		dr.scheduleSave()
 	}
 	dr.r.fireAll(evs)
+}
+
+// orphanDeletedLocked is _async_orphan_deleted_device: older orphans of
+// the same domain sharing an identifier or connection are dropped.
+func (dr *DeviceRegistry) orphanDeletedLocked(id string, domain *string, now float64) {
+	d := dr.deleted[id]
+	if domain != nil {
+		for _, oid := range slices.Clone(dr.deletedOrder) {
+			o := dr.deleted[oid]
+			if o == nil || oid == id || o.ConfigEntryID != nil || !strEq(o.Domain, domain) {
+				continue
+			}
+			if pairsOverlap(o.Identifiers, d.Identifiers) || pairsOverlap(o.Connections, d.Connections) {
+				dr.dropDeleted(oid)
+			}
+		}
+	}
+	c := *d
+	c.ConfigEntryID, c.ConfigSubentryID, c.OrphanedTimestamp, c.Domain = nil, nil, now, domain
+	dr.deleted[id] = &c
 }
 
 func pairsOverlap(a, b [][2]string) bool {
@@ -1630,8 +1637,8 @@ func (dr *DeviceRegistry) setupListeners() {
 	dr.r.listen(EventLabelRegistryUpdated, func(d *pyval.Dict) {
 		dr.ClearLabelID(dataStr(d, "label_id"))
 	}, "remove")
-	// TODO(stage 4): the debounced cleanup of devices without config entry
-	// or entities (async_cleanup) needs config entries.
+	// The debounced cleanup of devices without config entry or entities
+	// (async_cleanup) is configentries' setupDeviceCleanup.
 }
 
 func (dr *DeviceRegistry) scheduleSave() { dr.r.scheduleSave(dr.store, dr.dataToSave) }

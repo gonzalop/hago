@@ -63,8 +63,8 @@ type ConfigEntry struct {
 	Subentries             []string
 }
 
-// ConfigEntries looks config entries up. Config entries arrive in a later
-// stage; until then a nil ConfigEntries knows none.
+// ConfigEntries looks config entries up (configentries.Manager); a nil
+// ConfigEntries knows none.
 type ConfigEntries interface {
 	Get(entryID string) *ConfigEntry
 }

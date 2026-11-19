@@ -6,6 +6,7 @@ import (
 	"sync"
 
 	"github.com/gonzalop/hago/internal/auth"
+	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/frontend"
@@ -28,6 +29,8 @@ type Options struct {
 	// CheckConfig is check_config.async_check_ha_config_file: its
 	// error_str and warning_str ("" for none).
 	CheckConfig func() (errors, warnings string)
+	// ConfigEntries are the instance's config entries.
+	ConfigEntries *configentries.Manager
 }
 
 // Component is the set-up config component.
@@ -82,7 +85,9 @@ func Setup(o Options) (*Component, error) {
 	}
 	c.registerRegistries(o.WS)
 	c.registerDeviceEntity(o.WS)
-	registerConfigEntries(o.WS)
+	if err := registerConfigEntries(o.WS, o.HTTP, o.ConfigEntries); err != nil {
+		return nil, err
+	}
 	c.registerCore(o.WS, o.Config)
 	if o.HTTP != nil {
 		if err := registerCheckConfig(o.HTTP, o.CheckConfig); err != nil {
@@ -347,32 +352,4 @@ func (c *Component) adminChangeUsername(conn *wsapi.Conn, m *wsapi.Msg) error {
 	}
 	conn.SendResult(m.ID, nil)
 	return nil
-}
-
-// registerConfigEntries answers the config entry commands the frontend
-// starts with.
-//
-// shortcut: config entries arrive in stage 4; until then there are none.
-func registerConfigEntries(ws *wsapi.API) {
-	typeFilter := schema.All(schema.EnsureList, schema.ListOf(schema.Str))
-	ws.Register(&wsapi.Command{Type: "config_entries/get", Async: true, Fields: []schema.Field{
-		schema.F(schema.Optional("type_filter"), typeFilter), schema.F(schema.Optional("domain"), schema.Str),
-	}, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
-		c.SendResult(m.ID, pyval.NewList())
-		return nil
-	}})
-	ws.Register(&wsapi.Command{Type: "config_entries/subscribe", Async: true, Fields: []schema.Field{
-		schema.F(schema.Optional("type_filter"), typeFilter),
-	}, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
-		c.Subscribe(m.ID, func() {})
-		c.SendResult(m.ID, nil)
-		c.SendEvent(m.ID, pyval.NewList())
-		return nil
-	}})
-	ws.Register(&wsapi.Command{Type: "config_entries/flow/subscribe", Admin: true, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
-		c.Subscribe(m.ID, func() {})
-		c.SendEvent(m.ID, pyval.NewList())
-		c.SendResult(m.ID, nil)
-		return nil
-	}})
 }

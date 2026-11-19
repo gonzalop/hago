@@ -1,0 +1,7482 @@
+{
+ "lifecycle": {
+  "scenario": {
+   "entries": [
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {
+      "setup": [
+       "ok",
+       "ok"
+      ],
+      "unload": "ok"
+     },
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden",
+     "entry_id": "e1",
+     "minor_version": 2,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "E1",
+     "unique_id": null,
+     "version": 1
+    },
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {
+      "setup": [
+       "ok"
+      ]
+     },
+     "discovery_keys": {},
+     "disabled_by": "user",
+     "domain": "golden",
+     "entry_id": "e2",
+     "minor_version": 2,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "E2",
+     "unique_id": null,
+     "version": 1
+    },
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {},
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "missing",
+     "entry_id": "e3",
+     "minor_version": 1,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "E3",
+     "unique_id": null,
+     "version": 1
+    },
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {},
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden",
+     "entry_id": "e4",
+     "minor_version": 2,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "ignore",
+     "subentries": [],
+     "title": "E4",
+     "unique_id": "ignored-1",
+     "version": 1
+    },
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {
+      "setup": [
+       "ok",
+       "ok"
+      ]
+     },
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden_nounload",
+     "entry_id": "e5",
+     "minor_version": 1,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "E5",
+     "unique_id": null,
+     "version": 1
+    }
+   ],
+   "steps": [
+    {
+     "op": "setup_domain",
+     "domain": "golden"
+    },
+    {
+     "op": "setup_domain",
+     "domain": "golden_nounload"
+    },
+    {
+     "op": "start"
+    },
+    {
+     "op": "unload",
+     "entry": "e1"
+    },
+    {
+     "op": "unload",
+     "entry": "e1"
+    },
+    {
+     "op": "setup",
+     "entry": "e1"
+    },
+    {
+     "op": "setup",
+     "entry": "e1"
+    },
+    {
+     "op": "reload",
+     "entry": "e1"
+    },
+    {
+     "op": "reload",
+     "entry": "e5"
+    },
+    {
+     "op": "unload",
+     "entry": "e5"
+    },
+    {
+     "op": "remove",
+     "entry": "e5"
+    },
+    {
+     "op": "unload",
+     "entry": "e3"
+    },
+    {
+     "op": "remove",
+     "entry": "e3"
+    },
+    {
+     "op": "remove",
+     "entry": "e1"
+    },
+    {
+     "op": "remove",
+     "entry": "nope"
+    },
+    {
+     "op": "store"
+    }
+   ]
+  },
+  "records": [
+   {
+    "step": {
+     "op": "load"
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E1",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": "user",
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e3",
+      "domain": "missing",
+      "modified_at": 1781438400.0,
+      "title": "E3",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E4",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e5",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "E5",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "setup_domain",
+     "domain": "golden"
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": "user",
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e3",
+      "domain": "missing",
+      "modified_at": 1781438400.0,
+      "title": "E3",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E4",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e5",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "E5",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "e1"
+     ],
+     [
+      "updated",
+      "e1"
+     ]
+    ],
+    "calls": [
+     [
+      "setup",
+      "e1"
+     ]
+    ],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "setup_domain",
+     "domain": "golden_nounload"
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": "user",
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e3",
+      "domain": "missing",
+      "modified_at": 1781438400.0,
+      "title": "E3",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E4",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e5",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "E5",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "e5"
+     ],
+     [
+      "updated",
+      "e5"
+     ]
+    ],
+    "calls": [
+     [
+      "setup",
+      "e5"
+     ]
+    ],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "start"
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": "user",
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e3",
+      "domain": "missing",
+      "modified_at": 1781438400.0,
+      "title": "E3",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E4",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e5",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "E5",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "unload",
+     "entry": "e1"
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E1",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": "user",
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e3",
+      "domain": "missing",
+      "modified_at": 1781438400.0,
+      "title": "E3",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E4",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e5",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "E5",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "e1"
+     ],
+     [
+      "updated",
+      "e1"
+     ]
+    ],
+    "calls": [
+     [
+      "unload",
+      "e1"
+     ],
+     [
+      "on_unload",
+      "e1"
+     ]
+    ],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "unload",
+     "entry": "e1"
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E1",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": "user",
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e3",
+      "domain": "missing",
+      "modified_at": 1781438400.0,
+      "title": "E3",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E4",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e5",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "E5",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "setup",
+     "entry": "e1"
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": "user",
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e3",
+      "domain": "missing",
+      "modified_at": 1781438400.0,
+      "title": "E3",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E4",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e5",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "E5",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "e1"
+     ],
+     [
+      "updated",
+      "e1"
+     ]
+    ],
+    "calls": [
+     [
+      "setup",
+      "e1"
+     ]
+    ],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "setup",
+     "entry": "e1"
+    },
+    "result": "OperationNotAllowed: The config entry 'E1' (golden) with entry_id 'e1' cannot be set up because it is in state ConfigEntryState.LOADED, but needs to be in the ConfigEntryState.NOT_LOADED state",
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": "user",
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e3",
+      "domain": "missing",
+      "modified_at": 1781438400.0,
+      "title": "E3",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E4",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e5",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "E5",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "reload",
+     "entry": "e1"
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": "user",
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e3",
+      "domain": "missing",
+      "modified_at": 1781438400.0,
+      "title": "E3",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E4",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e5",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "E5",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "e1"
+     ],
+     [
+      "updated",
+      "e1"
+     ],
+     [
+      "updated",
+      "e1"
+     ],
+     [
+      "updated",
+      "e1"
+     ]
+    ],
+    "calls": [
+     [
+      "unload",
+      "e1"
+     ],
+     [
+      "on_unload",
+      "e1"
+     ],
+     [
+      "setup",
+      "e1"
+     ]
+    ],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "reload",
+     "entry": "e5"
+    },
+    "result": false,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": "user",
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e3",
+      "domain": "missing",
+      "modified_at": 1781438400.0,
+      "title": "E3",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E4",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e5",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "E5",
+      "source": "user",
+      "state": "failed_unload",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "Unload not supported",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "e5"
+     ]
+    ],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "unload",
+     "entry": "e5"
+    },
+    "result": "OperationNotAllowed: The config entry 'E5' (golden_nounload) with entry_id 'e5' cannot be unloaded because it is in the non recoverable state ConfigEntryState.FAILED_UNLOAD",
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": "user",
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e3",
+      "domain": "missing",
+      "modified_at": 1781438400.0,
+      "title": "E3",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E4",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e5",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "E5",
+      "source": "user",
+      "state": "failed_unload",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "Unload not supported",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "remove",
+     "entry": "e5"
+    },
+    "result": {
+     "require_restart": true
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": "user",
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e3",
+      "domain": "missing",
+      "modified_at": 1781438400.0,
+      "title": "E3",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E4",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "removed",
+      "e5"
+     ]
+    ],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "unload",
+     "entry": "e3"
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": "user",
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e3",
+      "domain": "missing",
+      "modified_at": 1781438400.0,
+      "title": "E3",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E4",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "remove",
+     "entry": "e3"
+    },
+    "result": {
+     "require_restart": false
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": "user",
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E4",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "removed",
+      "e3"
+     ]
+    ],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "remove",
+     "entry": "e1"
+    },
+    "result": {
+     "require_restart": false
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": "user",
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E4",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "e1"
+     ],
+     [
+      "updated",
+      "e1"
+     ],
+     [
+      "removed",
+      "e1"
+     ]
+    ],
+    "calls": [
+     [
+      "unload",
+      "e1"
+     ],
+     [
+      "on_unload",
+      "e1"
+     ],
+     [
+      "remove",
+      "e1"
+     ]
+    ],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "remove",
+     "entry": "nope"
+    },
+    "result": "UnknownEntry: nope",
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": "user",
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E4",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "store"
+    },
+    "result": {
+     "entries": [
+      {
+       "created_at": "2026-06-14T12:00:00+00:00",
+       "data": {
+        "setup": [
+         "ok"
+        ]
+       },
+       "disabled_by": "user",
+       "discovery_keys": {},
+       "domain": "golden",
+       "entry_id": "e2",
+       "minor_version": 2,
+       "modified_at": "2026-06-14T12:00:00+00:00",
+       "options": {},
+       "pref_disable_new_entities": false,
+       "pref_disable_polling": false,
+       "source": "user",
+       "subentries": [],
+       "title": "E2",
+       "unique_id": null,
+       "version": 1
+      },
+      {
+       "created_at": "2026-06-14T12:00:00+00:00",
+       "data": {},
+       "disabled_by": null,
+       "discovery_keys": {},
+       "domain": "golden",
+       "entry_id": "e4",
+       "minor_version": 2,
+       "modified_at": "2026-06-14T12:00:00+00:00",
+       "options": {},
+       "pref_disable_new_entities": false,
+       "pref_disable_polling": false,
+       "source": "ignore",
+       "subentries": [],
+       "title": "E4",
+       "unique_id": "ignored-1",
+       "version": 1
+      }
+     ]
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": "user",
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "e4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "E4",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   }
+  ]
+ },
+ "retry": {
+  "scenario": {
+   "entries": [
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {
+      "setup": [
+       "not_ready:Device offline",
+       "not_ready:",
+       "ok"
+      ]
+     },
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden",
+     "entry_id": "r1",
+     "minor_version": 2,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "R1",
+     "unique_id": null,
+     "version": 1
+    },
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {
+      "setup": [
+       "not_ready_after:120:Rate limited",
+       "error:Gave up"
+      ]
+     },
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden",
+     "entry_id": "r2",
+     "minor_version": 2,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "R2",
+     "unique_id": null,
+     "version": 1
+    }
+   ],
+   "steps": [
+    {
+     "op": "setup_domain",
+     "domain": "golden"
+    },
+    {
+     "op": "start"
+    },
+    {
+     "op": "advance",
+     "seconds": 9
+    },
+    {
+     "op": "advance",
+     "seconds": 2
+    },
+    {
+     "op": "advance",
+     "seconds": 120
+    },
+    {
+     "op": "store"
+    }
+   ]
+  },
+  "records": [
+   {
+    "step": {
+     "op": "load"
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "r1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "R1",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "r2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "R2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "setup_domain",
+     "domain": "golden"
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "r1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "R1",
+      "source": "user",
+      "state": "setup_retry",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "Device offline",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "r2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "R2",
+      "source": "user",
+      "state": "setup_retry",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "Rate limited",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "r1"
+     ],
+     [
+      "updated",
+      "r1"
+     ],
+     [
+      "updated",
+      "r2"
+     ],
+     [
+      "updated",
+      "r2"
+     ]
+    ],
+    "calls": [
+     [
+      "setup",
+      "r1"
+     ],
+     [
+      "setup",
+      "r2"
+     ]
+    ],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": [
+     [
+      "INFO",
+      "Config entry 'R1' for golden integration not ready yet: Device offline; Retrying in 5 seconds"
+     ],
+     [
+      "INFO",
+      "Config entry 'R2' for golden integration not ready yet: Rate limited; Retrying in 120 seconds"
+     ]
+    ]
+   },
+   {
+    "step": {
+     "op": "start"
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "r1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "R1",
+      "source": "user",
+      "state": "setup_retry",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "None",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "r2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "R2",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "Gave up",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "r1"
+     ],
+     [
+      "updated",
+      "r1"
+     ],
+     [
+      "updated",
+      "r2"
+     ],
+     [
+      "updated",
+      "r2"
+     ]
+    ],
+    "calls": [
+     [
+      "setup",
+      "r1"
+     ],
+     [
+      "setup",
+      "r2"
+     ]
+    ],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": [
+     [
+      "INFO",
+      "Config entry 'R1' for golden integration not ready yet: None; Retrying in 10 seconds"
+     ],
+     [
+      "ERROR",
+      "Error setting up entry R2 for golden: Gave up"
+     ]
+    ]
+   },
+   {
+    "step": {
+     "op": "advance",
+     "seconds": 9
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "r1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "R1",
+      "source": "user",
+      "state": "setup_retry",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "None",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "r2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "R2",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "Gave up",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "advance",
+     "seconds": 2
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "r1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "R1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "r2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "R2",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "Gave up",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "r1"
+     ],
+     [
+      "updated",
+      "r1"
+     ]
+    ],
+    "calls": [
+     [
+      "setup",
+      "r1"
+     ]
+    ],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "advance",
+     "seconds": 120
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "r1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "R1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "r2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "R2",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "Gave up",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "store"
+    },
+    "result": {
+     "entries": [
+      {
+       "created_at": "2026-06-14T12:00:00+00:00",
+       "data": {
+        "setup": [
+         "not_ready:Device offline",
+         "not_ready:",
+         "ok"
+        ]
+       },
+       "disabled_by": null,
+       "discovery_keys": {},
+       "domain": "golden",
+       "entry_id": "r1",
+       "minor_version": 2,
+       "modified_at": "2026-06-14T12:00:00+00:00",
+       "options": {},
+       "pref_disable_new_entities": false,
+       "pref_disable_polling": false,
+       "source": "user",
+       "subentries": [],
+       "title": "R1",
+       "unique_id": null,
+       "version": 1
+      },
+      {
+       "created_at": "2026-06-14T12:00:00+00:00",
+       "data": {
+        "setup": [
+         "not_ready_after:120:Rate limited",
+         "error:Gave up"
+        ]
+       },
+       "disabled_by": null,
+       "discovery_keys": {},
+       "domain": "golden",
+       "entry_id": "r2",
+       "minor_version": 2,
+       "modified_at": "2026-06-14T12:00:00+00:00",
+       "options": {},
+       "pref_disable_new_entities": false,
+       "pref_disable_polling": false,
+       "source": "user",
+       "subentries": [],
+       "title": "R2",
+       "unique_id": null,
+       "version": 1
+      }
+     ]
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "r1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "R1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "r2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "R2",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "Gave up",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   }
+  ]
+ },
+ "retry_running": {
+  "scenario": {
+   "entries": [
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {
+      "setup": [
+       "not_ready:Later",
+       "ok"
+      ],
+      "unload": "ok"
+     },
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden",
+     "entry_id": "r3",
+     "minor_version": 2,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "R3",
+     "unique_id": null,
+     "version": 1
+    }
+   ],
+   "steps": [
+    {
+     "op": "start"
+    },
+    {
+     "op": "setup_domain",
+     "domain": "golden"
+    },
+    {
+     "op": "reload",
+     "entry": "r3"
+    },
+    {
+     "op": "advance",
+     "seconds": 60
+    }
+   ]
+  },
+  "records": [
+   {
+    "step": {
+     "op": "load"
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "r3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "R3",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "start"
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "r3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "R3",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "setup_domain",
+     "domain": "golden"
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "r3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "R3",
+      "source": "user",
+      "state": "setup_retry",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "Later",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "r3"
+     ],
+     [
+      "updated",
+      "r3"
+     ]
+    ],
+    "calls": [
+     [
+      "setup",
+      "r3"
+     ]
+    ],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": [
+     [
+      "INFO",
+      "Config entry 'R3' for golden integration not ready yet: Later; Retrying in 5 seconds"
+     ]
+    ]
+   },
+   {
+    "step": {
+     "op": "reload",
+     "entry": "r3"
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "r3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "R3",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "r3"
+     ],
+     [
+      "updated",
+      "r3"
+     ],
+     [
+      "updated",
+      "r3"
+     ]
+    ],
+    "calls": [
+     [
+      "setup",
+      "r3"
+     ]
+    ],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "advance",
+     "seconds": 60
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "r3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "R3",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   }
+  ]
+ },
+ "errors": {
+  "scenario": {
+   "entries": [
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {
+      "setup": [
+       "error:Bad config"
+      ]
+     },
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden",
+     "entry_id": "x1",
+     "minor_version": 2,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "X1",
+     "unique_id": null,
+     "version": 1
+    },
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {
+      "setup": [
+       "error:"
+      ]
+     },
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden",
+     "entry_id": "x2",
+     "minor_version": 2,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "X2",
+     "unique_id": null,
+     "version": 1
+    },
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {
+      "setup": [
+       "exception:boom"
+      ]
+     },
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden",
+     "entry_id": "x3",
+     "minor_version": 2,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "X3",
+     "unique_id": null,
+     "version": 1
+    },
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {
+      "setup": [
+       "ok"
+      ],
+      "unload": "error:stuck"
+     },
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden",
+     "entry_id": "x4",
+     "minor_version": 2,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "X4",
+     "unique_id": null,
+     "version": 1
+    }
+   ],
+   "steps": [
+    {
+     "op": "setup_domain",
+     "domain": "golden"
+    },
+    {
+     "op": "unload",
+     "entry": "x1"
+    },
+    {
+     "op": "setup",
+     "entry": "x1"
+    },
+    {
+     "op": "unload",
+     "entry": "x4"
+    },
+    {
+     "op": "unload",
+     "entry": "x4"
+    },
+    {
+     "op": "reload",
+     "entry": "x4"
+    },
+    {
+     "op": "remove",
+     "entry": "x4"
+    }
+   ]
+  },
+  "records": [
+   {
+    "step": {
+     "op": "load"
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X1",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X3",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X4",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "setup_domain",
+     "domain": "golden"
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X1",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "Bad config",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X2",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "None",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X3",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X4",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "x1"
+     ],
+     [
+      "updated",
+      "x1"
+     ],
+     [
+      "updated",
+      "x2"
+     ],
+     [
+      "updated",
+      "x2"
+     ],
+     [
+      "updated",
+      "x3"
+     ],
+     [
+      "updated",
+      "x3"
+     ],
+     [
+      "updated",
+      "x4"
+     ],
+     [
+      "updated",
+      "x4"
+     ]
+    ],
+    "calls": [
+     [
+      "setup",
+      "x1"
+     ],
+     [
+      "setup",
+      "x2"
+     ],
+     [
+      "setup",
+      "x3"
+     ],
+     [
+      "setup",
+      "x4"
+     ]
+    ],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": [
+     [
+      "ERROR",
+      "Error setting up entry X1 for golden: Bad config"
+     ],
+     [
+      "ERROR",
+      "Error setting up entry X2 for golden: None"
+     ],
+     [
+      "ERROR",
+      "Error setting up entry X3 for golden"
+     ]
+    ]
+   },
+   {
+    "step": {
+     "op": "unload",
+     "entry": "x1"
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X1",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X2",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "None",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X3",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X4",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "x1"
+     ]
+    ],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "setup",
+     "entry": "x1"
+    },
+    "result": false,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X1",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "Bad config",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X2",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "None",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X3",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X4",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "x1"
+     ],
+     [
+      "updated",
+      "x1"
+     ]
+    ],
+    "calls": [
+     [
+      "setup",
+      "x1"
+     ]
+    ],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": [
+     [
+      "ERROR",
+      "Error setting up entry X1 for golden: Bad config"
+     ]
+    ]
+   },
+   {
+    "step": {
+     "op": "unload",
+     "entry": "x4"
+    },
+    "result": false,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X1",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "Bad config",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X2",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "None",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X3",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X4",
+      "source": "user",
+      "state": "failed_unload",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "stuck",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "x4"
+     ],
+     [
+      "updated",
+      "x4"
+     ]
+    ],
+    "calls": [
+     [
+      "unload",
+      "x4"
+     ]
+    ],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": [
+     [
+      "ERROR",
+      "Error unloading entry X4 for golden"
+     ]
+    ]
+   },
+   {
+    "step": {
+     "op": "unload",
+     "entry": "x4"
+    },
+    "result": "OperationNotAllowed: The config entry 'X4' (golden) with entry_id 'x4' cannot be unloaded because it is in the non recoverable state ConfigEntryState.FAILED_UNLOAD",
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X1",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "Bad config",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X2",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "None",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X3",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X4",
+      "source": "user",
+      "state": "failed_unload",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "stuck",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "reload",
+     "entry": "x4"
+    },
+    "result": "OperationNotAllowed: The config entry 'X4' (golden) with entry_id 'x4' cannot be unloaded because it is in the non recoverable state ConfigEntryState.FAILED_UNLOAD",
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X1",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "Bad config",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X2",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "None",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X3",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X4",
+      "source": "user",
+      "state": "failed_unload",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "stuck",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "remove",
+     "entry": "x4"
+    },
+    "result": {
+     "require_restart": true
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X1",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "Bad config",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X2",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "None",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "x3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "X3",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "removed",
+      "x4"
+     ]
+    ],
+    "calls": [
+     [
+      "remove",
+      "x4"
+     ]
+    ],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   }
+  ]
+ },
+ "migration": {
+  "scenario": {
+   "entries": [
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {
+      "setup": [
+       "ok"
+      ],
+      "migrate": "ok"
+     },
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden",
+     "entry_id": "m1",
+     "minor_version": 1,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "M1",
+     "unique_id": null,
+     "version": 1
+    },
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {
+      "setup": [
+       "ok"
+      ],
+      "migrate": "error:Too old"
+     },
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden",
+     "entry_id": "m2",
+     "minor_version": 1,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "M2",
+     "unique_id": null,
+     "version": 1
+    },
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {
+      "setup": [
+       "ok"
+      ],
+      "migrate": "exception:cannot"
+     },
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden",
+     "entry_id": "m3",
+     "minor_version": 1,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "M3",
+     "unique_id": null,
+     "version": 1
+    },
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {
+      "setup": [
+       "ok"
+      ]
+     },
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden",
+     "entry_id": "m4",
+     "minor_version": 2,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "M4",
+     "unique_id": null,
+     "version": 3
+    },
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {
+      "setup": [
+       "ok"
+      ]
+     },
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden_nounload",
+     "entry_id": "m5",
+     "minor_version": 2,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "M5",
+     "unique_id": null,
+     "version": 1
+    },
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {
+      "setup": [
+       "ok"
+      ]
+     },
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden_nounload",
+     "entry_id": "m6",
+     "minor_version": 1,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "M6",
+     "unique_id": null,
+     "version": 0
+    }
+   ],
+   "steps": [
+    {
+     "op": "setup_domain",
+     "domain": "golden"
+    },
+    {
+     "op": "setup_domain",
+     "domain": "golden_nounload"
+    },
+    {
+     "op": "unload",
+     "entry": "m2"
+    },
+    {
+     "op": "store"
+    }
+   ]
+  },
+  "records": [
+   {
+    "step": {
+     "op": "load"
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "M1",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "M2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "M3",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "M4",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m5",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "M5",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m6",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "M6",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "setup_domain",
+     "domain": "golden"
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m1",
+      "domain": "golden",
+      "modified_at": 1781524800.0,
+      "title": "M1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "M2",
+      "source": "user",
+      "state": "migration_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "Too old",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "M3",
+      "source": "user",
+      "state": "migration_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "M4",
+      "source": "user",
+      "state": "migration_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m5",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "M5",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m6",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "M6",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "m1"
+     ],
+     [
+      "updated",
+      "m1"
+     ],
+     [
+      "updated",
+      "m1"
+     ],
+     [
+      "updated",
+      "m2"
+     ],
+     [
+      "updated",
+      "m2"
+     ],
+     [
+      "updated",
+      "m3"
+     ],
+     [
+      "updated",
+      "m3"
+     ],
+     [
+      "updated",
+      "m4"
+     ],
+     [
+      "updated",
+      "m4"
+     ]
+    ],
+    "calls": [
+     [
+      "migrate",
+      "m1"
+     ],
+     [
+      "setup",
+      "m1"
+     ],
+     [
+      "migrate",
+      "m2"
+     ],
+     [
+      "migrate",
+      "m3"
+     ]
+    ],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": [
+     [
+      "ERROR",
+      "Error migrating entry M2 for golden: Too old"
+     ],
+     [
+      "ERROR",
+      "Error migrating entry M3 for golden"
+     ],
+     [
+      "ERROR",
+      "Config entry M4 for golden has version 3 which is higher than the current version 1"
+     ]
+    ]
+   },
+   {
+    "step": {
+     "op": "setup_domain",
+     "domain": "golden_nounload"
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m1",
+      "domain": "golden",
+      "modified_at": 1781524800.0,
+      "title": "M1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "M2",
+      "source": "user",
+      "state": "migration_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "Too old",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "M3",
+      "source": "user",
+      "state": "migration_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "M4",
+      "source": "user",
+      "state": "migration_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m5",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "M5",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m6",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "M6",
+      "source": "user",
+      "state": "migration_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "m5"
+     ],
+     [
+      "updated",
+      "m5"
+     ],
+     [
+      "updated",
+      "m6"
+     ],
+     [
+      "updated",
+      "m6"
+     ]
+    ],
+    "calls": [
+     [
+      "setup",
+      "m5"
+     ]
+    ],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": [
+     [
+      "ERROR",
+      "Migration handler not found for entry M6 for golden_nounload"
+     ]
+    ]
+   },
+   {
+    "step": {
+     "op": "unload",
+     "entry": "m2"
+    },
+    "result": "OperationNotAllowed: The config entry 'M2' (golden) with entry_id 'm2' cannot be unloaded because it is in the non recoverable state ConfigEntryState.MIGRATION_ERROR",
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m1",
+      "domain": "golden",
+      "modified_at": 1781524800.0,
+      "title": "M1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "M2",
+      "source": "user",
+      "state": "migration_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "Too old",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "M3",
+      "source": "user",
+      "state": "migration_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "M4",
+      "source": "user",
+      "state": "migration_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m5",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "M5",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m6",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "M6",
+      "source": "user",
+      "state": "migration_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "store"
+    },
+    "result": {
+     "entries": [
+      {
+       "created_at": "2026-06-14T12:00:00+00:00",
+       "data": {
+        "migrate": "ok",
+        "setup": [
+         "ok"
+        ]
+       },
+       "disabled_by": null,
+       "discovery_keys": {},
+       "domain": "golden",
+       "entry_id": "m1",
+       "minor_version": 2,
+       "modified_at": "2026-06-15T12:00:00+00:00",
+       "options": {},
+       "pref_disable_new_entities": false,
+       "pref_disable_polling": false,
+       "source": "user",
+       "subentries": [],
+       "title": "M1",
+       "unique_id": null,
+       "version": 1
+      },
+      {
+       "created_at": "2026-06-14T12:00:00+00:00",
+       "data": {
+        "migrate": "error:Too old",
+        "setup": [
+         "ok"
+        ]
+       },
+       "disabled_by": null,
+       "discovery_keys": {},
+       "domain": "golden",
+       "entry_id": "m2",
+       "minor_version": 1,
+       "modified_at": "2026-06-14T12:00:00+00:00",
+       "options": {},
+       "pref_disable_new_entities": false,
+       "pref_disable_polling": false,
+       "source": "user",
+       "subentries": [],
+       "title": "M2",
+       "unique_id": null,
+       "version": 1
+      },
+      {
+       "created_at": "2026-06-14T12:00:00+00:00",
+       "data": {
+        "migrate": "exception:cannot",
+        "setup": [
+         "ok"
+        ]
+       },
+       "disabled_by": null,
+       "discovery_keys": {},
+       "domain": "golden",
+       "entry_id": "m3",
+       "minor_version": 1,
+       "modified_at": "2026-06-14T12:00:00+00:00",
+       "options": {},
+       "pref_disable_new_entities": false,
+       "pref_disable_polling": false,
+       "source": "user",
+       "subentries": [],
+       "title": "M3",
+       "unique_id": null,
+       "version": 1
+      },
+      {
+       "created_at": "2026-06-14T12:00:00+00:00",
+       "data": {
+        "setup": [
+         "ok"
+        ]
+       },
+       "disabled_by": null,
+       "discovery_keys": {},
+       "domain": "golden",
+       "entry_id": "m4",
+       "minor_version": 2,
+       "modified_at": "2026-06-14T12:00:00+00:00",
+       "options": {},
+       "pref_disable_new_entities": false,
+       "pref_disable_polling": false,
+       "source": "user",
+       "subentries": [],
+       "title": "M4",
+       "unique_id": null,
+       "version": 3
+      },
+      {
+       "created_at": "2026-06-14T12:00:00+00:00",
+       "data": {
+        "setup": [
+         "ok"
+        ]
+       },
+       "disabled_by": null,
+       "discovery_keys": {},
+       "domain": "golden_nounload",
+       "entry_id": "m5",
+       "minor_version": 2,
+       "modified_at": "2026-06-14T12:00:00+00:00",
+       "options": {},
+       "pref_disable_new_entities": false,
+       "pref_disable_polling": false,
+       "source": "user",
+       "subentries": [],
+       "title": "M5",
+       "unique_id": null,
+       "version": 1
+      },
+      {
+       "created_at": "2026-06-14T12:00:00+00:00",
+       "data": {
+        "setup": [
+         "ok"
+        ]
+       },
+       "disabled_by": null,
+       "discovery_keys": {},
+       "domain": "golden_nounload",
+       "entry_id": "m6",
+       "minor_version": 1,
+       "modified_at": "2026-06-14T12:00:00+00:00",
+       "options": {},
+       "pref_disable_new_entities": false,
+       "pref_disable_polling": false,
+       "source": "user",
+       "subentries": [],
+       "title": "M6",
+       "unique_id": null,
+       "version": 0
+      }
+     ]
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m1",
+      "domain": "golden",
+      "modified_at": 1781524800.0,
+      "title": "M1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "M2",
+      "source": "user",
+      "state": "migration_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "Too old",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "M3",
+      "source": "user",
+      "state": "migration_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m4",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "M4",
+      "source": "user",
+      "state": "migration_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m5",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "M5",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "m6",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "M6",
+      "source": "user",
+      "state": "migration_error",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   }
+  ]
+ },
+ "forward": {
+  "scenario": {
+   "entries": [
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {
+      "setup": [
+       "ok",
+       "ok",
+       "ok",
+       "ok"
+      ],
+      "unload": "ok",
+      "forward": [
+       "sensor"
+      ],
+      "entities": [
+       {
+        "unique_id": "s1",
+        "name": "Temp",
+        "state": 21.5,
+        "device": "hub"
+       }
+      ]
+     },
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden",
+     "entry_id": "f1",
+     "minor_version": 2,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "F1",
+     "unique_id": null,
+     "version": 1
+    }
+   ],
+   "steps": [
+    {
+     "op": "setup_domain",
+     "domain": "golden"
+    },
+    {
+     "op": "start"
+    },
+    {
+     "op": "disable",
+     "entry": "f1"
+    },
+    {
+     "op": "enable",
+     "entry": "f1"
+    },
+    {
+     "op": "entity_update",
+     "entity_id": "sensor.hub_temp",
+     "changes": {
+      "disabled_by": "user"
+     }
+    },
+    {
+     "op": "advance",
+     "seconds": 31
+    },
+    {
+     "op": "entity_update",
+     "entity_id": "sensor.hub_temp",
+     "changes": {
+      "disabled_by": null
+     }
+    },
+    {
+     "op": "advance",
+     "seconds": 31
+    },
+    {
+     "op": "update",
+     "entry": "f1",
+     "changes": {
+      "pref_disable_polling": true
+     }
+    },
+    {
+     "op": "remove",
+     "entry": "f1"
+    },
+    {
+     "op": "store"
+    }
+   ]
+  },
+  "records": [
+   {
+    "step": {
+     "op": "load"
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "f1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "F1",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "setup_domain",
+     "domain": "golden"
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "f1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "F1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "f1"
+     ],
+     [
+      "updated",
+      "f1"
+     ]
+    ],
+    "calls": [
+     [
+      "setup",
+      "f1"
+     ],
+     [
+      "sensor_setup",
+      "f1"
+     ]
+    ],
+    "entities": [
+     [
+      "sensor.hub_temp",
+      "f1",
+      null,
+      "Hub"
+     ]
+    ],
+    "devices": [
+     [
+      "Hub",
+      "f1",
+      null
+     ]
+    ],
+    "issues": [],
+    "states": {
+     "sensor.hub_temp": "21.5"
+    },
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "start"
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "f1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "F1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [
+     [
+      "sensor.hub_temp",
+      "f1",
+      null,
+      "Hub"
+     ]
+    ],
+    "devices": [
+     [
+      "Hub",
+      "f1",
+      null
+     ]
+    ],
+    "issues": [],
+    "states": {
+     "sensor.hub_temp": "21.5"
+    },
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "disable",
+     "entry": "f1"
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "f1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "F1",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": "user",
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "f1"
+     ],
+     [
+      "updated",
+      "f1"
+     ],
+     [
+      "updated",
+      "f1"
+     ]
+    ],
+    "calls": [
+     [
+      "unload",
+      "f1"
+     ],
+     [
+      "on_unload",
+      "f1"
+     ]
+    ],
+    "entities": [
+     [
+      "sensor.hub_temp",
+      "f1",
+      "config_entry",
+      "Hub"
+     ]
+    ],
+    "devices": [
+     [
+      "Hub",
+      "f1",
+      "config_entry"
+     ]
+    ],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "enable",
+     "entry": "f1"
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "f1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "F1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "f1"
+     ],
+     [
+      "updated",
+      "f1"
+     ],
+     [
+      "updated",
+      "f1"
+     ]
+    ],
+    "calls": [
+     [
+      "setup",
+      "f1"
+     ],
+     [
+      "sensor_setup",
+      "f1"
+     ]
+    ],
+    "entities": [
+     [
+      "sensor.hub_temp",
+      "f1",
+      null,
+      "Hub"
+     ]
+    ],
+    "devices": [
+     [
+      "Hub",
+      "f1",
+      null
+     ]
+    ],
+    "issues": [],
+    "states": {
+     "sensor.hub_temp": "21.5"
+    },
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "entity_update",
+     "entity_id": "sensor.hub_temp",
+     "changes": {
+      "disabled_by": "user"
+     }
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "f1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "F1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [
+     [
+      "sensor.hub_temp",
+      "f1",
+      "user",
+      "Hub"
+     ]
+    ],
+    "devices": [
+     [
+      "Hub",
+      "f1",
+      null
+     ]
+    ],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "advance",
+     "seconds": 31
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "f1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "F1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [
+     [
+      "sensor.hub_temp",
+      "f1",
+      "user",
+      "Hub"
+     ]
+    ],
+    "devices": [
+     [
+      "Hub",
+      "f1",
+      null
+     ]
+    ],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "entity_update",
+     "entity_id": "sensor.hub_temp",
+     "changes": {
+      "disabled_by": null
+     }
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "f1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "F1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [
+     [
+      "sensor.hub_temp",
+      "f1",
+      null,
+      "Hub"
+     ]
+    ],
+    "devices": [
+     [
+      "Hub",
+      "f1",
+      null
+     ]
+    ],
+    "issues": [],
+    "states": {
+     "sensor.hub_temp": "unavailable"
+    },
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "advance",
+     "seconds": 31
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "f1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "F1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "f1"
+     ],
+     [
+      "updated",
+      "f1"
+     ],
+     [
+      "updated",
+      "f1"
+     ],
+     [
+      "updated",
+      "f1"
+     ]
+    ],
+    "calls": [
+     [
+      "unload",
+      "f1"
+     ],
+     [
+      "on_unload",
+      "f1"
+     ],
+     [
+      "setup",
+      "f1"
+     ],
+     [
+      "sensor_setup",
+      "f1"
+     ]
+    ],
+    "entities": [
+     [
+      "sensor.hub_temp",
+      "f1",
+      null,
+      "Hub"
+     ]
+    ],
+    "devices": [
+     [
+      "Hub",
+      "f1",
+      null
+     ]
+    ],
+    "issues": [],
+    "states": {
+     "sensor.hub_temp": "21.5"
+    },
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "update",
+     "entry": "f1",
+     "changes": {
+      "pref_disable_polling": true
+     }
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "f1",
+      "domain": "golden",
+      "modified_at": 1781524862.0,
+      "title": "F1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": true,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "f1"
+     ]
+    ],
+    "calls": [
+     [
+      "update_listener",
+      "f1"
+     ]
+    ],
+    "entities": [
+     [
+      "sensor.hub_temp",
+      "f1",
+      null,
+      "Hub"
+     ]
+    ],
+    "devices": [
+     [
+      "Hub",
+      "f1",
+      null
+     ]
+    ],
+    "issues": [],
+    "states": {
+     "sensor.hub_temp": "21.5"
+    },
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "remove",
+     "entry": "f1"
+    },
+    "result": {
+     "require_restart": false
+    },
+    "entries": [],
+    "changes": [
+     [
+      "updated",
+      "f1"
+     ],
+     [
+      "updated",
+      "f1"
+     ],
+     [
+      "removed",
+      "f1"
+     ]
+    ],
+    "calls": [
+     [
+      "unload",
+      "f1"
+     ],
+     [
+      "on_unload",
+      "f1"
+     ],
+     [
+      "remove",
+      "f1"
+     ]
+    ],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "store"
+    },
+    "result": {
+     "entries": []
+    },
+    "entries": [],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   }
+  ]
+ },
+ "update": {
+  "scenario": {
+   "entries": [
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {
+      "setup": [
+       "ok",
+       "ok"
+      ],
+      "unload": "ok"
+     },
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden",
+     "entry_id": "u1",
+     "minor_version": 2,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "U1",
+     "unique_id": "abc",
+     "version": 1
+    },
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {
+      "setup": [
+       "ok"
+      ]
+     },
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden",
+     "entry_id": "u2",
+     "minor_version": 2,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "U2",
+     "unique_id": "abc",
+     "version": 1
+    },
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {},
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden",
+     "entry_id": "u3",
+     "minor_version": 2,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "ignore",
+     "subentries": [],
+     "title": "U3",
+     "unique_id": "abc",
+     "version": 1
+    },
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {},
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden_nounload",
+     "entry_id": "u4",
+     "minor_version": 1,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "U4",
+     "unique_id": "abc",
+     "version": 1
+    }
+   ],
+   "steps": [
+    {
+     "op": "update",
+     "entry": "u2",
+     "changes": {
+      "unique_id": "def"
+     }
+    },
+    {
+     "op": "update",
+     "entry": "u2",
+     "changes": {
+      "unique_id": "abc"
+     }
+    },
+    {
+     "op": "update",
+     "entry": "u1",
+     "changes": {
+      "title": "Renamed",
+      "options": {
+       "x": 1
+      }
+     }
+    },
+    {
+     "op": "update",
+     "entry": "u1",
+     "changes": {
+      "title": "Renamed"
+     }
+    },
+    {
+     "op": "update",
+     "entry": "u1",
+     "changes": {
+      "data": {
+       "setup": [
+        "ok"
+       ],
+       "extra": [
+        1,
+        2
+       ]
+      },
+      "pref_disable_new_entities": true
+     }
+    },
+    {
+     "op": "remove",
+     "entry": "u1"
+    },
+    {
+     "op": "store"
+    }
+   ]
+  },
+  "records": [
+   {
+    "step": {
+     "op": "load"
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "U1",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u2",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "U2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "U3",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u4",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "U4",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [
+     [
+      "homeassistant",
+      "config_entry_unique_id_collision_golden_abc",
+      "config_entry_unique_id_collision",
+      {
+       "domain": "golden",
+       "configure_url": "/config/integrations/integration/golden",
+       "unique_id": "abc",
+       "titles": "'U1', 'U2'"
+      }
+     ]
+    ],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "update",
+     "entry": "u2",
+     "changes": {
+      "unique_id": "def"
+     }
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "U1",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u2",
+      "domain": "golden",
+      "modified_at": 1781524800.0,
+      "title": "U2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "U3",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u4",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "U4",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "u2"
+     ]
+    ],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "update",
+     "entry": "u2",
+     "changes": {
+      "unique_id": "abc"
+     }
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "U1",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u2",
+      "domain": "golden",
+      "modified_at": 1781524800.0,
+      "title": "U2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "U3",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u4",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "U4",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "u2"
+     ]
+    ],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [
+     [
+      "homeassistant",
+      "config_entry_unique_id_collision_golden_abc",
+      "config_entry_unique_id_collision",
+      {
+       "domain": "golden",
+       "configure_url": "/config/integrations/integration/golden",
+       "unique_id": "abc",
+       "titles": "'U1', 'U2'"
+      }
+     ]
+    ],
+    "states": {},
+    "logs": [
+     [
+      "ERROR",
+      "Unique id of config entry 'U2' from integration golden changed to 'abc' which is already in use, please create a bug report at https://github.com/home-assistant/core/issues?q=is%3Aopen+is%3Aissue+label%3A%22integration%3A+golden%22"
+     ]
+    ]
+   },
+   {
+    "step": {
+     "op": "update",
+     "entry": "u1",
+     "changes": {
+      "title": "Renamed",
+      "options": {
+       "x": 1
+      }
+     }
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u1",
+      "domain": "golden",
+      "modified_at": 1781524800.0,
+      "title": "Renamed",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u2",
+      "domain": "golden",
+      "modified_at": 1781524800.0,
+      "title": "U2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "U3",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u4",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "U4",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "u1"
+     ]
+    ],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [
+     [
+      "homeassistant",
+      "config_entry_unique_id_collision_golden_abc",
+      "config_entry_unique_id_collision",
+      {
+       "domain": "golden",
+       "configure_url": "/config/integrations/integration/golden",
+       "unique_id": "abc",
+       "titles": "'U1', 'U2'"
+      }
+     ]
+    ],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "update",
+     "entry": "u1",
+     "changes": {
+      "title": "Renamed"
+     }
+    },
+    "result": false,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u1",
+      "domain": "golden",
+      "modified_at": 1781524800.0,
+      "title": "Renamed",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u2",
+      "domain": "golden",
+      "modified_at": 1781524800.0,
+      "title": "U2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "U3",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u4",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "U4",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [
+     [
+      "homeassistant",
+      "config_entry_unique_id_collision_golden_abc",
+      "config_entry_unique_id_collision",
+      {
+       "domain": "golden",
+       "configure_url": "/config/integrations/integration/golden",
+       "unique_id": "abc",
+       "titles": "'U1', 'U2'"
+      }
+     ]
+    ],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "update",
+     "entry": "u1",
+     "changes": {
+      "data": {
+       "setup": [
+        "ok"
+       ],
+       "extra": [
+        1,
+        2
+       ]
+      },
+      "pref_disable_new_entities": true
+     }
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u1",
+      "domain": "golden",
+      "modified_at": 1781524800.0,
+      "title": "Renamed",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": true,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u2",
+      "domain": "golden",
+      "modified_at": 1781524800.0,
+      "title": "U2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "U3",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u4",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "U4",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "u1"
+     ]
+    ],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [
+     [
+      "homeassistant",
+      "config_entry_unique_id_collision_golden_abc",
+      "config_entry_unique_id_collision",
+      {
+       "domain": "golden",
+       "configure_url": "/config/integrations/integration/golden",
+       "unique_id": "abc",
+       "titles": "'U1', 'U2'"
+      }
+     ]
+    ],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "remove",
+     "entry": "u1"
+    },
+    "result": {
+     "require_restart": false
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u2",
+      "domain": "golden",
+      "modified_at": 1781524800.0,
+      "title": "U2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "U3",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u4",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "U4",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "removed",
+      "u1"
+     ]
+    ],
+    "calls": [
+     [
+      "remove",
+      "u1"
+     ]
+    ],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "store"
+    },
+    "result": {
+     "entries": [
+      {
+       "created_at": "2026-06-14T12:00:00+00:00",
+       "data": {
+        "setup": [
+         "ok"
+        ]
+       },
+       "disabled_by": null,
+       "discovery_keys": {},
+       "domain": "golden",
+       "entry_id": "u2",
+       "minor_version": 2,
+       "modified_at": "2026-06-15T12:00:00+00:00",
+       "options": {},
+       "pref_disable_new_entities": false,
+       "pref_disable_polling": false,
+       "source": "user",
+       "subentries": [],
+       "title": "U2",
+       "unique_id": "abc",
+       "version": 1
+      },
+      {
+       "created_at": "2026-06-14T12:00:00+00:00",
+       "data": {},
+       "disabled_by": null,
+       "discovery_keys": {},
+       "domain": "golden",
+       "entry_id": "u3",
+       "minor_version": 2,
+       "modified_at": "2026-06-14T12:00:00+00:00",
+       "options": {},
+       "pref_disable_new_entities": false,
+       "pref_disable_polling": false,
+       "source": "ignore",
+       "subentries": [],
+       "title": "U3",
+       "unique_id": "abc",
+       "version": 1
+      },
+      {
+       "created_at": "2026-06-14T12:00:00+00:00",
+       "data": {},
+       "disabled_by": null,
+       "discovery_keys": {},
+       "domain": "golden_nounload",
+       "entry_id": "u4",
+       "minor_version": 1,
+       "modified_at": "2026-06-14T12:00:00+00:00",
+       "options": {},
+       "pref_disable_new_entities": false,
+       "pref_disable_polling": false,
+       "source": "user",
+       "subentries": [],
+       "title": "U4",
+       "unique_id": "abc",
+       "version": 1
+      }
+     ]
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u2",
+      "domain": "golden",
+      "modified_at": 1781524800.0,
+      "title": "U2",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u3",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "U3",
+      "source": "ignore",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     },
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "u4",
+      "domain": "golden_nounload",
+      "modified_at": 1781438400.0,
+      "title": "U4",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [],
+    "issues": [],
+    "states": {},
+    "logs": []
+   }
+  ]
+ },
+ "device_cleanup": {
+  "scenario": {
+   "entries": [
+    {
+     "created_at": "2026-06-14T12:00:00+00:00",
+     "data": {
+      "setup": [
+       "ok"
+      ]
+     },
+     "discovery_keys": {},
+     "disabled_by": null,
+     "domain": "golden",
+     "entry_id": "d1",
+     "minor_version": 2,
+     "modified_at": "2026-06-14T12:00:00+00:00",
+     "options": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "source": "user",
+     "subentries": [],
+     "title": "D1",
+     "unique_id": null,
+     "version": 1
+    }
+   ],
+   "devices": [
+    {
+     "id": "dev_kept",
+     "config_entry_id": "d1"
+    },
+    {
+     "id": "dev_gone_entry",
+     "config_entry_id": "gone"
+    }
+   ],
+   "steps": [
+    {
+     "op": "setup_domain",
+     "domain": "golden"
+    },
+    {
+     "op": "start"
+    },
+    {
+     "op": "advance",
+     "seconds": 9
+    },
+    {
+     "op": "advance",
+     "seconds": 2
+    }
+   ]
+  },
+  "records": [
+   {
+    "step": {
+     "op": "load"
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "d1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "D1",
+      "source": "user",
+      "state": "not_loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [
+     [
+      "dev_gone_entry",
+      "gone",
+      null
+     ],
+     [
+      "dev_kept",
+      "d1",
+      null
+     ]
+    ],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "setup_domain",
+     "domain": "golden"
+    },
+    "result": true,
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "d1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "D1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [
+     [
+      "updated",
+      "d1"
+     ],
+     [
+      "updated",
+      "d1"
+     ]
+    ],
+    "calls": [
+     [
+      "setup",
+      "d1"
+     ]
+    ],
+    "entities": [],
+    "devices": [
+     [
+      "dev_gone_entry",
+      "gone",
+      null
+     ],
+     [
+      "dev_kept",
+      "d1",
+      null
+     ]
+    ],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "start"
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "d1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "D1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [
+     [
+      "dev_gone_entry",
+      "gone",
+      null
+     ],
+     [
+      "dev_kept",
+      "d1",
+      null
+     ]
+    ],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "advance",
+     "seconds": 9
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "d1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "D1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [
+     [
+      "dev_gone_entry",
+      "gone",
+      null
+     ],
+     [
+      "dev_kept",
+      "d1",
+      null
+     ]
+    ],
+    "issues": [],
+    "states": {},
+    "logs": []
+   },
+   {
+    "step": {
+     "op": "advance",
+     "seconds": 2
+    },
+    "entries": [
+     {
+      "created_at": 1781438400.0,
+      "entry_id": "d1",
+      "domain": "golden",
+      "modified_at": 1781438400.0,
+      "title": "D1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    ],
+    "changes": [],
+    "calls": [],
+    "entities": [],
+    "devices": [
+     [
+      "dev_kept",
+      "d1",
+      null
+     ]
+    ],
+    "issues": [],
+    "states": {},
+    "logs": []
+   }
+  ]
+ }
+}

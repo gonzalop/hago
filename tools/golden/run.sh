@@ -16,6 +16,7 @@
 #   tools/golden/run.sh rest       # testdata/golden/rest/transcript.json
 #   tools/golden/run.sh browser    # testdata/golden/browser/transcript.json (needs Chrome)
 #   tools/golden/run.sh browser-hago  # the same pages against hago; lists commands it failed
+#   tools/golden/run.sh configentries # testdata/golden/configentries/cases.json
 #   tools/golden/run.sh all
 #
 # Environment overrides:
@@ -393,6 +394,20 @@ run_rest() {
 	echo ">> wrote $out" >&2
 }
 
+run_configentries() {
+	local out="$REPO/testdata/golden/configentries"
+	common_env
+	mkdir -p "$out"
+	echo ">> recording configentries_cases" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/configentries_cases.py" "$out/cases.json") \
+		>"$TMP/configentries.log" 2>&1 || {
+		tail -n 30 "$TMP/configentries.log" >&2
+		echo "configentries_cases failed; see $TMP/configentries.log" >&2
+		exit 1
+	}
+	echo ">> wrote $out" >&2
+}
+
 case "${1:-}" in
 template) ensure_venv && run_template ;;
 storage) ensure_venv && run_storage ;;
@@ -410,9 +425,10 @@ rest) ensure_venv && run_rest ;;
 browser) ensure_venv && run_browser ;;
 browser-hago) ensure_venv && run_browser_hago ;;
 exitcheck) ensure_venv && run_exitcheck "${2:-}" ;;
-all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser && run_exitcheck ;;
+configentries) ensure_venv && run_configentries ;;
+all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser && run_exitcheck && run_configentries ;;
 *)
-	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|exitcheck [dir]|all}" >&2
+	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|exitcheck [dir]|configentries|all}" >&2
 	exit 2
 	;;
 esac

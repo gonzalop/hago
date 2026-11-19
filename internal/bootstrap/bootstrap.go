@@ -51,6 +51,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/webhook"
 	"github.com/gonzalop/hago/internal/components/zone"
 	"github.com/gonzalop/hago/internal/config"
+	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/entity"
@@ -73,6 +74,8 @@ type Instance struct {
 	Config     *coreconfig.Config
 	Registries *registry.Registries
 	Entities   *entity.Manager
+	// ConfigEntries are the config entries.
+	ConfigEntries *configentries.Manager
 	// InstanceID is the core.uuid instance id.
 	InstanceID string
 	// Auth is the auth manager.
@@ -135,7 +138,11 @@ func Start(o Options) (*Instance, error) {
 	if err != nil {
 		return nil, err
 	}
-	reg := registry.New(h, registry.Options{HAVersion: compat.HAVersion})
+	entries := configentries.New(h, configentries.Options{Log: o.Log})
+	if err := entries.Load(); err != nil {
+		return nil, fmt.Errorf("loading %s: %w", configentries.StorageKey, err)
+	}
+	reg := registry.New(h, registry.Options{HAVersion: compat.HAVersion, ConfigEntries: entries})
 	if err := reg.Load(); err != nil {
 		return nil, err
 	}
@@ -151,11 +158,25 @@ func Start(o Options) (*Instance, error) {
 	if err := m.LoadRestoreState(false); err != nil {
 		return nil, err
 	}
+	entries.Attach(configentries.Env{Registries: reg, Entities: m, AddComponent: cfg.Components().Add,
+		Component: func(domain string) *entity.Component {
+			if c := m.Component(domain); c != nil {
+				return c
+			}
+			setup := platforms.Domains[domain]
+			if setup == nil {
+				return nil
+			}
+			c := setup(m)
+			cfg.Components().Add(domain)
+			return c
+		}})
 	// Only stamp the dir once hago has shown it can read it.
 	if err := upgradeVersionFile(h); err != nil {
 		return nil, err
 	}
-	in := &Instance{Hass: h, Config: cfg, Registries: reg, Entities: m, InstanceID: id, stopReq: make(chan bool, 1)}
+	in := &Instance{Hass: h, Config: cfg, Registries: reg, Entities: m, ConfigEntries: entries, InstanceID: id,
+		stopReq: make(chan bool, 1)}
 	// shortcut: auth_providers and auth_mfa_modules from
 	// configuration.yaml are validated but not used: always the
 	// homeassistant provider.
@@ -316,7 +337,7 @@ func Start(o Options) (*Instance, error) {
 			return nil, err
 		}
 		if _, err := configcomp.Setup(configcomp.Options{Auth: am, Registries: reg, WS: in.WS, Frontend: in.Frontend,
-			Config: cfg, HTTP: srv, CheckConfig: func() (string, string) {
+			Config: cfg, HTTP: srv, ConfigEntries: entries, CheckConfig: func() (string, string) {
 				r := checkConfig()
 				return r.ErrorStr(), r.WarningStr()
 			}}); err != nil {
@@ -360,6 +381,9 @@ func Start(o Options) (*Instance, error) {
 			return nil, err
 		}
 	}
+	// The entries of the integrations set up above (async_setup_component
+	// sets up its domain's entries).
+	entries.SetupAll(context.Background())
 	h.Start()
 	in.running = time.Now()
 	if in.HTTP != nil {
