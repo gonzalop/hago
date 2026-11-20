@@ -85,6 +85,18 @@
     "step": 2
    }
   },
+  "cover.doors": {
+   "state": "closed",
+   "attributes": {
+    "is_closed": true,
+    "current_position": 0.0,
+    "entity_id": [
+     "cover.garage_door"
+    ],
+    "friendly_name": "Doors",
+    "supported_features": 7
+   }
+  },
   "cover.garage_door": {
    "state": "closed",
    "attributes": {
@@ -226,6 +238,22 @@
     "supported_features": 0
    }
   },
+  "light.lamps": {
+   "state": "on",
+   "attributes": {
+    "supported_color_modes": [
+     "brightness"
+    ],
+    "color_mode": "brightness",
+    "brightness": 0,
+    "entity_id": [
+     "light.lamp",
+     "light.missing"
+    ],
+    "friendly_name": "Lamps",
+    "supported_features": 0
+   }
+  },
   "number.setpoint": {
    "state": "unknown",
    "attributes": {
@@ -301,6 +329,30 @@
    "state": "2026-11-18T13:00:00+01:00",
    "attributes": {
     "friendly_name": "Now"
+   }
+  },
+  "sensor.power_stats": {
+   "state": "3.0",
+   "attributes": {
+    "entity_id": [
+     "sensor.house_power",
+     "sensor.group_count",
+     "number.setpoint"
+    ],
+    "max_entity_id": "sensor.group_count",
+    "icon": "mdi:calculator",
+    "friendly_name": "Power stats"
+   }
+  },
+  "sensor.power_sum": {
+   "state": "unknown",
+   "attributes": {
+    "entity_id": [
+     "sensor.house_power",
+     "sensor.broken"
+    ],
+    "icon": "mdi:calculator",
+    "friendly_name": "Power sum"
    }
   },
   "sensor.wake_up_in": {
@@ -396,6 +448,16 @@
    "ERROR",
    "homeassistant.components.template.helpers",
    "Configuring the template integration under the sensor platform key is not supported, it must be configured under its own template key instead"
+  ],
+  [
+   "WARNING",
+   "homeassistant.components.group.sensor",
+   "Unable to use state. Only numerical states are supported, entity sensor.house_power with value unknown excluded from calculation in sensor.power_sum"
+  ],
+  [
+   "WARNING",
+   "homeassistant.components.group.sensor",
+   "Unable to use state. Only numerical states are supported, entity sensor.broken with value unknown excluded from calculation in sensor.power_sum"
   ],
   [
    "ERROR",

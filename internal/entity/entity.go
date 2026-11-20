@@ -318,12 +318,13 @@ func (b *Base) SetContext(ctx *core.Context) {
 	}
 }
 
-// SetPreviewEntry gives an entity that is not added (a preview) the
-// registry entry its state is calculated with (registry_entry).
-func (b *Base) SetPreviewEntry(entry *registry.EntityEntry, er *registry.EntityRegistry) {
+// SetPreview makes e, which embeds b and is not added, a preview: Self
+// is e, and its state is calculated with the registry entry
+// (registry_entry, nil for none).
+func (b *Base) SetPreview(e Entity, entry *registry.EntityEntry, er *registry.EntityRegistry) {
 	b.mu.Lock()
 	defer b.mu.Unlock()
-	b.registryEntry, b.previewRegistry = entry, er
+	b.self, b.registryEntry, b.previewRegistry = e, entry, er
 }
 
 // Context is the context SetContext last set (_context), nil if none.

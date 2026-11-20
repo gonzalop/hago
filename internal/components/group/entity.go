@@ -14,6 +14,11 @@ type member struct {
 	ids  []string
 	// update is async_update_group_state, run with the attribute lock held.
 	update func()
+	// preview is _is_preview.
+	preview bool
+	// features is async_update_supported_features (nil: nothing to do),
+	// run with the attribute lock held; st is nil when the member went.
+	features func(id string, st *core.State)
 }
 
 func (m *member) init(h *core.Hass, self entity.Entity, ids []string, update func()) {
@@ -38,8 +43,10 @@ func (m *member) UnrecordedAttributes() []string { return []string{"entity_id", 
 // once the instance starts.
 func (m *member) added() {
 	b := m.self.EntityBase()
+	m.initFeatures()
 	b.OnRemove(m.hass.TrackStateChangeEvent(m.ids, func(ev *core.Event) {
 		b.SetContext(ev.Context)
+		m.eventFeatures(ev)
 		if m.hass.State().IsRunning() { // async_defer_or_update_ha_state
 			m.refresh()
 		}
@@ -65,12 +72,42 @@ func atStart(h *core.Hass, fn func()) (cancel func()) {
 // Preview is async_start_preview: cb gets the state and attributes now
 // and on every member change, until cancel.
 func (m *member) Preview(cb func(state string, attrs *pyval.Dict)) (cancel func()) {
-	calc := func() {
+	m.preview = true
+	m.initFeatures()
+	calc := func(ev *core.Event) {
 		m.self.EntityBase().Mutate(m.update)
+		// HA updates the features after the state here.
+		m.eventFeatures(ev)
 		cb(entity.CalculateState(m.self))
 	}
-	calc()
-	return m.hass.TrackStateChangeEvent(m.ids, func(*core.Event) { calc() })
+	calc(nil)
+	return m.hass.TrackStateChangeEvent(m.ids, calc)
+}
+
+// initFeatures runs features for the members that have a state.
+func (m *member) initFeatures() {
+	if m.features == nil {
+		return
+	}
+	m.self.EntityBase().Mutate(func() {
+		for _, id := range m.ids {
+			if st := m.hass.States.Get(id); st != nil {
+				m.features(id, st)
+			}
+		}
+	})
+}
+
+// eventFeatures runs features for a member's state change.
+func (m *member) eventFeatures(ev *core.Event) {
+	if m.features == nil || ev == nil {
+		return
+	}
+	id, _ := ev.Data.GetStr("entity_id")
+	ns, _ := ev.Data.GetStr("new_state")
+	st, _ := ns.(*core.State)
+	s, _ := id.(string)
+	m.self.EntityBase().Mutate(func() { m.features(s, st) })
 }
 
 // memberStates are the states of the members that have one.
@@ -109,9 +146,10 @@ func onOffState(states []*core.State, all bool) *bool {
 	return &v
 }
 
-func mode(states []*core.State, all bool, pred func(*core.State) bool) bool {
-	for _, st := range states {
-		if pred(st) != all {
+// mode is any() (all() with all set) of pred over xs.
+func mode[T any](xs []T, all bool, pred func(T) bool) bool {
+	for _, x := range xs {
+		if pred(x) != all {
 			return !all
 		}
 	}

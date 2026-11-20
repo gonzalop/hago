@@ -81,9 +81,7 @@ func (e *ButtonGroup) Press(ctx context.Context) error {
 // forward calls a member domain's service on the members, blocking, in
 // the entity's context.
 func (m *member) forward(ctx context.Context, domain, service string) error {
-	_, err := m.hass.Services.Call(ctx, domain, service, pyval.DictOf("entity_id", strList(m.ids)),
-		core.CallOptions{Blocking: true, Context: m.self.EntityBase().Context()})
-	return err
+	return m.call(ctx, domain, service, pyval.DictOf("entity_id", strList(m.ids)))
 }
 
 // SwitchGroup is group/switch.py's SwitchGroup.

@@ -277,22 +277,22 @@ func convertColor(l Light, mode string) (*pyval.Dict, error) {
 			set(color.XYToHS(xy[0], xy[1]), color.XYToRGB(xy[0], xy[1]), [2]float64{pyval.Round(xy[0], 6), pyval.Round(xy[1], 6)})
 		}
 	case ColorModeRGB:
-		if c := l.RGBColor(); c != nil {
-			r, g, b := float64(c[0]), float64(c[1]), float64(c[2])
-			set(color.RGBToHS(r, g, b), [3]int{int(c[0]), int(c[1]), int(c[2])}, color.RGBToXY(r, g, b))
+		if c := colorOf(l, 3); c != nil {
+			r, g, b := c[0], c[1], c[2]
+			set(color.RGBToHS(r, g, b), [3]int{int(r), int(g), int(b)}, color.RGBToXY(r, g, b))
 		}
 	case ColorModeRGBW:
-		if c := l.RGBWColor(); c != nil {
-			rgb := color.RGBWToRGB(float64(c[0]), float64(c[1]), float64(c[2]), float64(c[3]))
+		if c := colorOf(l, 4); c != nil {
+			rgb := color.RGBWToRGB(c[0], c[1], c[2], c[3])
 			r, g, b := float64(rgb[0]), float64(rgb[1]), float64(rgb[2])
 			_ = data.Set(AttrHSColor, pair(color.RGBToHS(r, g, b)))
 			_ = data.Set(AttrRGBColor, intTuple(rgb[:]...))
-			_ = data.Set(AttrRGBWColor, int64Tuple(c[:]...))
+			_ = data.Set(AttrRGBWColor, truncTuple(c))
 			_ = data.Set(AttrXYColor, pair(color.RGBToXY(r, g, b)))
 		}
 	case ColorModeRGBWW:
-		if c := l.RGBWWColor(); c != nil {
-			rgb, err := color.RGBWWToRGB(float64(c[0]), float64(c[1]), float64(c[2]), float64(c[3]), float64(c[4]),
+		if c := colorOf(l, 5); c != nil {
+			rgb, err := color.RGBWWToRGB(c[0], c[1], c[2], c[3], c[4],
 				float64(l.MinColorTempKelvin()), float64(l.MaxColorTempKelvin()))
 			if err != nil {
 				return data, err
@@ -300,7 +300,7 @@ func convertColor(l Light, mode string) (*pyval.Dict, error) {
 			r, g, b := float64(rgb[0]), float64(rgb[1]), float64(rgb[2])
 			_ = data.Set(AttrHSColor, pair(color.RGBToHS(r, g, b)))
 			_ = data.Set(AttrRGBColor, intTuple(rgb[:]...))
-			_ = data.Set(AttrRGBWWColor, int64Tuple(c[:]...))
+			_ = data.Set(AttrRGBWWColor, truncTuple(c))
 			_ = data.Set(AttrXYColor, pair(color.RGBToXY(r, g, b)))
 		}
 	case ColorModeColorTemp:
@@ -430,12 +430,53 @@ func intTuple(v ...int) pyval.Tuple {
 	return t
 }
 
-func int64Tuple(v ...int64) pyval.Tuple {
+// truncTuple is tuple(int(x) for x in v).
+func truncTuple(v []float64) pyval.Tuple {
 	t := make(pyval.Tuple, len(v))
 	for i, x := range v {
-		t[i] = x
+		t[i] = int64(x)
 	}
 	return t
+}
+
+// FloatColors is a Light whose RGB, RGBW and RGBWW colours have
+// fractional components (a light group's means): the state attributes
+// convert those instead of the integer ones.
+type FloatColors interface {
+	FloatRGBColor() []float64
+	FloatRGBWColor() []float64
+	FloatRGBWWColor() []float64
+}
+
+// colorOf is the light's RGB (n 3), RGBW (4) or RGBWW (5) colour, nil
+// when unset.
+func colorOf(l Light, n int) []float64 {
+	if f, ok := l.(FloatColors); ok {
+		return [][]float64{f.FloatRGBColor(), f.FloatRGBWColor(), f.FloatRGBWWColor()}[n-3]
+	}
+	var c []int64
+	switch n {
+	case 3:
+		if p := l.RGBColor(); p != nil {
+			c = p[:]
+		}
+	case 4:
+		if p := l.RGBWColor(); p != nil {
+			c = p[:]
+		}
+	default:
+		if p := l.RGBWWColor(); p != nil {
+			c = p[:]
+		}
+	}
+	if c == nil {
+		return nil
+	}
+	out := make([]float64, len(c))
+	for i, x := range c {
+		out[i] = float64(x)
+	}
+	return out
 }
 
 func pair(v [2]float64) pyval.Tuple { return pyval.Tuple{v[0], v[1]} }

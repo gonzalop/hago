@@ -14,9 +14,10 @@ Two mock integrations:
 
 The group_* scenarios use the real group integration's helper flows and
 group/start_preview (through a websocket ActiveConnection). Their steps
-also record the binary_sensor/switch/button states (timestamps as {ts}),
-the golden and group entity registry entries, the call_service events and
-the websocket messages that came after a command's result (wsev).
+also record the binary_sensor/switch/button/light/cover/sensor states
+(timestamps as {ts}), the golden and group entity registry entries, the
+call_service events (a set of entity ids sorted), the group issues and the
+websocket messages that came after a command's result (wsev).
 
 Each scenario runs steps against the flow views
 (components/config/config_entries.py, the views' own result preparation
@@ -327,9 +328,181 @@ SCENARIOS: dict[str, list[dict[str, Any]]] = {
         {"op": "post", "path": "options/flow/@last", "body": {"entities": ["switch.s2"], "all": True}},
         {"op": "state", "entity_id": "switch.s2", "state": "on"},
     ],
+    "group_light": [
+        {"op": "state", "entity_id": "light.l1", "state": "on", "attributes": {
+            "brightness": 100, "color_mode": "hs", "hs_color": [10, 50], "rgb_color": [255, 100, 50],
+            "xy_color": [0.5, 0.4], "color_temp_kelvin": 3000, "supported_color_modes": ["hs", "color_temp"],
+            "effect_list": ["b", "None", "a"], "effect": "a", "supported_features": 44,
+            "min_color_temp_kelvin": 2500, "max_color_temp_kelvin": 6000}},
+        {"op": "state", "entity_id": "light.l2", "state": "on", "attributes": {
+            "brightness": 51, "color_mode": "hs", "hs_color": [350, 70], "supported_color_modes": ["brightness"],
+            "effect_list": ["off", "c"], "effect": "c", "supported_features": 20, "assumed_state": True,
+            "max_color_temp_kelvin": 6800}},
+        {"op": "state", "entity_id": "light.l3", "state": "off", "attributes": {
+            "supported_color_modes": ["rgbw"], "min_color_temp_kelvin": 2200}},
+        {"op": "post", "path": "flow", "body": {"handler": "group"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "light"}},
+        {"op": "ws", "msg": {"type": "group/start_preview", "flow_id": "@last", "flow_type": "config_flow",
+                             "user_input": {"name": "Lights", "entities": ["light.l1", "light.l2"]}}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "Lights",
+                                                      "entities": ["light.l1", "light.l2", "light.l3"]}},
+        {"op": "service", "domain": "light", "service": "turn_on",
+         "data": {"entity_id": "light.lights", "brightness_pct": 50, "transition": 2, "rgb_color": [255, 0, 0],
+                  "effect": "a", "flash": "short"}},
+        {"op": "service", "domain": "light", "service": "turn_on",
+         "data": {"entity_id": "light.lights", "color_temp_kelvin": 3500}},
+        {"op": "service", "domain": "light", "service": "turn_off",
+         "data": {"entity_id": "light.lights", "transition": 1, "flash": "long"}},
+        {"op": "state", "entity_id": "light.l1", "state": "on", "attributes": {
+            "brightness": 255, "color_mode": "rgb", "rgb_color": [255, 100, 51],
+            "supported_color_modes": ["rgb", "onoff"], "effect": "b"}},
+        {"op": "state", "entity_id": "light.l2", "state": "on", "attributes": {
+            "brightness": 0, "color_mode": "rgb", "rgb_color": [100, 0, 0], "supported_color_modes": ["rgb"],
+            "effect": "b"}},
+        {"op": "state", "entity_id": "light.l3", "state": "on", "attributes": {
+            "color_mode": "rgbw", "rgbw_color": [10, 20, 30, 41], "supported_color_modes": ["rgbw"]}},
+        {"op": "state", "entity_id": "light.l1", "state": "on", "attributes": {
+            "color_mode": "onoff", "supported_color_modes": ["onoff"]}},
+        {"op": "state", "entity_id": "light.l2", "state": "on", "attributes": {
+            "color_mode": "color_temp", "color_temp_kelvin": 2700, "supported_color_modes": ["color_temp"]}},
+        {"op": "state", "entity_id": "light.l3", "state": "unknown"},
+        {"op": "post", "path": "options/flow", "body": {"handler": "@entry:0"}},
+        {"op": "ws", "msg": {"type": "group/start_preview", "flow_id": "@last", "flow_type": "options_flow",
+                             "user_input": {"entities": ["light.l1", "light.l3"], "hide_members": False,
+                                            "all": True}}},
+        {"op": "post", "path": "options/flow/@last", "body": {"entities": ["light.l1", "light.l2", "light.l3"],
+                                                              "all": True}},
+        {"op": "state", "entity_id": "light.l3", "state": "off"},
+        {"op": "state", "entity_id": "light.l1", "state": "unavailable"},
+        {"op": "state", "entity_id": "light.l2", "state": "unavailable"},
+        {"op": "state", "entity_id": "light.l3", "state": "unavailable"},
+    ],
+    "group_cover": [
+        {"op": "state", "entity_id": "cover.c1", "state": "open",
+         "attributes": {"current_position": 30, "supported_features": 15}},
+        {"op": "state", "entity_id": "cover.c2", "state": "closed",
+         "attributes": {"current_position": 80, "current_tilt_position": 40, "supported_features": 179}},
+        {"op": "post", "path": "flow", "body": {"handler": "group"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "cover"}},
+        {"op": "ws", "msg": {"type": "group/start_preview", "flow_id": "@last", "flow_type": "config_flow",
+                             "user_input": {"name": "Covers", "entities": ["cover.c1", "cover.c2"]}}},
+        {"op": "state", "entity_id": "cover.c2", "state": "closed",
+         "attributes": {"current_position": 80, "current_tilt_position": 40, "supported_features": 4}},
+        {"op": "state", "entity_id": "cover.c2", "state": "closed",
+         "attributes": {"current_position": 81, "current_tilt_position": 40, "supported_features": 4}},
+        {"op": "ws", "msg": {"type": "unsubscribe_events", "subscription": "@prevws"}},
+        {"op": "state", "entity_id": "cover.c2", "state": "closed",
+         "attributes": {"current_position": 80, "current_tilt_position": 40, "supported_features": 179}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "Covers", "entities": ["cover.c1", "cover.c2"]}},
+        {"op": "service", "domain": "cover", "service": "open_cover", "data": {"entity_id": "cover.covers"}},
+        {"op": "service", "domain": "cover", "service": "close_cover", "data": {"entity_id": "cover.covers"}},
+        {"op": "service", "domain": "cover", "service": "stop_cover", "data": {"entity_id": "cover.covers"}},
+        {"op": "service", "domain": "cover", "service": "set_cover_position",
+         "data": {"entity_id": "cover.covers", "position": 50}},
+        {"op": "service", "domain": "cover", "service": "open_cover_tilt", "data": {"entity_id": "cover.covers"}},
+        {"op": "service", "domain": "cover", "service": "close_cover_tilt", "data": {"entity_id": "cover.covers"}},
+        {"op": "service", "domain": "cover", "service": "set_cover_tilt_position",
+         "data": {"entity_id": "cover.covers", "tilt_position": 10}},
+        {"op": "service", "domain": "cover", "service": "toggle", "data": {"entity_id": "cover.covers"}},
+        {"op": "state", "entity_id": "cover.c1", "state": "opening",
+         "attributes": {"current_position": 35, "supported_features": 15}},
+        {"op": "state", "entity_id": "cover.c2", "state": "closing",
+         "attributes": {"current_tilt_position": 41, "supported_features": 128, "assumed_state": True}},
+        {"op": "service", "domain": "cover", "service": "toggle", "data": {"entity_id": "cover.covers"}},
+        {"op": "state", "entity_id": "cover.c1", "state": "closed",
+         "attributes": {"current_position": 0, "supported_features": 15}},
+        {"op": "state", "entity_id": "cover.c2", "state": "unknown", "attributes": {"supported_features": 128}},
+        {"op": "state", "entity_id": "cover.c1", "state": "unavailable"},
+        {"op": "state", "entity_id": "cover.c2", "state": "unavailable"},
+        {"op": "post", "path": "options/flow", "body": {"handler": "@entry:0"}},
+        {"op": "post", "path": "options/flow/@last", "body": {"entities": ["cover.c1"]}},
+        {"op": "state", "entity_id": "cover.c1", "state": "open",
+         "attributes": {"current_position": 60, "supported_features": 15}},
+    ],
+    "group_sensor": [
+        {"op": "state", "entity_id": "sensor.t1", "state": "20.5", "attributes": {
+            "unit_of_measurement": "°C", "device_class": "temperature", "state_class": "measurement"}},
+        {"op": "state", "entity_id": "sensor.t2", "state": "68", "attributes": {
+            "unit_of_measurement": "°F", "device_class": "temperature", "state_class": "measurement"}},
+        {"op": "state", "entity_id": "number.n1", "state": "19.25", "attributes": {
+            "unit_of_measurement": "°C", "device_class": "temperature", "state_class": "measurement"}},
+        {"op": "post", "path": "flow", "body": {"handler": "group"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "sensor"}},
+        {"op": "ws", "msg": {"type": "group/start_preview", "flow_id": "@last", "flow_type": "config_flow",
+                             "user_input": {"name": "Temp", "entities": ["sensor.t1", "sensor.t2", "number.n1"],
+                                            "type": "mean"}}},
+        {"op": "state", "entity_id": "sensor.t2", "state": "abc", "attributes": {
+            "unit_of_measurement": "°F", "device_class": "temperature", "state_class": "measurement"}},
+        {"op": "ws", "msg": {"type": "unsubscribe_events", "subscription": "@prevws"}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "Temp", "entities": ["sensor.t1", "sensor.t2", "number.n1"],
+                                                      "type": "bogus"}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "Temp", "entities": ["sensor.t1", "sensor.t2", "number.n1"],
+                                                      "type": "mean"}},
+        {"op": "post", "path": "flow", "body": {"handler": "group"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "sensor"}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "S last", "entities": ["sensor.t1", "sensor.t2", "number.n1"],
+                                                      "type": "last"}},
+        {"op": "post", "path": "flow", "body": {"handler": "group"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "sensor"}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "S first_available", "entities": ["sensor.t1", "sensor.t2", "number.n1"],
+                                                      "type": "first_available"}},
+        {"op": "post", "path": "flow", "body": {"handler": "group"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "sensor"}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "Sensor Group", "entities": ["sensor.t1", "sensor.t2", "number.n1"],
+                                                      "type": "max"}},
+        {"op": "post", "path": "flow", "body": {"handler": "group"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "sensor"}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "S median", "entities": ["sensor.t1", "sensor.t2", "number.n1"],
+                                                      "type": "median"}},
+        {"op": "post", "path": "flow", "body": {"handler": "group"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "sensor"}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "S min", "entities": ["sensor.t1", "sensor.t2", "number.n1"],
+                                                      "type": "min"}},
+        {"op": "post", "path": "flow", "body": {"handler": "group"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "sensor"}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "S product", "entities": ["sensor.t1", "sensor.t2", "number.n1"],
+                                                      "type": "product"}},
+        {"op": "post", "path": "flow", "body": {"handler": "group"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "sensor"}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "S range", "entities": ["sensor.t1", "sensor.t2", "number.n1"],
+                                                      "type": "range"}},
+        {"op": "post", "path": "flow", "body": {"handler": "group"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "sensor"}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "S stdev", "entities": ["sensor.t1", "sensor.t2", "number.n1"],
+                                                      "type": "stdev"}},
+        {"op": "post", "path": "flow", "body": {"handler": "group"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "sensor"}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "S sum", "entities": ["sensor.t1", "sensor.t2", "number.n1"],
+                                                      "type": "sum"}},
+        {"op": "state", "entity_id": "sensor.t2", "state": "68", "attributes": {
+            "unit_of_measurement": "°F", "device_class": "temperature", "state_class": "measurement"}},
+        {"op": "state", "entity_id": "number.n1", "state": "21.75", "attributes": {
+            "unit_of_measurement": "°C", "device_class": "temperature", "state_class": "total"}},
+        {"op": "state", "entity_id": "number.n1", "state": "21.75", "attributes": {
+            "unit_of_measurement": "°C", "device_class": "humidity", "state_class": "measurement"}},
+        {"op": "state", "entity_id": "number.n1", "state": "21.75", "attributes": {
+            "unit_of_measurement": "W", "device_class": "temperature", "state_class": "measurement"}},
+        {"op": "state", "entity_id": "number.n1", "state": "21.75", "attributes": {
+            "unit_of_measurement": "°C", "device_class": "temperature", "state_class": "measurement"}},
+        {"op": "state", "entity_id": "sensor.t1", "state": "1", "attributes": {"unit_of_measurement": "W"}},
+        {"op": "state", "entity_id": "sensor.t2", "state": "2", "attributes": {"unit_of_measurement": "kW"}},
+        {"op": "state", "entity_id": "number.n1", "state": "3", "attributes": {"unit_of_measurement": "W"}},
+        {"op": "state", "entity_id": "sensor.t2", "state": "2", "attributes": {"unit_of_measurement": "W"}},
+        {"op": "state", "entity_id": "sensor.t1", "state": "unknown", "attributes": {"unit_of_measurement": "W"}},
+        {"op": "post", "path": "options/flow", "body": {"handler": "@entry:0"}},
+        {"op": "ws", "msg": {"type": "group/start_preview", "flow_id": "@last", "flow_type": "options_flow",
+                             "user_input": {"entities": ["sensor.t2", "number.n1"], "hide_members": False,
+                                            "type": "sum"}}},
+        {"op": "post", "path": "options/flow/@last", "body": {"entities": ["sensor.t1", "sensor.t2", "number.n1"],
+                                                              "type": "mean", "ignore_non_numeric": False}},
+        {"op": "state", "entity_id": "sensor.t1", "state": "x", "attributes": {"unit_of_measurement": "W"}},
+        {"op": "state", "entity_id": "sensor.t1", "state": "unavailable"},
+        {"op": "state", "entity_id": "sensor.t2", "state": "unavailable"},
+        {"op": "state", "entity_id": "number.n1", "state": "unavailable"},
+    ],
 }
 
-GROUP_DOMAINS = ("binary_sensor", "switch", "button")
+GROUP_DOMAINS = ("binary_sensor", "switch", "button", "light", "cover", "sensor")
 TS = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?\+00:00")
 
 
@@ -435,12 +608,22 @@ def golden_entries(hass):
     return [e for e in hass.config_entries.async_entries() if e.domain.startswith("golden") or e.domain == "group"]
 
 
+def sorted_ids(data):
+    """data with a set of entity ids (the cover group's) as a sorted list."""
+    if isinstance(data.get("entity_id"), (set, frozenset)):
+        return {**data, "entity_id": sorted(data["entity_id"])}
+    return data
+
+
 def group_records(hass, calls):
     states = sorted([s.entity_id, TS.sub("{ts}", s.state), plain(s.attributes)] for s in hass.states.async_all()
                     if s.domain in GROUP_DOMAINS)
     reg = sorted([e.entity_id, e.platform, e.hidden_by and str(e.hidden_by), e.config_entry_id]
                  for e in er.async_get(hass).entities.values() if e.platform in ("golden", "group"))
-    out = {"states": states, "registry": reg, "calls": list(calls)}
+    issues = sorted([i.domain, i.issue_id, i.translation_key, str(i.severity), i.is_fixable, i.is_persistent,
+                     i.translation_placeholders, i.config_entry_id]
+                    for i in ir.async_get(hass).issues.values() if i.domain == "group")
+    out = {"states": states, "registry": reg, "calls": list(calls), "group_issues": issues}
     calls.clear()
     return out
 
@@ -495,7 +678,7 @@ async def run(steps, config_dir, group):
                             SimpleNamespace(is_admin=True, id="user", name="user"), None, None)
     calls = []
     hass.bus.async_listen(EVENT_CALL_SERVICE, callback(
-        lambda e: calls.append([e.data["domain"], e.data["service"], plain(e.data["service_data"])])))
+        lambda e: calls.append([e.data["domain"], e.data["service"], plain(sorted_ids(e.data["service_data"]))])))
     await hass.async_start()
     events = []
     for typ in (data_entry_flow.EVENT_DATA_ENTRY_FLOW_PROGRESSED, data_entry_flow.EVENT_DATA_ENTRY_FLOW_PROGRESS_UPDATE):

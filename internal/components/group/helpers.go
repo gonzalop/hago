@@ -8,6 +8,9 @@ import (
 
 	"github.com/gonzalop/hago/internal/components/binarysensor"
 	"github.com/gonzalop/hago/internal/components/button"
+	"github.com/gonzalop/hago/internal/components/cover"
+	"github.com/gonzalop/hago/internal/components/light"
+	"github.com/gonzalop/hago/internal/components/sensor"
 	switchcomp "github.com/gonzalop/hago/internal/components/switch"
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
@@ -29,12 +32,12 @@ const (
 
 // helperTypes are the GROUP_TYPES hago has.
 //
-// shortcut: HA's menu also offers calendar, cover, event, fan, light,
-// lock, media_player, notify, sensor and valve groups.
-var helperTypes = []string{binarysensor.Domain, button.Domain, switchcomp.Domain}
+// shortcut: HA's menu also offers calendar, event, fan, lock,
+// media_player, notify and valve groups.
+var helperTypes = []string{binarysensor.Domain, button.Domain, cover.Domain, light.Domain, sensor.Domain, switchcomp.Domain}
 
 // withAll are the types with the all option.
-var withAll = map[string]bool{binarysensor.Domain: true, switchcomp.Domain: true}
+var withAll = map[string]bool{binarysensor.Domain: true, light.Domain: true, switchcomp.Domain: true}
 
 // Helpers are the helper groups: the group config entries, their flows
 // and group/start_preview.
@@ -114,7 +117,19 @@ func optStrs(v any) []string {
 func boolSel() form.Value { return form.Sel("boolean", nil) }
 
 func entitySelConfig(domain string) *pyval.Dict {
-	return pyval.DictOf("domain", domain, "multiple", true, "reorder", true)
+	var d any = domain
+	if domain == sensor.Domain {
+		d = pyval.NewList(sensor.Domain, "number", "input_number")
+	}
+	return pyval.DictOf("domain", d, "multiple", true, "reorder", true)
+}
+
+func typeSel() form.Value {
+	opts := pyval.NewList()
+	for _, t := range sensorTypes {
+		opts.Items = append(opts.Items, t)
+	}
+	return form.Sel("select", pyval.DictOf("options", opts, "translation_key", confType))
 }
 
 // configSchema is basic_group_config_schema, with all for the types
@@ -127,6 +142,9 @@ func helperConfigSchema(domain string) *form.Schema {
 	}
 	if withAll[domain] {
 		fields = append(fields, form.F(schema.RequiredDefault(confAll, false), boolSel()))
+	}
+	if domain == sensor.Domain {
+		fields = append(fields, form.F(schema.Required(confType), typeSel()))
 	}
 	return form.New(fields...)
 }
@@ -144,6 +162,10 @@ func optionsSchema(domain string, of *configentries.OptionsFlow) *form.Schema {
 	}
 	if withAll[domain] {
 		fields = append(fields, form.F(schema.RequiredDefault(confAll, false), boolSel()))
+	}
+	if domain == sensor.Domain {
+		fields = append(fields, form.F(schema.Default(confIgnoreNonNumeric, false), boolSel()),
+			form.F(schema.Required(confType), typeSel()))
 	}
 	return form.New(fields...)
 }
@@ -237,19 +259,34 @@ func (h *Helpers) setupPlatform(ctx context.Context, e *configentries.Entry, p *
 		return err
 	}
 	uid := e.EntryID
-	all, _ := o.GetStr(confAll)
-	return p.AddEntities(ctx, []entity.Entity{h.newEntity(groupType(o), &uid, e.Title(), ids, all == true)}, false, nil)
+	return p.AddEntities(ctx, []entity.Entity{h.newEntity(groupType(o), &uid, e.Title(), ids, o, true)}, false, nil)
 }
 
-func (h *Helpers) newEntity(typ string, uid *string, name string, ids []string, all bool) previewEntity {
+// newEntity is the group entity of a type, from its options; ignore is
+// the default of ignore_non_numeric (true for entries, false for
+// previews).
+func (h *Helpers) newEntity(typ string, uid *string, name string, ids []string, o *pyval.Dict, ignore bool) previewEntity {
 	hass := h.m.Hass()
+	all, _ := o.GetStr(confAll)
+	isAll := all == true
 	switch typ {
 	case binarysensor.Domain:
-		return newBinarySensorGroup(hass, uid, name, nil, ids, all)
+		return newBinarySensorGroup(hass, uid, name, nil, ids, isAll)
 	case button.Domain:
 		return newButtonGroup(hass, uid, name, ids)
+	case cover.Domain:
+		return newCoverGroup(hass, uid, name, ids)
+	case light.Domain:
+		return newLightGroup(hass, uid, name, ids, isAll)
+	case sensor.Domain:
+		if v, ok := o.GetStr(confIgnoreNonNumeric); ok {
+			ignore = pyval.Truthy(v)
+		}
+		t, _ := o.GetStr(confType)
+		st, _ := t.(string)
+		return newSensorGroup(hass, h.m.Registries().Issues, uid, name, ids, ignore, st)
 	default:
-		return newSwitchGroup(hass, uid, name, ids, all)
+		return newSwitchGroup(hass, uid, name, ids, isAll)
 	}
 }
 
@@ -309,9 +346,8 @@ func (h *Helpers) startPreview(c *wsapi.Conn, msg *wsapi.Msg) error {
 		return errors.New("KeyError: " + pyval.Repr(typ))
 	}
 	ents, _ := validated.GetStr(confEntities)
-	all, _ := validated.GetStr(confAll)
-	pe := h.newEntity(typ, nil, name, optStrs(ents), all == true)
-	pe.EntityBase().SetPreviewEntry(entry, h.m.Registries().Entities)
+	pe := h.newEntity(typ, nil, name, optStrs(ents), validated, false)
+	pe.EntityBase().SetPreview(pe, entry, h.m.Registries().Entities)
 	c.SendResult(msg.ID, nil)
 	c.Subscribe(msg.ID, pe.Preview(func(state string, attrs *pyval.Dict) {
 		c.SendEvent(msg.ID, pyval.DictOf("attributes", attrs, "state", state))

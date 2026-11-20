@@ -1,7 +1,8 @@
 // Package group is the group integration: old-style groups (group.*
 // entities whose state summarises their members, from configuration.yaml
 // or made by the set and remove services) and helper groups (config
-// entries of one entity domain, helpers.go).
+// entries of one entity domain, helpers.go: binary_sensor, button, cover,
+// light, sensor and switch groups).
 package group
 
 import (

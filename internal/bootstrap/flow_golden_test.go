@@ -521,7 +521,7 @@ var isoTS = regexp.MustCompile(`\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?\+00:00`)
 // groupRecords are flow_cases.group_records.
 func (s *flowSession) groupRecords(got *pyval.Dict) {
 	var states []*pyval.List
-	for _, st := range s.in.Hass.States.All("binary_sensor", "switch", "button") {
+	for _, st := range s.in.Hass.States.All("binary_sensor", "switch", "button", "light", "cover", "sensor") {
 		states = append(states, pyval.NewList(st.EntityID, isoTS.ReplaceAllString(st.State, "{ts}"), st.Attributes))
 	}
 	slices.SortFunc(states, func(a, b *pyval.List) int { return strings.Compare(a.Items[0].(string), b.Items[0].(string)) })
@@ -550,6 +550,7 @@ func (s *flowSession) groupRecords(got *pyval.Dict) {
 	_ = got.Set("states", toList(states))
 	_ = got.Set("registry", toList(reg))
 	_ = got.Set("calls", s.calls)
+	_ = got.Set("group_issues", s.groupIssues())
 	_ = got.Set("wsev", s.wsev)
 	s.calls, s.wsev = pyval.NewList(), pyval.NewList()
 }
@@ -576,7 +577,7 @@ func groupMenuShortcut(v any) {
 		if l, ok := x.(*pyval.List); ok {
 			x = l.Items[0]
 		}
-		return slices.Contains([]any{"binary_sensor", "button", "switch"}, x)
+		return slices.Contains([]any{"binary_sensor", "button", "cover", "light", "sensor", "switch"}, x)
 	}
 	opts, _ := b.GetStr("menu_options")
 	ol := opts.(*pyval.List)
@@ -585,6 +586,34 @@ func groupMenuShortcut(v any) {
 	f, _ := ds.(*pyval.List).Items[0].(*pyval.Dict).GetStr("options")
 	fl := f.(*pyval.List)
 	fl.Items = slices.DeleteFunc(fl.Items, func(x any) bool { return !keep(x) })
+}
+
+// groupIssues are flow_cases.group_records' group issues.
+func (s *flowSession) groupIssues() *pyval.List {
+	var list []*pyval.List
+	str := func(p *string) any {
+		if p == nil {
+			return nil
+		}
+		return *p
+	}
+	for _, i := range s.in.Registries.Issues.List() {
+		if i.Domain != group.Domain {
+			continue
+		}
+		var ph any
+		if i.TranslationPlaceholders != nil {
+			ph = i.TranslationPlaceholders
+		}
+		list = append(list, pyval.NewList(i.Domain, i.IssueID, str(i.TranslationKey), str(i.Severity),
+			i.IsFixable != nil && *i.IsFixable, i.IsPersistent, ph, str(i.ConfigEntryID)))
+	}
+	slices.SortFunc(list, func(a, b *pyval.List) int { return strings.Compare(a.Items[1].(string), b.Items[1].(string)) })
+	out := pyval.NewList()
+	for _, l := range list {
+		out.Items = append(out.Items, l)
+	}
+	return out
 }
 
 func (s *flowSession) issues() *pyval.List {

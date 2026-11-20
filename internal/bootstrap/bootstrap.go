@@ -276,6 +276,9 @@ func Start(o Options) (*Instance, error) {
 		}
 		if groups != nil {
 			group.SetupHelpers(m, entries, in.WS)
+			// async_setup_component sets up the group entries now, before
+			// the template entities: their at-start updates run first.
+			entries.SetupDomain(context.Background(), group.Domain)
 		}
 		var extra []string
 		templateUp := false
