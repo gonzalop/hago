@@ -33,9 +33,8 @@ var (
 	rePlaceholder = regexp.MustCompile(`"\{(ulid|hex)(\d+)\}"`)
 	reTS          = regexp.MustCompile(`:\{ts\}`)
 	reToken       = regexp.MustCompile(`"token":"[^"]+"`)
-	// The link-local address comes from the MAC, which changes with the
-	// machine or container.
-	reLinkLocal = regexp.MustCompile(`fe80::[0-9a-f:]+`)
+	// The internal URL takes the host's default address.
+	reInternalURL = regexp.MustCompile(`"internal":"http://[^"]+"`)
 )
 
 // browserGaps are commands whose replies differ from HA's, with what
@@ -61,10 +60,10 @@ func browserComparable(typ, text string) string {
 		var m map[string]any
 		_ = json.Unmarshal([]byte(text), &m)
 		return fmt.Sprint(m["success"])
-	case "network":
-		return reLinkLocal.ReplaceAllString(text, "{fe80}")
-	case "system_health/info":
-		text = reLinkLocal.ReplaceAllString(text, "{fe80}")
+	case "network/url":
+		return reInternalURL.ReplaceAllString(text, `"internal":"{internal}"`)
+	case "network", "system_health/info":
+		// The adapters are the host's: only loopback is compared.
 	case "manifest/list", "frontend/get_translations", "get_services", "repairs/list_issues":
 	case "frontend/get_icons":
 		// HA iterates a set of components: the order follows string hashes.
@@ -103,6 +102,11 @@ func browserComparable(typ, text string) string {
 			r["issues"] = slices.DeleteFunc(issues, func(x any) bool { return x.(map[string]any)["issue_id"] == "deprecated_method" })
 		}
 	}
+	if typ == "network" {
+		r, _ := m["result"].(map[string]any)
+		ads, _ := r["adapters"].([]any)
+		r["adapters"] = slices.DeleteFunc(ads, func(x any) bool { return x.(map[string]any)["name"] != "lo" })
+	}
 	if typ == "system_health/info" {
 		// What describes the build and the machine.
 		ev, _ := m["event"].(map[string]any)
@@ -112,6 +116,12 @@ func browserComparable(typ, text string) string {
 		for _, k := range []string{"version", "dev", "virtualenv", "python_version", "os_version"} {
 			if _, ok := info[k]; ok {
 				info[k] = "{" + k + "}"
+			}
+		}
+		net, _ := data["network"].(map[string]any)
+		if info, ok := net["info"].(map[string]any); ok {
+			for k := range info {
+				info[k] = "{host}"
 			}
 		}
 	}
