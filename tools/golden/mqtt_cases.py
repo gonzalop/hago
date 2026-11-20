@@ -1,4 +1,4 @@
-"""Record MQTT discovery and sensor/binary_sensor goldens from the pinned Home Assistant.
+"""Record MQTT discovery and entity platform goldens from the pinned Home Assistant.
 
 Usage (from the core checkout, see run.sh common_env):
     python tools/golden/mqtt_cases.py <out.json>
@@ -9,7 +9,8 @@ marks it connected, the broker subscriptions are not sent and publishing
 records the message. Each step fires a message as the broker would deliver
 it (async_fire_mqtt_message), removes a registry entity, removes a device
 the way config/device_registry/remove does, changes the connection state
-or calls mqtt.reload (after rewriting configuration.yaml); it then records the sensor and binary_sensor states,
+calls mqtt.reload (after rewriting configuration.yaml) or calls an entity
+service; it then records the states of the PLATFORMS,
 the mqtt entity and device registry entries (ids as {idN}), the published
 messages, the mqtt issues and the mqtt log records at INFO and above.
 internal/bootstrap's TestMQTTGolden replays them on a fake broker.
@@ -42,6 +43,7 @@ from onboarding_transcript import english_translations  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(HERE, "..", "..", "testdata", "golden", "mqtt")
 PUBLISHED: list[list[Any]] = []
+PLATFORMS = ("binary_sensor", "button", "number", "select", "sensor", "switch")
 
 
 async def fake_connect(self, client_available):
@@ -99,8 +101,11 @@ def plain(v):
 
 def records(hass, entry_id):
     states = []
-    for s in sorted(hass.states.async_all(("sensor", "binary_sensor")), key=lambda s: s.entity_id):
-        states.append([s.entity_id, s.state, plain(dict(s.attributes))])
+    for s in sorted(hass.states.async_all(PLATFORMS), key=lambda s: s.entity_id):
+        state = s.state
+        if s.domain == "button" and state not in ("unknown", "unavailable"):
+            state = "{pressed}"  # the press time
+        states.append([s.entity_id, state, plain(dict(s.attributes))])
     ents = []
     for e in sorted(er.async_get(hass).entities.values(), key=lambda e: e.entity_id):
         if e.platform != "mqtt":
@@ -190,6 +195,8 @@ async def run(steps):
                         dst.write(src.read())
                 elif op == "reload":
                     await hass.services.async_call("mqtt", "reload", {}, blocking=True)
+                elif op == "call":
+                    await hass.services.async_call(step["domain"], step["service"], step["data"], blocking=True)
                 else:
                     raise ValueError(op)
             except Exception as err:  # noqa: BLE001
@@ -209,6 +216,10 @@ async def run(steps):
 def disc(component, object_id, payload, node=None):
     topic = f"homeassistant/{component}/{node + '/' if node else ''}{object_id}/config"
     return {"op": "fire", "topic": topic, "payload": payload if isinstance(payload, str) else json.dumps(payload)}
+
+
+def call(domain, service, entity_id, **data):
+    return {"op": "call", "domain": domain, "service": service, "data": {"entity_id": entity_id, **data}}
 
 
 def fire(topic, payload, retain=False):
@@ -280,11 +291,58 @@ STEPS = [
     {"op": "yaml", "file": "configuration_reload.yaml"},
     {"op": "reload"},
     fire("yaml/new", "7"),
+    # Command platforms.
+    disc("switch", "plug", {"cmd_t": "plug/set", "uniq_id": "plug1", "name": "Plug", "dev_cla": "outlet"}),
+    call("switch", "turn_on", "switch.plug"),
+    call("switch", "toggle", "switch.plug"),
+    disc("switch", "lamp", {"cmd_t": "lamp/set", "stat_t": "lamp", "stat_on": "1", "stat_off": "0", "qos": 1,
+                            "ret": True, "cmd_tpl": "{{ {'v': value, 'id': entity_id} | tojson }}",
+                            "uniq_id": "lamp1", "name": "Lamp"}),
+    call("switch", "turn_on", "switch.lamp"),
+    fire("lamp", "1"),
+    fire("lamp", "ON"),
+    fire("lamp", "None"),
+    call("switch", "turn_off", "switch.lamp"),
+    disc("switch", "raw", {"cmd_t": "raw/set", "e": "", "uniq_id": "raw1", "name": "Raw"}),
+    call("switch", "turn_on", "switch.raw"),
+    disc("switch", "bin", {"cmd_t": "bin/set", "cmd_tpl": "b'\\x41\\x42'", "uniq_id": "bin1", "name": "Bin"}),
+    call("switch", "turn_on", "switch.bin"),
+    disc("button", "bell", {"cmd_t": "bell", "pl_prs": "ring", "uniq_id": "bell1", "name": "Bell", "dev_cla": "restart"}),
+    call("button", "press", "button.bell"),
+    disc("button", "oops", {"cmd_t": "oops", "cmd_tpl": "{{ 1 / 0 }}", "uniq_id": "oops1", "name": "Oops"}),
+    call("button", "press", "button.oops"),
+    disc("number", "lvl", {"cmd_t": "lvl/set", "stat_t": "lvl", "min": 0, "max": 10, "step": 0.5, "uniq_id": "lvl1",
+                           "name": "Level", "unit_of_meas": "%", "mode": "slider", "ent_cat": "config"}),
+    call("number", "set_value", "number.level", value=3),
+    call("number", "set_value", "number.level", value=2.5),
+    call("number", "set_value", "number.level", value=11),
+    fire("lvl", "7"),
+    fire("lvl", "2.5"),
+    fire("lvl", "11"),
+    fire("lvl", "abc"),
+    fire("lvl", " "),
+    fire("lvl", "None"),
+    disc("number", "opt", {"cmd_t": "nopt/set", "uniq_id": "nopt1", "name": "Num opt", "cmd_tpl": "{{ value * 2 }}"}),
+    call("number", "set_value", "number.num_opt", value=4),
+    # One abbreviated key: HA replaces them in set order (string hashes).
+    disc("number", "bad", {"command_topic": "nbad", "min": 200}),
+    disc("select", "sel", {"cmd_t": "sel/set", "stat_t": "sel", "ops": ["eco", "comfort"], "uniq_id": "sel1",
+                           "name": "Preset"}),
+    fire("sel", "eco"),
+    fire("sel", "bogus"),
+    call("select", "select_option", "select.preset", option="comfort"),
+    fire("sel", "none"),
+    disc("select", "sopt", {"cmd_t": "sopt/set", "opt": True, "ops": ["a", "b"], "uniq_id": "sopt1",
+                            "name": "Sel opt", "e": "latin-1"}),
+    call("select", "select_option", "select.sel_opt", option="b"),
+    disc("select", "sopt", {"cmd_t": "sopt/set", "opt": True, "ops": ["a", "b", "c"], "uniq_id": "sopt1",
+                            "name": "Sel opt", "e": "latin-1"}),
+    disc("switch", "plug", ""),
 ]
 
 
 async def main_async():
-    with english_translations(["sensor", "binary_sensor", "mqtt"]):
+    with english_translations([*PLATFORMS, "mqtt"]):
         result = {"mqtt": await run(STEPS)}
     with open(sys.argv[1], "w", encoding="utf-8") as f:
         json.dump(result, f, indent=1, ensure_ascii=False)

@@ -597,6 +597,11 @@ func (e *mqttEntity) subscribeAll() {
 	e.applySubs("attributes", attrs)
 	e.applySubs("availability", avail)
 	e.applySubs("state", state)
+	// The rest of the platform's _subscribe_topics (restoring the
+	// optimistic state).
+	if s, ok := e.pe.(interface{ subscribed() }); ok {
+		s.subscribed()
+	}
 }
 
 // Device info (MqttEntityDeviceInfo).

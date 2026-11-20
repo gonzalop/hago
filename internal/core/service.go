@@ -188,12 +188,14 @@ type ServiceValidationError struct {
 	TranslationKey    string
 	Placeholders      map[string]string
 	// Order is the placeholders' order (HA's dict order); nil sorts them.
-	Order   []string
+	Order []string
+	// Message is str(err): the message when there is no translation, or
+	// what overrides __str__.
 	Message string
 }
 
 func (e *ServiceValidationError) Error() string {
-	if e.TranslationKey == "" {
+	if e.TranslationKey == "" || e.Message != "" {
 		return e.Message
 	}
 	return Translate(e.TranslationDomain, "exceptions", e.TranslationKey, e.Placeholders)

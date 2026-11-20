@@ -1,6 +1,8 @@
 package bootstrap
 
 import (
+	"context"
+	"fmt"
 	"strings"
 	"testing"
 	"time"
@@ -136,5 +138,105 @@ func TestMQTTDiscoveryShortcuts(t *testing.T) {
 	}
 	if len(fake.Take()) != 0 {
 		t.Error("migration published")
+	}
+}
+
+// TestMQTTCommands covers the command platforms: published payloads,
+// optimistic mode and state topics.
+func TestMQTTCommands(t *testing.T) {
+	in, fake, logs, _ := startMQTT(t, `mqtt:
+  - switch:
+      - name: Opt
+        command_topic: opt/set
+      - name: Lamp
+        command_topic: lamp/set
+        state_topic: lamp
+        command_template: "{{ value | lower }}"
+        qos: 1
+        retain: true
+  - button:
+      - name: Bell
+        command_topic: bell
+        payload_press: ring
+  - number:
+      - name: Level
+        command_topic: level/set
+        state_topic: level
+        min: 0
+        max: 10
+  - select:
+      - name: Mode
+        command_topic: mode/set
+        optimistic: true
+        options: [eco, comfort]
+`, nil)
+	call := func(domain, service, id string, kv ...any) {
+		t.Helper()
+		data := pyval.DictOf(append([]any{"entity_id", id}, kv...)...)
+		if _, err := in.Hass.Services.Call(context.Background(), domain, service, data, core.CallOptions{Blocking: true}); err != nil {
+			t.Fatalf("%s.%s: %v", domain, service, err)
+		}
+		settleMQTT(in)
+	}
+	fire := func(topic, payload string) {
+		fake.Fire(topic, []byte(payload), 0, false)
+		settleMQTT(in)
+	}
+	sent := func() string {
+		var out []string
+		for _, m := range fake.Take() {
+			out = append(out, fmt.Sprintf("%s=%s q%d r%v", m.Topic, m.Payload, m.QoS, m.Retain))
+		}
+		return strings.Join(out, ",")
+	}
+	logs.take()
+
+	call("switch", "turn_on", "switch.opt")
+	if got := sent(); got != "opt/set=ON q0 rfalse" {
+		t.Errorf("opt published %s", got)
+	}
+	if got := mqttState(in, "switch.opt"); got != "on" {
+		t.Errorf("optimistic switch: %s", got)
+	}
+	call("switch", "turn_on", "switch.lamp")
+	if got := sent(); got != "lamp/set=on q1 rtrue" {
+		t.Errorf("lamp published %s", got)
+	}
+	if got := mqttState(in, "switch.lamp"); got != "unknown" {
+		t.Errorf("lamp not optimistic: %s", got)
+	}
+	fire("lamp", "ON")
+	if got := mqttState(in, "switch.lamp"); got != "on" {
+		t.Errorf("lamp state: %s", got)
+	}
+
+	call("button", "press", "button.bell")
+	if got := sent(); got != "bell=ring q0 rfalse" {
+		t.Errorf("bell published %s", got)
+	}
+
+	call("number", "set_value", "number.level", "value", int64(3))
+	if got := sent(); got != "level/set=3 q0 rfalse" {
+		t.Errorf("level published %s", got)
+	}
+	fire("level", "7")
+	if got := mqttState(in, "number.level"); got != "7" {
+		t.Errorf("level: %s", got)
+	}
+	fire("level", "2.5")
+	if got := mqttState(in, "number.level"); got != "2.5" {
+		t.Errorf("level float: %s", got)
+	}
+	fire("level", "11")
+	if !hasLog(logs, "Invalid value for number.level: 11 (range 0.0 - 10.0)") {
+		t.Error("out of range not logged")
+	}
+
+	call("select", "select_option", "select.mode", "option", "comfort")
+	if got := sent(); got != "mode/set=comfort q0 rfalse" {
+		t.Errorf("mode published %s", got)
+	}
+	if got := mqttState(in, "select.mode"); got != "comfort" {
+		t.Errorf("mode: %s", got)
 	}
 }

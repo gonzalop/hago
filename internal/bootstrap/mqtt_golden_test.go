@@ -68,6 +68,9 @@ func (l *mqttLogs) take() *pyval.List {
 	return out
 }
 
+// mqttGoldenPlatforms is mqtt_cases.PLATFORMS.
+var mqttGoldenPlatforms = []string{"binary_sensor", "button", "number", "select", "sensor", "switch"}
+
 var mqttGoldenID = regexp.MustCompile(`[0-9A-HJKMNP-TV-Z]{26}|[0-9a-f]{32}`)
 
 // mqttNormalize is mqtt_cases.normalize.
@@ -127,10 +130,14 @@ func mqttRecords(in *Instance, entryID string) *pyval.Dict {
 	all := in.Hass.States.All()
 	slices.SortFunc(all, func(a, b *core.State) int { return strings.Compare(a.EntityID, b.EntityID) })
 	for _, s := range all {
-		if d, _, _ := strings.Cut(s.EntityID, "."); d != "sensor" && d != "binary_sensor" {
+		if d, _, _ := strings.Cut(s.EntityID, "."); !slices.Contains(mqttGoldenPlatforms, d) {
 			continue
 		}
-		states.Items = append(states.Items, pyval.NewList(s.EntityID, s.State, jsonRoundTrip(s.Attributes)))
+		st := s.State
+		if strings.HasPrefix(s.EntityID, "button.") && st != "unknown" && st != "unavailable" {
+			st = "{pressed}"
+		}
+		states.Items = append(states.Items, pyval.NewList(s.EntityID, st, jsonRoundTrip(s.Attributes)))
 	}
 	ents := pyval.NewList()
 	list := in.Registries.Entities.List()
@@ -321,6 +328,11 @@ func TestMQTTGolden(t *testing.T) {
 				core.CallOptions{Blocking: true}); err != nil {
 				result = errorClass(err) + ": " + err.Error()
 			}
+		case "call":
+			if _, err := in.Hass.Services.Call(context.Background(), get("domain").(string), get("service").(string),
+				get("data").(*pyval.Dict), core.CallOptions{Blocking: true}); err != nil {
+				result = errorClass(err) + ": " + err.Error()
+			}
 		default:
 			t.Fatalf("op %v", get("op"))
 		}
@@ -365,8 +377,11 @@ func TestMQTTGolden(t *testing.T) {
 }
 
 func errorClass(err error) string {
-	switch err.(type) {
+	switch e := err.(type) {
 	case *core.ServiceValidationError:
+		if e.TranslationKey == "command_template_error" {
+			return "MqttCommandTemplateException"
+		}
 		return "ServiceValidationError"
 	}
 	return "HomeAssistantError"

@@ -7697,6 +7697,8863 @@
    "issues": [],
    "published": [],
    "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/switch/plug/config",
+    "payload": "{\"cmd_t\": \"plug/set\", \"uniq_id\": \"plug1\", \"name\": \"Plug\", \"dev_cla\": \"outlet\"}"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.plug",
+     "unknown",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "call",
+    "domain": "switch",
+    "service": "turn_on",
+    "data": {
+     "entity_id": "switch.plug"
+    }
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.plug",
+     "on",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [
+    [
+     "plug/set",
+     "ON",
+     0,
+     false
+    ]
+   ],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "call",
+    "domain": "switch",
+    "service": "toggle",
+    "data": {
+     "entity_id": "switch.plug"
+    }
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [
+    [
+     "plug/set",
+     "OFF",
+     0,
+     false
+    ]
+   ],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/switch/lamp/config",
+    "payload": "{\"cmd_t\": \"lamp/set\", \"stat_t\": \"lamp\", \"stat_on\": \"1\", \"stat_off\": \"0\", \"qos\": 1, \"ret\": true, \"cmd_tpl\": \"{{ {'v': value, 'id': entity_id} | tojson }}\", \"uniq_id\": \"lamp1\", \"name\": \"Lamp\"}"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "call",
+    "domain": "switch",
+    "service": "turn_on",
+    "data": {
+     "entity_id": "switch.lamp"
+    }
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [
+    [
+     "lamp/set",
+     "{\"id\": \"switch.lamp\", \"v\": \"ON\"}",
+     1,
+     true
+    ]
+   ],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "lamp",
+    "payload": "1",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.lamp",
+     "on",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "lamp",
+    "payload": "ON",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.lamp",
+     "on",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "lamp",
+    "payload": "None",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "call",
+    "domain": "switch",
+    "service": "turn_off",
+    "data": {
+     "entity_id": "switch.lamp"
+    }
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [
+    [
+     "lamp/set",
+     "{\"id\": \"switch.lamp\", \"v\": \"OFF\"}",
+     1,
+     true
+    ]
+   ],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/switch/raw/config",
+    "payload": "{\"cmd_t\": \"raw/set\", \"e\": \"\", \"uniq_id\": \"raw1\", \"name\": \"Raw\"}"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "unknown",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "call",
+    "domain": "switch",
+    "service": "turn_on",
+    "data": {
+     "entity_id": "switch.raw"
+    }
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": [
+    [
+     "ERROR",
+     "homeassistant.components.mqtt.client",
+     "Can't pass-through payload for publishing ON on raw/set with no encoding set, need 'bytes' got <class 'str'>"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/switch/bin/config",
+    "payload": "{\"cmd_t\": \"bin/set\", \"cmd_tpl\": \"b'\\\\x41\\\\x42'\", \"uniq_id\": \"bin1\", \"name\": \"Bin\"}"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "unknown",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "call",
+    "domain": "switch",
+    "service": "turn_on",
+    "data": {
+     "entity_id": "switch.bin"
+    }
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [
+    [
+     "bin/set",
+     "AB",
+     0,
+     false
+    ]
+   ],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/button/bell/config",
+    "payload": "{\"cmd_t\": \"bell\", \"pl_prs\": \"ring\", \"uniq_id\": \"bell1\", \"name\": \"Bell\", \"dev_cla\": \"restart\"}"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "unknown",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "call",
+    "domain": "button",
+    "service": "press",
+    "data": {
+     "entity_id": "button.bell"
+    }
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [
+    [
+     "bell",
+     "ring",
+     0,
+     false
+    ]
+   ],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/button/oops/config",
+    "payload": "{\"cmd_t\": \"oops\", \"cmd_tpl\": \"{{ 1 / 0 }}\", \"uniq_id\": \"oops1\", \"name\": \"Oops\"}"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "unknown",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "call",
+    "domain": "button",
+    "service": "press",
+    "data": {
+     "entity_id": "button.oops"
+    }
+   },
+   "result": "MqttCommandTemplateException: TemplateError: ZeroDivisionError: division by zero rendering template for entity 'button.oops', template: '{{ 1 / 0 }}' and payload: PRESS",
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/number/lvl/config",
+    "payload": "{\"cmd_t\": \"lvl/set\", \"stat_t\": \"lvl\", \"min\": 0, \"max\": 10, \"step\": 0.5, \"uniq_id\": \"lvl1\", \"name\": \"Level\", \"unit_of_meas\": \"%\", \"mode\": \"slider\", \"ent_cat\": \"config\"}"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "call",
+    "domain": "number",
+    "service": "set_value",
+    "data": {
+     "entity_id": "number.level",
+     "value": 3
+    }
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [
+    [
+     "lvl/set",
+     "3",
+     0,
+     false
+    ]
+   ],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "call",
+    "domain": "number",
+    "service": "set_value",
+    "data": {
+     "entity_id": "number.level",
+     "value": 2.5
+    }
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [
+    [
+     "lvl/set",
+     "2.5",
+     0,
+     false
+    ]
+   ],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "call",
+    "domain": "number",
+    "service": "set_value",
+    "data": {
+     "entity_id": "number.level",
+     "value": 11
+    }
+   },
+   "result": "ServiceValidationError: Value 11.0 for number.level is outside valid range 0.0 - 10.0",
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "lvl",
+    "payload": "7",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "7",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "lvl",
+    "payload": "2.5",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "2.5",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "lvl",
+    "payload": "11",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "2.5",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": [
+    [
+     "ERROR",
+     "homeassistant.components.mqtt.number",
+     "Invalid value for number.level: 11 (range 0.0 - 10.0)"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "lvl",
+    "payload": "abc",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "2.5",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": [
+    [
+     "WARNING",
+     "homeassistant.components.mqtt.number",
+     "Payload 'abc' is not a Number"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "lvl",
+    "payload": " ",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "2.5",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "lvl",
+    "payload": "None",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/number/opt/config",
+    "payload": "{\"cmd_t\": \"nopt/set\", \"uniq_id\": \"nopt1\", \"name\": \"Num opt\", \"cmd_tpl\": \"{{ value * 2 }}\"}"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "number.num_opt",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto",
+      "assumed_state": true,
+      "friendly_name": "Num opt"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "number.num_opt",
+     "unique_id": "nopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Num opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto"
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "call",
+    "domain": "number",
+    "service": "set_value",
+    "data": {
+     "entity_id": "number.num_opt",
+     "value": 4
+    }
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "number.num_opt",
+     "4",
+     {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto",
+      "assumed_state": true,
+      "friendly_name": "Num opt"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "number.num_opt",
+     "unique_id": "nopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Num opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto"
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [
+    [
+     "nopt/set",
+     "8",
+     0,
+     false
+    ]
+   ],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/number/bad/config",
+    "payload": "{\"command_topic\": \"nbad\", \"min\": 200}"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "number.num_opt",
+     "4",
+     {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto",
+      "assumed_state": true,
+      "friendly_name": "Num opt"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "number.num_opt",
+     "unique_id": "nopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Num opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto"
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": [
+    [
+     "ERROR",
+     "homeassistant.components.mqtt.entity",
+     "Error 'max must be >= min' when processing MQTT discovery message topic: 'homeassistant/number/bad/config', message: '{'command_topic': 'nbad', 'min': 200}'"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/select/sel/config",
+    "payload": "{\"cmd_t\": \"sel/set\", \"stat_t\": \"sel\", \"ops\": [\"eco\", \"comfort\"], \"uniq_id\": \"sel1\", \"name\": \"Preset\"}"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "number.num_opt",
+     "4",
+     {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto",
+      "assumed_state": true,
+      "friendly_name": "Num opt"
+     }
+    ],
+    [
+     "select.preset",
+     "unknown",
+     {
+      "options": [
+       "eco",
+       "comfort"
+      ],
+      "friendly_name": "Preset"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "number.num_opt",
+     "unique_id": "nopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Num opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto"
+     }
+    },
+    {
+     "entity_id": "select.preset",
+     "unique_id": "sel1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Preset",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "eco",
+       "comfort"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "sel",
+    "payload": "eco",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "number.num_opt",
+     "4",
+     {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto",
+      "assumed_state": true,
+      "friendly_name": "Num opt"
+     }
+    ],
+    [
+     "select.preset",
+     "eco",
+     {
+      "options": [
+       "eco",
+       "comfort"
+      ],
+      "friendly_name": "Preset"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "number.num_opt",
+     "unique_id": "nopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Num opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto"
+     }
+    },
+    {
+     "entity_id": "select.preset",
+     "unique_id": "sel1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Preset",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "eco",
+       "comfort"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "sel",
+    "payload": "bogus",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "number.num_opt",
+     "4",
+     {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto",
+      "assumed_state": true,
+      "friendly_name": "Num opt"
+     }
+    ],
+    [
+     "select.preset",
+     "eco",
+     {
+      "options": [
+       "eco",
+       "comfort"
+      ],
+      "friendly_name": "Preset"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "number.num_opt",
+     "unique_id": "nopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Num opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto"
+     }
+    },
+    {
+     "entity_id": "select.preset",
+     "unique_id": "sel1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Preset",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "eco",
+       "comfort"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": [
+    [
+     "ERROR",
+     "homeassistant.components.mqtt.select",
+     "Invalid option for select.preset: 'bogus' (valid options: ['eco', 'comfort'])"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "call",
+    "domain": "select",
+    "service": "select_option",
+    "data": {
+     "entity_id": "select.preset",
+     "option": "comfort"
+    }
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "number.num_opt",
+     "4",
+     {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto",
+      "assumed_state": true,
+      "friendly_name": "Num opt"
+     }
+    ],
+    [
+     "select.preset",
+     "eco",
+     {
+      "options": [
+       "eco",
+       "comfort"
+      ],
+      "friendly_name": "Preset"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "number.num_opt",
+     "unique_id": "nopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Num opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto"
+     }
+    },
+    {
+     "entity_id": "select.preset",
+     "unique_id": "sel1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Preset",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "eco",
+       "comfort"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [
+    [
+     "sel/set",
+     "comfort",
+     0,
+     false
+    ]
+   ],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "sel",
+    "payload": "none",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "number.num_opt",
+     "4",
+     {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto",
+      "assumed_state": true,
+      "friendly_name": "Num opt"
+     }
+    ],
+    [
+     "select.preset",
+     "unknown",
+     {
+      "options": [
+       "eco",
+       "comfort"
+      ],
+      "friendly_name": "Preset"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "number.num_opt",
+     "unique_id": "nopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Num opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto"
+     }
+    },
+    {
+     "entity_id": "select.preset",
+     "unique_id": "sel1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Preset",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "eco",
+       "comfort"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/select/sopt/config",
+    "payload": "{\"cmd_t\": \"sopt/set\", \"opt\": true, \"ops\": [\"a\", \"b\"], \"uniq_id\": \"sopt1\", \"name\": \"Sel opt\", \"e\": \"latin-1\"}"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "number.num_opt",
+     "4",
+     {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto",
+      "assumed_state": true,
+      "friendly_name": "Num opt"
+     }
+    ],
+    [
+     "select.preset",
+     "unknown",
+     {
+      "options": [
+       "eco",
+       "comfort"
+      ],
+      "friendly_name": "Preset"
+     }
+    ],
+    [
+     "select.sel_opt",
+     "unknown",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "assumed_state": true,
+      "friendly_name": "Sel opt"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "number.num_opt",
+     "unique_id": "nopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Num opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto"
+     }
+    },
+    {
+     "entity_id": "select.preset",
+     "unique_id": "sel1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Preset",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "eco",
+       "comfort"
+      ]
+     }
+    },
+    {
+     "entity_id": "select.sel_opt",
+     "unique_id": "sopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Sel opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "call",
+    "domain": "select",
+    "service": "select_option",
+    "data": {
+     "entity_id": "select.sel_opt",
+     "option": "b"
+    }
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "number.num_opt",
+     "4",
+     {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto",
+      "assumed_state": true,
+      "friendly_name": "Num opt"
+     }
+    ],
+    [
+     "select.preset",
+     "unknown",
+     {
+      "options": [
+       "eco",
+       "comfort"
+      ],
+      "friendly_name": "Preset"
+     }
+    ],
+    [
+     "select.sel_opt",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "assumed_state": true,
+      "friendly_name": "Sel opt"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "number.num_opt",
+     "unique_id": "nopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Num opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto"
+     }
+    },
+    {
+     "entity_id": "select.preset",
+     "unique_id": "sel1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Preset",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "eco",
+       "comfort"
+      ]
+     }
+    },
+    {
+     "entity_id": "select.sel_opt",
+     "unique_id": "sopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Sel opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [
+    [
+     "sopt/set",
+     "b",
+     0,
+     false
+    ]
+   ],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/select/sopt/config",
+    "payload": "{\"cmd_t\": \"sopt/set\", \"opt\": true, \"ops\": [\"a\", \"b\", \"c\"], \"uniq_id\": \"sopt1\", \"name\": \"Sel opt\", \"e\": \"latin-1\"}"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "number.num_opt",
+     "4",
+     {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto",
+      "assumed_state": true,
+      "friendly_name": "Num opt"
+     }
+    ],
+    [
+     "select.preset",
+     "unknown",
+     {
+      "options": [
+       "eco",
+       "comfort"
+      ],
+      "friendly_name": "Preset"
+     }
+    ],
+    [
+     "select.sel_opt",
+     "b",
+     {
+      "options": [
+       "a",
+       "b",
+       "c"
+      ],
+      "assumed_state": true,
+      "friendly_name": "Sel opt"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.plug",
+     "off",
+     {
+      "assumed_state": true,
+      "device_class": "outlet",
+      "friendly_name": "Plug"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "number.num_opt",
+     "unique_id": "nopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Num opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto"
+     }
+    },
+    {
+     "entity_id": "select.preset",
+     "unique_id": "sel1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Preset",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "eco",
+       "comfort"
+      ]
+     }
+    },
+    {
+     "entity_id": "select.sel_opt",
+     "unique_id": "sopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Sel opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.plug",
+     "unique_id": "plug1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Plug",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "outlet",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": [
+    [
+     "INFO",
+     "homeassistant.components.mqtt.entity",
+     "Updating component: select.sel_opt"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/switch/plug/config",
+    "payload": ""
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "number.num_opt",
+     "4",
+     {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto",
+      "assumed_state": true,
+      "friendly_name": "Num opt"
+     }
+    ],
+    [
+     "select.preset",
+     "unknown",
+     {
+      "options": [
+       "eco",
+       "comfort"
+      ],
+      "friendly_name": "Preset"
+     }
+    ],
+    [
+     "select.sel_opt",
+     "b",
+     {
+      "options": [
+       "a",
+       "b",
+       "c"
+      ],
+      "assumed_state": true,
+      "friendly_name": "Sel opt"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "number.num_opt",
+     "unique_id": "nopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Num opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto"
+     }
+    },
+    {
+     "entity_id": "select.preset",
+     "unique_id": "sel1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Preset",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "eco",
+       "comfort"
+      ]
+     }
+    },
+    {
+     "entity_id": "select.sel_opt",
+     "unique_id": "sopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Sel opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": [
+    [
+     "INFO",
+     "homeassistant.components.mqtt.entity",
+     "Removing component: switch.plug"
+    ]
+   ]
   }
  ]
 }
