@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/flow"
 	"github.com/gonzalop/hago/internal/jwt"
 	"github.com/gonzalop/hago/internal/pyval"
 )
@@ -243,19 +244,19 @@ func TestTrustedNetworks(t *testing.T) {
 	if !p.CanStartLogin(trusted) || p.CanStartLogin(&FlowContext{IPAddress: netip.MustParseAddr("10.0.0.1")}) {
 		t.Fatal("CanStartLogin")
 	}
-	if _, err := m.LoginFlow.Init(key, &FlowContext{IPAddress: netip.MustParseAddr("10.0.0.1")}); !errors.Is(err, ErrUnknownHandler) {
+	if _, err := m.LoginFlow.Init(key, &FlowContext{IPAddress: netip.MustParseAddr("10.0.0.1")}); !isUnknownHandler(err) {
 		t.Fatalf("untrusted init: %v", err)
 	}
 	res, err := m.LoginFlow.Init(key, trusted)
-	if err != nil || res.Type != ResultCreateEntry || res.Result == nil {
+	if err != nil || res.Type != flow.CreateEntry || LoginOutcome(res) == nil {
 		t.Fatalf("bypass login: %v %+v", err, res)
 	}
-	if got, _ := m.GetOrCreateUser(res.Result); got != u {
+	if got, _ := m.GetOrCreateUser(LoginOutcome(res).Credentials); got != u {
 		t.Fatal("bypass login user")
 	}
 	_, _ = m.CreateUser("Second", nil, nil)
 	res, _ = m.LoginFlow.Init(key, trusted)
-	if res.Type != ResultForm || len(res.DataSchema) != 1 || len(res.DataSchema[0].Select) != 2 {
+	if res.Type != flow.Form || len(res.Schema.Fields) != 1 || len(pickerOptions(res).Items) != 2 {
 		t.Fatalf("user picker: %+v", res)
 	}
 	if _, err := m.LoginFlow.Configure(res.FlowID, pyval.DictOf("user", "nope")); err == nil {
@@ -272,6 +273,17 @@ func TestTrustedNetworks(t *testing.T) {
 	if _, err := newTrustedNetworksProvider(m, pyval.DictOf("type", "trusted_networks", "trusted_networks", "10.0.0.1/8")); err == nil {
 		t.Fatal("host bits accepted")
 	}
+}
+
+func pickerOptions(r *flow.Result) *pyval.List {
+	opts, _ := r.Schema.Serialize().Items[0].(*pyval.Dict).GetStr("options")
+	l, _ := opts.(*pyval.List)
+	return l
+}
+
+func isUnknownHandler(err error) bool {
+	_, ok := errors.AsType[*flow.UnknownHandler](err)
+	return ok
 }
 
 func TestMain(m *testing.M) {

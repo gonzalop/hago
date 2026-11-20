@@ -195,6 +195,9 @@ type Field struct {
 	Description *pyval.Dict
 	// Secret is probatio.Secret: the field is a password.
 	Secret bool
+	// Plain is a key without a marker: optional, but serialized without
+	// "optional".
+	Plain bool
 }
 
 // F is a field shorthand.
@@ -235,7 +238,7 @@ func (s *Schema) Serialize() *pyval.List {
 			_ = d.Set("description", f.Description)
 		}
 		_ = d.Set("required", f.Key.IsRequired())
-		if f.Key.IsOptional() {
+		if f.Key.IsOptional() && !f.Plain {
 			_ = d.Set("optional", true)
 		}
 		if v, ok := f.Key.DefaultValue(); ok {

@@ -8,6 +8,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/gonzalop/hago/internal/auth"
+	"github.com/gonzalop/hago/internal/flow"
 	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
@@ -148,12 +149,13 @@ func (c *Component) createFlow(w http.ResponseWriter, r *http.Request, data *pyv
 		ctx.CodeChallenge, ctx.CodeChallengeMethod = challenge, method
 	}
 	res, err := c.auth.LoginFlow.Init(key, ctx)
-	switch {
-	case errors.Is(err, auth.ErrUnknownHandler):
+	if _, ok := errors.AsType[*flow.UnknownHandler](err); ok {
 		return httpapi.JSONMessage(w, r, http.StatusNotFound, "Invalid handler specified", "")
-	case errors.Is(err, auth.ErrUnknownStep):
+	}
+	if _, ok := errors.AsType[*flow.UnknownStep](err); ok {
 		return httpapi.JSONMessage(w, r, http.StatusBadRequest, "Handler does not support init", "")
-	case err != nil:
+	}
+	if err != nil {
 		return err
 	}
 	return c.flowResultResponse(w, r, clientID, res)
@@ -202,21 +204,21 @@ func (c *Component) stepFlow(w http.ResponseWriter, r *http.Request, id string, 
 	if !VerifyClientID(clientID, reqScheme(r), reqHost(r)) {
 		return httpapi.JSONMessage(w, r, http.StatusBadRequest, "Invalid client id", "")
 	}
-	f, err := c.auth.LoginFlow.Get(id)
-	if errors.Is(err, auth.ErrUnknownFlow) {
+	fctx, err := c.auth.LoginFlow.Context(id)
+	if _, ok := errors.AsType[*flow.UnknownFlow](err); ok {
 		return httpapi.JSONMessage(w, r, http.StatusNotFound, "Invalid flow specified", "")
 	}
 	if err != nil {
 		return err
 	}
-	if f.Context.IPAddress != httpapi.Info(r).Remote {
+	if fctx.IPAddress != httpapi.Info(r).Remote {
 		return httpapi.JSONMessage(w, r, http.StatusBadRequest, "IP address changed", "")
 	}
 	res, err := c.auth.LoginFlow.Configure(id, data)
-	if errors.Is(err, auth.ErrUnknownFlow) {
+	if _, ok := errors.AsType[*flow.UnknownFlow](err); ok {
 		return httpapi.JSONMessage(w, r, http.StatusNotFound, "Invalid flow specified", "")
 	}
-	if _, ok := errors.AsType[*auth.InvalidData](err); ok {
+	if _, ok := errors.AsType[*flow.InvalidData](err); ok {
 		return httpapi.JSONMessage(w, r, http.StatusBadRequest, "User input malformed", "")
 	}
 	if err != nil {
@@ -226,21 +228,22 @@ func (c *Component) stepFlow(w http.ResponseWriter, r *http.Request, id string, 
 }
 
 // flowResultResponse is _async_flow_result_to_response.
-func (c *Component) flowResultResponse(w http.ResponseWriter, r *http.Request, clientID string, res *auth.FlowResult) error {
-	if res.Type != auth.ResultCreateEntry {
-		if res.Type == auth.ResultForm && res.Errors != nil {
+func (c *Component) flowResultResponse(w http.ResponseWriter, r *http.Request, clientID string, res *flow.Result) error {
+	if res.Type != flow.CreateEntry {
+		if res.Type == flow.Form && res.Errors != nil {
 			if b, _ := res.Errors.GetStr("base"); b == "invalid_auth" || b == "invalid_code" {
 				c.http.ProcessWrongLogin(r)
 			}
 		}
-		return httpapi.JSON(w, r, http.StatusOK, res.Py())
+		return httpapi.JSON(w, r, http.StatusOK, res.JSON())
 	}
-	ctx := res.Context
+	login := auth.LoginOutcome(res)
+	ctx := login.Context
 	allowLoopback := ctx.CodeChallenge != "" && ctx.CodeChallengeMethod == "S256"
 	if !c.verifier.VerifyRedirectURI(r.Context(), clientID, ctx.RedirectURI, allowLoopback, reqScheme(r), reqHost(r)) {
 		return httpapi.JSONMessage(w, r, http.StatusForbidden, "Invalid redirect URI", "")
 	}
-	if user := c.auth.UserByCredentials(res.Result); user != nil {
+	if user := c.auth.UserByCredentials(login.Credentials); user != nil {
 		if msg := httpapi.UserNotAllowedDoAuth(user, r); msg != "" {
 			return httpapi.JSONMessage(w, r, http.StatusForbidden, "Login blocked: "+msg, "")
 		}
@@ -250,7 +253,7 @@ func (c *Component) flowResultResponse(w http.ResponseWriter, r *http.Request, c
 	if ctx.CodeChallenge != "" {
 		challenge, method = &ctx.CodeChallenge, &ctx.CodeChallengeMethod
 	}
-	out := res.Py()
-	_ = out.Set("result", c.storeResult(clientID, res.Result, challenge, method))
+	out := res.JSON()
+	_ = out.Set("result", c.storeResult(clientID, login.Credentials, challenge, method))
 	return httpapi.JSON(w, r, http.StatusOK, out)
 }

@@ -8,6 +8,7 @@ package configentries
 import (
 	"context"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/gonzalop/hago/internal/core"
@@ -120,7 +121,11 @@ type Entry struct {
 	updateListeners                      []*func(context.Context, *Entry)
 	view                                 *registry.ConfigEntry
 	setupLock                            sync.Mutex
-	inSetup                              bool // the setup lock is held by a setup (forwarding is allowed)
+	// reauthMu is _reauth_lock; reauthBusy counts reauth starts that
+	// hold or wait for it (its locked()).
+	reauthMu   sync.Mutex
+	reauthBusy atomic.Int32
+	inSetup    bool // the setup lock is held by a setup (forwarding is allowed)
 }
 
 // Title is the entry title.
@@ -259,10 +264,18 @@ func (e *Entry) jsonLocked() *pyval.Dict {
 	subTypes := pyval.NewDict()
 	supportsOptions, supportsReconfigure := false, false
 	if integ != nil && integ.Flow != nil {
-		supportsOptions = integ.Flow.SupportsOptions != nil && integ.Flow.SupportsOptions(e)
-		supportsReconfigure = integ.Flow.SupportsReconfigure
+		if integ.Flow.SupportsOptions != nil {
+			supportsOptions = integ.Flow.SupportsOptions(e)
+		} else {
+			supportsOptions = integ.Flow.Options != nil
+		}
+		// hasattr(handler, "async_step_reconfigure"); constructors only
+		// keep their handle, so a throwaway one tells.
+		supportsReconfigure = integ.Flow.SupportsReconfigure ||
+			(integ.Flow.New != nil && integ.Flow.New(&ConfigFlow{m: e.m}).Step(SourceReconfigure) != nil)
 		for _, t := range integ.Flow.SubentryTypes {
-			_ = subTypes.Set(t.Type, pyval.DictOf("supports_reconfigure", t.SupportsReconfigure))
+			r := t.SupportsReconfigure || (t.New != nil && t.New(&SubentryFlow{m: e.m}).Step(SourceReconfigure) != nil)
+			_ = subTypes.Set(t.Type, pyval.DictOf("supports_reconfigure", r))
 		}
 	}
 	return pyval.DictOf(

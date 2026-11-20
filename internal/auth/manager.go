@@ -62,7 +62,7 @@ func New(h *core.Hass, o Options) (*Manager, error) {
 		return nil, err
 	}
 	m := &Manager{hass: h, store: st, revoke: map[string]map[int]func(){}, trustedProxies: o.TrustedProxies}
-	m.LoginFlow = &FlowManager{m: m, progress: map[string]*Flow{}}
+	m.LoginFlow = newFlowManager(m)
 	configs := o.Providers
 	if configs == nil {
 		configs = []*pyval.Dict{pyval.DictOf("type", "homeassistant")}

@@ -50,7 +50,7 @@ type Provider interface {
 	Initialize() error
 	// CanStartLogin reports whether the login screen offers the provider.
 	CanStartLogin(ctx *FlowContext) bool
-	// LoginFlow returns a login flow handler.
+	// LoginFlow returns what makes the login flow handler.
 	LoginFlow(ctx *FlowContext) (LoginFlow, error)
 	// GetOrCreateCredentials maps a finished flow's data to credentials.
 	GetOrCreateCredentials(data *pyval.Dict) (*Credentials, error)

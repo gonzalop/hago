@@ -9,8 +9,9 @@ import (
 
 // Policy categories, subcategories and keys (auth/permissions/const.py).
 const (
-	CatEntities = "entities"
-	SubcatAll   = "all"
+	CatEntities      = "entities"
+	CatConfigEntries = "config_entries"
+	SubcatAll        = "all"
 
 	PolicyRead    = "read"
 	PolicyControl = "control"

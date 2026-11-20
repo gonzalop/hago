@@ -11,6 +11,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
+	"github.com/gonzalop/hago/internal/flow"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/storage"
@@ -59,20 +60,31 @@ type Integration struct {
 	Remove func(ctx context.Context, e *Entry) error
 	// Platforms are the entity platforms the entries forward to.
 	Platforms map[string]PlatformSetup
+	// SingleConfigEntry is the manifest's single_config_entry.
+	SingleConfigEntry bool
 }
 
 // Flow describes an integration's config flow handler.
 type Flow struct {
 	Version, MinorVersion int
-	SupportsOptions       func(*Entry) bool
-	SupportsReconfigure   bool
-	SubentryTypes         []SubentryType
+	// New makes the handler of a config flow; its steps are the
+	// async_step_* methods (user and ignore have ConfigFlow's defaults).
+	New func(*ConfigFlow) flow.Handler
+	// Options is async_get_options_flow; nil when there is none.
+	Options func(*OptionsFlow) flow.Handler
+	// SupportsOptions is async_supports_options_flow (Options != nil
+	// when nil).
+	SupportsOptions     func(*Entry) bool
+	SupportsReconfigure bool
+	SubentryTypes       []SubentryType
 }
 
 // SubentryType is a subentry flow an entry supports.
 type SubentryType struct {
 	Type                string
 	SupportsReconfigure bool
+	// New makes the subentry flow's handler.
+	New func(*SubentryFlow) flow.Handler
 }
 
 // Options configure a Manager.
@@ -110,6 +122,7 @@ type Manager struct {
 	uniqueDomain []string // domains of uniqueIdx in insertion order
 	integrations map[string]*Integration
 	subs         []*func(Change, *Entry)
+	fl           flows
 
 	wg sync.WaitGroup
 }
@@ -124,6 +137,7 @@ func New(h *core.Hass, o Options) *Manager {
 	m := &Manager{hass: h, log: o.Log, store: storage.New(h, storageVersion, storageMinor, StorageKey, so),
 		integrations: map[string]*Integration{}}
 	m.reset()
+	m.initFlows()
 	return m
 }
 
@@ -148,8 +162,14 @@ func (m *Manager) integration(domain string) *Integration {
 }
 
 // Wait blocks until the goroutines the manager started (retries, reloads,
-// update listeners) are done; for tests.
-func (m *Manager) Wait() { m.wg.Wait() }
+// update listeners, flows) are done; for tests.
+func (m *Manager) Wait() {
+	m.wg.Wait()
+	for _, f := range []*flow.Manager{m.fl.config, m.fl.options, m.fl.subentries} {
+		f.Wait()
+	}
+	m.wg.Wait()
+}
 
 func (m *Manager) goTrack(fn func()) {
 	m.wg.Go(func() {
@@ -549,6 +569,18 @@ func (m *Manager) Add(ctx context.Context, n NewEntry) (*Entry, error) {
 // Remove removes, unloads and cleans up after an entry (async_remove).
 // requireRestart is true when the entry could not be unloaded.
 func (m *Manager) Remove(ctx context.Context, entryID string) (requireRestart bool, err error) {
+	e := m.Entry(entryID)
+	restart, err := m.removeKeepingRegistries(ctx, entryID)
+	if err != nil {
+		return false, err
+	}
+	m.cleanUp(e)
+	return restart, nil
+}
+
+// removeKeepingRegistries is _async_remove: Remove without the device,
+// entity and issue clean up.
+func (m *Manager) removeKeepingRegistries(ctx context.Context, entryID string) (requireRestart bool, err error) {
 	e, err := m.known(entryID)
 	if err != nil {
 		return false, err
@@ -569,7 +601,6 @@ func (m *Manager) Remove(ctx context.Context, entryID string) (requireRestart bo
 	m.UpdateIssues()
 	m.scheduleSave()
 	e.setupLock.Unlock()
-	m.cleanUp(e)
 	return !ok, nil
 }
 
@@ -600,7 +631,8 @@ func (m *Manager) cleanUp(e *Entry) {
 		r.Entities.ClearConfigEntry(e.EntryID)
 		r.Issues.ClearConfigEntry(e.EntryID)
 	}
-	// shortcut: no flows yet (stage 4b), so no reauth flows to abort.
+	// A reauth flow of a removed entry has nothing to fix.
+	m.abortReauthFlows(e.Domain, e.EntryID)
 	m.dispatch(Removed, e)
 }
 
@@ -765,11 +797,6 @@ func (m *Manager) RemoveSubentry(e *Entry, subentryID string) (bool, error) {
 	return m.Update(e, Update{subentries: &subs})
 }
 
-// AbortFlowError is data_entry_flow.AbortFlow.
-type AbortFlowError struct{ Reason string }
-
-func (e *AbortFlowError) Error() string { return "Flow aborted: " + e.Reason }
-
 // SubentryUpdate are the fields UpdateSubentry changes.
 type SubentryUpdate struct {
 	Data     *pyval.Dict
@@ -796,7 +823,7 @@ func (m *Manager) UpdateSubentry(e *Entry, subentryID string, u SubentryUpdate) 
 			for _, o := range e.subentries {
 				if o.UniqueID != nil && *o.UniqueID == *id {
 					m.mu.Unlock()
-					return false, &AbortFlowError{"already_configured"}
+					return false, &flow.AbortFlow{Reason: "already_configured"}
 				}
 			}
 		}

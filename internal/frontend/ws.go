@@ -178,7 +178,11 @@ func (f *Frontend) wsGetTranslations(c *wsapi.Conn, m *wsapi.Msg) error {
 	case m.Has("integration"):
 		comps = strs(m.Get("integration"))
 	case m.Get("config_flow") == true:
-		comps = nil // shortcut: no config flows until stage 4
+		// shortcut: the domains hago has flows for (HA: every integration
+		// with config_flow in its manifest).
+		if f.flowDomains != nil {
+			comps = f.flowDomains()
+		}
 	default:
 		comps = f.topLevel()
 	}

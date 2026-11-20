@@ -3,7 +3,11 @@
 package analytics
 
 import (
+	"context"
 	"sync"
+
+	"github.com/gonzalop/hago/internal/configentries"
+	"github.com/gonzalop/hago/internal/flow"
 
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -57,7 +61,10 @@ func (a *Analytics) preferences() *pyval.Dict {
 // shortcut: hago never sends analytics; the preferences are only stored,
 // so the onboarding and settings pages work. No uuid is generated, as it
 // is only created on a first send.
-func Setup(h *core.Hass, ws *wsapi.API) (*Analytics, error) {
+//
+// Like HA, a system flow creates the analytics config entry once the
+// instance runs, unless it exists.
+func Setup(h *core.Hass, ws *wsapi.API, ce *configentries.Manager) (*Analytics, error) {
 	a := &Analytics{store: storage.New(h, 1, 1, "core.analytics", storage.Options{})}
 	v, err := a.store.Load()
 	if err != nil {
@@ -103,5 +110,18 @@ func Setup(h *core.Hass, ws *wsapi.API) (*Analytics, error) {
 		c.SendResult(m.ID, pyval.DictOf("preferences", a.preferences()))
 		return nil
 	}})
+	if ce != nil {
+		ce.Register(&configentries.Integration{Domain: Domain, SingleConfigEntry: true,
+			Flow:  &configentries.Flow{Version: 1, MinorVersion: 1, New: newFlow},
+			Setup: func(context.Context, *configentries.Entry) error { return nil }})
+		ce.CreateDiscoveryFlow(Domain, pyval.DictOf("source", configentries.SourceSystem), pyval.NewDict())
+	}
 	return a, nil
+}
+
+// newFlow is AnalyticsConfigFlow: the system step creates the entry.
+func newFlow(cf *configentries.ConfigFlow) flow.Handler {
+	return flow.Steps{configentries.SourceSystem: func(*pyval.Dict) (*flow.Result, error) {
+		return cf.CreateEntry(configentries.ConfigEntryOpts{Title: "Analytics", Data: pyval.NewDict()})
+	}}
 }

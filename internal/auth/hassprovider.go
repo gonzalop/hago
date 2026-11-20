@@ -12,6 +12,8 @@ import (
 	"golang.org/x/text/cases"
 
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/flow"
+	"github.com/gonzalop/hago/internal/form"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/storage"
@@ -373,15 +375,26 @@ func (p *HassProvider) WillRemoveCredentials(c *Credentials) error {
 
 // LoginFlow returns the username/password flow.
 func (p *HassProvider) LoginFlow(*FlowContext) (LoginFlow, error) {
-	return &hassLoginFlow{p: p}, nil
+	return func(f *flow.Flow) flow.Handler { return &hassLoginFlow{p: p, f: f} }, nil
 }
 
-type hassLoginFlow struct{ p *HassProvider }
+var hassLoginSchema = form.New(form.F(schema.Required("username"), form.Str), form.F(schema.Required("password"), form.Str))
 
-func (lf *hassLoginFlow) Step(f *Flow, step string, input *pyval.Dict) (*FlowResult, error) {
-	if step != "init" {
-		return nil, ErrUnknownStep
+type hassLoginFlow struct {
+	p *HassProvider
+	f *flow.Flow
+}
+
+func (lf *hassLoginFlow) ClassName() string { return "HassLoginFlow" }
+
+func (lf *hassLoginFlow) Step(id string) flow.StepFunc {
+	if id != "init" {
+		return nil
 	}
+	return lf.init
+}
+
+func (lf *hassLoginFlow) init(input *pyval.Dict) (*flow.Result, error) {
 	errs := pyval.NewDict()
 	if input != nil {
 		u, _ := input.GetStr("username")
@@ -397,21 +410,18 @@ func (lf *hassLoginFlow) Step(f *Flow, step string, input *pyval.Dict) (*FlowRes
 		default:
 			data := input.Copy()
 			data.Delete("password")
-			return mfaFinish(f, lf.p, data)
+			return mfaFinish(lf.f, lf.p, data)
 		}
 	}
-	return f.ShowForm("init", FormSchema{
-		{Name: "username", Required: true},
-		{Name: "password", Required: true},
-	}, errs, nil), nil
+	return lf.f.ShowForm(flow.FormOpts{StepID: "init", Schema: hassLoginSchema, Errors: errs}), nil
 }
 
 // mfaFinish is MfaLoginFlow.async_finish: hago has no MFA modules, so the
 // flow finishes with the credentials.
-func mfaFinish(f *Flow, p Provider, data *pyval.Dict) (*FlowResult, error) {
+func mfaFinish(f *flow.Flow, p Provider, data *pyval.Dict) (*flow.Result, error) {
 	c, err := p.GetOrCreateCredentials(data)
 	if err != nil {
 		return nil, err
 	}
-	return f.CreateEntryCredentials(c), nil
+	return createEntryCredentials(f, c), nil
 }

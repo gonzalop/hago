@@ -1,0 +1,488 @@
+"""Record config, options and subentry flow goldens from the pinned Home Assistant.
+
+Usage (from the core checkout, see run.sh common_env):
+    python tools/golden/flow_cases.py <out.json>
+
+Two mock integrations:
+
+- golden: a config flow (forms with errors, a menu, an external step, a
+  progress step, unique ids with a confirm step, reauth, reconfigure), an
+  options flow with automatic reload and a "thing" subentry flow. An entry
+  whose data host is "auth" fails setup with ConfigEntryAuthFailed until
+  it has a password.
+- golden_single: single_config_entry, its user step creates the entry.
+
+Each scenario runs steps against the flow views
+(components/config/config_entries.py, the views' own result preparation
+and error mapping) and websocket commands, with config_entries/flow/subscribe
+open. A step records the reply, the config flows in progress, the golden
+entries as the API sends them (without timestamps), the reauth issues, the
+data_entry_flow events and the subscription's events. Flow, entry and
+subentry ids are replaced by {idN} in order of appearance. Arguments
+starting with "@" refer to earlier results: @last is the last flow_id,
+@progress:N the Nth config flow in progress, @entry:N the Nth golden
+entry, @subentry:N:M its Mth subentry.
+internal/bootstrap's TestFlowGolden replays them over HTTP and websocket.
+"""
+
+import asyncio
+import json
+import os
+import re
+import sys
+import tempfile
+from types import SimpleNamespace
+from typing import Any
+
+sys.path.insert(0, ".")
+
+import pytest_homeassistant.patch_time  # noqa: E402, F401
+
+import probatio  # noqa: E402
+from pytest_homeassistant.common import MockModule, mock_integration, mock_platform  # noqa: E402
+
+from homeassistant import bootstrap, config_entries, data_entry_flow, loader  # noqa: E402
+from homeassistant.components.config import config_entries as views  # noqa: E402
+from homeassistant.components.websocket_api import messages  # noqa: E402
+from homeassistant.core import HomeAssistant, callback  # noqa: E402
+from homeassistant.exceptions import ConfigEntryAuthFailed  # noqa: E402
+from homeassistant.helpers import config_validation as cv, issue_registry as ir  # noqa: E402
+from homeassistant.helpers.json import json_bytes  # noqa: E402
+from homeassistant.util.json import json_loads  # noqa: E402
+
+USER_SCHEMA = probatio.Schema({
+    probatio.Required("host"): str,
+    probatio.Optional("port", default=1883): cv.positive_int,
+})
+OPTIONS_SCHEMA = probatio.Schema({probatio.Optional("opt"): int})
+THING_SCHEMA = probatio.Schema({probatio.Required("name"): str})
+
+STATE = SimpleNamespace(release=None, tasks=[])
+
+
+class GoldenFlow(config_entries.ConfigFlow):
+    VERSION = 1
+    MINOR_VERSION = 2
+
+    def __init__(self):
+        self.task = None
+        self.host = None
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry):
+        return GoldenOptions()
+
+    @classmethod
+    @callback
+    def async_get_supported_subentry_types(cls, config_entry):
+        return {"thing": ThingFlow}
+
+    async def async_step_user(self, user_input=None):
+        errors = None
+        if user_input is not None:
+            host = user_input["host"]
+            if host == "bad":
+                errors = {"base": "cannot_connect"}
+            elif host == "menu":
+                return await self.async_step_menu()
+            elif host == "ext":
+                return await self.async_step_ext()
+            elif host == "progress":
+                return await self.async_step_progress()
+            elif host.startswith("confirm:"):
+                await self.async_set_unique_id(host)
+                self._abort_if_unique_id_configured()
+                self.host = host
+                return await self.async_step_confirm()
+            else:
+                await self.async_set_unique_id(host)
+                self._abort_if_unique_id_configured()
+                return self.async_create_entry(title=host, data=user_input, options={"opt": 1})
+        return self.async_show_form(step_id="user", data_schema=USER_SCHEMA, errors=errors,
+                                    description_placeholders={"docs": "https://example.com"})
+
+    async def async_step_confirm(self, user_input=None):
+        if user_input is None:
+            return self.async_show_form(step_id="confirm", last_step=True)
+        return self.async_create_entry(title=self.host, data={"host": self.host})
+
+    async def async_step_menu(self, user_input=None):
+        return self.async_show_menu(step_id="menu", menu_options=["finish", "user"])
+
+    async def async_step_finish(self, user_input=None):
+        return self.async_create_entry(title="Finished", data={}, description="done")
+
+    async def async_step_ext(self, user_input=None):
+        if user_input is None:
+            return self.async_external_step(step_id="ext", url="https://example.com/auth")
+        return self.async_external_step_done(next_step_id="finish")
+
+    async def async_step_progress(self, user_input=None):
+        if self.task is None:
+            self.task = asyncio.get_running_loop().create_task(STATE.release.wait())
+            STATE.tasks.append(self.task)
+            self.async_update_progress(0.5)
+        if not self.task.done():
+            return self.async_show_progress(step_id="progress", progress_action="wait", progress_task=self.task)
+        return self.async_show_progress_done(next_step_id="finish")
+
+    async def async_step_reauth(self, entry_data):
+        return await self.async_step_reauth_confirm()
+
+    async def async_step_reauth_confirm(self, user_input=None):
+        if user_input is None:
+            return self.async_show_form(step_id="reauth_confirm",
+                                        data_schema=probatio.Schema({probatio.Required("password"): str}))
+        return self.async_update_reload_and_abort(self._get_reauth_entry(), data_updates=user_input)
+
+    async def async_step_reconfigure(self, user_input=None):
+        if user_input is None:
+            return self.async_show_form(step_id="reconfigure",
+                                        data_schema=probatio.Schema({probatio.Required("host"): str}))
+        await self.async_set_unique_id(user_input["host"])
+        self._abort_if_unique_id_mismatch()
+        return self.async_update_reload_and_abort(self._get_reconfigure_entry(), data_updates=user_input)
+
+
+class GoldenOptions(config_entries.OptionsFlowWithReload):
+    async def async_step_init(self, user_input=None):
+        if user_input is None:
+            return self.async_show_form(
+                step_id="init",
+                data_schema=self.add_suggested_values_to_schema(OPTIONS_SCHEMA, self.config_entry.options))
+        return self.async_create_entry(data=user_input)
+
+
+class ThingFlow(config_entries.ConfigSubentryFlow):
+    async def async_step_user(self, user_input=None):
+        if user_input is None:
+            return self.async_show_form(step_id="user", data_schema=THING_SCHEMA)
+        return self.async_create_entry(title=user_input["name"], data=user_input, unique_id=user_input["name"])
+
+    async def async_step_reconfigure(self, user_input=None):
+        if user_input is None:
+            return self.async_show_form(
+                step_id="reconfigure",
+                data_schema=self.add_suggested_values_to_schema(THING_SCHEMA, self._get_reconfigure_subentry().data))
+        return self.async_update_and_abort(self._get_entry(), self._get_reconfigure_subentry(),
+                                           title=user_input["name"], data=user_input)
+
+
+class SingleFlow(config_entries.ConfigFlow):
+    VERSION = 1
+
+    async def async_step_user(self, user_input=None):
+        return self.async_create_entry(title="Single", data={})
+
+
+async def setup_entry(hass, entry):
+    if entry.data.get("host") == "auth" and "password" not in entry.data:
+        raise ConfigEntryAuthFailed("bad credentials")
+
+
+async def unload_entry(hass, entry):
+    return None
+
+
+SCENARIOS: dict[str, list[dict[str, Any]]] = {
+    "user": [
+        {"op": "post", "path": "flow", "body": {"handler": "golden"}},
+        {"op": "post", "path": "flow/@last", "body": {"port": "x"}},
+        {"op": "post", "path": "flow/@last", "body": {"host": "bad"}},
+        {"op": "get", "path": "flow/@last"},
+        {"op": "post", "path": "flow/@last", "body": {"host": "h1", "port": 1884}},
+        {"op": "post", "path": "flow", "body": {"handler": "golden"}},
+        {"op": "post", "path": "flow/@last", "body": {"host": "h1"}},
+        {"op": "post", "path": "flow", "body": {"handler": "nope"}},
+        {"op": "get", "path": "flow"},
+        {"op": "post", "path": "flow/0123456789abcdef0123456789abcdef", "body": {}},
+        {"op": "post", "path": "flow", "body": {"handler": "golden"}},
+        {"op": "ws", "msg": {"type": "config_entries/flow/progress"}},
+        {"op": "delete", "path": "flow/@last"},
+        {"op": "delete", "path": "flow/@last"},
+    ],
+    "steps": [
+        {"op": "post", "path": "flow", "body": {"handler": "golden"}},
+        {"op": "post", "path": "flow/@last", "body": {"host": "menu"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "nope"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "user"}},
+        {"op": "post", "path": "flow/@last", "body": {"host": "ext"}},
+        {"op": "post", "path": "flow/@last", "body": {"done": True}},
+        {"op": "get", "path": "flow/@last"},
+        {"op": "post", "path": "flow", "body": {"handler": "golden"}},
+        {"op": "post", "path": "flow/@last", "body": {"host": "progress"}},
+        {"op": "get", "path": "flow/@last"},
+        {"op": "release"},
+        {"op": "get", "path": "flow/@last"},
+    ],
+    "unique": [
+        {"op": "post", "path": "flow", "body": {"handler": "golden_single"}},
+        {"op": "post", "path": "flow", "body": {"handler": "golden_single"}},
+        {"op": "post", "path": "flow", "body": {"handler": "golden"}},
+        {"op": "post", "path": "flow/@last", "body": {"host": "confirm:x"}},
+        {"op": "post", "path": "flow", "body": {"handler": "golden"}},
+        {"op": "post", "path": "flow/@last", "body": {"host": "confirm:x"}},
+        {"op": "post", "path": "flow", "body": {"handler": "golden"}},
+        {"op": "post", "path": "flow/@last", "body": {"host": "confirm:y"}},
+        {"op": "post", "path": "flow/@progress:0", "body": {}},
+        {"op": "ws", "msg": {"type": "config_entries/ignore_flow", "flow_id": "@progress:0", "title": "Ignored"}},
+        {"op": "ws", "msg": {"type": "config_entries/ignore_flow", "flow_id": "nope", "title": "x"}},
+        {"op": "post", "path": "flow", "body": {"handler": "golden"}},
+        {"op": "ws", "msg": {"type": "config_entries/ignore_flow", "flow_id": "@last", "title": "x"}},
+        {"op": "post", "path": "flow/@last", "body": {"host": "confirm:y"}},
+        {"op": "post", "path": "flow/@last", "body": {}},
+    ],
+    "reauth": [
+        {"op": "post", "path": "flow", "body": {"handler": "golden"}},
+        {"op": "post", "path": "flow/@last", "body": {"host": "auth"}},
+        {"op": "ws", "msg": {"type": "config_entries/flow/progress"}},
+        {"op": "get", "path": "flow/@progress:0"},
+        {"op": "post", "path": "flow/@progress:0", "body": {"password": "pw"}},
+        {"op": "post", "path": "flow", "body": {"handler": "golden", "entry_id": "@entry:0"}},
+        {"op": "post", "path": "flow/@last", "body": {"host": "auth"}},
+        {"op": "post", "path": "flow", "body": {"handler": "golden", "entry_id": "@entry:0"}},
+        {"op": "post", "path": "flow/@last", "body": {"host": "other"}},
+        {"op": "post", "path": "flow", "body": {"handler": "golden"}},
+        {"op": "post", "path": "flow/@last", "body": {"host": "auth2"}},
+        {"op": "update", "entry": "@entry:1", "data": {"host": "auth"}},
+        {"op": "reload", "entry": "@entry:1"},
+        {"op": "reload", "entry": "@entry:1"},
+        {"op": "remove", "entry": "@entry:1"},
+    ],
+    "options": [
+        {"op": "post", "path": "flow", "body": {"handler": "golden"}},
+        {"op": "post", "path": "flow/@last", "body": {"host": "h1"}},
+        {"op": "post", "path": "options/flow", "body": {"handler": "@entry:0"}},
+        {"op": "post", "path": "options/flow/@last", "body": {"opt": "x"}},
+        {"op": "post", "path": "options/flow/@last", "body": {"opt": 5}},
+        {"op": "post", "path": "flow", "body": {"handler": "golden_single"}},
+        {"op": "post", "path": "options/flow", "body": {"handler": "@entry:1"}},
+        {"op": "post", "path": "subentries/flow", "body": {"handler": ["@entry:0", "thing"]}},
+        {"op": "post", "path": "subentries/flow/@last", "body": {"name": "a"}},
+        {"op": "post", "path": "subentries/flow", "body": {"handler": ["@entry:0", "thing"]}},
+        {"op": "post", "path": "subentries/flow/@last", "body": {"name": "a"}},
+        {"op": "post", "path": "subentries/flow", "body": {"handler": ["@entry:0", "nope"]}},
+        {"op": "post", "path": "subentries/flow",
+         "body": {"handler": ["@entry:0", "thing"], "subentry_id": "@subentry:0:0"}},
+        {"op": "get", "path": "subentries/flow/@last"},
+        {"op": "post", "path": "subentries/flow/@last", "body": {"name": "b"}},
+        {"op": "ws", "msg": {"type": "config_entries/subentries/list", "entry_id": "@entry:0"}},
+        {"op": "delete", "path": "options/flow/nope"},
+    ],
+}
+
+
+def plain(v):
+    return json_loads(json_bytes(v))
+
+
+class Conn:
+    """A websocket connection the command handlers write to."""
+
+    def __init__(self):
+        self.user = SimpleNamespace(is_admin=True, id="user")
+        self.subscriptions = {}
+        self.msgs = []
+
+    def send_result(self, msg_id, result=None):
+        self.msgs.append(plain(messages.result_message(msg_id, result)))
+
+    def send_error(self, msg_id, code, message):
+        self.msgs.append(plain(messages.error_message(msg_id, code, message)))
+
+    def send_message(self, msg):
+        if isinstance(msg, (bytes, str)):
+            self.msgs.append(json_loads(msg))
+        else:
+            self.msgs.append(plain(msg))
+
+    def async_handle_exception(self, msg, err):
+        self.msgs.append({"id": msg["id"], "exception": f"{type(err).__name__}: {err}"})
+
+    def take(self):
+        out, self.msgs = self.msgs, []
+        return out
+
+
+WS = {
+    "config_entries/flow/progress": views.config_entries_flow_progress,
+    "config_entries/flow/subscribe": views.config_entries_flow_subscribe,
+    "config_entries/ignore_flow": views.ignore_config_flow,
+    "config_entries/subentries/list": views.config_subentry_list,
+}
+
+
+def view_json(view, result):
+    return plain(view._prepare_result_json(result))
+
+
+async def rest(hass, method, path, body):
+    """A flow view's reply: (status, JSON or text)."""
+    ce = hass.config_entries
+    parts = path.split("/")
+    kind = {"flow": "config", "options": "options", "subentries": "subentries"}[parts[0]]
+    if kind == "config":
+        index, resource = views.ConfigManagerFlowIndexView(ce.flow), views.ConfigManagerFlowResourceView(ce.flow)
+        flow_id = parts[1] if len(parts) > 1 else None
+    else:
+        mgr = ce.options if kind == "options" else ce.subentries
+        cls = (views.OptionManagerFlowIndexView, views.OptionManagerFlowResourceView) if kind == "options" else \
+            (views.SubentryManagerFlowIndexView, views.SubentryManagerFlowResourceView)
+        index, resource = cls[0](mgr), cls[1](mgr)
+        flow_id = parts[2] if len(parts) > 2 else None
+    if flow_id is None:
+        if method == "GET":
+            return 405, "405: Method Not Allowed"
+        data = dict(body)
+        if kind == "subentries":
+            data["handler"] = tuple(data["handler"])
+        try:
+            result = await index._flow_mgr.async_init(data["handler"], context=index.get_context(data))
+        except data_entry_flow.UnknownHandler:
+            return 404, {"message": "Invalid handler specified"}
+        except data_entry_flow.UnknownStep as err:
+            return 400, {"message": str(err)}
+        return 200, view_json(index, result)
+    try:
+        if method == "DELETE":
+            resource._flow_mgr.async_abort(flow_id)
+            return 200, {"message": "Flow aborted"}
+        result = await resource._flow_mgr.async_configure(flow_id, body if method == "POST" else None)
+    except data_entry_flow.UnknownFlow:
+        return 404, {"message": "Invalid flow specified"}
+    except data_entry_flow.InvalidData as ex:
+        return 400, {"errors": plain(ex.schema_errors)}
+    return 200, view_json(resource, result)
+
+
+ID = re.compile(r"[0-9A-HJKMNP-TV-Z]{26}|[0-9a-f]{32}")
+DROP = {"created_at", "modified_at"}
+
+
+def normalize(v, ids):
+    """v with ids as {idN} in order of appearance and timestamps dropped."""
+    if isinstance(v, dict):
+        return {normalize(k, ids): normalize(x, ids) for k, x in v.items() if k not in DROP}
+    if isinstance(v, list):
+        return [normalize(x, ids) for x in v]
+    if isinstance(v, str):
+        return ID.sub(lambda m: ids.setdefault(m.group(0), "{id%d}" % (len(ids) + 1)), v)
+    return v
+
+
+def golden_entries(hass):
+    return [e for e in hass.config_entries.async_entries() if e.domain.startswith("golden")]
+
+
+def resolve(v, refs, hass):
+    """v with @ references replaced."""
+    if isinstance(v, dict):
+        return {k: resolve(x, refs, hass) for k, x in v.items()}
+    if isinstance(v, list):
+        return [resolve(x, refs, hass) for x in v]
+    if not isinstance(v, str):
+        return v
+    out = []
+    for part in v.split("/"):
+        if part == "@last":
+            part = refs["last"]
+        elif part.startswith("@progress:"):
+            part = hass.config_entries.flow.async_progress()[int(part.split(":")[1])]["flow_id"]
+        elif part.startswith("@entry:"):
+            part = golden_entries(hass)[int(part.split(":")[1])].entry_id
+        elif part.startswith("@subentry:"):
+            _, n, m = part.split(":")
+            part = list(golden_entries(hass)[int(n)].subentries)[int(m)]
+        out.append(part)
+    return "/".join(out)
+
+
+async def run(steps, config_dir):
+    hass = HomeAssistant(config_dir)
+    hass.config.skip_pip = True
+    await hass.config.async_set_time_zone("UTC")
+    loader.async_setup(hass)
+    hass.config_entries = config_entries.ConfigEntries(hass, {})
+    if not await bootstrap.async_load_base_functionality(hass):
+        raise RuntimeError("base functionality failed")
+    STATE.release = asyncio.Event()
+    STATE.tasks = []
+    mock_integration(hass, MockModule("golden", async_setup_entry=setup_entry, async_unload_entry=unload_entry))
+    mock_platform(hass, "golden.config_flow")
+    config_entries.HANDLERS["golden"] = GoldenFlow
+    mock_integration(hass, MockModule("golden_single", async_setup_entry=setup_entry,
+                                      partial_manifest={"single_config_entry": True}))
+    mock_platform(hass, "golden_single.config_flow")
+    config_entries.HANDLERS["golden_single"] = SingleFlow
+    await hass.async_start()
+    events = []
+    for typ in (data_entry_flow.EVENT_DATA_ENTRY_FLOW_PROGRESSED, data_entry_flow.EVENT_DATA_ENTRY_FLOW_PROGRESS_UPDATE):
+        hass.bus.async_listen(typ, callback(lambda e: events.append([e.event_type, plain(e.data)])))
+    sub = Conn()
+    views.config_entries_flow_subscribe(hass, sub, {"id": 1, "type": "config_entries/flow/subscribe"})
+    iss = ir.async_get(hass)
+    ids: dict[str, str] = {}
+    refs = {"last": None}
+    out = [{"step": {"op": "subscribe"}, "sub": normalize(sub.take(), ids)}]
+    conn = Conn()
+    msg_id = 1
+    for step in steps:
+        op = step["op"]
+        rec: dict[str, Any] = {}
+        try:
+            if op in ("post", "get", "delete"):
+                body = resolve(step.get("body"), refs, hass)
+                status, reply = await rest(hass, op.upper(), resolve(step["path"], refs, hass), body)
+                rec["result"] = {"status": status, "body": reply}
+                if isinstance(reply, dict) and "flow_id" in reply:
+                    refs["last"] = reply["flow_id"]
+            elif op == "ws":
+                msg_id += 1
+                msg = {"id": msg_id, **resolve(step["msg"], refs, hass)}
+                WS[msg["type"]](hass, conn, msg)
+                await hass.async_block_till_done(wait_background_tasks=True)
+                rec["result"] = conn.take()
+            elif op == "release":
+                STATE.release.set()
+                for t in STATE.tasks:
+                    await t
+            elif op == "update":
+                e = hass.config_entries.async_get_known_entry(resolve(step["entry"], refs, hass))
+                rec["result"] = hass.config_entries.async_update_entry(e, data=step["data"])
+            elif op == "reload":
+                rec["result"] = await hass.config_entries.async_reload(resolve(step["entry"], refs, hass))
+            elif op == "remove":
+                rec["result"] = await hass.config_entries.async_remove(resolve(step["entry"], refs, hass))
+            else:
+                raise ValueError(op)
+        except Exception as err:  # noqa: BLE001
+            rec["result"] = f"{type(err).__name__}: {err}"
+        await hass.async_block_till_done(wait_background_tasks=True)
+        rec["progress"] = plain(hass.config_entries.flow.async_progress())
+        rec["entries"] = [plain(e.as_json_fragment) for e in golden_entries(hass)]
+        rec["issues"] = sorted([i.issue_id, i.translation_key, i.issue_domain, i.severity and str(i.severity),
+                                i.is_fixable, plain(i.data), i.translation_placeholders]
+                               for i in iss.issues.values() if i.issue_id.startswith("config_entry_reauth"))
+        rec["events"] = list(events)
+        events.clear()
+        rec["sub"] = sub.take()
+        out.append({"step": step, **normalize(rec, ids)})
+    await hass.async_stop(force=True)
+    return out
+
+
+async def main_async():
+    result = {}
+    only = os.environ.get("GOLDEN_ONLY")
+    for name, steps in SCENARIOS.items():
+        if only and name != only:
+            continue
+        with tempfile.TemporaryDirectory() as tmp:
+            result[name] = await run(steps, tmp)
+    with open(sys.argv[1], "w", encoding="utf-8") as f:
+        json.dump(result, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+
+
+asyncio.run(main_async())

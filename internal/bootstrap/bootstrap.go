@@ -307,7 +307,7 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		if _, err := analytics.Setup(h, in.WS); err != nil {
+		if _, err := analytics.Setup(h, in.WS, entries); err != nil {
 			in.Stop(context.Background())
 			return nil, err
 		}
@@ -369,7 +369,7 @@ func Start(o Options) (*Instance, error) {
 			cfg.Components().Add(c)
 		}
 		if err := in.Frontend.Setup(frontend.Options{HTTP: srv, WS: in.WS, Auth: am, Config: cfg, Log: o.Log,
-			Dir: o.FrontendDir, Onboarded: ob.IsOnboarded, LoadYAML: loadYAML,
+			Dir: o.FrontendDir, Onboarded: ob.IsOnboarded, LoadYAML: loadYAML, FlowDomains: entries.FlowDomains,
 			YAML: section(yamlCfg, o.Log, frontend.Domain, frontend.ConfigSchema(logErr))}); err != nil {
 			in.Stop(context.Background())
 			return nil, err

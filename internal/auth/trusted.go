@@ -6,6 +6,8 @@ import (
 	"net/netip"
 	"strings"
 
+	"github.com/gonzalop/hago/internal/flow"
+	"github.com/gonzalop/hago/internal/form"
 	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
@@ -207,7 +209,9 @@ func (p *TrustedNetworksProvider) LoginFlow(ctx *FlowContext) (LoginFlow, error)
 	for i, u := range avail {
 		users[i] = [2]any{u.ID, nstr(u.Name())}
 	}
-	return &trustedLoginFlow{p: p, ip: ctx.IPAddress, users: users}, nil
+	return func(f *flow.Flow) flow.Handler {
+		return &trustedLoginFlow{f: f, p: p, ip: ctx.IPAddress, users: users}
+	}, nil
 }
 
 // GetOrCreateCredentials only logs in existing users.
@@ -241,23 +245,32 @@ func (p *TrustedNetworksProvider) UserMeta(*Credentials) (UserMeta, error) {
 }
 
 type trustedLoginFlow struct {
+	f     *flow.Flow
 	p     *TrustedNetworksProvider
 	ip    netip.Addr
 	users [][2]any
 }
 
-func (lf *trustedLoginFlow) Step(f *Flow, step string, input *pyval.Dict) (*FlowResult, error) {
-	if step != "init" {
-		return nil, ErrUnknownStep
+func (lf *trustedLoginFlow) ClassName() string { return "TrustedNetworksLoginFlow" }
+
+func (lf *trustedLoginFlow) Step(id string) flow.StepFunc {
+	if id != "init" {
+		return nil
 	}
+	return lf.init
+}
+
+func (lf *trustedLoginFlow) init(input *pyval.Dict) (*flow.Result, error) {
+	f := lf.f
 	if lf.p.ValidateAccess(lf.ip) != nil {
-		return f.Abort("not_allowed"), nil
+		return f.Abort("not_allowed", nil, nil), nil
 	}
 	if input != nil {
-		return f.CreateEntry(input), nil
+		return f.CreateEntry(flow.EntryOpts{Data: input}), nil
 	}
 	if lf.p.allowBypassLogin && len(lf.users) == 1 {
-		return f.CreateEntry(pyval.DictOf("user", lf.users[0][0])), nil
+		return f.CreateEntry(flow.EntryOpts{Data: pyval.DictOf("user", lf.users[0][0])}), nil
 	}
-	return f.ShowForm("init", FormSchema{{Name: "user", Required: true, Select: lf.users}}, nil, nil), nil
+	s := form.New(form.F(schema.Required("user"), form.InLabelled(lf.users...)))
+	return f.ShowForm(flow.FormOpts{StepID: "init", Schema: s}), nil
 }

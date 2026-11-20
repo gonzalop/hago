@@ -1,0 +1,5230 @@
+{
+ "user": [
+  {
+   "step": {
+    "op": "subscribe"
+   },
+   "sub": [
+    {
+     "id": 1,
+     "type": "event",
+     "event": []
+    },
+    {
+     "id": 1,
+     "type": "result",
+     "success": true,
+     "result": null
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "golden"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "host",
+       "required": true
+      },
+      {
+       "type": "integer",
+       "valueMin": 0,
+       "name": "port",
+       "required": false,
+       "optional": true,
+       "default": 1883
+      }
+     ],
+     "errors": null,
+     "description_placeholders": {
+      "docs": "https://example.com"
+     },
+     "last_step": null,
+     "preview": null,
+     "step_id": "user"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "port": "x"
+    }
+   },
+   "result": {
+    "status": 400,
+    "body": {
+     "errors": {
+      "port": "expected int",
+      "host": "required key not provided"
+     }
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "host": "bad"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "host",
+       "required": true
+      },
+      {
+       "type": "integer",
+       "valueMin": 0,
+       "name": "port",
+       "required": false,
+       "optional": true,
+       "default": 1883
+      }
+     ],
+     "errors": {
+      "base": "cannot_connect"
+     },
+     "description_placeholders": {
+      "docs": "https://example.com"
+     },
+     "last_step": null,
+     "preview": null,
+     "step_id": "user"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "get",
+    "path": "flow/@last"
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "host",
+       "required": true
+      },
+      {
+       "type": "integer",
+       "valueMin": 0,
+       "name": "port",
+       "required": false,
+       "optional": true,
+       "default": 1883
+      }
+     ],
+     "errors": null,
+     "description_placeholders": {
+      "docs": "https://example.com"
+     },
+     "last_step": null,
+     "preview": null,
+     "step_id": "user"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "host": "h1",
+     "port": 1884
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "create_entry",
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "description": null,
+     "description_placeholders": null,
+     "title": "h1",
+     "minor_version": 2,
+     "options": {
+      "opt": 1
+     },
+     "subentries": [],
+     "version": 1,
+     "result": {
+      "entry_id": "{id2}",
+      "domain": "golden",
+      "title": "h1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": true,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": true,
+      "supported_subentry_types": {
+       "thing": {
+        "supports_reconfigure": true
+       }
+      },
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "golden"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id3}",
+     "handler": "golden",
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "host",
+       "required": true
+      },
+      {
+       "type": "integer",
+       "valueMin": 0,
+       "name": "port",
+       "required": false,
+       "optional": true,
+       "default": 1883
+      }
+     ],
+     "errors": null,
+     "description_placeholders": {
+      "docs": "https://example.com"
+     },
+     "last_step": null,
+     "preview": null,
+     "step_id": "user"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id3}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "host": "h1"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "abort",
+     "flow_id": "{id3}",
+     "handler": "golden",
+     "reason": "already_configured",
+     "description_placeholders": null
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "nope"
+    }
+   },
+   "result": {
+    "status": 404,
+    "body": {
+     "message": "Invalid handler specified"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "get",
+    "path": "flow"
+   },
+   "result": {
+    "status": 405,
+    "body": "405: Method Not Allowed"
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/0123456789abcdef0123456789abcdef",
+    "body": {}
+   },
+   "result": {
+    "status": 404,
+    "body": {
+     "message": "Invalid flow specified"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "golden"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id4}",
+     "handler": "golden",
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "host",
+       "required": true
+      },
+      {
+       "type": "integer",
+       "valueMin": 0,
+       "name": "port",
+       "required": false,
+       "optional": true,
+       "default": 1883
+      }
+     ],
+     "errors": null,
+     "description_placeholders": {
+      "docs": "https://example.com"
+     },
+     "last_step": null,
+     "preview": null,
+     "step_id": "user"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id4}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "ws",
+    "msg": {
+     "type": "config_entries/flow/progress"
+    }
+   },
+   "result": [
+    {
+     "id": 2,
+     "type": "result",
+     "success": true,
+     "result": []
+    }
+   ],
+   "progress": [
+    {
+     "flow_id": "{id4}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "delete",
+    "path": "flow/@last"
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "message": "Flow aborted"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "delete",
+    "path": "flow/@last"
+   },
+   "result": {
+    "status": 404,
+    "body": {
+     "message": "Invalid flow specified"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  }
+ ],
+ "steps": [
+  {
+   "step": {
+    "op": "subscribe"
+   },
+   "sub": [
+    {
+     "id": 1,
+     "type": "event",
+     "event": []
+    },
+    {
+     "id": 1,
+     "type": "result",
+     "success": true,
+     "result": null
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "golden"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "host",
+       "required": true
+      },
+      {
+       "type": "integer",
+       "valueMin": 0,
+       "name": "port",
+       "required": false,
+       "optional": true,
+       "default": 1883
+      }
+     ],
+     "errors": null,
+     "description_placeholders": {
+      "docs": "https://example.com"
+     },
+     "last_step": null,
+     "preview": null,
+     "step_id": "user"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "host": "menu"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "menu",
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "data_schema": [
+      {
+       "type": "select",
+       "options": [
+        [
+         "finish",
+         "finish"
+        ],
+        [
+         "user",
+         "user"
+        ]
+       ],
+       "name": "next_step_id",
+       "required": false
+      }
+     ],
+     "menu_options": [
+      "finish",
+      "user"
+     ],
+     "description_placeholders": null,
+     "step_id": "menu"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "menu"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "next_step_id": "nope"
+    }
+   },
+   "result": {
+    "status": 400,
+    "body": {
+     "errors": {
+      "next_step_id": "value must be one of ['finish', 'user']"
+     }
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "menu"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "next_step_id": "user"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "host",
+       "required": true
+      },
+      {
+       "type": "integer",
+       "valueMin": 0,
+       "name": "port",
+       "required": false,
+       "optional": true,
+       "default": 1883
+      }
+     ],
+     "errors": null,
+     "description_placeholders": {
+      "docs": "https://example.com"
+     },
+     "last_step": null,
+     "preview": null,
+     "step_id": "user"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "host": "ext"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "external",
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "url": "https://example.com/auth",
+     "description_placeholders": null,
+     "step_id": "ext"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "ext"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "done": true
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "external_done",
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "step_id": "finish"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "finish"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [
+    [
+     "data_entry_flow_progressed",
+     {
+      "handler": "golden",
+      "flow_id": "{id1}",
+      "refresh": true
+     }
+    ]
+   ],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "get",
+    "path": "flow/@last"
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "create_entry",
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "description": "done",
+     "description_placeholders": null,
+     "title": "Finished",
+     "minor_version": 2,
+     "options": {},
+     "subentries": [],
+     "version": 1,
+     "result": {
+      "entry_id": "{id2}",
+      "domain": "golden",
+      "title": "Finished",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": true,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": true,
+      "supported_subentry_types": {
+       "thing": {
+        "supports_reconfigure": true
+       }
+      },
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "Finished",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "golden"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id3}",
+     "handler": "golden",
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "host",
+       "required": true
+      },
+      {
+       "type": "integer",
+       "valueMin": 0,
+       "name": "port",
+       "required": false,
+       "optional": true,
+       "default": 1883
+      }
+     ],
+     "errors": null,
+     "description_placeholders": {
+      "docs": "https://example.com"
+     },
+     "last_step": null,
+     "preview": null,
+     "step_id": "user"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id3}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "Finished",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "host": "progress"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "progress",
+     "flow_id": "{id3}",
+     "handler": "golden",
+     "progress_action": "wait",
+     "description_placeholders": null,
+     "step_id": "progress"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id3}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "progress"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "Finished",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [
+    [
+     "data_entry_flow_progress_update",
+     {
+      "handler": "golden",
+      "flow_id": "{id3}",
+      "progress": 0.5
+     }
+    ]
+   ],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "get",
+    "path": "flow/@last"
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "progress",
+     "flow_id": "{id3}",
+     "handler": "golden",
+     "progress_action": "wait",
+     "description_placeholders": null,
+     "step_id": "progress"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id3}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "progress"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "Finished",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "release"
+   },
+   "progress": [
+    {
+     "flow_id": "{id3}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "finish"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "Finished",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [
+    [
+     "data_entry_flow_progressed",
+     {
+      "handler": "golden",
+      "flow_id": "{id3}",
+      "refresh": true
+     }
+    ]
+   ],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "get",
+    "path": "flow/@last"
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "create_entry",
+     "flow_id": "{id3}",
+     "handler": "golden",
+     "description": "done",
+     "description_placeholders": null,
+     "title": "Finished",
+     "minor_version": 2,
+     "options": {},
+     "subentries": [],
+     "version": 1,
+     "result": {
+      "entry_id": "{id4}",
+      "domain": "golden",
+      "title": "Finished",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": true,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": true,
+      "supported_subentry_types": {
+       "thing": {
+        "supports_reconfigure": true
+       }
+      },
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "Finished",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id4}",
+     "domain": "golden",
+     "title": "Finished",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  }
+ ],
+ "unique": [
+  {
+   "step": {
+    "op": "subscribe"
+   },
+   "sub": [
+    {
+     "id": 1,
+     "type": "event",
+     "event": []
+    },
+    {
+     "id": 1,
+     "type": "result",
+     "success": true,
+     "result": null
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "golden_single"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "create_entry",
+     "flow_id": "{id1}",
+     "handler": "golden_single",
+     "description": null,
+     "description_placeholders": null,
+     "title": "Single",
+     "minor_version": 1,
+     "options": {},
+     "subentries": [],
+     "version": 1,
+     "result": {
+      "entry_id": "{id2}",
+      "domain": "golden_single",
+      "title": "Single",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "golden_single"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "abort",
+     "flow_id": "{id3}",
+     "handler": "golden_single",
+     "reason": "single_instance_allowed",
+     "translation_domain": "homeassistant"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "golden"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id4}",
+     "handler": "golden",
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "host",
+       "required": true
+      },
+      {
+       "type": "integer",
+       "valueMin": 0,
+       "name": "port",
+       "required": false,
+       "optional": true,
+       "default": 1883
+      }
+     ],
+     "errors": null,
+     "description_placeholders": {
+      "docs": "https://example.com"
+     },
+     "last_step": null,
+     "preview": null,
+     "step_id": "user"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id4}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "host": "confirm:x"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id4}",
+     "handler": "golden",
+     "data_schema": [],
+     "errors": null,
+     "description_placeholders": null,
+     "last_step": true,
+     "preview": null,
+     "step_id": "confirm"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id4}",
+     "handler": "golden",
+     "context": {
+      "source": "user",
+      "unique_id": "confirm:x"
+     },
+     "step_id": "confirm"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "golden"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id5}",
+     "handler": "golden",
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "host",
+       "required": true
+      },
+      {
+       "type": "integer",
+       "valueMin": 0,
+       "name": "port",
+       "required": false,
+       "optional": true,
+       "default": 1883
+      }
+     ],
+     "errors": null,
+     "description_placeholders": {
+      "docs": "https://example.com"
+     },
+     "last_step": null,
+     "preview": null,
+     "step_id": "user"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id4}",
+     "handler": "golden",
+     "context": {
+      "source": "user",
+      "unique_id": "confirm:x"
+     },
+     "step_id": "confirm"
+    },
+    {
+     "flow_id": "{id5}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "host": "confirm:x"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "abort",
+     "flow_id": "{id5}",
+     "handler": "golden",
+     "reason": "already_in_progress",
+     "description_placeholders": null,
+     "translation_domain": "homeassistant"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id4}",
+     "handler": "golden",
+     "context": {
+      "source": "user",
+      "unique_id": "confirm:x"
+     },
+     "step_id": "confirm"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "golden"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id6}",
+     "handler": "golden",
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "host",
+       "required": true
+      },
+      {
+       "type": "integer",
+       "valueMin": 0,
+       "name": "port",
+       "required": false,
+       "optional": true,
+       "default": 1883
+      }
+     ],
+     "errors": null,
+     "description_placeholders": {
+      "docs": "https://example.com"
+     },
+     "last_step": null,
+     "preview": null,
+     "step_id": "user"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id4}",
+     "handler": "golden",
+     "context": {
+      "source": "user",
+      "unique_id": "confirm:x"
+     },
+     "step_id": "confirm"
+    },
+    {
+     "flow_id": "{id6}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "host": "confirm:y"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id6}",
+     "handler": "golden",
+     "data_schema": [],
+     "errors": null,
+     "description_placeholders": null,
+     "last_step": true,
+     "preview": null,
+     "step_id": "confirm"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id4}",
+     "handler": "golden",
+     "context": {
+      "source": "user",
+      "unique_id": "confirm:x"
+     },
+     "step_id": "confirm"
+    },
+    {
+     "flow_id": "{id6}",
+     "handler": "golden",
+     "context": {
+      "source": "user",
+      "unique_id": "confirm:y"
+     },
+     "step_id": "confirm"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@progress:0",
+    "body": {}
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "create_entry",
+     "flow_id": "{id4}",
+     "handler": "golden",
+     "description": null,
+     "description_placeholders": null,
+     "title": "confirm:x",
+     "minor_version": 2,
+     "options": {},
+     "subentries": [],
+     "version": 1,
+     "result": {
+      "entry_id": "{id7}",
+      "domain": "golden",
+      "title": "confirm:x",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": true,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": true,
+      "supported_subentry_types": {
+       "thing": {
+        "supports_reconfigure": true
+       }
+      },
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id6}",
+     "handler": "golden",
+     "context": {
+      "source": "user",
+      "unique_id": "confirm:y"
+     },
+     "step_id": "confirm"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id7}",
+     "domain": "golden",
+     "title": "confirm:x",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "ws",
+    "msg": {
+     "type": "config_entries/ignore_flow",
+     "flow_id": "@progress:0",
+     "title": "Ignored"
+    }
+   },
+   "result": [
+    {
+     "id": 2,
+     "type": "result",
+     "success": true,
+     "result": null
+    }
+   ],
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id7}",
+     "domain": "golden",
+     "title": "confirm:x",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id8}",
+     "domain": "golden",
+     "title": "Ignored",
+     "source": "ignore",
+     "state": "not_loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "ws",
+    "msg": {
+     "type": "config_entries/ignore_flow",
+     "flow_id": "nope",
+     "title": "x"
+    }
+   },
+   "result": [
+    {
+     "id": 3,
+     "type": "result",
+     "success": false,
+     "error": {
+      "code": "not_found",
+      "message": "Config entry not found"
+     }
+    }
+   ],
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id7}",
+     "domain": "golden",
+     "title": "confirm:x",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id8}",
+     "domain": "golden",
+     "title": "Ignored",
+     "source": "ignore",
+     "state": "not_loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "golden"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id9}",
+     "handler": "golden",
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "host",
+       "required": true
+      },
+      {
+       "type": "integer",
+       "valueMin": 0,
+       "name": "port",
+       "required": false,
+       "optional": true,
+       "default": 1883
+      }
+     ],
+     "errors": null,
+     "description_placeholders": {
+      "docs": "https://example.com"
+     },
+     "last_step": null,
+     "preview": null,
+     "step_id": "user"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id9}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id7}",
+     "domain": "golden",
+     "title": "confirm:x",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id8}",
+     "domain": "golden",
+     "title": "Ignored",
+     "source": "ignore",
+     "state": "not_loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "ws",
+    "msg": {
+     "type": "config_entries/ignore_flow",
+     "flow_id": "@last",
+     "title": "x"
+    }
+   },
+   "result": [
+    {
+     "id": 4,
+     "type": "result",
+     "success": false,
+     "error": {
+      "code": "no_unique_id",
+      "message": "Specified flow has no unique ID."
+     }
+    }
+   ],
+   "progress": [
+    {
+     "flow_id": "{id9}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id7}",
+     "domain": "golden",
+     "title": "confirm:x",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id8}",
+     "domain": "golden",
+     "title": "Ignored",
+     "source": "ignore",
+     "state": "not_loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "host": "confirm:y"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id9}",
+     "handler": "golden",
+     "data_schema": [],
+     "errors": null,
+     "description_placeholders": null,
+     "last_step": true,
+     "preview": null,
+     "step_id": "confirm"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id9}",
+     "handler": "golden",
+     "context": {
+      "source": "user",
+      "unique_id": "confirm:y"
+     },
+     "step_id": "confirm"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id7}",
+     "domain": "golden",
+     "title": "confirm:x",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id8}",
+     "domain": "golden",
+     "title": "Ignored",
+     "source": "ignore",
+     "state": "not_loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {}
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "create_entry",
+     "flow_id": "{id9}",
+     "handler": "golden",
+     "description": null,
+     "description_placeholders": null,
+     "title": "confirm:y",
+     "minor_version": 2,
+     "options": {},
+     "subentries": [],
+     "version": 1,
+     "result": {
+      "entry_id": "{id10}",
+      "domain": "golden",
+      "title": "confirm:y",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": true,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": true,
+      "supported_subentry_types": {
+       "thing": {
+        "supports_reconfigure": true
+       }
+      },
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id7}",
+     "domain": "golden",
+     "title": "confirm:x",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id10}",
+     "domain": "golden",
+     "title": "confirm:y",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  }
+ ],
+ "reauth": [
+  {
+   "step": {
+    "op": "subscribe"
+   },
+   "sub": [
+    {
+     "id": 1,
+     "type": "event",
+     "event": []
+    },
+    {
+     "id": 1,
+     "type": "result",
+     "success": true,
+     "result": null
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "golden"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "host",
+       "required": true
+      },
+      {
+       "type": "integer",
+       "valueMin": 0,
+       "name": "port",
+       "required": false,
+       "optional": true,
+       "default": 1883
+      }
+     ],
+     "errors": null,
+     "description_placeholders": {
+      "docs": "https://example.com"
+     },
+     "last_step": null,
+     "preview": null,
+     "step_id": "user"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "host": "auth"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "create_entry",
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "description": null,
+     "description_placeholders": null,
+     "title": "auth",
+     "minor_version": 2,
+     "options": {
+      "opt": 1
+     },
+     "subentries": [],
+     "version": 1,
+     "result": {
+      "entry_id": "{id2}",
+      "domain": "golden",
+      "title": "auth",
+      "source": "user",
+      "state": "setup_error",
+      "supports_options": true,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": true,
+      "supported_subentry_types": {
+       "thing": {
+        "supports_reconfigure": true
+       }
+      },
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": "bad credentials",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id3}",
+     "handler": "golden",
+     "context": {
+      "source": "reauth",
+      "entry_id": "{id2}",
+      "title_placeholders": {
+       "name": "auth"
+      },
+      "unique_id": "auth"
+     },
+     "step_id": "reauth_confirm"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "auth",
+     "source": "user",
+     "state": "setup_error",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": "bad credentials",
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [
+    [
+     "config_entry_reauth_golden_{id2}",
+     "config_entry_reauth",
+     "golden",
+     "error",
+     false,
+     {
+      "flow_id": "{id3}"
+     },
+     {
+      "name": "auth"
+     }
+    ]
+   ],
+   "events": [],
+   "sub": [
+    {
+     "id": 1,
+     "type": "event",
+     "event": [
+      {
+       "type": "added",
+       "flow_id": "{id3}",
+       "flow": {
+        "flow_id": "{id3}",
+        "handler": "golden",
+        "context": {
+         "source": "reauth",
+         "entry_id": "{id2}",
+         "title_placeholders": {
+          "name": "auth"
+         },
+         "unique_id": "auth"
+        },
+        "step_id": "reauth_confirm"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "ws",
+    "msg": {
+     "type": "config_entries/flow/progress"
+    }
+   },
+   "result": [
+    {
+     "id": 2,
+     "type": "result",
+     "success": true,
+     "result": [
+      {
+       "flow_id": "{id3}",
+       "handler": "golden",
+       "context": {
+        "source": "reauth",
+        "entry_id": "{id2}",
+        "title_placeholders": {
+         "name": "auth"
+        },
+        "unique_id": "auth"
+       },
+       "step_id": "reauth_confirm"
+      }
+     ]
+    }
+   ],
+   "progress": [
+    {
+     "flow_id": "{id3}",
+     "handler": "golden",
+     "context": {
+      "source": "reauth",
+      "entry_id": "{id2}",
+      "title_placeholders": {
+       "name": "auth"
+      },
+      "unique_id": "auth"
+     },
+     "step_id": "reauth_confirm"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "auth",
+     "source": "user",
+     "state": "setup_error",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": "bad credentials",
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [
+    [
+     "config_entry_reauth_golden_{id2}",
+     "config_entry_reauth",
+     "golden",
+     "error",
+     false,
+     {
+      "flow_id": "{id3}"
+     },
+     {
+      "name": "auth"
+     }
+    ]
+   ],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "get",
+    "path": "flow/@progress:0"
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id3}",
+     "handler": "golden",
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "password",
+       "required": true
+      }
+     ],
+     "errors": null,
+     "description_placeholders": {
+      "name": "auth"
+     },
+     "last_step": null,
+     "preview": null,
+     "step_id": "reauth_confirm"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id3}",
+     "handler": "golden",
+     "context": {
+      "source": "reauth",
+      "entry_id": "{id2}",
+      "title_placeholders": {
+       "name": "auth"
+      },
+      "unique_id": "auth"
+     },
+     "step_id": "reauth_confirm"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "auth",
+     "source": "user",
+     "state": "setup_error",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": "bad credentials",
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [
+    [
+     "config_entry_reauth_golden_{id2}",
+     "config_entry_reauth",
+     "golden",
+     "error",
+     false,
+     {
+      "flow_id": "{id3}"
+     },
+     {
+      "name": "auth"
+     }
+    ]
+   ],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@progress:0",
+    "body": {
+     "password": "pw"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "abort",
+     "flow_id": "{id3}",
+     "handler": "golden",
+     "reason": "reauth_successful",
+     "description_placeholders": null,
+     "translation_domain": "homeassistant"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "auth",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": [
+    {
+     "id": 1,
+     "type": "event",
+     "event": [
+      {
+       "type": "removed",
+       "flow_id": "{id3}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "golden",
+     "entry_id": "@entry:0"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id4}",
+     "handler": "golden",
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "host",
+       "required": true
+      }
+     ],
+     "errors": null,
+     "description_placeholders": null,
+     "last_step": null,
+     "preview": null,
+     "step_id": "reconfigure"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id4}",
+     "handler": "golden",
+     "context": {
+      "source": "reconfigure",
+      "entry_id": "{id2}"
+     },
+     "step_id": "reconfigure"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "auth",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "host": "auth"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "abort",
+     "flow_id": "{id4}",
+     "handler": "golden",
+     "reason": "reconfigure_successful",
+     "description_placeholders": null,
+     "translation_domain": "homeassistant"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "auth",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "golden",
+     "entry_id": "@entry:0"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id5}",
+     "handler": "golden",
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "host",
+       "required": true
+      }
+     ],
+     "errors": null,
+     "description_placeholders": null,
+     "last_step": null,
+     "preview": null,
+     "step_id": "reconfigure"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id5}",
+     "handler": "golden",
+     "context": {
+      "source": "reconfigure",
+      "entry_id": "{id2}"
+     },
+     "step_id": "reconfigure"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "auth",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "host": "other"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "abort",
+     "flow_id": "{id5}",
+     "handler": "golden",
+     "reason": "unique_id_mismatch",
+     "description_placeholders": null
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "auth",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "golden"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id6}",
+     "handler": "golden",
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "host",
+       "required": true
+      },
+      {
+       "type": "integer",
+       "valueMin": 0,
+       "name": "port",
+       "required": false,
+       "optional": true,
+       "default": 1883
+      }
+     ],
+     "errors": null,
+     "description_placeholders": {
+      "docs": "https://example.com"
+     },
+     "last_step": null,
+     "preview": null,
+     "step_id": "user"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id6}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "auth",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "host": "auth2"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "create_entry",
+     "flow_id": "{id6}",
+     "handler": "golden",
+     "description": null,
+     "description_placeholders": null,
+     "title": "auth2",
+     "minor_version": 2,
+     "options": {
+      "opt": 1
+     },
+     "subentries": [],
+     "version": 1,
+     "result": {
+      "entry_id": "{id7}",
+      "domain": "golden",
+      "title": "auth2",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": true,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": true,
+      "supported_subentry_types": {
+       "thing": {
+        "supports_reconfigure": true
+       }
+      },
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "auth",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id7}",
+     "domain": "golden",
+     "title": "auth2",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "update",
+    "entry": "@entry:1",
+    "data": {
+     "host": "auth"
+    }
+   },
+   "result": true,
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "auth",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id7}",
+     "domain": "golden",
+     "title": "auth2",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "reload",
+    "entry": "@entry:1"
+   },
+   "result": false,
+   "progress": [
+    {
+     "flow_id": "{id8}",
+     "handler": "golden",
+     "context": {
+      "source": "reauth",
+      "entry_id": "{id7}",
+      "title_placeholders": {
+       "name": "auth2"
+      },
+      "unique_id": "auth2"
+     },
+     "step_id": "reauth_confirm"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "auth",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id7}",
+     "domain": "golden",
+     "title": "auth2",
+     "source": "user",
+     "state": "setup_error",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": "bad credentials",
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [
+    [
+     "config_entry_reauth_golden_{id7}",
+     "config_entry_reauth",
+     "golden",
+     "error",
+     false,
+     {
+      "flow_id": "{id8}"
+     },
+     {
+      "name": "auth2"
+     }
+    ]
+   ],
+   "events": [],
+   "sub": [
+    {
+     "id": 1,
+     "type": "event",
+     "event": [
+      {
+       "type": "added",
+       "flow_id": "{id8}",
+       "flow": {
+        "flow_id": "{id8}",
+        "handler": "golden",
+        "context": {
+         "source": "reauth",
+         "entry_id": "{id7}",
+         "title_placeholders": {
+          "name": "auth2"
+         },
+         "unique_id": "auth2"
+        },
+        "step_id": "reauth_confirm"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "reload",
+    "entry": "@entry:1"
+   },
+   "result": false,
+   "progress": [
+    {
+     "flow_id": "{id9}",
+     "handler": "golden",
+     "context": {
+      "source": "reauth",
+      "entry_id": "{id7}",
+      "title_placeholders": {
+       "name": "auth2"
+      },
+      "unique_id": "auth2"
+     },
+     "step_id": "reauth_confirm"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "auth",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id7}",
+     "domain": "golden",
+     "title": "auth2",
+     "source": "user",
+     "state": "setup_error",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": "bad credentials",
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [
+    [
+     "config_entry_reauth_golden_{id7}",
+     "config_entry_reauth",
+     "golden",
+     "error",
+     false,
+     {
+      "flow_id": "{id9}"
+     },
+     {
+      "name": "auth2"
+     }
+    ]
+   ],
+   "events": [],
+   "sub": [
+    {
+     "id": 1,
+     "type": "event",
+     "event": [
+      {
+       "type": "removed",
+       "flow_id": "{id8}"
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "type": "event",
+     "event": [
+      {
+       "type": "added",
+       "flow_id": "{id9}",
+       "flow": {
+        "flow_id": "{id9}",
+        "handler": "golden",
+        "context": {
+         "source": "reauth",
+         "entry_id": "{id7}",
+         "title_placeholders": {
+          "name": "auth2"
+         },
+         "unique_id": "auth2"
+        },
+        "step_id": "reauth_confirm"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "remove",
+    "entry": "@entry:1"
+   },
+   "result": {
+    "require_restart": false
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "auth",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": [
+    {
+     "id": 1,
+     "type": "event",
+     "event": [
+      {
+       "type": "removed",
+       "flow_id": "{id9}"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "options": [
+  {
+   "step": {
+    "op": "subscribe"
+   },
+   "sub": [
+    {
+     "id": 1,
+     "type": "event",
+     "event": []
+    },
+    {
+     "id": 1,
+     "type": "result",
+     "success": true,
+     "result": null
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "golden"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "host",
+       "required": true
+      },
+      {
+       "type": "integer",
+       "valueMin": 0,
+       "name": "port",
+       "required": false,
+       "optional": true,
+       "default": 1883
+      }
+     ],
+     "errors": null,
+     "description_placeholders": {
+      "docs": "https://example.com"
+     },
+     "last_step": null,
+     "preview": null,
+     "step_id": "user"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "host": "h1"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "create_entry",
+     "flow_id": "{id1}",
+     "handler": "golden",
+     "description": null,
+     "description_placeholders": null,
+     "title": "h1",
+     "minor_version": 2,
+     "options": {
+      "opt": 1
+     },
+     "subentries": [],
+     "version": 1,
+     "result": {
+      "entry_id": "{id2}",
+      "domain": "golden",
+      "title": "h1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": true,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": true,
+      "supported_subentry_types": {
+       "thing": {
+        "supports_reconfigure": true
+       }
+      },
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "options/flow",
+    "body": {
+     "handler": "@entry:0"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id3}",
+     "handler": "{id2}",
+     "data_schema": [
+      {
+       "type": "integer",
+       "name": "opt",
+       "description": {
+        "suggested_value": 1
+       },
+       "required": false,
+       "optional": true
+      }
+     ],
+     "errors": null,
+     "description_placeholders": null,
+     "last_step": null,
+     "preview": null,
+     "step_id": "init"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "options/flow/@last",
+    "body": {
+     "opt": "x"
+    }
+   },
+   "result": {
+    "status": 400,
+    "body": {
+     "errors": {
+      "opt": "expected int"
+     }
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "options/flow/@last",
+    "body": {
+     "opt": 5
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "create_entry",
+     "flow_id": "{id3}",
+     "handler": "{id2}",
+     "description": null,
+     "description_placeholders": null
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "golden_single"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "create_entry",
+     "flow_id": "{id4}",
+     "handler": "golden_single",
+     "description": null,
+     "description_placeholders": null,
+     "title": "Single",
+     "minor_version": 1,
+     "options": {},
+     "subentries": [],
+     "version": 1,
+     "result": {
+      "entry_id": "{id5}",
+      "domain": "golden_single",
+      "title": "Single",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": false,
+      "supports_remove_device": false,
+      "supports_unload": false,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id5}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "options/flow",
+    "body": {
+     "handler": "@entry:1"
+    }
+   },
+   "result": {
+    "status": 404,
+    "body": {
+     "message": "Invalid handler specified"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id5}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "subentries/flow",
+    "body": {
+     "handler": [
+      "@entry:0",
+      "thing"
+     ]
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id6}",
+     "handler": [
+      "{id2}",
+      "thing"
+     ],
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "name",
+       "required": true
+      }
+     ],
+     "errors": null,
+     "description_placeholders": null,
+     "last_step": null,
+     "preview": null,
+     "step_id": "user"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id5}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "subentries/flow/@last",
+    "body": {
+     "name": "a"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "create_entry",
+     "flow_id": "{id6}",
+     "handler": [
+      "{id2}",
+      "thing"
+     ],
+     "description": null,
+     "description_placeholders": null,
+     "title": "a",
+     "unique_id": "a"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 1
+    },
+    {
+     "entry_id": "{id5}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "subentries/flow",
+    "body": {
+     "handler": [
+      "@entry:0",
+      "thing"
+     ]
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id7}",
+     "handler": [
+      "{id2}",
+      "thing"
+     ],
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "name",
+       "required": true
+      }
+     ],
+     "errors": null,
+     "description_placeholders": null,
+     "last_step": null,
+     "preview": null,
+     "step_id": "user"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 1
+    },
+    {
+     "entry_id": "{id5}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "subentries/flow/@last",
+    "body": {
+     "name": "a"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "abort",
+     "flow_id": "{id7}",
+     "handler": [
+      "{id2}",
+      "thing"
+     ],
+     "reason": "already_configured",
+     "description_placeholders": null
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 1
+    },
+    {
+     "entry_id": "{id5}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "subentries/flow",
+    "body": {
+     "handler": [
+      "@entry:0",
+      "nope"
+     ]
+    }
+   },
+   "result": {
+    "status": 404,
+    "body": {
+     "message": "Invalid handler specified"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 1
+    },
+    {
+     "entry_id": "{id5}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "subentries/flow",
+    "body": {
+     "handler": [
+      "@entry:0",
+      "thing"
+     ],
+     "subentry_id": "@subentry:0:0"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id8}",
+     "handler": [
+      "{id2}",
+      "thing"
+     ],
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "name",
+       "description": {
+        "suggested_value": "a"
+       },
+       "required": true
+      }
+     ],
+     "errors": null,
+     "description_placeholders": null,
+     "last_step": null,
+     "preview": null,
+     "step_id": "reconfigure"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 1
+    },
+    {
+     "entry_id": "{id5}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "get",
+    "path": "subentries/flow/@last"
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id8}",
+     "handler": [
+      "{id2}",
+      "thing"
+     ],
+     "data_schema": [
+      {
+       "type": "string",
+       "name": "name",
+       "description": {
+        "suggested_value": "a"
+       },
+       "required": true
+      }
+     ],
+     "errors": null,
+     "description_placeholders": null,
+     "last_step": null,
+     "preview": null,
+     "step_id": "reconfigure"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 1
+    },
+    {
+     "entry_id": "{id5}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "subentries/flow/@last",
+    "body": {
+     "name": "b"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "abort",
+     "flow_id": "{id8}",
+     "handler": [
+      "{id2}",
+      "thing"
+     ],
+     "reason": "reconfigure_successful",
+     "description_placeholders": null,
+     "translation_domain": "homeassistant"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 1
+    },
+    {
+     "entry_id": "{id5}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "ws",
+    "msg": {
+     "type": "config_entries/subentries/list",
+     "entry_id": "@entry:0"
+    }
+   },
+   "result": [
+    {
+     "id": 2,
+     "type": "result",
+     "success": true,
+     "result": [
+      {
+       "subentry_id": "{id9}",
+       "subentry_type": "thing",
+       "title": "b",
+       "unique_id": "a"
+      }
+     ]
+    }
+   ],
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 1
+    },
+    {
+     "entry_id": "{id5}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "delete",
+    "path": "options/flow/nope"
+   },
+   "result": {
+    "status": 404,
+    "body": {
+     "message": "Invalid flow specified"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "golden",
+     "title": "h1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "thing": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 1
+    },
+    {
+     "entry_id": "{id5}",
+     "domain": "golden_single",
+     "title": "Single",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": false,
+     "supports_remove_device": false,
+     "supports_unload": false,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  }
+ ]
+}

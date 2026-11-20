@@ -170,7 +170,10 @@ func (m *Manager) handleSetupError(e *Entry, err error, migration bool) (setupRe
 			authMsg, reason = authMsg+": "+msg, msg
 		}
 		log.Warn(fmt.Sprintf("Config entry '%s' for %s integration %s", title, e.Domain, authMsg))
-		// shortcut: reauth flows arrive with the flows (stage 4b).
+		if !migration {
+			// Reauth flows assume post-migration config entry state.
+			e.StartReauthIfAvailable(nil, nil)
+		}
 		return setupReason{reason: &reason}, false
 	case errors.As(err, &nr):
 		reason := errMsg(nr)
@@ -416,7 +419,10 @@ func (m *Manager) Reload(ctx context.Context, entryID string) (bool, error) {
 		return false, err
 	}
 	e.cancelRetrySetup()
-	// shortcut: no reauth flows to abort or stale reauth issues yet (4b).
+	// Abort any reauth flow in progress, but keep its issue so a reauth
+	// the setup below starts updates it instead of losing its ignore.
+	m.abortReauthFlows(e.Domain, entryID)
+	defer e.deleteStaleReauthIssue()
 	m.mu.Lock()
 	integ := m.integration(e.Domain)
 	m.mu.Unlock()

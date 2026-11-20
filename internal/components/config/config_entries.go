@@ -18,10 +18,10 @@ import (
 
 // registerConfigEntries registers the config entry commands and views of
 // components/config/config_entries.py.
-//
-// shortcut: the flow commands and views arrive with the flows (stage
-// 4b); config_entries/flow/subscribe reports no flows until then.
 func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries.Manager) error {
+	if err := registerFlows(ws, srv, ce); err != nil {
+		return err
+	}
 	typeFilter := schema.All(schema.EnsureList, schema.ListOf(schema.Str))
 	entryID := schema.F(schema.Required("entry_id"), schema.Str)
 	ws.Register(&wsapi.Command{Type: "config_entries/get", Async: true, Fields: []schema.Field{
@@ -50,12 +50,6 @@ func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries
 			events.Items = append(events.Items, pyval.DictOf("type", nil, "entry", e))
 		}
 		c.SendEvent(m.ID, events)
-		return nil
-	}})
-	ws.Register(&wsapi.Command{Type: "config_entries/flow/subscribe", Admin: true, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
-		c.Subscribe(m.ID, func() {})
-		c.SendEvent(m.ID, pyval.NewList())
-		c.SendResult(m.ID, nil)
 		return nil
 	}})
 	get := func(c *wsapi.Conn, m *wsapi.Msg) *configentries.Entry {

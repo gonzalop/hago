@@ -64,6 +64,9 @@ type Options struct {
 	YAML *pyval.Dict
 	// LoadYAML loads configuration.yaml, for reload_themes.
 	LoadYAML func() (*config.Config, error)
+	// FlowDomains are the domains with a config flow (get_translations
+	// with config_flow); nil is none.
+	FlowDomains func() []string
 }
 
 // Panel is a sidebar panel (Panel).
@@ -103,12 +106,13 @@ type Frontend struct {
 	userStores  map[string]*dataStore
 	systemStore *dataStore
 
-	fsys       fs.FS
-	dev        bool // serving Options.Dir: the index is re-read each time
-	config     *coreconfig.Config
-	onboarded  func() bool
-	index      []byte
-	indexColor string // the theme color index was rendered with
+	fsys        fs.FS
+	dev         bool // serving Options.Dir: the index is re-read each time
+	config      *coreconfig.Config
+	flowDomains func() []string
+	onboarded   func() bool
+	index       []byte
+	indexColor  string // the theme color index was rendered with
 }
 
 // New returns the frontend with an empty panel registry and the system
@@ -212,6 +216,7 @@ func (f *Frontend) Setup(o Options) error {
 		f.log = o.Log
 	}
 	f.onboarded = o.Onboarded
+	f.flowDomains = o.FlowDomains
 	f.config = o.Config
 	f.loadYAML = o.LoadYAML
 	conf := o.YAML
