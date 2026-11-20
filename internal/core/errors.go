@@ -24,6 +24,17 @@ type Translation struct {
 	Order []string
 }
 
+// TranslatedError is a HomeAssistantError with a translation key; its
+// message is the translated exception text.
+type TranslatedError struct{ Tr Translation }
+
+func (e *TranslatedError) Error() string {
+	return Translate(e.Tr.Domain, "exceptions", e.Tr.Key, e.Tr.Placeholders)
+}
+
+// Translation implements the websocket API's translated errors.
+func (e *TranslatedError) Translation() *Translation { return &e.Tr }
+
 // ConfigEntryNotReady is raised when a config entry cannot be set up yet;
 // setup is retried, after RetryAfter when set.
 type ConfigEntryNotReady struct {

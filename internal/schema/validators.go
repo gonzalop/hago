@@ -499,6 +499,17 @@ func EnsureList(v any) (any, error) {
 	return pyval.NewList(v), nil
 }
 
+// RemoveFalsy is cv.remove_falsy: the list without its falsy items.
+func RemoveFalsy(v any) (any, error) {
+	out := pyval.NewList()
+	for _, x := range v.(*pyval.List).Items {
+		if pyval.Truthy(x) {
+			out.Items = append(out.Items, x)
+		}
+	}
+	return out, nil
+}
+
 // NonEmpty requires len(v) > 0.
 func NonEmpty(v any) (any, error) {
 	n, err := pyval.Len(v)

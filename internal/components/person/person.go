@@ -97,24 +97,13 @@ var (
 		if !ok {
 			return pyval.NewList(), nil
 		}
-		out, err := schema.All(schema.EnsureList, removeFalsy, schema.ListOf(personSchema.Validate))(sec)
+		out, err := schema.All(schema.EnsureList, schema.RemoveFalsy, schema.ListOf(personSchema.Validate))(sec)
 		if err != nil {
 			return nil, schema.Prepend(err, Domain)
 		}
 		return out, nil
 	}
 )
-
-// removeFalsy is cv.remove_falsy.
-func removeFalsy(v any) (any, error) {
-	out := pyval.NewList()
-	for _, x := range v.(*pyval.List).Items {
-		if pyval.Truthy(x) {
-			out.Items = append(out.Items, x)
-		}
-	}
-	return out, nil
-}
 
 // Check is CONFIG_SCHEMA for check_config.
 func Check(cfg *config.Config) (any, error) { return configSchema(cfg.Data) }

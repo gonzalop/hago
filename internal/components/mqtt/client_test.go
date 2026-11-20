@@ -54,7 +54,7 @@ func prefix() string {
 func quiet() *slog.Logger { return slog.New(slog.DiscardHandler) }
 
 // start starts a client for conf with short cooldowns and waits for it.
-func start(t *testing.T, conf Config, o Options) *Client {
+func start(t *testing.T, conf Config, o ClientOptions) *Client {
 	t.Helper()
 	if o.Log == nil {
 		o.Log = quiet()
@@ -147,7 +147,7 @@ func TestSubscribeOverlappingFilters(t *testing.T) {
 	for _, proto := range []string{Protocol311, Protocol5} {
 		t.Run(proto, func(t *testing.T) {
 			pre := prefix()
-			c := start(t, Config{Broker: host, Port: port, Protocol: proto}, Options{})
+			c := start(t, Config{Broker: host, Port: port, Protocol: proto}, ClientOptions{})
 			exact, plus, hash := newInbox(), newInbox(), newInbox()
 			c.Subscribe(pre+"a/b", 0, exact.cb)
 			c.Subscribe(pre+"+/b", 1, plus.cb)
@@ -181,7 +181,7 @@ func TestRetainedOncePerSubscriber(t *testing.T) {
 	pre := prefix()
 	p := peer(t, host, port)
 	publish(t, p, pre+"state", "21.5", true)
-	c := start(t, Config{Broker: host, Port: port}, Options{})
+	c := start(t, Config{Broker: host, Port: port}, ClientOptions{})
 	first, second := newInbox(), newInbox()
 	c.Subscribe(pre+"state", 0, first.cb)
 	first.expect(t, "21.5", true)
@@ -200,7 +200,7 @@ func TestUnsubscribe(t *testing.T) {
 	host, port := brokerAddr(t)
 	pre := prefix()
 	p := peer(t, host, port)
-	c := start(t, Config{Broker: host, Port: port}, Options{})
+	c := start(t, Config{Broker: host, Port: port}, ClientOptions{})
 	a, b := newInbox(), newInbox()
 	ua := c.Subscribe(pre+"x", 0, a.cb)
 	ub := c.Subscribe(pre+"x", 0, b.cb)
@@ -225,7 +225,7 @@ func TestUnsubscribe(t *testing.T) {
 func TestSubscribeBatches(t *testing.T) {
 	host, port := brokerAddr(t)
 	pre := prefix()
-	c := start(t, Config{Broker: host, Port: port}, Options{})
+	c := start(t, Config{Broker: host, Port: port}, ClientOptions{})
 	var mu sync.Mutex
 	var batches [][]TopicQoS
 	c.mu.Lock()
@@ -252,7 +252,7 @@ func TestReconnectResubscribes(t *testing.T) {
 	pre := prefix()
 	p := peer(t, host, port)
 	publish(t, p, pre+"r", "kept", true)
-	c := start(t, Config{Broker: host, Port: port}, Options{})
+	c := start(t, Config{Broker: host, Port: port}, ClientOptions{})
 	states := make(chan bool, 10)
 	c.OnConnectionState(func(on bool) { states <- on })
 	in := newInbox()
@@ -305,7 +305,7 @@ func TestBirthAndWill(t *testing.T) {
 		Birth: &PublishMessage{Topic: pre + "status", Payload: []byte("online"), QoS: 1},
 		Will:  &PublishMessage{Topic: pre + "status", Payload: []byte("offline"), QoS: 1},
 	}
-	c := start(t, conf, Options{Started: started})
+	c := start(t, conf, ClientOptions{Started: started})
 	select {
 	case s := <-got:
 		t.Fatalf("birth %q before HA started", s)
@@ -317,7 +317,7 @@ func TestBirthAndWill(t *testing.T) {
 	expect("offline")
 
 	// A graceful stop sends no will.
-	c = start(t, conf, Options{})
+	c = start(t, conf, ClientOptions{})
 	expect("online")
 	c.Stop(context.Background(), true)
 	select {
@@ -328,7 +328,7 @@ func TestBirthAndWill(t *testing.T) {
 }
 
 func TestPublishErrors(t *testing.T) {
-	c := New(Config{Broker: "127.0.0.1", Port: 1}, Options{Log: quiet()})
+	c := New(Config{Broker: "127.0.0.1", Port: 1}, ClientOptions{Log: quiet()})
 	c.reconnectInterval = time.Hour
 	c.Start()
 	defer c.Stop(context.Background(), true)
@@ -407,7 +407,7 @@ func TestWebsockets(t *testing.T) {
 	c := start(t, Config{
 		Broker: wsHost, Port: n, Transport: TransportWebsockets,
 		WSPath: "/mqtt", WSHeaders: map[string]string{"X-Test": "yes"},
-	}, Options{})
+	}, ClientOptions{})
 	if h := <-headers; h != "yes" {
 		t.Errorf("header %q", h)
 	}
@@ -440,7 +440,7 @@ func TestTLS(t *testing.T) {
 	}()
 	n := ln.Addr().(*net.TCPAddr).Port
 	pre := prefix()
-	c := start(t, Config{Broker: "localhost", Port: n, TLS: &tls.Config{RootCAs: pool}}, Options{})
+	c := start(t, Config{Broker: "localhost", Port: n, TLS: &tls.Config{RootCAs: pool}}, ClientOptions{})
 	in := newInbox()
 	c.Subscribe(pre+"tls", 0, in.cb)
 	subscribed(t, c, pre+"tls", 0)

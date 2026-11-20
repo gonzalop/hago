@@ -36,6 +36,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/logger"
 	"github.com/gonzalop/hago/internal/components/lovelace"
 	"github.com/gonzalop/hago/internal/components/maptiles"
+	"github.com/gonzalop/hago/internal/components/mqtt"
 	"github.com/gonzalop/hago/internal/components/network"
 	"github.com/gonzalop/hago/internal/components/onboarding"
 	"github.com/gonzalop/hago/internal/components/persistentnotification"
@@ -119,6 +120,9 @@ type Options struct {
 	// Clock and Timers replace the real ones (tests).
 	Clock  core.Clock
 	Timers core.Timers
+	// Offline leaves out the integrations that reach the network (MQTT):
+	// the exit check runs a copy of a real house's config dir.
+	Offline bool
 }
 
 // Start loads the config dir and starts the instance. The config dir is
@@ -309,6 +313,17 @@ func Start(o Options) (*Instance, error) {
 			if err := setupTemplate(); err != nil {
 				in.Stop(context.Background())
 				return nil, err
+			}
+		}
+		if !o.Offline {
+			mq := mqtt.Register(mqtt.Options{Entities: m, Auth: am, WS: in.WS, ConfigEntries: entries, Issues: reg.Issues,
+				Config: yamlCfg, Load: loadYAML})
+			if mqtt.HasConfig(yamlCfg) || len(entries.Entries(mqtt.Domain, false, false)) > 0 {
+				if mq.Setup() {
+					extra = append(extra, mqtt.Domain)
+				} else {
+					entries.SkipDomain(mqtt.Domain)
+				}
 			}
 		}
 		// The entity domains with a section, and their platform entries

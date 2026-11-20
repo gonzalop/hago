@@ -50,3 +50,6 @@ timer
 schedule
 group
 template
+
+# Stage 4 integrations
+mqtt

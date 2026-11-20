@@ -26,6 +26,17 @@ func (m *Manager) SetupDomain(ctx context.Context, domain string) {
 	}
 }
 
+// SkipDomain records a domain whose component failed to set up: its
+// entries stay not loaded, and SetupAll leaves them.
+func (m *Manager) SkipDomain(domain string) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.setUp == nil {
+		m.setUp = map[string]bool{}
+	}
+	m.setUp[domain] = true
+}
+
 // SetupAll sets up the entries of every registered domain not set up
 // yet, in entry order; the domains hago has no integration for are
 // reported once each.

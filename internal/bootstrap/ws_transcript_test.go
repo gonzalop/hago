@@ -266,8 +266,8 @@ func wsInstance(t *testing.T, yaml string) (*wsDir, string) {
 
 // httpInstance starts hago with HTTP on a free localhost port, with the
 // pinned storage files keys and, when not empty, configuration.yaml
-// (with {port} replaced).
-func httpInstance(t *testing.T, keys []string, yaml string) (*wsDir, string) {
+// (with {port} replaced); prepare runs on the config dir before the start.
+func httpInstance(t *testing.T, keys []string, yaml string, prepare ...func(dir string)) (*wsDir, string) {
 	t.Helper()
 	dir := t.TempDir()
 	sd := filepath.Join(dir, ".storage")
@@ -303,6 +303,9 @@ func httpInstance(t *testing.T, keys []string, yaml string) (*wsDir, string) {
 		if err := os.WriteFile(filepath.Join(dir, "configuration.yaml"), []byte(yaml), 0o600); err != nil {
 			t.Fatal(err)
 		}
+	}
+	for _, p := range prepare {
+		p(dir)
 	}
 	in, err := Start(Options{ConfigDir: dir, HTTP: true, Log: slog.New(slog.DiscardHandler)})
 	if err != nil {

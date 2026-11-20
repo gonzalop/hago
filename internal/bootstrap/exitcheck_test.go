@@ -83,7 +83,7 @@ func TestExitCheck(t *testing.T) {
 	listenLocal(t, dir)
 	logs := &exitLogs{}
 	clk := core.NewManualClock(at)
-	in, err := Start(Options{ConfigDir: dir, HTTP: true, Log: slog.New(logs), Clock: clk, Timers: clk})
+	in, err := Start(Options{ConfigDir: dir, HTTP: true, Log: slog.New(logs), Clock: clk, Timers: clk, Offline: true})
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -42,6 +42,7 @@ const (
 	subscribeCooldown        = 100 * time.Millisecond
 	unsubscribeCooldown      = 100 * time.Millisecond
 	timeoutAck               = 10 * time.Second
+	mqttTimeout              = 5 * time.Second
 	reconnectInterval        = 10 * time.Second
 	defaultKeepalive         = 60 * time.Second
 	defaultPort              = 1883
@@ -120,8 +121,8 @@ type Message struct {
 	Timestamp       time.Time
 }
 
-// Options are the client's links to the rest of hago.
-type Options struct {
+// ClientOptions are the client's links to the rest of hago.
+type ClientOptions struct {
 	Log *slog.Logger
 	// Started is closed when HA has started; the birth message waits for
 	// it. Nil means started.
@@ -150,7 +151,7 @@ type filter struct {
 type Client struct {
 	conf Config
 	log  *slog.Logger
-	opts Options
+	opts ClientOptions
 
 	// Cooldowns, shortened in tests.
 	discoveryCooldown time.Duration
@@ -195,7 +196,7 @@ type TopicQoS struct {
 }
 
 // New returns a client for conf. Start connects it.
-func New(conf Config, o Options) *Client {
+func New(conf Config, o ClientOptions) *Client {
 	if o.Log == nil {
 		o.Log = slog.Default()
 	}
@@ -526,9 +527,33 @@ func isAuthError(err error) bool {
 // connect dials the broker and, on success, sets the connection up and
 // returns a channel closed when it is lost.
 func (c *Client) connect() (<-chan struct{}, error) {
-	conf := &c.conf
 	lost := make(chan struct{})
 	var lostOnce sync.Once
+	keepalive := c.conf.Keepalive
+	if keepalive == 0 {
+		keepalive = defaultKeepalive
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), keepalive)
+	defer cancel()
+	go func() {
+		select {
+		case <-c.stop:
+			cancel()
+		case <-ctx.Done():
+		}
+	}()
+	cli, conn, err := c.dialMQTT(ctx, func() { lostOnce.Do(func() { close(lost) }) })
+	if err != nil {
+		return nil, err
+	}
+	c.onConnect(cli, conn)
+	return lost, nil
+}
+
+// dialMQTT opens the transport and sends CONNECT; onLost is called when an
+// established connection drops.
+func (c *Client) dialMQTT(ctx context.Context, onLost func()) (*mq.Client, net.Conn, error) {
+	conf := &c.conf
 	var conn net.Conn
 	var connMu sync.Mutex
 	version := mq.ProtocolV311
@@ -558,7 +583,7 @@ func (c *Client) connect() (<-chan struct{}, error) {
 			connMu.Unlock()
 			return nc, err
 		})),
-		mq.WithOnConnectionLost(func(*mq.Client, error) { lostOnce.Do(func() { close(lost) }) }),
+		mq.WithOnConnectionLost(func(*mq.Client, error) { onLost() }),
 	}
 	if version == mq.ProtocolV50 {
 		opts = append(opts, mq.WithTopicAliasMaximum(topicAliasMaximum))
@@ -569,24 +594,30 @@ func (c *Client) connect() (<-chan struct{}, error) {
 	if w := conf.Will; w != nil {
 		opts = append(opts, mq.WithWill(w.Topic, w.Payload, w.QoS, w.Retain))
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), keepalive)
-	defer cancel()
-	go func() {
-		select {
-		case <-c.stop:
-			cancel()
-		case <-ctx.Done():
-		}
-	}()
 	cli, err := mq.DialContext(ctx, "tcp://"+conf.addr(), opts...)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	connMu.Lock()
-	nc := conn
-	connMu.Unlock()
-	c.onConnect(cli, nc)
-	return lost, nil
+	defer connMu.Unlock()
+	return cli, conn, nil
+}
+
+// TryConnection reports whether conf connects within 5 seconds, HA's
+// try_connection (the config flow's and the protocol migration's check).
+func TryConnection(conf Config, log *slog.Logger) bool {
+	if log == nil {
+		log = slog.New(slog.DiscardHandler)
+	}
+	c := New(conf, ClientOptions{Log: log})
+	ctx, cancel := context.WithTimeout(context.Background(), mqttTimeout)
+	defer cancel()
+	cli, _, err := c.dialMQTT(ctx, func() {})
+	if err != nil {
+		return false
+	}
+	_ = cli.Disconnect(ctx)
+	return true
 }
 
 // dial opens the transport: TCP or websockets, with TLS when configured.
