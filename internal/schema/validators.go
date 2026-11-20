@@ -348,6 +348,26 @@ func Clamp(lo, hi any) Validator {
 	}
 }
 
+// Length bounds len(v) (probatio.Length); a negative bound is unset.
+func Length(lo, hi int) Validator {
+	return func(v any) (any, error) {
+		if lo < 0 && hi < 0 {
+			return v, nil
+		}
+		n, err := pyval.Len(v)
+		if err != nil {
+			return nil, Errorf("value has no length")
+		}
+		if lo >= 0 && n < lo {
+			return nil, Errorf("length of value must be at least " + pyval.Str(int64(lo)))
+		}
+		if hi >= 0 && n > hi {
+			return nil, Errorf("length of value must be at most " + pyval.Str(int64(hi)))
+		}
+		return v, nil
+	}
+}
+
 // Percentage requires a number (or "NN%") in 0..100, returning the value.
 func Percentage(v any) (any, error) {
 	bad := Errorf("expected a percentage between 0 and 100")
@@ -368,19 +388,8 @@ func Percentage(v any) (any, error) {
 // In requires membership (probatio.In); the message lists the members
 // sorted and suggests close string members.
 func In(members ...any) Validator {
-	sorted := append([]any{}, members...)
-	sortable := true
-	for i := 1; i < len(sorted) && sortable; i++ {
-		if _, err := pyval.Less(sorted[i-1], sorted[i]); err != nil {
-			sortable = false
-		}
-	}
-	if sortable {
-		insertionSort(sorted)
-	} else {
-		sorted = append([]any{}, members...)
-	}
-	msg := "value must be one of " + pyval.Repr(pyval.NewList(sorted...))
+	sorted := sortedForMessage(members)
+	msg := "value must be one of " + listed(sorted)
 	var pool []string
 	for _, m := range members {
 		if s, ok := m.(string); ok {
@@ -397,6 +406,35 @@ func In(members ...any) Validator {
 	}
 }
 
+// NotIn requires absence (probatio.NotIn).
+func NotIn(members ...any) Validator {
+	msg := "value must not be one of " + listed(sortedForMessage(members))
+	return func(v any) (any, error) {
+		for _, m := range members {
+			if pyval.Equal(v, m) {
+				return nil, Errorf(msg)
+			}
+		}
+		return v, nil
+	}
+}
+
+// maxListed is probatio's _MAX_LISTED_VALUES: longer lists are cut in
+// messages.
+const maxListed = 40
+
+// listed renders a message's list placeholder (probatio's _display).
+func listed(xs []any) string {
+	if len(xs) <= maxListed {
+		return pyval.Repr(pyval.NewList(xs...))
+	}
+	parts := make([]string, maxListed)
+	for i, x := range xs[:maxListed] {
+		parts[i] = pyval.Repr(x)
+	}
+	return "[" + strings.Join(parts, ", ") + ", ...] (" + pyval.Str(int64(len(xs)-maxListed)) + " more not shown)"
+}
+
 // InStr is In over strings.
 func InStr(members ...string) Validator {
 	ms := make([]any, len(members))
@@ -404,6 +442,19 @@ func InStr(members ...string) Validator {
 		ms[i] = s
 	}
 	return In(ms...)
+}
+
+// sortedForMessage is probatio's _sorted_for_message: the members sorted,
+// or as given when they do not compare.
+func sortedForMessage(members []any) []any {
+	sorted := append([]any{}, members...)
+	for i := 1; i < len(sorted); i++ {
+		if _, err := pyval.Less(sorted[i-1], sorted[i]); err != nil {
+			return append([]any{}, members...)
+		}
+	}
+	insertionSort(sorted)
+	return sorted
 }
 
 func insertionSort(xs []any) {

@@ -1,0 +1,6316 @@
+[
+ {
+  "test": "test_action_selector_schema",
+  "type": "action",
+  "config": {},
+  "serialized": {
+   "selector": {
+    "action": {}
+   }
+  },
+  "normalized": {
+   "action": {}
+  },
+  "valid": [
+   {
+    "value": "abc123",
+    "ok": "abc123"
+   }
+  ],
+  "invalid": []
+ },
+ {
+  "test": "test_boolean_selector_schema",
+  "type": "boolean",
+  "config": {},
+  "serialized": {
+   "selector": {
+    "boolean": {}
+   }
+  },
+  "normalized": {
+   "boolean": {}
+  },
+  "valid": [
+   {
+    "value": 1,
+    "ok": true
+   },
+   {
+    "value": "one",
+    "ok": true
+   },
+   {
+    "value": null,
+    "ok": false
+   }
+  ],
+  "invalid": []
+ },
+ {
+  "test": "test_constant_selector_schema",
+  "type": "constant",
+  "config": {
+   "value": true,
+   "label": "Blah"
+  },
+  "serialized": {
+   "selector": {
+    "constant": {
+     "value": true,
+     "label": "Blah"
+    }
+   }
+  },
+  "normalized": {
+   "constant": {
+    "value": true,
+    "label": "Blah"
+   }
+  },
+  "valid": [
+   {
+    "value": true,
+    "ok": true
+   },
+   {
+    "value": 1,
+    "ok": true
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": false,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": 0,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": "abc",
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": "def",
+    "error": "not a valid value at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_constant_selector_schema",
+  "type": "constant",
+  "config": {
+   "value": false
+  },
+  "serialized": {
+   "selector": {
+    "constant": {
+     "value": false
+    }
+   }
+  },
+  "normalized": {
+   "constant": {
+    "value": false
+   }
+  },
+  "valid": [
+   {
+    "value": false,
+    "ok": false
+   },
+   {
+    "value": 0,
+    "ok": false
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": true,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": 1,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": "abc",
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": "def",
+    "error": "not a valid value at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_constant_selector_schema",
+  "type": "constant",
+  "config": {
+   "value": 0
+  },
+  "serialized": {
+   "selector": {
+    "constant": {
+     "value": 0
+    }
+   }
+  },
+  "normalized": {
+   "constant": {
+    "value": 0
+   }
+  },
+  "valid": [
+   {
+    "value": 0,
+    "ok": 0
+   },
+   {
+    "value": false,
+    "ok": 0
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": true,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": 1,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": "abc",
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": "def",
+    "error": "not a valid value at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_constant_selector_schema",
+  "type": "constant",
+  "config": {
+   "value": 1
+  },
+  "serialized": {
+   "selector": {
+    "constant": {
+     "value": 1
+    }
+   }
+  },
+  "normalized": {
+   "constant": {
+    "value": 1
+   }
+  },
+  "valid": [
+   {
+    "value": 1,
+    "ok": 1
+   },
+   {
+    "value": true,
+    "ok": 1
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": false,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": 0,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": "abc",
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": "def",
+    "error": "not a valid value at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_constant_selector_schema",
+  "type": "constant",
+  "config": {
+   "value": 4
+  },
+  "serialized": {
+   "selector": {
+    "constant": {
+     "value": 4
+    }
+   }
+  },
+  "normalized": {
+   "constant": {
+    "value": 4
+   }
+  },
+  "valid": [
+   {
+    "value": 4,
+    "ok": 4
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": false,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": true,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": 0,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": 1,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": "abc",
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": "def",
+    "error": "not a valid value at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_constant_selector_schema",
+  "type": "constant",
+  "config": {
+   "value": "dog"
+  },
+  "serialized": {
+   "selector": {
+    "constant": {
+     "value": "dog"
+    }
+   }
+  },
+  "normalized": {
+   "constant": {
+    "value": "dog"
+   }
+  },
+  "valid": [
+   {
+    "value": "dog",
+    "ok": "dog"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": false,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": true,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": 0,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": 1,
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": "abc",
+    "error": "not a valid value at 'selection'"
+   },
+   {
+    "value": "def",
+    "error": "not a valid value at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_constant_selector_schema_error",
+  "type": "constant",
+  "config": null,
+  "config_error": "required key not provided at 'value'"
+ },
+ {
+  "test": "test_constant_selector_schema_error",
+  "type": "constant",
+  "config": {},
+  "config_error": "required key not provided at 'value'"
+ },
+ {
+  "test": "test_constant_selector_schema_error",
+  "type": "constant",
+  "config": {
+   "value": []
+  },
+  "config_error": "expected str or int or bool at 'value'"
+ },
+ {
+  "test": "test_constant_selector_schema_error",
+  "type": "constant",
+  "config": {
+   "value": 123,
+   "label": 123
+  },
+  "config_error": "expected str at 'label'"
+ },
+ {
+  "test": "test_device_selector_schema",
+  "type": "device",
+  "config": null,
+  "serialized": {
+   "selector": {
+    "device": {
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "device": {
+    "multiple": false
+   }
+  },
+  "valid": [
+   {
+    "value": "abc123",
+    "ok": "abc123"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_device_selector_schema",
+  "type": "device",
+  "config": {},
+  "serialized": {
+   "selector": {
+    "device": {
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "device": {
+    "multiple": false
+   }
+  },
+  "valid": [
+   {
+    "value": "abc123",
+    "ok": "abc123"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_device_selector_schema",
+  "type": "device",
+  "config": {
+   "integration": "zha"
+  },
+  "serialized": {
+   "selector": {
+    "device": {
+     "integration": "zha",
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "device": {
+    "integration": "zha",
+    "multiple": false
+   }
+  },
+  "valid": [
+   {
+    "value": "abc123",
+    "ok": "abc123"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_device_selector_schema",
+  "type": "device",
+  "config": {
+   "manufacturer": "mock-manuf"
+  },
+  "serialized": {
+   "selector": {
+    "device": {
+     "manufacturer": "mock-manuf",
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "device": {
+    "manufacturer": "mock-manuf",
+    "multiple": false
+   }
+  },
+  "valid": [
+   {
+    "value": "abc123",
+    "ok": "abc123"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_device_selector_schema",
+  "type": "device",
+  "config": {
+   "model": "mock-model"
+  },
+  "serialized": {
+   "selector": {
+    "device": {
+     "model": "mock-model",
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "device": {
+    "model": "mock-model",
+    "multiple": false
+   }
+  },
+  "valid": [
+   {
+    "value": "abc123",
+    "ok": "abc123"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_device_selector_schema",
+  "type": "device",
+  "config": {
+   "manufacturer": "mock-manuf",
+   "model": "mock-model"
+  },
+  "serialized": {
+   "selector": {
+    "device": {
+     "manufacturer": "mock-manuf",
+     "model": "mock-model",
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "device": {
+    "manufacturer": "mock-manuf",
+    "model": "mock-model",
+    "multiple": false
+   }
+  },
+  "valid": [
+   {
+    "value": "abc123",
+    "ok": "abc123"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_device_selector_schema",
+  "type": "device",
+  "config": {
+   "integration": "zha",
+   "manufacturer": "mock-manuf",
+   "model": "mock-model"
+  },
+  "serialized": {
+   "selector": {
+    "device": {
+     "integration": "zha",
+     "manufacturer": "mock-manuf",
+     "model": "mock-model",
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "device": {
+    "integration": "zha",
+    "manufacturer": "mock-manuf",
+    "model": "mock-model",
+    "multiple": false
+   }
+  },
+  "valid": [
+   {
+    "value": "abc123",
+    "ok": "abc123"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_device_selector_schema",
+  "type": "device",
+  "config": {
+   "entity": {
+    "device_class": "motion"
+   }
+  },
+  "serialized": {
+   "selector": {
+    "device": {
+     "entity": [
+      {
+       "device_class": [
+        "motion"
+       ]
+      }
+     ],
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "device": {
+    "entity": [
+     {
+      "device_class": [
+       "motion"
+      ]
+     }
+    ],
+    "multiple": false
+   }
+  },
+  "valid": [
+   {
+    "value": "abc123",
+    "ok": "abc123"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_device_selector_schema",
+  "type": "device",
+  "config": {
+   "entity": {
+    "device_class": [
+     "motion",
+     "temperature"
+    ]
+   }
+  },
+  "serialized": {
+   "selector": {
+    "device": {
+     "entity": [
+      {
+       "device_class": [
+        "motion",
+        "temperature"
+       ]
+      }
+     ],
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "device": {
+    "entity": [
+     {
+      "device_class": [
+       "motion",
+       "temperature"
+      ]
+     }
+    ],
+    "multiple": false
+   }
+  },
+  "valid": [
+   {
+    "value": "abc123",
+    "ok": "abc123"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_device_selector_schema",
+  "type": "device",
+  "config": {
+   "entity": [
+    {
+     "domain": "light"
+    },
+    {
+     "domain": "binary_sensor",
+     "device_class": "motion"
+    }
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "device": {
+     "entity": [
+      {
+       "domain": [
+        "light"
+       ]
+      },
+      {
+       "domain": [
+        "binary_sensor"
+       ],
+       "device_class": [
+        "motion"
+       ]
+      }
+     ],
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "device": {
+    "entity": [
+     {
+      "domain": [
+       "light"
+      ]
+     },
+     {
+      "domain": [
+       "binary_sensor"
+      ],
+      "device_class": [
+       "motion"
+      ]
+     }
+    ],
+    "multiple": false
+   }
+  },
+  "valid": [
+   {
+    "value": "abc123",
+    "ok": "abc123"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_device_selector_schema",
+  "type": "device",
+  "config": {
+   "integration": "zha",
+   "manufacturer": "mock-manuf",
+   "model": "mock-model",
+   "entity": {
+    "domain": "binary_sensor",
+    "device_class": "motion"
+   }
+  },
+  "serialized": {
+   "selector": {
+    "device": {
+     "integration": "zha",
+     "manufacturer": "mock-manuf",
+     "model": "mock-model",
+     "entity": [
+      {
+       "domain": [
+        "binary_sensor"
+       ],
+       "device_class": [
+        "motion"
+       ]
+      }
+     ],
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "device": {
+    "integration": "zha",
+    "manufacturer": "mock-manuf",
+    "model": "mock-model",
+    "entity": [
+     {
+      "domain": [
+       "binary_sensor"
+      ],
+      "device_class": [
+       "motion"
+      ]
+     }
+    ],
+    "multiple": false
+   }
+  },
+  "valid": [
+   {
+    "value": "abc123",
+    "ok": "abc123"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_device_selector_schema",
+  "type": "device",
+  "config": {
+   "multiple": true
+  },
+  "serialized": {
+   "selector": {
+    "device": {
+     "multiple": true
+    }
+   }
+  },
+  "normalized": {
+   "device": {
+    "multiple": true
+   }
+  },
+  "valid": [
+   {
+    "value": [
+     "abc123",
+     "def456"
+    ],
+    "ok": [
+     "abc123",
+     "def456"
+    ]
+   }
+  ],
+  "invalid": [
+   {
+    "value": "abc123",
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": [
+     "abc123",
+     null
+    ],
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_device_selector_schema",
+  "type": "device",
+  "config": {
+   "filter": {
+    "integration": "zha",
+    "manufacturer": "mock-manuf",
+    "model": "mock-model",
+    "model_id": "mock-model_id"
+   }
+  },
+  "serialized": {
+   "selector": {
+    "device": {
+     "filter": [
+      {
+       "integration": "zha",
+       "manufacturer": "mock-manuf",
+       "model": "mock-model",
+       "model_id": "mock-model_id"
+      }
+     ],
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "device": {
+    "filter": [
+     {
+      "integration": "zha",
+      "manufacturer": "mock-manuf",
+      "model": "mock-model",
+      "model_id": "mock-model_id"
+     }
+    ],
+    "multiple": false
+   }
+  },
+  "valid": [
+   {
+    "value": "abc123",
+    "ok": "abc123"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_device_selector_schema",
+  "type": "device",
+  "config": {
+   "filter": [
+    {
+     "integration": "zha",
+     "manufacturer": "mock-manuf",
+     "model": "mock-model",
+     "model_id": "mock-model_id"
+    },
+    {
+     "integration": "matter",
+     "manufacturer": "other-mock-manuf",
+     "model": "other-mock-model",
+     "model_id": "other-mock-model_id"
+    }
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "device": {
+     "filter": [
+      {
+       "integration": "zha",
+       "manufacturer": "mock-manuf",
+       "model": "mock-model",
+       "model_id": "mock-model_id"
+      },
+      {
+       "integration": "matter",
+       "manufacturer": "other-mock-manuf",
+       "model": "other-mock-model",
+       "model_id": "other-mock-model_id"
+      }
+     ],
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "device": {
+    "filter": [
+     {
+      "integration": "zha",
+      "manufacturer": "mock-manuf",
+      "model": "mock-model",
+      "model_id": "mock-model_id"
+     },
+     {
+      "integration": "matter",
+      "manufacturer": "other-mock-manuf",
+      "model": "other-mock-model",
+      "model_id": "other-mock-model_id"
+     }
+    ],
+    "multiple": false
+   }
+  },
+  "valid": [
+   {
+    "value": "abc123",
+    "ok": "abc123"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_device_selector_schema_error",
+  "type": "device",
+  "config": {
+   "model_id": "mock-model_id"
+  },
+  "config_error": "not a valid option, did you mean 'model'? at 'model_id'"
+ },
+ {
+  "test": "test_device_class_selector_schema",
+  "type": "device_class",
+  "config": {
+   "domain": "sensor"
+  },
+  "serialized": {
+   "selector": {
+    "device_class": {
+     "domain": "sensor",
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "device_class": {
+    "domain": "sensor",
+    "multiple": false
+   }
+  },
+  "valid": [
+   {
+    "value": "battery",
+    "ok": "battery"
+   },
+   {
+    "value": "humidity",
+    "ok": "humidity"
+   },
+   {
+    "value": "temperature",
+    "ok": "temperature"
+   }
+  ],
+  "invalid": [
+   {
+    "value": "cat",
+    "error": "value must be one of ['absolute_humidity', 'apparent_power', 'aqi', 'area', 'atmospheric_pressure', 'battery', 'blood_glucose_concentration', 'carbon_dioxide', 'carbon_monoxide', 'conductivity', 'current', 'data_rate', 'data_size', 'date', 'distance', 'duration', 'energy', 'energy_distance', 'energy_storage', 'enum', 'frequency', 'gas', 'humidity', 'illuminance', 'irradiance', 'moisture', 'monetary', 'nitrogen_dioxide', 'nitrogen_monoxide', 'nitrous_oxide', 'ozone', 'ph', 'pm1', 'pm10', 'pm25', 'pm4', 'power', 'power_factor', 'precipitation', 'precipitation_intensity', ...] (22 more not shown) at 'selection'"
+   },
+   {
+    "value": 0,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": [
+     "temperature"
+    ],
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_device_class_selector_schema",
+  "type": "device_class",
+  "config": {
+   "domain": "binary_sensor"
+  },
+  "serialized": {
+   "selector": {
+    "device_class": {
+     "domain": "binary_sensor",
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "device_class": {
+    "domain": "binary_sensor",
+    "multiple": false
+   }
+  },
+  "valid": [
+   {
+    "value": "door",
+    "ok": "door"
+   },
+   {
+    "value": "smoke",
+    "ok": "smoke"
+   },
+   {
+    "value": "gas",
+    "ok": "gas"
+   }
+  ],
+  "invalid": [
+   {
+    "value": "cat",
+    "error": "value must be one of ['battery', 'battery_charging', 'carbon_monoxide', 'cold', 'connectivity', 'door', 'garage_door', 'gas', 'glass_break', 'heat', 'light', 'lock', 'moisture', 'motion', 'moving', 'occupancy', 'opening', 'plug', 'power', 'presence', 'problem', 'running', 'safety', 'smoke', 'sound', 'tamper', 'update', 'vibration', 'window'] at 'selection'"
+   },
+   {
+    "value": 0,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": [
+     "gas"
+    ],
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_device_class_selector_schema",
+  "type": "device_class",
+  "config": {
+   "domain": "switch"
+  },
+  "serialized": {
+   "selector": {
+    "device_class": {
+     "domain": "switch",
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "device_class": {
+    "domain": "switch",
+    "multiple": false
+   }
+  },
+  "valid": [
+   {
+    "value": "outlet",
+    "ok": "outlet"
+   },
+   {
+    "value": "switch",
+    "ok": "switch"
+   }
+  ],
+  "invalid": [
+   {
+    "value": "cat",
+    "error": "value must be one of ['outlet', 'switch'] at 'selection'"
+   },
+   {
+    "value": 0,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": [
+     "outlet"
+    ],
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_device_class_selector_schema",
+  "type": "device_class",
+  "config": {
+   "domain": "sensor",
+   "multiple": true
+  },
+  "serialized": {
+   "selector": {
+    "device_class": {
+     "domain": "sensor",
+     "multiple": true
+    }
+   }
+  },
+  "normalized": {
+   "device_class": {
+    "domain": "sensor",
+    "multiple": true
+   }
+  },
+  "valid": [
+   {
+    "value": [
+     "temperature"
+    ],
+    "ok": [
+     "temperature"
+    ]
+   },
+   {
+    "value": [
+     "temperature",
+     "humidity"
+    ],
+    "ok": [
+     "temperature",
+     "humidity"
+    ]
+   },
+   {
+    "value": [],
+    "ok": []
+   }
+  ],
+  "invalid": [
+   {
+    "value": "battery",
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": "beer",
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": 0,
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": "temperature",
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": [
+     "dog"
+    ],
+    "error": "value must be one of ['absolute_humidity', 'apparent_power', 'aqi', 'area', 'atmospheric_pressure', 'battery', 'blood_glucose_concentration', 'carbon_dioxide', 'carbon_monoxide', 'conductivity', 'current', 'data_rate', 'data_size', 'date', 'distance', 'duration', 'energy', 'energy_distance', 'energy_storage', 'enum', 'frequency', 'gas', 'humidity', 'illuminance', 'irradiance', 'moisture', 'monetary', 'nitrogen_dioxide', 'nitrogen_monoxide', 'nitrous_oxide', 'ozone', 'ph', 'pm1', 'pm10', 'pm25', 'pm4', 'power', 'power_factor', 'precipitation', 'precipitation_intensity', ...] (22 more not shown) at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_duration_selector_schema",
+  "type": "duration",
+  "config": {},
+  "serialized": {
+   "selector": {
+    "duration": {
+     "enable_second": true
+    }
+   }
+  },
+  "normalized": {
+   "duration": {
+    "enable_second": true
+   }
+  },
+  "valid": [
+   {
+    "value": {
+     "seconds": 10
+    },
+    "ok": {
+     "seconds": 10
+    }
+   },
+   {
+    "value": {
+     "days": 10
+    },
+    "ok": {
+     "days": 10
+    }
+   },
+   {
+    "value": {
+     "milliseconds": 500
+    },
+    "ok": {
+     "milliseconds": 500
+    }
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "expected dict at 'selection'"
+   },
+   {
+    "value": {},
+    "error": "at least one of ['days', 'hours', 'minutes', 'seconds', 'milliseconds'] is required at 'selection'"
+   },
+   {
+    "value": {
+     "seconds": -1
+    },
+    "error": "Time period should be positive at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_duration_selector_schema",
+  "type": "duration",
+  "config": {
+   "enable_day": true,
+   "enable_millisecond": true,
+   "enable_second": true
+  },
+  "serialized": {
+   "selector": {
+    "duration": {
+     "enable_day": true,
+     "enable_millisecond": true,
+     "enable_second": true
+    }
+   }
+  },
+  "normalized": {
+   "duration": {
+    "enable_day": true,
+    "enable_millisecond": true,
+    "enable_second": true
+   }
+  },
+  "valid": [
+   {
+    "value": {
+     "seconds": 10
+    },
+    "ok": {
+     "seconds": 10
+    }
+   },
+   {
+    "value": {
+     "days": 10
+    },
+    "ok": {
+     "days": 10
+    }
+   },
+   {
+    "value": {
+     "milliseconds": 500
+    },
+    "ok": {
+     "milliseconds": 500
+    }
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "expected dict at 'selection'"
+   },
+   {
+    "value": {},
+    "error": "at least one of ['days', 'hours', 'minutes', 'seconds', 'milliseconds'] is required at 'selection'"
+   },
+   {
+    "value": {
+     "seconds": -1
+    },
+    "error": "Time period should be positive at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_duration_selector_schema",
+  "type": "duration",
+  "config": {
+   "mode": "positive"
+  },
+  "serialized": {
+   "selector": {
+    "duration": {
+     "mode": "positive",
+     "enable_second": true
+    }
+   }
+  },
+  "normalized": {
+   "duration": {
+    "mode": "positive",
+    "enable_second": true
+   }
+  },
+  "valid": [
+   {
+    "value": {
+     "seconds": 10
+    },
+    "ok": {
+     "seconds": 10
+    }
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "expected dict at 'selection'"
+   },
+   {
+    "value": {},
+    "error": "at least one of ['days', 'hours', 'minutes', 'seconds', 'milliseconds'] is required at 'selection'"
+   },
+   {
+    "value": {
+     "seconds": -1
+    },
+    "error": "Time period should be positive at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_duration_selector_schema",
+  "type": "duration",
+  "config": {
+   "allow_negative": true
+  },
+  "serialized": {
+   "selector": {
+    "duration": {
+     "allow_negative": true,
+     "enable_second": true
+    }
+   }
+  },
+  "normalized": {
+   "duration": {
+    "allow_negative": true,
+    "enable_second": true
+   }
+  },
+  "valid": [
+   {
+    "value": {
+     "seconds": 10
+    },
+    "ok": {
+     "seconds": 10
+    }
+   },
+   {
+    "value": {
+     "seconds": -1
+    },
+    "ok": {
+     "seconds": -1
+    }
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "expected dict at 'selection'"
+   },
+   {
+    "value": {},
+    "error": "at least one of ['days', 'hours', 'minutes', 'seconds', 'milliseconds'] is required at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_duration_selector_schema",
+  "type": "duration",
+  "config": {
+   "mode": "signed"
+  },
+  "serialized": {
+   "selector": {
+    "duration": {
+     "mode": "signed",
+     "enable_second": true
+    }
+   }
+  },
+  "normalized": {
+   "duration": {
+    "mode": "signed",
+    "enable_second": true
+   }
+  },
+  "valid": [
+   {
+    "value": {
+     "seconds": 10
+    },
+    "ok": {
+     "seconds": 10
+    }
+   },
+   {
+    "value": {
+     "seconds": -1
+    },
+    "ok": {
+     "seconds": -1
+    }
+   },
+   {
+    "value": {
+     "hours": -1,
+     "minutes": -30
+    },
+    "ok": {
+     "hours": -1,
+     "minutes": -30
+    }
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "expected dict at 'selection'"
+   },
+   {
+    "value": {},
+    "error": "at least one of ['days', 'hours', 'minutes', 'seconds', 'milliseconds'] is required at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_duration_selector_schema",
+  "type": "duration",
+  "config": {
+   "mode": "offset",
+   "enable_day": true
+  },
+  "serialized": {
+   "selector": {
+    "duration": {
+     "mode": "offset",
+     "enable_day": true,
+     "enable_second": true
+    }
+   }
+  },
+  "normalized": {
+   "duration": {
+    "mode": "offset",
+    "enable_day": true,
+    "enable_second": true
+   }
+  },
+  "valid": [
+   {
+    "value": {
+     "seconds": 10
+    },
+    "ok": {
+     "seconds": 10
+    }
+   },
+   {
+    "value": {
+     "hours": -1,
+     "minutes": -30
+    },
+    "ok": {
+     "hours": -1,
+     "minutes": -30
+    }
+   },
+   {
+    "value": {
+     "days": 0,
+     "hours": 0,
+     "minutes": 0,
+     "seconds": 0
+    },
+    "ok": {
+     "days": 0,
+     "hours": 0,
+     "minutes": 0,
+     "seconds": 0
+    }
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "expected dict at 'selection'"
+   },
+   {
+    "value": {},
+    "error": "at least one of ['days', 'hours', 'minutes', 'seconds', 'milliseconds'] is required at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_duration_selector_invalid_config",
+  "type": "duration",
+  "config": {
+   "mode": "sideways"
+  },
+  "config_error": "expected DurationSelectorMode or one of 'positive', 'signed', 'offset' at 'mode'"
+ },
+ {
+  "test": "test_duration_selector_invalid_config",
+  "type": "duration",
+  "config": {
+   "mode": "positive",
+   "allow_negative": true
+  },
+  "config_error": "allow_negative conflicts with mode positive"
+ },
+ {
+  "test": "test_duration_selector_invalid_config",
+  "type": "duration",
+  "config": {
+   "mode": "signed",
+   "allow_negative": false
+  },
+  "config_error": "allow_negative conflicts with mode signed"
+ },
+ {
+  "test": "test_duration_selector_invalid_config",
+  "type": "duration",
+  "config": {
+   "mode": "offset",
+   "allow_negative": false
+  },
+  "config_error": "allow_negative conflicts with mode offset"
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {},
+  "serialized": {
+   "selector": {
+    "entity": {
+     "multiple": false,
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "multiple": false,
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": "sensor.abc123",
+    "ok": "sensor.abc123"
+   },
+   {
+    "value": "a266a680b608c32770e6c45bfe6b8411",
+    "ok": "a266a680b608c32770e6c45bfe6b8411"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "Entity None is neither a valid entity ID nor a valid UUID at 'selection'"
+   },
+   {
+    "value": "abc123",
+    "error": "Entity abc123 is neither a valid entity ID nor a valid UUID at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "integration": "zha"
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "integration": "zha",
+     "multiple": false,
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "integration": "zha",
+    "multiple": false,
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": "sensor.abc123",
+    "ok": "sensor.abc123"
+   },
+   {
+    "value": "a266a680b608c32770e6c45bfe6b8411",
+    "ok": "a266a680b608c32770e6c45bfe6b8411"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "Entity None is neither a valid entity ID nor a valid UUID at 'selection'"
+   },
+   {
+    "value": "abc123",
+    "error": "Entity abc123 is neither a valid entity ID nor a valid UUID at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "domain": "light"
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "domain": [
+      "light"
+     ],
+     "multiple": false,
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "domain": [
+     "light"
+    ],
+    "multiple": false,
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": "light.abc123",
+    "ok": "light.abc123"
+   },
+   {
+    "value": "a266a680b608c32770e6c45bfe6b8411",
+    "ok": "a266a680b608c32770e6c45bfe6b8411"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "Entity None is neither a valid entity ID nor a valid UUID at 'selection'"
+   },
+   {
+    "value": "sensor.abc123",
+    "error": "Entity sensor.abc123 belongs to domain sensor, expected ['light'] at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "domain": [
+    "light",
+    "sensor"
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "domain": [
+      "light",
+      "sensor"
+     ],
+     "multiple": false,
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "domain": [
+     "light",
+     "sensor"
+    ],
+    "multiple": false,
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": "light.abc123",
+    "ok": "light.abc123"
+   },
+   {
+    "value": "sensor.abc123",
+    "ok": "sensor.abc123"
+   },
+   {
+    "value": "a266a680b608c32770e6c45bfe6b8411",
+    "ok": "a266a680b608c32770e6c45bfe6b8411"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "Entity None is neither a valid entity ID nor a valid UUID at 'selection'"
+   },
+   {
+    "value": "dog.abc123",
+    "error": "Entity dog.abc123 belongs to domain dog, expected ['light', 'sensor'] at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "device_class": "motion"
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "device_class": [
+      "motion"
+     ],
+     "multiple": false,
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "device_class": [
+     "motion"
+    ],
+    "multiple": false,
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": "sensor.abc123",
+    "ok": "sensor.abc123"
+   },
+   {
+    "value": "a266a680b608c32770e6c45bfe6b8411",
+    "ok": "a266a680b608c32770e6c45bfe6b8411"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "Entity None is neither a valid entity ID nor a valid UUID at 'selection'"
+   },
+   {
+    "value": "abc123",
+    "error": "Entity abc123 is neither a valid entity ID nor a valid UUID at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "device_class": [
+    "motion",
+    "temperature"
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "device_class": [
+      "motion",
+      "temperature"
+     ],
+     "multiple": false,
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "device_class": [
+     "motion",
+     "temperature"
+    ],
+    "multiple": false,
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": "sensor.abc123",
+    "ok": "sensor.abc123"
+   },
+   {
+    "value": "a266a680b608c32770e6c45bfe6b8411",
+    "ok": "a266a680b608c32770e6c45bfe6b8411"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "Entity None is neither a valid entity ID nor a valid UUID at 'selection'"
+   },
+   {
+    "value": "abc123",
+    "error": "Entity abc123 is neither a valid entity ID nor a valid UUID at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "integration": "zha",
+   "domain": "light"
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "integration": "zha",
+     "domain": [
+      "light"
+     ],
+     "multiple": false,
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "integration": "zha",
+    "domain": [
+     "light"
+    ],
+    "multiple": false,
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": "light.abc123",
+    "ok": "light.abc123"
+   },
+   {
+    "value": "a266a680b608c32770e6c45bfe6b8411",
+    "ok": "a266a680b608c32770e6c45bfe6b8411"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "Entity None is neither a valid entity ID nor a valid UUID at 'selection'"
+   },
+   {
+    "value": "sensor.abc123",
+    "error": "Entity sensor.abc123 belongs to domain sensor, expected ['light'] at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "integration": "zha",
+   "domain": "binary_sensor",
+   "device_class": "motion"
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "integration": "zha",
+     "domain": [
+      "binary_sensor"
+     ],
+     "device_class": [
+      "motion"
+     ],
+     "multiple": false,
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "integration": "zha",
+    "domain": [
+     "binary_sensor"
+    ],
+    "device_class": [
+     "motion"
+    ],
+    "multiple": false,
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": "binary_sensor.abc123",
+    "ok": "binary_sensor.abc123"
+   },
+   {
+    "value": "a266a680b608c32770e6c45bfe6b8411",
+    "ok": "a266a680b608c32770e6c45bfe6b8411"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "Entity None is neither a valid entity ID nor a valid UUID at 'selection'"
+   },
+   {
+    "value": "sensor.abc123",
+    "error": "Entity sensor.abc123 belongs to domain sensor, expected ['binary_sensor'] at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "multiple": true,
+   "domain": "sensor"
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "multiple": true,
+     "domain": [
+      "sensor"
+     ],
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "multiple": true,
+    "domain": [
+     "sensor"
+    ],
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": [
+     "sensor.abc123",
+     "sensor.def456"
+    ],
+    "ok": [
+     "sensor.abc123",
+     "sensor.def456"
+    ]
+   },
+   {
+    "value": [
+     "sensor.abc123",
+     "a266a680b608c32770e6c45bfe6b8411"
+    ],
+    "ok": [
+     "sensor.abc123",
+     "a266a680b608c32770e6c45bfe6b8411"
+    ]
+   }
+  ],
+  "invalid": [
+   {
+    "value": "sensor.abc123",
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": "a266a680b608c32770e6c45bfe6b8411",
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": "abc123",
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": [
+     "sensor.abc123",
+     "light.def456"
+    ],
+    "error": "Entity light.def456 belongs to domain light, expected ['sensor'] at 'selection[1]'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "include_entities": [
+    "sensor.abc123",
+    "sensor.def456",
+    "sensor.ghi789"
+   ],
+   "exclude_entities": [
+    "sensor.ghi789",
+    "sensor.jkl123"
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "include_entities": [
+      "sensor.abc123",
+      "sensor.def456",
+      "sensor.ghi789"
+     ],
+     "exclude_entities": [
+      "sensor.ghi789",
+      "sensor.jkl123"
+     ],
+     "multiple": false,
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "include_entities": [
+     "sensor.abc123",
+     "sensor.def456",
+     "sensor.ghi789"
+    ],
+    "exclude_entities": [
+     "sensor.ghi789",
+     "sensor.jkl123"
+    ],
+    "multiple": false,
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": "sensor.abc123",
+    "ok": "sensor.abc123"
+   },
+   {
+    "value": "a266a680b608c32770e6c45bfe6b8411",
+    "ok": "a266a680b608c32770e6c45bfe6b8411"
+   }
+  ],
+  "invalid": [
+   {
+    "value": "sensor.ghi789",
+    "error": "value must not be one of ['sensor.ghi789', 'sensor.jkl123'] at 'selection'"
+   },
+   {
+    "value": "sensor.jkl123",
+    "error": "value must be one of ['sensor.abc123', 'sensor.def456', 'sensor.ghi789'], did you mean 'sensor.abc123'? at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "multiple": true,
+   "include_entities": [
+    "sensor.abc123",
+    "sensor.def456",
+    "sensor.ghi789"
+   ],
+   "exclude_entities": [
+    "sensor.ghi789",
+    "sensor.jkl123"
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "multiple": true,
+     "include_entities": [
+      "sensor.abc123",
+      "sensor.def456",
+      "sensor.ghi789"
+     ],
+     "exclude_entities": [
+      "sensor.ghi789",
+      "sensor.jkl123"
+     ],
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "multiple": true,
+    "include_entities": [
+     "sensor.abc123",
+     "sensor.def456",
+     "sensor.ghi789"
+    ],
+    "exclude_entities": [
+     "sensor.ghi789",
+     "sensor.jkl123"
+    ],
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": [
+     "sensor.abc123",
+     "sensor.def456"
+    ],
+    "ok": [
+     "sensor.abc123",
+     "sensor.def456"
+    ]
+   },
+   {
+    "value": [
+     "sensor.abc123",
+     "a266a680b608c32770e6c45bfe6b8411"
+    ],
+    "ok": [
+     "sensor.abc123",
+     "a266a680b608c32770e6c45bfe6b8411"
+    ]
+   }
+  ],
+  "invalid": [
+   {
+    "value": [
+     "sensor.abc123",
+     "sensor.jkl123"
+    ],
+    "error": "value must be one of ['sensor.abc123', 'sensor.def456', 'sensor.ghi789'], did you mean 'sensor.abc123'? at 'selection[1]'"
+   },
+   {
+    "value": [
+     "sensor.abc123",
+     "sensor.ghi789"
+    ],
+    "error": "value must not be one of ['sensor.ghi789', 'sensor.jkl123'] at 'selection[1]'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "multiple": true,
+   "reorder": true
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "multiple": true,
+     "reorder": true
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "multiple": true,
+    "reorder": true
+   }
+  },
+  "valid": [
+   {
+    "value": [
+     "sensor.abc123",
+     "sensor.def456"
+    ],
+    "ok": [
+     "sensor.abc123",
+     "sensor.def456"
+    ]
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": "abc123",
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": [
+     "sensor.abc123",
+     null
+    ],
+    "error": "Entity None is neither a valid entity ID nor a valid UUID at 'selection[1]'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "filter": {
+    "domain": "light"
+   }
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "filter": [
+      {
+       "domain": [
+        "light"
+       ]
+      }
+     ],
+     "multiple": false,
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "filter": [
+     {
+      "domain": [
+       "light"
+      ]
+     }
+    ],
+    "multiple": false,
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": "light.abc123",
+    "ok": "light.abc123"
+   },
+   {
+    "value": "a266a680b608c32770e6c45bfe6b8411",
+    "ok": "a266a680b608c32770e6c45bfe6b8411"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "Entity None is neither a valid entity ID nor a valid UUID at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "domain": "light"
+    },
+    {
+     "domain": "binary_sensor",
+     "device_class": "motion"
+    }
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "filter": [
+      {
+       "domain": [
+        "light"
+       ]
+      },
+      {
+       "domain": [
+        "binary_sensor"
+       ],
+       "device_class": [
+        "motion"
+       ]
+      }
+     ],
+     "multiple": false,
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "filter": [
+     {
+      "domain": [
+       "light"
+      ]
+     },
+     {
+      "domain": [
+       "binary_sensor"
+      ],
+      "device_class": [
+       "motion"
+      ]
+     }
+    ],
+    "multiple": false,
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": "light.abc123",
+    "ok": "light.abc123"
+   },
+   {
+    "value": "binary_sensor.abc123",
+    "ok": "binary_sensor.abc123"
+   },
+   {
+    "value": "a266a680b608c32770e6c45bfe6b8411",
+    "ok": "a266a680b608c32770e6c45bfe6b8411"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "Entity None is neither a valid entity ID nor a valid UUID at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "supported_features": [
+      "light.LightEntityFeature.EFFECT"
+     ]
+    }
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "filter": [
+      {
+       "supported_features": [
+        4
+       ]
+      }
+     ],
+     "multiple": false,
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "filter": [
+     {
+      "supported_features": [
+       4
+      ]
+     }
+    ],
+    "multiple": false,
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": "light.abc123",
+    "ok": "light.abc123"
+   },
+   {
+    "value": "blah.blah",
+    "ok": "blah.blah"
+   },
+   {
+    "value": "a266a680b608c32770e6c45bfe6b8411",
+    "ok": "a266a680b608c32770e6c45bfe6b8411"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "Entity None is neither a valid entity ID nor a valid UUID at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "supported_features": [
+      [
+       "light.LightEntityFeature.EFFECT",
+       "light.LightEntityFeature.TRANSITION"
+      ]
+     ]
+    }
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "filter": [
+      {
+       "supported_features": [
+        36
+       ]
+      }
+     ],
+     "multiple": false,
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "filter": [
+     {
+      "supported_features": [
+       36
+      ]
+     }
+    ],
+    "multiple": false,
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": "light.abc123",
+    "ok": "light.abc123"
+   },
+   {
+    "value": "blah.blah",
+    "ok": "blah.blah"
+   },
+   {
+    "value": "a266a680b608c32770e6c45bfe6b8411",
+    "ok": "a266a680b608c32770e6c45bfe6b8411"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "Entity None is neither a valid entity ID nor a valid UUID at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "supported_features": [
+      "light.LightEntityFeature.EFFECT",
+      "light.LightEntityFeature.TRANSITION"
+     ]
+    }
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "filter": [
+      {
+       "supported_features": [
+        4,
+        32
+       ]
+      }
+     ],
+     "multiple": false,
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "filter": [
+     {
+      "supported_features": [
+       4,
+       32
+      ]
+     }
+    ],
+    "multiple": false,
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": "light.abc123",
+    "ok": "light.abc123"
+   },
+   {
+    "value": "blah.blah",
+    "ok": "blah.blah"
+   },
+   {
+    "value": "a266a680b608c32770e6c45bfe6b8411",
+    "ok": "a266a680b608c32770e6c45bfe6b8411"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "Entity None is neither a valid entity ID nor a valid UUID at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "device": {
+      "manufacturer": "mock-manuf",
+      "model": "mock-model",
+      "model_id": "mock-model_id"
+     }
+    }
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "filter": [
+      {
+       "device": {
+        "manufacturer": "mock-manuf",
+        "model": "mock-model",
+        "model_id": "mock-model_id"
+       }
+      }
+     ],
+     "multiple": false,
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "filter": [
+     {
+      "device": {
+       "manufacturer": "mock-manuf",
+       "model": "mock-model",
+       "model_id": "mock-model_id"
+      }
+     }
+    ],
+    "multiple": false,
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": "light.abc123",
+    "ok": "light.abc123"
+   },
+   {
+    "value": "blah.blah",
+    "ok": "blah.blah"
+   },
+   {
+    "value": "a266a680b608c32770e6c45bfe6b8411",
+    "ok": "a266a680b608c32770e6c45bfe6b8411"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "Entity None is neither a valid entity ID nor a valid UUID at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "domain": "binary_sensor",
+     "device": {
+      "integration": "zha",
+      "manufacturer": "mock-manuf",
+      "model": "mock-model",
+      "model_id": "mock-model_id"
+     }
+    },
+    {
+     "device": {
+      "integration": "matter",
+      "manufacturer": "other-mock-manuf",
+      "model": "other-mock-model",
+      "model_id": "other-mock-model_id"
+     }
+    },
+    {
+     "unit_of_measurement": "baguette"
+    }
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "filter": [
+      {
+       "domain": [
+        "binary_sensor"
+       ],
+       "device": {
+        "integration": "zha",
+        "manufacturer": "mock-manuf",
+        "model": "mock-model",
+        "model_id": "mock-model_id"
+       }
+      },
+      {
+       "device": {
+        "integration": "matter",
+        "manufacturer": "other-mock-manuf",
+        "model": "other-mock-model",
+        "model_id": "other-mock-model_id"
+       }
+      },
+      {
+       "unit_of_measurement": [
+        "baguette"
+       ]
+      }
+     ],
+     "multiple": false,
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "filter": [
+     {
+      "domain": [
+       "binary_sensor"
+      ],
+      "device": {
+       "integration": "zha",
+       "manufacturer": "mock-manuf",
+       "model": "mock-model",
+       "model_id": "mock-model_id"
+      }
+     },
+     {
+      "device": {
+       "integration": "matter",
+       "manufacturer": "other-mock-manuf",
+       "model": "other-mock-model",
+       "model_id": "other-mock-model_id"
+      }
+     },
+     {
+      "unit_of_measurement": [
+       "baguette"
+      ]
+     }
+    ],
+    "multiple": false,
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": "light.abc123",
+    "ok": "light.abc123"
+   },
+   {
+    "value": "blah.blah",
+    "ok": "blah.blah"
+   },
+   {
+    "value": "a266a680b608c32770e6c45bfe6b8411",
+    "ok": "a266a680b608c32770e6c45bfe6b8411"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "Entity None is neither a valid entity ID nor a valid UUID at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "unit_of_measurement": [
+      "currywurst",
+      "bratwurst"
+     ]
+    }
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "entity": {
+     "filter": [
+      {
+       "unit_of_measurement": [
+        "currywurst",
+        "bratwurst"
+       ]
+      }
+     ],
+     "multiple": false,
+     "reorder": false
+    }
+   }
+  },
+  "normalized": {
+   "entity": {
+    "filter": [
+     {
+      "unit_of_measurement": [
+       "currywurst",
+       "bratwurst"
+      ]
+     }
+    ],
+    "multiple": false,
+    "reorder": false
+   }
+  },
+  "valid": [
+   {
+    "value": "light.abc123",
+    "ok": "light.abc123"
+   },
+   {
+    "value": "blah.blah",
+    "ok": "blah.blah"
+   },
+   {
+    "value": "a266a680b608c32770e6c45bfe6b8411",
+    "ok": "a266a680b608c32770e6c45bfe6b8411"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "Entity None is neither a valid entity ID nor a valid UUID at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_entity_selector_schema_error",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "supported_features": [
+      1
+     ]
+    }
+   ]
+  },
+  "config_error": "expected str at 'filter[0].supported_features[0][0]'"
+ },
+ {
+  "test": "test_entity_selector_schema_error",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "supported_features": [
+      "blah"
+     ]
+    }
+   ]
+  },
+  "config_error": "Invalid supported feature 'blah', expected <domain>.<enum>.<member> at 'filter[0].supported_features[0]'"
+ },
+ {
+  "test": "test_entity_selector_schema_error",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "supported_features": [
+      "blah.FooEntityFeature.blah"
+     ]
+    }
+   ]
+  },
+  "config_error": "Unknown supported feature 'blah.FooEntityFeature.blah' at 'filter[0].supported_features[0]'"
+ },
+ {
+  "test": "test_entity_selector_schema_error",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "supported_features": [
+      "light.FooEntityFeature.blah"
+     ]
+    }
+   ]
+  },
+  "config_error": "Unknown supported feature 'light.FooEntityFeature.blah' at 'filter[0].supported_features[0]'"
+ },
+ {
+  "test": "test_entity_selector_schema_error",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "supported_features": [
+      "light.LightEntityFeature.blah"
+     ]
+    }
+   ]
+  },
+  "config_error": "Unknown supported feature 'light.LightEntityFeature.blah' at 'filter[0].supported_features[0]'"
+ },
+ {
+  "test": "test_entity_selector_schema_error",
+  "type": "entity",
+  "config": {
+   "supported_features": [
+    "light.LightEntityFeature.EFFECT"
+   ]
+  },
+  "config_error": "not a valid option at 'supported_features'"
+ },
+ {
+  "test": "test_entity_selector_schema_error",
+  "type": "entity",
+  "config": {
+   "unit_of_measurement": [
+    "currywurst",
+    "bratwurst"
+   ]
+  },
+  "config_error": "not a valid option at 'unit_of_measurement'"
+ },
+ {
+  "test": "test_entity_selector_schema_error",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "unit_of_measurement": 42
+    }
+   ]
+  },
+  "config_error": "expected str at 'filter[0].unit_of_measurement[0]'"
+ },
+ {
+  "test": "test_entity_selector_schema_error",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "manufacturer": "mock-manuf"
+    }
+   ]
+  },
+  "config_error": "not a valid option at 'filter[0].manufacturer'"
+ },
+ {
+  "test": "test_entity_selector_schema_error",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "model": "mock-model"
+    }
+   ]
+  },
+  "config_error": "not a valid option at 'filter[0].model'"
+ },
+ {
+  "test": "test_entity_selector_schema_error",
+  "type": "entity",
+  "config": {
+   "filter": [
+    {
+     "model_id": "mock-model_id"
+    }
+   ]
+  },
+  "config_error": "not a valid option at 'filter[0].model_id'"
+ },
+ {
+  "test": "test_entity_selector_schema_error",
+  "type": "entity",
+  "config": {
+   "reorder": true
+  },
+  "config_error": "reorder can only be used when multiple is true"
+ },
+ {
+  "test": "test_entity_selector_schema_error",
+  "type": "entity",
+  "config": {
+   "reorder": true,
+   "multiple": false
+  },
+  "config_error": "reorder can only be used when multiple is true"
+ },
+ {
+  "test": "test_file_selector_schema",
+  "type": "file",
+  "config": {
+   "accept": "image/*"
+  },
+  "serialized": {
+   "selector": {
+    "file": {
+     "accept": "image/*"
+    }
+   }
+  },
+  "normalized": {
+   "file": {
+    "accept": "image/*"
+   }
+  },
+  "valid": [
+   {
+    "value": "0182a1b99dbc5ae24aecd90c346605fa",
+    "ok": "0182a1b99dbc5ae24aecd90c346605fa"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "Value should be a string at 'selection'"
+   },
+   {
+    "value": "not-a-uuid",
+    "error": "not a valid value: badly formed hexadecimal UUID string at 'selection'"
+   },
+   {
+    "value": "abcd",
+    "error": "not a valid value: badly formed hexadecimal UUID string at 'selection'"
+   },
+   {
+    "value": 1,
+    "error": "Value should be a string at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_number_selector_schema",
+  "type": "number",
+  "config": {
+   "min": 10,
+   "max": 50
+  },
+  "serialized": {
+   "selector": {
+    "number": {
+     "min": 10.0,
+     "max": 50.0,
+     "step": 1.0,
+     "mode": "slider"
+    }
+   }
+  },
+  "normalized": {
+   "number": {
+    "min": 10.0,
+    "max": 50.0,
+    "step": 1.0,
+    "mode": "slider"
+   }
+  },
+  "valid": [
+   {
+    "value": 10,
+    "ok": 10.0
+   },
+   {
+    "value": 50,
+    "ok": 50.0
+   }
+  ],
+  "invalid": [
+   {
+    "value": 9,
+    "error": "Value 9.0 is too small at 'selection'"
+   },
+   {
+    "value": 51,
+    "error": "Value 51.0 is too large at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_number_selector_schema",
+  "type": "number",
+  "config": {
+   "min": -100,
+   "max": 100,
+   "step": 5
+  },
+  "serialized": {
+   "selector": {
+    "number": {
+     "min": -100.0,
+     "max": 100.0,
+     "step": 5.0,
+     "mode": "slider"
+    }
+   }
+  },
+  "normalized": {
+   "number": {
+    "min": -100.0,
+    "max": 100.0,
+    "step": 5.0,
+    "mode": "slider"
+   }
+  },
+  "valid": [],
+  "invalid": []
+ },
+ {
+  "test": "test_number_selector_schema",
+  "type": "number",
+  "config": {
+   "min": -20,
+   "max": -10,
+   "mode": "box"
+  },
+  "serialized": {
+   "selector": {
+    "number": {
+     "min": -20.0,
+     "max": -10.0,
+     "mode": "box",
+     "step": 1.0
+    }
+   }
+  },
+  "normalized": {
+   "number": {
+    "min": -20.0,
+    "max": -10.0,
+    "mode": "box",
+    "step": 1.0
+   }
+  },
+  "valid": [],
+  "invalid": []
+ },
+ {
+  "test": "test_number_selector_schema",
+  "type": "number",
+  "config": {
+   "min": 0,
+   "max": 100,
+   "unit_of_measurement": "seconds",
+   "mode": "slider",
+   "translation_key": "foo"
+  },
+  "serialized": {
+   "selector": {
+    "number": {
+     "min": 0.0,
+     "max": 100.0,
+     "unit_of_measurement": "seconds",
+     "mode": "slider",
+     "translation_key": "foo",
+     "step": 1.0
+    }
+   }
+  },
+  "normalized": {
+   "number": {
+    "min": 0.0,
+    "max": 100.0,
+    "unit_of_measurement": "seconds",
+    "mode": "slider",
+    "translation_key": "foo",
+    "step": 1.0
+   }
+  },
+  "valid": [],
+  "invalid": []
+ },
+ {
+  "test": "test_number_selector_schema",
+  "type": "number",
+  "config": {
+   "min": 10,
+   "max": 1000,
+   "mode": "slider",
+   "step": 0.5
+  },
+  "serialized": {
+   "selector": {
+    "number": {
+     "min": 10.0,
+     "max": 1000.0,
+     "mode": "slider",
+     "step": 0.5
+    }
+   }
+  },
+  "normalized": {
+   "number": {
+    "min": 10.0,
+    "max": 1000.0,
+    "mode": "slider",
+    "step": 0.5
+   }
+  },
+  "valid": [],
+  "invalid": []
+ },
+ {
+  "test": "test_number_selector_schema",
+  "type": "number",
+  "config": {
+   "mode": "box"
+  },
+  "serialized": {
+   "selector": {
+    "number": {
+     "mode": "box",
+     "step": 1.0
+    }
+   }
+  },
+  "normalized": {
+   "number": {
+    "mode": "box",
+    "step": 1.0
+   }
+  },
+  "valid": [
+   {
+    "value": 10,
+    "ok": 10.0
+   }
+  ],
+  "invalid": []
+ },
+ {
+  "test": "test_number_selector_schema",
+  "type": "number",
+  "config": {
+   "mode": "box",
+   "step": "any"
+  },
+  "serialized": {
+   "selector": {
+    "number": {
+     "mode": "box",
+     "step": "any"
+    }
+   }
+  },
+  "normalized": {
+   "number": {
+    "mode": "box",
+    "step": "any"
+   }
+  },
+  "valid": [],
+  "invalid": []
+ },
+ {
+  "test": "test_number_selector_schema",
+  "type": "number",
+  "config": {
+   "mode": "slider",
+   "min": 0,
+   "max": 1,
+   "step": "any"
+  },
+  "serialized": {
+   "selector": {
+    "number": {
+     "mode": "slider",
+     "min": 0.0,
+     "max": 1.0,
+     "step": "any"
+    }
+   }
+  },
+  "normalized": {
+   "number": {
+    "mode": "slider",
+    "min": 0.0,
+    "max": 1.0,
+    "step": "any"
+   }
+  },
+  "valid": [],
+  "invalid": []
+ },
+ {
+  "test": "test_number_selector_schema",
+  "type": "number",
+  "config": {},
+  "serialized": {
+   "selector": {
+    "number": {
+     "step": 1.0,
+     "mode": "box"
+    }
+   }
+  },
+  "normalized": {
+   "number": {
+    "step": 1.0,
+    "mode": "box"
+   }
+  },
+  "valid": [],
+  "invalid": []
+ },
+ {
+  "test": "test_number_selector_schema_error",
+  "type": "number",
+  "config": {
+   "mode": "slider"
+  },
+  "config_error": "min and max are required in slider mode"
+ },
+ {
+  "test": "test_select_selector_schema",
+  "type": "select",
+  "config": {
+   "options": [
+    "red",
+    "green",
+    "blue"
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "select": {
+     "options": [
+      "red",
+      "green",
+      "blue"
+     ],
+     "multiple": false,
+     "custom_value": false,
+     "sort": false
+    }
+   }
+  },
+  "normalized": {
+   "select": {
+    "options": [
+     "red",
+     "green",
+     "blue"
+    ],
+    "multiple": false,
+    "custom_value": false,
+    "sort": false
+   }
+  },
+  "valid": [
+   {
+    "value": "red",
+    "ok": "red"
+   },
+   {
+    "value": "green",
+    "ok": "green"
+   },
+   {
+    "value": "blue",
+    "ok": "blue"
+   }
+  ],
+  "invalid": [
+   {
+    "value": "cat",
+    "error": "value must be one of ['blue', 'green', 'red'] at 'selection'"
+   },
+   {
+    "value": 0,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": [
+     "red"
+    ],
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_select_selector_schema",
+  "type": "select",
+  "config": {
+   "options": [
+    {
+     "value": "red",
+     "label": "Ruby Red"
+    },
+    {
+     "value": "green",
+     "label": "Emerald Green"
+    }
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "select": {
+     "options": [
+      {
+       "value": "red",
+       "label": "Ruby Red"
+      },
+      {
+       "value": "green",
+       "label": "Emerald Green"
+      }
+     ],
+     "multiple": false,
+     "custom_value": false,
+     "sort": false
+    }
+   }
+  },
+  "normalized": {
+   "select": {
+    "options": [
+     {
+      "value": "red",
+      "label": "Ruby Red"
+     },
+     {
+      "value": "green",
+      "label": "Emerald Green"
+     }
+    ],
+    "multiple": false,
+    "custom_value": false,
+    "sort": false
+   }
+  },
+  "valid": [
+   {
+    "value": "red",
+    "ok": "red"
+   },
+   {
+    "value": "green",
+    "ok": "green"
+   }
+  ],
+  "invalid": [
+   {
+    "value": "cat",
+    "error": "value must be one of ['green', 'red'] at 'selection'"
+   },
+   {
+    "value": 0,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": [
+     "red"
+    ],
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_select_selector_schema",
+  "type": "select",
+  "config": {
+   "options": [
+    "red",
+    "green",
+    "blue"
+   ],
+   "translation_key": "color"
+  },
+  "serialized": {
+   "selector": {
+    "select": {
+     "options": [
+      "red",
+      "green",
+      "blue"
+     ],
+     "translation_key": "color",
+     "multiple": false,
+     "custom_value": false,
+     "sort": false
+    }
+   }
+  },
+  "normalized": {
+   "select": {
+    "options": [
+     "red",
+     "green",
+     "blue"
+    ],
+    "translation_key": "color",
+    "multiple": false,
+    "custom_value": false,
+    "sort": false
+   }
+  },
+  "valid": [
+   {
+    "value": "red",
+    "ok": "red"
+   },
+   {
+    "value": "green",
+    "ok": "green"
+   },
+   {
+    "value": "blue",
+    "ok": "blue"
+   }
+  ],
+  "invalid": [
+   {
+    "value": "cat",
+    "error": "value must be one of ['blue', 'green', 'red'] at 'selection'"
+   },
+   {
+    "value": 0,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": [
+     "red"
+    ],
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_select_selector_schema",
+  "type": "select",
+  "config": {
+   "options": [
+    {
+     "value": "red",
+     "label": "Ruby Red"
+    },
+    {
+     "value": "green",
+     "label": "Emerald Green"
+    }
+   ],
+   "translation_key": "color"
+  },
+  "serialized": {
+   "selector": {
+    "select": {
+     "options": [
+      {
+       "value": "red",
+       "label": "Ruby Red"
+      },
+      {
+       "value": "green",
+       "label": "Emerald Green"
+      }
+     ],
+     "translation_key": "color",
+     "multiple": false,
+     "custom_value": false,
+     "sort": false
+    }
+   }
+  },
+  "normalized": {
+   "select": {
+    "options": [
+     {
+      "value": "red",
+      "label": "Ruby Red"
+     },
+     {
+      "value": "green",
+      "label": "Emerald Green"
+     }
+    ],
+    "translation_key": "color",
+    "multiple": false,
+    "custom_value": false,
+    "sort": false
+   }
+  },
+  "valid": [
+   {
+    "value": "red",
+    "ok": "red"
+   },
+   {
+    "value": "green",
+    "ok": "green"
+   }
+  ],
+  "invalid": [
+   {
+    "value": "cat",
+    "error": "value must be one of ['green', 'red'] at 'selection'"
+   },
+   {
+    "value": 0,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": [
+     "red"
+    ],
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_select_selector_schema",
+  "type": "select",
+  "config": {
+   "options": [
+    "red",
+    "green",
+    "blue"
+   ],
+   "multiple": true
+  },
+  "serialized": {
+   "selector": {
+    "select": {
+     "options": [
+      "red",
+      "green",
+      "blue"
+     ],
+     "multiple": true,
+     "custom_value": false,
+     "sort": false
+    }
+   }
+  },
+  "normalized": {
+   "select": {
+    "options": [
+     "red",
+     "green",
+     "blue"
+    ],
+    "multiple": true,
+    "custom_value": false,
+    "sort": false
+   }
+  },
+  "valid": [
+   {
+    "value": [
+     "red"
+    ],
+    "ok": [
+     "red"
+    ]
+   },
+   {
+    "value": [
+     "green",
+     "blue"
+    ],
+    "ok": [
+     "green",
+     "blue"
+    ]
+   },
+   {
+    "value": [],
+    "ok": []
+   }
+  ],
+  "invalid": [
+   {
+    "value": "cat",
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": 0,
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": "red",
+    "error": "Value should be a list at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_select_selector_schema",
+  "type": "select",
+  "config": {
+   "options": [
+    "red",
+    "green",
+    "blue"
+   ],
+   "multiple": true,
+   "custom_value": true
+  },
+  "serialized": {
+   "selector": {
+    "select": {
+     "options": [
+      "red",
+      "green",
+      "blue"
+     ],
+     "multiple": true,
+     "custom_value": true,
+     "sort": false
+    }
+   }
+  },
+  "normalized": {
+   "select": {
+    "options": [
+     "red",
+     "green",
+     "blue"
+    ],
+    "multiple": true,
+    "custom_value": true,
+    "sort": false
+   }
+  },
+  "valid": [
+   {
+    "value": [
+     "red"
+    ],
+    "ok": [
+     "red"
+    ]
+   },
+   {
+    "value": [
+     "green",
+     "blue"
+    ],
+    "ok": [
+     "green",
+     "blue"
+    ]
+   },
+   {
+    "value": [
+     "red",
+     "cat"
+    ],
+    "ok": [
+     "red",
+     "cat"
+    ]
+   },
+   {
+    "value": [],
+    "ok": []
+   }
+  ],
+  "invalid": [
+   {
+    "value": "cat",
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": 0,
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": "red",
+    "error": "Value should be a list at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_select_selector_schema",
+  "type": "select",
+  "config": {
+   "options": [
+    "red",
+    "green",
+    "blue"
+   ],
+   "custom_value": true
+  },
+  "serialized": {
+   "selector": {
+    "select": {
+     "options": [
+      "red",
+      "green",
+      "blue"
+     ],
+     "custom_value": true,
+     "multiple": false,
+     "sort": false
+    }
+   }
+  },
+  "normalized": {
+   "select": {
+    "options": [
+     "red",
+     "green",
+     "blue"
+    ],
+    "custom_value": true,
+    "multiple": false,
+    "sort": false
+   }
+  },
+  "valid": [
+   {
+    "value": "red",
+    "ok": "red"
+   },
+   {
+    "value": "green",
+    "ok": "green"
+   },
+   {
+    "value": "blue",
+    "ok": "blue"
+   },
+   {
+    "value": "cat",
+    "ok": "cat"
+   }
+  ],
+  "invalid": [
+   {
+    "value": 0,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": [
+     "red"
+    ],
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_select_selector_schema",
+  "type": "select",
+  "config": {
+   "options": [],
+   "custom_value": true
+  },
+  "serialized": {
+   "selector": {
+    "select": {
+     "options": [],
+     "custom_value": true,
+     "multiple": false,
+     "sort": false
+    }
+   }
+  },
+  "normalized": {
+   "select": {
+    "options": [],
+    "custom_value": true,
+    "multiple": false,
+    "sort": false
+   }
+  },
+  "valid": [
+   {
+    "value": "red",
+    "ok": "red"
+   },
+   {
+    "value": "cat",
+    "ok": "cat"
+   }
+  ],
+  "invalid": [
+   {
+    "value": 0,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": [
+     "red"
+    ],
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_select_selector_schema",
+  "type": "select",
+  "config": {
+   "options": [],
+   "custom_value": true,
+   "multiple": true,
+   "mode": "list"
+  },
+  "serialized": {
+   "selector": {
+    "select": {
+     "options": [],
+     "custom_value": true,
+     "multiple": true,
+     "mode": "list",
+     "sort": false
+    }
+   }
+  },
+  "normalized": {
+   "select": {
+    "options": [],
+    "custom_value": true,
+    "multiple": true,
+    "mode": "list",
+    "sort": false
+   }
+  },
+  "valid": [
+   {
+    "value": [
+     "red"
+    ],
+    "ok": [
+     "red"
+    ]
+   },
+   {
+    "value": [
+     "green",
+     "blue"
+    ],
+    "ok": [
+     "green",
+     "blue"
+    ]
+   },
+   {
+    "value": [],
+    "ok": []
+   }
+  ],
+  "invalid": [
+   {
+    "value": 0,
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": "red",
+    "error": "Value should be a list at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_select_selector_schema",
+  "type": "select",
+  "config": {
+   "options": [
+    "red",
+    "green",
+    "blue"
+   ],
+   "sort": true
+  },
+  "serialized": {
+   "selector": {
+    "select": {
+     "options": [
+      "red",
+      "green",
+      "blue"
+     ],
+     "sort": true,
+     "multiple": false,
+     "custom_value": false
+    }
+   }
+  },
+  "normalized": {
+   "select": {
+    "options": [
+     "red",
+     "green",
+     "blue"
+    ],
+    "sort": true,
+    "multiple": false,
+    "custom_value": false
+   }
+  },
+  "valid": [
+   {
+    "value": "red",
+    "ok": "red"
+   },
+   {
+    "value": "blue",
+    "ok": "blue"
+   }
+  ],
+  "invalid": [
+   {
+    "value": 0,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": [
+     "red"
+    ],
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_select_selector_schema_error",
+  "type": "select",
+  "config": {},
+  "config_error": "required key not provided at 'options'"
+ },
+ {
+  "test": "test_select_selector_schema_error",
+  "type": "select",
+  "config": {
+   "options": {
+    "hello": "World"
+   }
+  },
+  "config_error": "expected a list at 'options'"
+ },
+ {
+  "test": "test_select_selector_schema_error",
+  "type": "select",
+  "config": {
+   "options": [
+    {
+     "hello": "World"
+    }
+   ]
+  },
+  "config_error": "not a valid option at 'options[0].hello'"
+ },
+ {
+  "test": "test_select_selector_schema_error",
+  "type": "select",
+  "config": {
+   "options": [
+    "red",
+    {
+     "value": "green",
+     "label": "Emerald Green"
+    }
+   ]
+  },
+  "config_error": "expected str at 'options[1]'"
+ },
+ {
+  "test": "test_state_class_selector_schema",
+  "type": "state_class",
+  "config": {},
+  "serialized": {
+   "selector": {
+    "state_class": {
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "state_class": {
+    "multiple": false
+   }
+  },
+  "valid": [
+   {
+    "value": "measurement",
+    "ok": "measurement"
+   },
+   {
+    "value": "total",
+    "ok": "total"
+   },
+   {
+    "value": "total_increasing",
+    "ok": "total_increasing"
+   },
+   {
+    "value": "measurement_angle",
+    "ok": "measurement_angle"
+   }
+  ],
+  "invalid": [
+   {
+    "value": "cat",
+    "error": "value must be one of ['measurement', 'measurement_angle', 'total', 'total_increasing'] at 'selection'"
+   },
+   {
+    "value": 0,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": [
+     "measurement"
+    ],
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_state_class_selector_schema",
+  "type": "state_class",
+  "config": null,
+  "serialized": {
+   "selector": {
+    "state_class": {
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "state_class": {
+    "multiple": false
+   }
+  },
+  "valid": [
+   {
+    "value": "measurement",
+    "ok": "measurement"
+   },
+   {
+    "value": "total",
+    "ok": "total"
+   },
+   {
+    "value": "total_increasing",
+    "ok": "total_increasing"
+   },
+   {
+    "value": "measurement_angle",
+    "ok": "measurement_angle"
+   }
+  ],
+  "invalid": [
+   {
+    "value": "cat",
+    "error": "value must be one of ['measurement', 'measurement_angle', 'total', 'total_increasing'] at 'selection'"
+   },
+   {
+    "value": 0,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": [
+     "measurement"
+    ],
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_state_class_selector_schema",
+  "type": "state_class",
+  "config": {
+   "multiple": true
+  },
+  "serialized": {
+   "selector": {
+    "state_class": {
+     "multiple": true
+    }
+   }
+  },
+  "normalized": {
+   "state_class": {
+    "multiple": true
+   }
+  },
+  "valid": [
+   {
+    "value": [
+     "measurement"
+    ],
+    "ok": [
+     "measurement"
+    ]
+   },
+   {
+    "value": [
+     "total",
+     "total_increasing",
+     "measurement_angle"
+    ],
+    "ok": [
+     "total",
+     "total_increasing",
+     "measurement_angle"
+    ]
+   }
+  ],
+  "invalid": [
+   {
+    "value": "measurement",
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": 0,
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": [
+     "cat"
+    ],
+    "error": "value must be one of ['measurement', 'measurement_angle', 'total', 'total_increasing'] at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_state_class_selector_schema",
+  "type": "state_class",
+  "config": {
+   "state_classes": [
+    "measurement",
+    "total",
+    "total_increasing"
+   ],
+   "multiple": true
+  },
+  "serialized": {
+   "selector": {
+    "state_class": {
+     "state_classes": [
+      "measurement",
+      "total",
+      "total_increasing"
+     ],
+     "multiple": true
+    }
+   }
+  },
+  "normalized": {
+   "state_class": {
+    "state_classes": [
+     "measurement",
+     "total",
+     "total_increasing"
+    ],
+    "multiple": true
+   }
+  },
+  "valid": [
+   {
+    "value": [
+     "measurement"
+    ],
+    "ok": [
+     "measurement"
+    ]
+   },
+   {
+    "value": [
+     "total",
+     "total_increasing"
+    ],
+    "ok": [
+     "total",
+     "total_increasing"
+    ]
+   }
+  ],
+  "invalid": [
+   {
+    "value": "measurement",
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": 0,
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": [
+     "cat"
+    ],
+    "error": "value must be one of ['measurement', 'total', 'total_increasing'] at 'selection'"
+   },
+   {
+    "value": [
+     "measurement_angle"
+    ],
+    "error": "value must be one of ['measurement', 'total', 'total_increasing'], did you mean 'measurement'? at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_state_class_selector_schema",
+  "type": "state_class",
+  "config": {
+   "state_classes": [
+    "measurement",
+    "total",
+    "total_increasing"
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "state_class": {
+     "state_classes": [
+      "measurement",
+      "total",
+      "total_increasing"
+     ],
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "state_class": {
+    "state_classes": [
+     "measurement",
+     "total",
+     "total_increasing"
+    ],
+    "multiple": false
+   }
+  },
+  "valid": [
+   {
+    "value": "measurement",
+    "ok": "measurement"
+   },
+   {
+    "value": "total",
+    "ok": "total"
+   },
+   {
+    "value": "total_increasing",
+    "ok": "total_increasing"
+   }
+  ],
+  "invalid": [
+   {
+    "value": [
+     "measurement"
+    ],
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": 0,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   },
+   {
+    "value": "dog",
+    "error": "value must be one of ['measurement', 'total', 'total_increasing'] at 'selection'"
+   },
+   {
+    "value": "measurement_angle",
+    "error": "value must be one of ['measurement', 'total', 'total_increasing'], did you mean 'measurement'? at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_state_class_selector_validate_schema",
+  "type": "state_class",
+  "config": null,
+  "serialized": {
+   "selector": {
+    "state_class": {
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "state_class": {
+    "multiple": false
+   }
+  }
+ },
+ {
+  "test": "test_state_class_selector_validate_schema",
+  "type": "state_class",
+  "config": {},
+  "serialized": {
+   "selector": {
+    "state_class": {
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "state_class": {
+    "multiple": false
+   }
+  }
+ },
+ {
+  "test": "test_state_class_selector_validate_schema",
+  "type": "state_class",
+  "config": {
+   "multiple": false
+  },
+  "serialized": {
+   "selector": {
+    "state_class": {
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "state_class": {
+    "multiple": false
+   }
+  }
+ },
+ {
+  "test": "test_state_class_selector_validate_schema",
+  "type": "state_class",
+  "config": {
+   "multiple": true
+  },
+  "serialized": {
+   "selector": {
+    "state_class": {
+     "multiple": true
+    }
+   }
+  },
+  "normalized": {
+   "state_class": {
+    "multiple": true
+   }
+  }
+ },
+ {
+  "test": "test_state_class_selector_validate_schema",
+  "type": "state_class",
+  "config": {
+   "state_classes": "total"
+  },
+  "serialized": {
+   "selector": {
+    "state_class": {
+     "state_classes": [
+      "total"
+     ],
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "state_class": {
+    "state_classes": [
+     "total"
+    ],
+    "multiple": false
+   }
+  }
+ },
+ {
+  "test": "test_state_class_selector_validate_schema",
+  "type": "state_class",
+  "config": {
+   "state_classes": [
+    "total"
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "state_class": {
+     "state_classes": [
+      "total"
+     ],
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "state_class": {
+    "state_classes": [
+     "total"
+    ],
+    "multiple": false
+   }
+  }
+ },
+ {
+  "test": "test_state_class_selector_validate_schema",
+  "type": "state_class",
+  "config": {
+   "state_classes": [
+    "total",
+    "measurement"
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "state_class": {
+     "state_classes": [
+      "total",
+      "measurement"
+     ],
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "state_class": {
+    "state_classes": [
+     "total",
+     "measurement"
+    ],
+    "multiple": false
+   }
+  }
+ },
+ {
+  "test": "test_state_class_selector_validate_schema",
+  "type": "state_class",
+  "config": {
+   "state_classes": [
+    "cat"
+   ]
+  },
+  "config_error": "value must be one of ['measurement', 'measurement_angle', 'total', 'total_increasing'] at 'state_classes[0]'"
+ },
+ {
+  "test": "test_state_class_selector_validate_schema",
+  "type": "state_class",
+  "config": {
+   "state_classes": [
+    "total",
+    "beer"
+   ]
+  },
+  "config_error": "value must be one of ['measurement', 'measurement_angle', 'total', 'total_increasing'] at 'state_classes[1]'"
+ },
+ {
+  "test": "test_state_class_selector_validate_schema",
+  "type": "state_class",
+  "config": {
+   "state_classes": [
+    "cat",
+    "total"
+   ]
+  },
+  "config_error": "value must be one of ['measurement', 'measurement_angle', 'total', 'total_increasing'] at 'state_classes[0]'"
+ },
+ {
+  "test": "test_template_selector_schema",
+  "type": "template",
+  "config": {},
+  "serialized": {
+   "selector": {
+    "template": {}
+   }
+  },
+  "normalized": {
+   "template": {}
+  },
+  "valid": [
+   {
+    "value": "abc123",
+    "ok": "abc123"
+   },
+   {
+    "value": "{{ now() }}",
+    "ok": "{{ now() }}"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "template value is None at 'selection'"
+   },
+   {
+    "value": "{{ incomplete }",
+    "error": "invalid template (TemplateSyntaxError: unexpected '}') at 'selection'"
+   },
+   {
+    "value": "{% if True %}Hi!",
+    "error": "invalid template (TemplateSyntaxError: Unexpected end of template. Jinja was looking for the following tags: 'elif' or 'else' or 'endif'. The innermost block that needs to be closed is 'if'.) at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_text_selector_schema",
+  "type": "text",
+  "config": {},
+  "serialized": {
+   "selector": {
+    "text": {
+     "multiline": false,
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "text": {
+    "multiline": false,
+    "multiple": false
+   }
+  },
+  "valid": [
+   {
+    "value": "abc123",
+    "ok": "abc123"
+   }
+  ],
+  "invalid": [
+   {
+    "value": null,
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_text_selector_schema",
+  "type": "text",
+  "config": {
+   "multiline": true
+  },
+  "serialized": {
+   "selector": {
+    "text": {
+     "multiline": true,
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "text": {
+    "multiline": true,
+    "multiple": false
+   }
+  },
+  "valid": [],
+  "invalid": []
+ },
+ {
+  "test": "test_text_selector_schema",
+  "type": "text",
+  "config": {
+   "multiline": false,
+   "type": "email"
+  },
+  "serialized": {
+   "selector": {
+    "text": {
+     "multiline": false,
+     "type": "email",
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "text": {
+    "multiline": false,
+    "type": "email",
+    "multiple": false
+   }
+  },
+  "valid": [],
+  "invalid": []
+ },
+ {
+  "test": "test_text_selector_schema",
+  "type": "text",
+  "config": {
+   "prefix": "before",
+   "suffix": "after"
+  },
+  "serialized": {
+   "selector": {
+    "text": {
+     "prefix": "before",
+     "suffix": "after",
+     "multiline": false,
+     "multiple": false
+    }
+   }
+  },
+  "normalized": {
+   "text": {
+    "prefix": "before",
+    "suffix": "after",
+    "multiline": false,
+    "multiple": false
+   }
+  },
+  "valid": [],
+  "invalid": []
+ },
+ {
+  "test": "test_text_selector_schema",
+  "type": "text",
+  "config": {
+   "multiple": true
+  },
+  "serialized": {
+   "selector": {
+    "text": {
+     "multiple": true,
+     "multiline": false
+    }
+   }
+  },
+  "normalized": {
+   "text": {
+    "multiple": true,
+    "multiline": false
+   }
+  },
+  "valid": [
+   {
+    "value": [
+     "abc123",
+     "def456"
+    ],
+    "ok": [
+     "abc123",
+     "def456"
+    ]
+   }
+  ],
+  "invalid": [
+   {
+    "value": "abc123",
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "Value should be a list at 'selection'"
+   },
+   {
+    "value": [
+     "abc123",
+     null
+    ],
+    "error": "expected str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_uom_selector_schema",
+  "type": "unit_of_measurement",
+  "config": {},
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {}
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {}
+  },
+  "valid": [
+   {
+    "value": "K",
+    "ok": "K"
+   },
+   {
+    "value": "°C",
+    "ok": "°C"
+   },
+   {
+    "value": "°F",
+    "ok": "°F"
+   },
+   {
+    "value": "cats",
+    "ok": "cats"
+   },
+   {
+    "value": null,
+    "ok": null
+   }
+  ],
+  "invalid": [
+   {
+    "value": 5,
+    "error": "expected None or str at 'selection'"
+   },
+   {
+    "value": [
+     "cats"
+    ],
+    "error": "expected None or str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_uom_selector_schema",
+  "type": "unit_of_measurement",
+  "config": null,
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {}
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {}
+  },
+  "valid": [
+   {
+    "value": "K",
+    "ok": "K"
+   },
+   {
+    "value": "°C",
+    "ok": "°C"
+   },
+   {
+    "value": "°F",
+    "ok": "°F"
+   },
+   {
+    "value": "cats",
+    "ok": "cats"
+   },
+   {
+    "value": null,
+    "ok": null
+   }
+  ],
+  "invalid": [
+   {
+    "value": 5,
+    "error": "expected None or str at 'selection'"
+   },
+   {
+    "value": [
+     "cats"
+    ],
+    "error": "expected None or str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_uom_selector_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": "temperature"
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "device_classes": [
+      "temperature"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "device_classes": [
+     "temperature"
+    ]
+   }
+  },
+  "valid": [
+   {
+    "value": "K",
+    "ok": "K"
+   },
+   {
+    "value": "°C",
+    "ok": "°C"
+   },
+   {
+    "value": "°F",
+    "ok": "°F"
+   }
+  ],
+  "invalid": [
+   {
+    "value": "cats",
+    "error": "value must be one of [<UnitOfTemperature.KELVIN: 'K'>, <UnitOfTemperature.CELSIUS: '°C'>, <UnitOfTemperature.FAHRENHEIT: '°F'>] at 'selection'"
+   },
+   {
+    "value": "dogs",
+    "error": "value must be one of [<UnitOfTemperature.KELVIN: 'K'>, <UnitOfTemperature.CELSIUS: '°C'>, <UnitOfTemperature.FAHRENHEIT: '°F'>] at 'selection'"
+   },
+   {
+    "value": "°",
+    "error": "value must be one of [<UnitOfTemperature.KELVIN: 'K'>, <UnitOfTemperature.CELSIUS: '°C'>, <UnitOfTemperature.FAHRENHEIT: '°F'>] at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_uom_selector_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": "enum"
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "device_classes": [
+      "enum"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "device_classes": [
+     "enum"
+    ]
+   }
+  },
+  "valid": [
+   {
+    "value": null,
+    "ok": null
+   }
+  ],
+  "invalid": [
+   {
+    "value": "cats",
+    "error": "value must be one of [None] at 'selection'"
+   },
+   {
+    "value": "dogs",
+    "error": "value must be one of [None] at 'selection'"
+   },
+   {
+    "value": "°",
+    "error": "value must be one of [None] at 'selection'"
+   },
+   {
+    "value": "K",
+    "error": "value must be one of [None] at 'selection'"
+   },
+   {
+    "value": "°C",
+    "error": "value must be one of [None] at 'selection'"
+   },
+   {
+    "value": "°F",
+    "error": "value must be one of [None] at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_uom_selector_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": "date"
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "device_classes": [
+      "date"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "device_classes": [
+     "date"
+    ]
+   }
+  },
+  "valid": [
+   {
+    "value": null,
+    "ok": null
+   }
+  ],
+  "invalid": [
+   {
+    "value": "cats",
+    "error": "value must be one of [None] at 'selection'"
+   },
+   {
+    "value": "dogs",
+    "error": "value must be one of [None] at 'selection'"
+   },
+   {
+    "value": "°",
+    "error": "value must be one of [None] at 'selection'"
+   },
+   {
+    "value": "K",
+    "error": "value must be one of [None] at 'selection'"
+   },
+   {
+    "value": "°C",
+    "error": "value must be one of [None] at 'selection'"
+   },
+   {
+    "value": "°F",
+    "error": "value must be one of [None] at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_uom_selector_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "state_classes": "measurement"
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "state_classes": [
+      "measurement"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "state_classes": [
+     "measurement"
+    ]
+   }
+  },
+  "valid": [
+   {
+    "value": "K",
+    "ok": "K"
+   },
+   {
+    "value": "°C",
+    "ok": "°C"
+   },
+   {
+    "value": "°F",
+    "ok": "°F"
+   },
+   {
+    "value": "cats",
+    "ok": "cats"
+   },
+   {
+    "value": "dogs",
+    "ok": "dogs"
+   }
+  ],
+  "invalid": []
+ },
+ {
+  "test": "test_uom_selector_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "state_classes": "measurement_angle"
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "state_classes": [
+      "measurement_angle"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "state_classes": [
+     "measurement_angle"
+    ]
+   }
+  },
+  "valid": [
+   {
+    "value": "°",
+    "ok": "°"
+   }
+  ],
+  "invalid": [
+   {
+    "value": "K",
+    "error": "value must be one of ['°'] at 'selection'"
+   },
+   {
+    "value": "°C",
+    "error": "value must be one of ['°'] at 'selection'"
+   },
+   {
+    "value": "°F",
+    "error": "value must be one of ['°'] at 'selection'"
+   },
+   {
+    "value": "cats",
+    "error": "value must be one of ['°'] at 'selection'"
+   },
+   {
+    "value": "dogs",
+    "error": "value must be one of ['°'] at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_uom_selector_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": "wind_direction",
+   "state_classes": "measurement_angle"
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "device_classes": [
+      "wind_direction"
+     ],
+     "state_classes": [
+      "measurement_angle"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "device_classes": [
+     "wind_direction"
+    ],
+    "state_classes": [
+     "measurement_angle"
+    ]
+   }
+  },
+  "valid": [
+   {
+    "value": "°",
+    "ok": "°"
+   }
+  ],
+  "invalid": [
+   {
+    "value": "K",
+    "error": "value must be one of ['°'] at 'selection'"
+   },
+   {
+    "value": "°C",
+    "error": "value must be one of ['°'] at 'selection'"
+   },
+   {
+    "value": "°F",
+    "error": "value must be one of ['°'] at 'selection'"
+   },
+   {
+    "value": "cats",
+    "error": "value must be one of ['°'] at 'selection'"
+   },
+   {
+    "value": "dogs",
+    "error": "value must be one of ['°'] at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_uom_selector_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": "temperature",
+   "state_classes": "measurement"
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "device_classes": [
+      "temperature"
+     ],
+     "state_classes": [
+      "measurement"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "device_classes": [
+     "temperature"
+    ],
+    "state_classes": [
+     "measurement"
+    ]
+   }
+  },
+  "valid": [
+   {
+    "value": "K",
+    "ok": "K"
+   },
+   {
+    "value": "°C",
+    "ok": "°C"
+   },
+   {
+    "value": "°F",
+    "ok": "°F"
+   }
+  ],
+  "invalid": [
+   {
+    "value": "cats",
+    "error": "value must be one of [<UnitOfTemperature.KELVIN: 'K'>, <UnitOfTemperature.CELSIUS: '°C'>, <UnitOfTemperature.FAHRENHEIT: '°F'>] at 'selection'"
+   },
+   {
+    "value": "dogs",
+    "error": "value must be one of [<UnitOfTemperature.KELVIN: 'K'>, <UnitOfTemperature.CELSIUS: '°C'>, <UnitOfTemperature.FAHRENHEIT: '°F'>] at 'selection'"
+   },
+   {
+    "value": "°",
+    "error": "value must be one of [<UnitOfTemperature.KELVIN: 'K'>, <UnitOfTemperature.CELSIUS: '°C'>, <UnitOfTemperature.FAHRENHEIT: '°F'>] at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_uom_selector_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": "temperature",
+   "state_classes": "measurement_angle"
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "device_classes": [
+      "temperature"
+     ],
+     "state_classes": [
+      "measurement_angle"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "device_classes": [
+     "temperature"
+    ],
+    "state_classes": [
+     "measurement_angle"
+    ]
+   }
+  },
+  "valid": [],
+  "invalid": [
+   {
+    "value": "cats",
+    "error": "value must be one of [] at 'selection'"
+   },
+   {
+    "value": "dogs",
+    "error": "value must be one of [] at 'selection'"
+   },
+   {
+    "value": "°",
+    "error": "value must be one of [] at 'selection'"
+   },
+   {
+    "value": "K",
+    "error": "value must be one of [] at 'selection'"
+   },
+   {
+    "value": "°C",
+    "error": "value must be one of [] at 'selection'"
+   },
+   {
+    "value": "°F",
+    "error": "value must be one of [] at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_uom_selector_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": [
+    "battery",
+    "humidity"
+   ],
+   "state_classes": [
+    "measurement_angle",
+    "measurement"
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "device_classes": [
+      "battery",
+      "humidity"
+     ],
+     "state_classes": [
+      "measurement_angle",
+      "measurement"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "device_classes": [
+     "battery",
+     "humidity"
+    ],
+    "state_classes": [
+     "measurement_angle",
+     "measurement"
+    ]
+   }
+  },
+  "valid": [
+   {
+    "value": "%",
+    "ok": "%"
+   }
+  ],
+  "invalid": [
+   {
+    "value": "cats",
+    "error": "value must be one of [<UnitOfRatio.PERCENTAGE: '%'>] at 'selection'"
+   },
+   {
+    "value": "dogs",
+    "error": "value must be one of [<UnitOfRatio.PERCENTAGE: '%'>] at 'selection'"
+   },
+   {
+    "value": "°",
+    "error": "value must be one of [<UnitOfRatio.PERCENTAGE: '%'>] at 'selection'"
+   },
+   {
+    "value": "K",
+    "error": "value must be one of [<UnitOfRatio.PERCENTAGE: '%'>] at 'selection'"
+   },
+   {
+    "value": "°C",
+    "error": "value must be one of [<UnitOfRatio.PERCENTAGE: '%'>] at 'selection'"
+   },
+   {
+    "value": "°F",
+    "error": "value must be one of [<UnitOfRatio.PERCENTAGE: '%'>] at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_uom_selector_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": [
+    "battery",
+    "humidity"
+   ],
+   "state_classes": [
+    "measurement"
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "device_classes": [
+      "battery",
+      "humidity"
+     ],
+     "state_classes": [
+      "measurement"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "device_classes": [
+     "battery",
+     "humidity"
+    ],
+    "state_classes": [
+     "measurement"
+    ]
+   }
+  },
+  "valid": [
+   {
+    "value": "%",
+    "ok": "%"
+   }
+  ],
+  "invalid": [
+   {
+    "value": "cats",
+    "error": "value must be one of [<UnitOfRatio.PERCENTAGE: '%'>] at 'selection'"
+   },
+   {
+    "value": "dogs",
+    "error": "value must be one of [<UnitOfRatio.PERCENTAGE: '%'>] at 'selection'"
+   },
+   {
+    "value": "°",
+    "error": "value must be one of [<UnitOfRatio.PERCENTAGE: '%'>] at 'selection'"
+   },
+   {
+    "value": "K",
+    "error": "value must be one of [<UnitOfRatio.PERCENTAGE: '%'>] at 'selection'"
+   },
+   {
+    "value": "°C",
+    "error": "value must be one of [<UnitOfRatio.PERCENTAGE: '%'>] at 'selection'"
+   },
+   {
+    "value": "°F",
+    "error": "value must be one of [<UnitOfRatio.PERCENTAGE: '%'>] at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_uom_selector_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": [
+    "temperature",
+    "humidity"
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "device_classes": [
+      "temperature",
+      "humidity"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "device_classes": [
+     "temperature",
+     "humidity"
+    ]
+   }
+  },
+  "valid": [
+   {
+    "value": "°C",
+    "ok": "°C"
+   },
+   {
+    "value": "%",
+    "ok": "%"
+   }
+  ],
+  "invalid": [
+   {
+    "value": "cats",
+    "error": "value must be one of [<UnitOfRatio.PERCENTAGE: '%'>, <UnitOfTemperature.KELVIN: 'K'>, <UnitOfTemperature.CELSIUS: '°C'>, <UnitOfTemperature.FAHRENHEIT: '°F'>] at 'selection'"
+   },
+   {
+    "value": "°",
+    "error": "value must be one of [<UnitOfRatio.PERCENTAGE: '%'>, <UnitOfTemperature.KELVIN: 'K'>, <UnitOfTemperature.CELSIUS: '°C'>, <UnitOfTemperature.FAHRENHEIT: '°F'>] at 'selection'"
+   },
+   {
+    "value": null,
+    "error": "value must be one of [<UnitOfRatio.PERCENTAGE: '%'>, <UnitOfTemperature.KELVIN: 'K'>, <UnitOfTemperature.CELSIUS: '°C'>, <UnitOfTemperature.FAHRENHEIT: '°F'>] at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_uom_selector_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": "aqi"
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "device_classes": [
+      "aqi"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "device_classes": [
+     "aqi"
+    ]
+   }
+  },
+  "valid": [
+   {
+    "value": null,
+    "ok": null
+   }
+  ],
+  "invalid": [
+   {
+    "value": "cats",
+    "error": "value must be one of [None] at 'selection'"
+   },
+   {
+    "value": "%",
+    "error": "value must be one of [None] at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_uom_selector_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": "monetary"
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "device_classes": [
+      "monetary"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "device_classes": [
+     "monetary"
+    ]
+   }
+  },
+  "valid": [
+   {
+    "value": "EUR",
+    "ok": "EUR"
+   },
+   {
+    "value": "USD",
+    "ok": "USD"
+   },
+   {
+    "value": null,
+    "ok": null
+   }
+  ],
+  "invalid": [
+   {
+    "value": 5,
+    "error": "expected None or str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_uom_selector_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": [
+    "temperature",
+    "monetary"
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "device_classes": [
+      "temperature",
+      "monetary"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "device_classes": [
+     "temperature",
+     "monetary"
+    ]
+   }
+  },
+  "valid": [
+   {
+    "value": "°C",
+    "ok": "°C"
+   },
+   {
+    "value": "EUR",
+    "ok": "EUR"
+   }
+  ],
+  "invalid": [
+   {
+    "value": 5,
+    "error": "expected None or str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_uom_selector_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": [
+    "temperature",
+    "enum"
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "device_classes": [
+      "temperature",
+      "enum"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "device_classes": [
+     "temperature",
+     "enum"
+    ]
+   }
+  },
+  "valid": [
+   {
+    "value": "°C",
+    "ok": "°C"
+   },
+   {
+    "value": null,
+    "ok": null
+   }
+  ],
+  "invalid": [
+   {
+    "value": "cats",
+    "error": "value must be one of [None, <UnitOfTemperature.CELSIUS: '°C'>, <UnitOfTemperature.KELVIN: 'K'>, <UnitOfTemperature.FAHRENHEIT: '°F'>] at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_uom_selector_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "state_classes": "measurement_angle"
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "state_classes": [
+      "measurement_angle"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "state_classes": [
+     "measurement_angle"
+    ]
+   }
+  },
+  "valid": [],
+  "invalid": [
+   {
+    "value": null,
+    "error": "value must be one of ['°'] at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_uom_selector_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "state_classes": [
+    "measurement_angle",
+    "measurement"
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "state_classes": [
+      "measurement_angle",
+      "measurement"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "state_classes": [
+     "measurement_angle",
+     "measurement"
+    ]
+   }
+  },
+  "valid": [
+   {
+    "value": "°",
+    "ok": "°"
+   },
+   {
+    "value": "%",
+    "ok": "%"
+   },
+   {
+    "value": "cats",
+    "ok": "cats"
+   },
+   {
+    "value": null,
+    "ok": null
+   }
+  ],
+  "invalid": [
+   {
+    "value": 5,
+    "error": "expected None or str at 'selection'"
+   }
+  ]
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": null,
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {}
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {}
+  }
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {},
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {}
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {}
+  }
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "state_classes": "total"
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "state_classes": [
+      "total"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "state_classes": [
+     "total"
+    ]
+   }
+  }
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "state_classes": null
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "state_classes": null
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "state_classes": null
+   }
+  }
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "state_classes": "invalid"
+  },
+  "config_error": "value must be one of ['measurement', 'measurement_angle', 'total', 'total_increasing'] at 'state_classes[0]'"
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "state_classes": [
+    "total"
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "state_classes": [
+      "total"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "state_classes": [
+     "total"
+    ]
+   }
+  }
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "state_classes": [
+    "invalid"
+   ]
+  },
+  "config_error": "value must be one of ['measurement', 'measurement_angle', 'total', 'total_increasing'] at 'state_classes[0]'"
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": null
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "device_classes": null
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "device_classes": null
+   }
+  }
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": "date"
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "device_classes": [
+      "date"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "device_classes": [
+     "date"
+    ]
+   }
+  }
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": "enum"
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "device_classes": [
+      "enum"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "device_classes": [
+     "enum"
+    ]
+   }
+  }
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": "temperature"
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "device_classes": [
+      "temperature"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "device_classes": [
+     "temperature"
+    ]
+   }
+  }
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": "invalid"
+  },
+  "config_error": "value must be one of ['absolute_humidity', 'apparent_power', 'aqi', 'area', 'atmospheric_pressure', 'battery', 'blood_glucose_concentration', 'carbon_dioxide', 'carbon_monoxide', 'conductivity', 'current', 'data_rate', 'data_size', 'date', 'distance', 'duration', 'energy', 'energy_distance', 'energy_storage', 'enum', 'frequency', 'gas', 'humidity', 'illuminance', 'irradiance', 'moisture', 'monetary', 'nitrogen_dioxide', 'nitrogen_monoxide', 'nitrous_oxide', 'ozone', 'ph', 'pm1', 'pm10', 'pm25', 'pm4', 'power', 'power_factor', 'precipitation', 'precipitation_intensity', ...] (22 more not shown) at 'device_classes[0]'"
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": [
+    "temperature",
+    "humidity"
+   ]
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "device_classes": [
+      "temperature",
+      "humidity"
+     ]
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "device_classes": [
+     "temperature",
+     "humidity"
+    ]
+   }
+  }
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": [
+    "invalid"
+   ]
+  },
+  "config_error": "value must be one of ['absolute_humidity', 'apparent_power', 'aqi', 'area', 'atmospheric_pressure', 'battery', 'blood_glucose_concentration', 'carbon_dioxide', 'carbon_monoxide', 'conductivity', 'current', 'data_rate', 'data_size', 'date', 'distance', 'duration', 'energy', 'energy_distance', 'energy_storage', 'enum', 'frequency', 'gas', 'humidity', 'illuminance', 'irradiance', 'moisture', 'monetary', 'nitrogen_dioxide', 'nitrogen_monoxide', 'nitrous_oxide', 'ozone', 'ph', 'pm1', 'pm10', 'pm25', 'pm4', 'power', 'power_factor', 'precipitation', 'precipitation_intensity', ...] (22 more not shown) at 'device_classes[0]'"
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "context": {}
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "context": {}
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "context": {}
+   }
+  }
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "context": {
+    "filter_device_class": "device_class"
+   }
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "context": {
+      "filter_device_class": "device_class"
+     }
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "context": {
+     "filter_device_class": "device_class"
+    }
+   }
+  }
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "context": {
+    "filter_device_class": "device_class",
+    "filter_state_class": "state_class"
+   }
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "context": {
+      "filter_device_class": "device_class",
+      "filter_state_class": "state_class"
+     }
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "context": {
+     "filter_device_class": "device_class",
+     "filter_state_class": "state_class"
+    }
+   }
+  }
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "context": {
+    "filter_entity": "entity_id"
+   }
+  },
+  "config_error": "not a valid option at 'context.filter_entity'"
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "context": {
+    "filter_device_class": 1
+   }
+  },
+  "config_error": "expected str at 'context.filter_device_class'"
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "context": "device_class"
+  },
+  "config_error": "expected a mapping at 'context'"
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": "temperature",
+   "context": {
+    "filter_state_class": "state_class"
+   }
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "device_classes": [
+      "temperature"
+     ],
+     "context": {
+      "filter_state_class": "state_class"
+     }
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "device_classes": [
+     "temperature"
+    ],
+    "context": {
+     "filter_state_class": "state_class"
+    }
+   }
+  }
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "state_classes": "measurement",
+   "context": {
+    "filter_device_class": "device_class"
+   }
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "state_classes": [
+      "measurement"
+     ],
+     "context": {
+      "filter_device_class": "device_class"
+     }
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "state_classes": [
+     "measurement"
+    ],
+    "context": {
+     "filter_device_class": "device_class"
+    }
+   }
+  }
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": null,
+   "context": {
+    "filter_device_class": "dc"
+   }
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "device_classes": null,
+     "context": {
+      "filter_device_class": "dc"
+     }
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "device_classes": null,
+    "context": {
+     "filter_device_class": "dc"
+    }
+   }
+  }
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "state_classes": [],
+   "context": {
+    "filter_state_class": "sc"
+   }
+  },
+  "serialized": {
+   "selector": {
+    "unit_of_measurement": {
+     "state_classes": [],
+     "context": {
+      "filter_state_class": "sc"
+     }
+    }
+   }
+  },
+  "normalized": {
+   "unit_of_measurement": {
+    "state_classes": [],
+    "context": {
+     "filter_state_class": "sc"
+    }
+   }
+  }
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "device_classes": "temperature",
+   "context": {
+    "filter_device_class": "device_class"
+   }
+  },
+  "config_error": "Context key filter_device_class can not be used with device_classes"
+ },
+ {
+  "test": "test_uom_selector_validate_schema",
+  "type": "unit_of_measurement",
+  "config": {
+   "state_classes": [
+    "measurement"
+   ],
+   "context": {
+    "filter_state_class": "state_class"
+   }
+  },
+  "config_error": "Context key filter_state_class can not be used with state_classes"
+ }
+]

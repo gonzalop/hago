@@ -1,16 +1,19 @@
 // Package selector is helpers/selector: the selectors' config schemas,
-// which fill in the defaults services.yaml leaves out.
+// which fill in the defaults services.yaml leaves out, and selector
+// instances that validate selections in config flow forms.
 //
-// shortcut: only the selectors hago's embedded services.yaml files use are
-// ported; another one is "Unknown selector type", and the services golden
-// test fails when an embedded file needs it.
+// shortcut: only the selectors hago's embedded services.yaml files and the
+// ported config flows use are ported; another one is "Unknown selector
+// type", and the services golden test fails when an embedded file needs it.
 package selector
 
 import (
 	"fmt"
+	"sort"
 	"strings"
 
 	"github.com/gonzalop/hago/internal/components/light"
+	"github.com/gonzalop/hago/internal/components/sensor"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
@@ -100,17 +103,39 @@ func EnumValue(label string) schema.Validator {
 func supportedFeatures(v any) (any, error) {
 	mask := int64(0)
 	for _, f := range v.(*pyval.List).Items {
-		val, err := EnumValue("supported feature")(f)
-		if err != nil {
-			return nil, err
+		s := pyval.Str(f)
+		parts := strings.SplitN(s, ".", 3)
+		if len(parts) != 3 {
+			return nil, schema.Errorf("Invalid supported feature '" + s + "', expected <domain>.<enum>.<member>")
 		}
-		n, ok := val.(int64)
+		n, ok := enums[parts[0]+"."+parts[1]][parts[2]].(int64)
 		if !ok {
-			return nil, schema.Errorf("Unknown supported feature '" + pyval.Str(f) + "'")
+			return nil, schema.Errorf("Unknown supported feature '" + s + "'")
 		}
 		mask |= n
 	}
 	return mask, nil
+}
+
+// platformIn is In(DeviceClassSelector.SUPPORTED_PLATFORMS), whose
+// members are Platform enums.
+//
+// shortcut: no "did you mean" suggestion.
+func platformIn(v any) (any, error) {
+	if s, ok := v.(string); ok {
+		if _, ok := deviceClasses[s]; ok {
+			return s, nil
+		}
+	}
+	names := make([]string, 0, len(deviceClasses))
+	for k := range deviceClasses {
+		names = append(names, k)
+	}
+	sort.Strings(names)
+	for i, n := range names {
+		names[i] = "<EntityPlatforms." + strings.ToUpper(n) + ": '" + n + "'>"
+	}
+	return nil, schema.Errorf("value must be one of [" + strings.Join(names, ", ") + "]")
 }
 
 // entityID is cv.entity_id.
@@ -169,7 +194,7 @@ func init() {
 		"config_entry": configSchema(f(opt("integration"), schema.Str)),
 		"constant": configSchema(
 			f(opt("label"), schema.Str), f(opt("translation_key"), schema.String),
-			f(schema.Required("value"), schema.Any(schema.Str, schema.Int, schema.Bool))),
+			f(schema.Required("value"), schema.Msg(schema.Any(schema.Str, schema.Int, schema.Bool), "expected str or int or bool"))),
 		"duration": schema.All(configSchema(
 			f(opt("enable_day"), schema.Boolean),
 			f(def("enable_second", true), schema.Boolean),
@@ -252,6 +277,43 @@ func init() {
 		f(opt("label_field"), schema.Str),
 		f(opt("description_field"), schema.Str),
 		f(opt("translation_key"), schema.Str))
+	selectors["action"] = configSchema()
+	selectors["template"] = configSchema()
+	selectors["file"] = configSchema(f(schema.Required("accept"), schema.Str))
+	selectors["device"] = configSchema(
+		f(opt("integration"), schema.Str), f(opt("manufacturer"), schema.Str), f(opt("model"), schema.Str),
+		f(opt("entity"), schema.All(schema.EnsureList, schema.ListOf(schema.NewDict(schema.PreventExtra, entityFilter...).Validate))),
+		f(def("multiple", false), schema.Boolean),
+		f(opt("filter"), schema.All(schema.EnsureList, schema.ListOf(deviceFilter))))
+	selectors["device_class"] = configSchema(
+		f(schema.Required("domain"), platformIn),
+		f(def("multiple", false), schema.Boolean))
+	inStates := schema.In(strings2any(sensor.StateClasses)...)
+	selectors["state_class"] = configSchema(
+		f(def("multiple", false), schema.Boolean),
+		f(opt("state_classes"), schema.All(schema.EnsureList, schema.ListOf(schema.Str), schema.ListOf(inStates))))
+	uom := configSchema(
+		f(opt("device_classes"), schema.Any(schema.Literal(nil),
+			schema.All(schema.EnsureList, schema.ListOf(schema.In(strings2any(sensor.DeviceClasses)...))))),
+		f(opt("state_classes"), schema.Any(schema.Literal(nil), schema.All(schema.EnsureList, schema.ListOf(inStates)))),
+		f(opt("context"), schema.NewDict(schema.PreventExtra,
+			f(opt("filter_device_class"), schema.Str), f(opt("filter_state_class"), schema.Str)).Validate))
+	selectors["unit_of_measurement"] = func(v any) (any, error) {
+		out, err := uom(v)
+		if err != nil {
+			return nil, err
+		}
+		d := out.(*pyval.Dict)
+		ctx, _ := d.GetStr("context")
+		for _, p := range [][2]string{{"device_classes", "filter_device_class"}, {"state_classes", "filter_state_class"}} {
+			if pyval.Truthy(get(d, p[0])) && ctx != nil {
+				if _, ok := ctx.(*pyval.Dict).GetStr(p[1]); ok {
+					return nil, schema.Errorf("Context key " + p[1] + " can not be used with " + p[0])
+				}
+			}
+		}
+		return d, nil
+	}
 	Target = configSchema(
 		f(opt("entity"), schema.All(schema.EnsureList, schema.ListOf(schema.NewDict(schema.PreventExtra, entityFilter...).Validate))),
 		f(opt("device"), schema.All(schema.EnsureList, schema.ListOf(deviceFilter))),

@@ -26,6 +26,8 @@ type parser struct {
 	// endStack tracks the end tags the enclosing statements wait for, for
 	// error messages.
 	endStack [][]string
+	// tagStack is Jinja's _tag_stack: the statements being parsed.
+	tagStack []string
 }
 
 type parseError struct{ err *SyntaxError }
@@ -125,14 +127,14 @@ func (p *parser) failUnknownTag(t token) {
 		expected = append(expected, ends...)
 	}
 	if len(expected) == 0 {
-		p.fail(t.line, "Encountered unknown tag '%s'.", t.val)
+		p.fail(t.line, "Encountered unknown tag '%s'.%s", t.val, p.innermost())
 	}
 	inner := p.endStack[len(p.endStack)-1]
 	if slices.Contains(expected, t.val) {
-		p.fail(t.line, "Encountered unknown tag '%s'. You probably made a nesting mistake. Jinja is expecting this tag, but currently looking for %s.",
-			t.val, quoteJoin(inner))
+		p.fail(t.line, "Encountered unknown tag '%s'. You probably made a nesting mistake. Jinja is expecting this tag, but currently looking for %s.%s",
+			t.val, quoteJoin(inner), p.innermost())
 	}
-	p.fail(t.line, "Encountered unknown tag '%s'. Jinja was looking for the following tags: %s.", t.val, quoteJoin(inner))
+	p.fail(t.line, "Encountered unknown tag '%s'. Jinja was looking for the following tags: %s.%s", t.val, quoteJoin(inner), p.innermost())
 }
 
 func quoteJoin(names []string) string {
@@ -156,7 +158,7 @@ func (p *parser) subparse(ends []string) []Stmt {
 		switch t.kind {
 		case tokEOF:
 			if ends != nil {
-				p.fail(t.line, "Unexpected end of template. Jinja was looking for the following tags: %s.", quoteJoin(ends))
+				p.fail(t.line, "Unexpected end of template. Jinja was looking for the following tags: %s.%s", quoteJoin(ends), p.innermost())
 			}
 			return body
 		case tokData:
@@ -198,6 +200,13 @@ func (p *parser) parseStatement() []Stmt {
 		p.fail(t.line, "tag name expected")
 	}
 	at := pos{t.line}
+	p.tagStack = append(p.tagStack, t.val)
+	popped := false
+	defer func() {
+		if !popped {
+			p.tagStack = p.tagStack[:len(p.tagStack)-1]
+		}
+	}()
 	switch t.val {
 	case "if":
 		p.next()
@@ -262,8 +271,18 @@ func (p *parser) parseStatement() []Stmt {
 	case "block", "extends", "autoescape":
 		p.fail(t.line, "the '%s' tag is not supported", t.val)
 	}
+	popped = true
+	p.tagStack = p.tagStack[:len(p.tagStack)-1]
 	p.failUnknownTag(t)
 	return nil
+}
+
+// innermost is _fail_ut_eof's last sentence: the innermost open block.
+func (p *parser) innermost() string {
+	if len(p.tagStack) == 0 {
+		return ""
+	}
+	return " The innermost block that needs to be closed is '" + p.tagStack[len(p.tagStack)-1] + "'."
 }
 
 func (p *parser) parseIf(at pos) *If {

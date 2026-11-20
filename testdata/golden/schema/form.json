@@ -1,0 +1,1355 @@
+[
+ {
+  "schema": "basic",
+  "serialized": [
+   {
+    "type": "string",
+    "name": "name",
+    "required": true
+   },
+   {
+    "type": "boolean",
+    "name": "enabled",
+    "required": false,
+    "optional": true,
+    "default": true
+   },
+   {
+    "type": "integer",
+    "valueMin": 1,
+    "valueMax": 10,
+    "name": "count",
+    "required": false,
+    "optional": true
+   },
+   {
+    "type": "float",
+    "valueMin": 0.1,
+    "valueMax": 1,
+    "name": "ratio",
+    "required": false,
+    "optional": true,
+    "default": 0.5
+   },
+   {
+    "type": "select",
+    "options": [
+     [
+      "a",
+      "a"
+     ],
+     [
+      "b",
+      "b"
+     ]
+    ],
+    "name": "mode",
+    "required": true,
+    "default": "a"
+   },
+   {
+    "type": "select",
+    "options": [
+     [
+      "x",
+      "Ex"
+     ],
+     [
+      "y",
+      "Why"
+     ]
+    ],
+    "name": "labelled",
+    "required": false,
+    "optional": true
+   },
+   {
+    "type": "integer",
+    "allow_none": true,
+    "name": "maybe",
+    "required": false,
+    "optional": true
+   },
+   {
+    "type": "string",
+    "name": "plain_str",
+    "required": false,
+    "optional": true
+   },
+   {
+    "type": "integer",
+    "name": "plain_int",
+    "required": false,
+    "optional": true
+   },
+   {
+    "type": "boolean",
+    "name": "plain_bool",
+    "required": false,
+    "optional": true
+   },
+   {
+    "type": "float",
+    "name": "plain_float",
+    "required": false,
+    "optional": true
+   },
+   {
+    "type": "constant",
+    "value": "fixed",
+    "name": "const",
+    "required": false,
+    "optional": true
+   },
+   {
+    "type": "string",
+    "lengthMin": 2,
+    "lengthMax": 5,
+    "name": "length",
+    "required": false,
+    "optional": true
+   },
+   {
+    "type": "integer",
+    "valueMin": 0,
+    "name": "positive",
+    "required": false,
+    "optional": true
+   },
+   {
+    "type": "string",
+    "name": "host",
+    "description": {
+     "suggested_value": "localhost"
+    },
+    "required": false,
+    "optional": true
+   }
+  ],
+  "suggested": [
+   {
+    "values": {
+     "name": "Kitchen",
+     "count": 3,
+     "unknown": 1,
+     "host": "h"
+    },
+    "serialized": [
+     {
+      "type": "string",
+      "name": "name",
+      "description": {
+       "suggested_value": "Kitchen"
+      },
+      "required": true
+     },
+     {
+      "type": "boolean",
+      "name": "enabled",
+      "required": false,
+      "optional": true,
+      "default": true
+     },
+     {
+      "type": "integer",
+      "valueMin": 1,
+      "valueMax": 10,
+      "name": "count",
+      "description": {
+       "suggested_value": 3
+      },
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "float",
+      "valueMin": 0.1,
+      "valueMax": 1,
+      "name": "ratio",
+      "required": false,
+      "optional": true,
+      "default": 0.5
+     },
+     {
+      "type": "select",
+      "options": [
+       [
+        "a",
+        "a"
+       ],
+       [
+        "b",
+        "b"
+       ]
+      ],
+      "name": "mode",
+      "required": true,
+      "default": "a"
+     },
+     {
+      "type": "select",
+      "options": [
+       [
+        "x",
+        "Ex"
+       ],
+       [
+        "y",
+        "Why"
+       ]
+      ],
+      "name": "labelled",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "integer",
+      "allow_none": true,
+      "name": "maybe",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "string",
+      "name": "plain_str",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "integer",
+      "name": "plain_int",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "boolean",
+      "name": "plain_bool",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "float",
+      "name": "plain_float",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "constant",
+      "value": "fixed",
+      "name": "const",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "string",
+      "lengthMin": 2,
+      "lengthMax": 5,
+      "name": "length",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "integer",
+      "valueMin": 0,
+      "name": "positive",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "string",
+      "name": "host",
+      "description": {
+       "suggested_value": "h"
+      },
+      "required": false,
+      "optional": true
+     }
+    ]
+   },
+   {
+    "values": null,
+    "serialized": [
+     {
+      "type": "string",
+      "name": "name",
+      "required": true
+     },
+     {
+      "type": "boolean",
+      "name": "enabled",
+      "required": false,
+      "optional": true,
+      "default": true
+     },
+     {
+      "type": "integer",
+      "valueMin": 1,
+      "valueMax": 10,
+      "name": "count",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "float",
+      "valueMin": 0.1,
+      "valueMax": 1,
+      "name": "ratio",
+      "required": false,
+      "optional": true,
+      "default": 0.5
+     },
+     {
+      "type": "select",
+      "options": [
+       [
+        "a",
+        "a"
+       ],
+       [
+        "b",
+        "b"
+       ]
+      ],
+      "name": "mode",
+      "required": true,
+      "default": "a"
+     },
+     {
+      "type": "select",
+      "options": [
+       [
+        "x",
+        "Ex"
+       ],
+       [
+        "y",
+        "Why"
+       ]
+      ],
+      "name": "labelled",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "integer",
+      "allow_none": true,
+      "name": "maybe",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "string",
+      "name": "plain_str",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "integer",
+      "name": "plain_int",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "boolean",
+      "name": "plain_bool",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "float",
+      "name": "plain_float",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "constant",
+      "value": "fixed",
+      "name": "const",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "string",
+      "lengthMin": 2,
+      "lengthMax": 5,
+      "name": "length",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "integer",
+      "valueMin": 0,
+      "name": "positive",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "string",
+      "name": "host",
+      "description": {
+       "suggested_value": "localhost"
+      },
+      "required": false,
+      "optional": true
+     }
+    ]
+   },
+   {
+    "values": {},
+    "serialized": [
+     {
+      "type": "string",
+      "name": "name",
+      "required": true
+     },
+     {
+      "type": "boolean",
+      "name": "enabled",
+      "required": false,
+      "optional": true,
+      "default": true
+     },
+     {
+      "type": "integer",
+      "valueMin": 1,
+      "valueMax": 10,
+      "name": "count",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "float",
+      "valueMin": 0.1,
+      "valueMax": 1,
+      "name": "ratio",
+      "required": false,
+      "optional": true,
+      "default": 0.5
+     },
+     {
+      "type": "select",
+      "options": [
+       [
+        "a",
+        "a"
+       ],
+       [
+        "b",
+        "b"
+       ]
+      ],
+      "name": "mode",
+      "required": true,
+      "default": "a"
+     },
+     {
+      "type": "select",
+      "options": [
+       [
+        "x",
+        "Ex"
+       ],
+       [
+        "y",
+        "Why"
+       ]
+      ],
+      "name": "labelled",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "integer",
+      "allow_none": true,
+      "name": "maybe",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "string",
+      "name": "plain_str",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "integer",
+      "name": "plain_int",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "boolean",
+      "name": "plain_bool",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "float",
+      "name": "plain_float",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "constant",
+      "value": "fixed",
+      "name": "const",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "string",
+      "lengthMin": 2,
+      "lengthMax": 5,
+      "name": "length",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "integer",
+      "valueMin": 0,
+      "name": "positive",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "string",
+      "name": "host",
+      "description": {
+       "suggested_value": "localhost"
+      },
+      "required": false,
+      "optional": true
+     }
+    ]
+   }
+  ],
+  "inputs": [
+   {
+    "input": {
+     "name": "n"
+    },
+    "ok": {
+     "name": "n",
+     "enabled": true,
+     "ratio": 0.5,
+     "mode": "a"
+    }
+   },
+   {
+    "input": {
+     "name": "n",
+     "count": "4",
+     "ratio": 2,
+     "maybe": null,
+     "labelled": "y",
+     "const": "fixed"
+    },
+    "ok": {
+     "name": "n",
+     "count": 4,
+     "ratio": 1,
+     "maybe": null,
+     "labelled": "y",
+     "const": "fixed",
+     "enabled": true,
+     "mode": "a"
+    }
+   },
+   {
+    "input": {
+     "name": 5
+    },
+    "ok": {
+     "name": "5",
+     "enabled": true,
+     "ratio": 0.5,
+     "mode": "a"
+    }
+   },
+   {
+    "input": {},
+    "error": "required key not provided at 'name'",
+    "schema_errors": {
+     "name": "required key not provided"
+    }
+   },
+   {
+    "input": {
+     "name": "n",
+     "extra": 1
+    },
+    "error": "not a valid option at 'extra'",
+    "schema_errors": {
+     "base": [
+      "not a valid option at 'extra'"
+     ]
+    }
+   },
+   {
+    "input": {
+     "name": "n",
+     "count": 0,
+     "mode": "c",
+     "plain_int": "1",
+     "length": "x",
+     "positive": -1
+    },
+    "error": "value must be at least 1 at 'count'",
+    "schema_errors": {
+     "count": "value must be at least 1",
+     "mode": "value must be one of ['a', 'b']",
+     "plain_int": "expected int",
+     "length": "length of value must be at least 2",
+     "positive": "value must be at least 0"
+    }
+   },
+   {
+    "input": {
+     "name": "n",
+     "const": "other",
+     "maybe": "x",
+     "plain_bool": 1,
+     "plain_float": 1
+    },
+    "error": "not a valid value at 'const'",
+    "schema_errors": {
+     "const": "not a valid value",
+     "maybe": "expected int",
+     "plain_bool": "expected bool"
+    }
+   }
+  ]
+ },
+ {
+  "schema": "selectors",
+  "serialized": [
+   {
+    "selector": {
+     "entity": {
+      "domain": [
+       "sensor"
+      ],
+      "multiple": true,
+      "reorder": false
+     }
+    },
+    "name": "entities",
+    "required": true
+   },
+   {
+    "selector": {
+     "boolean": {}
+    },
+    "name": "hide_members",
+    "required": false,
+    "optional": true,
+    "default": false
+   },
+   {
+    "selector": {
+     "select": {
+      "options": [
+       "min",
+       "max",
+       "mean"
+      ],
+      "translation_key": "type",
+      "mode": "dropdown",
+      "multiple": false,
+      "custom_value": false,
+      "sort": false
+     }
+    },
+    "name": "type",
+    "required": true
+   },
+   {
+    "selector": {
+     "number": {
+      "min": 0.0,
+      "max": 6.0,
+      "mode": "box",
+      "step": 1.0
+     }
+    },
+    "name": "round_digits",
+    "required": false,
+    "optional": true,
+    "default": 2
+   },
+   {
+    "selector": {
+     "template": {}
+    },
+    "name": "state",
+    "required": false,
+    "optional": true
+   },
+   {
+    "selector": {
+     "duration": {
+      "enable_second": true
+     }
+    },
+    "name": "delay",
+    "required": false,
+    "optional": true
+   },
+   {
+    "selector": {
+     "device_class": {
+      "domain": "sensor",
+      "multiple": false
+     }
+    },
+    "name": "device_class",
+    "required": false,
+    "optional": true
+   },
+   {
+    "selector": {
+     "unit_of_measurement": {}
+    },
+    "name": "unit",
+    "required": false,
+    "optional": true
+   },
+   {
+    "selector": {
+     "state_class": {
+      "multiple": false
+     }
+    },
+    "name": "state_class",
+    "required": false,
+    "optional": true
+   },
+   {
+    "selector": {
+     "device": {
+      "multiple": false
+     }
+    },
+    "name": "device_id",
+    "required": false,
+    "optional": true
+   },
+   {
+    "selector": {
+     "action": {}
+    },
+    "name": "press",
+    "required": false,
+    "optional": true
+   }
+  ],
+  "suggested": [
+   {
+    "values": {
+     "entities": [
+      "sensor.a"
+     ],
+     "state": "{{ 1 }}"
+    },
+    "serialized": [
+     {
+      "selector": {
+       "entity": {
+        "domain": [
+         "sensor"
+        ],
+        "multiple": true,
+        "reorder": false
+       }
+      },
+      "name": "entities",
+      "description": {
+       "suggested_value": [
+        "sensor.a"
+       ]
+      },
+      "required": true
+     },
+     {
+      "selector": {
+       "boolean": {}
+      },
+      "name": "hide_members",
+      "required": false,
+      "optional": true,
+      "default": false
+     },
+     {
+      "selector": {
+       "select": {
+        "options": [
+         "min",
+         "max",
+         "mean"
+        ],
+        "translation_key": "type",
+        "mode": "dropdown",
+        "multiple": false,
+        "custom_value": false,
+        "sort": false
+       }
+      },
+      "name": "type",
+      "required": true
+     },
+     {
+      "selector": {
+       "number": {
+        "min": 0.0,
+        "max": 6.0,
+        "mode": "box",
+        "step": 1.0
+       }
+      },
+      "name": "round_digits",
+      "required": false,
+      "optional": true,
+      "default": 2
+     },
+     {
+      "selector": {
+       "template": {}
+      },
+      "name": "state",
+      "description": {
+       "suggested_value": "{{ 1 }}"
+      },
+      "required": false,
+      "optional": true
+     },
+     {
+      "selector": {
+       "duration": {
+        "enable_second": true
+       }
+      },
+      "name": "delay",
+      "required": false,
+      "optional": true
+     },
+     {
+      "selector": {
+       "device_class": {
+        "domain": "sensor",
+        "multiple": false
+       }
+      },
+      "name": "device_class",
+      "required": false,
+      "optional": true
+     },
+     {
+      "selector": {
+       "unit_of_measurement": {}
+      },
+      "name": "unit",
+      "required": false,
+      "optional": true
+     },
+     {
+      "selector": {
+       "state_class": {
+        "multiple": false
+       }
+      },
+      "name": "state_class",
+      "required": false,
+      "optional": true
+     },
+     {
+      "selector": {
+       "device": {
+        "multiple": false
+       }
+      },
+      "name": "device_id",
+      "required": false,
+      "optional": true
+     },
+     {
+      "selector": {
+       "action": {}
+      },
+      "name": "press",
+      "required": false,
+      "optional": true
+     }
+    ]
+   }
+  ],
+  "inputs": [
+   {
+    "input": {
+     "entities": [
+      "sensor.a",
+      "sensor.b"
+     ],
+     "type": "min"
+    },
+    "ok": {
+     "entities": [
+      "sensor.a",
+      "sensor.b"
+     ],
+     "type": "min",
+     "hide_members": false,
+     "round_digits": 2.0
+    }
+   },
+   {
+    "input": {
+     "entities": "sensor.a",
+     "type": "median"
+    },
+    "error": "Value should be a list at 'entities'",
+    "schema_errors": {
+     "entities": "Value should be a list",
+     "type": "value must be one of ['max', 'mean', 'min'], did you mean 'mean'?"
+    }
+   },
+   {
+    "input": {
+     "entities": [
+      "light.a"
+     ],
+     "type": "max",
+     "round_digits": 9,
+     "state": "{{ x "
+    },
+    "error": "Entity light.a belongs to domain light, expected ['sensor'] at 'entities[0]'",
+    "schema_errors": {
+     "base": [
+      "Entity light.a belongs to domain light, expected ['sensor'] at 'entities[0]'"
+     ],
+     "round_digits": "Value 9.0 is too large",
+     "state": "invalid template (TemplateSyntaxError: unexpected end of template, expected 'end of print statement'.)"
+    }
+   },
+   {
+    "input": {
+     "entities": [],
+     "type": "mean",
+     "delay": {
+      "seconds": 5
+     },
+     "device_class": "temperature",
+     "unit": "°C",
+     "state_class": "measurement",
+     "device_id": "abc",
+     "press": [
+      {
+       "action": "x.y"
+      }
+     ]
+    },
+    "ok": {
+     "entities": [],
+     "type": "mean",
+     "delay": {
+      "seconds": 5
+     },
+     "device_class": "temperature",
+     "unit": "°C",
+     "state_class": "measurement",
+     "device_id": "abc",
+     "press": [
+      {
+       "action": "x.y"
+      }
+     ],
+     "hide_members": false,
+     "round_digits": 2.0
+    }
+   },
+   {
+    "input": {
+     "entities": [],
+     "type": "mean",
+     "delay": {},
+     "device_class": "nope",
+     "state_class": "x"
+    },
+    "error": "at least one of ['days', 'hours', 'minutes', 'seconds', 'milliseconds'] is required at 'delay'",
+    "schema_errors": {
+     "delay": "at least one of ['days', 'hours', 'minutes', 'seconds', 'milliseconds'] is required",
+     "device_class": "value must be one of ['absolute_humidity', 'apparent_power', 'aqi', 'area', 'atmospheric_pressure', 'battery', 'blood_glucose_concentration', 'carbon_dioxide', 'carbon_monoxide', 'conductivity', 'current', 'data_rate', 'data_size', 'date', 'distance', 'duration', 'energy', 'energy_distance', 'energy_storage', 'enum', 'frequency', 'gas', 'humidity', 'illuminance', 'irradiance', 'moisture', 'monetary', 'nitrogen_dioxide', 'nitrogen_monoxide', 'nitrous_oxide', 'ozone', 'ph', 'pm1', 'pm10', 'pm25', 'pm4', 'power', 'power_factor', 'precipitation', 'precipitation_intensity', ...] (22 more not shown)",
+     "state_class": "value must be one of ['measurement', 'measurement_angle', 'total', 'total_increasing']"
+    }
+   }
+  ]
+ },
+ {
+  "schema": "sections",
+  "serialized": [
+   {
+    "type": "string",
+    "name": "broker",
+    "required": true
+   },
+   {
+    "type": "integer",
+    "valueMin": 0,
+    "name": "port",
+    "required": false,
+    "optional": true,
+    "default": 1883
+   },
+   {
+    "selector": {
+     "text": {
+      "multiline": false,
+      "multiple": false
+     }
+    },
+    "name": "username",
+    "required": false,
+    "optional": true
+   },
+   {
+    "selector": {
+     "text": {
+      "type": "password",
+      "multiline": false,
+      "multiple": false
+     }
+    },
+    "name": "password",
+    "required": true,
+    "secret": true
+   },
+   {
+    "type": "expandable",
+    "schema": [
+     {
+      "type": "integer",
+      "valueMin": 15,
+      "name": "keepalive",
+      "required": false,
+      "optional": true,
+      "default": 60
+     },
+     {
+      "selector": {
+       "file": {
+        "accept": ".key,application/pkcs8"
+       }
+      },
+      "name": "client_key",
+      "required": false,
+      "optional": true,
+      "secret": true
+     }
+    ],
+    "expanded": false,
+    "name": "advanced",
+    "required": false,
+    "optional": true
+   },
+   {
+    "type": "expandable",
+    "schema": [
+     {
+      "type": "boolean",
+      "name": "discovery",
+      "required": false,
+      "optional": true,
+      "default": true
+     }
+    ],
+    "expanded": true,
+    "name": "other",
+    "required": true
+   }
+  ],
+  "suggested": [
+   {
+    "values": {
+     "broker": "mqtt.local",
+     "password": "pw",
+     "advanced": {
+      "keepalive": 30
+     },
+     "other": {}
+    },
+    "serialized": [
+     {
+      "type": "string",
+      "name": "broker",
+      "description": {
+       "suggested_value": "mqtt.local"
+      },
+      "required": true
+     },
+     {
+      "type": "integer",
+      "valueMin": 0,
+      "name": "port",
+      "required": false,
+      "optional": true,
+      "default": 1883
+     },
+     {
+      "selector": {
+       "text": {
+        "multiline": false,
+        "multiple": false
+       }
+      },
+      "name": "username",
+      "required": false,
+      "optional": true
+     },
+     {
+      "selector": {
+       "text": {
+        "type": "password",
+        "multiline": false,
+        "multiple": false
+       }
+      },
+      "name": "password",
+      "description": {
+       "suggested_value": "pw"
+      },
+      "required": true,
+      "secret": true
+     },
+     {
+      "type": "expandable",
+      "schema": [
+       {
+        "type": "integer",
+        "valueMin": 15,
+        "name": "keepalive",
+        "description": {
+         "suggested_value": 30
+        },
+        "required": false,
+        "optional": true,
+        "default": 60
+       },
+       {
+        "selector": {
+         "file": {
+          "accept": ".key,application/pkcs8"
+         }
+        },
+        "name": "client_key",
+        "required": false,
+        "optional": true,
+        "secret": true
+       }
+      ],
+      "expanded": false,
+      "name": "advanced",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "expandable",
+      "schema": [
+       {
+        "type": "boolean",
+        "name": "discovery",
+        "required": false,
+        "optional": true,
+        "default": true
+       }
+      ],
+      "expanded": true,
+      "name": "other",
+      "required": true
+     }
+    ]
+   },
+   {
+    "values": {
+     "advanced": null
+    },
+    "serialized": [
+     {
+      "type": "string",
+      "name": "broker",
+      "required": true
+     },
+     {
+      "type": "integer",
+      "valueMin": 0,
+      "name": "port",
+      "required": false,
+      "optional": true,
+      "default": 1883
+     },
+     {
+      "selector": {
+       "text": {
+        "multiline": false,
+        "multiple": false
+       }
+      },
+      "name": "username",
+      "required": false,
+      "optional": true
+     },
+     {
+      "selector": {
+       "text": {
+        "type": "password",
+        "multiline": false,
+        "multiple": false
+       }
+      },
+      "name": "password",
+      "required": true,
+      "secret": true
+     },
+     {
+      "type": "expandable",
+      "schema": [
+       {
+        "type": "integer",
+        "valueMin": 15,
+        "name": "keepalive",
+        "required": false,
+        "optional": true,
+        "default": 60
+       },
+       {
+        "selector": {
+         "file": {
+          "accept": ".key,application/pkcs8"
+         }
+        },
+        "name": "client_key",
+        "required": false,
+        "optional": true,
+        "secret": true
+       }
+      ],
+      "expanded": false,
+      "name": "advanced",
+      "required": false,
+      "optional": true
+     },
+     {
+      "type": "expandable",
+      "schema": [
+       {
+        "type": "boolean",
+        "name": "discovery",
+        "required": false,
+        "optional": true,
+        "default": true
+       }
+      ],
+      "expanded": true,
+      "name": "other",
+      "required": true
+     }
+    ]
+   }
+  ],
+  "inputs": [
+   {
+    "input": {
+     "broker": "b",
+     "password": "p",
+     "other": {}
+    },
+    "ok": {
+     "broker": "b",
+     "password": "p",
+     "other": {
+      "discovery": true
+     },
+     "port": 1883
+    }
+   },
+   {
+    "input": {
+     "broker": "b",
+     "password": "p",
+     "advanced": {
+      "keepalive": 5
+     },
+     "other": {
+      "discovery": "no"
+     }
+    },
+    "error": "value must be at least 15 at 'advanced.keepalive'",
+    "schema_errors": {
+     "base": [
+      "value must be at least 15 at 'advanced.keepalive'"
+     ]
+    }
+   },
+   {
+    "input": {
+     "broker": "b",
+     "password": "p",
+     "advanced": {
+      "client_key": "nope"
+     },
+     "other": {
+      "x": 1
+     }
+    },
+    "error": "not a valid value: badly formed hexadecimal UUID string at 'advanced.client_key'",
+    "schema_errors": {
+     "base": [
+      "not a valid value: badly formed hexadecimal UUID string at 'advanced.client_key'",
+      "not a valid option at 'other.x'"
+     ]
+    }
+   },
+   {
+    "input": {
+     "broker": "b",
+     "password": "p"
+    },
+    "error": "required key not provided at 'other'",
+    "schema_errors": {
+     "other": "required key not provided"
+    }
+   },
+   {
+    "input": {
+     "password": 1,
+     "other": {}
+    },
+    "error": "expected str at 'password'",
+    "schema_errors": {
+     "password": "expected str",
+     "broker": "required key not provided"
+    }
+   }
+  ]
+ },
+ {
+  "schema": "empty",
+  "serialized": [],
+  "suggested": [],
+  "inputs": [
+   {
+    "input": {},
+    "ok": {}
+   },
+   {
+    "input": {
+     "a": 1
+    },
+    "error": "not a valid option at 'a'",
+    "schema_errors": {
+     "base": [
+      "not a valid option at 'a'"
+     ]
+    }
+   }
+  ]
+ }
+]

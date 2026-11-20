@@ -43,6 +43,26 @@ func Default(name string, v any) Key {
 	return Key{Name: name, hasDefault: true, def: func() any { return v }}
 }
 
+// RequiredDefault is probatio.Required(name, default=v).
+func RequiredDefault(name string, v any) Key {
+	return Key{Name: name, kind: required, hasDefault: true, def: func() any { return v }}
+}
+
+// IsRequired reports a Required marker.
+func (k Key) IsRequired() bool { return k.kind == required }
+
+// IsOptional reports an Optional marker (Exclusive and Inclusive are
+// Optional).
+func (k Key) IsOptional() bool { return k.kind == optional }
+
+// DefaultValue returns the marker's default.
+func (k Key) DefaultValue() (any, bool) {
+	if !k.hasDefault {
+		return nil, false
+	}
+	return k.def(), true
+}
+
 // Exclusive is probatio.Exclusive(name, group): at most one key of the
 // group may be present.
 func Exclusive(name, group string) Key { return Key{Name: name, exclusive: group} }
