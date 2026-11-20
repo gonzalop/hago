@@ -562,7 +562,7 @@ func (c *Component) removeDevice(_ *wsapi.Conn, m *wsapi.Msg, expectedEntry *str
 	if expectedEntry != nil && *expectedEntry != d.ConfigEntryID {
 		return &core.HomeAssistantError{Msg: "Config entry not in device"}
 	}
-	// shortcut: no config entries until stage 4, so none can remove its
-	// devices.
+	// shortcut: no integration has devices to remove yet (MQTT's come
+	// with discovery, stage 4f), so Integration.RemoveDevice is not called.
 	return &core.HomeAssistantError{Msg: "Unknown config entry"}
 }

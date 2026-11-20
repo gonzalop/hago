@@ -44056,5 +44056,3926 @@
    "group_issues": [],
    "wsev": []
   }
+ ],
+ "mqtt": [
+  {
+   "step": {
+    "op": "subscribe"
+   },
+   "sub": [
+    {
+     "id": 1,
+     "type": "event",
+     "event": []
+    },
+    {
+     "id": 1,
+     "type": "result",
+     "success": true,
+     "result": null
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "mqtt"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id1}",
+     "handler": "mqtt",
+     "data_schema": [
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "broker",
+       "required": true
+      },
+      {
+       "selector": {
+        "number": {
+         "mode": "box",
+         "min": 1.0,
+         "max": 65535.0,
+         "step": 1.0
+        }
+       },
+       "type": "integer",
+       "name": "port",
+       "required": true,
+       "default": 1883
+      },
+      {
+       "selector": {
+        "select": {
+         "options": [
+          "5",
+          "3.1.1",
+          "3.1"
+         ],
+         "mode": "dropdown",
+         "multiple": false,
+         "custom_value": false,
+         "sort": false
+        }
+       },
+       "name": "protocol",
+       "required": true,
+       "default": "5"
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "username",
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "password",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "password",
+       "required": false,
+       "optional": true,
+       "secret": true
+      },
+      {
+       "type": "expandable",
+       "schema": [
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_id",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "number": {
+           "mode": "box",
+           "min": 15.0,
+           "step": "any",
+           "unit_of_measurement": "sec"
+          }
+         },
+         "type": "integer",
+         "name": "keepalive",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "boolean": {}
+         },
+         "name": "set_client_cert",
+         "required": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.crt,.cer,.der,application/x-x509-user-cert"
+          }
+         },
+         "name": "client_cert",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.key,.der,.pk8,application/pkcs8"
+          }
+         },
+         "name": "client_key",
+         "required": false,
+         "optional": true,
+         "secret": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "password",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_key_password",
+         "required": false,
+         "optional": true,
+         "secret": true
+        },
+        {
+         "selector": {
+          "select": {
+           "options": [
+            "off",
+            "auto",
+            "custom"
+           ],
+           "mode": "dropdown",
+           "translation_key": "set_ca_cert",
+           "multiple": false,
+           "custom_value": false,
+           "sort": false
+          }
+         },
+         "name": "set_ca_cert",
+         "required": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.crt,.cer,.der,application/x-x509-ca-cert"
+          }
+         },
+         "name": "certificate",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "boolean": {}
+         },
+         "name": "tls_insecure",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "select": {
+           "options": [
+            {
+             "value": "tcp",
+             "label": "TCP"
+            },
+            {
+             "value": "websockets",
+             "label": "WebSocket"
+            }
+           ],
+           "mode": "dropdown",
+           "multiple": false,
+           "custom_value": false,
+           "sort": false
+          }
+         },
+         "name": "transport",
+         "required": true,
+         "default": "tcp"
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "ws_path",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": true,
+           "multiple": false
+          }
+         },
+         "name": "ws_headers",
+         "required": false,
+         "optional": true
+        }
+       ],
+       "expanded": false,
+       "name": "other_settings",
+       "required": true
+      }
+     ],
+     "errors": {},
+     "description_placeholders": null,
+     "last_step": null,
+     "preview": null,
+     "step_id": "broker"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "mqtt",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "broker"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "broker": "bad",
+     "username": "u",
+     "password": "p",
+     "other_settings": {
+      "set_client_cert": false,
+      "set_ca_cert": "off"
+     }
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id1}",
+     "handler": "mqtt",
+     "data_schema": [
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "broker",
+       "description": {
+        "suggested_value": "bad"
+       },
+       "required": true
+      },
+      {
+       "selector": {
+        "number": {
+         "mode": "box",
+         "min": 1.0,
+         "max": 65535.0,
+         "step": 1.0
+        }
+       },
+       "type": "integer",
+       "name": "port",
+       "description": {
+        "suggested_value": 1883
+       },
+       "required": true,
+       "default": 1883
+      },
+      {
+       "selector": {
+        "select": {
+         "options": [
+          "5",
+          "3.1.1",
+          "3.1"
+         ],
+         "mode": "dropdown",
+         "multiple": false,
+         "custom_value": false,
+         "sort": false
+        }
+       },
+       "name": "protocol",
+       "description": {
+        "suggested_value": "5"
+       },
+       "required": true,
+       "default": "5"
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "username",
+       "description": {
+        "suggested_value": "u"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "password",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "password",
+       "description": {
+        "suggested_value": "p"
+       },
+       "required": false,
+       "optional": true,
+       "secret": true
+      },
+      {
+       "type": "expandable",
+       "schema": [
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_id",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "number": {
+           "mode": "box",
+           "min": 15.0,
+           "step": "any",
+           "unit_of_measurement": "sec"
+          }
+         },
+         "type": "integer",
+         "name": "keepalive",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "boolean": {}
+         },
+         "name": "set_client_cert",
+         "description": {
+          "suggested_value": false
+         },
+         "required": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.crt,.cer,.der,application/x-x509-user-cert"
+          }
+         },
+         "name": "client_cert",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.key,.der,.pk8,application/pkcs8"
+          }
+         },
+         "name": "client_key",
+         "required": false,
+         "optional": true,
+         "secret": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "password",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_key_password",
+         "required": false,
+         "optional": true,
+         "secret": true
+        },
+        {
+         "selector": {
+          "select": {
+           "options": [
+            "off",
+            "auto",
+            "custom"
+           ],
+           "mode": "dropdown",
+           "translation_key": "set_ca_cert",
+           "multiple": false,
+           "custom_value": false,
+           "sort": false
+          }
+         },
+         "name": "set_ca_cert",
+         "description": {
+          "suggested_value": "off"
+         },
+         "required": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.crt,.cer,.der,application/x-x509-ca-cert"
+          }
+         },
+         "name": "certificate",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "boolean": {}
+         },
+         "name": "tls_insecure",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "select": {
+           "options": [
+            {
+             "value": "tcp",
+             "label": "TCP"
+            },
+            {
+             "value": "websockets",
+             "label": "WebSocket"
+            }
+           ],
+           "mode": "dropdown",
+           "multiple": false,
+           "custom_value": false,
+           "sort": false
+          }
+         },
+         "name": "transport",
+         "description": {
+          "suggested_value": "tcp"
+         },
+         "required": true,
+         "default": "tcp"
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "ws_path",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": true,
+           "multiple": false
+          }
+         },
+         "name": "ws_headers",
+         "required": false,
+         "optional": true
+        }
+       ],
+       "expanded": false,
+       "name": "other_settings",
+       "required": true
+      }
+     ],
+     "errors": {
+      "base": "cannot_connect"
+     },
+     "description_placeholders": null,
+     "last_step": null,
+     "preview": null,
+     "step_id": "broker"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "mqtt",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "broker"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "upload",
+    "file": "client.pem"
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "file_id": "{id2}"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "mqtt",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "broker"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "broker": "127.0.0.1",
+     "other_settings": {
+      "set_client_cert": true,
+      "client_cert": "@upload:0",
+      "set_ca_cert": "off"
+     }
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id1}",
+     "handler": "mqtt",
+     "data_schema": [
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "broker",
+       "description": {
+        "suggested_value": "127.0.0.1"
+       },
+       "required": true
+      },
+      {
+       "selector": {
+        "number": {
+         "mode": "box",
+         "min": 1.0,
+         "max": 65535.0,
+         "step": 1.0
+        }
+       },
+       "type": "integer",
+       "name": "port",
+       "description": {
+        "suggested_value": 1883
+       },
+       "required": true,
+       "default": 1883
+      },
+      {
+       "selector": {
+        "select": {
+         "options": [
+          "5",
+          "3.1.1",
+          "3.1"
+         ],
+         "mode": "dropdown",
+         "multiple": false,
+         "custom_value": false,
+         "sort": false
+        }
+       },
+       "name": "protocol",
+       "description": {
+        "suggested_value": "5"
+       },
+       "required": true,
+       "default": "5"
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "username",
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "password",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "password",
+       "required": false,
+       "optional": true,
+       "secret": true
+      },
+      {
+       "type": "expandable",
+       "schema": [
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_id",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "number": {
+           "mode": "box",
+           "min": 15.0,
+           "step": "any",
+           "unit_of_measurement": "sec"
+          }
+         },
+         "type": "integer",
+         "name": "keepalive",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "boolean": {}
+         },
+         "name": "set_client_cert",
+         "description": {
+          "suggested_value": true
+         },
+         "required": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.crt,.cer,.der,application/x-x509-user-cert"
+          }
+         },
+         "name": "client_cert",
+         "description": {
+          "suggested_value": "{id2}"
+         },
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.key,.der,.pk8,application/pkcs8"
+          }
+         },
+         "name": "client_key",
+         "required": false,
+         "optional": true,
+         "secret": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "password",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_key_password",
+         "required": false,
+         "optional": true,
+         "secret": true
+        },
+        {
+         "selector": {
+          "select": {
+           "options": [
+            "off",
+            "auto",
+            "custom"
+           ],
+           "mode": "dropdown",
+           "translation_key": "set_ca_cert",
+           "multiple": false,
+           "custom_value": false,
+           "sort": false
+          }
+         },
+         "name": "set_ca_cert",
+         "description": {
+          "suggested_value": "off"
+         },
+         "required": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.crt,.cer,.der,application/x-x509-ca-cert"
+          }
+         },
+         "name": "certificate",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "boolean": {}
+         },
+         "name": "tls_insecure",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "select": {
+           "options": [
+            {
+             "value": "tcp",
+             "label": "TCP"
+            },
+            {
+             "value": "websockets",
+             "label": "WebSocket"
+            }
+           ],
+           "mode": "dropdown",
+           "multiple": false,
+           "custom_value": false,
+           "sort": false
+          }
+         },
+         "name": "transport",
+         "description": {
+          "suggested_value": "tcp"
+         },
+         "required": true,
+         "default": "tcp"
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "ws_path",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": true,
+           "multiple": false
+          }
+         },
+         "name": "ws_headers",
+         "required": false,
+         "optional": true
+        }
+       ],
+       "expanded": false,
+       "name": "other_settings",
+       "required": true
+      }
+     ],
+     "errors": {
+      "base": "invalid_inclusion"
+     },
+     "description_placeholders": null,
+     "last_step": null,
+     "preview": null,
+     "step_id": "broker"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "mqtt",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "broker"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "upload",
+    "file": "bad.pem"
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "file_id": "{id3}"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "mqtt",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "broker"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "broker": "127.0.0.1",
+     "other_settings": {
+      "set_client_cert": false,
+      "set_ca_cert": "custom",
+      "certificate": "@upload:1"
+     }
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id1}",
+     "handler": "mqtt",
+     "data_schema": [
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "broker",
+       "description": {
+        "suggested_value": "127.0.0.1"
+       },
+       "required": true
+      },
+      {
+       "selector": {
+        "number": {
+         "mode": "box",
+         "min": 1.0,
+         "max": 65535.0,
+         "step": 1.0
+        }
+       },
+       "type": "integer",
+       "name": "port",
+       "description": {
+        "suggested_value": 1883
+       },
+       "required": true,
+       "default": 1883
+      },
+      {
+       "selector": {
+        "select": {
+         "options": [
+          "5",
+          "3.1.1",
+          "3.1"
+         ],
+         "mode": "dropdown",
+         "multiple": false,
+         "custom_value": false,
+         "sort": false
+        }
+       },
+       "name": "protocol",
+       "description": {
+        "suggested_value": "5"
+       },
+       "required": true,
+       "default": "5"
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "username",
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "password",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "password",
+       "required": false,
+       "optional": true,
+       "secret": true
+      },
+      {
+       "type": "expandable",
+       "schema": [
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_id",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "number": {
+           "mode": "box",
+           "min": 15.0,
+           "step": "any",
+           "unit_of_measurement": "sec"
+          }
+         },
+         "type": "integer",
+         "name": "keepalive",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "boolean": {}
+         },
+         "name": "set_client_cert",
+         "description": {
+          "suggested_value": false
+         },
+         "required": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.crt,.cer,.der,application/x-x509-user-cert"
+          }
+         },
+         "name": "client_cert",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.key,.der,.pk8,application/pkcs8"
+          }
+         },
+         "name": "client_key",
+         "required": false,
+         "optional": true,
+         "secret": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "password",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_key_password",
+         "required": false,
+         "optional": true,
+         "secret": true
+        },
+        {
+         "selector": {
+          "select": {
+           "options": [
+            "off",
+            "auto",
+            "custom"
+           ],
+           "mode": "dropdown",
+           "translation_key": "set_ca_cert",
+           "multiple": false,
+           "custom_value": false,
+           "sort": false
+          }
+         },
+         "name": "set_ca_cert",
+         "description": {
+          "suggested_value": "custom"
+         },
+         "required": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.crt,.cer,.der,application/x-x509-ca-cert"
+          }
+         },
+         "name": "certificate",
+         "description": {
+          "suggested_value": "{id3}"
+         },
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "boolean": {}
+         },
+         "name": "tls_insecure",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "select": {
+           "options": [
+            {
+             "value": "tcp",
+             "label": "TCP"
+            },
+            {
+             "value": "websockets",
+             "label": "WebSocket"
+            }
+           ],
+           "mode": "dropdown",
+           "multiple": false,
+           "custom_value": false,
+           "sort": false
+          }
+         },
+         "name": "transport",
+         "description": {
+          "suggested_value": "tcp"
+         },
+         "required": true,
+         "default": "tcp"
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "ws_path",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": true,
+           "multiple": false
+          }
+         },
+         "name": "ws_headers",
+         "required": false,
+         "optional": true
+        }
+       ],
+       "expanded": false,
+       "name": "other_settings",
+       "required": true
+      }
+     ],
+     "errors": {
+      "base": "bad_certificate"
+     },
+     "description_placeholders": null,
+     "last_step": null,
+     "preview": null,
+     "step_id": "broker"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "mqtt",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "broker"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "upload",
+    "file": "other.key"
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "file_id": "{id4}"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "mqtt",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "broker"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "broker": "127.0.0.1",
+     "other_settings": {
+      "set_client_cert": true,
+      "client_cert": "@upload:0",
+      "client_key": "@upload:2",
+      "set_ca_cert": "off"
+     }
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id1}",
+     "handler": "mqtt",
+     "data_schema": [
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "broker",
+       "description": {
+        "suggested_value": "127.0.0.1"
+       },
+       "required": true
+      },
+      {
+       "selector": {
+        "number": {
+         "mode": "box",
+         "min": 1.0,
+         "max": 65535.0,
+         "step": 1.0
+        }
+       },
+       "type": "integer",
+       "name": "port",
+       "description": {
+        "suggested_value": 1883
+       },
+       "required": true,
+       "default": 1883
+      },
+      {
+       "selector": {
+        "select": {
+         "options": [
+          "5",
+          "3.1.1",
+          "3.1"
+         ],
+         "mode": "dropdown",
+         "multiple": false,
+         "custom_value": false,
+         "sort": false
+        }
+       },
+       "name": "protocol",
+       "description": {
+        "suggested_value": "5"
+       },
+       "required": true,
+       "default": "5"
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "username",
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "password",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "password",
+       "required": false,
+       "optional": true,
+       "secret": true
+      },
+      {
+       "type": "expandable",
+       "schema": [
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_id",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "number": {
+           "mode": "box",
+           "min": 15.0,
+           "step": "any",
+           "unit_of_measurement": "sec"
+          }
+         },
+         "type": "integer",
+         "name": "keepalive",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "boolean": {}
+         },
+         "name": "set_client_cert",
+         "description": {
+          "suggested_value": true
+         },
+         "required": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.crt,.cer,.der,application/x-x509-user-cert"
+          }
+         },
+         "name": "client_cert",
+         "description": {
+          "suggested_value": "{id2}"
+         },
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.key,.der,.pk8,application/pkcs8"
+          }
+         },
+         "name": "client_key",
+         "description": {
+          "suggested_value": "{id4}"
+         },
+         "required": false,
+         "optional": true,
+         "secret": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "password",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_key_password",
+         "required": false,
+         "optional": true,
+         "secret": true
+        },
+        {
+         "selector": {
+          "select": {
+           "options": [
+            "off",
+            "auto",
+            "custom"
+           ],
+           "mode": "dropdown",
+           "translation_key": "set_ca_cert",
+           "multiple": false,
+           "custom_value": false,
+           "sort": false
+          }
+         },
+         "name": "set_ca_cert",
+         "description": {
+          "suggested_value": "off"
+         },
+         "required": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.crt,.cer,.der,application/x-x509-ca-cert"
+          }
+         },
+         "name": "certificate",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "boolean": {}
+         },
+         "name": "tls_insecure",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "select": {
+           "options": [
+            {
+             "value": "tcp",
+             "label": "TCP"
+            },
+            {
+             "value": "websockets",
+             "label": "WebSocket"
+            }
+           ],
+           "mode": "dropdown",
+           "multiple": false,
+           "custom_value": false,
+           "sort": false
+          }
+         },
+         "name": "transport",
+         "description": {
+          "suggested_value": "tcp"
+         },
+         "required": true,
+         "default": "tcp"
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "ws_path",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": true,
+           "multiple": false
+          }
+         },
+         "name": "ws_headers",
+         "required": false,
+         "optional": true
+        }
+       ],
+       "expanded": false,
+       "name": "other_settings",
+       "required": true
+      }
+     ],
+     "errors": {
+      "base": "bad_client_cert_key"
+     },
+     "description_placeholders": null,
+     "last_step": null,
+     "preview": null,
+     "step_id": "broker"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "mqtt",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "broker"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "broker": "127.0.0.1",
+     "other_settings": {
+      "set_client_cert": false,
+      "set_ca_cert": "auto",
+      "transport": "websockets",
+      "ws_headers": "[1]"
+     }
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id1}",
+     "handler": "mqtt",
+     "data_schema": [
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "broker",
+       "description": {
+        "suggested_value": "127.0.0.1"
+       },
+       "required": true
+      },
+      {
+       "selector": {
+        "number": {
+         "mode": "box",
+         "min": 1.0,
+         "max": 65535.0,
+         "step": 1.0
+        }
+       },
+       "type": "integer",
+       "name": "port",
+       "description": {
+        "suggested_value": 1883
+       },
+       "required": true,
+       "default": 1883
+      },
+      {
+       "selector": {
+        "select": {
+         "options": [
+          "5",
+          "3.1.1",
+          "3.1"
+         ],
+         "mode": "dropdown",
+         "multiple": false,
+         "custom_value": false,
+         "sort": false
+        }
+       },
+       "name": "protocol",
+       "description": {
+        "suggested_value": "5"
+       },
+       "required": true,
+       "default": "5"
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "username",
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "password",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "password",
+       "required": false,
+       "optional": true,
+       "secret": true
+      },
+      {
+       "type": "expandable",
+       "schema": [
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_id",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "number": {
+           "mode": "box",
+           "min": 15.0,
+           "step": "any",
+           "unit_of_measurement": "sec"
+          }
+         },
+         "type": "integer",
+         "name": "keepalive",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "boolean": {}
+         },
+         "name": "set_client_cert",
+         "description": {
+          "suggested_value": false
+         },
+         "required": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.crt,.cer,.der,application/x-x509-user-cert"
+          }
+         },
+         "name": "client_cert",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.key,.der,.pk8,application/pkcs8"
+          }
+         },
+         "name": "client_key",
+         "required": false,
+         "optional": true,
+         "secret": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "password",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_key_password",
+         "required": false,
+         "optional": true,
+         "secret": true
+        },
+        {
+         "selector": {
+          "select": {
+           "options": [
+            "off",
+            "auto",
+            "custom"
+           ],
+           "mode": "dropdown",
+           "translation_key": "set_ca_cert",
+           "multiple": false,
+           "custom_value": false,
+           "sort": false
+          }
+         },
+         "name": "set_ca_cert",
+         "description": {
+          "suggested_value": "auto"
+         },
+         "required": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.crt,.cer,.der,application/x-x509-ca-cert"
+          }
+         },
+         "name": "certificate",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "boolean": {}
+         },
+         "name": "tls_insecure",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "select": {
+           "options": [
+            {
+             "value": "tcp",
+             "label": "TCP"
+            },
+            {
+             "value": "websockets",
+             "label": "WebSocket"
+            }
+           ],
+           "mode": "dropdown",
+           "multiple": false,
+           "custom_value": false,
+           "sort": false
+          }
+         },
+         "name": "transport",
+         "description": {
+          "suggested_value": "websockets"
+         },
+         "required": true,
+         "default": "tcp"
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "ws_path",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": true,
+           "multiple": false
+          }
+         },
+         "name": "ws_headers",
+         "description": {
+          "suggested_value": "[1]"
+         },
+         "required": false,
+         "optional": true
+        }
+       ],
+       "expanded": false,
+       "name": "other_settings",
+       "required": true
+      }
+     ],
+     "errors": {
+      "base": "bad_ws_headers"
+     },
+     "description_placeholders": null,
+     "last_step": null,
+     "preview": null,
+     "step_id": "broker"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "mqtt",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "broker"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "upload",
+    "file": "ca.der"
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "file_id": "{id5}"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "mqtt",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "broker"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "upload",
+    "file": "client_key.der"
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "file_id": "{id6}"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "mqtt",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "broker"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "broker": "127.0.0.1",
+     "port": 1,
+     "protocol": "3.1.1",
+     "username": "u",
+     "password": "p",
+     "other_settings": {
+      "client_id": "hago",
+      "keepalive": 30,
+      "set_client_cert": true,
+      "client_cert": "@upload:0",
+      "client_key": "@upload:4",
+      "set_ca_cert": "custom",
+      "certificate": "@upload:3",
+      "tls_insecure": true,
+      "transport": "websockets",
+      "ws_path": "/mqtt",
+      "ws_headers": "{\"X-A\": \"b\"}"
+     }
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "create_entry",
+     "flow_id": "{id1}",
+     "handler": "mqtt",
+     "description": null,
+     "description_placeholders": null,
+     "title": "127.0.0.1",
+     "minor_version": 1,
+     "options": {},
+     "subentries": [],
+     "version": 2,
+     "result": {
+      "entry_id": "{id7}",
+      "domain": "mqtt",
+      "title": "127.0.0.1",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": true,
+      "supports_remove_device": true,
+      "supports_unload": true,
+      "supports_reconfigure": true,
+      "supported_subentry_types": {
+       "device": {
+        "supports_reconfigure": true
+       }
+      },
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id7}",
+     "domain": "mqtt",
+     "title": "127.0.0.1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": true,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "device": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "mqtt_data": [
+    [
+     {
+      "broker": "127.0.0.1",
+      "port": 1,
+      "protocol": "5",
+      "username": "u",
+      "password": "p",
+      "client_id": "hago",
+      "keepalive": 30,
+      "tls_insecure": true,
+      "transport": "websockets",
+      "ws_path": "/mqtt",
+      "ws_headers": {
+       "X-A": "b"
+      },
+      "certificate": "-----BEGIN CERTIFICATE-----\nMIIBhTCCASugAwIBAgIUCc7QkaV/lO+Z/FM85QDBMyqRlDYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAXMRUwEwYDVQQDDAxoYWdvIHRlc3QgQ0EwWTATBgcqhkjOPQIB\nBggqhkjOPQMBBwNCAARCGAeGyHMkrBJQSCAjQaqeGwcXkgUkQLsxv7DQ04yD6VNb\nBjqA/MJJpse9r1/cEJURummTy/HM28B1L2tP8foDo1MwUTAdBgNVHQ4EFgQUuVGV\n9Cd1uc+gXPPMFhpM+/pD6y4wHwYDVR0jBBgwFoAUuVGV9Cd1uc+gXPPMFhpM+/pD\n6y4wDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNIADBFAiBc41vLE0aTb9fr\na41adjF98hVUmgFzcZDuyRN1zhaMdgIhAPsxk+UN2CyRpQ9pRtxOHNkKlvJSZpSy\nSKra7X3Dm7Z1\n-----END CERTIFICATE-----\n",
+      "client_cert": "-----BEGIN CERTIFICATE-----\nMIIBeTCCAR6gAwIBAgIUddEh5LJr3pYeVxT88XA+zgDFXsYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAbMRkwFwYDVQQDDBBoYWdvIHRlc3QgY2xpZW50MFkwEwYHKoZI\nzj0CAQYIKoZIzj0DAQcDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTF\nxU6cp+q8nW90QtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9VqNCMEAwHQYDVR0OBBYE\nFJ2k68ZKgY+bAY1UErc+ZhIFkLY+MB8GA1UdIwQYMBaAFLlRlfQndbnPoFzzzBYa\nTPv6Q+suMAoGCCqGSM49BAMCA0kAMEYCIQCGqxZeBLwoXHDXU3VWhsc7QfLt8nPq\n2T1zxJ4EdW6bawIhAI5Ji+Bg3Ay82gOxCpnS3Ntc5cXvjjd9+ay28fCX7GzV\n-----END CERTIFICATE-----\n",
+      "client_key": "-----BEGIN EC PRIVATE KEY-----\nMHcCAQEEIE4a7nTd1TQsUObsnLiz4QJbXyuLpWnAI674x1ncUL+RoAoGCCqGSM49\nAwEHoUQDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTFxU6cp+q8nW90\nQtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9Vg==\n-----END EC PRIVATE KEY-----\n"
+     },
+     {}
+    ]
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "mqtt",
+     "entry_id": "@entry:0"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id8}",
+     "handler": "mqtt",
+     "data_schema": [
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "broker",
+       "description": {
+        "suggested_value": "127.0.0.1"
+       },
+       "required": true
+      },
+      {
+       "selector": {
+        "number": {
+         "mode": "box",
+         "min": 1.0,
+         "max": 65535.0,
+         "step": 1.0
+        }
+       },
+       "type": "integer",
+       "name": "port",
+       "description": {
+        "suggested_value": 1
+       },
+       "required": true,
+       "default": 1883
+      },
+      {
+       "selector": {
+        "select": {
+         "options": [
+          "5",
+          "3.1.1",
+          "3.1"
+         ],
+         "mode": "dropdown",
+         "multiple": false,
+         "custom_value": false,
+         "sort": false
+        }
+       },
+       "name": "protocol",
+       "description": {
+        "suggested_value": "5"
+       },
+       "required": true,
+       "default": "5"
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "username",
+       "description": {
+        "suggested_value": "u"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "password",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "password",
+       "description": {
+        "suggested_value": "__**password_not_changed**__"
+       },
+       "required": false,
+       "optional": true,
+       "secret": true
+      },
+      {
+       "type": "expandable",
+       "schema": [
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_id",
+         "description": {
+          "suggested_value": "hago"
+         },
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "number": {
+           "mode": "box",
+           "min": 15.0,
+           "step": "any",
+           "unit_of_measurement": "sec"
+          }
+         },
+         "type": "integer",
+         "name": "keepalive",
+         "description": {
+          "suggested_value": 30
+         },
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "boolean": {}
+         },
+         "name": "set_client_cert",
+         "description": {
+          "suggested_value": true
+         },
+         "required": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.crt,.cer,.der,application/x-x509-user-cert"
+          }
+         },
+         "name": "client_cert",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.key,.der,.pk8,application/pkcs8"
+          }
+         },
+         "name": "client_key",
+         "required": false,
+         "optional": true,
+         "secret": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "password",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "client_key_password",
+         "required": false,
+         "optional": true,
+         "secret": true
+        },
+        {
+         "selector": {
+          "select": {
+           "options": [
+            "off",
+            "auto",
+            "custom"
+           ],
+           "mode": "dropdown",
+           "translation_key": "set_ca_cert",
+           "multiple": false,
+           "custom_value": false,
+           "sort": false
+          }
+         },
+         "name": "set_ca_cert",
+         "description": {
+          "suggested_value": "custom"
+         },
+         "required": true
+        },
+        {
+         "selector": {
+          "file": {
+           "accept": ".pem,.crt,.cer,.der,application/x-x509-ca-cert"
+          }
+         },
+         "name": "certificate",
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "boolean": {}
+         },
+         "name": "tls_insecure",
+         "description": {
+          "suggested_value": true
+         },
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "select": {
+           "options": [
+            {
+             "value": "tcp",
+             "label": "TCP"
+            },
+            {
+             "value": "websockets",
+             "label": "WebSocket"
+            }
+           ],
+           "mode": "dropdown",
+           "multiple": false,
+           "custom_value": false,
+           "sort": false
+          }
+         },
+         "name": "transport",
+         "description": {
+          "suggested_value": "websockets"
+         },
+         "required": true,
+         "default": "tcp"
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": false,
+           "multiple": false
+          }
+         },
+         "name": "ws_path",
+         "description": {
+          "suggested_value": "/mqtt"
+         },
+         "required": false,
+         "optional": true
+        },
+        {
+         "selector": {
+          "text": {
+           "type": "text",
+           "multiline": true,
+           "multiple": false
+          }
+         },
+         "name": "ws_headers",
+         "description": {
+          "suggested_value": "{\"X-A\":\"b\"}"
+         },
+         "required": false,
+         "optional": true
+        }
+       ],
+       "expanded": false,
+       "name": "other_settings",
+       "required": true
+      }
+     ],
+     "errors": {},
+     "description_placeholders": null,
+     "last_step": null,
+     "preview": null,
+     "step_id": "broker"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id8}",
+     "handler": "mqtt",
+     "context": {
+      "source": "reconfigure",
+      "entry_id": "{id7}"
+     },
+     "step_id": "broker"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id7}",
+     "domain": "mqtt",
+     "title": "127.0.0.1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": true,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "device": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "mqtt_data": [
+    [
+     {
+      "broker": "127.0.0.1",
+      "port": 1,
+      "protocol": "5",
+      "username": "u",
+      "password": "p",
+      "client_id": "hago",
+      "keepalive": 30,
+      "tls_insecure": true,
+      "transport": "websockets",
+      "ws_path": "/mqtt",
+      "ws_headers": {
+       "X-A": "b"
+      },
+      "certificate": "-----BEGIN CERTIFICATE-----\nMIIBhTCCASugAwIBAgIUCc7QkaV/lO+Z/FM85QDBMyqRlDYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAXMRUwEwYDVQQDDAxoYWdvIHRlc3QgQ0EwWTATBgcqhkjOPQIB\nBggqhkjOPQMBBwNCAARCGAeGyHMkrBJQSCAjQaqeGwcXkgUkQLsxv7DQ04yD6VNb\nBjqA/MJJpse9r1/cEJURummTy/HM28B1L2tP8foDo1MwUTAdBgNVHQ4EFgQUuVGV\n9Cd1uc+gXPPMFhpM+/pD6y4wHwYDVR0jBBgwFoAUuVGV9Cd1uc+gXPPMFhpM+/pD\n6y4wDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNIADBFAiBc41vLE0aTb9fr\na41adjF98hVUmgFzcZDuyRN1zhaMdgIhAPsxk+UN2CyRpQ9pRtxOHNkKlvJSZpSy\nSKra7X3Dm7Z1\n-----END CERTIFICATE-----\n",
+      "client_cert": "-----BEGIN CERTIFICATE-----\nMIIBeTCCAR6gAwIBAgIUddEh5LJr3pYeVxT88XA+zgDFXsYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAbMRkwFwYDVQQDDBBoYWdvIHRlc3QgY2xpZW50MFkwEwYHKoZI\nzj0CAQYIKoZIzj0DAQcDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTF\nxU6cp+q8nW90QtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9VqNCMEAwHQYDVR0OBBYE\nFJ2k68ZKgY+bAY1UErc+ZhIFkLY+MB8GA1UdIwQYMBaAFLlRlfQndbnPoFzzzBYa\nTPv6Q+suMAoGCCqGSM49BAMCA0kAMEYCIQCGqxZeBLwoXHDXU3VWhsc7QfLt8nPq\n2T1zxJ4EdW6bawIhAI5Ji+Bg3Ay82gOxCpnS3Ntc5cXvjjd9+ay28fCX7GzV\n-----END CERTIFICATE-----\n",
+      "client_key": "-----BEGIN EC PRIVATE KEY-----\nMHcCAQEEIE4a7nTd1TQsUObsnLiz4QJbXyuLpWnAI674x1ncUL+RoAoGCCqGSM49\nAwEHoUQDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTFxU6cp+q8nW90\nQtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9Vg==\n-----END EC PRIVATE KEY-----\n"
+     },
+     {}
+    ]
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "broker": "127.0.0.1",
+     "port": 2,
+     "protocol": "5",
+     "username": "u",
+     "password": "__**password_not_changed**__",
+     "other_settings": {
+      "set_client_cert": true,
+      "set_ca_cert": "custom",
+      "transport": "tcp",
+      "ws_path": "/x"
+     }
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "abort",
+     "flow_id": "{id8}",
+     "handler": "mqtt",
+     "reason": "reconfigure_successful",
+     "description_placeholders": null,
+     "translation_domain": "homeassistant"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id7}",
+     "domain": "mqtt",
+     "title": "127.0.0.1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": true,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "device": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "mqtt_data": [
+    [
+     {
+      "broker": "127.0.0.1",
+      "port": 2,
+      "protocol": "5",
+      "username": "u",
+      "transport": "tcp",
+      "certificate": "-----BEGIN CERTIFICATE-----\nMIIBhTCCASugAwIBAgIUCc7QkaV/lO+Z/FM85QDBMyqRlDYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAXMRUwEwYDVQQDDAxoYWdvIHRlc3QgQ0EwWTATBgcqhkjOPQIB\nBggqhkjOPQMBBwNCAARCGAeGyHMkrBJQSCAjQaqeGwcXkgUkQLsxv7DQ04yD6VNb\nBjqA/MJJpse9r1/cEJURummTy/HM28B1L2tP8foDo1MwUTAdBgNVHQ4EFgQUuVGV\n9Cd1uc+gXPPMFhpM+/pD6y4wHwYDVR0jBBgwFoAUuVGV9Cd1uc+gXPPMFhpM+/pD\n6y4wDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNIADBFAiBc41vLE0aTb9fr\na41adjF98hVUmgFzcZDuyRN1zhaMdgIhAPsxk+UN2CyRpQ9pRtxOHNkKlvJSZpSy\nSKra7X3Dm7Z1\n-----END CERTIFICATE-----\n",
+      "client_cert": "-----BEGIN CERTIFICATE-----\nMIIBeTCCAR6gAwIBAgIUddEh5LJr3pYeVxT88XA+zgDFXsYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAbMRkwFwYDVQQDDBBoYWdvIHRlc3QgY2xpZW50MFkwEwYHKoZI\nzj0CAQYIKoZIzj0DAQcDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTF\nxU6cp+q8nW90QtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9VqNCMEAwHQYDVR0OBBYE\nFJ2k68ZKgY+bAY1UErc+ZhIFkLY+MB8GA1UdIwQYMBaAFLlRlfQndbnPoFzzzBYa\nTPv6Q+suMAoGCCqGSM49BAMCA0kAMEYCIQCGqxZeBLwoXHDXU3VWhsc7QfLt8nPq\n2T1zxJ4EdW6bawIhAI5Ji+Bg3Ay82gOxCpnS3Ntc5cXvjjd9+ay28fCX7GzV\n-----END CERTIFICATE-----\n",
+      "client_key": "-----BEGIN EC PRIVATE KEY-----\nMHcCAQEEIE4a7nTd1TQsUObsnLiz4QJbXyuLpWnAI674x1ncUL+RoAoGCCqGSM49\nAwEHoUQDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTFxU6cp+q8nW90\nQtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9Vg==\n-----END EC PRIVATE KEY-----\n",
+      "password": "p"
+     },
+     {}
+    ]
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "reauth",
+    "entry": "@entry:0"
+   },
+   "progress": [
+    {
+     "flow_id": "{id9}",
+     "handler": "mqtt",
+     "context": {
+      "source": "reauth",
+      "entry_id": "{id7}",
+      "title_placeholders": {
+       "name": "127.0.0.1"
+      },
+      "unique_id": null
+     },
+     "step_id": "reauth_confirm"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id7}",
+     "domain": "mqtt",
+     "title": "127.0.0.1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": true,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "device": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "mqtt_data": [
+    [
+     {
+      "broker": "127.0.0.1",
+      "port": 2,
+      "protocol": "5",
+      "username": "u",
+      "transport": "tcp",
+      "certificate": "-----BEGIN CERTIFICATE-----\nMIIBhTCCASugAwIBAgIUCc7QkaV/lO+Z/FM85QDBMyqRlDYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAXMRUwEwYDVQQDDAxoYWdvIHRlc3QgQ0EwWTATBgcqhkjOPQIB\nBggqhkjOPQMBBwNCAARCGAeGyHMkrBJQSCAjQaqeGwcXkgUkQLsxv7DQ04yD6VNb\nBjqA/MJJpse9r1/cEJURummTy/HM28B1L2tP8foDo1MwUTAdBgNVHQ4EFgQUuVGV\n9Cd1uc+gXPPMFhpM+/pD6y4wHwYDVR0jBBgwFoAUuVGV9Cd1uc+gXPPMFhpM+/pD\n6y4wDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNIADBFAiBc41vLE0aTb9fr\na41adjF98hVUmgFzcZDuyRN1zhaMdgIhAPsxk+UN2CyRpQ9pRtxOHNkKlvJSZpSy\nSKra7X3Dm7Z1\n-----END CERTIFICATE-----\n",
+      "client_cert": "-----BEGIN CERTIFICATE-----\nMIIBeTCCAR6gAwIBAgIUddEh5LJr3pYeVxT88XA+zgDFXsYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAbMRkwFwYDVQQDDBBoYWdvIHRlc3QgY2xpZW50MFkwEwYHKoZI\nzj0CAQYIKoZIzj0DAQcDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTF\nxU6cp+q8nW90QtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9VqNCMEAwHQYDVR0OBBYE\nFJ2k68ZKgY+bAY1UErc+ZhIFkLY+MB8GA1UdIwQYMBaAFLlRlfQndbnPoFzzzBYa\nTPv6Q+suMAoGCCqGSM49BAMCA0kAMEYCIQCGqxZeBLwoXHDXU3VWhsc7QfLt8nPq\n2T1zxJ4EdW6bawIhAI5Ji+Bg3Ay82gOxCpnS3Ntc5cXvjjd9+ay28fCX7GzV\n-----END CERTIFICATE-----\n",
+      "client_key": "-----BEGIN EC PRIVATE KEY-----\nMHcCAQEEIE4a7nTd1TQsUObsnLiz4QJbXyuLpWnAI674x1ncUL+RoAoGCCqGSM49\nAwEHoUQDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTFxU6cp+q8nW90\nQtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9Vg==\n-----END EC PRIVATE KEY-----\n",
+      "password": "p"
+     },
+     {}
+    ]
+   ],
+   "issues": [
+    [
+     "config_entry_reauth_mqtt_{id7}",
+     "config_entry_reauth",
+     "mqtt",
+     "error",
+     false,
+     {
+      "flow_id": "{id9}"
+     },
+     {
+      "name": "127.0.0.1"
+     }
+    ]
+   ],
+   "events": [],
+   "sub": [
+    {
+     "id": 1,
+     "type": "event",
+     "event": [
+      {
+       "type": "added",
+       "flow_id": "{id9}",
+       "flow": {
+        "flow_id": "{id9}",
+        "handler": "mqtt",
+        "context": {
+         "source": "reauth",
+         "entry_id": "{id7}",
+         "title_placeholders": {
+          "name": "127.0.0.1"
+         },
+         "unique_id": null
+        },
+        "step_id": "reauth_confirm"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "get",
+    "path": "flow/@progress:0"
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id9}",
+     "handler": "mqtt",
+     "data_schema": [
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "username",
+       "description": {
+        "suggested_value": "u"
+       },
+       "required": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "password",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "password",
+       "description": {
+        "suggested_value": "__**password_not_changed**__"
+       },
+       "required": true,
+       "secret": true
+      }
+     ],
+     "errors": {},
+     "description_placeholders": {
+      "name": "127.0.0.1"
+     },
+     "last_step": null,
+     "preview": null,
+     "step_id": "reauth_confirm"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id9}",
+     "handler": "mqtt",
+     "context": {
+      "source": "reauth",
+      "entry_id": "{id7}",
+      "title_placeholders": {
+       "name": "127.0.0.1"
+      },
+      "unique_id": null
+     },
+     "step_id": "reauth_confirm"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id7}",
+     "domain": "mqtt",
+     "title": "127.0.0.1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": true,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "device": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "mqtt_data": [
+    [
+     {
+      "broker": "127.0.0.1",
+      "port": 2,
+      "protocol": "5",
+      "username": "u",
+      "transport": "tcp",
+      "certificate": "-----BEGIN CERTIFICATE-----\nMIIBhTCCASugAwIBAgIUCc7QkaV/lO+Z/FM85QDBMyqRlDYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAXMRUwEwYDVQQDDAxoYWdvIHRlc3QgQ0EwWTATBgcqhkjOPQIB\nBggqhkjOPQMBBwNCAARCGAeGyHMkrBJQSCAjQaqeGwcXkgUkQLsxv7DQ04yD6VNb\nBjqA/MJJpse9r1/cEJURummTy/HM28B1L2tP8foDo1MwUTAdBgNVHQ4EFgQUuVGV\n9Cd1uc+gXPPMFhpM+/pD6y4wHwYDVR0jBBgwFoAUuVGV9Cd1uc+gXPPMFhpM+/pD\n6y4wDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNIADBFAiBc41vLE0aTb9fr\na41adjF98hVUmgFzcZDuyRN1zhaMdgIhAPsxk+UN2CyRpQ9pRtxOHNkKlvJSZpSy\nSKra7X3Dm7Z1\n-----END CERTIFICATE-----\n",
+      "client_cert": "-----BEGIN CERTIFICATE-----\nMIIBeTCCAR6gAwIBAgIUddEh5LJr3pYeVxT88XA+zgDFXsYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAbMRkwFwYDVQQDDBBoYWdvIHRlc3QgY2xpZW50MFkwEwYHKoZI\nzj0CAQYIKoZIzj0DAQcDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTF\nxU6cp+q8nW90QtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9VqNCMEAwHQYDVR0OBBYE\nFJ2k68ZKgY+bAY1UErc+ZhIFkLY+MB8GA1UdIwQYMBaAFLlRlfQndbnPoFzzzBYa\nTPv6Q+suMAoGCCqGSM49BAMCA0kAMEYCIQCGqxZeBLwoXHDXU3VWhsc7QfLt8nPq\n2T1zxJ4EdW6bawIhAI5Ji+Bg3Ay82gOxCpnS3Ntc5cXvjjd9+ay28fCX7GzV\n-----END CERTIFICATE-----\n",
+      "client_key": "-----BEGIN EC PRIVATE KEY-----\nMHcCAQEEIE4a7nTd1TQsUObsnLiz4QJbXyuLpWnAI674x1ncUL+RoAoGCCqGSM49\nAwEHoUQDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTFxU6cp+q8nW90\nQtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9Vg==\n-----END EC PRIVATE KEY-----\n",
+      "password": "p"
+     },
+     {}
+    ]
+   ],
+   "issues": [
+    [
+     "config_entry_reauth_mqtt_{id7}",
+     "config_entry_reauth",
+     "mqtt",
+     "error",
+     false,
+     {
+      "flow_id": "{id9}"
+     },
+     {
+      "name": "127.0.0.1"
+     }
+    ]
+   ],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@progress:0",
+    "body": {
+     "username": "u",
+     "password": "wrong"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id9}",
+     "handler": "mqtt",
+     "data_schema": [
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "username",
+       "description": {
+        "suggested_value": "u"
+       },
+       "required": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "password",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "password",
+       "description": {
+        "suggested_value": "__**password_not_changed**__"
+       },
+       "required": true,
+       "secret": true
+      }
+     ],
+     "errors": {
+      "base": "invalid_auth"
+     },
+     "description_placeholders": {
+      "name": "127.0.0.1"
+     },
+     "last_step": null,
+     "preview": null,
+     "step_id": "reauth_confirm"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id9}",
+     "handler": "mqtt",
+     "context": {
+      "source": "reauth",
+      "entry_id": "{id7}",
+      "title_placeholders": {
+       "name": "127.0.0.1"
+      },
+      "unique_id": null
+     },
+     "step_id": "reauth_confirm"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id7}",
+     "domain": "mqtt",
+     "title": "127.0.0.1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": true,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "device": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "mqtt_data": [
+    [
+     {
+      "broker": "127.0.0.1",
+      "port": 2,
+      "protocol": "5",
+      "username": "u",
+      "transport": "tcp",
+      "certificate": "-----BEGIN CERTIFICATE-----\nMIIBhTCCASugAwIBAgIUCc7QkaV/lO+Z/FM85QDBMyqRlDYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAXMRUwEwYDVQQDDAxoYWdvIHRlc3QgQ0EwWTATBgcqhkjOPQIB\nBggqhkjOPQMBBwNCAARCGAeGyHMkrBJQSCAjQaqeGwcXkgUkQLsxv7DQ04yD6VNb\nBjqA/MJJpse9r1/cEJURummTy/HM28B1L2tP8foDo1MwUTAdBgNVHQ4EFgQUuVGV\n9Cd1uc+gXPPMFhpM+/pD6y4wHwYDVR0jBBgwFoAUuVGV9Cd1uc+gXPPMFhpM+/pD\n6y4wDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNIADBFAiBc41vLE0aTb9fr\na41adjF98hVUmgFzcZDuyRN1zhaMdgIhAPsxk+UN2CyRpQ9pRtxOHNkKlvJSZpSy\nSKra7X3Dm7Z1\n-----END CERTIFICATE-----\n",
+      "client_cert": "-----BEGIN CERTIFICATE-----\nMIIBeTCCAR6gAwIBAgIUddEh5LJr3pYeVxT88XA+zgDFXsYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAbMRkwFwYDVQQDDBBoYWdvIHRlc3QgY2xpZW50MFkwEwYHKoZI\nzj0CAQYIKoZIzj0DAQcDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTF\nxU6cp+q8nW90QtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9VqNCMEAwHQYDVR0OBBYE\nFJ2k68ZKgY+bAY1UErc+ZhIFkLY+MB8GA1UdIwQYMBaAFLlRlfQndbnPoFzzzBYa\nTPv6Q+suMAoGCCqGSM49BAMCA0kAMEYCIQCGqxZeBLwoXHDXU3VWhsc7QfLt8nPq\n2T1zxJ4EdW6bawIhAI5Ji+Bg3Ay82gOxCpnS3Ntc5cXvjjd9+ay28fCX7GzV\n-----END CERTIFICATE-----\n",
+      "client_key": "-----BEGIN EC PRIVATE KEY-----\nMHcCAQEEIE4a7nTd1TQsUObsnLiz4QJbXyuLpWnAI674x1ncUL+RoAoGCCqGSM49\nAwEHoUQDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTFxU6cp+q8nW90\nQtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9Vg==\n-----END EC PRIVATE KEY-----\n",
+      "password": "p"
+     },
+     {}
+    ]
+   ],
+   "issues": [
+    [
+     "config_entry_reauth_mqtt_{id7}",
+     "config_entry_reauth",
+     "mqtt",
+     "error",
+     false,
+     {
+      "flow_id": "{id9}"
+     },
+     {
+      "name": "127.0.0.1"
+     }
+    ]
+   ],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@progress:0",
+    "body": {
+     "username": "u2",
+     "password": "__**password_not_changed**__"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "abort",
+     "flow_id": "{id9}",
+     "handler": "mqtt",
+     "reason": "reauth_successful",
+     "description_placeholders": null,
+     "translation_domain": "homeassistant"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id7}",
+     "domain": "mqtt",
+     "title": "127.0.0.1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": true,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "device": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "mqtt_data": [
+    [
+     {
+      "broker": "127.0.0.1",
+      "port": 2,
+      "protocol": "5",
+      "username": "u2",
+      "transport": "tcp",
+      "certificate": "-----BEGIN CERTIFICATE-----\nMIIBhTCCASugAwIBAgIUCc7QkaV/lO+Z/FM85QDBMyqRlDYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAXMRUwEwYDVQQDDAxoYWdvIHRlc3QgQ0EwWTATBgcqhkjOPQIB\nBggqhkjOPQMBBwNCAARCGAeGyHMkrBJQSCAjQaqeGwcXkgUkQLsxv7DQ04yD6VNb\nBjqA/MJJpse9r1/cEJURummTy/HM28B1L2tP8foDo1MwUTAdBgNVHQ4EFgQUuVGV\n9Cd1uc+gXPPMFhpM+/pD6y4wHwYDVR0jBBgwFoAUuVGV9Cd1uc+gXPPMFhpM+/pD\n6y4wDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNIADBFAiBc41vLE0aTb9fr\na41adjF98hVUmgFzcZDuyRN1zhaMdgIhAPsxk+UN2CyRpQ9pRtxOHNkKlvJSZpSy\nSKra7X3Dm7Z1\n-----END CERTIFICATE-----\n",
+      "client_cert": "-----BEGIN CERTIFICATE-----\nMIIBeTCCAR6gAwIBAgIUddEh5LJr3pYeVxT88XA+zgDFXsYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAbMRkwFwYDVQQDDBBoYWdvIHRlc3QgY2xpZW50MFkwEwYHKoZI\nzj0CAQYIKoZIzj0DAQcDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTF\nxU6cp+q8nW90QtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9VqNCMEAwHQYDVR0OBBYE\nFJ2k68ZKgY+bAY1UErc+ZhIFkLY+MB8GA1UdIwQYMBaAFLlRlfQndbnPoFzzzBYa\nTPv6Q+suMAoGCCqGSM49BAMCA0kAMEYCIQCGqxZeBLwoXHDXU3VWhsc7QfLt8nPq\n2T1zxJ4EdW6bawIhAI5Ji+Bg3Ay82gOxCpnS3Ntc5cXvjjd9+ay28fCX7GzV\n-----END CERTIFICATE-----\n",
+      "client_key": "-----BEGIN EC PRIVATE KEY-----\nMHcCAQEEIE4a7nTd1TQsUObsnLiz4QJbXyuLpWnAI674x1ncUL+RoAoGCCqGSM49\nAwEHoUQDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTFxU6cp+q8nW90\nQtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9Vg==\n-----END EC PRIVATE KEY-----\n",
+      "password": "p"
+     },
+     {}
+    ]
+   ],
+   "issues": [],
+   "events": [],
+   "sub": [
+    {
+     "id": 1,
+     "type": "event",
+     "event": [
+      {
+       "type": "removed",
+       "flow_id": "{id9}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "options/flow",
+    "body": {
+     "handler": "@entry:0"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id10}",
+     "handler": "{id7}",
+     "data_schema": [
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "discovery",
+       "required": false,
+       "optional": true,
+       "default": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "discovery_prefix",
+       "required": false,
+       "optional": true,
+       "default": "homeassistant"
+      },
+      {
+       "selector": {
+        "number": {
+         "mode": "box",
+         "min": 0.0,
+         "max": 2.0,
+         "step": 1.0
+        }
+       },
+       "name": "discovery_qos",
+       "required": false,
+       "optional": true,
+       "default": 0
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "birth_enable",
+       "required": false,
+       "optional": true,
+       "default": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "birth_topic",
+       "description": {
+        "suggested_value": "homeassistant/status"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "birth_payload",
+       "description": {
+        "suggested_value": "online"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "number": {
+         "mode": "box",
+         "min": 0.0,
+         "max": 2.0,
+         "step": 1.0
+        }
+       },
+       "name": "birth_qos",
+       "required": false,
+       "optional": true,
+       "default": 0
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "birth_retain",
+       "required": false,
+       "optional": true,
+       "default": false
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "will_enable",
+       "required": false,
+       "optional": true,
+       "default": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "will_topic",
+       "description": {
+        "suggested_value": "homeassistant/status"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "will_payload",
+       "description": {
+        "suggested_value": "offline"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "number": {
+         "mode": "box",
+         "min": 0.0,
+         "max": 2.0,
+         "step": 1.0
+        }
+       },
+       "name": "will_qos",
+       "required": false,
+       "optional": true,
+       "default": 0
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "will_retain",
+       "required": false,
+       "optional": true,
+       "default": false
+      }
+     ],
+     "errors": {},
+     "description_placeholders": null,
+     "last_step": true,
+     "preview": null,
+     "step_id": "options"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id7}",
+     "domain": "mqtt",
+     "title": "127.0.0.1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": true,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "device": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "mqtt_data": [
+    [
+     {
+      "broker": "127.0.0.1",
+      "port": 2,
+      "protocol": "5",
+      "username": "u2",
+      "transport": "tcp",
+      "certificate": "-----BEGIN CERTIFICATE-----\nMIIBhTCCASugAwIBAgIUCc7QkaV/lO+Z/FM85QDBMyqRlDYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAXMRUwEwYDVQQDDAxoYWdvIHRlc3QgQ0EwWTATBgcqhkjOPQIB\nBggqhkjOPQMBBwNCAARCGAeGyHMkrBJQSCAjQaqeGwcXkgUkQLsxv7DQ04yD6VNb\nBjqA/MJJpse9r1/cEJURummTy/HM28B1L2tP8foDo1MwUTAdBgNVHQ4EFgQUuVGV\n9Cd1uc+gXPPMFhpM+/pD6y4wHwYDVR0jBBgwFoAUuVGV9Cd1uc+gXPPMFhpM+/pD\n6y4wDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNIADBFAiBc41vLE0aTb9fr\na41adjF98hVUmgFzcZDuyRN1zhaMdgIhAPsxk+UN2CyRpQ9pRtxOHNkKlvJSZpSy\nSKra7X3Dm7Z1\n-----END CERTIFICATE-----\n",
+      "client_cert": "-----BEGIN CERTIFICATE-----\nMIIBeTCCAR6gAwIBAgIUddEh5LJr3pYeVxT88XA+zgDFXsYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAbMRkwFwYDVQQDDBBoYWdvIHRlc3QgY2xpZW50MFkwEwYHKoZI\nzj0CAQYIKoZIzj0DAQcDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTF\nxU6cp+q8nW90QtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9VqNCMEAwHQYDVR0OBBYE\nFJ2k68ZKgY+bAY1UErc+ZhIFkLY+MB8GA1UdIwQYMBaAFLlRlfQndbnPoFzzzBYa\nTPv6Q+suMAoGCCqGSM49BAMCA0kAMEYCIQCGqxZeBLwoXHDXU3VWhsc7QfLt8nPq\n2T1zxJ4EdW6bawIhAI5Ji+Bg3Ay82gOxCpnS3Ntc5cXvjjd9+ay28fCX7GzV\n-----END CERTIFICATE-----\n",
+      "client_key": "-----BEGIN EC PRIVATE KEY-----\nMHcCAQEEIE4a7nTd1TQsUObsnLiz4QJbXyuLpWnAI674x1ncUL+RoAoGCCqGSM49\nAwEHoUQDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTFxU6cp+q8nW90\nQtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9Vg==\n-----END EC PRIVATE KEY-----\n",
+      "password": "p"
+     },
+     {}
+    ]
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "options/flow/@last",
+    "body": {
+     "discovery": true,
+     "discovery_prefix": "a/#",
+     "birth_enable": true,
+     "birth_topic": "b",
+     "will_enable": false
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id10}",
+     "handler": "{id7}",
+     "data_schema": [
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "discovery",
+       "required": false,
+       "optional": true,
+       "default": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "discovery_prefix",
+       "required": false,
+       "optional": true,
+       "default": "homeassistant"
+      },
+      {
+       "selector": {
+        "number": {
+         "mode": "box",
+         "min": 0.0,
+         "max": 2.0,
+         "step": 1.0
+        }
+       },
+       "name": "discovery_qos",
+       "required": false,
+       "optional": true,
+       "default": 0
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "birth_enable",
+       "required": false,
+       "optional": true,
+       "default": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "birth_topic",
+       "description": {
+        "suggested_value": "b"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "birth_payload",
+       "description": {
+        "suggested_value": ""
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "number": {
+         "mode": "box",
+         "min": 0.0,
+         "max": 2.0,
+         "step": 1.0
+        }
+       },
+       "name": "birth_qos",
+       "required": false,
+       "optional": true,
+       "default": 0
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "birth_retain",
+       "required": false,
+       "optional": true,
+       "default": false
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "will_enable",
+       "required": false,
+       "optional": true,
+       "default": false
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "will_topic",
+       "description": {
+        "suggested_value": "homeassistant/status"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "will_payload",
+       "description": {
+        "suggested_value": "offline"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "number": {
+         "mode": "box",
+         "min": 0.0,
+         "max": 2.0,
+         "step": 1.0
+        }
+       },
+       "name": "will_qos",
+       "required": false,
+       "optional": true,
+       "default": 0
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "will_retain",
+       "required": false,
+       "optional": true,
+       "default": false
+      }
+     ],
+     "errors": {
+      "base": "bad_discovery_prefix"
+     },
+     "description_placeholders": null,
+     "last_step": true,
+     "preview": null,
+     "step_id": "options"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id7}",
+     "domain": "mqtt",
+     "title": "127.0.0.1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": true,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "device": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "mqtt_data": [
+    [
+     {
+      "broker": "127.0.0.1",
+      "port": 2,
+      "protocol": "5",
+      "username": "u2",
+      "transport": "tcp",
+      "certificate": "-----BEGIN CERTIFICATE-----\nMIIBhTCCASugAwIBAgIUCc7QkaV/lO+Z/FM85QDBMyqRlDYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAXMRUwEwYDVQQDDAxoYWdvIHRlc3QgQ0EwWTATBgcqhkjOPQIB\nBggqhkjOPQMBBwNCAARCGAeGyHMkrBJQSCAjQaqeGwcXkgUkQLsxv7DQ04yD6VNb\nBjqA/MJJpse9r1/cEJURummTy/HM28B1L2tP8foDo1MwUTAdBgNVHQ4EFgQUuVGV\n9Cd1uc+gXPPMFhpM+/pD6y4wHwYDVR0jBBgwFoAUuVGV9Cd1uc+gXPPMFhpM+/pD\n6y4wDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNIADBFAiBc41vLE0aTb9fr\na41adjF98hVUmgFzcZDuyRN1zhaMdgIhAPsxk+UN2CyRpQ9pRtxOHNkKlvJSZpSy\nSKra7X3Dm7Z1\n-----END CERTIFICATE-----\n",
+      "client_cert": "-----BEGIN CERTIFICATE-----\nMIIBeTCCAR6gAwIBAgIUddEh5LJr3pYeVxT88XA+zgDFXsYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAbMRkwFwYDVQQDDBBoYWdvIHRlc3QgY2xpZW50MFkwEwYHKoZI\nzj0CAQYIKoZIzj0DAQcDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTF\nxU6cp+q8nW90QtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9VqNCMEAwHQYDVR0OBBYE\nFJ2k68ZKgY+bAY1UErc+ZhIFkLY+MB8GA1UdIwQYMBaAFLlRlfQndbnPoFzzzBYa\nTPv6Q+suMAoGCCqGSM49BAMCA0kAMEYCIQCGqxZeBLwoXHDXU3VWhsc7QfLt8nPq\n2T1zxJ4EdW6bawIhAI5Ji+Bg3Ay82gOxCpnS3Ntc5cXvjjd9+ay28fCX7GzV\n-----END CERTIFICATE-----\n",
+      "client_key": "-----BEGIN EC PRIVATE KEY-----\nMHcCAQEEIE4a7nTd1TQsUObsnLiz4QJbXyuLpWnAI674x1ncUL+RoAoGCCqGSM49\nAwEHoUQDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTFxU6cp+q8nW90\nQtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9Vg==\n-----END EC PRIVATE KEY-----\n",
+      "password": "p"
+     },
+     {}
+    ]
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "options/flow/@last",
+    "body": {
+     "discovery": false,
+     "discovery_prefix": "ha",
+     "discovery_qos": 1,
+     "birth_enable": true,
+     "birth_topic": "hago/birth",
+     "birth_payload": "up",
+     "birth_qos": 1,
+     "birth_retain": true,
+     "will_enable": false,
+     "will_topic": "x"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "create_entry",
+     "flow_id": "{id10}",
+     "handler": "{id7}",
+     "description": null,
+     "description_placeholders": null
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id7}",
+     "domain": "mqtt",
+     "title": "127.0.0.1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": true,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "device": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "mqtt_data": [
+    [
+     {
+      "broker": "127.0.0.1",
+      "port": 2,
+      "protocol": "5",
+      "username": "u2",
+      "transport": "tcp",
+      "certificate": "-----BEGIN CERTIFICATE-----\nMIIBhTCCASugAwIBAgIUCc7QkaV/lO+Z/FM85QDBMyqRlDYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAXMRUwEwYDVQQDDAxoYWdvIHRlc3QgQ0EwWTATBgcqhkjOPQIB\nBggqhkjOPQMBBwNCAARCGAeGyHMkrBJQSCAjQaqeGwcXkgUkQLsxv7DQ04yD6VNb\nBjqA/MJJpse9r1/cEJURummTy/HM28B1L2tP8foDo1MwUTAdBgNVHQ4EFgQUuVGV\n9Cd1uc+gXPPMFhpM+/pD6y4wHwYDVR0jBBgwFoAUuVGV9Cd1uc+gXPPMFhpM+/pD\n6y4wDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNIADBFAiBc41vLE0aTb9fr\na41adjF98hVUmgFzcZDuyRN1zhaMdgIhAPsxk+UN2CyRpQ9pRtxOHNkKlvJSZpSy\nSKra7X3Dm7Z1\n-----END CERTIFICATE-----\n",
+      "client_cert": "-----BEGIN CERTIFICATE-----\nMIIBeTCCAR6gAwIBAgIUddEh5LJr3pYeVxT88XA+zgDFXsYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAbMRkwFwYDVQQDDBBoYWdvIHRlc3QgY2xpZW50MFkwEwYHKoZI\nzj0CAQYIKoZIzj0DAQcDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTF\nxU6cp+q8nW90QtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9VqNCMEAwHQYDVR0OBBYE\nFJ2k68ZKgY+bAY1UErc+ZhIFkLY+MB8GA1UdIwQYMBaAFLlRlfQndbnPoFzzzBYa\nTPv6Q+suMAoGCCqGSM49BAMCA0kAMEYCIQCGqxZeBLwoXHDXU3VWhsc7QfLt8nPq\n2T1zxJ4EdW6bawIhAI5Ji+Bg3Ay82gOxCpnS3Ntc5cXvjjd9+ay28fCX7GzV\n-----END CERTIFICATE-----\n",
+      "client_key": "-----BEGIN EC PRIVATE KEY-----\nMHcCAQEEIE4a7nTd1TQsUObsnLiz4QJbXyuLpWnAI674x1ncUL+RoAoGCCqGSM49\nAwEHoUQDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTFxU6cp+q8nW90\nQtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9Vg==\n-----END EC PRIVATE KEY-----\n",
+      "password": "p"
+     },
+     {
+      "discovery": false,
+      "discovery_prefix": "ha",
+      "discovery_qos": 1,
+      "birth_message": {
+       "topic": "hago/birth",
+       "payload": "up",
+       "qos": 1,
+       "retain": true
+      },
+      "will_message": {}
+     }
+    ]
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "options/flow",
+    "body": {
+     "handler": "@entry:0"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id11}",
+     "handler": "{id7}",
+     "data_schema": [
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "discovery",
+       "required": false,
+       "optional": true,
+       "default": false
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "discovery_prefix",
+       "required": false,
+       "optional": true,
+       "default": "ha"
+      },
+      {
+       "selector": {
+        "number": {
+         "mode": "box",
+         "min": 0.0,
+         "max": 2.0,
+         "step": 1.0
+        }
+       },
+       "name": "discovery_qos",
+       "required": false,
+       "optional": true,
+       "default": 1
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "birth_enable",
+       "required": false,
+       "optional": true,
+       "default": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "birth_topic",
+       "description": {
+        "suggested_value": "hago/birth"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "birth_payload",
+       "description": {
+        "suggested_value": "up"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "number": {
+         "mode": "box",
+         "min": 0.0,
+         "max": 2.0,
+         "step": 1.0
+        }
+       },
+       "name": "birth_qos",
+       "required": false,
+       "optional": true,
+       "default": 1
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "birth_retain",
+       "required": false,
+       "optional": true,
+       "default": true
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "will_enable",
+       "required": false,
+       "optional": true,
+       "default": false
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "will_topic",
+       "description": {
+        "suggested_value": "homeassistant/status"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "will_payload",
+       "description": {
+        "suggested_value": "offline"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "number": {
+         "mode": "box",
+         "min": 0.0,
+         "max": 2.0,
+         "step": 1.0
+        }
+       },
+       "name": "will_qos",
+       "required": false,
+       "optional": true,
+       "default": 0
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "will_retain",
+       "required": false,
+       "optional": true,
+       "default": false
+      }
+     ],
+     "errors": {},
+     "description_placeholders": null,
+     "last_step": true,
+     "preview": null,
+     "step_id": "options"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id7}",
+     "domain": "mqtt",
+     "title": "127.0.0.1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": true,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "device": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "mqtt_data": [
+    [
+     {
+      "broker": "127.0.0.1",
+      "port": 2,
+      "protocol": "5",
+      "username": "u2",
+      "transport": "tcp",
+      "certificate": "-----BEGIN CERTIFICATE-----\nMIIBhTCCASugAwIBAgIUCc7QkaV/lO+Z/FM85QDBMyqRlDYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAXMRUwEwYDVQQDDAxoYWdvIHRlc3QgQ0EwWTATBgcqhkjOPQIB\nBggqhkjOPQMBBwNCAARCGAeGyHMkrBJQSCAjQaqeGwcXkgUkQLsxv7DQ04yD6VNb\nBjqA/MJJpse9r1/cEJURummTy/HM28B1L2tP8foDo1MwUTAdBgNVHQ4EFgQUuVGV\n9Cd1uc+gXPPMFhpM+/pD6y4wHwYDVR0jBBgwFoAUuVGV9Cd1uc+gXPPMFhpM+/pD\n6y4wDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNIADBFAiBc41vLE0aTb9fr\na41adjF98hVUmgFzcZDuyRN1zhaMdgIhAPsxk+UN2CyRpQ9pRtxOHNkKlvJSZpSy\nSKra7X3Dm7Z1\n-----END CERTIFICATE-----\n",
+      "client_cert": "-----BEGIN CERTIFICATE-----\nMIIBeTCCAR6gAwIBAgIUddEh5LJr3pYeVxT88XA+zgDFXsYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAbMRkwFwYDVQQDDBBoYWdvIHRlc3QgY2xpZW50MFkwEwYHKoZI\nzj0CAQYIKoZIzj0DAQcDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTF\nxU6cp+q8nW90QtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9VqNCMEAwHQYDVR0OBBYE\nFJ2k68ZKgY+bAY1UErc+ZhIFkLY+MB8GA1UdIwQYMBaAFLlRlfQndbnPoFzzzBYa\nTPv6Q+suMAoGCCqGSM49BAMCA0kAMEYCIQCGqxZeBLwoXHDXU3VWhsc7QfLt8nPq\n2T1zxJ4EdW6bawIhAI5Ji+Bg3Ay82gOxCpnS3Ntc5cXvjjd9+ay28fCX7GzV\n-----END CERTIFICATE-----\n",
+      "client_key": "-----BEGIN EC PRIVATE KEY-----\nMHcCAQEEIE4a7nTd1TQsUObsnLiz4QJbXyuLpWnAI674x1ncUL+RoAoGCCqGSM49\nAwEHoUQDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTFxU6cp+q8nW90\nQtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9Vg==\n-----END EC PRIVATE KEY-----\n",
+      "password": "p"
+     },
+     {
+      "discovery": false,
+      "discovery_prefix": "ha",
+      "discovery_qos": 1,
+      "birth_message": {
+       "topic": "hago/birth",
+       "payload": "up",
+       "qos": 1,
+       "retain": true
+      },
+      "will_message": {}
+     }
+    ]
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "options/flow/@last",
+    "body": {
+     "birth_enable": true,
+     "birth_topic": "b/+",
+     "will_enable": true
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id11}",
+     "handler": "{id7}",
+     "data_schema": [
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "discovery",
+       "required": false,
+       "optional": true,
+       "default": false
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "discovery_prefix",
+       "required": false,
+       "optional": true,
+       "default": "ha"
+      },
+      {
+       "selector": {
+        "number": {
+         "mode": "box",
+         "min": 0.0,
+         "max": 2.0,
+         "step": 1.0
+        }
+       },
+       "name": "discovery_qos",
+       "required": false,
+       "optional": true,
+       "default": 1
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "birth_enable",
+       "required": false,
+       "optional": true,
+       "default": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "birth_topic",
+       "description": {
+        "suggested_value": "hago/birth"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "birth_payload",
+       "description": {
+        "suggested_value": "up"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "number": {
+         "mode": "box",
+         "min": 0.0,
+         "max": 2.0,
+         "step": 1.0
+        }
+       },
+       "name": "birth_qos",
+       "required": false,
+       "optional": true,
+       "default": 1
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "birth_retain",
+       "required": false,
+       "optional": true,
+       "default": true
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "will_enable",
+       "required": false,
+       "optional": true,
+       "default": false
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "will_topic",
+       "description": {
+        "suggested_value": "homeassistant/status"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "text": {
+         "type": "text",
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "will_payload",
+       "description": {
+        "suggested_value": "offline"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "selector": {
+        "number": {
+         "mode": "box",
+         "min": 0.0,
+         "max": 2.0,
+         "step": 1.0
+        }
+       },
+       "name": "will_qos",
+       "required": false,
+       "optional": true,
+       "default": 0
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "will_retain",
+       "required": false,
+       "optional": true,
+       "default": false
+      }
+     ],
+     "errors": {
+      "base": "bad_birth"
+     },
+     "description_placeholders": null,
+     "last_step": true,
+     "preview": null,
+     "step_id": "options"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id7}",
+     "domain": "mqtt",
+     "title": "127.0.0.1",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": true,
+     "supports_unload": true,
+     "supports_reconfigure": true,
+     "supported_subentry_types": {
+      "device": {
+       "supports_reconfigure": true
+      }
+     },
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "mqtt_data": [
+    [
+     {
+      "broker": "127.0.0.1",
+      "port": 2,
+      "protocol": "5",
+      "username": "u2",
+      "transport": "tcp",
+      "certificate": "-----BEGIN CERTIFICATE-----\nMIIBhTCCASugAwIBAgIUCc7QkaV/lO+Z/FM85QDBMyqRlDYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAXMRUwEwYDVQQDDAxoYWdvIHRlc3QgQ0EwWTATBgcqhkjOPQIB\nBggqhkjOPQMBBwNCAARCGAeGyHMkrBJQSCAjQaqeGwcXkgUkQLsxv7DQ04yD6VNb\nBjqA/MJJpse9r1/cEJURummTy/HM28B1L2tP8foDo1MwUTAdBgNVHQ4EFgQUuVGV\n9Cd1uc+gXPPMFhpM+/pD6y4wHwYDVR0jBBgwFoAUuVGV9Cd1uc+gXPPMFhpM+/pD\n6y4wDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNIADBFAiBc41vLE0aTb9fr\na41adjF98hVUmgFzcZDuyRN1zhaMdgIhAPsxk+UN2CyRpQ9pRtxOHNkKlvJSZpSy\nSKra7X3Dm7Z1\n-----END CERTIFICATE-----\n",
+      "client_cert": "-----BEGIN CERTIFICATE-----\nMIIBeTCCAR6gAwIBAgIUddEh5LJr3pYeVxT88XA+zgDFXsYwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMaGFnbyB0ZXN0IENBMCAXDTI2MTExOTIwMTgyMVoYDzIxMjYx\nMDI2MjAxODIxWjAbMRkwFwYDVQQDDBBoYWdvIHRlc3QgY2xpZW50MFkwEwYHKoZI\nzj0CAQYIKoZIzj0DAQcDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTF\nxU6cp+q8nW90QtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9VqNCMEAwHQYDVR0OBBYE\nFJ2k68ZKgY+bAY1UErc+ZhIFkLY+MB8GA1UdIwQYMBaAFLlRlfQndbnPoFzzzBYa\nTPv6Q+suMAoGCCqGSM49BAMCA0kAMEYCIQCGqxZeBLwoXHDXU3VWhsc7QfLt8nPq\n2T1zxJ4EdW6bawIhAI5Ji+Bg3Ay82gOxCpnS3Ntc5cXvjjd9+ay28fCX7GzV\n-----END CERTIFICATE-----\n",
+      "client_key": "-----BEGIN EC PRIVATE KEY-----\nMHcCAQEEIE4a7nTd1TQsUObsnLiz4QJbXyuLpWnAI674x1ncUL+RoAoGCCqGSM49\nAwEHoUQDQgAE7vCfyKru+UHW678kiYDXyC1e1+fjjt/TZd1NUqTFxU6cp+q8nW90\nQtDCl1/7C3uVOnjduEZ7lwnoS0GB5Ln9Vg==\n-----END EC PRIVATE KEY-----\n",
+      "password": "p"
+     },
+     {
+      "discovery": false,
+      "discovery_prefix": "ha",
+      "discovery_qos": 1,
+      "birth_message": {
+       "topic": "hago/birth",
+       "payload": "up",
+       "qos": 1,
+       "retain": true
+      },
+      "will_message": {}
+     }
+    ]
+   ],
+   "issues": [],
+   "events": [],
+   "sub": []
+  },
+  {
+   "step": {
+    "op": "remove",
+    "entry": "@entry:0"
+   },
+   "result": {
+    "require_restart": false
+   },
+   "progress": [],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": []
+  }
  ]
 }

@@ -1,6 +1,9 @@
 package mqtt
 
 import (
+	"crypto/rand"
+	"crypto/rsa"
+	"crypto/x509"
 	"strings"
 	"testing"
 	"time"
@@ -93,5 +96,27 @@ func TestOutgoingPayload(t *testing.T) {
 		if got := string(outgoingPayload(in)); got != want {
 			t.Errorf("%s: got %q, want %q", in, got, want)
 		}
+	}
+}
+
+// TestKeyPEM is async_convert_to_pem and check_certicate_chain for keys.
+func TestKeyPEM(t *testing.T) {
+	rk, _ := rsa.GenerateKey(rand.Reader, 1024)
+	der, _ := x509.MarshalPKCS8PrivateKey(rk)
+	p, ok := keyPEM(der, "")
+	if !ok || !strings.HasPrefix(p, "-----BEGIN RSA PRIVATE KEY-----") || !validKey([]byte(p)) {
+		t.Errorf("rsa der: %v %.40q", ok, p)
+	}
+	if _, ok := keyPEM(der, "pw"); ok {
+		t.Error("a key with a password was converted")
+	}
+	if _, ok := keyPEM([]byte("junk"), ""); ok {
+		t.Error("junk converted")
+	}
+	if validKey([]byte("-----BEGIN PRIVATE KEY-----\nAAAA\n-----END PRIVATE KEY-----\n")) {
+		t.Error("bad PEM key valid")
+	}
+	if got := checkCertificateChain(pyval.DictOf("client_cert", "x", "client_key", p)); got != "bad_client_cert" {
+		t.Errorf("chain: %s", got)
 	}
 }

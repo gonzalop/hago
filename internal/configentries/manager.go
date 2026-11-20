@@ -58,6 +58,9 @@ type Integration struct {
 	Migrate func(ctx context.Context, e *Entry) error
 	// Remove is async_remove_entry; nil when the integration has none.
 	Remove func(ctx context.Context, e *Entry) error
+	// RemoveDevice is async_remove_config_entry_device; nil when the
+	// integration has none (supports_remove_device).
+	RemoveDevice func(ctx context.Context, e *Entry, deviceID string) (bool, error)
 	// Platforms are the entity platforms the entries forward to.
 	Platforms map[string]PlatformSetup
 	// SingleConfigEntry is the manifest's single_config_entry.

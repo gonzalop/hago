@@ -28,7 +28,12 @@ data_entry_flow events and the subscription's events. Flow, entry and
 subentry ids are replaced by {idN} in order of appearance. Arguments
 starting with "@" refer to earlier results: @last is the last flow_id,
 @progress:N the Nth config flow in progress, @entry:N the Nth golden
-entry, @subentry:N:M its Mth subentry.
+entry, @subentry:N:M its Mth subentry, @upload:N the Nth uploaded file.
+
+The mqtt scenario runs the real MQTT config and options flows with
+try_connection patched (it fails for broker "bad" or password "wrong"),
+the files uploaded from testdata/golden/flow/mqtt as file_upload stores
+them, reauth started on the entry and the entry's client never connecting.
 internal/bootstrap's TestFlowGolden replays them over HTTP and websocket.
 """
 
@@ -60,6 +65,7 @@ from homeassistant.exceptions import ConfigEntryAuthFailed  # noqa: E402
 from homeassistant.helpers import config_validation as cv, entity_registry as er, issue_registry as ir  # noqa: E402
 from homeassistant.helpers.json import json_bytes  # noqa: E402
 from homeassistant.util.json import json_loads  # noqa: E402
+from homeassistant.util.ulid import ulid_hex  # noqa: E402
 
 USER_SCHEMA = probatio.Schema({
     probatio.Required("host"): str,
@@ -69,6 +75,18 @@ OPTIONS_SCHEMA = probatio.Schema({probatio.Optional("opt"): int})
 THING_SCHEMA = probatio.Schema({probatio.Required("name"): str})
 
 STATE = SimpleNamespace(release=None, tasks=[])
+MQTT_FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "testdata", "golden", "flow", "mqtt")
+
+
+def fake_try_connection(data):
+    return data.get("broker") != "bad" and data.get("password") != "wrong"
+
+
+async def fake_connect(self, client_available):
+    """MQTT.async_connect without a broker: no connection and no reconnect
+    loop (block_till_done would wait for it)."""
+    if not client_available.done():
+        client_available.set_result(False)
 
 
 class GoldenFlow(config_entries.ConfigFlow):
@@ -598,6 +616,51 @@ SCENARIOS: dict[str, list[dict[str, Any]]] = {
     ],
 }
 
+MQTT_OTHER = {"set_client_cert": False, "set_ca_cert": "off"}
+SCENARIOS["mqtt"] = [
+    {"op": "post", "path": "flow", "body": {"handler": "mqtt"}},
+    {"op": "post", "path": "flow/@last", "body": {"broker": "bad", "username": "u", "password": "p",
+                                                  "other_settings": MQTT_OTHER}},
+    {"op": "upload", "file": "client.pem"},
+    {"op": "post", "path": "flow/@last", "body": {"broker": "127.0.0.1", "other_settings": {
+        "set_client_cert": True, "client_cert": "@upload:0", "set_ca_cert": "off"}}},
+    {"op": "upload", "file": "bad.pem"},
+    {"op": "post", "path": "flow/@last", "body": {"broker": "127.0.0.1", "other_settings": {
+        "set_client_cert": False, "set_ca_cert": "custom", "certificate": "@upload:1"}}},
+    {"op": "upload", "file": "other.key"},
+    {"op": "post", "path": "flow/@last", "body": {"broker": "127.0.0.1", "other_settings": {
+        "set_client_cert": True, "client_cert": "@upload:0", "client_key": "@upload:2", "set_ca_cert": "off"}}},
+    {"op": "post", "path": "flow/@last", "body": {"broker": "127.0.0.1", "other_settings": {
+        "set_client_cert": False, "set_ca_cert": "auto", "transport": "websockets", "ws_headers": "[1]"}}},
+    {"op": "upload", "file": "ca.der"},
+    {"op": "upload", "file": "client_key.der"},
+    {"op": "post", "path": "flow/@last", "body": {"broker": "127.0.0.1", "port": 1, "protocol": "3.1.1",
+                                                  "username": "u", "password": "p", "other_settings": {
+        "client_id": "hago", "keepalive": 30, "set_client_cert": True, "client_cert": "@upload:0",
+        "client_key": "@upload:4", "set_ca_cert": "custom", "certificate": "@upload:3", "tls_insecure": True,
+        "transport": "websockets", "ws_path": "/mqtt", "ws_headers": "{\"X-A\": \"b\"}"}}},
+    {"op": "post", "path": "flow", "body": {"handler": "mqtt", "entry_id": "@entry:0"}},
+    {"op": "post", "path": "flow/@last", "body": {"broker": "127.0.0.1", "port": 2, "protocol": "5", "username": "u",
+                                                  "password": "__**password_not_changed**__", "other_settings": {
+        "set_client_cert": True, "set_ca_cert": "custom", "transport": "tcp", "ws_path": "/x"}}},
+    {"op": "reauth", "entry": "@entry:0"},
+    {"op": "get", "path": "flow/@progress:0"},
+    {"op": "post", "path": "flow/@progress:0", "body": {"username": "u", "password": "wrong"}},
+    {"op": "post", "path": "flow/@progress:0", "body": {"username": "u2",
+                                                        "password": "__**password_not_changed**__"}},
+    {"op": "post", "path": "options/flow", "body": {"handler": "@entry:0"}},
+    {"op": "post", "path": "options/flow/@last", "body": {"discovery": True, "discovery_prefix": "a/#",
+                                                          "birth_enable": True, "birth_topic": "b", "will_enable": False}},
+    {"op": "post", "path": "options/flow/@last", "body": {
+        "discovery": False, "discovery_prefix": "ha", "discovery_qos": 1, "birth_enable": True,
+        "birth_topic": "hago/birth", "birth_payload": "up", "birth_qos": 1, "birth_retain": True,
+        "will_enable": False, "will_topic": "x"}},
+    {"op": "post", "path": "options/flow", "body": {"handler": "@entry:0"}},
+    {"op": "post", "path": "options/flow/@last", "body": {"birth_enable": True, "birth_topic": "b/+",
+                                                          "will_enable": True}},
+    {"op": "remove", "entry": "@entry:0"},
+]
+
 GROUP_DOMAINS = ("binary_sensor", "switch", "button", "light", "cover", "sensor", "number", "select")
 TS = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?\+00:00")
 
@@ -704,7 +767,8 @@ HELPERS = ("group", "template")
 
 
 def golden_entries(hass):
-    return [e for e in hass.config_entries.async_entries() if e.domain.startswith("golden") or e.domain in HELPERS]
+    return [e for e in hass.config_entries.async_entries()
+            if e.domain.startswith("golden") or e.domain in HELPERS or e.domain == "mqtt"]
 
 
 def sorted_ids(data):
@@ -727,7 +791,7 @@ def group_records(hass, calls):
     return out
 
 
-def resolve(v, refs, hass):
+def resolve(v, refs, hass):  # noqa: C901
     """v with @ references replaced."""
     if isinstance(v, dict):
         return {k: resolve(x, refs, hass) for k, x in v.items()}
@@ -746,11 +810,41 @@ def resolve(v, refs, hass):
         elif part.startswith("@subentry:"):
             _, n, m = part.split(":")
             part = list(golden_entries(hass)[int(n)].subentries)[int(m)]
+        elif part.startswith("@upload:"):
+            part = refs["uploads"][int(part.split(":")[1])]
         out.append(part)
     return "/".join(out)
 
 
+async def upload(hass, name, refs):
+    """FileUploadView.post of a fixture file."""
+    from homeassistant.components import file_upload  # noqa: PLC0415
+
+    if file_upload._DATA not in hass.data:
+        hass.data[file_upload._DATA] = await file_upload.FileUploadData.create(hass)
+    data = hass.data[file_upload._DATA]
+    fid = ulid_hex()
+    with open(os.path.join(MQTT_FIXTURES, name), "rb") as f:
+        content = f.read()
+
+    def write():
+        data.file_dir(fid).mkdir()
+        (data.file_dir(fid) / name).write_bytes(content)
+
+    await hass.async_add_executor_job(write)
+    data.files[fid] = name
+    refs["uploads"].append(fid)
+    return {"status": 200, "body": {"file_id": fid}}
+
+
 async def run(steps, config_dir, group):
+    from homeassistant.components import mqtt  # noqa: PLC0415
+    from homeassistant.components.mqtt import config_flow as mqtt_flow  # noqa: PLC0415
+
+    from homeassistant.components.mqtt import client as mqtt_client  # noqa: PLC0415
+
+    mqtt.try_connection = mqtt_flow.try_connection = fake_try_connection
+    mqtt_client.MQTT.async_connect = fake_connect
     hass = HomeAssistant(config_dir)
     hass.config.skip_pip = True
     await hass.config.async_set_time_zone("UTC")
@@ -768,6 +862,9 @@ async def run(steps, config_dir, group):
     mock_platform(hass, "golden_single.config_flow")
     config_entries.HANDLERS["golden_single"] = SingleFlow
     ws_commands.async_register_commands(hass, websocket_api.async_register_command)
+    # mqtt's dependencies: the bare instance has no http server; the
+    # uploads are stored directly (upload()).
+    hass.config.components.update({"http", "file_upload"})
     wsev = []
 
     def ws_send(msg):
@@ -791,7 +888,7 @@ async def run(steps, config_dir, group):
     views.config_entries_flow_subscribe(hass, sub, {"id": 1, "type": "config_entries/flow/subscribe"})
     iss = ir.async_get(hass)
     ids: dict[str, str] = {}
-    refs = {"last": None, "prevws": None}
+    refs = {"last": None, "prevws": None, "uploads": []}
     out = [{"step": {"op": "subscribe"}, "sub": normalize(sub.take(), ids)}]
     conn = Conn()
     msg_id = 1
@@ -835,6 +932,10 @@ async def run(steps, config_dir, group):
             elif op == "update":
                 e = hass.config_entries.async_get_known_entry(resolve(step["entry"], refs, hass))
                 rec["result"] = hass.config_entries.async_update_entry(e, data=step["data"])
+            elif op == "upload":
+                rec["result"] = await upload(hass, step["file"], refs)
+            elif op == "reauth":
+                hass.config_entries.async_get_known_entry(resolve(step["entry"], refs, hass)).async_start_reauth(hass)
             elif op == "reload":
                 rec["result"] = await hass.config_entries.async_reload(resolve(step["entry"], refs, hass))
             elif op == "remove":
@@ -846,6 +947,8 @@ async def run(steps, config_dir, group):
         await hass.async_block_till_done(wait_background_tasks=True)
         rec["progress"] = plain(hass.config_entries.flow.async_progress())
         rec["entries"] = [plain(e.as_json_fragment) for e in golden_entries(hass)]
+        if mq := [[plain(dict(e.data)), plain(dict(e.options))] for e in golden_entries(hass) if e.domain == "mqtt"]:
+            rec["mqtt_data"] = mq
         rec["issues"] = sorted([i.issue_id, i.translation_key, i.issue_domain, i.severity and str(i.severity),
                                 i.is_fixable, plain(i.data), i.translation_placeholders]
                                for i in iss.issues.values() if i.issue_id.startswith("config_entry_reauth"))
@@ -868,6 +971,9 @@ async def main_async():
         if only and name != only:
             continue
         with tempfile.TemporaryDirectory() as tmp:
+            if name == "mqtt":  # its entry setup reads configuration.yaml
+                with open(os.path.join(tmp, "configuration.yaml"), "w", encoding="utf-8") as f:
+                    f.write("")
             result[name] = await run(steps, tmp, name.startswith(HELPERS))
     with open(sys.argv[1], "w", encoding="utf-8") as f:
         json.dump(result, f, indent=1, ensure_ascii=False)

@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"io"
+	"mime/multipart"
 	"net/http"
 	"os"
 	"regexp"
@@ -17,6 +18,7 @@ import (
 	"github.com/coder/websocket"
 
 	"github.com/gonzalop/hago/internal/components/group"
+	"github.com/gonzalop/hago/internal/components/mqtt"
 	templatecomp "github.com/gonzalop/hago/internal/components/template"
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
@@ -278,6 +280,8 @@ type flowSession struct {
 	wsIDs  map[int64]int64
 	prevWS int64
 	calls  *pyval.List
+	// uploads are the file_upload ids, for @upload:N.
+	uploads []string
 }
 
 // helperDomain is flow_cases.HELPERS.
@@ -286,7 +290,7 @@ func helperDomain(d string) bool { return d == group.Domain || d == templatecomp
 func (s *flowSession) goldenEntries() []*configentries.Entry {
 	var out []*configentries.Entry
 	for _, e := range s.in.ConfigEntries.Entries("", true, true) {
-		if strings.HasPrefix(e.Domain, "golden") || helperDomain(e.Domain) {
+		if strings.HasPrefix(e.Domain, "golden") || helperDomain(e.Domain) || e.Domain == mqtt.Domain {
 			out = append(out, e)
 		}
 	}
@@ -326,6 +330,9 @@ func (s *flowSession) resolve(v any) any {
 				n, _ := strconv.Atoi(f[1])
 				m, _ := strconv.Atoi(f[2])
 				parts[i] = s.goldenEntries()[n].Subentries()[m].ID
+			case strings.HasPrefix(p, "@upload:"):
+				n, _ := strconv.Atoi(strings.TrimPrefix(p, "@upload:"))
+				parts[i] = s.uploads[n]
 			}
 		}
 		return strings.Join(parts, "/")
@@ -361,6 +368,37 @@ func (s *flowSession) rest(method, path string, body any) *pyval.Dict {
 		if id, ok := d.GetStr("flow_id"); ok {
 			s.last = id.(string)
 		}
+	}
+	return pyval.DictOf("status", int64(resp.StatusCode), "body", reply)
+}
+
+// upload posts a testdata/golden/flow/mqtt file to /api/file_upload.
+func (s *flowSession) upload(name string) *pyval.Dict {
+	s.t.Helper()
+	content, err := os.ReadFile("../../testdata/golden/flow/mqtt/" + name)
+	if err != nil {
+		s.t.Fatal(err)
+	}
+	var body bytes.Buffer
+	mw := multipart.NewWriter(&body)
+	fw, _ := mw.CreateFormFile("file", name)
+	_, _ = fw.Write(content)
+	_ = mw.Close()
+	req, _ := http.NewRequest("POST", s.base+"/api/file_upload", &body)
+	req.Header.Set("Authorization", "Bearer "+s.token)
+	req.Header.Set("Content-Type", mw.FormDataContentType())
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		s.t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	b, _ := io.ReadAll(resp.Body)
+	reply, err := pyval.FromJSON(b)
+	if err != nil {
+		s.t.Fatalf("%v: %s", err, b)
+	}
+	if id, ok := reply.(*pyval.Dict).GetStr("file_id"); ok {
+		s.uploads = append(s.uploads, id.(string))
 	}
 	return pyval.DictOf("status", int64(resp.StatusCode), "body", reply)
 }
@@ -495,6 +533,11 @@ func (s *flowSession) step(step *pyval.Dict) any {
 		return nil
 	case "release":
 		close(s.release)
+		return nil
+	case "upload":
+		return s.upload(str("file"))
+	case "reauth":
+		ce.Entry(str("entry")).StartReauth(nil, nil)
 		return nil
 	case "update":
 		data, _ := step.GetStr("data")
@@ -678,6 +721,13 @@ func TestFlowGolden(t *testing.T) {
 }
 
 func replayFlowScenario(t *testing.T, name string, recs *pyval.List) {
+	// flow_cases.fake_try_connection
+	mqtt.TryConnectionHook = func(d *pyval.Dict) bool {
+		b, _ := d.GetStr("broker")
+		p, _ := d.GetStr("password")
+		return b != "bad" && p != "wrong"
+	}
+	defer func() { mqtt.TryConnectionHook = nil }()
 	d, base := httpInstance(t, wsStorageKeys, "")
 	in := d.in
 	release := make(chan struct{})
@@ -740,6 +790,13 @@ func replayFlowScenario(t *testing.T, name string, recs *pyval.List) {
 				entries.Items = append(entries.Items, e.JSON())
 			}
 			_ = got.Set("entries", entries)
+			mq := pyval.NewList()
+			for _, e := range s.goldenEntries() {
+				if e.Domain == mqtt.Domain {
+					mq.Items = append(mq.Items, pyval.NewList(e.Data(), e.Options()))
+				}
+			}
+			_ = got.Set("mqtt_data", mq)
 			_ = got.Set("issues", s.issues())
 			evs := pyval.NewList()
 			for _, e := range events {

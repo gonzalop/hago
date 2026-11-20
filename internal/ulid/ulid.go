@@ -5,6 +5,7 @@ package ulid
 
 import (
 	"crypto/rand"
+	"fmt"
 	"time"
 )
 
@@ -77,4 +78,12 @@ func decodeChar(c byte) int {
 		}
 	}
 	return -1
+}
+
+// HexAt is ulid_hex: the timestamp and randomness as 32 lower-case hex
+// digits.
+func HexAt(t time.Time) string {
+	var b [10]byte
+	_, _ = rand.Read(b[:])
+	return fmt.Sprintf("%012x%x", uint64(t.UnixMilli()), b)
 }

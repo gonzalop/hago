@@ -18,10 +18,12 @@ import (
 	"unicode/utf8"
 
 	"github.com/gonzalop/hago/internal/auth"
+	"github.com/gonzalop/hago/internal/components/fileupload"
 	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
+	"github.com/gonzalop/hago/internal/flow"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/schema"
@@ -71,6 +73,10 @@ type Options struct {
 	// entry setup and the reload service read it each time).
 	Config *config.Config
 	Load   func() (*config.Config, error)
+	// Uploads are the file_upload files the config flow reads.
+	Uploads *fileupload.Store
+	// OnSetup runs when Setup succeeds (the component is loaded).
+	OnSetup func()
 }
 
 // MQTT is the set up integration, HA's MqttData with its client.
@@ -79,6 +85,7 @@ type MQTT struct {
 	hass    *core.Hass
 	log     *slog.Logger
 	started chan struct{}
+	setUp   bool
 
 	mu     sync.Mutex
 	client *Client
@@ -103,20 +110,29 @@ func HasConfig(c *config.Config) bool {
 	return ok
 }
 
-// Register registers the config entry handler: its entries are set up by
-// the entries manager once Setup ran.
-//
-// shortcut: no config flow yet (stage 4e2): the entries come from HA's
-// storage.
+// Register registers the config entry handler and its flows: the
+// entries are set up by the entries manager once Setup ran, or the first
+// one a flow creates sets the integration up.
 func Register(o Options) *MQTT {
 	h := o.Entities.Hass()
 	m := &MQTT{o: o, hass: h, log: h.Log.With("logger", "homeassistant.components."+Domain),
 		started: make(chan struct{}), subs: map[*tracked]struct{}{}}
 	o.ConfigEntries.Register(&configentries.Integration{Domain: Domain,
-		Flow:    &configentries.Flow{Version: entryVersion, MinorVersion: entryMinor},
-		Setup:   m.setupEntry,
-		Unload:  m.unloadEntry,
-		Migrate: m.migrateEntry,
+		Flow: &configentries.Flow{Version: entryVersion, MinorVersion: entryMinor, SupportsReconfigure: true,
+			New: func(cf *configentries.ConfigFlow) flow.Handler {
+				return &configFlow{m: m, cf: cf, lastUploaded: map[string][]byte{}}
+			},
+			Options: m.optionsFlow,
+			// shortcut: the device subentry flow is not ported yet; it
+			// has no steps.
+			SubentryTypes: []configentries.SubentryType{{Type: "device", SupportsReconfigure: true,
+				New: func(*configentries.SubentryFlow) flow.Handler { return flow.Steps{} }}}},
+		// async_remove_config_entry_device: nothing to clean up without
+		// device automations.
+		RemoveDevice: func(context.Context, *configentries.Entry, string) (bool, error) { return true, nil },
+		Setup:        m.setupEntry,
+		Unload:       m.unloadEntry,
+		Migrate:      m.migrateEntry,
 	})
 	return m
 }
@@ -125,6 +141,9 @@ func Register(o Options) *MQTT {
 // issue for YAML items without an entry. ok is false when the mqtt:
 // section is invalid (logged); the entries are not set up then.
 func (m *MQTT) Setup() bool {
+	if m.setUp {
+		return true
+	}
 	v, ok := m.o.Config.ProcessSetup(m.hass.Log, Domain, configSchema)
 	if !ok {
 		return false
@@ -151,6 +170,10 @@ func (m *MQTT) Setup() bool {
 	})
 	m.registerWS()
 	m.registerServices()
+	m.setUp = true
+	if m.o.OnSetup != nil {
+		m.o.OnSetup()
+	}
 	return true
 }
 
@@ -232,6 +255,10 @@ func (m *MQTT) Publish(ctx context.Context, topic string, payload []byte, qos by
 // shortcut: no entity platforms or discovery yet (stages 4f, 4g): the
 // YAML items are only reported.
 func (m *MQTT) setupEntry(_ context.Context, e *configentries.Entry) error {
+	// async_setup_component runs before the first entry a flow adds.
+	if !m.Setup() {
+		return errors.New("the mqtt: configuration is invalid")
+	}
 	m.migrateProtocol(e)
 	conf := e.Data()
 	opts := e.Options()
@@ -343,8 +370,7 @@ func (m *MQTT) migrateProtocol(e *configentries.Entry) {
 	}
 	next := data.Copy()
 	_ = next.Set("protocol", Protocol5)
-	cc, err := clientConfig(next)
-	if err == nil && TryConnection(cc, nil) {
+	if m.try(next) {
 		_, _ = m.o.ConfigEntries.Update(e, configentries.Update{Data: next})
 		if m.o.Issues != nil {
 			m.o.Issues.Delete(Domain, "protocol_5_migration")

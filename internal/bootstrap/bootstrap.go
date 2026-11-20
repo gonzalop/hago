@@ -24,6 +24,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/brands"
 	configcomp "github.com/gonzalop/hago/internal/components/config"
 	"github.com/gonzalop/hago/internal/components/counter"
+	"github.com/gonzalop/hago/internal/components/fileupload"
 	"github.com/gonzalop/hago/internal/components/group"
 	"github.com/gonzalop/hago/internal/components/homeassistant"
 	"github.com/gonzalop/hago/internal/components/inputboolean"
@@ -316,12 +317,24 @@ func Start(o Options) (*Instance, error) {
 			}
 		}
 		if !o.Offline {
+			uploads, err := fileupload.Setup(h, srv)
+			if err != nil {
+				in.Stop(context.Background())
+				return nil, err
+			}
 			mq := mqtt.Register(mqtt.Options{Entities: m, Auth: am, WS: in.WS, ConfigEntries: entries, Issues: reg.Issues,
-				Config: yamlCfg, Load: loadYAML})
+				Config: yamlCfg, Load: loadYAML, Uploads: uploads, OnSetup: func() {
+					// mqtt depends on file_upload.
+					for _, c := range []string{fileupload.Domain, mqtt.Domain} {
+						if booted {
+							cfg.Components().Add(c)
+						} else {
+							extra = append(extra, c)
+						}
+					}
+				}})
 			if mqtt.HasConfig(yamlCfg) || len(entries.Entries(mqtt.Domain, false, false)) > 0 {
-				if mq.Setup() {
-					extra = append(extra, mqtt.Domain)
-				} else {
+				if !mq.Setup() {
 					entries.SkipDomain(mqtt.Domain)
 				}
 			}

@@ -119,7 +119,7 @@ func (m *Manager) setupEntry(ctx context.Context, e *Entry) error {
 		e.supportsUnload = new(integ.Unload != nil)
 	}
 	if e.supportsRemoveDevice == nil {
-		e.supportsRemoveDevice = new(false)
+		e.supportsRemoveDevice = new(integ.RemoveDevice != nil)
 	}
 	m.mu.Unlock()
 

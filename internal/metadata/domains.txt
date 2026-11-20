@@ -52,4 +52,5 @@ group
 template
 
 # Stage 4 integrations
+file_upload
 mqtt

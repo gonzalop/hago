@@ -1,11 +1,15 @@
 package bootstrap
 
 import (
+	"bytes"
 	"context"
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
+	"io"
+	"mime/multipart"
 	"net"
+	"net/http"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -270,5 +274,52 @@ func TestMQTTBroker(t *testing.T) {
 	}
 	if ev == nil {
 		t.Error("no event after the entry reload")
+	}
+}
+
+// TestFileUpload posts, reads and deletes /api/file_upload files.
+func TestFileUpload(t *testing.T) {
+	_, base := httpInstance(t, wsStorageKeys, "")
+	token := wsLogin(t, base, "https://hago.test/", "owner", "hago-golden-password")
+	do := func(method, ctype string, body io.Reader) (int, string) {
+		t.Helper()
+		req, _ := http.NewRequest(method, base+"/api/file_upload", body)
+		req.Header.Set("Authorization", "Bearer "+token)
+		req.Header.Set("Content-Type", ctype)
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer resp.Body.Close()
+		b, _ := io.ReadAll(resp.Body)
+		return resp.StatusCode, string(b)
+	}
+	post := func(field, name string) (int, string) {
+		var buf bytes.Buffer
+		mw := multipart.NewWriter(&buf)
+		fw, _ := mw.CreateFormFile(field, name)
+		_, _ = fw.Write([]byte("data"))
+		_ = mw.Close()
+		return do("POST", mw.FormDataContentType(), &buf)
+	}
+	if code, body := post("other", "a.pem"); code != 400 || body != "400: Bad Request" {
+		t.Errorf("wrong field: %d %s", code, body)
+	}
+	if code, _ := post("file", "../a.pem"); code != 400 {
+		t.Errorf("unsafe name: %d", code)
+	}
+	code, body := post("file", "a.pem")
+	var r struct {
+		FileID string `json:"file_id"`
+	}
+	if err := json.Unmarshal([]byte(body), &r); code != 200 || err != nil || len(r.FileID) != 32 {
+		t.Fatalf("upload: %d %s", code, body)
+	}
+	if code, body := do("DELETE", "application/json", strings.NewReader(`{"file_id": "nope"}`)); code != 404 {
+		t.Errorf("delete unknown: %d %s", code, body)
+	}
+	if code, body := do("DELETE", "application/json", strings.NewReader(`{"file_id": "`+r.FileID+`"}`)); code != 200 ||
+		body != `{"message":"File deleted"}` {
+		t.Errorf("delete: %d %s", code, body)
 	}
 }
