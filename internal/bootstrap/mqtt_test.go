@@ -113,8 +113,8 @@ func TestMQTTYAMLWithoutEntry(t *testing.T) {
 
 // TestMQTTBroker runs against the local broker (HAGO_MQTT_BROKER, default
 // 127.0.0.1:1883, skipped when unreachable): the 3.1.1 entry moves to MQTT
-// 5, and mqtt/subscribe, publish, dump and reload work end to end. Birth
-// and will are off and the topics are under a random prefix.
+// 5, and mqtt/subscribe, publish, dump and reload work end to end. Birth,
+// will and discovery are off and the topics are under a random prefix.
 func TestMQTTBroker(t *testing.T) {
 	addr := os.Getenv("HAGO_MQTT_BROKER")
 	if addr == "" {
@@ -133,7 +133,9 @@ func TestMQTTBroker(t *testing.T) {
 
 	d, base := httpInstance(t, wsStorageKeys, "", mqttEntry(2, 1,
 		map[string]any{"broker": host, "port": port, "protocol": "3.1.1"},
-		map[string]any{"birth_message": map[string]any{}, "will_message": map[string]any{}}))
+		// Discovery off: the broker may hold a real house's discovery
+		// topics.
+		map[string]any{"birth_message": map[string]any{}, "will_message": map[string]any{}, "discovery": false}))
 	in := d.in
 	e := in.ConfigEntries.Entry("01MQTTENTRY0000000000000000")
 	if p, _ := e.Data().GetStr("protocol"); p != "5" {

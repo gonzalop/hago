@@ -130,6 +130,8 @@ type ClientOptions struct {
 	// OnAuthFailed is called when the broker refuses the credentials; the
 	// client stops retrying (HA starts a reauth flow).
 	OnAuthFailed func()
+	// Fake replaces the broker (tests).
+	Fake *FakeBroker
 }
 
 // subscription is one subscriber, HA's Subscription.
@@ -222,6 +224,10 @@ func New(conf Config, o ClientOptions) *Client {
 
 // Start connects in the background and keeps reconnecting until Stop.
 func (c *Client) Start() {
+	if c.opts.Fake != nil {
+		c.fakeStart()
+		return
+	}
 	c.wg.Go(c.run)
 }
 
@@ -396,6 +402,10 @@ func (c *Client) Publish(ctx context.Context, topic string, payload []byte, qos 
 	if !connected {
 		return ErrNotConnected
 	}
+	if c.opts.Fake != nil {
+		c.opts.Fake.publish(PublishMessage{Topic: topic, Payload: payload, QoS: qos, Retain: retain})
+		return nil
+	}
 	opts := []mq.PublishOption{mq.WithQoS(mq.QoS(qos)), mq.WithRetain(retain)}
 	if expiry != nil {
 		opts = append(opts, mq.WithMessageExpiry(*expiry))
@@ -431,6 +441,10 @@ func (c *Client) waitAck(ctx context.Context, tok mq.Token, topic string) error 
 // broker publishes the will message (HA disconnects gracefully only when the
 // entry is reloaded).
 func (c *Client) Stop(ctx context.Context, graceful bool) {
+	if c.opts.Fake != nil {
+		c.fakeStop()
+		return
+	}
 	c.sub.cancel()
 	c.unsub.cancel()
 	c.performUnsubscribes()

@@ -1,6 +1,7 @@
 package config
 
 import (
+	"context"
 	"strings"
 
 	"github.com/gonzalop/hago/internal/core"
@@ -550,7 +551,7 @@ func (c *Component) updateEntity(conn *wsapi.Conn, m *wsapi.Msg) error {
 }
 
 // removeDevice is _async_remove_device.
-func (c *Component) removeDevice(_ *wsapi.Conn, m *wsapi.Msg, expectedEntry *string) error {
+func (c *Component) removeDevice(conn *wsapi.Conn, m *wsapi.Msg, expectedEntry *string) error {
 	id := m.Str("device_id")
 	if c.isComposite(id) {
 		return &core.HomeAssistantError{Msg: "Cannot remove a composite device"}
@@ -562,7 +563,18 @@ func (c *Component) removeDevice(_ *wsapi.Conn, m *wsapi.Msg, expectedEntry *str
 	if expectedEntry != nil && *expectedEntry != d.ConfigEntryID {
 		return &core.HomeAssistantError{Msg: "Config entry not in device"}
 	}
-	// shortcut: no integration has devices to remove yet (MQTT's come
-	// with discovery, stage 4f), so Integration.RemoveDevice is not called.
-	return &core.HomeAssistantError{Msg: "Unknown config entry"}
+	if c.entries == nil {
+		return &core.HomeAssistantError{Msg: "Unknown config entry"}
+	}
+	if err := c.entries.RemoveConfigEntryDevice(context.Background(), d.ConfigEntryID, id); err != nil {
+		return err
+	}
+	// The integration might have removed the device already.
+	if c.reg.Devices.Get(id) != nil {
+		if err := c.reg.Devices.RemoveDevice(id); err != nil {
+			return err
+		}
+	}
+	conn.SendResult(m.ID, nil)
+	return nil
 }

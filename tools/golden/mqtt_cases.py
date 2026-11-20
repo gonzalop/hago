@@ -1,0 +1,294 @@
+"""Record MQTT discovery and sensor/binary_sensor goldens from the pinned Home Assistant.
+
+Usage (from the core checkout, see run.sh common_env):
+    python tools/golden/mqtt_cases.py <out.json>
+
+The real mqtt integration runs on a config dir with mqtt: YAML items and a
+seeded mqtt config entry. The client never reaches a broker: async_connect
+marks it connected, the broker subscriptions are not sent and publishing
+records the message. Each step fires a message as the broker would deliver
+it (async_fire_mqtt_message), removes a registry entity, removes a device
+the way config/device_registry/remove does, changes the connection state
+or calls mqtt.reload (after rewriting configuration.yaml); it then records the sensor and binary_sensor states,
+the mqtt entity and device registry entries (ids as {idN}), the published
+messages, the mqtt issues and the mqtt log records at INFO and above.
+internal/bootstrap's TestMQTTGolden replays them on a fake broker.
+"""
+
+import asyncio
+import json
+import logging
+import os
+import re
+import sys
+import tempfile
+from typing import Any
+
+sys.path.insert(0, ".")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import pytest_homeassistant.patch_time  # noqa: E402, F401
+from pytest_homeassistant.common import async_fire_mqtt_message  # noqa: E402
+
+from homeassistant import bootstrap, config as conf_util, config_entries, loader  # noqa: E402
+from homeassistant.components.mqtt import client as mqtt_client  # noqa: E402
+from homeassistant.components.mqtt.const import MQTT_CONNECTION_STATE  # noqa: E402
+from homeassistant.core import HomeAssistant  # noqa: E402
+from homeassistant.helpers import device_registry as dr, entity_registry as er, issue_registry as ir  # noqa: E402
+from homeassistant.helpers.dispatcher import async_dispatcher_send  # noqa: E402
+from homeassistant.setup import async_setup_component  # noqa: E402
+from onboarding_transcript import english_translations  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FIXTURES = os.path.join(HERE, "..", "..", "testdata", "golden", "mqtt")
+PUBLISHED: list[list[Any]] = []
+
+
+async def fake_connect(self, client_available):
+    self.connected = True
+    if not client_available.done():
+        client_available.set_result(True)
+    async_dispatcher_send(self.hass, MQTT_CONNECTION_STATE, True)
+
+
+async def fake_publish(self, topic, payload, qos, retain, *, message_expiry_interval=None):
+    if payload is None:
+        payload = ""
+    elif isinstance(payload, bytes):
+        payload = payload.decode()
+    PUBLISHED.append([topic, payload, qos, retain])
+
+
+async def fake_disconnect(self, disconnect_paho_client=False):
+    self.connected = False
+
+
+async def noop(self, *args, **kwargs):
+    return None
+
+
+class Capture(logging.Handler):
+    def __init__(self):
+        super().__init__(logging.INFO)
+        self.records = []
+
+    def emit(self, record):
+        if record.name.startswith("homeassistant.components.mqtt"):
+            self.records.append([record.levelname, record.name, record.getMessage()])
+
+
+ID = re.compile(r"[0-9A-HJKMNP-TV-Z]{26}|[0-9a-f]{32}")
+CONFIG_DIR = [""]
+
+
+def normalize(v, ids):
+    if isinstance(v, str):
+        if CONFIG_DIR[0]:
+            v = v.replace(CONFIG_DIR[0], "{config_dir}")
+        return ID.sub(lambda m: ids.setdefault(m.group(0), "{id%d}" % len(ids)), v)
+    if isinstance(v, list | tuple):
+        return [normalize(x, ids) for x in v]
+    if isinstance(v, dict):
+        return {k: normalize(x, ids) for k, x in v.items()}
+    return v
+
+
+def plain(v):
+    return json.loads(json.dumps(v, default=str))
+
+
+def records(hass, entry_id):
+    states = []
+    for s in sorted(hass.states.async_all(("sensor", "binary_sensor")), key=lambda s: s.entity_id):
+        states.append([s.entity_id, s.state, plain(dict(s.attributes))])
+    ents = []
+    for e in sorted(er.async_get(hass).entities.values(), key=lambda e: e.entity_id):
+        if e.platform != "mqtt":
+            continue
+        ents.append({"entity_id": e.entity_id, "unique_id": e.unique_id, "device_id": e.device_id,
+                     "disabled_by": e.disabled_by, "hidden_by": e.hidden_by, "original_name": e.original_name,
+                     "has_entity_name": e.has_entity_name, "entity_category": e.entity_category,
+                     "original_icon": e.original_icon, "original_device_class": e.original_device_class,
+                     "capabilities": e.capabilities})
+    devs = []
+    for d in sorted(dr.async_entries_for_config_entry(dr.async_get(hass), entry_id), key=lambda d: sorted(d.identifiers)):
+        if d.config_entry_id != entry_id:
+            continue
+        devs.append({"id": d.id, "identifiers": sorted(list(i) for i in d.identifiers),
+                     "connections": sorted(list(c) for c in d.connections), "name": d.name,
+                     "manufacturer": d.manufacturer, "model": d.model, "model_id": d.model_id,
+                     "sw_version": d.sw_version, "hw_version": d.hw_version, "serial_number": d.serial_number,
+                     "configuration_url": d.configuration_url, "via_device_id": d.via_device_id})
+    issues = sorted([i.issue_id, i.translation_key, i.issue_domain, i.severity and str(i.severity),
+                     i.translation_placeholders]
+                    for i in ir.async_get(hass).issues.values() if i.domain == "mqtt")
+    return {"states": plain(states), "entities": plain(ents), "devices": plain(devs), "issues": plain(issues)}
+
+
+async def run(steps):
+    mqtt_client.MQTT.async_connect = fake_connect
+    mqtt_client.MQTT.async_publish = fake_publish
+    mqtt_client.MQTT.async_disconnect = fake_disconnect
+    mqtt_client.MQTT._async_perform_subscriptions = noop
+    mqtt_client.MQTT._async_perform_unsubscribes = noop
+    with tempfile.TemporaryDirectory() as tmp:
+        CONFIG_DIR[0] = tmp
+        os.makedirs(os.path.join(tmp, ".storage"))
+        for name in ("configuration.yaml",):
+            with open(os.path.join(FIXTURES, name), encoding="utf-8") as src, \
+                    open(os.path.join(tmp, name), "w", encoding="utf-8") as dst:
+                dst.write(src.read())
+        with open(os.path.join(FIXTURES, "core.config_entries"), encoding="utf-8") as src, \
+                open(os.path.join(tmp, ".storage", "core.config_entries"), "w", encoding="utf-8") as dst:
+            dst.write(src.read())
+        hass = HomeAssistant(tmp)
+        hass.config.skip_pip = True
+        await hass.config.async_set_time_zone("UTC")
+        loader.async_setup(hass)
+        hass.config_entries = config_entries.ConfigEntries(hass, {})
+        if not await bootstrap.async_load_base_functionality(hass):
+            raise RuntimeError("base functionality failed")
+        await hass.config_entries.async_initialize()
+        capture = Capture()
+        logging.getLogger().addHandler(capture)
+        logging.getLogger().setLevel(logging.INFO)
+        # mqtt's dependencies: the bare instance has no http server.
+        hass.config.components.update({"http", "file_upload"})
+        config = await conf_util.async_hass_config_yaml(hass)
+        if not await async_setup_component(hass, "mqtt", config):
+            raise RuntimeError("mqtt setup failed")
+        await hass.async_start()
+        await hass.async_block_till_done(wait_background_tasks=True)
+        entry = hass.config_entries.async_entries("mqtt")[0]
+        ids: dict[str, str] = {}
+        PUBLISHED.clear()
+        out = [{"step": {"op": "start"}, **normalize(records(hass, entry.entry_id), ids),
+                "published": list(PUBLISHED), "logs": normalize(capture.records, ids)}]
+        PUBLISHED.clear()
+        capture.records.clear()
+        for step in steps:
+            op = step["op"]
+            rec: dict[str, Any] = {}
+            try:
+                if op == "fire":
+                    async_fire_mqtt_message(hass, step["topic"], step["payload"], step.get("qos", 0),
+                                            step.get("retain", False))
+                elif op == "remove_entity":
+                    er.async_get(hass).async_remove(step["entity_id"])
+                elif op == "remove_device":
+                    reg = dr.async_get(hass)
+                    dev = reg.async_get_device_by_identifier(("mqtt", step["identifier"]), entry.entry_id)
+                    from homeassistant.components.mqtt import async_remove_config_entry_device  # noqa: PLC0415
+                    if await async_remove_config_entry_device(hass, entry, dev) and reg.async_get(dev.id):
+                        reg.async_remove_device(dev.id)
+                elif op == "connection":
+                    hass.data["mqtt"].client.connected = step["connected"]
+                    async_dispatcher_send(hass, MQTT_CONNECTION_STATE, step["connected"])
+                elif op == "yaml":
+                    with open(os.path.join(FIXTURES, step["file"]), encoding="utf-8") as src, \
+                            open(os.path.join(CONFIG_DIR[0], "configuration.yaml"), "w", encoding="utf-8") as dst:
+                        dst.write(src.read())
+                elif op == "reload":
+                    await hass.services.async_call("mqtt", "reload", {}, blocking=True)
+                else:
+                    raise ValueError(op)
+            except Exception as err:  # noqa: BLE001
+                rec["result"] = f"{type(err).__name__}: {err}"
+            await hass.async_block_till_done(wait_background_tasks=True)
+            rec.update(records(hass, entry.entry_id))
+            rec["published"] = list(PUBLISHED)
+            rec["logs"] = list(capture.records)
+            PUBLISHED.clear()
+            capture.records.clear()
+            out.append({"step": step, **normalize(rec, ids)})
+        logging.getLogger().removeHandler(capture)
+        await hass.async_stop(force=True)
+    return out
+
+
+def disc(component, object_id, payload, node=None):
+    topic = f"homeassistant/{component}/{node + '/' if node else ''}{object_id}/config"
+    return {"op": "fire", "topic": topic, "payload": payload if isinstance(payload, str) else json.dumps(payload)}
+
+
+def fire(topic, payload, retain=False):
+    return {"op": "fire", "topic": topic, "payload": payload, "retain": retain}
+
+
+DEV1 = {"ids": ["dev1"], "name": "Device 1", "mf": "Acme", "mdl": "M1", "sw": "1.0"}
+TEMP = {"~": "dev1", "name": "Temp", "stat_t": "~/state", "unit_of_meas": "°C", "dev_cla": "temperature",
+        "stat_cla": "measurement", "uniq_id": "dev1_temp", "dev": DEV1, "json_attr_t": "~/attrs",
+        "avty_t": "~/avail", "o": {"name": "test-app", "sw": "0.1", "url": "https://example.com"}}
+DEV2 = {"dev": {"ids": "dev2", "name": "Device 2", "via_device": "dev1", "cns": [["mac", "AA:BB:CC:DD:EE:FF"]]},
+        "o": {"name": "test-app"},
+        "cmps": {"motion": {"p": "binary_sensor", "uniq_id": "dev2_motion", "dev_cla": "motion", "stat_t": "dev2/motion"},
+                 "lux": {"p": "sensor", "uniq_id": "dev2_lux", "stat_t": "dev2/lux", "unit_of_meas": "lx",
+                         "dev_cla": "illuminance", "val_tpl": "{{ value | float * 2 }}"}},
+        "avty": [{"t": "dev2/a1"}, {"t": "dev2/a2", "pl_avail": "up", "pl_not_avail": "down"}],
+        "avty_mode": "all", "qos": 1}
+
+STEPS = [
+    fire("yaml/temp", '{"t": 21.5}'),
+    fire("yaml/temp", "not json"),
+    fire("yaml/door", "open"),
+    fire("yaml/door/avail", "online"),
+    fire("yaml/door", "closed"),
+    fire("yaml/door", "ajar"),
+    disc("sensor", "temp", TEMP, node="node1"),
+    fire("dev1/avail", "online"),
+    fire("dev1/state", "22"),
+    fire("dev1/attrs", '{"a": 1, "friendly_name": "x", "nested": {"b": [1, 2]}}'),
+    fire("dev1/attrs", "[1, 2]"),
+    fire("dev1/attrs", "{oops"),
+    disc("device", "dev2", DEV2),
+    fire("dev2/motion", "ON"),
+    fire("dev2/a1", "online"),
+    fire("dev2/a2", "up"),
+    fire("dev2/lux", "10"),
+    fire("dev2/lux", "abc"),
+    fire("dev2/a2", "down"),
+    disc("sensor", "temp", {**TEMP, "name": "Temperature", "unit_of_meas": "°F"}, node="node1"),
+    disc("sensor", "temp", {**TEMP, "name": "Temperature", "unit_of_meas": "°F"}, node="node1"),
+    disc("sensor", "bad", {"name": "x"}),
+    {"op": "fire", "topic": "homeassistant/sensor/bad!/config", "payload": "{}"},
+    disc("sensor", "broken", "{not json"),
+    disc("sensor", "ts", {"stat_t": "ts", "dev_cla": "timestamp", "uniq_id": "ts1", "name": "TS"}),
+    fire("ts", "2026-01-01T00:00:00+00:00"),
+    fire("ts", "garbage"),
+    disc("sensor", "mode", {"stat_t": "mode", "dev_cla": "enum", "ops": ["a", "b"], "uniq_id": "mode1", "name": "Mode",
+                            "ic": "mdi:tune", "ent_cat": "diagnostic"}),
+    fire("mode", "b"),
+    fire("mode", "c"),
+    disc("binary_sensor", "plain", {"stat_t": "plain", "default_entity_id": "binary_sensor.custom_plain",
+                                    "pl_on": "1", "pl_off": "0", "val_tpl": "{{ value_json.v }}"}),
+    fire("plain", '{"v": "1"}'),
+    fire("plain", '{"v": ""}'),
+    fire("plain", '{"v": "None"}'),
+    {"op": "connection", "connected": False},
+    {"op": "connection", "connected": True},
+    disc("device", "dev2", {**DEV2, "cmps": {"motion": DEV2["cmps"]["motion"], "lux": {"p": "sensor"}}}),
+    {"op": "remove_entity", "entity_id": "sensor.ts"},
+    disc("sensor", "temp", "", node="node1"),
+    {"op": "remove_device", "identifier": "dev2"},
+    disc("device", "dev3", {"dev": {"ids": "dev3", "name": "Device 3"}, "o": {"name": "test-app"},
+                            "cmps": {"t": {"p": "sensor", "uniq_id": "dev3_t", "stat_t": "dev3/t"}}}),
+    fire("dev3/t", "5"),
+    disc("device", "dev3", ""),
+    disc("device", "dev4", {"dev": {"ids": "dev4"}, "o": {"name": "test-app"}, "cmps": {"x": {"p": "sensor"}}}),
+    disc("device", "dev5", {"dev": {"ids": "dev5"}, "cmps": {"x": {"p": "sensor", "uniq_id": "x", "stat_t": "x"}}}),
+    {"op": "reload"},
+    {"op": "yaml", "file": "configuration_reload.yaml"},
+    {"op": "reload"},
+    fire("yaml/new", "7"),
+]
+
+
+async def main_async():
+    with english_translations(["sensor", "binary_sensor", "mqtt"]):
+        result = {"mqtt": await run(STEPS)}
+    with open(sys.argv[1], "w", encoding="utf-8") as f:
+        json.dump(result, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+
+
+asyncio.run(main_async())

@@ -1,0 +1,7702 @@
+{
+ "mqtt": [
+  {
+   "step": {
+    "op": "start"
+   },
+   "states": [
+    [
+     "binary_sensor.yaml_door",
+     "unavailable",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": [
+    [
+     "ERROR",
+     "homeassistant.components.mqtt.entity",
+     "Multi-level wildcard must be the last character in the topic filter. at 'state_topic' for manually configured MQTT sensor item, in {config_dir}/configuration.yaml, line 10 Got {'name': 'Bad', 'state_topic': 'bad/#/x'}"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "yaml/temp",
+    "payload": "{\"t\": 21.5}",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.yaml_door",
+     "unavailable",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "yaml/temp",
+    "payload": "not json",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.yaml_door",
+     "unavailable",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "yaml/door",
+    "payload": "open",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.yaml_door",
+     "unavailable",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "yaml/door/avail",
+    "payload": "online",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.yaml_door",
+     "on",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "yaml/door",
+    "payload": "closed",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "yaml/door",
+    "payload": "ajar",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": [
+    [
+     "INFO",
+     "homeassistant.components.mqtt.binary_sensor",
+     "No matching payload found for entity: binary_sensor.yaml_door with state topic: yaml/door. Payload: 'ajar'"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/sensor/node1/temp/config",
+    "payload": "{\"~\": \"dev1\", \"name\": \"Temp\", \"stat_t\": \"~/state\", \"unit_of_meas\": \"\\u00b0C\", \"dev_cla\": \"temperature\", \"stat_cla\": \"measurement\", \"uniq_id\": \"dev1_temp\", \"dev\": {\"ids\": [\"dev1\"], \"name\": \"Device 1\", \"mf\": \"Acme\", \"mdl\": \"M1\", \"sw\": \"1.0\"}, \"json_attr_t\": \"~/attrs\", \"avty_t\": \"~/avail\", \"o\": {\"name\": \"test-app\", \"sw\": \"0.1\", \"url\": \"https://example.com\"}}"
+   },
+   "states": [
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "unavailable",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temp"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "dev1/avail",
+    "payload": "online",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "unknown",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temp"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "dev1/state",
+    "payload": "22",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "22",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temp"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "dev1/attrs",
+    "payload": "{\"a\": 1, \"friendly_name\": \"x\", \"nested\": {\"b\": [1, 2]}}",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "22",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temp"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "dev1/attrs",
+    "payload": "[1, 2]",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "22",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temp"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": [
+    [
+     "WARNING",
+     "homeassistant.components.mqtt.entity",
+     "JSON result was not a dictionary"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "dev1/attrs",
+    "payload": "{oops",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "22",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temp"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": [
+    [
+     "WARNING",
+     "homeassistant.components.mqtt.entity",
+     "Erroneous JSON: {oops"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/device/dev2/config",
+    "payload": "{\"dev\": {\"ids\": \"dev2\", \"name\": \"Device 2\", \"via_device\": \"dev1\", \"cns\": [[\"mac\", \"AA:BB:CC:DD:EE:FF\"]]}, \"o\": {\"name\": \"test-app\"}, \"cmps\": {\"motion\": {\"p\": \"binary_sensor\", \"uniq_id\": \"dev2_motion\", \"dev_cla\": \"motion\", \"stat_t\": \"dev2/motion\"}, \"lux\": {\"p\": \"sensor\", \"uniq_id\": \"dev2_lux\", \"stat_t\": \"dev2/lux\", \"unit_of_meas\": \"lx\", \"dev_cla\": \"illuminance\", \"val_tpl\": \"{{ value | float * 2 }}\"}}, \"avty\": [{\"t\": \"dev2/a1\"}, {\"t\": \"dev2/a2\", \"pl_avail\": \"up\", \"pl_not_avail\": \"down\"}], \"avty_mode\": \"all\", \"qos\": 1}"
+   },
+   "states": [
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "22",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temp"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "dev2/motion",
+    "payload": "ON",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "22",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temp"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "dev2/a1",
+    "payload": "online",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "22",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temp"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "dev2/a2",
+    "payload": "up",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.device_2_motion",
+     "on",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "22",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temp"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unknown",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "dev2/lux",
+    "payload": "10",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.device_2_motion",
+     "on",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "22",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temp"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "20.0",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "dev2/lux",
+    "payload": "abc",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.device_2_motion",
+     "on",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "22",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temp"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "20.0",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": [
+    [
+     "WARNING",
+     "homeassistant.components.mqtt.entity",
+     "ValueError: Template error: float got invalid input 'abc' when rendering template '{{ value | float * 2 }}' but no default was specified rendering template for entity 'sensor.device_2_illuminance', template: '{{ value | float * 2 }}', default value: default and payload: abc"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "dev2/a2",
+    "payload": "down",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "22",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temp"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/sensor/node1/temp/config",
+    "payload": "{\"~\": \"dev1\", \"name\": \"Temperature\", \"stat_t\": \"~/state\", \"unit_of_meas\": \"\\u00b0F\", \"dev_cla\": \"temperature\", \"stat_cla\": \"measurement\", \"uniq_id\": \"dev1_temp\", \"dev\": {\"ids\": [\"dev1\"], \"name\": \"Device 1\", \"mf\": \"Acme\", \"mdl\": \"M1\", \"sw\": \"1.0\"}, \"json_attr_t\": \"~/attrs\", \"avty_t\": \"~/avail\", \"o\": {\"name\": \"test-app\", \"sw\": \"0.1\", \"url\": \"https://example.com\"}}"
+   },
+   "states": [
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "-5.55555555555556",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temperature"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temperature",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": [
+    [
+     "INFO",
+     "homeassistant.components.mqtt.entity",
+     "Updating component: sensor.device_1_temp"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/sensor/node1/temp/config",
+    "payload": "{\"~\": \"dev1\", \"name\": \"Temperature\", \"stat_t\": \"~/state\", \"unit_of_meas\": \"\\u00b0F\", \"dev_cla\": \"temperature\", \"stat_cla\": \"measurement\", \"uniq_id\": \"dev1_temp\", \"dev\": {\"ids\": [\"dev1\"], \"name\": \"Device 1\", \"mf\": \"Acme\", \"mdl\": \"M1\", \"sw\": \"1.0\"}, \"json_attr_t\": \"~/attrs\", \"avty_t\": \"~/avail\", \"o\": {\"name\": \"test-app\", \"sw\": \"0.1\", \"url\": \"https://example.com\"}}"
+   },
+   "states": [
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "-5.55555555555556",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temperature"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temperature",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/sensor/bad/config",
+    "payload": "{\"name\": \"x\"}"
+   },
+   "states": [
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "-5.55555555555556",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temperature"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temperature",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": [
+    [
+     "ERROR",
+     "homeassistant.components.mqtt.entity",
+     "Error 'required key not provided at 'state_topic'' when processing MQTT discovery message topic: 'homeassistant/sensor/bad/config', message: '{'name': 'x'}'"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/sensor/bad!/config",
+    "payload": "{}"
+   },
+   "states": [
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "-5.55555555555556",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temperature"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temperature",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": [
+    [
+     "WARNING",
+     "homeassistant.components.mqtt.discovery",
+     "Received message on illegal discovery topic 'homeassistant/sensor/bad!/config'. The topic contains non allowed characters. For more information see https://www.home-assistant.io/integrations/mqtt/#discovery-topic"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/sensor/broken/config",
+    "payload": "{not json"
+   },
+   "states": [
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "-5.55555555555556",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temperature"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temperature",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": [
+    [
+     "WARNING",
+     "homeassistant.components.mqtt.discovery",
+     "Unable to parse JSON discovery payload on topic 'homeassistant/sensor/broken/config': '{not json'"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/sensor/ts/config",
+    "payload": "{\"stat_t\": \"ts\", \"dev_cla\": \"timestamp\", \"uniq_id\": \"ts1\", \"name\": \"TS\"}"
+   },
+   "states": [
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "-5.55555555555556",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temperature"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.ts",
+     "unknown",
+     {
+      "device_class": "timestamp",
+      "friendly_name": "TS"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temperature",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.ts",
+     "unique_id": "ts1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TS",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "timestamp",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "ts",
+    "payload": "2026-01-01T00:00:00+00:00",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "-5.55555555555556",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temperature"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.ts",
+     "2026-01-01T00:00:00+00:00",
+     {
+      "device_class": "timestamp",
+      "friendly_name": "TS"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temperature",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.ts",
+     "unique_id": "ts1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TS",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "timestamp",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "ts",
+    "payload": "garbage",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "-5.55555555555556",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temperature"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.ts",
+     "unknown",
+     {
+      "device_class": "timestamp",
+      "friendly_name": "TS"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temperature",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.ts",
+     "unique_id": "ts1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TS",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "timestamp",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": [
+    [
+     "WARNING",
+     "homeassistant.components.mqtt.sensor",
+     "Invalid state message 'garbage' from 'ts'"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/sensor/mode/config",
+    "payload": "{\"stat_t\": \"mode\", \"dev_cla\": \"enum\", \"ops\": [\"a\", \"b\"], \"uniq_id\": \"mode1\", \"name\": \"Mode\", \"ic\": \"mdi:tune\", \"ent_cat\": \"diagnostic\"}"
+   },
+   "states": [
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "-5.55555555555556",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temperature"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.mode",
+     "unknown",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.ts",
+     "unknown",
+     {
+      "device_class": "timestamp",
+      "friendly_name": "TS"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temperature",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.ts",
+     "unique_id": "ts1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TS",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "timestamp",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "mode",
+    "payload": "b",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "-5.55555555555556",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temperature"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.ts",
+     "unknown",
+     {
+      "device_class": "timestamp",
+      "friendly_name": "TS"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temperature",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.ts",
+     "unique_id": "ts1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TS",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "timestamp",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "mode",
+    "payload": "c",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "-5.55555555555556",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temperature"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.ts",
+     "unknown",
+     {
+      "device_class": "timestamp",
+      "friendly_name": "TS"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temperature",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.ts",
+     "unique_id": "ts1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TS",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "timestamp",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": [
+    [
+     "WARNING",
+     "homeassistant.components.mqtt.sensor",
+     "Ignoring invalid option received on topic 'mode', got 'c', allowed: a, b"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/binary_sensor/plain/config",
+    "payload": "{\"stat_t\": \"plain\", \"default_entity_id\": \"binary_sensor.custom_plain\", \"pl_on\": \"1\", \"pl_off\": \"0\", \"val_tpl\": \"{{ value_json.v }}\"}"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "-5.55555555555556",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temperature"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.ts",
+     "unknown",
+     {
+      "device_class": "timestamp",
+      "friendly_name": "TS"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temperature",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.ts",
+     "unique_id": "ts1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TS",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "timestamp",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "plain",
+    "payload": "{\"v\": \"1\"}",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "on",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "-5.55555555555556",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temperature"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.ts",
+     "unknown",
+     {
+      "device_class": "timestamp",
+      "friendly_name": "TS"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temperature",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.ts",
+     "unique_id": "ts1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TS",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "timestamp",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "plain",
+    "payload": "{\"v\": \"\"}",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "on",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "-5.55555555555556",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temperature"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.ts",
+     "unknown",
+     {
+      "device_class": "timestamp",
+      "friendly_name": "TS"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temperature",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.ts",
+     "unique_id": "ts1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TS",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "timestamp",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "plain",
+    "payload": "{\"v\": \"None\"}",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "-5.55555555555556",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temperature"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.ts",
+     "unknown",
+     {
+      "device_class": "timestamp",
+      "friendly_name": "TS"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temperature",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.ts",
+     "unique_id": "ts1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TS",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "timestamp",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "connection",
+    "connected": false
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unavailable",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unavailable",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "unavailable",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temperature"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.mode",
+     "unavailable",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.ts",
+     "unavailable",
+     {
+      "device_class": "timestamp",
+      "friendly_name": "TS"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unavailable",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temperature",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.ts",
+     "unique_id": "ts1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TS",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "timestamp",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "connection",
+    "connected": true
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "-5.55555555555556",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temperature"
+     }
+    ],
+    [
+     "sensor.device_2_illuminance",
+     "unavailable",
+     {
+      "unit_of_measurement": "lx",
+      "device_class": "illuminance",
+      "friendly_name": "Device 2 Illuminance"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.ts",
+     "unknown",
+     {
+      "device_class": "timestamp",
+      "friendly_name": "TS"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temperature",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.device_2_illuminance",
+     "unique_id": "dev2_lux",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Illuminance",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "illuminance",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.ts",
+     "unique_id": "ts1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TS",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "timestamp",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/device/dev2/config",
+    "payload": "{\"dev\": {\"ids\": \"dev2\", \"name\": \"Device 2\", \"via_device\": \"dev1\", \"cns\": [[\"mac\", \"AA:BB:CC:DD:EE:FF\"]]}, \"o\": {\"name\": \"test-app\"}, \"cmps\": {\"motion\": {\"p\": \"binary_sensor\", \"uniq_id\": \"dev2_motion\", \"dev_cla\": \"motion\", \"stat_t\": \"dev2/motion\"}, \"lux\": {\"p\": \"sensor\"}}, \"avty\": [{\"t\": \"dev2/a1\"}, {\"t\": \"dev2/a2\", \"pl_avail\": \"up\", \"pl_not_avail\": \"down\"}], \"avty_mode\": \"all\", \"qos\": 1}"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "-5.55555555555556",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temperature"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.ts",
+     "unknown",
+     {
+      "device_class": "timestamp",
+      "friendly_name": "TS"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temperature",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.ts",
+     "unique_id": "ts1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TS",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "timestamp",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": [
+    [
+     "INFO",
+     "homeassistant.components.mqtt.entity",
+     "Removing component: sensor.device_2_illuminance"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "remove_entity",
+    "entity_id": "sensor.ts"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_1_temp",
+     "-5.55555555555556",
+     {
+      "state_class": "measurement",
+      "a": 1,
+      "nested": {
+       "b": [
+        1,
+        2
+       ]
+      },
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Device 1 Temperature"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.device_1_temp",
+     "unique_id": "dev1_temp",
+     "device_id": "{id0}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Temperature",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id0}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev1"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 1",
+     "manufacturer": "Acme",
+     "model": "M1",
+     "model_id": null,
+     "sw_version": "1.0",
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    },
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": "{id0}"
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [
+    [
+     "homeassistant/sensor/ts/config",
+     "",
+     0,
+     true
+    ]
+   ],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/sensor/node1/temp/config",
+    "payload": ""
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.device_2_motion",
+     "unavailable",
+     {
+      "device_class": "motion",
+      "friendly_name": "Device 2 Motion"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "binary_sensor.device_2_motion",
+     "unique_id": "dev2_motion",
+     "device_id": "{id1}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Motion",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "motion",
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id1}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev2"
+      ]
+     ],
+     "connections": [
+      [
+       "mac",
+       "aa:bb:cc:dd:ee:ff"
+      ]
+     ],
+     "name": "Device 2",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": [
+    [
+     "INFO",
+     "homeassistant.components.mqtt.entity",
+     "Removing component: sensor.device_1_temp"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "remove_device",
+    "identifier": "dev2"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [
+    [
+     "homeassistant/device/dev2/config",
+     "",
+     0,
+     true
+    ]
+   ],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/device/dev3/config",
+    "payload": "{\"dev\": {\"ids\": \"dev3\", \"name\": \"Device 3\"}, \"o\": {\"name\": \"test-app\"}, \"cmps\": {\"t\": {\"p\": \"sensor\", \"uniq_id\": \"dev3_t\", \"stat_t\": \"dev3/t\"}}}"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_3_mqtt_sensor",
+     "unknown",
+     {
+      "friendly_name": "Device 3 MQTT Sensor"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.device_3_mqtt_sensor",
+     "unique_id": "dev3_t",
+     "device_id": "{id2}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "MQTT Sensor",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id2}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev3"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 3",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "dev3/t",
+    "payload": "5",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.device_3_mqtt_sensor",
+     "5",
+     {
+      "friendly_name": "Device 3 MQTT Sensor"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.device_3_mqtt_sensor",
+     "unique_id": "dev3_t",
+     "device_id": "{id2}",
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "MQTT Sensor",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [
+    {
+     "id": "{id2}",
+     "identifiers": [
+      [
+       "mqtt",
+       "dev3"
+      ]
+     ],
+     "connections": [],
+     "name": "Device 3",
+     "manufacturer": null,
+     "model": null,
+     "model_id": null,
+     "sw_version": null,
+     "hw_version": null,
+     "serial_number": null,
+     "configuration_url": null,
+     "via_device_id": null
+    }
+   ],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/device/dev3/config",
+    "payload": ""
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": [
+    [
+     "INFO",
+     "homeassistant.components.mqtt.entity",
+     "Removing component: sensor.device_3_mqtt_sensor"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/device/dev4/config",
+    "payload": "{\"dev\": {\"ids\": \"dev4\"}, \"o\": {\"name\": \"test-app\"}, \"cmps\": {\"x\": {\"p\": \"sensor\"}}}"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/device/dev5/config",
+    "payload": "{\"dev\": {\"ids\": \"dev5\"}, \"cmps\": {\"x\": {\"p\": \"sensor\", \"uniq_id\": \"x\", \"stat_t\": \"x\"}}}"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": [
+    [
+     "WARNING",
+     "homeassistant.components.mqtt.discovery",
+     "Invalid MQTT device discovery payload for dev5, required key not provided at 'origin': '{\"dev\": {\"ids\": \"dev5\"}, \"cmps\": {\"x\": {\"p\": \"sensor\", \"uniq_id\": \"x\", \"stat_t\": \"x\"}}}'"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "reload"
+   },
+   "result": "ServiceValidationError: Reloading YAML config for manually configured MQTT `sensor` item failed. Message: Invalid config for 'sensor' at configuration.yaml, line 10: Multi-level wildcard must be the last character in the topic filter. for dictionary value 'state_topic', got 'bad/#/x', please check the docs at https://www.home-assistant.io/integrations/mqtt",
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "yaml",
+    "file": "configuration_reload.yaml"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "off",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "21.5",
+     {
+      "state_class": "measurement",
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": {
+      "state_class": "measurement"
+     }
+    }
+   ],
+   "devices": [],
+   "issues": [
+    [
+     "invalid_platform_config_2f36b21831ccee8e",
+     "invalid_platform_config",
+     "sensor",
+     "error",
+     {
+      "domain": "sensor",
+      "config_file": "{config_dir}/configuration.yaml",
+      "line": 10,
+      "config": "name: Bad\nstate_topic: bad/#/x\n",
+      "error": "Multi-level wildcard must be the last character in the topic filter. at 'state_topic'"
+     }
+    ]
+   ],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "reload"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "unknown",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "yaml/new",
+    "payload": "7",
+    "retain": false
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  }
+ ]
+}

@@ -936,3 +936,31 @@ func errMsg(err error) string {
 }
 
 const homeAssistantDomain = "homeassistant"
+
+// RemoveConfigEntryDevice asks the entry's integration whether it lets
+// the device go (the integration part of _async_remove_device); the
+// caller removes the device.
+func (m *Manager) RemoveConfigEntryDevice(ctx context.Context, entryID, deviceID string) error {
+	e := m.Entry(entryID)
+	if e == nil {
+		return &core.HomeAssistantError{Msg: "Unknown config entry"}
+	}
+	m.mu.Lock()
+	supported := e.supportsRemoveDevice != nil && *e.supportsRemoveDevice
+	integ := m.integration(e.Domain)
+	m.mu.Unlock()
+	if !supported {
+		return &core.HomeAssistantError{Msg: "Config entry does not support device removal"}
+	}
+	if integ == nil || integ.RemoveDevice == nil {
+		return &core.HomeAssistantError{Msg: "Integration not found"}
+	}
+	ok, err := integ.RemoveDevice(ctx, e, deviceID)
+	if err != nil {
+		return err
+	}
+	if !ok {
+		return &core.HomeAssistantError{Msg: "Failed to remove device entry, rejected by integration"}
+	}
+	return nil
+}

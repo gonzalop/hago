@@ -12,6 +12,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -27,6 +28,7 @@ import (
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/schema"
+	"github.com/gonzalop/hago/internal/template"
 	"github.com/gonzalop/hago/internal/wsapi"
 )
 
@@ -77,6 +79,10 @@ type Options struct {
 	Uploads *fileupload.Store
 	// OnSetup runs when Setup succeeds (the component is loaded).
 	OnSetup func()
+	// Template renders the value templates.
+	Template *template.Env
+	// Fake replaces the broker (tests).
+	Fake *FakeBroker
 }
 
 // MQTT is the set up integration, HA's MqttData with its client.
@@ -94,6 +100,18 @@ type MQTT struct {
 	// subs are the subscribers; they move to the next client when the
 	// entry reloads (subscriptions_to_restore).
 	subs map[*tracked]struct{}
+
+	schemas    *schemas
+	disc       *discovery
+	helpers    map[string]*platformHelper // the set up platforms
+	loaded     map[string]bool            // platforms_loaded
+	connHooks  map[int]func(bool)
+	nextHook   int
+	issuesSeen map[string]bool
+	unsubState func()
+	tasks      sync.WaitGroup
+	// yamlCfg is the configuration the YAML items were read from.
+	yamlCfg *config.Config
 }
 
 // tracked is a subscriber and its subscription on the current client.
@@ -116,7 +134,10 @@ func HasConfig(c *config.Config) bool {
 func Register(o Options) *MQTT {
 	h := o.Entities.Hass()
 	m := &MQTT{o: o, hass: h, log: h.Log.With("logger", "homeassistant.components."+Domain),
-		started: make(chan struct{}), subs: map[*tracked]struct{}{}}
+		started: make(chan struct{}), subs: map[*tracked]struct{}{},
+		helpers: map[string]*platformHelper{}, loaded: map[string]bool{}, connHooks: map[int]func(bool){}}
+	m.schemas = newSchemas(o.Template, m.log)
+	m.disc = newDiscovery(m)
 	o.ConfigEntries.Register(&configentries.Integration{Domain: Domain,
 		Flow: &configentries.Flow{Version: entryVersion, MinorVersion: entryMinor, SupportsReconfigure: true,
 			New: func(cf *configentries.ConfigFlow) flow.Handler {
@@ -130,6 +151,7 @@ func Register(o Options) *MQTT {
 		// async_remove_config_entry_device: nothing to clean up without
 		// device automations.
 		RemoveDevice: func(context.Context, *configentries.Entry, string) (bool, error) { return true, nil },
+		Platforms:    m.platformSetups(),
 		Setup:        m.setupEntry,
 		Unload:       m.unloadEntry,
 		Migrate:      m.migrateEntry,
@@ -251,10 +273,7 @@ func (m *MQTT) Publish(ctx context.Context, topic string, payload []byte, qos by
 }
 
 // setupEntry is async_setup_entry.
-//
-// shortcut: no entity platforms or discovery yet (stages 4f, 4g): the
-// YAML items are only reported.
-func (m *MQTT) setupEntry(_ context.Context, e *configentries.Entry) error {
+func (m *MQTT) setupEntry(ctx context.Context, e *configentries.Entry) error {
 	// async_setup_component runs before the first entry a flow adds.
 	if !m.Setup() {
 		return errors.New("the mqtt: configuration is invalid")
@@ -280,14 +299,15 @@ func (m *MQTT) setupEntry(_ context.Context, e *configentries.Entry) error {
 			return err
 		}
 		m.mu.Lock()
-		m.yaml = yamlItems(v)
+		m.yaml, m.yamlCfg = yamlItems(v), cfg
 		m.mu.Unlock()
 	}
 	m.reportPlatforms()
 	c := New(cc, ClientOptions{Log: m.log.With("logger", "homeassistant.components.mqtt.client"), Started: m.started,
-		OnAuthFailed: func() { e.StartReauth(nil, nil) }})
+		OnAuthFailed: func() { e.StartReauth(nil, nil) }, Fake: m.o.Fake})
+	unsubState := c.OnConnectionState(m.connectionChanged)
 	m.mu.Lock()
-	m.client, m.entry = c, e
+	m.client, m.entry, m.unsubState = c, e, unsubState
 	for t := range m.subs {
 		t.unsub = c.Subscribe(t.topic, t.qos, t.cb)
 	}
@@ -297,6 +317,10 @@ func (m *MQTT) setupEntry(_ context.Context, e *configentries.Entry) error {
 		_ = m.o.ConfigEntries.ScheduleReload(e.EntryID)
 	})
 	e.OnUnload(remove)
+	m.refreshIssues(func() { m.forwardPlatforms(ctx, e, m.platformsInUse(e)) })
+	if v, ok := conf.GetStr("discovery"); !ok || pyval.Truthy(v) {
+		m.disc.start(getStr(conf, "discovery_prefix", defaultPrefix), byte(getInt(opts, "discovery_qos", 0)), e)
+	}
 	return nil
 }
 
@@ -310,7 +334,7 @@ func (m *MQTT) reportPlatforms() {
 		d := it.(*pyval.Dict)
 		for i := range d.Len() {
 			k, _ := d.At(i)
-			if p := k.(string); !seen[p] {
+			if p := k.(string); !seen[p] && !slices.Contains(hagoPlatforms, p) {
 				seen[p] = true
 				m.log.Warn("hago does not support MQTT " + p + " items yet; they are not set up")
 			}
@@ -320,9 +344,23 @@ func (m *MQTT) reportPlatforms() {
 
 // unloadEntry is async_unload_entry: a graceful disconnect, so the broker
 // does not send the will; the subscribers wait for the next client.
-func (m *MQTT) unloadEntry(ctx context.Context, _ *configentries.Entry) error {
+func (m *MQTT) unloadEntry(ctx context.Context, e *configentries.Entry) error {
+	m.disc.stop()
+	m.mu.Lock()
+	var loaded []string
+	for d := range m.loaded {
+		loaded = append(loaded, d)
+	}
+	m.loaded = map[string]bool{}
+	m.helpers = map[string]*platformHelper{}
+	m.mu.Unlock()
+	m.o.ConfigEntries.UnloadPlatforms(ctx, e, loaded)
 	m.mu.Lock()
 	c := m.client
+	if m.unsubState != nil {
+		m.unsubState()
+		m.unsubState = nil
+	}
 	m.client, m.entry = nil, nil
 	for t := range m.subs {
 		t.unsub = nil
@@ -495,8 +533,8 @@ func getInt(d *pyval.Dict, key string, def int) int {
 
 // registerWS adds mqtt/subscribe and mqtt/device/debug_info.
 //
-// shortcut: debug_info has no entities or triggers until hago has MQTT
-// entities (stage 4f).
+// shortcut: debug_info is not collected (the entities' subscriptions,
+// received messages and discovery data); the lists are empty.
 func (m *MQTT) registerWS() {
 	if m.o.WS == nil {
 		return
@@ -657,12 +695,62 @@ func (m *MQTT) reloadService(call *core.ServiceCall) error {
 		if err != nil {
 			return err
 		}
-		m.mu.Lock()
-		m.yaml = yamlItems(v)
-		m.mu.Unlock()
+		items := yamlItems(v)
+		e := m.currentEntry()
+		if e != nil {
+			var used []string
+			for _, it := range items.Items {
+				for _, k := range it.(*pyval.Dict).Keys() {
+					used = append(used, k.(string))
+				}
+			}
+			m.forwardPlatforms(context.Background(), e, used)
+		}
+		if err := m.checkYAML(cfg, items); err != nil {
+			return err
+		}
+		m.refreshIssues(func() {
+			m.mu.Lock()
+			m.yaml, m.yamlCfg = items, cfg
+			m.mu.Unlock()
+			ctx := context.Background()
+			for _, h := range m.removeYAMLEntities(ctx) {
+				h.setupYAML(ctx)
+			}
+		})
 		m.reportPlatforms()
 	}
 	return m.hass.Bus.Fire("event_"+Domain+"_reloaded", nil, core.OriginLocal, call.Context)
+}
+
+// checkYAML is async_check_config_schema.
+func (m *MQTT) checkYAML(cfg *config.Config, items *pyval.List) error {
+	raw, _ := cfg.Data.GetStr(Domain)
+	_, isList := raw.(*pyval.List)
+	for n, it := range items.Items {
+		d := it.(*pyval.Dict)
+		for i := range d.Len() {
+			k, v := d.At(i)
+			domain := k.(string)
+			sc, ok := m.schemas.platform[domain]
+			if !ok {
+				continue
+			}
+			for j, item := range v.(*pyval.List).Items {
+				if _, err := sc[0](item); err != nil {
+					// The item's path in configuration.yaml, for its line.
+					base := []any{Domain, domain, int64(j)}
+					if isList {
+						base = []any{Domain, int64(n), domain, int64(j)}
+					}
+					msg := cfg.SchemaErrorAtItem(err, base, domain, "https://www.home-assistant.io/integrations/mqtt")
+					return &core.ServiceValidationError{TranslationDomain: Domain, TranslationKey: "invalid_platform_config_message",
+						Placeholders: map[string]string{"domain": domain, "message": msg}, Order: []string{"domain", "message"}}
+				}
+			}
+		}
+	}
+	return nil
 }
 
 // validTopic is valid_topic.

@@ -1,0 +1,18 @@
+mqtt:
+  - sensor:
+      - name: Yaml temp
+        state_topic: yaml/temp
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        value_template: "{{ value_json.t }}"
+        unique_id: yaml_temp
+      - name: Bad
+        state_topic: "bad/#/x"
+  - binary_sensor:
+      - name: Yaml door
+        state_topic: yaml/door
+        payload_on: open
+        payload_off: closed
+        availability_topic: yaml/door/avail
+        json_attributes_topic: yaml/door/attrs

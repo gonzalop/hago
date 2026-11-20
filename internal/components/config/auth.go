@@ -35,8 +35,9 @@ type Options struct {
 
 // Component is the set-up config component.
 type Component struct {
-	auth *auth.Manager
-	reg  *registry.Registries
+	auth    *auth.Manager
+	reg     *registry.Registries
+	entries *configentries.Manager
 	// createMu is CREATE_LOCK: the credentials check and link of
 	// config/auth_provider/homeassistant/create run one at a time.
 	createMu sync.Mutex
@@ -44,7 +45,7 @@ type Component struct {
 
 // Setup registers the commands and the config panel.
 func Setup(o Options) (*Component, error) {
-	c := &Component{auth: o.Auth, reg: o.Registries}
+	c := &Component{auth: o.Auth, reg: o.Registries, entries: o.ConfigEntries}
 	cog, title := "mdi:cog", "config"
 	if err := o.Frontend.RegisterPanel(frontend.Panel{ComponentName: "config", Title: &title, Icon: &cog,
 		DefaultVisible: true, RequireAdmin: true, ShowInSidebar: true}, false); err != nil {

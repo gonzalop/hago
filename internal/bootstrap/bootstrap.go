@@ -72,6 +72,8 @@ const VersionFile = ".HA_VERSION"
 
 // Instance is a running hago core.
 type Instance struct {
+	// MQTT is the mqtt integration (nil when Offline).
+	MQTT       *mqtt.MQTT
 	Hass       *core.Hass
 	Config     *coreconfig.Config
 	Registries *registry.Registries
@@ -124,6 +126,8 @@ type Options struct {
 	// Offline leaves out the integrations that reach the network (MQTT):
 	// the exit check runs a copy of a real house's config dir.
 	Offline bool
+	// MQTTFake replaces the MQTT broker (tests).
+	MQTTFake *mqtt.FakeBroker
 }
 
 // Start loads the config dir and starts the instance. The config dir is
@@ -323,7 +327,7 @@ func Start(o Options) (*Instance, error) {
 				return nil, err
 			}
 			mq := mqtt.Register(mqtt.Options{Entities: m, Auth: am, WS: in.WS, ConfigEntries: entries, Issues: reg.Issues,
-				Config: yamlCfg, Load: loadYAML, Uploads: uploads, OnSetup: func() {
+				Config: yamlCfg, Load: loadYAML, Uploads: uploads, Template: templates, Fake: o.MQTTFake, OnSetup: func() {
 					// mqtt depends on file_upload.
 					for _, c := range []string{fileupload.Domain, mqtt.Domain} {
 						if booted {
@@ -333,6 +337,7 @@ func Start(o Options) (*Instance, error) {
 						}
 					}
 				}})
+			in.MQTT = mq
 			if mqtt.HasConfig(yamlCfg) || len(entries.Entries(mqtt.Domain, false, false)) > 0 {
 				if !mq.Setup() {
 					entries.SkipDomain(mqtt.Domain)
