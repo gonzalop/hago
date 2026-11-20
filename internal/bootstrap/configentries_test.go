@@ -13,9 +13,9 @@ import (
 
 // TestConfigEntriesAPI drives the config entry commands and views on the
 // pinned entries (analytics, marketplace, backup and two template
-// helpers), none of which hago sets up yet: their replies follow
-// components/config/config_entries.py for entries of integrations that do
-// not load.
+// helpers); hago sets up the template ones, and the others' replies
+// follow components/config/config_entries.py for entries of integrations
+// that do not load.
 //
 // shortcut: compared with HA by hand; a transcript against HA needs
 // entries both sides set up, which come with the flows (stage 4b).
@@ -75,8 +75,12 @@ func TestConfigEntriesAPI(t *testing.T) {
 	}
 	first := list[0].(map[string]any)
 	eid := first["entry_id"].(string)
-	if first["state"] != "not_loaded" || first["supports_unload"] != false || first["num_subentries"] != 0.0 {
+	if first["state"] != "loaded" || first["supports_unload"] != true || first["num_subentries"] != 0.0 {
 		t.Errorf("entry %v", first)
+	}
+	backup := call("config_entries/get", "domain", "backup")["result"].([]any)[0].(map[string]any)
+	if backup["state"] != "not_loaded" || backup["supports_unload"] != false {
+		t.Errorf("backup entry %v", backup)
 	}
 	// The helper filter drops entries of integrations HA does not have;
 	// others keep them.
@@ -108,7 +112,12 @@ func TestConfigEntriesAPI(t *testing.T) {
 	if ev := r["event"].([]any)[0].(map[string]any); ev["type"] != "updated" || ev["entry"].(map[string]any)["title"] != "Renamed" {
 		t.Errorf("update event: %v", ev)
 	}
+	// A loaded entry reloads for the polling preference: its state
+	// events come before the result.
 	r = read()
+	for r["type"] == "event" {
+		r = read()
+	}
 	res := r["result"].(map[string]any)
 	if res["require_restart"] != false || res["config_entry"].(map[string]any)["pref_disable_polling"] != true {
 		t.Errorf("update: %v", r)
@@ -116,7 +125,7 @@ func TestConfigEntriesAPI(t *testing.T) {
 
 	// Disabling an entry that does not load: the reload fails, so a
 	// restart is required.
-	r = call("config_entries/disable", "entry_id", eid, "disabled_by", "user")
+	r = call("config_entries/disable", "entry_id", backup["entry_id"], "disabled_by", "user")
 	for r["type"] == "event" {
 		r = read()
 	}

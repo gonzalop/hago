@@ -15,18 +15,28 @@ import (
 // SetupDomain sets up the enabled, not ignored entries of a domain, one
 // after the other (the config entry part of async_setup_component).
 func (m *Manager) SetupDomain(ctx context.Context, domain string) {
+	m.mu.Lock()
+	if m.setUp == nil {
+		m.setUp = map[string]bool{}
+	}
+	m.setUp[domain] = true
+	m.mu.Unlock()
 	for _, e := range m.Entries(domain, false, false) {
 		m.setupLocking(ctx, e)
 	}
 }
 
-// SetupAll sets up the entries of every registered domain, in entry
-// order; the domains hago has no integration for are reported once each.
+// SetupAll sets up the entries of every registered domain not set up
+// yet, in entry order; the domains hago has no integration for are
+// reported once each.
 func (m *Manager) SetupAll(ctx context.Context) {
 	for _, d := range m.Domains(false, false) {
 		m.mu.Lock()
-		integ := m.integration(d)
+		integ, done := m.integration(d), m.setUp[d]
 		m.mu.Unlock()
+		if done {
+			continue
+		}
 		if integ == nil {
 			m.log.Warn("hago does not support the " + d + " integration yet; its config entries are not set up")
 			continue

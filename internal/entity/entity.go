@@ -342,6 +342,10 @@ func (b *Base) OnRemove(fn func()) {
 	b.onRemove = append(b.onRemove, fn)
 }
 
+// CallOnRemove runs the OnRemove callbacks (_call_on_remove_callbacks),
+// last registered first, as a preview's cancel does.
+func (b *Base) CallOnRemove() { b.callOnRemove() }
+
 func (b *Base) callOnRemove() {
 	for {
 		b.mu.Lock()

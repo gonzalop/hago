@@ -500,9 +500,105 @@ SCENARIOS: dict[str, list[dict[str, Any]]] = {
         {"op": "state", "entity_id": "sensor.t2", "state": "unavailable"},
         {"op": "state", "entity_id": "number.n1", "state": "unavailable"},
     ],
+    "template_sensor": [
+        {"op": "state", "entity_id": "sensor.src", "state": "5"},
+        {"op": "ws", "msg": {"type": "template/start_preview", "flow_id": "x", "flow_type": "config_flow",
+                             "user_input": {"name": "X"}}},
+        {"op": "post", "path": "flow", "body": {"handler": "template"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "sensor"}},
+        {"op": "ws", "msg": {"type": "template/start_preview", "flow_id": "@last", "flow_type": "config_flow",
+                             "user_input": {"name": "Double", "state": "{{ states('sensor.src') | float * 2 }}",
+                                            "unit_of_measurement": "W", "device_class": "power"}}},
+        {"op": "state", "entity_id": "sensor.src", "state": "7"},
+        {"op": "ws", "msg": {"type": "unsubscribe_events", "subscription": "@prevws"}},
+        {"op": "ws", "msg": {"type": "template/start_preview", "flow_id": "@last", "flow_type": "config_flow",
+                             "user_input": {"name": "Bad", "state": "{{ 1 }}", "device_class": "power",
+                                            "unit_of_measurement": "nope", "state_class": "total"}}},
+        {"op": "ws", "msg": {"type": "template/start_preview", "flow_id": "@last", "flow_type": "config_flow",
+                             "user_input": {"name": "Bad", "state": "{{ 1 }}", "device_class": "date",
+                                            "state_class": "measurement"}}},
+        {"op": "ws", "msg": {"type": "template/start_preview", "flow_id": "@last", "flow_type": "config_flow",
+                             "user_input": {"name": "Zero", "state": "{{ 1 / 0 }}"}}},
+        {"op": "ws", "msg": {"type": "template/start_preview", "flow_id": "@last", "flow_type": "config_flow",
+                             "user_input": {"name": "Long", "state": "{{ 'x' * 300 }}"}}},
+        {"op": "ws", "msg": {"type": "template/start_preview", "flow_id": "@last", "flow_type": "config_flow",
+                             "user_input": {"name": "Me", "state": "{{ this.entity_id }}",
+                                            "additional_options": {"availability": "{{ is_state('sensor.src', '7') }}"}}}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "Double", "state": "{{ states('sensor.src') | float * 2 }}",
+                                                      "unit_of_measurement": "W", "device_class": "power",
+                                                      "state_class": "measurement",
+                                                      "additional_options": {"availability": "{{ states('sensor.src') != '0' }}"}}},
+        {"op": "state", "entity_id": "sensor.src", "state": "8"},
+        {"op": "state", "entity_id": "sensor.src", "state": "0"},
+        {"op": "post", "path": "options/flow", "body": {"handler": "@entry:0"}},
+        {"op": "ws", "msg": {"type": "template/start_preview", "flow_id": "@last", "flow_type": "options_flow",
+                             "user_input": {"state": "{{ this.entity_id }} {{ states('sensor.src') }}"}}},
+        {"op": "ws", "msg": {"type": "unsubscribe_events", "subscription": "@prevws"}},
+        {"op": "post", "path": "options/flow/@last", "body": {"state": "{{ states('sensor.src') | int + 1 }}",
+                                                              "unit_of_measurement": "kW", "device_class": "power"}},
+        {"op": "state", "entity_id": "sensor.src", "state": "3"},
+        {"op": "remove", "entry": "@entry:0"},
+    ],
+    "template_platforms": [
+        {"op": "state", "entity_id": "sensor.src", "state": "40"},
+        {"op": "post", "path": "flow", "body": {"handler": "template"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "binary_sensor"}},
+        {"op": "ws", "msg": {"type": "template/start_preview", "flow_id": "@last", "flow_type": "config_flow",
+                             "user_input": {"name": "Hot", "state": "{{ states('sensor.src') | int > 30 }}",
+                                            "device_class": "heat"}}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "Hot", "state": "{{ states('sensor.src') | int > 30 }}",
+                                                      "device_class": "heat"}},
+        {"op": "post", "path": "flow", "body": {"handler": "template"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "switch"}},
+        {"op": "ws", "msg": {"type": "template/start_preview", "flow_id": "@last", "flow_type": "config_flow",
+                             "user_input": {"name": "Sw", "value_template": "{{ states('sensor.src') == '40' }}"}}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "Sw", "value_template": "{{ states('sensor.src') == '40' }}"}},
+        {"op": "post", "path": "flow", "body": {"handler": "template"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "switch"}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "Opt"}},
+        {"op": "service", "domain": "switch", "service": "turn_on", "data": {"entity_id": "switch.opt"}},
+        {"op": "post", "path": "flow", "body": {"handler": "template"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "number"}},
+        {"op": "ws", "msg": {"type": "template/start_preview", "flow_id": "@last", "flow_type": "config_flow",
+                             "user_input": {"name": "Num", "state": "{{ states('sensor.src') }}", "min": 0, "max": 50,
+                                            "step": 0.5, "set_value": []}}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "Num", "state": "{{ states('sensor.src') }}",
+                                                      "min": 0, "max": 50, "step": 0.5, "set_value": [],
+                                                      "unit_of_measurement": "°C", "device_class": "temperature"}},
+        {"op": "post", "path": "flow", "body": {"handler": "template"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "select"}},
+        {"op": "ws", "msg": {"type": "template/start_preview", "flow_id": "@last", "flow_type": "config_flow",
+                             "user_input": {"name": "Sel", "state": "b", "options": "{{ ['a', 'b'] }}"}}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "Sel", "state": "b", "options": "{{ ['a', 'b'] }}"}},
+        {"op": "post", "path": "flow", "body": {"handler": "template"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "button"}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "Btn", "press": [], "device_class": "restart"}},
+        {"op": "post", "path": "flow", "body": {"handler": "template"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "light"}},
+        {"op": "ws", "msg": {"type": "template/start_preview", "flow_id": "@last", "flow_type": "config_flow",
+                             "user_input": {"name": "Lamp", "state": "{{ true }}", "level": "{{ 128 }}",
+                                            "turn_on": [], "turn_off": [], "set_level": []}}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "Lamp", "state": "{{ true }}", "level": "{{ 128 }}",
+                                                      "hs": "{{ (120.5, 50.5) }}", "turn_on": [], "turn_off": [],
+                                                      "set_level": [], "set_hs": []}},
+        {"op": "post", "path": "flow", "body": {"handler": "template"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "cover"}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "Blind", "state": "open"}},
+        {"op": "ws", "msg": {"type": "template/start_preview", "flow_id": "@last", "flow_type": "config_flow",
+                             "user_input": {"name": "Blind", "position": "{{ states('sensor.src') }}",
+                                            "set_cover_position": []}}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "Blind", "position": "{{ states('sensor.src') }}",
+                                                      "open_cover": [], "close_cover": [], "set_cover_position": [],
+                                                      "device_class": "blind"}},
+        {"op": "state", "entity_id": "sensor.src", "state": "20"},
+        {"op": "post", "path": "options/flow", "body": {"handler": "@entry:3"}},
+        {"op": "post", "path": "options/flow/@last", "body": {"state": "{{ states('sensor.src') }}", "min": 10,
+                                                              "max": 30, "step": 1, "set_value": []}},
+        {"op": "reload", "entry": "@entry:0"},
+    ],
 }
 
-GROUP_DOMAINS = ("binary_sensor", "switch", "button", "light", "cover", "sensor")
+GROUP_DOMAINS = ("binary_sensor", "switch", "button", "light", "cover", "sensor", "number", "select")
 TS = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?\+00:00")
 
 
@@ -604,8 +700,11 @@ def normalize(v, ids):
     return v
 
 
+HELPERS = ("group", "template")
+
+
 def golden_entries(hass):
-    return [e for e in hass.config_entries.async_entries() if e.domain.startswith("golden") or e.domain == "group"]
+    return [e for e in hass.config_entries.async_entries() if e.domain.startswith("golden") or e.domain in HELPERS]
 
 
 def sorted_ids(data):
@@ -619,10 +718,10 @@ def group_records(hass, calls):
     states = sorted([s.entity_id, TS.sub("{ts}", s.state), plain(s.attributes)] for s in hass.states.async_all()
                     if s.domain in GROUP_DOMAINS)
     reg = sorted([e.entity_id, e.platform, e.hidden_by and str(e.hidden_by), e.config_entry_id]
-                 for e in er.async_get(hass).entities.values() if e.platform in ("golden", "group"))
+                 for e in er.async_get(hass).entities.values() if e.platform in ("golden", *HELPERS))
     issues = sorted([i.domain, i.issue_id, i.translation_key, str(i.severity), i.is_fixable, i.is_persistent,
                      i.translation_placeholders, i.config_entry_id]
-                    for i in ir.async_get(hass).issues.values() if i.domain == "group")
+                    for i in ir.async_get(hass).issues.values() if i.domain in HELPERS)
     out = {"states": states, "registry": reg, "calls": list(calls), "group_issues": issues}
     calls.clear()
     return out
@@ -672,7 +771,12 @@ async def run(steps, config_dir, group):
     wsev = []
 
     def ws_send(msg):
-        wsev.append(json_loads(msg) if isinstance(msg, (bytes, str)) else plain(msg))
+        m = json_loads(msg) if isinstance(msg, (bytes, str)) else plain(msg)
+        # template/start_preview's listeners are sets.
+        if isinstance(ls := (m.get("event") or {}).get("listeners"), dict):
+            for k in ("entities", "domains"):
+                ls[k] = sorted(ls[k])
+        wsev.append(m)
 
     real = ActiveConnection(logging.getLogger("golden.ws"), hass, ws_send,
                             SimpleNamespace(is_admin=True, id="user", name="user"), None, None)
@@ -764,7 +868,7 @@ async def main_async():
         if only and name != only:
             continue
         with tempfile.TemporaryDirectory() as tmp:
-            result[name] = await run(steps, tmp, name.startswith("group"))
+            result[name] = await run(steps, tmp, name.startswith(HELPERS))
     with open(sys.argv[1], "w", encoding="utf-8") as f:
         json.dump(result, f, indent=1, ensure_ascii=False)
         f.write("\n")

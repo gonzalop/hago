@@ -1,14 +1,17 @@
 // Package templatecomp is the template integration
-// (homeassistant/components/template) for YAML: state-based template
+// (homeassistant/components/template): state-based template
 // sensors, binary sensors, switches, buttons, covers, lights, numbers and selects whose
 // state and attributes are templates re-rendered when the entities they
 // read change.
 //
+// Template helpers (config entries, their flows and
+// template/start_preview) are in helpers.go.
+//
 // shortcut: no trigger-based sections, blueprints, actions or
 // conditions (they need the automation engine, stage 5); no platforms
-// beyond sensor, binary_sensor, switch, button, cover, light, number and select; no config entries (helpers,
-// stage 4) or previews; invalid sections
-// are logged without the persistent "Invalid config" notification.
+// beyond sensor, binary_sensor, switch, button, cover, light, number and
+// select; invalid sections are logged without the persistent "Invalid
+// config" notification.
 package templatecomp
 
 import (
@@ -238,24 +241,7 @@ func (t *Integration) processConfig(ctx context.Context, sections []*pyval.Dict)
 			for _, item := range l.Items {
 				conf := item.(*pyval.Dict)
 				uid := uniqueID(conf, prefix)
-				switch p {
-				case sensor.Domain:
-					ents = append(ents, newSensor(t.env, h, conf, uid))
-				case binarysensor.Domain:
-					ents = append(ents, newBinarySensor(t.env, h, conf, uid))
-				case switchcomp.Domain:
-					ents = append(ents, newSwitch(t.env, h, conf, uid))
-				case button.Domain:
-					ents = append(ents, newButton(t.env, h, conf, uid))
-				case light.Domain:
-					ents = append(ents, newLight(t.env, h, conf, uid))
-				case cover.Domain:
-					ents = append(ents, newCover(t.env, h, conf, uid))
-				case number.Domain:
-					ents = append(ents, newNumber(t.env, h, conf, uid))
-				case selectcomp.Domain:
-					ents = append(ents, newSelect(t.env, h, conf, uid))
-				}
+				ents = append(ents, newEntity(t.env, h, p, conf, uid))
 			}
 			if err := t.platform(p).AddEntities(ctx, ents, false, nil); err != nil {
 				return err

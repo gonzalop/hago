@@ -281,6 +281,7 @@ func Start(o Options) (*Instance, error) {
 			entries.SetupDomain(context.Background(), group.Domain)
 		}
 		var extra []string
+		booted := false // extra applied: later setups add their components
 		templateUp := false
 		setupTemplate := func() error {
 			if templateUp {
@@ -292,10 +293,19 @@ func Start(o Options) (*Instance, error) {
 			if err != nil {
 				return err
 			}
-			extra = append(append(extra, templatecomp.Domain), ti.Components...)
+			if booted {
+				for _, c := range append([]string{templatecomp.Domain}, ti.Components...) {
+					cfg.Components().Add(c)
+				}
+			} else {
+				extra = append(append(extra, templatecomp.Domain), ti.Components...)
+			}
+			// async_setup_component sets the template entries up too.
+			entries.SetupDomain(context.Background(), templatecomp.Domain)
 			return nil
 		}
-		if templatecomp.HasConfig(yamlCfg) {
+		templatecomp.SetupHelpers(m, entries, in.WS, templates, setupTemplate)
+		if templatecomp.HasConfig(yamlCfg) || len(entries.Entries(templatecomp.Domain, false, false)) > 0 {
 			if err := setupTemplate(); err != nil {
 				in.Stop(context.Background())
 				return nil, err
@@ -375,6 +385,7 @@ func Start(o Options) (*Instance, error) {
 		for _, c := range extra {
 			cfg.Components().Add(c)
 		}
+		booted = true
 		if err := in.Frontend.Setup(frontend.Options{HTTP: srv, WS: in.WS, Auth: am, Config: cfg, Log: o.Log,
 			Dir: o.FrontendDir, Onboarded: ob.IsOnboarded, LoadYAML: loadYAML, FlowDomains: entries.FlowDomains,
 			YAML: section(yamlCfg, o.Log, frontend.Domain, frontend.ConfigSchema(logErr))}); err != nil {

@@ -114,6 +114,10 @@ type Manager struct {
 	store *storage.Store
 	env   Env
 
+	// setUp are the domains SetupDomain set up (async_setup_component
+	// runs once per domain).
+	setUp map[string]bool
+
 	mu           sync.Mutex
 	entries      map[string]*Entry
 	order        []*Entry

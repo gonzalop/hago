@@ -13,6 +13,7 @@ import (
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
+	"github.com/gonzalop/hago/internal/selector"
 	"github.com/gonzalop/hago/internal/template"
 )
 
@@ -230,6 +231,8 @@ func anyValue(v any) (any, error) { return v, nil }
 // environment cv.template compiles with.
 type schemas struct {
 	section schema.Validator
+	// entry are the <PLATFORM>_CONFIG_ENTRY_SCHEMAs.
+	entry map[string]schema.Validator
 }
 
 func newSchemas(env *template.Env) *schemas {
@@ -249,68 +252,61 @@ func newSchemas(env *template.Env) *schemas {
 			f(opt("attributes"), schema.Any(schema.All(stringKeyed(tpl), validateAttributes(def, blocked)), tpl)),
 		}
 	}
-	fields := func(groups ...[]schema.Field) []schema.Field { return slices.Concat(groups...) }
-	sensorSchema := schema.All(schema.NewDict(schema.PreventExtra, fields(
-		[]schema.Field{
-			f(opt("last_reset"), tpl),
-			f(req("state"), tpl),
-			f(opt("device_class"), sensor.DeviceClassesSchema),
-			f(opt("state_class"), sensor.StateClassesSchema),
-			f(opt("unit_of_measurement"), schema.String),
-		}, common("sensor", nil))...).Validate, validateLastReset)
+	// TEMPLATE_ENTITY_COMMON_CONFIG_ENTRY_SCHEMA.
+	entryCommon := []schema.Field{
+		f(req("name"), tpl),
+		f(opt("device_id"), deviceID),
+		f(opt("availability"), tpl),
+	}
+	optimistic := []schema.Field{f(opt("optimistic"), schema.Boolean)}
+	dict := func(groups ...[]schema.Field) schema.Validator {
+		return schema.NewDict(schema.PreventExtra, slices.Concat(groups...)...).Validate
+	}
 	delay := schema.Any(positiveTimePeriod, tpl)
-	binarySchema := schema.NewDict(schema.PreventExtra, fields(
-		[]schema.Field{
-			f(opt("auto_off"), delay),
-			f(opt("delay_off"), delay),
-			f(opt("delay_on"), delay),
-			f(opt("device_class"), binarysensor.DeviceClassesSchema),
-			f(req("state"), tpl),
-			f(opt("unit_of_measurement"), schema.String),
-		}, common("binary_sensor", nil))...).Validate
-	switchSchema := schema.NewDict(schema.PreventExtra, fields(
-		[]schema.Field{
-			f(opt("state"), tpl),
-			f(opt("turn_off"), anyValue),
-			f(opt("turn_on"), anyValue),
-			f(opt("optimistic"), schema.Boolean),
-		}, common("switch", []string{"device_class"}))...).Validate
-	buttonSchema := schema.NewDict(schema.PreventExtra, fields(
-		[]schema.Field{
-			f(req("press"), anyValue),
-			f(opt("device_class"), button.DeviceClassesSchema),
-		}, common("button", []string{"device_class"}))...).Validate
-	numberSchema := schema.NewDict(schema.PreventExtra, fields(
-		[]schema.Field{
-			f(opt("device_class"), number.DeviceClassesSchema),
-			f(schema.Default("max", number.DefaultMaxValue), tpl),
-			f(schema.Default("min", number.DefaultMinValue), tpl),
-			f(req("set_value"), anyValue),
-			f(opt("state"), tpl),
-			f(schema.Default("step", number.DefaultStep), tpl),
-			f(opt("unit_of_measurement"), schema.String),
-			f(opt("optimistic"), schema.Boolean),
-		}, common("number", numberBlocked))...).Validate
-	selectSchema := schema.NewDict(schema.PreventExtra, fields(
-		[]schema.Field{
-			f(req("options"), tpl),
-			f(opt("select_option"), anyValue),
-			f(opt("state"), tpl),
-			f(opt("optimistic"), schema.Boolean),
-		}, common("select", []string{"options"}))...).Validate
-	lightFields := []schema.Field{f(req("turn_off"), anyValue), f(req("turn_on"), anyValue), f(opt("optimistic"), schema.Boolean)}
+	// The <PLATFORM>_COMMON_SCHEMAs.
+	sensorCommon := []schema.Field{
+		f(req("state"), tpl),
+		f(opt("device_class"), sensor.DeviceClassesSchema),
+		f(opt("state_class"), sensor.StateClassesSchema),
+		f(opt("unit_of_measurement"), schema.String),
+	}
+	binaryCommon := []schema.Field{
+		f(opt("auto_off"), delay),
+		f(opt("delay_off"), delay),
+		f(opt("delay_on"), delay),
+		f(opt("device_class"), binarysensor.DeviceClassesSchema),
+		f(req("state"), tpl),
+		f(opt("unit_of_measurement"), schema.String),
+	}
+	switchCommon := []schema.Field{
+		f(opt("state"), tpl),
+		f(opt("turn_off"), anyValue),
+		f(opt("turn_on"), anyValue),
+	}
+	numberCommon := []schema.Field{
+		f(opt("device_class"), number.DeviceClassesSchema),
+		f(schema.Default("max", number.DefaultMaxValue), tpl),
+		f(schema.Default("min", number.DefaultMinValue), tpl),
+		f(req("set_value"), anyValue),
+		f(opt("state"), tpl),
+		f(schema.Default("step", number.DefaultStep), tpl),
+		f(opt("unit_of_measurement"), schema.String),
+	}
+	selectCommon := []schema.Field{
+		f(req("options"), tpl),
+		f(opt("select_option"), anyValue),
+		f(opt("state"), tpl),
+	}
+	lightCommon := []schema.Field{f(req("turn_off"), anyValue), f(req("turn_on"), anyValue)}
 	for _, k := range []string{"set_effect", "set_hs", "set_level", "set_rgb", "set_rgbw", "set_rgbww", "set_temperature", "set_xy"} {
-		lightFields = append(lightFields, f(opt(k), anyValue))
+		lightCommon = append(lightCommon, f(opt(k), anyValue))
 	}
 	for _, k := range []string{"effect_list", "effect", "hs", "level", "max_mireds", "min_mireds", "rgb", "rgbw", "rgbww",
 		"state", "supports_transition", "temperature", "xy"} {
-		lightFields = append(lightFields, f(opt(k), tpl))
+		lightCommon = append(lightCommon, f(opt(k), tpl))
 	}
-	lightSchema := schema.All(schema.NewDict(schema.PreventExtra, fields(lightFields, common("light", lightBlocked))...).Validate,
-		inclusiveGroup("effect", "effect", "effect_list", "set_effect"))
-	coverFields := []schema.Field{
-		f(opt("supported_speeds"), schema.All(schema.EnsureList, schema.ListOf(schema.String))),
-		f(opt("tilt_optimistic"), schema.Boolean),
+	lightGroup := inclusiveGroup("effect", "effect", "effect_list", "set_effect")
+	coverCommon := []schema.Field{
 		f(schema.Inclusive("close_cover", "open_or_close"), anyValue),
 		f(schema.Inclusive("open_cover", "open_or_close"), anyValue),
 		f(opt("device_class"), cover.DeviceClassesSchema),
@@ -320,12 +316,37 @@ func newSchemas(env *template.Env) *schemas {
 		f(opt("set_cover_position"), anyValue),
 		f(opt("stop_cover"), anyValue),
 		f(opt("set_cover_tilt_position"), anyValue),
-		f(opt("optimistic"), schema.Boolean),
 	}
-	coverSchema := schema.All(schema.NewDict(schema.PreventExtra, fields(coverFields, common("cover", coverBlocked))...).Validate,
-		schema.AtLeastOneKey("open_cover", "set_cover_position"))
-	platform := map[string]schema.Validator{"cover": coverSchema, "sensor": sensorSchema, "binary_sensor": binarySchema, "switch": switchSchema,
-		"button": buttonSchema, "light": lightSchema, "number": numberSchema, "select": selectSchema}
+	coverOne := schema.AtLeastOneKey("open_cover", "set_cover_position")
+	platform := map[string]schema.Validator{
+		"sensor":        schema.All(dict([]schema.Field{f(opt("last_reset"), tpl)}, sensorCommon, common("sensor", nil)), validateLastReset),
+		"binary_sensor": dict(binaryCommon, common("binary_sensor", nil)),
+		"switch":        dict(switchCommon, optimistic, common("switch", []string{"device_class"})),
+		"button": dict([]schema.Field{
+			f(req("press"), anyValue),
+			f(opt("device_class"), button.DeviceClassesSchema),
+		}, common("button", []string{"device_class"})),
+		"number": dict(numberCommon, optimistic, common("number", numberBlocked)),
+		"select": dict(selectCommon, optimistic, common("select", []string{"options"})),
+		"light":  schema.All(dict(lightCommon, optimistic, common("light", lightBlocked)), lightGroup),
+		"cover": schema.All(dict([]schema.Field{
+			f(opt("supported_speeds"), schema.All(schema.EnsureList, schema.ListOf(schema.String))),
+			f(opt("tilt_optimistic"), schema.Boolean),
+		}, coverCommon, optimistic, common("cover", coverBlocked)), coverOne),
+	}
+	entry := map[string]schema.Validator{
+		"sensor":        dict(sensorCommon, entryCommon),
+		"binary_sensor": dict(binaryCommon, entryCommon),
+		"switch":        dict(switchCommon, entryCommon),
+		"button": dict([]schema.Field{
+			f(opt("press"), anyValue),
+			f(opt("device_class"), button.DeviceClassesSchema),
+		}, entryCommon),
+		"number": dict(numberCommon, entryCommon),
+		"select": dict(selectCommon, entryCommon),
+		"light":  schema.All(dict(lightCommon, entryCommon), lightGroup),
+		"cover":  schema.All(dict(coverCommon, entryCommon), coverOne),
+	}
 	sectionFields := []schema.Field{
 		f(opt("actions"), anyValue),
 		f(opt("conditions"), anyValue),
@@ -341,9 +362,12 @@ func newSchemas(env *template.Env) *schemas {
 		}
 		sectionFields = append(sectionFields, f(opt(p), v))
 	}
-	return &schemas{section: schema.All(backwardCompat, schema.NewDict(schema.PreventExtra, sectionFields...).Validate,
+	return &schemas{entry: entry, section: schema.All(backwardCompat, schema.NewDict(schema.PreventExtra, sectionFields...).Validate,
 		noTriggerOrActionFor("button"), autoOffHasTrigger, conditionsHaveTrigger, triggerVariablesHaveTrigger)}
 }
+
+// deviceID is selector.DeviceSelector() as a validator: a device id.
+var deviceID = selector.Must("device", nil).Validate
 
 // inclusiveGroup is tcv.inclusive_group.
 // shortcut: several missing options are listed sorted; HA uses set order.

@@ -5,7 +5,8 @@
 // services.yaml, icons.json, triggers.yaml and conditions.yaml verbatim, and
 // writes strings.json with all [%key:...%] references resolved. It also
 // generates platforms_gen.go from core's generated entity platform list and
-// integrations_gen.go from the integrations that have a manifest.
+// integrations_gen.go from the integrations that have a manifest, and
+// copies core's generated integrations.json.
 package main
 
 import (
@@ -103,6 +104,14 @@ func run(core, out string) error {
 		return err
 	}
 	if err := writeLabs(filepath.Join(ha, "generated", "labs.py"), filepath.Join(data, "_core", "labs.json")); err != nil {
+		return err
+	}
+	// The integration/descriptions command's file, verbatim.
+	b, err := os.ReadFile(filepath.Join(ha, "generated", "integrations.json"))
+	if err != nil {
+		return err
+	}
+	if err := os.WriteFile(filepath.Join(data, "_core", "integrations.json"), b, 0o644); err != nil {
 		return err
 	}
 	if err := writeLocales(filepath.Join(ha, "generated"), filepath.Join(out, "locales_gen.go")); err != nil {

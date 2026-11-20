@@ -62,6 +62,13 @@
     "friendly_name": "Heating on"
    }
   },
+  "binary_sensor.power_high": {
+   "state": "off",
+   "attributes": {
+    "device_class": "power",
+    "friendly_name": "Power high"
+   }
+  },
   "button.buttons": {
    "state": "unknown",
    "attributes": {
@@ -75,6 +82,13 @@
    "state": "unknown",
    "attributes": {
     "friendly_name": "Restart thing"
+   }
+  },
+  "button.template_button": {
+   "state": "unknown",
+   "attributes": {
+    "device_class": "identify",
+    "friendly_name": "Template button"
    }
   },
   "counter.visitors": {
@@ -104,6 +118,16 @@
     "current_position": 0.0,
     "device_class": "garage",
     "friendly_name": "Garage door",
+    "supported_features": 7
+   }
+  },
+  "cover.template_cover": {
+   "state": "open",
+   "attributes": {
+    "is_closed": false,
+    "current_position": 30.0,
+    "device_class": "shade",
+    "friendly_name": "Template cover",
     "supported_features": 7
    }
   },
@@ -254,6 +278,18 @@
     "supported_features": 0
    }
   },
+  "light.template_light": {
+   "state": "on",
+   "attributes": {
+    "supported_color_modes": [
+     "brightness"
+    ],
+    "color_mode": "brightness",
+    "brightness": 99,
+    "friendly_name": "Template light",
+    "supported_features": 0
+   }
+  },
   "number.setpoint": {
    "state": "unknown",
    "attributes": {
@@ -262,6 +298,16 @@
     "step": 0.5,
     "mode": "auto",
     "friendly_name": "Setpoint"
+   }
+  },
+  "number.template_number": {
+   "state": "7.0",
+   "attributes": {
+    "min": 0.0,
+    "max": 10.0,
+    "step": 0.5,
+    "mode": "auto",
+    "friendly_name": "Template number"
    }
   },
   "person.ana": {
@@ -293,6 +339,16 @@
      "night"
     ],
     "friendly_name": "Mode select"
+   }
+  },
+  "select.template_select": {
+   "state": "y",
+   "attributes": {
+    "options": [
+     "x",
+     "y"
+    ],
+    "friendly_name": "Template select"
    }
   },
   "sensor.broken": {
@@ -329,6 +385,21 @@
    "state": "2026-11-18T13:00:00+01:00",
    "attributes": {
     "friendly_name": "Now"
+   }
+  },
+  "sensor.old_this": {
+   "state": "sensor.old_this",
+   "attributes": {
+    "friendly_name": "Old this"
+   }
+  },
+  "sensor.power_doubled": {
+   "state": "0.0",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "W",
+    "device_class": "power",
+    "friendly_name": "Power doubled"
    }
   },
   "sensor.power_stats": {
@@ -383,6 +454,12 @@
    "state": "off",
    "attributes": {
     "friendly_name": "Pump"
+   }
+  },
+  "switch.template_switch": {
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Template switch"
    }
   },
   "timer.laundry": {
@@ -446,6 +523,11 @@
   ],
   [
    "ERROR",
+   "homeassistant.config_entries",
+   "Error setting up entry Bad number for template: The 'Bad number' number template needs to be reconfigured, min must be a number, got '0'"
+  ],
+  [
+   "ERROR",
    "homeassistant.components.template.helpers",
    "Configuring the template integration under the sensor platform key is not supported, it must be configured under its own template key instead"
   ],
@@ -461,6 +543,11 @@
   ],
   [
    "ERROR",
+   "homeassistant.components.template.validators",
+   "Received invalid number state: unknown for entity number.setpoint, expected a number"
+  ],
+  [
+   "ERROR",
    "homeassistant.helpers.event",
    "Error while processing template: Template<template=({{ states('sensor.nothing') | float }}) renders=2>"
   ],
@@ -468,11 +555,6 @@
    "ERROR",
    "homeassistant.components.template.template_entity",
    "TemplateError('ValueError: Template error: float got invalid input 'unknown' when rendering template '{{ states('sensor.nothing') | float }}' but no default was specified') while processing template 'Template<template=({{ states('sensor.nothing') | float }}) renders=4>' for attribute '_attr_native_value' in entity 'sensor.broken'"
-  ],
-  [
-   "ERROR",
-   "homeassistant.components.template.validators",
-   "Received invalid number state: unknown for entity number.setpoint, expected a number"
   ]
  ],
  "templates": [

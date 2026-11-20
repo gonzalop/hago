@@ -3,10 +3,12 @@ package templatecomp
 import (
 	"errors"
 	"fmt"
+	"log/slog"
 	"math"
 	"slices"
 	"strings"
 	"sync"
+	"unicode/utf8"
 
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
@@ -53,6 +55,7 @@ type templateGroup struct {
 type common struct {
 	self entity.Entity
 	b    *entity.Base
+	hass *core.Hass // the entity's, also for previews (no platform)
 	env  *template.Env
 	conf *pyval.Dict
 	log  logger
@@ -77,6 +80,10 @@ type common struct {
 	name      *string
 	extra     *pyval.Dict
 
+	// preview is _preview_callback: a state, its attributes and the
+	// listeners, or an error message.
+	preview func(state string, attrs, listeners *pyval.Dict, err string)
+
 	mu           sync.Mutex
 	groups       []*templateGroup
 	tracked      []*templateGroup // groups in tracker order
@@ -96,7 +103,7 @@ type logger interface {
 // init is AbstractTemplateEntity.__init__ and TemplateEntity.__init__.
 // optimistic is _optimistic_entity, stateOption _state_option.
 func (c *common) init(self entity.Entity, env *template.Env, h *core.Hass, conf *pyval.Dict, domain string, blocked []string, optimistic bool, stateOption string) {
-	c.self, c.b, c.env, c.conf, c.log, c.idFormat = self, self.EntityBase(), env, conf, h.Log, domain
+	c.self, c.b, c.hass, c.env, c.conf, c.log, c.idFormat = self, self.EntityBase(), h, env, conf, h.Log, domain
 	c.blocked, c.stateOption, c.available = blocked, stateOption, true
 	c.extra = pyval.NewDict()
 	if v, _ := conf.GetStr("attributes"); v != nil {
@@ -395,7 +402,7 @@ func (c *common) addedToHass() {
 	c.mu.Lock()
 	c.b.Mutate(c.setupTemplates)
 	c.mu.Unlock()
-	h := c.b.Hass()
+	h := c.hass
 	if s := h.State(); s == core.StateStarting || s == core.StateRunning {
 		c.startup()
 	} else {
@@ -485,7 +492,7 @@ func (c *common) restoreLastStateAttributes(last *core.State) {
 // startup is _async_template_startup.
 func (c *common) startup() {
 	c.mu.Lock()
-	vars := c.renderVariables(c.env.StateFromEntityID(c.b.EntityID()))
+	vars := c.renderVariables(c.env.StateFromEntityID(c.thisID()))
 	var tts []template.TrackTemplate
 	c.tracked = nil
 	super := false
@@ -506,7 +513,12 @@ func (c *common) startup() {
 		c.b.OnRemove(c.removeTracker)
 	}
 	c.mu.Unlock()
-	tr := c.env.TrackTemplates(c.b.Hass(), tts, super, template.RenderOptions{}, c.handleResults)
+	var o template.RenderOptions
+	if c.preview != nil {
+		// suppress_preview_errors: the results carry the error.
+		o.Log = func(slog.Level, string) {}
+	}
+	tr := c.env.TrackTemplates(c.hass, tts, super, o, c.handleResults)
 	c.mu.Lock()
 	c.tracker = tr
 	c.mu.Unlock()
@@ -553,15 +565,71 @@ func (c *common) handleResults(ev *core.Event, updates []template.TrackResult) {
 		c.mu.Unlock()
 		return
 	}
+	var errs []*template.Error
 	c.b.Mutate(func() {
 		for _, u := range updates {
 			for _, a := range c.tracked[u.Index].attrs {
 				c.handleResult(a, u.Result)
 			}
+			if err, ok := u.Result.(*template.Error); ok {
+				errs = append(errs, err)
+			}
 		}
 	})
 	c.mu.Unlock()
-	c.writeRenderState()
+	switch {
+	case c.preview == nil:
+		c.writeRenderState()
+	case len(errs) > 0:
+		c.preview("", nil, nil, errs[len(errs)-1].Error())
+	default:
+		c.previewUpdate()
+	}
+}
+
+// thisID is the entity id of the this variable (_get_this_variable): a
+// preview has none, so its registry entry's or one made from the name.
+func (c *common) thisID() string {
+	if c.preview == nil {
+		return c.b.EntityID()
+	}
+	if e := c.b.RegistryEntry(); e != nil {
+		return e.EntityID
+	}
+	name := "preview"
+	c.b.Mutate(func() {
+		if c.name != nil && *c.name != "" {
+			name = *c.name
+		}
+	})
+	return generateEntityID(c.hass, c.idFormat, name)
+}
+
+// previewUpdate is _async_preview_update.
+func (c *common) previewUpdate() {
+	c.mu.Lock()
+	tr := c.tracker
+	c.mu.Unlock()
+	if tr == nil {
+		c.preview("", nil, nil, "Preview not ready")
+		return
+	}
+	state, attrs := entity.CalculateState(c.self)
+	if n := utf8.RuneCountInString(state); n > core.MaxLengthState {
+		c.preview("", nil, nil, (&core.InvalidStateError{Len: n}).Error())
+		return
+	}
+	c.preview(state, attrs, tr.Listeners(), "")
+}
+
+// StartPreview is async_start_preview; cancel stops it.
+func (c *common) StartPreview(cb func(state string, attrs, listeners *pyval.Dict, err string)) (cancel func()) {
+	c.preview = cb
+	c.mu.Lock()
+	c.b.Mutate(c.setupTemplates)
+	c.mu.Unlock()
+	c.startup()
+	return c.b.CallOnRemove
 }
 
 func entityIDOf(ev *core.Event) string {
@@ -578,8 +646,13 @@ func eventRepr(ev *core.Event) string {
 	return "<Event " + ev.Type + "[" + string(ev.Origin)[:1] + "]: " + pyval.Str(ev.Data) + ">"
 }
 
-// writeRenderState is _async_write_render_state.
+// writeRenderState is _async_write_render_state; a preview gets the
+// state instead (the delayed binary sensor states).
 func (c *common) writeRenderState() {
+	if c.preview != nil {
+		c.previewUpdate()
+		return
+	}
 	c.mu.Lock()
 	prev := c.writing
 	c.writing = true
@@ -587,7 +660,7 @@ func (c *common) writeRenderState() {
 	entity.WriteState(c.self)
 	c.mu.Lock()
 	c.writing = prev
-	c.addRenderState(c.b.Hass().States.Get(c.b.EntityID()))
+	c.addRenderState(c.hass.States.Get(c.b.EntityID()))
 	c.mu.Unlock()
 }
 

@@ -66,6 +66,7 @@ func (a *API) registerCore() {
 		{Type: "manifest/get", Async: true, Fields: []schema.Field{
 			schema.F(schema.Required("integration"), str)}, Handler: handleManifestGet},
 		{Type: "integration/setup_info", Handler: handleSetupInfo},
+		{Type: "integration/descriptions", Admin: true, Async: true, Handler: handleIntegrationDescriptions},
 		{Type: "integration/wait", Async: true, Fields: []schema.Field{
 			schema.F(schema.Required("domain"), str)}, Handler: a.handleIntegrationWait},
 		{Type: "subscribe_bootstrap_integrations", Handler: handleSubscribeBootstrapIntegrations},
@@ -505,6 +506,22 @@ func handleManifestGet(c *Conn, m *Msg) error {
 func handleSetupInfo(c *Conn, m *Msg) error {
 	// shortcut: hago records no per-integration setup timings yet.
 	c.SendResult(m.ID, pyval.NewList())
+	return nil
+}
+
+// integrationDescriptions is the parsed generated/integrations.json.
+var integrationDescriptions = sync.OnceValues(func() (any, error) {
+	return pyval.FromJSON(metadata.IntegrationDescriptions())
+})
+
+// handleIntegrationDescriptions is handle_integration_descriptions;
+// hago has no custom integrations to merge in.
+func handleIntegrationDescriptions(c *Conn, m *Msg) error {
+	v, err := integrationDescriptions()
+	if err != nil {
+		return err
+	}
+	c.SendResult(m.ID, v)
 	return nil
 }
 

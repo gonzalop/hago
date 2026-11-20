@@ -17,6 +17,7 @@ import (
 	"github.com/coder/websocket"
 
 	"github.com/gonzalop/hago/internal/components/group"
+	templatecomp "github.com/gonzalop/hago/internal/components/template"
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/flow"
@@ -279,10 +280,13 @@ type flowSession struct {
 	calls  *pyval.List
 }
 
+// helperDomain is flow_cases.HELPERS.
+func helperDomain(d string) bool { return d == group.Domain || d == templatecomp.Domain }
+
 func (s *flowSession) goldenEntries() []*configentries.Entry {
 	var out []*configentries.Entry
 	for _, e := range s.in.ConfigEntries.Entries("", true, true) {
-		if strings.HasPrefix(e.Domain, "golden") || e.Domain == group.Domain {
+		if strings.HasPrefix(e.Domain, "golden") || helperDomain(e.Domain) {
 			out = append(out, e)
 		}
 	}
@@ -521,13 +525,13 @@ var isoTS = regexp.MustCompile(`\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?\+00:00`)
 // groupRecords are flow_cases.group_records.
 func (s *flowSession) groupRecords(got *pyval.Dict) {
 	var states []*pyval.List
-	for _, st := range s.in.Hass.States.All("binary_sensor", "switch", "button", "light", "cover", "sensor") {
+	for _, st := range s.in.Hass.States.All("binary_sensor", "switch", "button", "light", "cover", "sensor", "number", "select") {
 		states = append(states, pyval.NewList(st.EntityID, isoTS.ReplaceAllString(st.State, "{ts}"), st.Attributes))
 	}
 	slices.SortFunc(states, func(a, b *pyval.List) int { return strings.Compare(a.Items[0].(string), b.Items[0].(string)) })
 	var reg []*pyval.List
 	for _, e := range s.in.Registries.Entities.List() {
-		if e.Platform != "golden" && e.Platform != group.Domain {
+		if e.Platform != "golden" && !helperDomain(e.Platform) {
 			continue
 		}
 		var hidden, entry any
@@ -555,8 +559,8 @@ func (s *flowSession) groupRecords(got *pyval.Dict) {
 	s.calls, s.wsev = pyval.NewList(), pyval.NewList()
 }
 
-// groupMenuShortcut drops the group types hago lacks from a group menu
-// HA recorded (shortcut: hago's menu offers only the types it has).
+// groupMenuShortcut drops the types hago lacks from a group or template
+// menu HA recorded (shortcut: hago's menus offer only the types it has).
 func groupMenuShortcut(v any) {
 	res, _ := v.(*pyval.Dict)
 	if res == nil {
@@ -570,14 +574,20 @@ func groupMenuShortcut(v any) {
 	if typ, _ := b.GetStr("type"); typ != "menu" {
 		return
 	}
-	if h, _ := b.GetStr("handler"); h != group.Domain {
+	types := map[any][]any{
+		group.Domain:        {"binary_sensor", "button", "cover", "light", "sensor", "switch"},
+		templatecomp.Domain: {"binary_sensor", "button", "cover", "light", "number", "select", "sensor", "switch"},
+	}
+	h, _ := b.GetStr("handler")
+	kept, ok := types[h]
+	if !ok {
 		return
 	}
 	keep := func(x any) bool {
 		if l, ok := x.(*pyval.List); ok {
 			x = l.Items[0]
 		}
-		return slices.Contains([]any{"binary_sensor", "button", "cover", "light", "sensor", "switch"}, x)
+		return slices.Contains(kept, x)
 	}
 	opts, _ := b.GetStr("menu_options")
 	ol := opts.(*pyval.List)
@@ -598,7 +608,7 @@ func (s *flowSession) groupIssues() *pyval.List {
 		return *p
 	}
 	for _, i := range s.in.Registries.Issues.List() {
-		if i.Domain != group.Domain {
+		if !helperDomain(i.Domain) {
 			continue
 		}
 		var ph any
@@ -737,7 +747,7 @@ func replayFlowScenario(t *testing.T, name string, recs *pyval.List) {
 			}
 			events = nil
 			_ = got.Set("events", evs)
-			if strings.HasPrefix(name, "group") {
+			if strings.HasPrefix(name, "group") || strings.HasPrefix(name, "template") {
 				s.groupRecords(got)
 			}
 		}

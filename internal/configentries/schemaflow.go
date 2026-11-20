@@ -41,7 +41,9 @@ type SchemaStep struct {
 // steps' input.
 type SchemaFlow struct {
 	// Class names the config flow handler (UnknownStep messages).
-	Class   string
+	Class string
+	// Version is VERSION (1 when 0); MINOR_VERSION is 1.
+	Version int
 	Config  map[string]*SchemaStep
 	Options map[string]*SchemaStep
 	// OptionsReload is options_flow_reloads.
@@ -57,7 +59,7 @@ type SchemaFlow struct {
 
 // Flow is the integration's Flow.
 func (s *SchemaFlow) Flow() *Flow {
-	fl := &Flow{Version: 1, MinorVersion: 1, New: func(cf *ConfigFlow) flow.Handler {
+	fl := &Flow{Version: max(s.Version, 1), MinorVersion: 1, New: func(cf *ConfigFlow) flow.Handler {
 		c := &SchemaCommon{steps: s.Config, Options: pyval.NewDict(), Config: cf, f: cf.Flow}
 		c.create = func(options *pyval.Dict) (*flow.Result, error) {
 			if s.ConfigFinished != nil {

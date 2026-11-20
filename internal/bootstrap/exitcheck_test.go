@@ -178,11 +178,6 @@ func exitStates(t *testing.T, in *Instance, want exitResult) {
 	}
 	slices.Sort(ids)
 	for _, id := range ids {
-		// HA sets the config entries of the integrations it sets up up
-		// too; hago has no template helpers yet (stage 4c3).
-		if e := in.Registries.Entities.Get(id); e != nil && e.ConfigEntryID != nil && e.Platform == "template" {
-			continue
-		}
 		w, inHA := want.States[id]
 		g, inHago := got[id]
 		switch {

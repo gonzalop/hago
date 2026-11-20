@@ -78,3 +78,10 @@ func IntegrationType(domain string) (t string, ok bool) {
 	}
 	return "hub", true
 }
+
+// IntegrationDescriptions is generated/integrations.json, the brands and
+// integrations the integration/descriptions command lists.
+func IntegrationDescriptions() []byte {
+	b, _ := File(CoreDomain, "integrations.json")
+	return b
+}

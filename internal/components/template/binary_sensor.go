@@ -77,7 +77,7 @@ func (b *BinarySensor) updateState(res any) {
 	if *state {
 		delay = b.delayOn
 	}
-	b.delayCancel = b.Hass().CallLater(*delay, func(time.Time) {
+	b.delayCancel = b.hass.CallLater(*delay, func(time.Time) {
 		b.Mutate(func() {
 			b.AttrIsOn = state
 			b.delayCancel = nil
