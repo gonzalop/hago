@@ -12,6 +12,12 @@ Two mock integrations:
   it has a password.
 - golden_single: single_config_entry, its user step creates the entry.
 
+The group_* scenarios use the real group integration's helper flows and
+group/start_preview (through a websocket ActiveConnection). Their steps
+also record the binary_sensor/switch/button states (timestamps as {ts}),
+the golden and group entity registry entries, the call_service events and
+the websocket messages that came after a command's result (wsev).
+
 Each scenario runs steps against the flow views
 (components/config/config_entries.py, the views' own result preparation
 and error mapping) and websocket commands, with config_entries/flow/subscribe
@@ -27,6 +33,7 @@ internal/bootstrap's TestFlowGolden replays them over HTTP and websocket.
 
 import asyncio
 import json
+import logging
 import os
 import re
 import sys
@@ -42,11 +49,14 @@ import probatio  # noqa: E402
 from pytest_homeassistant.common import MockModule, mock_integration, mock_platform  # noqa: E402
 
 from homeassistant import bootstrap, config_entries, data_entry_flow, loader  # noqa: E402
+from homeassistant.components import websocket_api  # noqa: E402
 from homeassistant.components.config import config_entries as views  # noqa: E402
-from homeassistant.components.websocket_api import messages  # noqa: E402
+from homeassistant.components.websocket_api import commands as ws_commands, messages  # noqa: E402
+from homeassistant.components.websocket_api.connection import ActiveConnection  # noqa: E402
+from homeassistant.const import EVENT_CALL_SERVICE  # noqa: E402
 from homeassistant.core import HomeAssistant, callback  # noqa: E402
 from homeassistant.exceptions import ConfigEntryAuthFailed  # noqa: E402
-from homeassistant.helpers import config_validation as cv, issue_registry as ir  # noqa: E402
+from homeassistant.helpers import config_validation as cv, entity_registry as er, issue_registry as ir  # noqa: E402
 from homeassistant.helpers.json import json_bytes  # noqa: E402
 from homeassistant.util.json import json_loads  # noqa: E402
 
@@ -270,7 +280,57 @@ SCENARIOS: dict[str, list[dict[str, Any]]] = {
         {"op": "ws", "msg": {"type": "config_entries/subentries/list", "entry_id": "@entry:0"}},
         {"op": "delete", "path": "options/flow/nope"},
     ],
+    "group_binary_sensor": [
+        {"op": "register", "entity_id": "binary_sensor.a"},
+        {"op": "register", "entity_id": "binary_sensor.b"},
+        {"op": "state", "entity_id": "binary_sensor.a", "state": "on"},
+        {"op": "state", "entity_id": "binary_sensor.b", "state": "off"},
+        {"op": "ws", "msg": {"type": "group/start_preview", "flow_id": "x", "flow_type": "config_flow",
+                             "user_input": {}}},
+        {"op": "post", "path": "flow", "body": {"handler": "group"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "binary_sensor"}},
+        {"op": "ws", "msg": {"type": "group/start_preview", "flow_id": "@last", "flow_type": "config_flow",
+                             "user_input": {"name": "Doors", "entities": ["binary_sensor.a", "binary_sensor.b"]}}},
+        {"op": "state", "entity_id": "binary_sensor.b", "state": "on"},
+        {"op": "ws", "msg": {"type": "unsubscribe_events", "subscription": "@prevws"}},
+        {"op": "state", "entity_id": "binary_sensor.b", "state": "unavailable"},
+        {"op": "ws", "msg": {"type": "group/start_preview", "flow_id": "@last", "flow_type": "config_flow",
+                             "user_input": {"name": "Doors"}}},
+        {"op": "ws", "msg": {"type": "group/start_preview", "flow_id": "nope", "flow_type": "config_flow",
+                             "user_input": {}}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "Doors", "entities": ["binary_sensor.a", "binary_sensor.b"],
+                                                      "hide_members": True, "all": True}},
+        {"op": "state", "entity_id": "binary_sensor.b", "state": "off"},
+        {"op": "state", "entity_id": "binary_sensor.b", "state": "on"},
+        {"op": "post", "path": "options/flow", "body": {"handler": "@entry:0"}},
+        {"op": "ws", "msg": {"type": "group/start_preview", "flow_id": "@last", "flow_type": "options_flow",
+                             "user_input": {"entities": ["binary_sensor.a"], "hide_members": False}}},
+        {"op": "post", "path": "options/flow/@last", "body": {"entities": ["binary_sensor.a"], "hide_members": True,
+                                                              "all": False}},
+        {"op": "state", "entity_id": "binary_sensor.a", "state": "off"},
+        {"op": "remove", "entry": "@entry:0"},
+    ],
+    "group_switch_button": [
+        {"op": "state", "entity_id": "switch.s1", "state": "on", "attributes": {"assumed_state": True}},
+        {"op": "state", "entity_id": "switch.s2", "state": "off"},
+        {"op": "state", "entity_id": "button.b1", "state": "unknown"},
+        {"op": "post", "path": "flow", "body": {"handler": "group"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "switch"}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "Sw", "entities": ["switch.s1", "switch.s2"]}},
+        {"op": "service", "domain": "switch", "service": "turn_off", "data": {"entity_id": "switch.sw"}},
+        {"op": "state", "entity_id": "switch.s1", "state": "unavailable"},
+        {"op": "post", "path": "flow", "body": {"handler": "group"}},
+        {"op": "post", "path": "flow/@last", "body": {"next_step_id": "button"}},
+        {"op": "post", "path": "flow/@last", "body": {"name": "Bt", "entities": ["button.b1"]}},
+        {"op": "service", "domain": "button", "service": "press", "data": {"entity_id": "button.bt"}},
+        {"op": "post", "path": "options/flow", "body": {"handler": "@entry:0"}},
+        {"op": "post", "path": "options/flow/@last", "body": {"entities": ["switch.s2"], "all": True}},
+        {"op": "state", "entity_id": "switch.s2", "state": "on"},
+    ],
 }
+
+GROUP_DOMAINS = ("binary_sensor", "switch", "button")
+TS = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?\+00:00")
 
 
 def plain(v):
@@ -372,7 +432,17 @@ def normalize(v, ids):
 
 
 def golden_entries(hass):
-    return [e for e in hass.config_entries.async_entries() if e.domain.startswith("golden")]
+    return [e for e in hass.config_entries.async_entries() if e.domain.startswith("golden") or e.domain == "group"]
+
+
+def group_records(hass, calls):
+    states = sorted([s.entity_id, TS.sub("{ts}", s.state), plain(s.attributes)] for s in hass.states.async_all()
+                    if s.domain in GROUP_DOMAINS)
+    reg = sorted([e.entity_id, e.platform, e.hidden_by and str(e.hidden_by), e.config_entry_id]
+                 for e in er.async_get(hass).entities.values() if e.platform in ("golden", "group"))
+    out = {"states": states, "registry": reg, "calls": list(calls)}
+    calls.clear()
+    return out
 
 
 def resolve(v, refs, hass):
@@ -398,7 +468,7 @@ def resolve(v, refs, hass):
     return "/".join(out)
 
 
-async def run(steps, config_dir):
+async def run(steps, config_dir, group):
     hass = HomeAssistant(config_dir)
     hass.config.skip_pip = True
     await hass.config.async_set_time_zone("UTC")
@@ -415,6 +485,17 @@ async def run(steps, config_dir):
                                       partial_manifest={"single_config_entry": True}))
     mock_platform(hass, "golden_single.config_flow")
     config_entries.HANDLERS["golden_single"] = SingleFlow
+    ws_commands.async_register_commands(hass, websocket_api.async_register_command)
+    wsev = []
+
+    def ws_send(msg):
+        wsev.append(json_loads(msg) if isinstance(msg, (bytes, str)) else plain(msg))
+
+    real = ActiveConnection(logging.getLogger("golden.ws"), hass, ws_send,
+                            SimpleNamespace(is_admin=True, id="user", name="user"), None, None)
+    calls = []
+    hass.bus.async_listen(EVENT_CALL_SERVICE, callback(
+        lambda e: calls.append([e.data["domain"], e.data["service"], plain(e.data["service_data"])])))
     await hass.async_start()
     events = []
     for typ in (data_entry_flow.EVENT_DATA_ENTRY_FLOW_PROGRESSED, data_entry_flow.EVENT_DATA_ENTRY_FLOW_PROGRESS_UPDATE):
@@ -423,7 +504,7 @@ async def run(steps, config_dir):
     views.config_entries_flow_subscribe(hass, sub, {"id": 1, "type": "config_entries/flow/subscribe"})
     iss = ir.async_get(hass)
     ids: dict[str, str] = {}
-    refs = {"last": None}
+    refs = {"last": None, "prevws": None}
     out = [{"step": {"op": "subscribe"}, "sub": normalize(sub.take(), ids)}]
     conn = Conn()
     msg_id = 1
@@ -440,9 +521,26 @@ async def run(steps, config_dir):
             elif op == "ws":
                 msg_id += 1
                 msg = {"id": msg_id, **resolve(step["msg"], refs, hass)}
-                WS[msg["type"]](hass, conn, msg)
-                await hass.async_block_till_done(wait_background_tasks=True)
-                rec["result"] = conn.take()
+                if msg.get("subscription") == "@prevws":
+                    msg["subscription"] = refs["prevws"]
+                refs["prevws"] = msg_id
+                if msg["type"] in WS:
+                    WS[msg["type"]](hass, conn, msg)
+                    await hass.async_block_till_done(wait_background_tasks=True)
+                    rec["result"] = conn.take()
+                else:
+                    real.async_handle(msg)
+                    await hass.async_block_till_done(wait_background_tasks=True)
+                    n = next((i + 1 for i, m in enumerate(wsev) if m.get("id") == msg_id and m["type"] == "result"),
+                             len(wsev))
+                    rec["result"], wsev[:] = wsev[:n], wsev[n:]
+            elif op == "register":
+                domain, object_id = step["entity_id"].split(".")
+                er.async_get(hass).async_get_or_create(domain, "golden", object_id, suggested_object_id=object_id)
+            elif op == "state":
+                hass.states.async_set(step["entity_id"], step["state"], step.get("attributes"))
+            elif op == "service":
+                await hass.services.async_call(step["domain"], step["service"], step["data"], blocking=True)
             elif op == "release":
                 STATE.release.set()
                 for t in STATE.tasks:
@@ -467,6 +565,10 @@ async def run(steps, config_dir):
         rec["events"] = list(events)
         events.clear()
         rec["sub"] = sub.take()
+        if group:
+            rec.update(group_records(hass, calls))
+            rec["wsev"] = list(wsev)
+            wsev.clear()
         out.append({"step": step, **normalize(rec, ids)})
     await hass.async_stop(force=True)
     return out
@@ -479,7 +581,7 @@ async def main_async():
         if only and name != only:
             continue
         with tempfile.TemporaryDirectory() as tmp:
-            result[name] = await run(steps, tmp)
+            result[name] = await run(steps, tmp, name.startswith("group"))
     with open(sys.argv[1], "w", encoding="utf-8") as f:
         json.dump(result, f, indent=1, ensure_ascii=False)
         f.write("\n")

@@ -5226,5 +5226,3193 @@
    "events": [],
    "sub": []
   }
+ ],
+ "group_binary_sensor": [
+  {
+   "step": {
+    "op": "subscribe"
+   },
+   "sub": [
+    {
+     "id": 1,
+     "type": "event",
+     "event": []
+    },
+    {
+     "id": 1,
+     "type": "result",
+     "success": true,
+     "result": null
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "register",
+    "entity_id": "binary_sensor.a"
+   },
+   "progress": [],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     null,
+     null
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "register",
+    "entity_id": "binary_sensor.b"
+   },
+   "progress": [],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     null,
+     null
+    ],
+    [
+     "binary_sensor.b",
+     "golden",
+     null,
+     null
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "state",
+    "entity_id": "binary_sensor.a",
+    "state": "on"
+   },
+   "progress": [],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "binary_sensor.a",
+     "on",
+     {}
+    ]
+   ],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     null,
+     null
+    ],
+    [
+     "binary_sensor.b",
+     "golden",
+     null,
+     null
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "state",
+    "entity_id": "binary_sensor.b",
+    "state": "off"
+   },
+   "progress": [],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "binary_sensor.a",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.b",
+     "off",
+     {}
+    ]
+   ],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     null,
+     null
+    ],
+    [
+     "binary_sensor.b",
+     "golden",
+     null,
+     null
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "ws",
+    "msg": {
+     "type": "group/start_preview",
+     "flow_id": "x",
+     "flow_type": "config_flow",
+     "user_input": {}
+    }
+   },
+   "result": [
+    {
+     "id": 2,
+     "type": "result",
+     "success": false,
+     "error": {
+      "code": "unknown_command",
+      "message": "Unknown command."
+     }
+    }
+   ],
+   "progress": [],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "binary_sensor.a",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.b",
+     "off",
+     {}
+    ]
+   ],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     null,
+     null
+    ],
+    [
+     "binary_sensor.b",
+     "golden",
+     null,
+     null
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "group"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "menu",
+     "flow_id": "{id1}",
+     "handler": "group",
+     "data_schema": [
+      {
+       "type": "select",
+       "options": [
+        [
+         "binary_sensor",
+         "binary_sensor"
+        ],
+        [
+         "button",
+         "button"
+        ],
+        [
+         "calendar",
+         "calendar"
+        ],
+        [
+         "cover",
+         "cover"
+        ],
+        [
+         "event",
+         "event"
+        ],
+        [
+         "fan",
+         "fan"
+        ],
+        [
+         "light",
+         "light"
+        ],
+        [
+         "lock",
+         "lock"
+        ],
+        [
+         "media_player",
+         "media_player"
+        ],
+        [
+         "notify",
+         "notify"
+        ],
+        [
+         "sensor",
+         "sensor"
+        ],
+        [
+         "switch",
+         "switch"
+        ],
+        [
+         "valve",
+         "valve"
+        ]
+       ],
+       "name": "next_step_id",
+       "required": false
+      }
+     ],
+     "menu_options": [
+      "binary_sensor",
+      "button",
+      "calendar",
+      "cover",
+      "event",
+      "fan",
+      "light",
+      "lock",
+      "media_player",
+      "notify",
+      "sensor",
+      "switch",
+      "valve"
+     ],
+     "description_placeholders": null,
+     "step_id": "user"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "group",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "binary_sensor.a",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.b",
+     "off",
+     {}
+    ]
+   ],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     null,
+     null
+    ],
+    [
+     "binary_sensor.b",
+     "golden",
+     null,
+     null
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "next_step_id": "binary_sensor"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id1}",
+     "handler": "group",
+     "data_schema": [
+      {
+       "selector": {
+        "text": {
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "name",
+       "required": true
+      },
+      {
+       "selector": {
+        "entity": {
+         "domain": [
+          "binary_sensor"
+         ],
+         "multiple": true,
+         "reorder": true
+        }
+       },
+       "name": "entities",
+       "required": true
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "hide_members",
+       "required": true,
+       "default": false
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "all",
+       "required": true,
+       "default": false
+      }
+     ],
+     "errors": null,
+     "description_placeholders": null,
+     "last_step": true,
+     "preview": "group",
+     "step_id": "binary_sensor"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "group",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "binary_sensor"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "binary_sensor.a",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.b",
+     "off",
+     {}
+    ]
+   ],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     null,
+     null
+    ],
+    [
+     "binary_sensor.b",
+     "golden",
+     null,
+     null
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "ws",
+    "msg": {
+     "type": "group/start_preview",
+     "flow_id": "@last",
+     "flow_type": "config_flow",
+     "user_input": {
+      "name": "Doors",
+      "entities": [
+       "binary_sensor.a",
+       "binary_sensor.b"
+      ]
+     }
+    }
+   },
+   "result": [
+    {
+     "id": 3,
+     "type": "result",
+     "success": true,
+     "result": null
+    }
+   ],
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "group",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "binary_sensor"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "binary_sensor.a",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.b",
+     "off",
+     {}
+    ]
+   ],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     null,
+     null
+    ],
+    [
+     "binary_sensor.b",
+     "golden",
+     null,
+     null
+    ]
+   ],
+   "calls": [],
+   "wsev": [
+    {
+     "id": 3,
+     "type": "event",
+     "event": {
+      "attributes": {
+       "entity_id": [
+        "binary_sensor.a",
+        "binary_sensor.b"
+       ],
+       "friendly_name": "Doors"
+      },
+      "state": "on"
+     }
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "state",
+    "entity_id": "binary_sensor.b",
+    "state": "on"
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "group",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "binary_sensor"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "binary_sensor.a",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.b",
+     "on",
+     {}
+    ]
+   ],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     null,
+     null
+    ],
+    [
+     "binary_sensor.b",
+     "golden",
+     null,
+     null
+    ]
+   ],
+   "calls": [],
+   "wsev": [
+    {
+     "id": 3,
+     "type": "event",
+     "event": {
+      "attributes": {
+       "entity_id": [
+        "binary_sensor.a",
+        "binary_sensor.b"
+       ],
+       "friendly_name": "Doors"
+      },
+      "state": "on"
+     }
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "ws",
+    "msg": {
+     "type": "unsubscribe_events",
+     "subscription": "@prevws"
+    }
+   },
+   "result": [
+    {
+     "id": 4,
+     "type": "result",
+     "success": true,
+     "result": null
+    }
+   ],
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "group",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "binary_sensor"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "binary_sensor.a",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.b",
+     "on",
+     {}
+    ]
+   ],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     null,
+     null
+    ],
+    [
+     "binary_sensor.b",
+     "golden",
+     null,
+     null
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "state",
+    "entity_id": "binary_sensor.b",
+    "state": "unavailable"
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "group",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "binary_sensor"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "binary_sensor.a",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.b",
+     "unavailable",
+     {}
+    ]
+   ],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     null,
+     null
+    ],
+    [
+     "binary_sensor.b",
+     "golden",
+     null,
+     null
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "ws",
+    "msg": {
+     "type": "group/start_preview",
+     "flow_id": "@last",
+     "flow_type": "config_flow",
+     "user_input": {
+      "name": "Doors"
+     }
+    }
+   },
+   "result": [
+    {
+     "id": 5,
+     "type": "result",
+     "success": false,
+     "error": {
+      "code": "invalid_format",
+      "message": "required key not provided at 'entities'. Got None"
+     }
+    }
+   ],
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "group",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "binary_sensor"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "binary_sensor.a",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.b",
+     "unavailable",
+     {}
+    ]
+   ],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     null,
+     null
+    ],
+    [
+     "binary_sensor.b",
+     "golden",
+     null,
+     null
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "ws",
+    "msg": {
+     "type": "group/start_preview",
+     "flow_id": "nope",
+     "flow_type": "config_flow",
+     "user_input": {}
+    }
+   },
+   "result": [
+    {
+     "id": 6,
+     "type": "result",
+     "success": false,
+     "error": {
+      "code": "home_assistant_error",
+      "message": "Unknown error"
+     }
+    }
+   ],
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "group",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "binary_sensor"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "binary_sensor.a",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.b",
+     "unavailable",
+     {}
+    ]
+   ],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     null,
+     null
+    ],
+    [
+     "binary_sensor.b",
+     "golden",
+     null,
+     null
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "name": "Doors",
+     "entities": [
+      "binary_sensor.a",
+      "binary_sensor.b"
+     ],
+     "hide_members": true,
+     "all": true
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "create_entry",
+     "flow_id": "{id1}",
+     "handler": "group",
+     "description": null,
+     "description_placeholders": null,
+     "title": "Doors",
+     "minor_version": 1,
+     "options": {
+      "group_type": "binary_sensor",
+      "name": "Doors",
+      "entities": [
+       "binary_sensor.a",
+       "binary_sensor.b"
+      ],
+      "hide_members": true,
+      "all": true
+     },
+     "subentries": [],
+     "version": 1,
+     "result": {
+      "entry_id": "{id2}",
+      "domain": "group",
+      "title": "Doors",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": true,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "group",
+     "title": "Doors",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "binary_sensor.a",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.b",
+     "unavailable",
+     {}
+    ],
+    [
+     "binary_sensor.doors",
+     "unknown",
+     {
+      "entity_id": [
+       "binary_sensor.a",
+       "binary_sensor.b"
+      ],
+      "friendly_name": "Doors"
+     }
+    ]
+   ],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     "integration",
+     null
+    ],
+    [
+     "binary_sensor.b",
+     "golden",
+     "integration",
+     null
+    ],
+    [
+     "binary_sensor.doors",
+     "group",
+     null,
+     "{id2}"
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "state",
+    "entity_id": "binary_sensor.b",
+    "state": "off"
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "group",
+     "title": "Doors",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "binary_sensor.a",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.b",
+     "off",
+     {}
+    ],
+    [
+     "binary_sensor.doors",
+     "off",
+     {
+      "entity_id": [
+       "binary_sensor.a",
+       "binary_sensor.b"
+      ],
+      "friendly_name": "Doors"
+     }
+    ]
+   ],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     "integration",
+     null
+    ],
+    [
+     "binary_sensor.b",
+     "golden",
+     "integration",
+     null
+    ],
+    [
+     "binary_sensor.doors",
+     "group",
+     null,
+     "{id2}"
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "state",
+    "entity_id": "binary_sensor.b",
+    "state": "on"
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "group",
+     "title": "Doors",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "binary_sensor.a",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.b",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.doors",
+     "on",
+     {
+      "entity_id": [
+       "binary_sensor.a",
+       "binary_sensor.b"
+      ],
+      "friendly_name": "Doors"
+     }
+    ]
+   ],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     "integration",
+     null
+    ],
+    [
+     "binary_sensor.b",
+     "golden",
+     "integration",
+     null
+    ],
+    [
+     "binary_sensor.doors",
+     "group",
+     null,
+     "{id2}"
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "options/flow",
+    "body": {
+     "handler": "@entry:0"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id3}",
+     "handler": "{id2}",
+     "data_schema": [
+      {
+       "selector": {
+        "entity": {
+         "domain": [
+          "binary_sensor"
+         ],
+         "multiple": true,
+         "reorder": true,
+         "exclude_entities": [
+          "binary_sensor.doors"
+         ]
+        }
+       },
+       "name": "entities",
+       "description": {
+        "suggested_value": [
+         "binary_sensor.a",
+         "binary_sensor.b"
+        ]
+       },
+       "required": true
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "hide_members",
+       "description": {
+        "suggested_value": true
+       },
+       "required": true,
+       "default": false
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "all",
+       "description": {
+        "suggested_value": true
+       },
+       "required": true,
+       "default": false
+      }
+     ],
+     "errors": null,
+     "description_placeholders": null,
+     "last_step": true,
+     "preview": "group",
+     "step_id": "binary_sensor"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "group",
+     "title": "Doors",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "binary_sensor.a",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.b",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.doors",
+     "on",
+     {
+      "entity_id": [
+       "binary_sensor.a",
+       "binary_sensor.b"
+      ],
+      "friendly_name": "Doors"
+     }
+    ]
+   ],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     "integration",
+     null
+    ],
+    [
+     "binary_sensor.b",
+     "golden",
+     "integration",
+     null
+    ],
+    [
+     "binary_sensor.doors",
+     "group",
+     null,
+     "{id2}"
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "ws",
+    "msg": {
+     "type": "group/start_preview",
+     "flow_id": "@last",
+     "flow_type": "options_flow",
+     "user_input": {
+      "entities": [
+       "binary_sensor.a"
+      ],
+      "hide_members": false
+     }
+    }
+   },
+   "result": [
+    {
+     "id": 7,
+     "type": "result",
+     "success": true,
+     "result": null
+    }
+   ],
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "group",
+     "title": "Doors",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "binary_sensor.a",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.b",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.doors",
+     "on",
+     {
+      "entity_id": [
+       "binary_sensor.a",
+       "binary_sensor.b"
+      ],
+      "friendly_name": "Doors"
+     }
+    ]
+   ],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     "integration",
+     null
+    ],
+    [
+     "binary_sensor.b",
+     "golden",
+     "integration",
+     null
+    ],
+    [
+     "binary_sensor.doors",
+     "group",
+     null,
+     "{id2}"
+    ]
+   ],
+   "calls": [],
+   "wsev": [
+    {
+     "id": 7,
+     "type": "event",
+     "event": {
+      "attributes": {
+       "entity_id": [
+        "binary_sensor.a"
+       ],
+       "friendly_name": "Doors"
+      },
+      "state": "on"
+     }
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "options/flow/@last",
+    "body": {
+     "entities": [
+      "binary_sensor.a"
+     ],
+     "hide_members": true,
+     "all": false
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "create_entry",
+     "flow_id": "{id3}",
+     "handler": "{id2}",
+     "description": null,
+     "description_placeholders": null
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "group",
+     "title": "Doors",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "binary_sensor.a",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.b",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.doors",
+     "on",
+     {
+      "entity_id": [
+       "binary_sensor.a"
+      ],
+      "friendly_name": "Doors"
+     }
+    ]
+   ],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     "integration",
+     null
+    ],
+    [
+     "binary_sensor.b",
+     "golden",
+     "integration",
+     null
+    ],
+    [
+     "binary_sensor.doors",
+     "group",
+     null,
+     "{id2}"
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "state",
+    "entity_id": "binary_sensor.a",
+    "state": "off"
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "group",
+     "title": "Doors",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "binary_sensor.a",
+     "off",
+     {}
+    ],
+    [
+     "binary_sensor.b",
+     "on",
+     {}
+    ],
+    [
+     "binary_sensor.doors",
+     "off",
+     {
+      "entity_id": [
+       "binary_sensor.a"
+      ],
+      "friendly_name": "Doors"
+     }
+    ]
+   ],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     "integration",
+     null
+    ],
+    [
+     "binary_sensor.b",
+     "golden",
+     "integration",
+     null
+    ],
+    [
+     "binary_sensor.doors",
+     "group",
+     null,
+     "{id2}"
+    ]
+   ],
+   "calls": [],
+   "wsev": [
+    {
+     "id": 7,
+     "type": "event",
+     "event": {
+      "attributes": {
+       "entity_id": [
+        "binary_sensor.a"
+       ],
+       "friendly_name": "Doors"
+      },
+      "state": "off"
+     }
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "remove",
+    "entry": "@entry:0"
+   },
+   "result": {
+    "require_restart": false
+   },
+   "progress": [],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "binary_sensor.a",
+     "off",
+     {}
+    ],
+    [
+     "binary_sensor.b",
+     "on",
+     {}
+    ]
+   ],
+   "registry": [
+    [
+     "binary_sensor.a",
+     "golden",
+     null,
+     null
+    ],
+    [
+     "binary_sensor.b",
+     "golden",
+     "integration",
+     null
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  }
+ ],
+ "group_switch_button": [
+  {
+   "step": {
+    "op": "subscribe"
+   },
+   "sub": [
+    {
+     "id": 1,
+     "type": "event",
+     "event": []
+    },
+    {
+     "id": 1,
+     "type": "result",
+     "success": true,
+     "result": null
+    }
+   ]
+  },
+  {
+   "step": {
+    "op": "state",
+    "entity_id": "switch.s1",
+    "state": "on",
+    "attributes": {
+     "assumed_state": true
+    }
+   },
+   "progress": [],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "switch.s1",
+     "on",
+     {
+      "assumed_state": true
+     }
+    ]
+   ],
+   "registry": [],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "state",
+    "entity_id": "switch.s2",
+    "state": "off"
+   },
+   "progress": [],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "switch.s1",
+     "on",
+     {
+      "assumed_state": true
+     }
+    ],
+    [
+     "switch.s2",
+     "off",
+     {}
+    ]
+   ],
+   "registry": [],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "state",
+    "entity_id": "button.b1",
+    "state": "unknown"
+   },
+   "progress": [],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "button.b1",
+     "unknown",
+     {}
+    ],
+    [
+     "switch.s1",
+     "on",
+     {
+      "assumed_state": true
+     }
+    ],
+    [
+     "switch.s2",
+     "off",
+     {}
+    ]
+   ],
+   "registry": [],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "group"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "menu",
+     "flow_id": "{id1}",
+     "handler": "group",
+     "data_schema": [
+      {
+       "type": "select",
+       "options": [
+        [
+         "binary_sensor",
+         "binary_sensor"
+        ],
+        [
+         "button",
+         "button"
+        ],
+        [
+         "calendar",
+         "calendar"
+        ],
+        [
+         "cover",
+         "cover"
+        ],
+        [
+         "event",
+         "event"
+        ],
+        [
+         "fan",
+         "fan"
+        ],
+        [
+         "light",
+         "light"
+        ],
+        [
+         "lock",
+         "lock"
+        ],
+        [
+         "media_player",
+         "media_player"
+        ],
+        [
+         "notify",
+         "notify"
+        ],
+        [
+         "sensor",
+         "sensor"
+        ],
+        [
+         "switch",
+         "switch"
+        ],
+        [
+         "valve",
+         "valve"
+        ]
+       ],
+       "name": "next_step_id",
+       "required": false
+      }
+     ],
+     "menu_options": [
+      "binary_sensor",
+      "button",
+      "calendar",
+      "cover",
+      "event",
+      "fan",
+      "light",
+      "lock",
+      "media_player",
+      "notify",
+      "sensor",
+      "switch",
+      "valve"
+     ],
+     "description_placeholders": null,
+     "step_id": "user"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "group",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "button.b1",
+     "unknown",
+     {}
+    ],
+    [
+     "switch.s1",
+     "on",
+     {
+      "assumed_state": true
+     }
+    ],
+    [
+     "switch.s2",
+     "off",
+     {}
+    ]
+   ],
+   "registry": [],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "next_step_id": "switch"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id1}",
+     "handler": "group",
+     "data_schema": [
+      {
+       "selector": {
+        "text": {
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "name",
+       "required": true
+      },
+      {
+       "selector": {
+        "entity": {
+         "domain": [
+          "switch"
+         ],
+         "multiple": true,
+         "reorder": true
+        }
+       },
+       "name": "entities",
+       "required": true
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "hide_members",
+       "required": true,
+       "default": false
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "all",
+       "required": true,
+       "default": false
+      }
+     ],
+     "errors": null,
+     "description_placeholders": null,
+     "last_step": true,
+     "preview": "group",
+     "step_id": "switch"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id1}",
+     "handler": "group",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "switch"
+    }
+   ],
+   "entries": [],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "button.b1",
+     "unknown",
+     {}
+    ],
+    [
+     "switch.s1",
+     "on",
+     {
+      "assumed_state": true
+     }
+    ],
+    [
+     "switch.s2",
+     "off",
+     {}
+    ]
+   ],
+   "registry": [],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "name": "Sw",
+     "entities": [
+      "switch.s1",
+      "switch.s2"
+     ]
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "create_entry",
+     "flow_id": "{id1}",
+     "handler": "group",
+     "description": null,
+     "description_placeholders": null,
+     "title": "Sw",
+     "minor_version": 1,
+     "options": {
+      "group_type": "switch",
+      "name": "Sw",
+      "entities": [
+       "switch.s1",
+       "switch.s2"
+      ],
+      "hide_members": false,
+      "all": false
+     },
+     "subentries": [],
+     "version": 1,
+     "result": {
+      "entry_id": "{id2}",
+      "domain": "group",
+      "title": "Sw",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": true,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "group",
+     "title": "Sw",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "button.b1",
+     "unknown",
+     {}
+    ],
+    [
+     "switch.s1",
+     "on",
+     {
+      "assumed_state": true
+     }
+    ],
+    [
+     "switch.s2",
+     "off",
+     {}
+    ],
+    [
+     "switch.sw",
+     "on",
+     {
+      "entity_id": [
+       "switch.s1",
+       "switch.s2"
+      ],
+      "assumed_state": true,
+      "friendly_name": "Sw"
+     }
+    ]
+   ],
+   "registry": [
+    [
+     "switch.sw",
+     "group",
+     null,
+     "{id2}"
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "service",
+    "domain": "switch",
+    "service": "turn_off",
+    "data": {
+     "entity_id": "switch.sw"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "group",
+     "title": "Sw",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "button.b1",
+     "unknown",
+     {}
+    ],
+    [
+     "switch.s1",
+     "on",
+     {
+      "assumed_state": true
+     }
+    ],
+    [
+     "switch.s2",
+     "off",
+     {}
+    ],
+    [
+     "switch.sw",
+     "on",
+     {
+      "entity_id": [
+       "switch.s1",
+       "switch.s2"
+      ],
+      "assumed_state": true,
+      "friendly_name": "Sw"
+     }
+    ]
+   ],
+   "registry": [
+    [
+     "switch.sw",
+     "group",
+     null,
+     "{id2}"
+    ]
+   ],
+   "calls": [
+    [
+     "switch",
+     "turn_off",
+     {
+      "entity_id": "switch.sw"
+     }
+    ],
+    [
+     "switch",
+     "turn_off",
+     {
+      "entity_id": [
+       "switch.s1",
+       "switch.s2"
+      ]
+     }
+    ]
+   ],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "state",
+    "entity_id": "switch.s1",
+    "state": "unavailable"
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "group",
+     "title": "Sw",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "button.b1",
+     "unknown",
+     {}
+    ],
+    [
+     "switch.s1",
+     "unavailable",
+     {}
+    ],
+    [
+     "switch.s2",
+     "off",
+     {}
+    ],
+    [
+     "switch.sw",
+     "off",
+     {
+      "entity_id": [
+       "switch.s1",
+       "switch.s2"
+      ],
+      "friendly_name": "Sw"
+     }
+    ]
+   ],
+   "registry": [
+    [
+     "switch.sw",
+     "group",
+     null,
+     "{id2}"
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow",
+    "body": {
+     "handler": "group"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "menu",
+     "flow_id": "{id3}",
+     "handler": "group",
+     "data_schema": [
+      {
+       "type": "select",
+       "options": [
+        [
+         "binary_sensor",
+         "binary_sensor"
+        ],
+        [
+         "button",
+         "button"
+        ],
+        [
+         "calendar",
+         "calendar"
+        ],
+        [
+         "cover",
+         "cover"
+        ],
+        [
+         "event",
+         "event"
+        ],
+        [
+         "fan",
+         "fan"
+        ],
+        [
+         "light",
+         "light"
+        ],
+        [
+         "lock",
+         "lock"
+        ],
+        [
+         "media_player",
+         "media_player"
+        ],
+        [
+         "notify",
+         "notify"
+        ],
+        [
+         "sensor",
+         "sensor"
+        ],
+        [
+         "switch",
+         "switch"
+        ],
+        [
+         "valve",
+         "valve"
+        ]
+       ],
+       "name": "next_step_id",
+       "required": false
+      }
+     ],
+     "menu_options": [
+      "binary_sensor",
+      "button",
+      "calendar",
+      "cover",
+      "event",
+      "fan",
+      "light",
+      "lock",
+      "media_player",
+      "notify",
+      "sensor",
+      "switch",
+      "valve"
+     ],
+     "description_placeholders": null,
+     "step_id": "user"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id3}",
+     "handler": "group",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "user"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "group",
+     "title": "Sw",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "button.b1",
+     "unknown",
+     {}
+    ],
+    [
+     "switch.s1",
+     "unavailable",
+     {}
+    ],
+    [
+     "switch.s2",
+     "off",
+     {}
+    ],
+    [
+     "switch.sw",
+     "off",
+     {
+      "entity_id": [
+       "switch.s1",
+       "switch.s2"
+      ],
+      "friendly_name": "Sw"
+     }
+    ]
+   ],
+   "registry": [
+    [
+     "switch.sw",
+     "group",
+     null,
+     "{id2}"
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "next_step_id": "button"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id3}",
+     "handler": "group",
+     "data_schema": [
+      {
+       "selector": {
+        "text": {
+         "multiline": false,
+         "multiple": false
+        }
+       },
+       "name": "name",
+       "required": true
+      },
+      {
+       "selector": {
+        "entity": {
+         "domain": [
+          "button"
+         ],
+         "multiple": true,
+         "reorder": true
+        }
+       },
+       "name": "entities",
+       "required": true
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "hide_members",
+       "required": true,
+       "default": false
+      }
+     ],
+     "errors": null,
+     "description_placeholders": null,
+     "last_step": true,
+     "preview": "group",
+     "step_id": "button"
+    }
+   },
+   "progress": [
+    {
+     "flow_id": "{id3}",
+     "handler": "group",
+     "context": {
+      "source": "user"
+     },
+     "step_id": "button"
+    }
+   ],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "group",
+     "title": "Sw",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "button.b1",
+     "unknown",
+     {}
+    ],
+    [
+     "switch.s1",
+     "unavailable",
+     {}
+    ],
+    [
+     "switch.s2",
+     "off",
+     {}
+    ],
+    [
+     "switch.sw",
+     "off",
+     {
+      "entity_id": [
+       "switch.s1",
+       "switch.s2"
+      ],
+      "friendly_name": "Sw"
+     }
+    ]
+   ],
+   "registry": [
+    [
+     "switch.sw",
+     "group",
+     null,
+     "{id2}"
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "flow/@last",
+    "body": {
+     "name": "Bt",
+     "entities": [
+      "button.b1"
+     ]
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "create_entry",
+     "flow_id": "{id3}",
+     "handler": "group",
+     "description": null,
+     "description_placeholders": null,
+     "title": "Bt",
+     "minor_version": 1,
+     "options": {
+      "group_type": "button",
+      "name": "Bt",
+      "entities": [
+       "button.b1"
+      ],
+      "hide_members": false
+     },
+     "subentries": [],
+     "version": 1,
+     "result": {
+      "entry_id": "{id4}",
+      "domain": "group",
+      "title": "Bt",
+      "source": "user",
+      "state": "loaded",
+      "supports_options": true,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "supports_reconfigure": false,
+      "supported_subentry_types": {},
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "disabled_by": null,
+      "reason": null,
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0
+     }
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "group",
+     "title": "Sw",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id4}",
+     "domain": "group",
+     "title": "Bt",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "button.b1",
+     "unknown",
+     {}
+    ],
+    [
+     "button.bt",
+     "unknown",
+     {
+      "entity_id": [
+       "button.b1"
+      ],
+      "friendly_name": "Bt"
+     }
+    ],
+    [
+     "switch.s1",
+     "unavailable",
+     {}
+    ],
+    [
+     "switch.s2",
+     "off",
+     {}
+    ],
+    [
+     "switch.sw",
+     "off",
+     {
+      "entity_id": [
+       "switch.s1",
+       "switch.s2"
+      ],
+      "friendly_name": "Sw"
+     }
+    ]
+   ],
+   "registry": [
+    [
+     "button.bt",
+     "group",
+     null,
+     "{id4}"
+    ],
+    [
+     "switch.sw",
+     "group",
+     null,
+     "{id2}"
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "service",
+    "domain": "button",
+    "service": "press",
+    "data": {
+     "entity_id": "button.bt"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "group",
+     "title": "Sw",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id4}",
+     "domain": "group",
+     "title": "Bt",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "button.b1",
+     "unknown",
+     {}
+    ],
+    [
+     "button.bt",
+     "{ts}",
+     {
+      "entity_id": [
+       "button.b1"
+      ],
+      "friendly_name": "Bt"
+     }
+    ],
+    [
+     "switch.s1",
+     "unavailable",
+     {}
+    ],
+    [
+     "switch.s2",
+     "off",
+     {}
+    ],
+    [
+     "switch.sw",
+     "off",
+     {
+      "entity_id": [
+       "switch.s1",
+       "switch.s2"
+      ],
+      "friendly_name": "Sw"
+     }
+    ]
+   ],
+   "registry": [
+    [
+     "button.bt",
+     "group",
+     null,
+     "{id4}"
+    ],
+    [
+     "switch.sw",
+     "group",
+     null,
+     "{id2}"
+    ]
+   ],
+   "calls": [
+    [
+     "button",
+     "press",
+     {
+      "entity_id": "button.bt"
+     }
+    ],
+    [
+     "button",
+     "press",
+     {
+      "entity_id": [
+       "button.b1"
+      ]
+     }
+    ]
+   ],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "options/flow",
+    "body": {
+     "handler": "@entry:0"
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "form",
+     "flow_id": "{id5}",
+     "handler": "{id2}",
+     "data_schema": [
+      {
+       "selector": {
+        "entity": {
+         "domain": [
+          "switch"
+         ],
+         "multiple": true,
+         "reorder": true,
+         "exclude_entities": [
+          "switch.sw"
+         ]
+        }
+       },
+       "name": "entities",
+       "description": {
+        "suggested_value": [
+         "switch.s1",
+         "switch.s2"
+        ]
+       },
+       "required": true
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "hide_members",
+       "description": {
+        "suggested_value": false
+       },
+       "required": true,
+       "default": false
+      },
+      {
+       "selector": {
+        "boolean": {}
+       },
+       "name": "all",
+       "description": {
+        "suggested_value": false
+       },
+       "required": true,
+       "default": false
+      }
+     ],
+     "errors": null,
+     "description_placeholders": null,
+     "last_step": true,
+     "preview": "group",
+     "step_id": "switch"
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "group",
+     "title": "Sw",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id4}",
+     "domain": "group",
+     "title": "Bt",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "button.b1",
+     "unknown",
+     {}
+    ],
+    [
+     "button.bt",
+     "{ts}",
+     {
+      "entity_id": [
+       "button.b1"
+      ],
+      "friendly_name": "Bt"
+     }
+    ],
+    [
+     "switch.s1",
+     "unavailable",
+     {}
+    ],
+    [
+     "switch.s2",
+     "off",
+     {}
+    ],
+    [
+     "switch.sw",
+     "off",
+     {
+      "entity_id": [
+       "switch.s1",
+       "switch.s2"
+      ],
+      "friendly_name": "Sw"
+     }
+    ]
+   ],
+   "registry": [
+    [
+     "button.bt",
+     "group",
+     null,
+     "{id4}"
+    ],
+    [
+     "switch.sw",
+     "group",
+     null,
+     "{id2}"
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "post",
+    "path": "options/flow/@last",
+    "body": {
+     "entities": [
+      "switch.s2"
+     ],
+     "all": true
+    }
+   },
+   "result": {
+    "status": 200,
+    "body": {
+     "type": "create_entry",
+     "flow_id": "{id5}",
+     "handler": "{id2}",
+     "description": null,
+     "description_placeholders": null
+    }
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "group",
+     "title": "Sw",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id4}",
+     "domain": "group",
+     "title": "Bt",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "button.b1",
+     "unknown",
+     {}
+    ],
+    [
+     "button.bt",
+     "{ts}",
+     {
+      "entity_id": [
+       "button.b1"
+      ],
+      "friendly_name": "Bt"
+     }
+    ],
+    [
+     "switch.s1",
+     "unavailable",
+     {}
+    ],
+    [
+     "switch.s2",
+     "off",
+     {}
+    ],
+    [
+     "switch.sw",
+     "off",
+     {
+      "entity_id": [
+       "switch.s2"
+      ],
+      "friendly_name": "Sw"
+     }
+    ]
+   ],
+   "registry": [
+    [
+     "button.bt",
+     "group",
+     null,
+     "{id4}"
+    ],
+    [
+     "switch.sw",
+     "group",
+     null,
+     "{id2}"
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  },
+  {
+   "step": {
+    "op": "state",
+    "entity_id": "switch.s2",
+    "state": "on"
+   },
+   "progress": [],
+   "entries": [
+    {
+     "entry_id": "{id2}",
+     "domain": "group",
+     "title": "Sw",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    },
+    {
+     "entry_id": "{id4}",
+     "domain": "group",
+     "title": "Bt",
+     "source": "user",
+     "state": "loaded",
+     "supports_options": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "supports_reconfigure": false,
+     "supported_subentry_types": {},
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "disabled_by": null,
+     "reason": null,
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0
+    }
+   ],
+   "issues": [],
+   "events": [],
+   "sub": [],
+   "states": [
+    [
+     "button.b1",
+     "unknown",
+     {}
+    ],
+    [
+     "button.bt",
+     "{ts}",
+     {
+      "entity_id": [
+       "button.b1"
+      ],
+      "friendly_name": "Bt"
+     }
+    ],
+    [
+     "switch.s1",
+     "unavailable",
+     {}
+    ],
+    [
+     "switch.s2",
+     "on",
+     {}
+    ],
+    [
+     "switch.sw",
+     "on",
+     {
+      "entity_id": [
+       "switch.s2"
+      ],
+      "friendly_name": "Sw"
+     }
+    ]
+   ],
+   "registry": [
+    [
+     "button.bt",
+     "group",
+     null,
+     "{id4}"
+    ],
+    [
+     "switch.sw",
+     "group",
+     null,
+     "{id2}"
+    ]
+   ],
+   "calls": [],
+   "wsev": []
+  }
  ]
 }

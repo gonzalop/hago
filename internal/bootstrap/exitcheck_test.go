@@ -42,10 +42,6 @@ type exitResult struct {
 	}
 }
 
-// exitDomains are the integrations the recorder sets up (DOMAINS).
-var exitDomains = []string{"zone", "person", "input_boolean", "input_button", "input_number", "input_text", "input_select",
-	"input_datetime", "counter", "timer", "schedule", "tag", "group", "template"}
-
 // exitNoise are log lines of HA's environment, whatever the config.
 var exitNoise = regexp.MustCompile(`zlib_ng and isal are not available`)
 
@@ -183,9 +179,8 @@ func exitStates(t *testing.T, in *Instance, want exitResult) {
 	slices.Sort(ids)
 	for _, id := range ids {
 		// HA sets the config entries of the integrations it sets up up
-		// too (UI helpers such as group or template ones); hago has config
-		// entries in stage 4.
-		if e := in.Registries.Entities.Get(id); e != nil && e.ConfigEntryID != nil && slices.Contains(exitDomains, e.Platform) {
+		// too; hago has no template helpers yet (stage 4c3).
+		if e := in.Registries.Entities.Get(id); e != nil && e.ConfigEntryID != nil && e.Platform == "template" {
 			continue
 		}
 		w, inHA := want.States[id]

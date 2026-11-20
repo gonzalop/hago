@@ -269,9 +269,13 @@ func Start(o Options) (*Instance, error) {
 				return nil, err
 			}
 		}
-		if _, err := group.Setup(context.Background(), m, yamlCfg, loadYAML); err != nil {
+		groups, err := group.Setup(context.Background(), m, yamlCfg, loadYAML)
+		if err != nil {
 			in.Stop(context.Background())
 			return nil, err
+		}
+		if groups != nil {
+			group.SetupHelpers(m, entries, in.WS)
 		}
 		var extra []string
 		templateUp := false

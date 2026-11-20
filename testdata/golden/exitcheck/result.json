@@ -38,6 +38,17 @@
   ]
  },
  "states": {
+  "binary_sensor.anything_on": {
+   "state": "on",
+   "attributes": {
+    "entity_id": [
+     "binary_sensor.busy",
+     "binary_sensor.heating_on",
+     "binary_sensor.missing"
+    ],
+    "friendly_name": "Anything on"
+   }
+  },
   "binary_sensor.busy": {
    "state": "unknown",
    "attributes": {
@@ -49,6 +60,15 @@
    "attributes": {
     "device_class": "heat",
     "friendly_name": "Heating on"
+   }
+  },
+  "button.buttons": {
+   "state": "unknown",
+   "attributes": {
+    "entity_id": [
+     "button.restart_thing"
+    ],
+    "friendly_name": "Buttons"
    }
   },
   "button.restart_thing": {
@@ -289,6 +309,17 @@
     "friendly_name": "Wake up in"
    }
   },
+  "switch.all_switches": {
+   "state": "unknown",
+   "attributes": {
+    "entity_id": [
+     "switch.pump",
+     "switch.optimistic_switch"
+    ],
+    "assumed_state": true,
+    "friendly_name": "All switches"
+   }
+  },
   "switch.optimistic_switch": {
    "state": "unknown",
    "attributes": {
@@ -368,11 +399,6 @@
   ],
   [
    "ERROR",
-   "homeassistant.components.template.validators",
-   "Received invalid number state: unknown for entity number.setpoint, expected a number"
-  ],
-  [
-   "ERROR",
    "homeassistant.helpers.event",
    "Error while processing template: Template<template=({{ states('sensor.nothing') | float }}) renders=2>"
   ],
@@ -380,6 +406,11 @@
    "ERROR",
    "homeassistant.components.template.template_entity",
    "TemplateError('ValueError: Template error: float got invalid input 'unknown' when rendering template '{{ states('sensor.nothing') | float }}' but no default was specified') while processing template 'Template<template=({{ states('sensor.nothing') | float }}) renders=4>' for attribute '_attr_native_value' in entity 'sensor.broken'"
+  ],
+  [
+   "ERROR",
+   "homeassistant.components.template.validators",
+   "Received invalid number state: unknown for entity number.setpoint, expected a number"
   ]
  ],
  "templates": [

@@ -1,9 +1,7 @@
-// Package group is the group integration's old-style groups: group.*
+// Package group is the group integration: old-style groups (group.*
 // entities whose state summarises their members, from configuration.yaml
-// or made by the set and remove services.
-//
-// shortcut: no helper groups (light, switch, ... groups are config
-// entries, stage 4).
+// or made by the set and remove services) and helper groups (config
+// entries of one entity domain, helpers.go).
 package group
 
 import (

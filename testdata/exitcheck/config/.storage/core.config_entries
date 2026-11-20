@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "minor_version": 5,
+  "key": "core.config_entries",
+  "data": {
+    "entries": [
+      {
+        "created_at": "2026-10-01T10:00:00.000000+00:00",
+        "data": {},
+        "disabled_by": null,
+        "discovery_keys": {},
+        "domain": "group",
+        "entry_id": "01JGROUPBINARYSENSOR000001",
+        "minor_version": 1,
+        "modified_at": "2026-10-01T10:00:00.000000+00:00",
+        "options": {
+          "name": "Anything on",
+          "group_type": "binary_sensor",
+          "entities": [
+            "binary_sensor.busy",
+            "binary_sensor.heating_on",
+            "binary_sensor.missing"
+          ],
+          "hide_members": false,
+          "all": false
+        },
+        "pref_disable_new_entities": false,
+        "pref_disable_polling": false,
+        "source": "user",
+        "subentries": [],
+        "title": "Anything on",
+        "unique_id": null,
+        "version": 1
+      },
+      {
+        "created_at": "2026-10-01T10:00:00.000000+00:00",
+        "data": {},
+        "disabled_by": null,
+        "discovery_keys": {},
+        "domain": "group",
+        "entry_id": "01JGROUPSWITCH000000000002",
+        "minor_version": 1,
+        "modified_at": "2026-10-01T10:00:00.000000+00:00",
+        "options": {
+          "name": "All switches",
+          "group_type": "switch",
+          "entities": [
+            "switch.pump",
+            "switch.optimistic_switch"
+          ],
+          "hide_members": true,
+          "all": true
+        },
+        "pref_disable_new_entities": false,
+        "pref_disable_polling": false,
+        "source": "user",
+        "subentries": [],
+        "title": "All switches",
+        "unique_id": null,
+        "version": 1
+      },
+      {
+        "created_at": "2026-10-01T10:00:00.000000+00:00",
+        "data": {},
+        "disabled_by": null,
+        "discovery_keys": {},
+        "domain": "group",
+        "entry_id": "01JGROUPBUTTON000000000003",
+        "minor_version": 1,
+        "modified_at": "2026-10-01T10:00:00.000000+00:00",
+        "options": {
+          "name": "Buttons",
+          "group_type": "button",
+          "entities": [
+            "button.restart_thing"
+          ],
+          "hide_members": false
+        },
+        "pref_disable_new_entities": false,
+        "pref_disable_polling": false,
+        "source": "user",
+        "subentries": [],
+        "title": "Buttons",
+        "unique_id": null,
+        "version": 1
+      }
+    ]
+  }
+}

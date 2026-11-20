@@ -396,6 +396,13 @@ func (h *configHandler) Step(id string) flow.StepFunc {
 
 func (h *configHandler) ClassName() string { return flow.ClassName(h.impl) }
 
+// SetupPreview implements flow.PreviewSetter.
+func (h *configHandler) SetupPreview() {
+	if ps, ok := h.impl.(flow.PreviewSetter); ok {
+		ps.SetupPreview()
+	}
+}
+
 func (h *configHandler) Remove() {
 	if r, ok := h.impl.(flow.Remover); ok {
 		r.Remove()

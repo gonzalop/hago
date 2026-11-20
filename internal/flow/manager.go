@@ -22,15 +22,24 @@ type UnknownHandler struct{ Msg string }
 
 func (e *UnknownHandler) Error() string { return e.Msg }
 
+// Translation makes it a HomeAssistantError (FlowError) to the websocket API.
+func (e *UnknownHandler) Translation() *core.Translation { return nil }
+
 // UnknownFlow is data_entry_flow.UnknownFlow.
 type UnknownFlow struct{ Msg string }
 
 func (e *UnknownFlow) Error() string { return e.Msg }
 
+// Translation makes it a HomeAssistantError (FlowError) to the websocket API.
+func (e *UnknownFlow) Translation() *core.Translation { return nil }
+
 // UnknownStep is data_entry_flow.UnknownStep.
 type UnknownStep struct{ Msg string }
 
 func (e *UnknownStep) Error() string { return e.Msg }
+
+// Translation makes it a HomeAssistantError (FlowError) to the websocket API.
+func (e *UnknownStep) Translation() *core.Translation { return nil }
 
 // AbortFlow is data_entry_flow.AbortFlow: a step or a manager aborting
 // the flow.
@@ -41,6 +50,9 @@ type AbortFlow struct {
 }
 
 func (e *AbortFlow) Error() string { return "Flow aborted: " + e.Reason }
+
+// Translation makes it a HomeAssistantError (FlowError) to the websocket API.
+func (e *AbortFlow) Translation() *core.Translation { return nil }
 
 // InvalidData is data_entry_flow.InvalidData: the input does not match
 // the step's schema.
@@ -304,6 +316,9 @@ func (m *Manager) handleStep(f *Flow, stepID string, input *pyval.Dict) (*Result
 			return nil, &UnknownFlow{}
 		}
 		return r, nil
+	}
+	if ps, ok := f.impl.(PreviewSetter); ok && r.Preview != nil {
+		ps.SetupPreview()
 	}
 	task := r.task
 	r.task = nil

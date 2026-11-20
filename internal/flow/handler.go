@@ -27,6 +27,11 @@ type Steps map[string]StepFunc
 // Step returns the step.
 func (s Steps) Step(id string) StepFunc { return s[id] }
 
+// PreviewSetter is a handler with async_setup_preview, called when a step
+// result has a preview. HA calls it once per handler domain and manager;
+// SetupPreview must be idempotent.
+type PreviewSetter interface{ SetupPreview() }
+
 // Remover is a handler told it was removed (async_remove).
 type Remover interface{ Remove() }
 

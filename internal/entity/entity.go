@@ -198,6 +198,7 @@ type Base struct {
 	platform             *Platform
 	pstate               platformState
 	registryEntry        *registry.EntityEntry
+	previewRegistry      *registry.EntityRegistry // a preview's, for its registryEntry
 	deviceEntry          *registry.DeviceEntry
 	removedFromRegistry  bool
 	restoreRegID         string // registry id when added (RestoreEntity)
@@ -315,6 +316,21 @@ func (b *Base) SetContext(ctx *core.Context) {
 	} else {
 		b.ctxSet = time.Now()
 	}
+}
+
+// SetPreviewEntry gives an entity that is not added (a preview) the
+// registry entry its state is calculated with (registry_entry).
+func (b *Base) SetPreviewEntry(entry *registry.EntityEntry, er *registry.EntityRegistry) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	b.registryEntry, b.previewRegistry = entry, er
+}
+
+// Context is the context SetContext last set (_context), nil if none.
+func (b *Base) Context() *core.Context {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.ctx
 }
 
 // OnRemove registers fn to run when the entity is removed or its add is
@@ -736,13 +752,15 @@ func ptrEq(a, b *string) bool {
 func CalculateState(e Entity) (string, *pyval.Dict) {
 	b := e.EntityBase()
 	b.mu.Lock()
-	p, entry := b.platform, b.registryEntry
+	p, entry, previewReg := b.platform, b.registryEntry, b.previewRegistry
 	b.mu.Unlock()
 	var pd *PlatformData
 	var er *registry.EntityRegistry
 	if p != nil {
 		pd = p.data
 		er = p.m.reg.Entities
+	} else if entry != nil {
+		er = previewReg
 	}
 	b.attrMu.Lock()
 	defer b.attrMu.Unlock()

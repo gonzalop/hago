@@ -27,6 +27,25 @@ type Value struct {
 // Validate validates a value.
 func (v Value) Validate(x any) (any, error) { return v.check(x) }
 
+// ReadOnly reports a selector whose config sets read_only.
+func (v Value) ReadOnly() bool {
+	if v.hints == nil {
+		return false
+	}
+	sel, _ := v.hints.GetStr("selector")
+	d, _ := sel.(*pyval.Dict)
+	if d == nil || d.Len() == 0 {
+		return false
+	}
+	_, cfg := d.At(0)
+	c, _ := cfg.(*pyval.Dict)
+	if c == nil {
+		return false
+	}
+	ro, _ := c.GetStr("read_only")
+	return ro == true
+}
+
 // fieldHints is _serialize_value.
 func (v Value) fieldHints() *pyval.Dict {
 	switch {

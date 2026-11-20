@@ -16,11 +16,13 @@ import (
 
 	"github.com/coder/websocket"
 
+	"github.com/gonzalop/hago/internal/components/group"
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/flow"
 	"github.com/gonzalop/hago/internal/form"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/schema"
 )
 
@@ -269,12 +271,18 @@ type flowSession struct {
 	last    string
 	release chan struct{}
 	sub     *pyval.List
+	// The group scenarios' websocket messages after a command's result,
+	// with HA's ids (wsIDs maps the real ones), and call_service events.
+	wsev   *pyval.List
+	wsIDs  map[int64]int64
+	prevWS int64
+	calls  *pyval.List
 }
 
 func (s *flowSession) goldenEntries() []*configentries.Entry {
 	var out []*configentries.Entry
 	for _, e := range s.in.ConfigEntries.Entries("", true, true) {
-		if strings.HasPrefix(e.Domain, "golden") {
+		if strings.HasPrefix(e.Domain, "golden") || e.Domain == group.Domain {
 			out = append(out, e)
 		}
 	}
@@ -386,9 +394,21 @@ func (s *flowSession) drain() *pyval.List {
 		case int64(1):
 			s.sub.Items = append(s.sub.Items, m)
 		default:
-			_ = m.Set("id", s.haID)
+			s.haIDOf(m)
+			s.wsev.Items = append(s.wsev.Items, m)
 			out.Items = append(out.Items, m)
 		}
+	}
+}
+
+// haIDOf gives a frame the id HA's recording numbered its command with.
+func (s *flowSession) haIDOf(m *pyval.Dict) {
+	id, _ := m.GetStr("id")
+	n, _ := id.(int64)
+	if ha, ok := s.wsIDs[n]; ok {
+		_ = m.Set("id", ha)
+	} else {
+		_ = m.Set("id", s.haID)
 	}
 }
 
@@ -412,7 +432,7 @@ func (s *flowSession) reply(id int64) *pyval.List {
 			s.sub.Items = append(s.sub.Items, m)
 			continue
 		}
-		_ = m.Set("id", s.haID)
+		s.haIDOf(m)
 		out.Items = append(out.Items, m)
 		if got == id {
 			return out
@@ -433,6 +453,11 @@ func (s *flowSession) step(step *pyval.Dict) any {
 		m := s.resolve(msg).(*pyval.Dict)
 		s.wsID++
 		s.haID++
+		s.wsIDs[s.wsID] = s.haID
+		if sub, _ := m.GetStr("subscription"); sub == "@prevws" {
+			_ = m.Set("subscription", s.prevWS)
+		}
+		s.prevWS = s.wsID
 		out := pyval.DictOf("id", s.wsID)
 		for i := range m.Len() {
 			k, v := m.At(i)
@@ -440,6 +465,30 @@ func (s *flowSession) step(step *pyval.Dict) any {
 		}
 		s.send(out)
 		return s.reply(s.wsID)
+	case "register":
+		domain, objectID, _ := strings.Cut(str("entity_id"), ".")
+		if _, err := s.in.Registries.Entities.GetOrCreate(domain, "golden", objectID,
+			registry.EntityCreate{SuggestedObjectID: registry.Set(&objectID)}); err != nil {
+			s.t.Fatal(err)
+		}
+		return nil
+	case "state":
+		attrs, _ := step.GetStr("attributes")
+		a, _ := attrs.(*pyval.Dict)
+		st, _ := step.GetStr("state")
+		if err := s.in.Hass.States.Set(str("entity_id"), st.(string), a, core.SetOptions{}); err != nil {
+			s.t.Fatal(err)
+		}
+		return nil
+	case "service":
+		data, _ := step.GetStr("data")
+		domain, _ := step.GetStr("domain")
+		service, _ := step.GetStr("service")
+		if _, err := s.in.Hass.Services.Call(context.Background(), domain.(string), service.(string), data.(*pyval.Dict),
+			core.CallOptions{Blocking: true}); err != nil {
+			return err.Error()
+		}
+		return nil
 	case "release":
 		close(s.release)
 		return nil
@@ -465,6 +514,77 @@ func (s *flowSession) step(step *pyval.Dict) any {
 	}
 	s.t.Fatalf("unknown op %v", op)
 	return nil
+}
+
+var isoTS = regexp.MustCompile(`\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?\+00:00`)
+
+// groupRecords are flow_cases.group_records.
+func (s *flowSession) groupRecords(got *pyval.Dict) {
+	var states []*pyval.List
+	for _, st := range s.in.Hass.States.All("binary_sensor", "switch", "button") {
+		states = append(states, pyval.NewList(st.EntityID, isoTS.ReplaceAllString(st.State, "{ts}"), st.Attributes))
+	}
+	slices.SortFunc(states, func(a, b *pyval.List) int { return strings.Compare(a.Items[0].(string), b.Items[0].(string)) })
+	var reg []*pyval.List
+	for _, e := range s.in.Registries.Entities.List() {
+		if e.Platform != "golden" && e.Platform != group.Domain {
+			continue
+		}
+		var hidden, entry any
+		if e.HiddenBy != nil {
+			hidden = *e.HiddenBy
+		}
+		if e.ConfigEntryID != nil {
+			entry = *e.ConfigEntryID
+		}
+		reg = append(reg, pyval.NewList(e.EntityID, e.Platform, hidden, entry))
+	}
+	slices.SortFunc(reg, func(a, b *pyval.List) int { return strings.Compare(a.Items[0].(string), b.Items[0].(string)) })
+	toList := func(ls []*pyval.List) *pyval.List {
+		out := pyval.NewList()
+		for _, l := range ls {
+			out.Items = append(out.Items, l)
+		}
+		return out
+	}
+	_ = got.Set("states", toList(states))
+	_ = got.Set("registry", toList(reg))
+	_ = got.Set("calls", s.calls)
+	_ = got.Set("wsev", s.wsev)
+	s.calls, s.wsev = pyval.NewList(), pyval.NewList()
+}
+
+// groupMenuShortcut drops the group types hago lacks from a group menu
+// HA recorded (shortcut: hago's menu offers only the types it has).
+func groupMenuShortcut(v any) {
+	res, _ := v.(*pyval.Dict)
+	if res == nil {
+		return
+	}
+	body, _ := res.GetStr("body")
+	b, _ := body.(*pyval.Dict)
+	if b == nil {
+		return
+	}
+	if typ, _ := b.GetStr("type"); typ != "menu" {
+		return
+	}
+	if h, _ := b.GetStr("handler"); h != group.Domain {
+		return
+	}
+	keep := func(x any) bool {
+		if l, ok := x.(*pyval.List); ok {
+			x = l.Items[0]
+		}
+		return slices.Contains([]any{"binary_sensor", "button", "switch"}, x)
+	}
+	opts, _ := b.GetStr("menu_options")
+	ol := opts.(*pyval.List)
+	ol.Items = slices.DeleteFunc(ol.Items, func(x any) bool { return !keep(x) })
+	ds, _ := b.GetStr("data_schema")
+	f, _ := ds.(*pyval.List).Items[0].(*pyval.Dict).GetStr("options")
+	fl := f.(*pyval.List)
+	fl.Items = slices.DeleteFunc(fl.Items, func(x any) bool { return !keep(x) })
 }
 
 func (s *flowSession) issues() *pyval.List {
@@ -514,11 +634,11 @@ func TestFlowGolden(t *testing.T) {
 	scenarios := v.(*pyval.Dict)
 	for i := range scenarios.Len() {
 		name, recs := scenarios.At(i)
-		t.Run(name.(string), func(t *testing.T) { replayFlowScenario(t, recs.(*pyval.List)) })
+		t.Run(name.(string), func(t *testing.T) { replayFlowScenario(t, name.(string), recs.(*pyval.List)) })
 	}
 }
 
-func replayFlowScenario(t *testing.T, recs *pyval.List) {
+func replayFlowScenario(t *testing.T, name string, recs *pyval.List) {
 	d, base := httpInstance(t, wsStorageKeys, "")
 	in := d.in
 	release := make(chan struct{})
@@ -531,7 +651,16 @@ func replayFlowScenario(t *testing.T, recs *pyval.List) {
 	}
 	defer ws.CloseNow()
 	ws.SetReadLimit(-1)
-	s := &flowSession{t: t, in: in, base: base, token: token, ws: ws, wsID: 1, haID: 1, release: release, sub: pyval.NewList()}
+	s := &flowSession{t: t, in: in, base: base, token: token, ws: ws, wsID: 1, haID: 1, release: release, sub: pyval.NewList(),
+		wsev: pyval.NewList(), wsIDs: map[int64]int64{}, calls: pyval.NewList()}
+	removeCalls, err := in.Hass.Bus.Listen(core.EventCallService, func(e *core.Event) {
+		get := func(k string) any { v, _ := e.Data.GetStr(k); return v }
+		s.calls.Items = append(s.calls.Items, pyval.NewList(get("domain"), get("service"), get("service_data")))
+	}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer removeCalls()
 	recvFrame(ws, 5*time.Second) // auth_required
 	b, _ := json.Marshal(map[string]any{"type": "auth", "access_token": token})
 	_ = ws.Write(context.Background(), websocket.MessageText, b)
@@ -579,6 +708,9 @@ func replayFlowScenario(t *testing.T, recs *pyval.List) {
 			}
 			events = nil
 			_ = got.Set("events", evs)
+			if strings.HasPrefix(name, "group") {
+				s.groupRecords(got)
+			}
 		}
 		_ = got.Set("sub", s.sub)
 		s.sub = pyval.NewList()
@@ -590,6 +722,9 @@ func replayFlowScenario(t *testing.T, recs *pyval.List) {
 				continue
 			}
 			g, _ := norm.GetStr(k.(string))
+			if k == "result" {
+				groupMenuShortcut(w)
+			}
 			wb, _ := pyval.Orjson(w)
 			gb, _ := pyval.Orjson(g)
 			if !bytes.Equal(wb, gb) {
