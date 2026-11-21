@@ -31,6 +31,7 @@ hago's per-domain golden test replays the same scenarios.
 """
 
 import asyncio
+import inspect
 import json
 import sys
 import tempfile
@@ -60,8 +61,18 @@ def jsonable(v: Any) -> Any:
     return v
 
 
-def make_entity(cls, desc_cls, spec: dict, index: int, calls: list):
-    """Build an entity of cls from a spec."""
+def bound_args(cls, name: str, args: tuple, kwargs: dict) -> dict:
+    """The call's arguments by name (as kwargs), however they were passed."""
+    ba = inspect.signature(getattr(cls, name)).bind(None, *args, **kwargs)
+    out = dict(ba.arguments)
+    out.pop("self")
+    out.update(out.pop("kwargs", {}))
+    return out
+
+
+def make_entity(cls, desc_cls, spec: dict, index: int, calls: list, bind: bool = False):
+    """Build an entity of cls from a spec. With bind, calls are recorded
+    with their arguments by name."""
 
     attrs = dict(spec.get("attrs", {}))
     methods = spec.get("methods", {})
@@ -69,7 +80,10 @@ def make_entity(cls, desc_cls, spec: dict, index: int, calls: list):
 
     def recorder(name, effect):
         async def method(self, *args, **kwargs):
-            calls.append([index, name, jsonable(list(args)) if args else jsonable(kwargs)])
+            if bind:
+                calls.append([index, name, jsonable(bound_args(cls, name, args, kwargs))])
+            else:
+                calls.append([index, name, jsonable(list(args)) if args else jsonable(kwargs)])
             if name in raises:
                 raise HomeAssistantError(raises[name])
             for k, v in (effect or {}).items():
@@ -105,7 +119,7 @@ def snapshot(hass, domain: str) -> dict:
     }
 
 
-async def run_scenario(domain, cls, desc_cls, scenario, config) -> dict:
+async def run_scenario(domain, cls, desc_cls, scenario, config, bind=False) -> dict:
     with tempfile.TemporaryDirectory() as cfg:
         async with async_test_home_assistant(config_dir=cfg) as hass:
             frame.async_setup(hass)
@@ -114,7 +128,7 @@ async def run_scenario(domain, cls, desc_cls, scenario, config) -> dict:
             component = hass.data[domain]
             calls: list = []
             entities = [
-                make_entity(cls, desc_cls, spec, i, calls)
+                make_entity(cls, desc_cls, spec, i, calls, bind)
                 for i, spec in enumerate(scenario["entities"])
             ]
             await component.async_add_entities(entities)
@@ -149,11 +163,11 @@ async def run_scenario(domain, cls, desc_cls, scenario, config) -> dict:
             return {"name": scenario["name"], "entities": scenario["entities"], "steps": steps}
 
 
-def run(domain: str, cls, scenarios: list, desc_cls=EntityDescription, config=None) -> None:
+def run(domain: str, cls, scenarios: list, desc_cls=EntityDescription, config=None, bind=False) -> None:
     """Record the scenarios to sys.argv[1]."""
 
     async def main():
-        out = [await run_scenario(domain, cls, desc_cls, s, config) for s in scenarios]
+        out = [await run_scenario(domain, cls, desc_cls, s, config, bind) for s in scenarios]
         with open(sys.argv[1], "w") as f:
             json.dump(out, f, indent=1, ensure_ascii=False, sort_keys=False)
             f.write("\n")

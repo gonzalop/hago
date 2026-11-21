@@ -13,6 +13,7 @@ import (
 	"strings"
 
 	"github.com/gonzalop/hago/internal/components/cover"
+	"github.com/gonzalop/hago/internal/components/fan"
 	"github.com/gonzalop/hago/internal/components/light"
 	"github.com/gonzalop/hago/internal/components/sensor"
 	"github.com/gonzalop/hago/internal/core"
@@ -72,6 +73,9 @@ var enums = map[string]map[string]any{
 		"SET_POSITION": cover.FeatureSetPosition, "STOP": cover.FeatureStop, "OPEN_TILT": cover.FeatureOpenTilt,
 		"CLOSE_TILT": cover.FeatureCloseTilt, "STOP_TILT": cover.FeatureStopTilt,
 		"SET_TILT_POSITION": cover.FeatureSetTiltPosition, "SPEED": cover.FeatureSpeed},
+	"fan.FanEntityFeature": {"SET_SPEED": fan.FeatureSetSpeed, "OSCILLATE": fan.FeatureOscillate,
+		"DIRECTION": fan.FeatureDirection, "PRESET_MODE": fan.FeaturePresetMode, "TURN_OFF": fan.FeatureTurnOff,
+		"TURN_ON": fan.FeatureTurnOn},
 	"light.LightEntityFeature": {"EFFECT": int64(light.FeatureEffect), "FLASH": int64(light.FeatureFlash),
 		"TRANSITION": int64(light.FeatureTransition)},
 	"light.ColorMode": func() map[string]any {

@@ -30,6 +30,7 @@ zone
 # Stage 1 base platforms
 binary_sensor
 cover
+fan
 button
 light
 number

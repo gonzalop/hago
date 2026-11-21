@@ -69,7 +69,7 @@ func (l *mqttLogs) take() *pyval.List {
 }
 
 // mqttGoldenPlatforms is mqtt_cases.PLATFORMS.
-var mqttGoldenPlatforms = []string{"binary_sensor", "button", "cover", "light", "number", "select", "sensor", "switch", "text"}
+var mqttGoldenPlatforms = []string{"binary_sensor", "button", "cover", "fan", "light", "number", "select", "sensor", "switch", "text"}
 
 var mqttGoldenID = regexp.MustCompile(`[0-9A-HJKMNP-TV-Z]{26}|[0-9a-f]{32}`)
 
@@ -379,8 +379,13 @@ func TestMQTTGolden(t *testing.T) {
 func errorClass(err error) string {
 	switch e := err.(type) {
 	case *core.ServiceValidationError:
-		if e.TranslationKey == "command_template_error" {
+		switch e.TranslationKey {
+		case "command_template_error":
 			return "MqttCommandTemplateException"
+		case "not_valid_preset_mode":
+			return "NotValidPresetModeError"
+		case "service_not_supported":
+			return "ServiceNotSupported"
 		}
 		return "ServiceValidationError"
 	}

@@ -1,0 +1,2826 @@
+[
+ {
+  "name": "states and attributes",
+  "entities": [
+   {
+    "name": "Full",
+    "attrs": {
+     "supported_features": 63,
+     "percentage": 50,
+     "speed_count": 3,
+     "preset_modes": [
+      "auto",
+      "smart"
+     ],
+     "preset_mode": null,
+     "oscillating": true,
+     "current_direction": "forward"
+    }
+   },
+   {
+    "name": "Basic",
+    "attrs": {
+     "supported_features": 48,
+     "percentage": 0
+    }
+   },
+   {
+    "name": "Preset",
+    "attrs": {
+     "supported_features": 8,
+     "percentage": 0,
+     "preset_mode": "auto",
+     "preset_modes": [
+      "auto"
+     ]
+    }
+   },
+   {
+    "name": "No modes",
+    "attrs": {
+     "supported_features": 1,
+     "percentage": 25
+    }
+   },
+   {
+    "name": "Unknown",
+    "attrs": {
+     "supported_features": 1,
+     "percentage": null
+    }
+   },
+   {
+    "name": "Desc",
+    "attrs": {
+     "percentage": 0
+    },
+    "description": {
+     "key": "d",
+     "icon": "mdi:fan"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "fan.basic": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Basic",
+       "supported_features": 48
+      }
+     },
+     "fan.desc": {
+      "state": "off",
+      "attributes": {
+       "icon": "mdi:fan",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 50,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.no_modes": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 25,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "No modes",
+       "supported_features": 1
+      }
+     },
+     "fan.preset": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto"
+       ],
+       "preset_mode": "auto",
+       "friendly_name": "Preset",
+       "supported_features": 8
+      }
+     },
+     "fan.unknown": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": null,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "percentage": 0
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "fan.basic": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Basic",
+       "supported_features": 48
+      }
+     },
+     "fan.desc": {
+      "state": "off",
+      "attributes": {
+       "icon": "mdi:fan",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "fan.full": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 0,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.no_modes": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 25,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "No modes",
+       "supported_features": 1
+      }
+     },
+     "fan.preset": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto"
+       ],
+       "preset_mode": "auto",
+       "friendly_name": "Preset",
+       "supported_features": 8
+      }
+     },
+     "fan.unknown": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": null,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "preset_mode": "smart"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "fan.basic": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Basic",
+       "supported_features": 48
+      }
+     },
+     "fan.desc": {
+      "state": "off",
+      "attributes": {
+       "icon": "mdi:fan",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 0,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": "smart",
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.no_modes": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 25,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "No modes",
+       "supported_features": 1
+      }
+     },
+     "fan.preset": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto"
+       ],
+       "preset_mode": "auto",
+       "friendly_name": "Preset",
+       "supported_features": 8
+      }
+     },
+     "fan.unknown": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": null,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "percentage": 10
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "fan.basic": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Basic",
+       "supported_features": 48
+      }
+     },
+     "fan.desc": {
+      "state": "off",
+      "attributes": {
+       "icon": "mdi:fan",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 0,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": "smart",
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.no_modes": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 25,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "No modes",
+       "supported_features": 1
+      }
+     },
+     "fan.preset": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto"
+       ],
+       "preset_mode": "auto",
+       "friendly_name": "Preset",
+       "supported_features": 8
+      }
+     },
+     "fan.unknown": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": null,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      3,
+      {
+       "speed_count": 7
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "fan.basic": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Basic",
+       "supported_features": 48
+      }
+     },
+     "fan.desc": {
+      "state": "off",
+      "attributes": {
+       "icon": "mdi:fan",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 0,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": "smart",
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.no_modes": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 25,
+       "percentage_step": 14.285714285714286,
+       "preset_mode": null,
+       "friendly_name": "No modes",
+       "supported_features": 1
+      }
+     },
+     "fan.preset": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto"
+       ],
+       "preset_mode": "auto",
+       "friendly_name": "Preset",
+       "supported_features": 8
+      }
+     },
+     "fan.unknown": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": null,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "fan.basic": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Basic",
+       "supported_features": 48
+      }
+     },
+     "fan.desc": {
+      "state": "off",
+      "attributes": {
+       "icon": "mdi:fan",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "fan.full": {
+      "state": "unavailable",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.no_modes": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 25,
+       "percentage_step": 14.285714285714286,
+       "preset_mode": null,
+       "friendly_name": "No modes",
+       "supported_features": 1
+      }
+     },
+     "fan.preset": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto"
+       ],
+       "preset_mode": "auto",
+       "friendly_name": "Preset",
+       "supported_features": 8
+      }
+     },
+     "fan.unknown": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": null,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "services",
+  "entities": [
+   {
+    "name": "Full",
+    "attrs": {
+     "supported_features": 63,
+     "percentage": 50,
+     "speed_count": 3,
+     "preset_modes": [
+      "auto",
+      "smart"
+     ],
+     "preset_mode": null,
+     "oscillating": true,
+     "current_direction": "forward"
+    },
+    "methods": {
+     "async_turn_on": {
+      "percentage": 100
+     },
+     "async_turn_off": {
+      "percentage": 0,
+      "preset_mode": null
+     },
+     "async_set_percentage": {
+      "percentage": 66
+     },
+     "async_set_preset_mode": {
+      "preset_mode": "auto"
+     },
+     "async_oscillate": {
+      "oscillating": false
+     },
+     "async_set_direction": {
+      "current_direction": "reverse"
+     }
+    }
+   },
+   {
+    "name": "Bare",
+    "attrs": {
+     "supported_features": 63,
+     "percentage": 25,
+     "speed_count": 4
+    }
+   },
+   {
+    "name": "Stepper",
+    "attrs": {
+     "supported_features": 1,
+     "percentage": 33,
+     "speed_count": 3
+    },
+    "methods": {
+     "async_set_percentage": {}
+    }
+   },
+   {
+    "name": "Limited",
+    "attrs": {
+     "supported_features": 32,
+     "percentage": 0
+    },
+    "methods": {
+     "async_turn_on": {
+      "percentage": 100
+     }
+    }
+   },
+   {
+    "name": "Broken",
+    "attrs": {
+     "supported_features": 63,
+     "percentage": 0,
+     "preset_modes": [
+      "a"
+     ]
+    },
+    "raise": {
+     "async_turn_on": "boom"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 50,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "turn_on",
+      {
+       "entity_id": "fan.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_turn_on",
+      {
+       "percentage": null,
+       "preset_mode": null
+      }
+     ]
+    ],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 100,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "turn_on",
+      {
+       "entity_id": "fan.full",
+       "percentage": "40",
+       "preset_mode": "smart"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_turn_on",
+      {
+       "percentage": 40,
+       "preset_mode": "smart"
+      }
+     ]
+    ],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 100,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "turn_on",
+      {
+       "entity_id": "fan.full",
+       "preset_mode": "bogus"
+      }
+     ]
+    },
+    "error": "NotValidPresetModeError: not_valid_preset_mode",
+    "calls": [],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 100,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "turn_off",
+      {
+       "entity_id": "fan.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_turn_off",
+      {}
+     ]
+    ],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 0,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "toggle",
+      {
+       "entity_id": "fan.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_turn_on",
+      {}
+     ]
+    ],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 100,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "toggle",
+      {
+       "entity_id": "fan.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_turn_off",
+      {}
+     ]
+    ],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 0,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "set_percentage",
+      {
+       "entity_id": "fan.full",
+       "percentage": 50
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_percentage",
+      {
+       "percentage": 50
+      }
+     ]
+    ],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 66,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "set_percentage",
+      {
+       "entity_id": "fan.bare",
+       "percentage": 0
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 66,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "set_percentage",
+      {
+       "entity_id": "fan.bare",
+       "percentage": 30
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 66,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "increase_speed",
+      {
+       "entity_id": "fan.stepper"
+      }
+     ]
+    },
+    "calls": [
+     [
+      2,
+      "async_set_percentage",
+      {
+       "percentage": 66
+      }
+     ]
+    ],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 66,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "decrease_speed",
+      {
+       "entity_id": "fan.stepper"
+      }
+     ]
+    },
+    "calls": [
+     [
+      2,
+      "async_set_percentage",
+      {
+       "percentage": 0
+      }
+     ]
+    ],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 66,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "decrease_speed",
+      {
+       "entity_id": "fan.stepper",
+       "percentage_step": 10
+      }
+     ]
+    },
+    "calls": [
+     [
+      2,
+      "async_set_percentage",
+      {
+       "percentage": 23
+      }
+     ]
+    ],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 66,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "increase_speed",
+      {
+       "entity_id": "fan.stepper",
+       "percentage_step": 90
+      }
+     ]
+    },
+    "calls": [
+     [
+      2,
+      "async_set_percentage",
+      {
+       "percentage": 100
+      }
+     ]
+    ],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 66,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "decrease_speed",
+      {
+       "entity_id": "fan.stepper",
+       "percentage_step": 100
+      }
+     ]
+    },
+    "calls": [
+     [
+      2,
+      "async_set_percentage",
+      {
+       "percentage": 0
+      }
+     ]
+    ],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 66,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "set_preset_mode",
+      {
+       "entity_id": "fan.full",
+       "preset_mode": "auto"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_preset_mode",
+      {
+       "preset_mode": "auto"
+      }
+     ]
+    ],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 66,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": "auto",
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "set_preset_mode",
+      {
+       "entity_id": "fan.full",
+       "preset_mode": "nope"
+      }
+     ]
+    },
+    "error": "NotValidPresetModeError: not_valid_preset_mode",
+    "calls": [],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 66,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": "auto",
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "set_preset_mode",
+      {
+       "entity_id": "fan.bare",
+       "preset_mode": "auto"
+      }
+     ]
+    },
+    "error": "NotValidPresetModeError: not_valid_preset_mode",
+    "calls": [],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": true,
+       "percentage": 66,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": "auto",
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "oscillate",
+      {
+       "entity_id": "fan.full",
+       "oscillating": "on"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_oscillate",
+      {
+       "oscillating": true
+      }
+     ]
+    ],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "forward",
+       "oscillating": false,
+       "percentage": 66,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": "auto",
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "set_direction",
+      {
+       "entity_id": "fan.full",
+       "direction": "reverse"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_direction",
+      {
+       "direction": "reverse"
+      }
+     ]
+    ],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "reverse",
+       "oscillating": false,
+       "percentage": 66,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": "auto",
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "set_direction",
+      {
+       "entity_id": "fan.bare",
+       "direction": "reverse"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "reverse",
+       "oscillating": false,
+       "percentage": 66,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": "auto",
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "turn_on",
+      {
+       "entity_id": "fan.limited"
+      }
+     ]
+    },
+    "calls": [
+     [
+      3,
+      "async_turn_on",
+      {
+       "percentage": null,
+       "preset_mode": null
+      }
+     ]
+    ],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "reverse",
+       "oscillating": false,
+       "percentage": 66,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": "auto",
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "toggle",
+      {
+       "entity_id": "fan.limited"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "reverse",
+       "oscillating": false,
+       "percentage": 66,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": "auto",
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "turn_off",
+      {
+       "entity_id": "fan.limited"
+      }
+     ]
+    },
+    "error": "ServiceNotSupported: service_not_supported",
+    "calls": [],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "reverse",
+       "oscillating": false,
+       "percentage": 66,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": "auto",
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "turn_on",
+      {
+       "entity_id": "fan.broken",
+       "preset_mode": "a"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      4,
+      "async_turn_on",
+      {
+       "percentage": null,
+       "preset_mode": "a"
+      }
+     ]
+    ],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "reverse",
+       "oscillating": false,
+       "percentage": 66,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": "auto",
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "turn_on",
+      {
+       "entity_id": "fan.bare"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "reverse",
+       "oscillating": false,
+       "percentage": 66,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": "auto",
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "fan",
+      "turn_on",
+      {
+       "entity_id": "all",
+       "percentage": 10
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [
+     [
+      0,
+      "async_turn_on",
+      {
+       "percentage": 10,
+       "preset_mode": null
+      }
+     ],
+     [
+      3,
+      "async_turn_on",
+      {
+       "percentage": 10,
+       "preset_mode": null
+      }
+     ],
+     [
+      4,
+      "async_turn_on",
+      {
+       "percentage": 10,
+       "preset_mode": null
+      }
+     ]
+    ],
+    "states": {
+     "fan.bare": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "direction": null,
+       "oscillating": null,
+       "percentage": 25,
+       "percentage_step": 25.0,
+       "preset_mode": null,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "fan.broken": {
+      "state": "off",
+      "attributes": {
+       "preset_modes": [
+        "a"
+       ],
+       "direction": null,
+       "oscillating": null,
+       "percentage": 0,
+       "percentage_step": 1.0,
+       "preset_mode": null,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "fan.full": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": [
+        "auto",
+        "smart"
+       ],
+       "direction": "reverse",
+       "oscillating": false,
+       "percentage": 100,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": "auto",
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "fan.limited": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Limited",
+       "supported_features": 32
+      }
+     },
+     "fan.stepper": {
+      "state": "on",
+      "attributes": {
+       "preset_modes": null,
+       "percentage": 33,
+       "percentage_step": 33.333333333333336,
+       "preset_mode": null,
+       "friendly_name": "Stepper",
+       "supported_features": 1
+      }
+     }
+    }
+   }
+  ]
+ }
+]

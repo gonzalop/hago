@@ -17,6 +17,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/binarysensor"
 	"github.com/gonzalop/hago/internal/components/button"
 	"github.com/gonzalop/hago/internal/components/cover"
+	"github.com/gonzalop/hago/internal/components/fan"
 	"github.com/gonzalop/hago/internal/components/light"
 	"github.com/gonzalop/hago/internal/components/number"
 	selectcomp "github.com/gonzalop/hago/internal/components/select"
@@ -36,6 +37,7 @@ var Domains = map[string]func(*entity.Manager) *entity.Component{
 	binarysensor.Domain: binarysensor.Setup,
 	button.Domain:       button.Setup,
 	cover.Domain:        cover.Setup,
+	fan.Domain:          fan.Setup,
 	light.Domain:        light.Setup,
 	number.Domain:       number.Setup,
 	selectcomp.Domain:   selectcomp.Setup,

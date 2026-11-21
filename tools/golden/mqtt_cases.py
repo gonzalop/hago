@@ -35,7 +35,12 @@ from homeassistant import bootstrap, config as conf_util, config_entries, loader
 from homeassistant.components.mqtt import client as mqtt_client  # noqa: E402
 from homeassistant.components.mqtt.const import MQTT_CONNECTION_STATE  # noqa: E402
 from homeassistant.core import HomeAssistant  # noqa: E402
-from homeassistant.helpers import device_registry as dr, entity_registry as er, issue_registry as ir  # noqa: E402
+from homeassistant.helpers import (  # noqa: E402
+    device_registry as dr,
+    entity_registry as er,
+    issue_registry as ir,
+    translation,
+)
 from homeassistant.helpers.dispatcher import async_dispatcher_send  # noqa: E402
 from homeassistant.setup import async_setup_component  # noqa: E402
 from onboarding_transcript import english_translations  # noqa: E402
@@ -43,7 +48,7 @@ from onboarding_transcript import english_translations  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(HERE, "..", "..", "testdata", "golden", "mqtt")
 PUBLISHED: list[list[Any]] = []
-PLATFORMS = ("binary_sensor", "button", "cover", "light", "number", "select", "sensor", "switch", "text")
+PLATFORMS = ("binary_sensor", "button", "cover", "fan", "light", "number", "select", "sensor", "switch", "text")
 
 
 async def fake_connect(self, client_available):
@@ -154,6 +159,11 @@ async def run(steps):
         if not await bootstrap.async_load_base_functionality(hass):
             raise RuntimeError("base functionality failed")
         await hass.config_entries.async_initialize()
+        # A real instance always has the homeassistant integration and its
+        # exception messages (ServiceNotSupported, ...); only components
+        # in hass.config.components get their messages.
+        hass.config.components.add("homeassistant")
+        await translation.async_load_integrations(hass, {"homeassistant"})
         capture = Capture()
         logging.getLogger().addHandler(capture)
         logging.getLogger().setLevel(logging.INFO)
@@ -540,11 +550,92 @@ STEPS = [
     call("light", "turn_on", "light.to"),
     call("light", "turn_off", "light.to"),
     disc("light", "bt", {"schema": "template", "command_topic": "bt", "command_off_template": "x"}),
+    # Fan with every state topic (not optimistic) and a 1-3 speed range.
+    disc("fan", "vent", {"command_topic": "vent/set", "state_topic": "vent",
+                         "percentage_command_topic": "vent/pct/set", "percentage_state_topic": "vent/pct",
+                         "preset_mode_command_topic": "vent/pr/set", "preset_mode_state_topic": "vent/pr",
+                         "preset_modes": ["auto", "sleep"], "oscillation_command_topic": "vent/osc/set",
+                         "oscillation_state_topic": "vent/osc", "direction_command_topic": "vent/dir/set",
+                         "direction_state_topic": "vent/dir", "speed_range_min": 1, "speed_range_max": 3,
+                         "unique_id": "vent1", "name": "Vent"}),
+    fire("vent", "ON"),
+    fire("vent", "bogus"),
+    fire("vent", "None"),
+    fire("vent", ""),
+    fire("vent", "OFF"),
+    fire("vent/pct", "2"),
+    fire("vent/pct", "4"),
+    fire("vent/pct", "x"),
+    fire("vent/pct", "1.5"),
+    fire("vent/pct", "None"),
+    fire("vent/pct", "0"),
+    fire("vent/pct", "3"),
+    fire("vent/pr", "sleep"),
+    fire("vent/pr", "turbo"),
+    fire("vent/pr", ""),
+    fire("vent/pr", "None"),
+    fire("vent/osc", "oscillate_on"),
+    fire("vent/osc", "sideways"),
+    fire("vent/dir", "reverse"),
+    fire("vent/dir", ""),
+    call("fan", "turn_on", "fan.vent", percentage=66, preset_mode="auto"),
+    call("fan", "turn_on", "fan.vent", percentage=0),
+    call("fan", "turn_off", "fan.vent"),
+    call("fan", "set_percentage", "fan.vent", percentage=100),
+    call("fan", "set_percentage", "fan.vent", percentage=0),
+    call("fan", "increase_speed", "fan.vent"),
+    call("fan", "decrease_speed", "fan.vent", percentage_step=10),
+    call("fan", "set_preset_mode", "fan.vent", preset_mode="sleep"),
+    call("fan", "set_preset_mode", "fan.vent", preset_mode="bogus"),
+    call("fan", "turn_on", "fan.vent", preset_mode="bogus"),
+    call("fan", "oscillate", "fan.vent", oscillating=True),
+    call("fan", "oscillate", "fan.vent", oscillating=False),
+    call("fan", "set_direction", "fan.vent", direction="forward"),
+    call("fan", "toggle", "fan.vent"),
+    # Optimistic fan with command templates and a 10-20 speed range.
+    disc("fan", "ceil", {"command_topic": "ceil/set", "command_template": "{{ value | lower }}",
+                         "percentage_command_topic": "ceil/pct",
+                         "percentage_command_template": '{"speed": {{ value }}}',
+                         "preset_mode_command_topic": "ceil/pr", "preset_modes": "breeze",
+                         "preset_mode_command_template": "mode-{{ value }}",
+                         "oscillation_command_topic": "ceil/osc", "payload_oscillation_on": "SWING",
+                         "speed_range_min": 10, "speed_range_max": 20, "unique_id": "ceil1", "name": "Ceil"}),
+    call("fan", "turn_on", "fan.ceil", percentage=50),
+    call("fan", "set_percentage", "fan.ceil", percentage=1),
+    call("fan", "decrease_speed", "fan.ceil"),
+    call("fan", "increase_speed", "fan.ceil", percentage_step=30),
+    call("fan", "set_preset_mode", "fan.ceil", preset_mode="breeze"),
+    call("fan", "oscillate", "fan.ceil", oscillating=True),
+    call("fan", "toggle", "fan.ceil"),
+    call("fan", "turn_off", "fan.ceil"),
+    # Value templates on one JSON state topic.
+    disc("fan", "tf", {"command_topic": "tf/set", "state_topic": "tf", "state_value_template": "{{ value_json.state }}",
+                       "percentage_command_topic": "tf/pct", "percentage_state_topic": "tf",
+                       "percentage_value_template": "{{ value_json.speed }}",
+                       "preset_mode_command_topic": "tf/pr", "preset_mode_state_topic": "tf",
+                       "preset_mode_value_template": "{{ value_json.mode }}", "preset_modes": ["eco"],
+                       "oscillation_command_topic": "tf/osc", "oscillation_state_topic": "tf",
+                       "oscillation_value_template": "{{ value_json.osc }}",
+                       "direction_command_topic": "tf/dir", "direction_state_topic": "tf",
+                       "direction_value_template": "{{ value_json.dir }}", "unique_id": "tf1", "name": "TF"}),
+    fire("tf", '{"state": "ON", "speed": 50, "mode": "eco", "osc": "oscillate_on", "dir": "forward"}'),
+    fire("tf", '{"state": "OFF", "speed": 0, "mode": "None", "osc": "oscillate_off", "dir": "reverse"}'),
+    fire("tf", '{"state": "ON", "speed": 101}'),
+    # A bare optimistic fan, and invalid configurations.
+    disc("fan", "bare", {"command_topic": "bare/set"}),
+    call("fan", "toggle", "fan.mqtt_fan"),
+    call("fan", "set_percentage", "fan.mqtt_fan", percentage=20),
+    disc("fan", "bf1", {"command_topic": "bf1", "speed_range_min": 0}),
+    disc("fan", "bf2", {"command_topic": "bf2", "speed_range_min": 5, "speed_range_max": 5}),
+    disc("fan", "bf3", {"command_topic": "bf3", "preset_mode_command_topic": "bf3/pr", "preset_modes": ["None"]}),
+    disc("fan", "bf4", {"command_topic": "bf4", "preset_mode_command_topic": "bf4/pr"}),
+    disc("fan", "bf5", {"command_topic": "bf5", "preset_modes": ["a"]}),
+    disc("fan", "bf6", {"command_topic": "bf6", "speed_range_max": -1}),
 ]
 
 
 async def main_async():
-    with english_translations([*PLATFORMS, "mqtt"]):
+    with english_translations([*PLATFORMS, "mqtt", "homeassistant"]):
         result = {"mqtt": await run(STEPS)}
     with open(sys.argv[1], "w", encoding="utf-8") as f:
         json.dump(result, f, indent=1, ensure_ascii=False)

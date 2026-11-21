@@ -74,6 +74,13 @@ func Inclusive(name, group string) Key { return Key{Name: name, inclusive: group
 // validates.
 func Remove(name string) Key { return Key{Name: name, kind: remove} }
 
+// WithDefault gives the marker a default, as probatio.Inclusive(name,
+// group, default=v) does.
+func (k Key) WithDefault(v any) Key {
+	k.hasDefault, k.def = true, func() any { return v }
+	return k
+}
+
 // WithMsg sets the marker's custom message.
 func (k Key) WithMsg(msg string) Key { k.msg = msg; return k }
 
