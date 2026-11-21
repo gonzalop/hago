@@ -3,10 +3,12 @@ package bootstrap
 import (
 	"context"
 	"fmt"
+	"log/slog"
 	"strings"
 	"testing"
 	"time"
 
+	"github.com/gonzalop/hago/internal/components/mqtt"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 )
@@ -97,14 +99,14 @@ func TestMQTTDiscoveryShortcuts(t *testing.T) {
 		settleMQTT(in)
 	}
 	logs.take()
-	fire("homeassistant/light/lamp/config", `{"cmd_t": "lamp/set", "uniq_id": "lamp"}`)
-	if !hasLog(logs, "hago does not support MQTT light discovery yet") {
-		t.Error("light discovery not reported")
+	fire("homeassistant/fan/vent/config", `{"cmd_t": "vent/set", "uniq_id": "vent"}`)
+	if !hasLog(logs, "hago does not support MQTT fan discovery yet") {
+		t.Error("fan discovery not reported")
 	}
 	// Reported once, and the discovery is not left pending.
-	fire("homeassistant/light/lamp/config", `{"cmd_t": "lamp/set", "uniq_id": "lamp"}`)
+	fire("homeassistant/fan/vent/config", `{"cmd_t": "vent/set", "uniq_id": "vent"}`)
 	if hasLog(logs, "hago does not support") {
-		t.Error("light discovery reported twice")
+		t.Error("fan discovery reported twice")
 	}
 
 	fire("homeassistant/device/hub/config", `{"dev": {"ids": "hub", "name": "Hub"}, "o": {"name": "app"},
@@ -238,5 +240,73 @@ func TestMQTTCommands(t *testing.T) {
 	}
 	if got := mqttState(in, "select.mode"); got != "comfort" {
 		t.Errorf("mode: %s", got)
+	}
+}
+
+// TestMQTTLightRestore covers the optimistic light attributes restored
+// after a restart, which the golden cannot.
+func TestMQTTLightRestore(t *testing.T) {
+	in, _, _, dir := startMQTT(t, `mqtt:
+  - light:
+      - name: Basic
+        command_topic: b/set
+        rgb_command_topic: b/rgb/set
+        brightness_command_topic: b/bri/set
+      - name: Json
+        schema: json
+        command_topic: j/set
+        brightness: true
+        supported_color_modes: [hs]
+      - name: Tpl
+        schema: template
+        command_topic: t/set
+        command_on_template: "on"
+        command_off_template: "off"
+        brightness_template: "{{ value }}"
+`, nil)
+	call := func(id string, kv ...any) {
+		t.Helper()
+		data := pyval.DictOf(append([]any{"entity_id", id}, kv...)...)
+		if _, err := in.Hass.Services.Call(context.Background(), "light", "turn_on", data, core.CallOptions{Blocking: true}); err != nil {
+			t.Fatalf("%s: %v", id, err)
+		}
+		settleMQTT(in)
+	}
+	call("light.basic", "rgb_color", pyval.NewList(int64(255), int64(0), int64(0)), "brightness", int64(100))
+	call("light.json", "hs_color", pyval.NewList(30.0, 50.0), "brightness", int64(80))
+	call("light.tpl", "brightness", int64(40))
+	attrs := func(in *Instance, id string) string {
+		s := in.Hass.States.Get(id)
+		if s == nil {
+			return "<none>"
+		}
+		var out []string
+		for _, k := range []string{"color_mode", "brightness", "rgb_color", "hs_color"} {
+			v, _ := s.Attributes.GetStr(k)
+			out = append(out, k+"="+pyval.Repr(v))
+		}
+		return s.State + " " + strings.Join(out, " ")
+	}
+	ids := []string{"light.basic", "light.json", "light.tpl"}
+	want := map[string]string{}
+	for _, id := range ids {
+		want[id] = attrs(in, id)
+	}
+	if !strings.Contains(want["light.basic"], "rgb_color=(255, 0, 0)") || !strings.Contains(want["light.json"], "hs_color=(30.0, 50.0)") {
+		t.Fatalf("before restart: %v", want)
+	}
+	in.Stop(context.Background())
+
+	var records [][2]string
+	again, err := Start(Options{ConfigDir: dir, HTTP: true, Log: slog.New(&mqttLogs{records: &records}), MQTTFake: &mqtt.FakeBroker{}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer again.Stop(context.Background())
+	settleMQTT(again)
+	for _, id := range ids {
+		if got := attrs(again, id); got != want[id] {
+			t.Errorf("%s restored as %s, want %s", id, got, want[id])
+		}
 	}
 }

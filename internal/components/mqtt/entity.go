@@ -5,6 +5,7 @@ package mqtt
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"maps"
 	"reflect"
@@ -918,7 +919,14 @@ func (e *mqttEntity) discoveryUpdate(p *discoveryPayload) {
 	if h == nil {
 		return
 	}
-	out, err := h.discoverySchema(p.d)
+	validate := h.discoverySchema
+	if cs, ok := e.pe.(interface{ discoverySchema() schema.Validator }); ok {
+		validate = cs.discoverySchema()
+	}
+	out, err := validate(p.d)
+	if h.raised(p, err) {
+		return
+	}
 	if err != nil {
 		e.m.log.Error(fmt.Sprintf("Error '%s' when processing MQTT discovery message topic: '%s', message: '%s'",
 			err.Error(), p.topic, pyval.Repr(p.d)))
@@ -1039,6 +1047,9 @@ func (h *platformHelper) discovered(p *discoveryPayload) {
 		return
 	}
 	out, err := h.discoverySchema(p.d)
+	if h.raised(p, err) {
+		return
+	}
 	if err != nil {
 		h.m.disc.clearHash(p.hash)
 		h.m.disc.done(p.hash, h.entry)
@@ -1051,6 +1062,18 @@ func (h *platformHelper) discovered(p *discoveryPayload) {
 		defer h.m.disc.done(p.hash, h.entry)
 		_ = h.p.AddEntities(context.Background(), []entity.Entity{e}, false, nil)
 	})
+}
+
+// raised logs a validation exception other than probatio.Invalid, which
+// HA's dispatcher logs: the discovery hash is neither cleared nor done.
+func (h *platformHelper) raised(p *discoveryPayload, err error) bool {
+	var r *raisedError
+	if !errors.As(err, &r) {
+		return false
+	}
+	h.m.hass.Log.With("logger", "homeassistant.helpers.dispatcher").Error(
+		fmt.Sprintf("Exception processing MQTT discovery message topic: '%s': %s", p.topic, r.Error()))
+	return true
 }
 
 // setupYAML is _async_setup_entities for the YAML items.
