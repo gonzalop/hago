@@ -480509,8 +480509,8 @@
   {
    "step": {
     "op": "fire",
-    "topic": "homeassistant/event/be1/config",
-    "payload": "{\"state_topic\": \"be1\"}"
+    "topic": "homeassistant/scene/sc1/config",
+    "payload": "{\"name\": \"Movie\", \"uniq_id\": \"sc1\", \"cmd_t\": \"sc1/set\", \"pl_on\": \"go\", \"ret\": true, \"icon\": \"mdi:movie\"}"
    },
    "states": [
     [
@@ -481166,6 +481166,14 @@
       "mode": "auto",
       "assumed_state": true,
       "friendly_name": "Num opt"
+     }
+    ],
+    [
+     "scene.movie",
+     "unknown",
+     {
+      "icon": "mdi:movie",
+      "friendly_name": "Movie"
      }
     ],
     [
@@ -481861,6 +481869,7983 @@
       "step": 1.0,
       "mode": "auto"
      }
+    },
+    {
+     "entity_id": "scene.movie",
+     "unique_id": "sc1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Movie",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": "mdi:movie",
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "select.preset",
+     "unique_id": "sel1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Preset",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "eco",
+       "comfort"
+      ]
+     }
+    },
+    {
+     "entity_id": "select.sel_opt",
+     "unique_id": "sopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Sel opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "siren.horn",
+     "unique_id": "sr1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Horn",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "available_tones": [
+       "ping",
+       "pong"
+      ]
+     }
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "text.msg",
+     "unique_id": "msg1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Msg",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "mode": "password",
+      "min": 2,
+      "max": 5,
+      "pattern": "[a-z]+"
+     }
+    },
+    {
+     "entity_id": "text.note",
+     "unique_id": "note1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Note",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "mode": "text",
+      "min": 0,
+      "max": 255,
+      "pattern": null
+     }
+    },
+    {
+     "entity_id": "update.fw",
+     "unique_id": "fw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Fw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "firmware",
+     "capabilities": null
+    },
+    {
+     "entity_id": "valve.main",
+     "unique_id": "main1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Main",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "valve.tap",
+     "unique_id": "tap1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Tap",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "water",
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "call",
+    "domain": "scene",
+    "service": "turn_on",
+    "data": {
+     "entity_id": "scene.movie",
+     "transition": 2
+    }
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "camera.b64",
+     "idle",
+     {
+      "access_token": "{token}",
+      "entity_picture": "/api/camera_proxy/camera.b64?token={token}",
+      "friendly_name": "B64",
+      "supported_features": 0
+     }
+    ],
+    [
+     "camera.cam",
+     "idle",
+     {
+      "access_token": "{token}",
+      "o": 1,
+      "entity_picture": "/api/camera_proxy/camera.cam?token={token}",
+      "friendly_name": "Cam",
+      "supported_features": 0
+     }
+    ],
+    [
+     "climate.opt",
+     "heat",
+     {
+      "hvac_modes": [
+       "auto",
+       "off",
+       "cool",
+       "heat",
+       "dry",
+       "fan_only"
+      ],
+      "temperature_unit": "°C",
+      "min_temp": 7.0,
+      "max_temp": 35.0,
+      "target_temp_step": 1.0,
+      "min_humidity": 20.0,
+      "max_humidity": 80.0,
+      "fan_modes": [
+       "auto",
+       "low",
+       "medium",
+       "high"
+      ],
+      "preset_modes": [
+       "none",
+       "eco"
+      ],
+      "swing_modes": [
+       "on",
+       "off"
+      ],
+      "current_temperature": null,
+      "temperature": 21.0,
+      "target_temp_high": 21.0,
+      "target_temp_low": 21.0,
+      "humidity": 45,
+      "fan_mode": "medium",
+      "preset_mode": "none",
+      "swing_mode": "on",
+      "friendly_name": "Opt",
+      "supported_features": 447
+     }
+    ],
+    [
+     "climate.swap",
+     "off",
+     {
+      "hvac_modes": [
+       "off",
+       "heat",
+       "cool",
+       "heat_cool"
+      ],
+      "temperature_unit": "°C",
+      "min_temp": 7,
+      "max_temp": 35,
+      "target_temp_step": 1.0,
+      "current_temperature": null,
+      "temperature": null,
+      "target_temp_high": 25.0,
+      "target_temp_low": 19.0,
+      "friendly_name": "Swap",
+      "supported_features": 387
+     }
+    ],
+    [
+     "climate.therm",
+     "cool",
+     {
+      "hvac_modes": [
+       "off",
+       "heat",
+       "cool",
+       "heat_cool"
+      ],
+      "temperature_unit": "°C",
+      "min_temp": 10.0,
+      "max_temp": 30.0,
+      "target_temp_step": 0.5,
+      "min_humidity": 30.0,
+      "max_humidity": 99.0,
+      "fan_modes": [
+       "auto",
+       "low",
+       "medium",
+       "high"
+      ],
+      "preset_modes": [
+       "none",
+       "eco",
+       "away"
+      ],
+      "swing_modes": [
+       "on",
+       "off"
+      ],
+      "swing_horizontal_modes": [
+       "on",
+       "off"
+      ],
+      "current_temperature": 21.5,
+      "temperature": null,
+      "target_temp_high": null,
+      "target_temp_low": null,
+      "humidity": 55.0,
+      "fan_mode": "high",
+      "preset_mode": "none",
+      "swing_mode": "on",
+      "swing_horizontal_mode": "off",
+      "friendly_name": "Therm",
+      "supported_features": 959
+     }
+    ],
+    [
+     "cover.blind",
+     "closed",
+     {
+      "is_closed": true,
+      "current_position": 0,
+      "current_tilt_position": 24,
+      "device_class": "blind",
+      "friendly_name": "Blind",
+      "supported_features": 255
+     }
+    ],
+    [
+     "cover.door",
+     "closed",
+     {
+      "is_closed": true,
+      "friendly_name": "Door",
+      "supported_features": 11
+     }
+    ],
+    [
+     "cover.gate",
+     "open",
+     {
+      "is_closed": false,
+      "current_position": 50,
+      "current_tilt_position": 33,
+      "assumed_state": true,
+      "friendly_name": "Gate",
+      "supported_features": 247
+     }
+    ],
+    [
+     "device_tracker.car",
+     "unknown",
+     {
+      "tracking_type": "position",
+      "in_zones": [],
+      "source_type": "router",
+      "friendly_name": "Car"
+     }
+    ],
+    [
+     "device_tracker.phone",
+     "home",
+     {
+      "tracking_type": "position",
+      "in_zones": [
+       "zone.home"
+      ],
+      "source_type": "gps",
+      "latitude": 0.0005,
+      "longitude": 0.0,
+      "gps_accuracy": 10,
+      "foo": 1,
+      "friendly_name": "Phone"
+     }
+    ],
+    [
+     "device_tracker.unnamed_device",
+     "home",
+     {
+      "tracking_type": "position",
+      "in_zones": [
+       "zone.home"
+      ],
+      "source_type": "bluetooth_le",
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "gps_accuracy": 0
+     }
+    ],
+    [
+     "event.bell",
+     "{triggered}",
+     {
+      "event_types": [
+       "ring",
+       "press"
+      ],
+      "event_type": "press",
+      "other": 1,
+      "device_class": "doorbell",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "event.mqtt_event",
+     "{triggered}",
+     {
+      "event_types": [
+       "single"
+      ],
+      "event_type": "single",
+      "n": 3,
+      "friendly_name": "MQTT Event"
+     }
+    ],
+    [
+     "fan.ceil",
+     "off",
+     {
+      "preset_modes": [
+       "breeze"
+      ],
+      "oscillating": true,
+      "percentage": 30,
+      "percentage_step": 9.090909090909092,
+      "preset_mode": "breeze",
+      "assumed_state": true,
+      "friendly_name": "Ceil",
+      "supported_features": 59
+     }
+    ],
+    [
+     "fan.mqtt_fan",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "MQTT Fan",
+      "supported_features": 48
+     }
+    ],
+    [
+     "fan.tf",
+     "on",
+     {
+      "preset_modes": [
+       "eco"
+      ],
+      "direction": "reverse",
+      "oscillating": false,
+      "percentage": 0,
+      "percentage_step": 1.0,
+      "preset_mode": null,
+      "friendly_name": "TF",
+      "supported_features": 63
+     }
+    ],
+    [
+     "fan.vent",
+     "off",
+     {
+      "preset_modes": [
+       "auto",
+       "sleep"
+      ],
+      "direction": "reverse",
+      "oscillating": true,
+      "percentage": 100,
+      "percentage_step": 33.333333333333336,
+      "preset_mode": null,
+      "friendly_name": "Vent",
+      "supported_features": 63
+     }
+    ],
+    [
+     "light.bulb",
+     "off",
+     {
+      "supported_color_modes": [
+       "rgb"
+      ],
+      "color_mode": null,
+      "brightness": null,
+      "hs_color": null,
+      "rgb_color": null,
+      "xy_color": null,
+      "assumed_state": true,
+      "friendly_name": "Bulb",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.ct",
+     "on",
+     {
+      "min_color_temp_kelvin": 2500,
+      "max_color_temp_kelvin": 5000,
+      "supported_color_modes": [
+       "color_temp"
+      ],
+      "color_mode": "color_temp",
+      "brightness": null,
+      "color_temp_kelvin": 4000,
+      "hs_color": [
+       26.812,
+       34.87
+      ],
+      "rgb_color": [
+       255,
+       206,
+       166
+      ],
+      "xy_color": [
+       0.42,
+       0.365
+      ],
+      "assumed_state": true,
+      "friendly_name": "CT",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.ctk",
+     "on",
+     {
+      "min_color_temp_kelvin": 2500,
+      "max_color_temp_kelvin": 5000,
+      "supported_color_modes": [
+       "color_temp"
+      ],
+      "color_mode": "color_temp",
+      "brightness": null,
+      "color_temp_kelvin": 3000,
+      "hs_color": [
+       27.825,
+       56.895
+      ],
+      "rgb_color": [
+       255,
+       177,
+       110
+      ],
+      "xy_color": [
+       0.496,
+       0.383
+      ],
+      "assumed_state": true,
+      "friendly_name": "CTK",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.dim",
+     "off",
+     {
+      "supported_color_modes": [
+       "brightness"
+      ],
+      "color_mode": null,
+      "brightness": null,
+      "assumed_state": true,
+      "friendly_name": "Dim",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.jl",
+     "on",
+     {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "a",
+       "b"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs",
+       "rgb"
+      ],
+      "effect": "a",
+      "color_mode": "color_temp",
+      "brightness": 128,
+      "color_temp_kelvin": 4000,
+      "hs_color": [
+       26.812,
+       34.87
+      ],
+      "rgb_color": [
+       255,
+       206,
+       166
+      ],
+      "xy_color": [
+       0.42,
+       0.365
+      ],
+      "friendly_name": "JL",
+      "supported_features": 44
+     }
+    ],
+    [
+     "light.jo",
+     "off",
+     {
+      "supported_color_modes": [
+       "rgbw",
+       "white"
+      ],
+      "color_mode": null,
+      "brightness": null,
+      "hs_color": null,
+      "rgb_color": null,
+      "xy_color": null,
+      "rgbw_color": null,
+      "assumed_state": true,
+      "friendly_name": "JO",
+      "supported_features": 40
+     }
+    ],
+    [
+     "light.jp",
+     "on",
+     {
+      "supported_color_modes": [
+       "onoff"
+      ],
+      "color_mode": "onoff",
+      "assumed_state": true,
+      "friendly_name": "JP",
+      "supported_features": 40
+     }
+    ],
+    [
+     "light.lamp",
+     "on",
+     {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "rainbow",
+       "colorloop"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs",
+       "rgb",
+       "xy"
+      ],
+      "effect": "rainbow",
+      "color_mode": "xy",
+      "brightness": 128,
+      "color_temp_kelvin": null,
+      "hs_color": [
+       116.667,
+       21.176
+      ],
+      "rgb_color": [
+       204,
+       255,
+       201
+      ],
+      "xy_color": [
+       0.3,
+       0.4
+      ],
+      "friendly_name": "Lamp",
+      "supported_features": 4
+     }
+    ],
+    [
+     "light.strip",
+     "on",
+     {
+      "supported_color_modes": [
+       "rgb",
+       "rgbw",
+       "rgbww",
+       "white"
+      ],
+      "color_mode": "rgbww",
+      "brightness": 50,
+      "hs_color": [
+       24.286,
+       16.471
+      ],
+      "rgb_color": [
+       255,
+       230,
+       213
+      ],
+      "xy_color": [
+       0.365,
+       0.344
+      ],
+      "rgbw_color": null,
+      "rgbww_color": [
+       51,
+       102,
+       153,
+       204,
+       255
+      ],
+      "friendly_name": "Strip",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.tl",
+     "on",
+     {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "rainbow",
+       "colorloop"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs"
+      ],
+      "effect": "rainbow",
+      "color_mode": "hs",
+      "brightness": 10,
+      "color_temp_kelvin": null,
+      "hs_color": [
+       120.0,
+       100.0
+      ],
+      "rgb_color": [
+       0,
+       255,
+       0
+      ],
+      "xy_color": [
+       0.172,
+       0.747
+      ],
+      "friendly_name": "TL",
+      "supported_features": 44
+     }
+    ],
+    [
+     "light.to",
+     "off",
+     {
+      "supported_color_modes": [
+       "brightness"
+      ],
+      "color_mode": null,
+      "brightness": null,
+      "assumed_state": true,
+      "friendly_name": "TO",
+      "supported_features": 40
+     }
+    ],
+    [
+     "lock.door",
+     "opening",
+     {
+      "code_format": "^\\d{4}$",
+      "other": 1,
+      "friendly_name": "Door",
+      "supported_features": 1
+     }
+    ],
+    [
+     "lock.gate",
+     "unlocked",
+     {
+      "assumed_state": true,
+      "friendly_name": "Gate",
+      "supported_features": 0
+     }
+    ],
+    [
+     "lock.mqtt_lock",
+     "locking",
+     {
+      "assumed_state": true,
+      "friendly_name": "MQTT Lock",
+      "supported_features": 1
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "number.num_opt",
+     "4",
+     {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto",
+      "assumed_state": true,
+      "friendly_name": "Num opt"
+     }
+    ],
+    [
+     "scene.movie",
+     "{activated}",
+     {
+      "icon": "mdi:movie",
+      "friendly_name": "Movie"
+     }
+    ],
+    [
+     "select.preset",
+     "unknown",
+     {
+      "options": [
+       "eco",
+       "comfort"
+      ],
+      "friendly_name": "Preset"
+     }
+    ],
+    [
+     "select.sel_opt",
+     "b",
+     {
+      "options": [
+       "a",
+       "b",
+       "c"
+      ],
+      "assumed_state": true,
+      "friendly_name": "Sel opt"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "siren.bell",
+     "on",
+     {
+      "available_tones": [
+       "a"
+      ],
+      "tone": "a",
+      "volume_level": 0.5,
+      "assumed_state": true,
+      "friendly_name": "Bell",
+      "supported_features": 15
+     }
+    ],
+    [
+     "siren.horn",
+     "unknown",
+     {
+      "available_tones": [
+       "ping",
+       "pong"
+      ],
+      "duration": 5,
+      "tone": "pong",
+      "volume_level": null,
+      "friendly_name": "Horn",
+      "supported_features": 31
+     }
+    ],
+    [
+     "siren.mqtt_siren",
+     "off",
+     {
+      "duration": null,
+      "friendly_name": "MQTT Siren",
+      "supported_features": 19
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ],
+    [
+     "text.msg",
+     "abc",
+     {
+      "mode": "password",
+      "min": 2,
+      "max": 5,
+      "pattern": "[a-z]+",
+      "friendly_name": "Msg"
+     }
+    ],
+    [
+     "text.note",
+     "hi",
+     {
+      "mode": "text",
+      "min": 0,
+      "max": 255,
+      "pattern": null,
+      "assumed_state": true,
+      "friendly_name": "Note"
+     }
+    ],
+    [
+     "update.fw",
+     "on",
+     {
+      "auto_update": false,
+      "display_precision": 1,
+      "installed_version": "null",
+      "in_progress": false,
+      "latest_version": "1.2.0",
+      "release_summary": "S",
+      "release_url": "https://example.com/r",
+      "skipped_version": null,
+      "title": "T",
+      "update_percentage": null,
+      "device_class": "firmware",
+      "entity_picture": "https://example.com/e.png",
+      "friendly_name": "Fw",
+      "supported_features": 5
+     }
+    ],
+    [
+     "update.mqtt_update",
+     "on",
+     {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "1.0",
+      "in_progress": false,
+      "latest_version": "2.0",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": null,
+      "update_percentage": null,
+      "friendly_name": "MQTT Update",
+      "supported_features": 4
+     }
+    ],
+    [
+     "update.np",
+     "on",
+     {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "1",
+      "in_progress": false,
+      "latest_version": "2",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": null,
+      "update_percentage": null,
+      "friendly_name": "NP",
+      "supported_features": 5
+     }
+    ],
+    [
+     "valve.main",
+     "unknown",
+     {
+      "is_closed": null,
+      "current_position": null,
+      "friendly_name": "Main",
+      "supported_features": 15
+     }
+    ],
+    [
+     "valve.mqtt_valve",
+     "open",
+     {
+      "is_closed": false,
+      "assumed_state": true,
+      "friendly_name": "MQTT Valve",
+      "supported_features": 1
+     }
+    ],
+    [
+     "valve.optp",
+     "closed",
+     {
+      "is_closed": true,
+      "current_position": 0,
+      "assumed_state": true,
+      "friendly_name": "OptP",
+      "supported_features": 7
+     }
+    ],
+    [
+     "valve.tap",
+     "open",
+     {
+      "is_closed": false,
+      "device_class": "water",
+      "friendly_name": "Tap",
+      "supported_features": 11
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "camera.cam",
+     "unique_id": "cam1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Cam",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "climate.therm",
+     "unique_id": "therm1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Therm",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "hvac_modes": [
+       "off",
+       "heat",
+       "cool",
+       "heat_cool"
+      ],
+      "temperature_unit": "°C",
+      "min_temp": 10.0,
+      "max_temp": 30.0,
+      "target_temp_step": 0.5,
+      "min_humidity": 30.0,
+      "max_humidity": 99.0,
+      "fan_modes": [
+       "auto",
+       "low",
+       "medium",
+       "high"
+      ],
+      "preset_modes": [
+       "none",
+       "eco",
+       "away"
+      ],
+      "swing_modes": [
+       "on",
+       "off"
+      ],
+      "swing_horizontal_modes": [
+       "on",
+       "off"
+      ]
+     }
+    },
+    {
+     "entity_id": "cover.blind",
+     "unique_id": "blind1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Blind",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "blind",
+     "capabilities": null
+    },
+    {
+     "entity_id": "cover.door",
+     "unique_id": "door1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Door",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "cover.gate",
+     "unique_id": "gate1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Gate",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "device_tracker.phone",
+     "unique_id": "dt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Phone",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "tracking_type": "position"
+     }
+    },
+    {
+     "entity_id": "fan.ceil",
+     "unique_id": "ceil1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Ceil",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "preset_modes": [
+       "breeze"
+      ]
+     }
+    },
+    {
+     "entity_id": "fan.tf",
+     "unique_id": "tf1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TF",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "preset_modes": [
+       "eco"
+      ]
+     }
+    },
+    {
+     "entity_id": "fan.vent",
+     "unique_id": "vent1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Vent",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "preset_modes": [
+       "auto",
+       "sleep"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.bulb",
+     "unique_id": "bulb1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bulb",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "rgb"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.ct",
+     "unique_id": "ct1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "CT",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2500,
+      "max_color_temp_kelvin": 5000,
+      "supported_color_modes": [
+       "color_temp"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.ctk",
+     "unique_id": "ctk1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "CTK",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2500,
+      "max_color_temp_kelvin": 5000,
+      "supported_color_modes": [
+       "color_temp"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.dim",
+     "unique_id": "dim1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Dim",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "brightness"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.jl",
+     "unique_id": "jl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "JL",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "a",
+       "b"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs",
+       "rgb"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.jo",
+     "unique_id": "jo1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "JO",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "rgbw",
+       "white"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.jp",
+     "unique_id": "jp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "JP",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "onoff"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "rainbow",
+       "colorloop"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs",
+       "rgb",
+       "xy"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.strip",
+     "unique_id": "strip1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Strip",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "rgb",
+       "rgbw",
+       "rgbww",
+       "white"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.tl",
+     "unique_id": "tl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TL",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "rainbow",
+       "colorloop"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.to",
+     "unique_id": "to1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TO",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "brightness"
+      ]
+     }
+    },
+    {
+     "entity_id": "lock.door",
+     "unique_id": "door1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Door",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "number.num_opt",
+     "unique_id": "nopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Num opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto"
+     }
+    },
+    {
+     "entity_id": "scene.movie",
+     "unique_id": "sc1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Movie",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": "mdi:movie",
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "select.preset",
+     "unique_id": "sel1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Preset",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "eco",
+       "comfort"
+      ]
+     }
+    },
+    {
+     "entity_id": "select.sel_opt",
+     "unique_id": "sopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Sel opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "siren.horn",
+     "unique_id": "sr1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Horn",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "available_tones": [
+       "ping",
+       "pong"
+      ]
+     }
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "text.msg",
+     "unique_id": "msg1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Msg",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "mode": "password",
+      "min": 2,
+      "max": 5,
+      "pattern": "[a-z]+"
+     }
+    },
+    {
+     "entity_id": "text.note",
+     "unique_id": "note1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Note",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "mode": "text",
+      "min": 0,
+      "max": 255,
+      "pattern": null
+     }
+    },
+    {
+     "entity_id": "update.fw",
+     "unique_id": "fw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Fw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "firmware",
+     "capabilities": null
+    },
+    {
+     "entity_id": "valve.main",
+     "unique_id": "main1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Main",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "valve.tap",
+     "unique_id": "tap1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Tap",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "water",
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [
+    [
+     "sc1/set",
+     "go",
+     0,
+     true
+    ]
+   ],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/scene/sc2/config",
+    "payload": "{\"cmd_t\": \"sc2/set\"}"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "camera.b64",
+     "idle",
+     {
+      "access_token": "{token}",
+      "entity_picture": "/api/camera_proxy/camera.b64?token={token}",
+      "friendly_name": "B64",
+      "supported_features": 0
+     }
+    ],
+    [
+     "camera.cam",
+     "idle",
+     {
+      "access_token": "{token}",
+      "o": 1,
+      "entity_picture": "/api/camera_proxy/camera.cam?token={token}",
+      "friendly_name": "Cam",
+      "supported_features": 0
+     }
+    ],
+    [
+     "climate.opt",
+     "heat",
+     {
+      "hvac_modes": [
+       "auto",
+       "off",
+       "cool",
+       "heat",
+       "dry",
+       "fan_only"
+      ],
+      "temperature_unit": "°C",
+      "min_temp": 7.0,
+      "max_temp": 35.0,
+      "target_temp_step": 1.0,
+      "min_humidity": 20.0,
+      "max_humidity": 80.0,
+      "fan_modes": [
+       "auto",
+       "low",
+       "medium",
+       "high"
+      ],
+      "preset_modes": [
+       "none",
+       "eco"
+      ],
+      "swing_modes": [
+       "on",
+       "off"
+      ],
+      "current_temperature": null,
+      "temperature": 21.0,
+      "target_temp_high": 21.0,
+      "target_temp_low": 21.0,
+      "humidity": 45,
+      "fan_mode": "medium",
+      "preset_mode": "none",
+      "swing_mode": "on",
+      "friendly_name": "Opt",
+      "supported_features": 447
+     }
+    ],
+    [
+     "climate.swap",
+     "off",
+     {
+      "hvac_modes": [
+       "off",
+       "heat",
+       "cool",
+       "heat_cool"
+      ],
+      "temperature_unit": "°C",
+      "min_temp": 7,
+      "max_temp": 35,
+      "target_temp_step": 1.0,
+      "current_temperature": null,
+      "temperature": null,
+      "target_temp_high": 25.0,
+      "target_temp_low": 19.0,
+      "friendly_name": "Swap",
+      "supported_features": 387
+     }
+    ],
+    [
+     "climate.therm",
+     "cool",
+     {
+      "hvac_modes": [
+       "off",
+       "heat",
+       "cool",
+       "heat_cool"
+      ],
+      "temperature_unit": "°C",
+      "min_temp": 10.0,
+      "max_temp": 30.0,
+      "target_temp_step": 0.5,
+      "min_humidity": 30.0,
+      "max_humidity": 99.0,
+      "fan_modes": [
+       "auto",
+       "low",
+       "medium",
+       "high"
+      ],
+      "preset_modes": [
+       "none",
+       "eco",
+       "away"
+      ],
+      "swing_modes": [
+       "on",
+       "off"
+      ],
+      "swing_horizontal_modes": [
+       "on",
+       "off"
+      ],
+      "current_temperature": 21.5,
+      "temperature": null,
+      "target_temp_high": null,
+      "target_temp_low": null,
+      "humidity": 55.0,
+      "fan_mode": "high",
+      "preset_mode": "none",
+      "swing_mode": "on",
+      "swing_horizontal_mode": "off",
+      "friendly_name": "Therm",
+      "supported_features": 959
+     }
+    ],
+    [
+     "cover.blind",
+     "closed",
+     {
+      "is_closed": true,
+      "current_position": 0,
+      "current_tilt_position": 24,
+      "device_class": "blind",
+      "friendly_name": "Blind",
+      "supported_features": 255
+     }
+    ],
+    [
+     "cover.door",
+     "closed",
+     {
+      "is_closed": true,
+      "friendly_name": "Door",
+      "supported_features": 11
+     }
+    ],
+    [
+     "cover.gate",
+     "open",
+     {
+      "is_closed": false,
+      "current_position": 50,
+      "current_tilt_position": 33,
+      "assumed_state": true,
+      "friendly_name": "Gate",
+      "supported_features": 247
+     }
+    ],
+    [
+     "device_tracker.car",
+     "unknown",
+     {
+      "tracking_type": "position",
+      "in_zones": [],
+      "source_type": "router",
+      "friendly_name": "Car"
+     }
+    ],
+    [
+     "device_tracker.phone",
+     "home",
+     {
+      "tracking_type": "position",
+      "in_zones": [
+       "zone.home"
+      ],
+      "source_type": "gps",
+      "latitude": 0.0005,
+      "longitude": 0.0,
+      "gps_accuracy": 10,
+      "foo": 1,
+      "friendly_name": "Phone"
+     }
+    ],
+    [
+     "device_tracker.unnamed_device",
+     "home",
+     {
+      "tracking_type": "position",
+      "in_zones": [
+       "zone.home"
+      ],
+      "source_type": "bluetooth_le",
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "gps_accuracy": 0
+     }
+    ],
+    [
+     "event.bell",
+     "{triggered}",
+     {
+      "event_types": [
+       "ring",
+       "press"
+      ],
+      "event_type": "press",
+      "other": 1,
+      "device_class": "doorbell",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "event.mqtt_event",
+     "{triggered}",
+     {
+      "event_types": [
+       "single"
+      ],
+      "event_type": "single",
+      "n": 3,
+      "friendly_name": "MQTT Event"
+     }
+    ],
+    [
+     "fan.ceil",
+     "off",
+     {
+      "preset_modes": [
+       "breeze"
+      ],
+      "oscillating": true,
+      "percentage": 30,
+      "percentage_step": 9.090909090909092,
+      "preset_mode": "breeze",
+      "assumed_state": true,
+      "friendly_name": "Ceil",
+      "supported_features": 59
+     }
+    ],
+    [
+     "fan.mqtt_fan",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "MQTT Fan",
+      "supported_features": 48
+     }
+    ],
+    [
+     "fan.tf",
+     "on",
+     {
+      "preset_modes": [
+       "eco"
+      ],
+      "direction": "reverse",
+      "oscillating": false,
+      "percentage": 0,
+      "percentage_step": 1.0,
+      "preset_mode": null,
+      "friendly_name": "TF",
+      "supported_features": 63
+     }
+    ],
+    [
+     "fan.vent",
+     "off",
+     {
+      "preset_modes": [
+       "auto",
+       "sleep"
+      ],
+      "direction": "reverse",
+      "oscillating": true,
+      "percentage": 100,
+      "percentage_step": 33.333333333333336,
+      "preset_mode": null,
+      "friendly_name": "Vent",
+      "supported_features": 63
+     }
+    ],
+    [
+     "light.bulb",
+     "off",
+     {
+      "supported_color_modes": [
+       "rgb"
+      ],
+      "color_mode": null,
+      "brightness": null,
+      "hs_color": null,
+      "rgb_color": null,
+      "xy_color": null,
+      "assumed_state": true,
+      "friendly_name": "Bulb",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.ct",
+     "on",
+     {
+      "min_color_temp_kelvin": 2500,
+      "max_color_temp_kelvin": 5000,
+      "supported_color_modes": [
+       "color_temp"
+      ],
+      "color_mode": "color_temp",
+      "brightness": null,
+      "color_temp_kelvin": 4000,
+      "hs_color": [
+       26.812,
+       34.87
+      ],
+      "rgb_color": [
+       255,
+       206,
+       166
+      ],
+      "xy_color": [
+       0.42,
+       0.365
+      ],
+      "assumed_state": true,
+      "friendly_name": "CT",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.ctk",
+     "on",
+     {
+      "min_color_temp_kelvin": 2500,
+      "max_color_temp_kelvin": 5000,
+      "supported_color_modes": [
+       "color_temp"
+      ],
+      "color_mode": "color_temp",
+      "brightness": null,
+      "color_temp_kelvin": 3000,
+      "hs_color": [
+       27.825,
+       56.895
+      ],
+      "rgb_color": [
+       255,
+       177,
+       110
+      ],
+      "xy_color": [
+       0.496,
+       0.383
+      ],
+      "assumed_state": true,
+      "friendly_name": "CTK",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.dim",
+     "off",
+     {
+      "supported_color_modes": [
+       "brightness"
+      ],
+      "color_mode": null,
+      "brightness": null,
+      "assumed_state": true,
+      "friendly_name": "Dim",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.jl",
+     "on",
+     {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "a",
+       "b"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs",
+       "rgb"
+      ],
+      "effect": "a",
+      "color_mode": "color_temp",
+      "brightness": 128,
+      "color_temp_kelvin": 4000,
+      "hs_color": [
+       26.812,
+       34.87
+      ],
+      "rgb_color": [
+       255,
+       206,
+       166
+      ],
+      "xy_color": [
+       0.42,
+       0.365
+      ],
+      "friendly_name": "JL",
+      "supported_features": 44
+     }
+    ],
+    [
+     "light.jo",
+     "off",
+     {
+      "supported_color_modes": [
+       "rgbw",
+       "white"
+      ],
+      "color_mode": null,
+      "brightness": null,
+      "hs_color": null,
+      "rgb_color": null,
+      "xy_color": null,
+      "rgbw_color": null,
+      "assumed_state": true,
+      "friendly_name": "JO",
+      "supported_features": 40
+     }
+    ],
+    [
+     "light.jp",
+     "on",
+     {
+      "supported_color_modes": [
+       "onoff"
+      ],
+      "color_mode": "onoff",
+      "assumed_state": true,
+      "friendly_name": "JP",
+      "supported_features": 40
+     }
+    ],
+    [
+     "light.lamp",
+     "on",
+     {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "rainbow",
+       "colorloop"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs",
+       "rgb",
+       "xy"
+      ],
+      "effect": "rainbow",
+      "color_mode": "xy",
+      "brightness": 128,
+      "color_temp_kelvin": null,
+      "hs_color": [
+       116.667,
+       21.176
+      ],
+      "rgb_color": [
+       204,
+       255,
+       201
+      ],
+      "xy_color": [
+       0.3,
+       0.4
+      ],
+      "friendly_name": "Lamp",
+      "supported_features": 4
+     }
+    ],
+    [
+     "light.strip",
+     "on",
+     {
+      "supported_color_modes": [
+       "rgb",
+       "rgbw",
+       "rgbww",
+       "white"
+      ],
+      "color_mode": "rgbww",
+      "brightness": 50,
+      "hs_color": [
+       24.286,
+       16.471
+      ],
+      "rgb_color": [
+       255,
+       230,
+       213
+      ],
+      "xy_color": [
+       0.365,
+       0.344
+      ],
+      "rgbw_color": null,
+      "rgbww_color": [
+       51,
+       102,
+       153,
+       204,
+       255
+      ],
+      "friendly_name": "Strip",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.tl",
+     "on",
+     {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "rainbow",
+       "colorloop"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs"
+      ],
+      "effect": "rainbow",
+      "color_mode": "hs",
+      "brightness": 10,
+      "color_temp_kelvin": null,
+      "hs_color": [
+       120.0,
+       100.0
+      ],
+      "rgb_color": [
+       0,
+       255,
+       0
+      ],
+      "xy_color": [
+       0.172,
+       0.747
+      ],
+      "friendly_name": "TL",
+      "supported_features": 44
+     }
+    ],
+    [
+     "light.to",
+     "off",
+     {
+      "supported_color_modes": [
+       "brightness"
+      ],
+      "color_mode": null,
+      "brightness": null,
+      "assumed_state": true,
+      "friendly_name": "TO",
+      "supported_features": 40
+     }
+    ],
+    [
+     "lock.door",
+     "opening",
+     {
+      "code_format": "^\\d{4}$",
+      "other": 1,
+      "friendly_name": "Door",
+      "supported_features": 1
+     }
+    ],
+    [
+     "lock.gate",
+     "unlocked",
+     {
+      "assumed_state": true,
+      "friendly_name": "Gate",
+      "supported_features": 0
+     }
+    ],
+    [
+     "lock.mqtt_lock",
+     "locking",
+     {
+      "assumed_state": true,
+      "friendly_name": "MQTT Lock",
+      "supported_features": 1
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "number.num_opt",
+     "4",
+     {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto",
+      "assumed_state": true,
+      "friendly_name": "Num opt"
+     }
+    ],
+    [
+     "scene.movie",
+     "{activated}",
+     {
+      "icon": "mdi:movie",
+      "friendly_name": "Movie"
+     }
+    ],
+    [
+     "scene.mqtt_scene",
+     "unknown",
+     {
+      "friendly_name": "MQTT Scene"
+     }
+    ],
+    [
+     "select.preset",
+     "unknown",
+     {
+      "options": [
+       "eco",
+       "comfort"
+      ],
+      "friendly_name": "Preset"
+     }
+    ],
+    [
+     "select.sel_opt",
+     "b",
+     {
+      "options": [
+       "a",
+       "b",
+       "c"
+      ],
+      "assumed_state": true,
+      "friendly_name": "Sel opt"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "siren.bell",
+     "on",
+     {
+      "available_tones": [
+       "a"
+      ],
+      "tone": "a",
+      "volume_level": 0.5,
+      "assumed_state": true,
+      "friendly_name": "Bell",
+      "supported_features": 15
+     }
+    ],
+    [
+     "siren.horn",
+     "unknown",
+     {
+      "available_tones": [
+       "ping",
+       "pong"
+      ],
+      "duration": 5,
+      "tone": "pong",
+      "volume_level": null,
+      "friendly_name": "Horn",
+      "supported_features": 31
+     }
+    ],
+    [
+     "siren.mqtt_siren",
+     "off",
+     {
+      "duration": null,
+      "friendly_name": "MQTT Siren",
+      "supported_features": 19
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ],
+    [
+     "text.msg",
+     "abc",
+     {
+      "mode": "password",
+      "min": 2,
+      "max": 5,
+      "pattern": "[a-z]+",
+      "friendly_name": "Msg"
+     }
+    ],
+    [
+     "text.note",
+     "hi",
+     {
+      "mode": "text",
+      "min": 0,
+      "max": 255,
+      "pattern": null,
+      "assumed_state": true,
+      "friendly_name": "Note"
+     }
+    ],
+    [
+     "update.fw",
+     "on",
+     {
+      "auto_update": false,
+      "display_precision": 1,
+      "installed_version": "null",
+      "in_progress": false,
+      "latest_version": "1.2.0",
+      "release_summary": "S",
+      "release_url": "https://example.com/r",
+      "skipped_version": null,
+      "title": "T",
+      "update_percentage": null,
+      "device_class": "firmware",
+      "entity_picture": "https://example.com/e.png",
+      "friendly_name": "Fw",
+      "supported_features": 5
+     }
+    ],
+    [
+     "update.mqtt_update",
+     "on",
+     {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "1.0",
+      "in_progress": false,
+      "latest_version": "2.0",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": null,
+      "update_percentage": null,
+      "friendly_name": "MQTT Update",
+      "supported_features": 4
+     }
+    ],
+    [
+     "update.np",
+     "on",
+     {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "1",
+      "in_progress": false,
+      "latest_version": "2",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": null,
+      "update_percentage": null,
+      "friendly_name": "NP",
+      "supported_features": 5
+     }
+    ],
+    [
+     "valve.main",
+     "unknown",
+     {
+      "is_closed": null,
+      "current_position": null,
+      "friendly_name": "Main",
+      "supported_features": 15
+     }
+    ],
+    [
+     "valve.mqtt_valve",
+     "open",
+     {
+      "is_closed": false,
+      "assumed_state": true,
+      "friendly_name": "MQTT Valve",
+      "supported_features": 1
+     }
+    ],
+    [
+     "valve.optp",
+     "closed",
+     {
+      "is_closed": true,
+      "current_position": 0,
+      "assumed_state": true,
+      "friendly_name": "OptP",
+      "supported_features": 7
+     }
+    ],
+    [
+     "valve.tap",
+     "open",
+     {
+      "is_closed": false,
+      "device_class": "water",
+      "friendly_name": "Tap",
+      "supported_features": 11
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "camera.cam",
+     "unique_id": "cam1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Cam",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "climate.therm",
+     "unique_id": "therm1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Therm",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "hvac_modes": [
+       "off",
+       "heat",
+       "cool",
+       "heat_cool"
+      ],
+      "temperature_unit": "°C",
+      "min_temp": 10.0,
+      "max_temp": 30.0,
+      "target_temp_step": 0.5,
+      "min_humidity": 30.0,
+      "max_humidity": 99.0,
+      "fan_modes": [
+       "auto",
+       "low",
+       "medium",
+       "high"
+      ],
+      "preset_modes": [
+       "none",
+       "eco",
+       "away"
+      ],
+      "swing_modes": [
+       "on",
+       "off"
+      ],
+      "swing_horizontal_modes": [
+       "on",
+       "off"
+      ]
+     }
+    },
+    {
+     "entity_id": "cover.blind",
+     "unique_id": "blind1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Blind",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "blind",
+     "capabilities": null
+    },
+    {
+     "entity_id": "cover.door",
+     "unique_id": "door1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Door",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "cover.gate",
+     "unique_id": "gate1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Gate",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "device_tracker.phone",
+     "unique_id": "dt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Phone",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "tracking_type": "position"
+     }
+    },
+    {
+     "entity_id": "fan.ceil",
+     "unique_id": "ceil1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Ceil",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "preset_modes": [
+       "breeze"
+      ]
+     }
+    },
+    {
+     "entity_id": "fan.tf",
+     "unique_id": "tf1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TF",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "preset_modes": [
+       "eco"
+      ]
+     }
+    },
+    {
+     "entity_id": "fan.vent",
+     "unique_id": "vent1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Vent",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "preset_modes": [
+       "auto",
+       "sleep"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.bulb",
+     "unique_id": "bulb1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bulb",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "rgb"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.ct",
+     "unique_id": "ct1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "CT",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2500,
+      "max_color_temp_kelvin": 5000,
+      "supported_color_modes": [
+       "color_temp"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.ctk",
+     "unique_id": "ctk1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "CTK",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2500,
+      "max_color_temp_kelvin": 5000,
+      "supported_color_modes": [
+       "color_temp"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.dim",
+     "unique_id": "dim1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Dim",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "brightness"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.jl",
+     "unique_id": "jl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "JL",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "a",
+       "b"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs",
+       "rgb"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.jo",
+     "unique_id": "jo1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "JO",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "rgbw",
+       "white"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.jp",
+     "unique_id": "jp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "JP",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "onoff"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "rainbow",
+       "colorloop"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs",
+       "rgb",
+       "xy"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.strip",
+     "unique_id": "strip1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Strip",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "rgb",
+       "rgbw",
+       "rgbww",
+       "white"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.tl",
+     "unique_id": "tl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TL",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "rainbow",
+       "colorloop"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.to",
+     "unique_id": "to1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TO",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "brightness"
+      ]
+     }
+    },
+    {
+     "entity_id": "lock.door",
+     "unique_id": "door1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Door",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "number.num_opt",
+     "unique_id": "nopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Num opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto"
+     }
+    },
+    {
+     "entity_id": "scene.movie",
+     "unique_id": "sc1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Movie",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": "mdi:movie",
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "select.preset",
+     "unique_id": "sel1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Preset",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "eco",
+       "comfort"
+      ]
+     }
+    },
+    {
+     "entity_id": "select.sel_opt",
+     "unique_id": "sopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Sel opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "siren.horn",
+     "unique_id": "sr1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Horn",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "available_tones": [
+       "ping",
+       "pong"
+      ]
+     }
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "text.msg",
+     "unique_id": "msg1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Msg",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "mode": "password",
+      "min": 2,
+      "max": 5,
+      "pattern": "[a-z]+"
+     }
+    },
+    {
+     "entity_id": "text.note",
+     "unique_id": "note1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Note",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "mode": "text",
+      "min": 0,
+      "max": 255,
+      "pattern": null
+     }
+    },
+    {
+     "entity_id": "update.fw",
+     "unique_id": "fw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Fw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "firmware",
+     "capabilities": null
+    },
+    {
+     "entity_id": "valve.main",
+     "unique_id": "main1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Main",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "valve.tap",
+     "unique_id": "tap1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Tap",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "water",
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "call",
+    "domain": "scene",
+    "service": "turn_on",
+    "data": {
+     "entity_id": "scene.mqtt_scene"
+    }
+   },
+   "result": "KeyError: 'payload_on'",
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "camera.b64",
+     "idle",
+     {
+      "access_token": "{token}",
+      "entity_picture": "/api/camera_proxy/camera.b64?token={token}",
+      "friendly_name": "B64",
+      "supported_features": 0
+     }
+    ],
+    [
+     "camera.cam",
+     "idle",
+     {
+      "access_token": "{token}",
+      "o": 1,
+      "entity_picture": "/api/camera_proxy/camera.cam?token={token}",
+      "friendly_name": "Cam",
+      "supported_features": 0
+     }
+    ],
+    [
+     "climate.opt",
+     "heat",
+     {
+      "hvac_modes": [
+       "auto",
+       "off",
+       "cool",
+       "heat",
+       "dry",
+       "fan_only"
+      ],
+      "temperature_unit": "°C",
+      "min_temp": 7.0,
+      "max_temp": 35.0,
+      "target_temp_step": 1.0,
+      "min_humidity": 20.0,
+      "max_humidity": 80.0,
+      "fan_modes": [
+       "auto",
+       "low",
+       "medium",
+       "high"
+      ],
+      "preset_modes": [
+       "none",
+       "eco"
+      ],
+      "swing_modes": [
+       "on",
+       "off"
+      ],
+      "current_temperature": null,
+      "temperature": 21.0,
+      "target_temp_high": 21.0,
+      "target_temp_low": 21.0,
+      "humidity": 45,
+      "fan_mode": "medium",
+      "preset_mode": "none",
+      "swing_mode": "on",
+      "friendly_name": "Opt",
+      "supported_features": 447
+     }
+    ],
+    [
+     "climate.swap",
+     "off",
+     {
+      "hvac_modes": [
+       "off",
+       "heat",
+       "cool",
+       "heat_cool"
+      ],
+      "temperature_unit": "°C",
+      "min_temp": 7,
+      "max_temp": 35,
+      "target_temp_step": 1.0,
+      "current_temperature": null,
+      "temperature": null,
+      "target_temp_high": 25.0,
+      "target_temp_low": 19.0,
+      "friendly_name": "Swap",
+      "supported_features": 387
+     }
+    ],
+    [
+     "climate.therm",
+     "cool",
+     {
+      "hvac_modes": [
+       "off",
+       "heat",
+       "cool",
+       "heat_cool"
+      ],
+      "temperature_unit": "°C",
+      "min_temp": 10.0,
+      "max_temp": 30.0,
+      "target_temp_step": 0.5,
+      "min_humidity": 30.0,
+      "max_humidity": 99.0,
+      "fan_modes": [
+       "auto",
+       "low",
+       "medium",
+       "high"
+      ],
+      "preset_modes": [
+       "none",
+       "eco",
+       "away"
+      ],
+      "swing_modes": [
+       "on",
+       "off"
+      ],
+      "swing_horizontal_modes": [
+       "on",
+       "off"
+      ],
+      "current_temperature": 21.5,
+      "temperature": null,
+      "target_temp_high": null,
+      "target_temp_low": null,
+      "humidity": 55.0,
+      "fan_mode": "high",
+      "preset_mode": "none",
+      "swing_mode": "on",
+      "swing_horizontal_mode": "off",
+      "friendly_name": "Therm",
+      "supported_features": 959
+     }
+    ],
+    [
+     "cover.blind",
+     "closed",
+     {
+      "is_closed": true,
+      "current_position": 0,
+      "current_tilt_position": 24,
+      "device_class": "blind",
+      "friendly_name": "Blind",
+      "supported_features": 255
+     }
+    ],
+    [
+     "cover.door",
+     "closed",
+     {
+      "is_closed": true,
+      "friendly_name": "Door",
+      "supported_features": 11
+     }
+    ],
+    [
+     "cover.gate",
+     "open",
+     {
+      "is_closed": false,
+      "current_position": 50,
+      "current_tilt_position": 33,
+      "assumed_state": true,
+      "friendly_name": "Gate",
+      "supported_features": 247
+     }
+    ],
+    [
+     "device_tracker.car",
+     "unknown",
+     {
+      "tracking_type": "position",
+      "in_zones": [],
+      "source_type": "router",
+      "friendly_name": "Car"
+     }
+    ],
+    [
+     "device_tracker.phone",
+     "home",
+     {
+      "tracking_type": "position",
+      "in_zones": [
+       "zone.home"
+      ],
+      "source_type": "gps",
+      "latitude": 0.0005,
+      "longitude": 0.0,
+      "gps_accuracy": 10,
+      "foo": 1,
+      "friendly_name": "Phone"
+     }
+    ],
+    [
+     "device_tracker.unnamed_device",
+     "home",
+     {
+      "tracking_type": "position",
+      "in_zones": [
+       "zone.home"
+      ],
+      "source_type": "bluetooth_le",
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "gps_accuracy": 0
+     }
+    ],
+    [
+     "event.bell",
+     "{triggered}",
+     {
+      "event_types": [
+       "ring",
+       "press"
+      ],
+      "event_type": "press",
+      "other": 1,
+      "device_class": "doorbell",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "event.mqtt_event",
+     "{triggered}",
+     {
+      "event_types": [
+       "single"
+      ],
+      "event_type": "single",
+      "n": 3,
+      "friendly_name": "MQTT Event"
+     }
+    ],
+    [
+     "fan.ceil",
+     "off",
+     {
+      "preset_modes": [
+       "breeze"
+      ],
+      "oscillating": true,
+      "percentage": 30,
+      "percentage_step": 9.090909090909092,
+      "preset_mode": "breeze",
+      "assumed_state": true,
+      "friendly_name": "Ceil",
+      "supported_features": 59
+     }
+    ],
+    [
+     "fan.mqtt_fan",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "MQTT Fan",
+      "supported_features": 48
+     }
+    ],
+    [
+     "fan.tf",
+     "on",
+     {
+      "preset_modes": [
+       "eco"
+      ],
+      "direction": "reverse",
+      "oscillating": false,
+      "percentage": 0,
+      "percentage_step": 1.0,
+      "preset_mode": null,
+      "friendly_name": "TF",
+      "supported_features": 63
+     }
+    ],
+    [
+     "fan.vent",
+     "off",
+     {
+      "preset_modes": [
+       "auto",
+       "sleep"
+      ],
+      "direction": "reverse",
+      "oscillating": true,
+      "percentage": 100,
+      "percentage_step": 33.333333333333336,
+      "preset_mode": null,
+      "friendly_name": "Vent",
+      "supported_features": 63
+     }
+    ],
+    [
+     "light.bulb",
+     "off",
+     {
+      "supported_color_modes": [
+       "rgb"
+      ],
+      "color_mode": null,
+      "brightness": null,
+      "hs_color": null,
+      "rgb_color": null,
+      "xy_color": null,
+      "assumed_state": true,
+      "friendly_name": "Bulb",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.ct",
+     "on",
+     {
+      "min_color_temp_kelvin": 2500,
+      "max_color_temp_kelvin": 5000,
+      "supported_color_modes": [
+       "color_temp"
+      ],
+      "color_mode": "color_temp",
+      "brightness": null,
+      "color_temp_kelvin": 4000,
+      "hs_color": [
+       26.812,
+       34.87
+      ],
+      "rgb_color": [
+       255,
+       206,
+       166
+      ],
+      "xy_color": [
+       0.42,
+       0.365
+      ],
+      "assumed_state": true,
+      "friendly_name": "CT",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.ctk",
+     "on",
+     {
+      "min_color_temp_kelvin": 2500,
+      "max_color_temp_kelvin": 5000,
+      "supported_color_modes": [
+       "color_temp"
+      ],
+      "color_mode": "color_temp",
+      "brightness": null,
+      "color_temp_kelvin": 3000,
+      "hs_color": [
+       27.825,
+       56.895
+      ],
+      "rgb_color": [
+       255,
+       177,
+       110
+      ],
+      "xy_color": [
+       0.496,
+       0.383
+      ],
+      "assumed_state": true,
+      "friendly_name": "CTK",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.dim",
+     "off",
+     {
+      "supported_color_modes": [
+       "brightness"
+      ],
+      "color_mode": null,
+      "brightness": null,
+      "assumed_state": true,
+      "friendly_name": "Dim",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.jl",
+     "on",
+     {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "a",
+       "b"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs",
+       "rgb"
+      ],
+      "effect": "a",
+      "color_mode": "color_temp",
+      "brightness": 128,
+      "color_temp_kelvin": 4000,
+      "hs_color": [
+       26.812,
+       34.87
+      ],
+      "rgb_color": [
+       255,
+       206,
+       166
+      ],
+      "xy_color": [
+       0.42,
+       0.365
+      ],
+      "friendly_name": "JL",
+      "supported_features": 44
+     }
+    ],
+    [
+     "light.jo",
+     "off",
+     {
+      "supported_color_modes": [
+       "rgbw",
+       "white"
+      ],
+      "color_mode": null,
+      "brightness": null,
+      "hs_color": null,
+      "rgb_color": null,
+      "xy_color": null,
+      "rgbw_color": null,
+      "assumed_state": true,
+      "friendly_name": "JO",
+      "supported_features": 40
+     }
+    ],
+    [
+     "light.jp",
+     "on",
+     {
+      "supported_color_modes": [
+       "onoff"
+      ],
+      "color_mode": "onoff",
+      "assumed_state": true,
+      "friendly_name": "JP",
+      "supported_features": 40
+     }
+    ],
+    [
+     "light.lamp",
+     "on",
+     {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "rainbow",
+       "colorloop"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs",
+       "rgb",
+       "xy"
+      ],
+      "effect": "rainbow",
+      "color_mode": "xy",
+      "brightness": 128,
+      "color_temp_kelvin": null,
+      "hs_color": [
+       116.667,
+       21.176
+      ],
+      "rgb_color": [
+       204,
+       255,
+       201
+      ],
+      "xy_color": [
+       0.3,
+       0.4
+      ],
+      "friendly_name": "Lamp",
+      "supported_features": 4
+     }
+    ],
+    [
+     "light.strip",
+     "on",
+     {
+      "supported_color_modes": [
+       "rgb",
+       "rgbw",
+       "rgbww",
+       "white"
+      ],
+      "color_mode": "rgbww",
+      "brightness": 50,
+      "hs_color": [
+       24.286,
+       16.471
+      ],
+      "rgb_color": [
+       255,
+       230,
+       213
+      ],
+      "xy_color": [
+       0.365,
+       0.344
+      ],
+      "rgbw_color": null,
+      "rgbww_color": [
+       51,
+       102,
+       153,
+       204,
+       255
+      ],
+      "friendly_name": "Strip",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.tl",
+     "on",
+     {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "rainbow",
+       "colorloop"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs"
+      ],
+      "effect": "rainbow",
+      "color_mode": "hs",
+      "brightness": 10,
+      "color_temp_kelvin": null,
+      "hs_color": [
+       120.0,
+       100.0
+      ],
+      "rgb_color": [
+       0,
+       255,
+       0
+      ],
+      "xy_color": [
+       0.172,
+       0.747
+      ],
+      "friendly_name": "TL",
+      "supported_features": 44
+     }
+    ],
+    [
+     "light.to",
+     "off",
+     {
+      "supported_color_modes": [
+       "brightness"
+      ],
+      "color_mode": null,
+      "brightness": null,
+      "assumed_state": true,
+      "friendly_name": "TO",
+      "supported_features": 40
+     }
+    ],
+    [
+     "lock.door",
+     "opening",
+     {
+      "code_format": "^\\d{4}$",
+      "other": 1,
+      "friendly_name": "Door",
+      "supported_features": 1
+     }
+    ],
+    [
+     "lock.gate",
+     "unlocked",
+     {
+      "assumed_state": true,
+      "friendly_name": "Gate",
+      "supported_features": 0
+     }
+    ],
+    [
+     "lock.mqtt_lock",
+     "locking",
+     {
+      "assumed_state": true,
+      "friendly_name": "MQTT Lock",
+      "supported_features": 1
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "number.num_opt",
+     "4",
+     {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto",
+      "assumed_state": true,
+      "friendly_name": "Num opt"
+     }
+    ],
+    [
+     "scene.movie",
+     "{activated}",
+     {
+      "icon": "mdi:movie",
+      "friendly_name": "Movie"
+     }
+    ],
+    [
+     "scene.mqtt_scene",
+     "{activated}",
+     {
+      "friendly_name": "MQTT Scene"
+     }
+    ],
+    [
+     "select.preset",
+     "unknown",
+     {
+      "options": [
+       "eco",
+       "comfort"
+      ],
+      "friendly_name": "Preset"
+     }
+    ],
+    [
+     "select.sel_opt",
+     "b",
+     {
+      "options": [
+       "a",
+       "b",
+       "c"
+      ],
+      "assumed_state": true,
+      "friendly_name": "Sel opt"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "siren.bell",
+     "on",
+     {
+      "available_tones": [
+       "a"
+      ],
+      "tone": "a",
+      "volume_level": 0.5,
+      "assumed_state": true,
+      "friendly_name": "Bell",
+      "supported_features": 15
+     }
+    ],
+    [
+     "siren.horn",
+     "unknown",
+     {
+      "available_tones": [
+       "ping",
+       "pong"
+      ],
+      "duration": 5,
+      "tone": "pong",
+      "volume_level": null,
+      "friendly_name": "Horn",
+      "supported_features": 31
+     }
+    ],
+    [
+     "siren.mqtt_siren",
+     "off",
+     {
+      "duration": null,
+      "friendly_name": "MQTT Siren",
+      "supported_features": 19
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ],
+    [
+     "text.msg",
+     "abc",
+     {
+      "mode": "password",
+      "min": 2,
+      "max": 5,
+      "pattern": "[a-z]+",
+      "friendly_name": "Msg"
+     }
+    ],
+    [
+     "text.note",
+     "hi",
+     {
+      "mode": "text",
+      "min": 0,
+      "max": 255,
+      "pattern": null,
+      "assumed_state": true,
+      "friendly_name": "Note"
+     }
+    ],
+    [
+     "update.fw",
+     "on",
+     {
+      "auto_update": false,
+      "display_precision": 1,
+      "installed_version": "null",
+      "in_progress": false,
+      "latest_version": "1.2.0",
+      "release_summary": "S",
+      "release_url": "https://example.com/r",
+      "skipped_version": null,
+      "title": "T",
+      "update_percentage": null,
+      "device_class": "firmware",
+      "entity_picture": "https://example.com/e.png",
+      "friendly_name": "Fw",
+      "supported_features": 5
+     }
+    ],
+    [
+     "update.mqtt_update",
+     "on",
+     {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "1.0",
+      "in_progress": false,
+      "latest_version": "2.0",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": null,
+      "update_percentage": null,
+      "friendly_name": "MQTT Update",
+      "supported_features": 4
+     }
+    ],
+    [
+     "update.np",
+     "on",
+     {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "1",
+      "in_progress": false,
+      "latest_version": "2",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": null,
+      "update_percentage": null,
+      "friendly_name": "NP",
+      "supported_features": 5
+     }
+    ],
+    [
+     "valve.main",
+     "unknown",
+     {
+      "is_closed": null,
+      "current_position": null,
+      "friendly_name": "Main",
+      "supported_features": 15
+     }
+    ],
+    [
+     "valve.mqtt_valve",
+     "open",
+     {
+      "is_closed": false,
+      "assumed_state": true,
+      "friendly_name": "MQTT Valve",
+      "supported_features": 1
+     }
+    ],
+    [
+     "valve.optp",
+     "closed",
+     {
+      "is_closed": true,
+      "current_position": 0,
+      "assumed_state": true,
+      "friendly_name": "OptP",
+      "supported_features": 7
+     }
+    ],
+    [
+     "valve.tap",
+     "open",
+     {
+      "is_closed": false,
+      "device_class": "water",
+      "friendly_name": "Tap",
+      "supported_features": 11
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "camera.cam",
+     "unique_id": "cam1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Cam",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "climate.therm",
+     "unique_id": "therm1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Therm",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "hvac_modes": [
+       "off",
+       "heat",
+       "cool",
+       "heat_cool"
+      ],
+      "temperature_unit": "°C",
+      "min_temp": 10.0,
+      "max_temp": 30.0,
+      "target_temp_step": 0.5,
+      "min_humidity": 30.0,
+      "max_humidity": 99.0,
+      "fan_modes": [
+       "auto",
+       "low",
+       "medium",
+       "high"
+      ],
+      "preset_modes": [
+       "none",
+       "eco",
+       "away"
+      ],
+      "swing_modes": [
+       "on",
+       "off"
+      ],
+      "swing_horizontal_modes": [
+       "on",
+       "off"
+      ]
+     }
+    },
+    {
+     "entity_id": "cover.blind",
+     "unique_id": "blind1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Blind",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "blind",
+     "capabilities": null
+    },
+    {
+     "entity_id": "cover.door",
+     "unique_id": "door1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Door",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "cover.gate",
+     "unique_id": "gate1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Gate",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "device_tracker.phone",
+     "unique_id": "dt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Phone",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "tracking_type": "position"
+     }
+    },
+    {
+     "entity_id": "fan.ceil",
+     "unique_id": "ceil1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Ceil",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "preset_modes": [
+       "breeze"
+      ]
+     }
+    },
+    {
+     "entity_id": "fan.tf",
+     "unique_id": "tf1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TF",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "preset_modes": [
+       "eco"
+      ]
+     }
+    },
+    {
+     "entity_id": "fan.vent",
+     "unique_id": "vent1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Vent",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "preset_modes": [
+       "auto",
+       "sleep"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.bulb",
+     "unique_id": "bulb1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bulb",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "rgb"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.ct",
+     "unique_id": "ct1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "CT",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2500,
+      "max_color_temp_kelvin": 5000,
+      "supported_color_modes": [
+       "color_temp"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.ctk",
+     "unique_id": "ctk1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "CTK",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2500,
+      "max_color_temp_kelvin": 5000,
+      "supported_color_modes": [
+       "color_temp"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.dim",
+     "unique_id": "dim1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Dim",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "brightness"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.jl",
+     "unique_id": "jl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "JL",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "a",
+       "b"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs",
+       "rgb"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.jo",
+     "unique_id": "jo1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "JO",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "rgbw",
+       "white"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.jp",
+     "unique_id": "jp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "JP",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "onoff"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "rainbow",
+       "colorloop"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs",
+       "rgb",
+       "xy"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.strip",
+     "unique_id": "strip1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Strip",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "rgb",
+       "rgbw",
+       "rgbww",
+       "white"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.tl",
+     "unique_id": "tl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TL",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "rainbow",
+       "colorloop"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.to",
+     "unique_id": "to1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TO",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "brightness"
+      ]
+     }
+    },
+    {
+     "entity_id": "lock.door",
+     "unique_id": "door1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Door",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "number.num_opt",
+     "unique_id": "nopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Num opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto"
+     }
+    },
+    {
+     "entity_id": "scene.movie",
+     "unique_id": "sc1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Movie",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": "mdi:movie",
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "select.preset",
+     "unique_id": "sel1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Preset",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "eco",
+       "comfort"
+      ]
+     }
+    },
+    {
+     "entity_id": "select.sel_opt",
+     "unique_id": "sopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Sel opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "siren.horn",
+     "unique_id": "sr1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Horn",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "available_tones": [
+       "ping",
+       "pong"
+      ]
+     }
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "text.msg",
+     "unique_id": "msg1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Msg",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "mode": "password",
+      "min": 2,
+      "max": 5,
+      "pattern": "[a-z]+"
+     }
+    },
+    {
+     "entity_id": "text.note",
+     "unique_id": "note1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Note",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "mode": "text",
+      "min": 0,
+      "max": 255,
+      "pattern": null
+     }
+    },
+    {
+     "entity_id": "update.fw",
+     "unique_id": "fw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Fw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "firmware",
+     "capabilities": null
+    },
+    {
+     "entity_id": "valve.main",
+     "unique_id": "main1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Main",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "valve.tap",
+     "unique_id": "tap1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Tap",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "water",
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": []
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/scene/bsc1/config",
+    "payload": "{\"name\": \"Bad\"}"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "camera.b64",
+     "idle",
+     {
+      "access_token": "{token}",
+      "entity_picture": "/api/camera_proxy/camera.b64?token={token}",
+      "friendly_name": "B64",
+      "supported_features": 0
+     }
+    ],
+    [
+     "camera.cam",
+     "idle",
+     {
+      "access_token": "{token}",
+      "o": 1,
+      "entity_picture": "/api/camera_proxy/camera.cam?token={token}",
+      "friendly_name": "Cam",
+      "supported_features": 0
+     }
+    ],
+    [
+     "climate.opt",
+     "heat",
+     {
+      "hvac_modes": [
+       "auto",
+       "off",
+       "cool",
+       "heat",
+       "dry",
+       "fan_only"
+      ],
+      "temperature_unit": "°C",
+      "min_temp": 7.0,
+      "max_temp": 35.0,
+      "target_temp_step": 1.0,
+      "min_humidity": 20.0,
+      "max_humidity": 80.0,
+      "fan_modes": [
+       "auto",
+       "low",
+       "medium",
+       "high"
+      ],
+      "preset_modes": [
+       "none",
+       "eco"
+      ],
+      "swing_modes": [
+       "on",
+       "off"
+      ],
+      "current_temperature": null,
+      "temperature": 21.0,
+      "target_temp_high": 21.0,
+      "target_temp_low": 21.0,
+      "humidity": 45,
+      "fan_mode": "medium",
+      "preset_mode": "none",
+      "swing_mode": "on",
+      "friendly_name": "Opt",
+      "supported_features": 447
+     }
+    ],
+    [
+     "climate.swap",
+     "off",
+     {
+      "hvac_modes": [
+       "off",
+       "heat",
+       "cool",
+       "heat_cool"
+      ],
+      "temperature_unit": "°C",
+      "min_temp": 7,
+      "max_temp": 35,
+      "target_temp_step": 1.0,
+      "current_temperature": null,
+      "temperature": null,
+      "target_temp_high": 25.0,
+      "target_temp_low": 19.0,
+      "friendly_name": "Swap",
+      "supported_features": 387
+     }
+    ],
+    [
+     "climate.therm",
+     "cool",
+     {
+      "hvac_modes": [
+       "off",
+       "heat",
+       "cool",
+       "heat_cool"
+      ],
+      "temperature_unit": "°C",
+      "min_temp": 10.0,
+      "max_temp": 30.0,
+      "target_temp_step": 0.5,
+      "min_humidity": 30.0,
+      "max_humidity": 99.0,
+      "fan_modes": [
+       "auto",
+       "low",
+       "medium",
+       "high"
+      ],
+      "preset_modes": [
+       "none",
+       "eco",
+       "away"
+      ],
+      "swing_modes": [
+       "on",
+       "off"
+      ],
+      "swing_horizontal_modes": [
+       "on",
+       "off"
+      ],
+      "current_temperature": 21.5,
+      "temperature": null,
+      "target_temp_high": null,
+      "target_temp_low": null,
+      "humidity": 55.0,
+      "fan_mode": "high",
+      "preset_mode": "none",
+      "swing_mode": "on",
+      "swing_horizontal_mode": "off",
+      "friendly_name": "Therm",
+      "supported_features": 959
+     }
+    ],
+    [
+     "cover.blind",
+     "closed",
+     {
+      "is_closed": true,
+      "current_position": 0,
+      "current_tilt_position": 24,
+      "device_class": "blind",
+      "friendly_name": "Blind",
+      "supported_features": 255
+     }
+    ],
+    [
+     "cover.door",
+     "closed",
+     {
+      "is_closed": true,
+      "friendly_name": "Door",
+      "supported_features": 11
+     }
+    ],
+    [
+     "cover.gate",
+     "open",
+     {
+      "is_closed": false,
+      "current_position": 50,
+      "current_tilt_position": 33,
+      "assumed_state": true,
+      "friendly_name": "Gate",
+      "supported_features": 247
+     }
+    ],
+    [
+     "device_tracker.car",
+     "unknown",
+     {
+      "tracking_type": "position",
+      "in_zones": [],
+      "source_type": "router",
+      "friendly_name": "Car"
+     }
+    ],
+    [
+     "device_tracker.phone",
+     "home",
+     {
+      "tracking_type": "position",
+      "in_zones": [
+       "zone.home"
+      ],
+      "source_type": "gps",
+      "latitude": 0.0005,
+      "longitude": 0.0,
+      "gps_accuracy": 10,
+      "foo": 1,
+      "friendly_name": "Phone"
+     }
+    ],
+    [
+     "device_tracker.unnamed_device",
+     "home",
+     {
+      "tracking_type": "position",
+      "in_zones": [
+       "zone.home"
+      ],
+      "source_type": "bluetooth_le",
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "gps_accuracy": 0
+     }
+    ],
+    [
+     "event.bell",
+     "{triggered}",
+     {
+      "event_types": [
+       "ring",
+       "press"
+      ],
+      "event_type": "press",
+      "other": 1,
+      "device_class": "doorbell",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "event.mqtt_event",
+     "{triggered}",
+     {
+      "event_types": [
+       "single"
+      ],
+      "event_type": "single",
+      "n": 3,
+      "friendly_name": "MQTT Event"
+     }
+    ],
+    [
+     "fan.ceil",
+     "off",
+     {
+      "preset_modes": [
+       "breeze"
+      ],
+      "oscillating": true,
+      "percentage": 30,
+      "percentage_step": 9.090909090909092,
+      "preset_mode": "breeze",
+      "assumed_state": true,
+      "friendly_name": "Ceil",
+      "supported_features": 59
+     }
+    ],
+    [
+     "fan.mqtt_fan",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "MQTT Fan",
+      "supported_features": 48
+     }
+    ],
+    [
+     "fan.tf",
+     "on",
+     {
+      "preset_modes": [
+       "eco"
+      ],
+      "direction": "reverse",
+      "oscillating": false,
+      "percentage": 0,
+      "percentage_step": 1.0,
+      "preset_mode": null,
+      "friendly_name": "TF",
+      "supported_features": 63
+     }
+    ],
+    [
+     "fan.vent",
+     "off",
+     {
+      "preset_modes": [
+       "auto",
+       "sleep"
+      ],
+      "direction": "reverse",
+      "oscillating": true,
+      "percentage": 100,
+      "percentage_step": 33.333333333333336,
+      "preset_mode": null,
+      "friendly_name": "Vent",
+      "supported_features": 63
+     }
+    ],
+    [
+     "light.bulb",
+     "off",
+     {
+      "supported_color_modes": [
+       "rgb"
+      ],
+      "color_mode": null,
+      "brightness": null,
+      "hs_color": null,
+      "rgb_color": null,
+      "xy_color": null,
+      "assumed_state": true,
+      "friendly_name": "Bulb",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.ct",
+     "on",
+     {
+      "min_color_temp_kelvin": 2500,
+      "max_color_temp_kelvin": 5000,
+      "supported_color_modes": [
+       "color_temp"
+      ],
+      "color_mode": "color_temp",
+      "brightness": null,
+      "color_temp_kelvin": 4000,
+      "hs_color": [
+       26.812,
+       34.87
+      ],
+      "rgb_color": [
+       255,
+       206,
+       166
+      ],
+      "xy_color": [
+       0.42,
+       0.365
+      ],
+      "assumed_state": true,
+      "friendly_name": "CT",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.ctk",
+     "on",
+     {
+      "min_color_temp_kelvin": 2500,
+      "max_color_temp_kelvin": 5000,
+      "supported_color_modes": [
+       "color_temp"
+      ],
+      "color_mode": "color_temp",
+      "brightness": null,
+      "color_temp_kelvin": 3000,
+      "hs_color": [
+       27.825,
+       56.895
+      ],
+      "rgb_color": [
+       255,
+       177,
+       110
+      ],
+      "xy_color": [
+       0.496,
+       0.383
+      ],
+      "assumed_state": true,
+      "friendly_name": "CTK",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.dim",
+     "off",
+     {
+      "supported_color_modes": [
+       "brightness"
+      ],
+      "color_mode": null,
+      "brightness": null,
+      "assumed_state": true,
+      "friendly_name": "Dim",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.jl",
+     "on",
+     {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "a",
+       "b"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs",
+       "rgb"
+      ],
+      "effect": "a",
+      "color_mode": "color_temp",
+      "brightness": 128,
+      "color_temp_kelvin": 4000,
+      "hs_color": [
+       26.812,
+       34.87
+      ],
+      "rgb_color": [
+       255,
+       206,
+       166
+      ],
+      "xy_color": [
+       0.42,
+       0.365
+      ],
+      "friendly_name": "JL",
+      "supported_features": 44
+     }
+    ],
+    [
+     "light.jo",
+     "off",
+     {
+      "supported_color_modes": [
+       "rgbw",
+       "white"
+      ],
+      "color_mode": null,
+      "brightness": null,
+      "hs_color": null,
+      "rgb_color": null,
+      "xy_color": null,
+      "rgbw_color": null,
+      "assumed_state": true,
+      "friendly_name": "JO",
+      "supported_features": 40
+     }
+    ],
+    [
+     "light.jp",
+     "on",
+     {
+      "supported_color_modes": [
+       "onoff"
+      ],
+      "color_mode": "onoff",
+      "assumed_state": true,
+      "friendly_name": "JP",
+      "supported_features": 40
+     }
+    ],
+    [
+     "light.lamp",
+     "on",
+     {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "rainbow",
+       "colorloop"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs",
+       "rgb",
+       "xy"
+      ],
+      "effect": "rainbow",
+      "color_mode": "xy",
+      "brightness": 128,
+      "color_temp_kelvin": null,
+      "hs_color": [
+       116.667,
+       21.176
+      ],
+      "rgb_color": [
+       204,
+       255,
+       201
+      ],
+      "xy_color": [
+       0.3,
+       0.4
+      ],
+      "friendly_name": "Lamp",
+      "supported_features": 4
+     }
+    ],
+    [
+     "light.strip",
+     "on",
+     {
+      "supported_color_modes": [
+       "rgb",
+       "rgbw",
+       "rgbww",
+       "white"
+      ],
+      "color_mode": "rgbww",
+      "brightness": 50,
+      "hs_color": [
+       24.286,
+       16.471
+      ],
+      "rgb_color": [
+       255,
+       230,
+       213
+      ],
+      "xy_color": [
+       0.365,
+       0.344
+      ],
+      "rgbw_color": null,
+      "rgbww_color": [
+       51,
+       102,
+       153,
+       204,
+       255
+      ],
+      "friendly_name": "Strip",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.tl",
+     "on",
+     {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "rainbow",
+       "colorloop"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs"
+      ],
+      "effect": "rainbow",
+      "color_mode": "hs",
+      "brightness": 10,
+      "color_temp_kelvin": null,
+      "hs_color": [
+       120.0,
+       100.0
+      ],
+      "rgb_color": [
+       0,
+       255,
+       0
+      ],
+      "xy_color": [
+       0.172,
+       0.747
+      ],
+      "friendly_name": "TL",
+      "supported_features": 44
+     }
+    ],
+    [
+     "light.to",
+     "off",
+     {
+      "supported_color_modes": [
+       "brightness"
+      ],
+      "color_mode": null,
+      "brightness": null,
+      "assumed_state": true,
+      "friendly_name": "TO",
+      "supported_features": 40
+     }
+    ],
+    [
+     "lock.door",
+     "opening",
+     {
+      "code_format": "^\\d{4}$",
+      "other": 1,
+      "friendly_name": "Door",
+      "supported_features": 1
+     }
+    ],
+    [
+     "lock.gate",
+     "unlocked",
+     {
+      "assumed_state": true,
+      "friendly_name": "Gate",
+      "supported_features": 0
+     }
+    ],
+    [
+     "lock.mqtt_lock",
+     "locking",
+     {
+      "assumed_state": true,
+      "friendly_name": "MQTT Lock",
+      "supported_features": 1
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "number.num_opt",
+     "4",
+     {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto",
+      "assumed_state": true,
+      "friendly_name": "Num opt"
+     }
+    ],
+    [
+     "scene.movie",
+     "{activated}",
+     {
+      "icon": "mdi:movie",
+      "friendly_name": "Movie"
+     }
+    ],
+    [
+     "scene.mqtt_scene",
+     "{activated}",
+     {
+      "friendly_name": "MQTT Scene"
+     }
+    ],
+    [
+     "select.preset",
+     "unknown",
+     {
+      "options": [
+       "eco",
+       "comfort"
+      ],
+      "friendly_name": "Preset"
+     }
+    ],
+    [
+     "select.sel_opt",
+     "b",
+     {
+      "options": [
+       "a",
+       "b",
+       "c"
+      ],
+      "assumed_state": true,
+      "friendly_name": "Sel opt"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "siren.bell",
+     "on",
+     {
+      "available_tones": [
+       "a"
+      ],
+      "tone": "a",
+      "volume_level": 0.5,
+      "assumed_state": true,
+      "friendly_name": "Bell",
+      "supported_features": 15
+     }
+    ],
+    [
+     "siren.horn",
+     "unknown",
+     {
+      "available_tones": [
+       "ping",
+       "pong"
+      ],
+      "duration": 5,
+      "tone": "pong",
+      "volume_level": null,
+      "friendly_name": "Horn",
+      "supported_features": 31
+     }
+    ],
+    [
+     "siren.mqtt_siren",
+     "off",
+     {
+      "duration": null,
+      "friendly_name": "MQTT Siren",
+      "supported_features": 19
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ],
+    [
+     "text.msg",
+     "abc",
+     {
+      "mode": "password",
+      "min": 2,
+      "max": 5,
+      "pattern": "[a-z]+",
+      "friendly_name": "Msg"
+     }
+    ],
+    [
+     "text.note",
+     "hi",
+     {
+      "mode": "text",
+      "min": 0,
+      "max": 255,
+      "pattern": null,
+      "assumed_state": true,
+      "friendly_name": "Note"
+     }
+    ],
+    [
+     "update.fw",
+     "on",
+     {
+      "auto_update": false,
+      "display_precision": 1,
+      "installed_version": "null",
+      "in_progress": false,
+      "latest_version": "1.2.0",
+      "release_summary": "S",
+      "release_url": "https://example.com/r",
+      "skipped_version": null,
+      "title": "T",
+      "update_percentage": null,
+      "device_class": "firmware",
+      "entity_picture": "https://example.com/e.png",
+      "friendly_name": "Fw",
+      "supported_features": 5
+     }
+    ],
+    [
+     "update.mqtt_update",
+     "on",
+     {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "1.0",
+      "in_progress": false,
+      "latest_version": "2.0",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": null,
+      "update_percentage": null,
+      "friendly_name": "MQTT Update",
+      "supported_features": 4
+     }
+    ],
+    [
+     "update.np",
+     "on",
+     {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "1",
+      "in_progress": false,
+      "latest_version": "2",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": null,
+      "update_percentage": null,
+      "friendly_name": "NP",
+      "supported_features": 5
+     }
+    ],
+    [
+     "valve.main",
+     "unknown",
+     {
+      "is_closed": null,
+      "current_position": null,
+      "friendly_name": "Main",
+      "supported_features": 15
+     }
+    ],
+    [
+     "valve.mqtt_valve",
+     "open",
+     {
+      "is_closed": false,
+      "assumed_state": true,
+      "friendly_name": "MQTT Valve",
+      "supported_features": 1
+     }
+    ],
+    [
+     "valve.optp",
+     "closed",
+     {
+      "is_closed": true,
+      "current_position": 0,
+      "assumed_state": true,
+      "friendly_name": "OptP",
+      "supported_features": 7
+     }
+    ],
+    [
+     "valve.tap",
+     "open",
+     {
+      "is_closed": false,
+      "device_class": "water",
+      "friendly_name": "Tap",
+      "supported_features": 11
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "camera.cam",
+     "unique_id": "cam1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Cam",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "climate.therm",
+     "unique_id": "therm1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Therm",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "hvac_modes": [
+       "off",
+       "heat",
+       "cool",
+       "heat_cool"
+      ],
+      "temperature_unit": "°C",
+      "min_temp": 10.0,
+      "max_temp": 30.0,
+      "target_temp_step": 0.5,
+      "min_humidity": 30.0,
+      "max_humidity": 99.0,
+      "fan_modes": [
+       "auto",
+       "low",
+       "medium",
+       "high"
+      ],
+      "preset_modes": [
+       "none",
+       "eco",
+       "away"
+      ],
+      "swing_modes": [
+       "on",
+       "off"
+      ],
+      "swing_horizontal_modes": [
+       "on",
+       "off"
+      ]
+     }
+    },
+    {
+     "entity_id": "cover.blind",
+     "unique_id": "blind1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Blind",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "blind",
+     "capabilities": null
+    },
+    {
+     "entity_id": "cover.door",
+     "unique_id": "door1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Door",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "cover.gate",
+     "unique_id": "gate1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Gate",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "device_tracker.phone",
+     "unique_id": "dt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Phone",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "tracking_type": "position"
+     }
+    },
+    {
+     "entity_id": "fan.ceil",
+     "unique_id": "ceil1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Ceil",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "preset_modes": [
+       "breeze"
+      ]
+     }
+    },
+    {
+     "entity_id": "fan.tf",
+     "unique_id": "tf1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TF",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "preset_modes": [
+       "eco"
+      ]
+     }
+    },
+    {
+     "entity_id": "fan.vent",
+     "unique_id": "vent1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Vent",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "preset_modes": [
+       "auto",
+       "sleep"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.bulb",
+     "unique_id": "bulb1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bulb",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "rgb"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.ct",
+     "unique_id": "ct1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "CT",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2500,
+      "max_color_temp_kelvin": 5000,
+      "supported_color_modes": [
+       "color_temp"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.ctk",
+     "unique_id": "ctk1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "CTK",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2500,
+      "max_color_temp_kelvin": 5000,
+      "supported_color_modes": [
+       "color_temp"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.dim",
+     "unique_id": "dim1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Dim",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "brightness"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.jl",
+     "unique_id": "jl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "JL",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "a",
+       "b"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs",
+       "rgb"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.jo",
+     "unique_id": "jo1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "JO",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "rgbw",
+       "white"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.jp",
+     "unique_id": "jp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "JP",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "onoff"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "rainbow",
+       "colorloop"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs",
+       "rgb",
+       "xy"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.strip",
+     "unique_id": "strip1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Strip",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "rgb",
+       "rgbw",
+       "rgbww",
+       "white"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.tl",
+     "unique_id": "tl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TL",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "rainbow",
+       "colorloop"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.to",
+     "unique_id": "to1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TO",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "brightness"
+      ]
+     }
+    },
+    {
+     "entity_id": "lock.door",
+     "unique_id": "door1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Door",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "number.num_opt",
+     "unique_id": "nopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Num opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto"
+     }
+    },
+    {
+     "entity_id": "scene.movie",
+     "unique_id": "sc1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Movie",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": "mdi:movie",
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "select.preset",
+     "unique_id": "sel1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Preset",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "eco",
+       "comfort"
+      ]
+     }
+    },
+    {
+     "entity_id": "select.sel_opt",
+     "unique_id": "sopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Sel opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "options": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.mode",
+     "unique_id": "mode1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Mode",
+     "has_entity_name": true,
+     "entity_category": "diagnostic",
+     "original_icon": "mdi:tune",
+     "original_device_class": "enum",
+     "capabilities": {
+      "options": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "entity_id": "sensor.yaml_temp",
+     "unique_id": "yaml_temp",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Yaml temp renamed",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "temperature",
+     "capabilities": null
+    },
+    {
+     "entity_id": "siren.horn",
+     "unique_id": "sr1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Horn",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "available_tones": [
+       "ping",
+       "pong"
+      ]
+     }
+    },
+    {
+     "entity_id": "switch.bin",
+     "unique_id": "bin1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bin",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "switch.raw",
+     "unique_id": "raw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Raw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "text.msg",
+     "unique_id": "msg1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Msg",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "mode": "password",
+      "min": 2,
+      "max": 5,
+      "pattern": "[a-z]+"
+     }
+    },
+    {
+     "entity_id": "text.note",
+     "unique_id": "note1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Note",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "mode": "text",
+      "min": 0,
+      "max": 255,
+      "pattern": null
+     }
+    },
+    {
+     "entity_id": "update.fw",
+     "unique_id": "fw1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Fw",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "firmware",
+     "capabilities": null
+    },
+    {
+     "entity_id": "valve.main",
+     "unique_id": "main1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Main",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "valve.tap",
+     "unique_id": "tap1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Tap",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "water",
+     "capabilities": null
+    }
+   ],
+   "devices": [],
+   "issues": [],
+   "published": [],
+   "logs": [
+    [
+     "ERROR",
+     "homeassistant.components.mqtt.entity",
+     "Error 'required key not provided at 'command_topic'' when processing MQTT discovery message topic: 'homeassistant/scene/bsc1/config', message: '{'name': 'Bad'}'"
+    ]
+   ]
+  },
+  {
+   "step": {
+    "op": "fire",
+    "topic": "homeassistant/event/be1/config",
+    "payload": "{\"state_topic\": \"be1\"}"
+   },
+   "states": [
+    [
+     "binary_sensor.custom_plain",
+     "unknown",
+     {
+      "friendly_name": "MQTT Binary sensor"
+     }
+    ],
+    [
+     "binary_sensor.yaml_door",
+     "unknown",
+     {
+      "friendly_name": "Yaml door"
+     }
+    ],
+    [
+     "button.bell",
+     "{pressed}",
+     {
+      "device_class": "restart",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "button.oops",
+     "{pressed}",
+     {
+      "friendly_name": "Oops"
+     }
+    ],
+    [
+     "camera.b64",
+     "idle",
+     {
+      "access_token": "{token}",
+      "entity_picture": "/api/camera_proxy/camera.b64?token={token}",
+      "friendly_name": "B64",
+      "supported_features": 0
+     }
+    ],
+    [
+     "camera.cam",
+     "idle",
+     {
+      "access_token": "{token}",
+      "o": 1,
+      "entity_picture": "/api/camera_proxy/camera.cam?token={token}",
+      "friendly_name": "Cam",
+      "supported_features": 0
+     }
+    ],
+    [
+     "climate.opt",
+     "heat",
+     {
+      "hvac_modes": [
+       "auto",
+       "off",
+       "cool",
+       "heat",
+       "dry",
+       "fan_only"
+      ],
+      "temperature_unit": "°C",
+      "min_temp": 7.0,
+      "max_temp": 35.0,
+      "target_temp_step": 1.0,
+      "min_humidity": 20.0,
+      "max_humidity": 80.0,
+      "fan_modes": [
+       "auto",
+       "low",
+       "medium",
+       "high"
+      ],
+      "preset_modes": [
+       "none",
+       "eco"
+      ],
+      "swing_modes": [
+       "on",
+       "off"
+      ],
+      "current_temperature": null,
+      "temperature": 21.0,
+      "target_temp_high": 21.0,
+      "target_temp_low": 21.0,
+      "humidity": 45,
+      "fan_mode": "medium",
+      "preset_mode": "none",
+      "swing_mode": "on",
+      "friendly_name": "Opt",
+      "supported_features": 447
+     }
+    ],
+    [
+     "climate.swap",
+     "off",
+     {
+      "hvac_modes": [
+       "off",
+       "heat",
+       "cool",
+       "heat_cool"
+      ],
+      "temperature_unit": "°C",
+      "min_temp": 7,
+      "max_temp": 35,
+      "target_temp_step": 1.0,
+      "current_temperature": null,
+      "temperature": null,
+      "target_temp_high": 25.0,
+      "target_temp_low": 19.0,
+      "friendly_name": "Swap",
+      "supported_features": 387
+     }
+    ],
+    [
+     "climate.therm",
+     "cool",
+     {
+      "hvac_modes": [
+       "off",
+       "heat",
+       "cool",
+       "heat_cool"
+      ],
+      "temperature_unit": "°C",
+      "min_temp": 10.0,
+      "max_temp": 30.0,
+      "target_temp_step": 0.5,
+      "min_humidity": 30.0,
+      "max_humidity": 99.0,
+      "fan_modes": [
+       "auto",
+       "low",
+       "medium",
+       "high"
+      ],
+      "preset_modes": [
+       "none",
+       "eco",
+       "away"
+      ],
+      "swing_modes": [
+       "on",
+       "off"
+      ],
+      "swing_horizontal_modes": [
+       "on",
+       "off"
+      ],
+      "current_temperature": 21.5,
+      "temperature": null,
+      "target_temp_high": null,
+      "target_temp_low": null,
+      "humidity": 55.0,
+      "fan_mode": "high",
+      "preset_mode": "none",
+      "swing_mode": "on",
+      "swing_horizontal_mode": "off",
+      "friendly_name": "Therm",
+      "supported_features": 959
+     }
+    ],
+    [
+     "cover.blind",
+     "closed",
+     {
+      "is_closed": true,
+      "current_position": 0,
+      "current_tilt_position": 24,
+      "device_class": "blind",
+      "friendly_name": "Blind",
+      "supported_features": 255
+     }
+    ],
+    [
+     "cover.door",
+     "closed",
+     {
+      "is_closed": true,
+      "friendly_name": "Door",
+      "supported_features": 11
+     }
+    ],
+    [
+     "cover.gate",
+     "open",
+     {
+      "is_closed": false,
+      "current_position": 50,
+      "current_tilt_position": 33,
+      "assumed_state": true,
+      "friendly_name": "Gate",
+      "supported_features": 247
+     }
+    ],
+    [
+     "device_tracker.car",
+     "unknown",
+     {
+      "tracking_type": "position",
+      "in_zones": [],
+      "source_type": "router",
+      "friendly_name": "Car"
+     }
+    ],
+    [
+     "device_tracker.phone",
+     "home",
+     {
+      "tracking_type": "position",
+      "in_zones": [
+       "zone.home"
+      ],
+      "source_type": "gps",
+      "latitude": 0.0005,
+      "longitude": 0.0,
+      "gps_accuracy": 10,
+      "foo": 1,
+      "friendly_name": "Phone"
+     }
+    ],
+    [
+     "device_tracker.unnamed_device",
+     "home",
+     {
+      "tracking_type": "position",
+      "in_zones": [
+       "zone.home"
+      ],
+      "source_type": "bluetooth_le",
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "gps_accuracy": 0
+     }
+    ],
+    [
+     "event.bell",
+     "{triggered}",
+     {
+      "event_types": [
+       "ring",
+       "press"
+      ],
+      "event_type": "press",
+      "other": 1,
+      "device_class": "doorbell",
+      "friendly_name": "Bell"
+     }
+    ],
+    [
+     "event.mqtt_event",
+     "{triggered}",
+     {
+      "event_types": [
+       "single"
+      ],
+      "event_type": "single",
+      "n": 3,
+      "friendly_name": "MQTT Event"
+     }
+    ],
+    [
+     "fan.ceil",
+     "off",
+     {
+      "preset_modes": [
+       "breeze"
+      ],
+      "oscillating": true,
+      "percentage": 30,
+      "percentage_step": 9.090909090909092,
+      "preset_mode": "breeze",
+      "assumed_state": true,
+      "friendly_name": "Ceil",
+      "supported_features": 59
+     }
+    ],
+    [
+     "fan.mqtt_fan",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "MQTT Fan",
+      "supported_features": 48
+     }
+    ],
+    [
+     "fan.tf",
+     "on",
+     {
+      "preset_modes": [
+       "eco"
+      ],
+      "direction": "reverse",
+      "oscillating": false,
+      "percentage": 0,
+      "percentage_step": 1.0,
+      "preset_mode": null,
+      "friendly_name": "TF",
+      "supported_features": 63
+     }
+    ],
+    [
+     "fan.vent",
+     "off",
+     {
+      "preset_modes": [
+       "auto",
+       "sleep"
+      ],
+      "direction": "reverse",
+      "oscillating": true,
+      "percentage": 100,
+      "percentage_step": 33.333333333333336,
+      "preset_mode": null,
+      "friendly_name": "Vent",
+      "supported_features": 63
+     }
+    ],
+    [
+     "light.bulb",
+     "off",
+     {
+      "supported_color_modes": [
+       "rgb"
+      ],
+      "color_mode": null,
+      "brightness": null,
+      "hs_color": null,
+      "rgb_color": null,
+      "xy_color": null,
+      "assumed_state": true,
+      "friendly_name": "Bulb",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.ct",
+     "on",
+     {
+      "min_color_temp_kelvin": 2500,
+      "max_color_temp_kelvin": 5000,
+      "supported_color_modes": [
+       "color_temp"
+      ],
+      "color_mode": "color_temp",
+      "brightness": null,
+      "color_temp_kelvin": 4000,
+      "hs_color": [
+       26.812,
+       34.87
+      ],
+      "rgb_color": [
+       255,
+       206,
+       166
+      ],
+      "xy_color": [
+       0.42,
+       0.365
+      ],
+      "assumed_state": true,
+      "friendly_name": "CT",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.ctk",
+     "on",
+     {
+      "min_color_temp_kelvin": 2500,
+      "max_color_temp_kelvin": 5000,
+      "supported_color_modes": [
+       "color_temp"
+      ],
+      "color_mode": "color_temp",
+      "brightness": null,
+      "color_temp_kelvin": 3000,
+      "hs_color": [
+       27.825,
+       56.895
+      ],
+      "rgb_color": [
+       255,
+       177,
+       110
+      ],
+      "xy_color": [
+       0.496,
+       0.383
+      ],
+      "assumed_state": true,
+      "friendly_name": "CTK",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.dim",
+     "off",
+     {
+      "supported_color_modes": [
+       "brightness"
+      ],
+      "color_mode": null,
+      "brightness": null,
+      "assumed_state": true,
+      "friendly_name": "Dim",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.jl",
+     "on",
+     {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "a",
+       "b"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs",
+       "rgb"
+      ],
+      "effect": "a",
+      "color_mode": "color_temp",
+      "brightness": 128,
+      "color_temp_kelvin": 4000,
+      "hs_color": [
+       26.812,
+       34.87
+      ],
+      "rgb_color": [
+       255,
+       206,
+       166
+      ],
+      "xy_color": [
+       0.42,
+       0.365
+      ],
+      "friendly_name": "JL",
+      "supported_features": 44
+     }
+    ],
+    [
+     "light.jo",
+     "off",
+     {
+      "supported_color_modes": [
+       "rgbw",
+       "white"
+      ],
+      "color_mode": null,
+      "brightness": null,
+      "hs_color": null,
+      "rgb_color": null,
+      "xy_color": null,
+      "rgbw_color": null,
+      "assumed_state": true,
+      "friendly_name": "JO",
+      "supported_features": 40
+     }
+    ],
+    [
+     "light.jp",
+     "on",
+     {
+      "supported_color_modes": [
+       "onoff"
+      ],
+      "color_mode": "onoff",
+      "assumed_state": true,
+      "friendly_name": "JP",
+      "supported_features": 40
+     }
+    ],
+    [
+     "light.lamp",
+     "on",
+     {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "rainbow",
+       "colorloop"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs",
+       "rgb",
+       "xy"
+      ],
+      "effect": "rainbow",
+      "color_mode": "xy",
+      "brightness": 128,
+      "color_temp_kelvin": null,
+      "hs_color": [
+       116.667,
+       21.176
+      ],
+      "rgb_color": [
+       204,
+       255,
+       201
+      ],
+      "xy_color": [
+       0.3,
+       0.4
+      ],
+      "friendly_name": "Lamp",
+      "supported_features": 4
+     }
+    ],
+    [
+     "light.strip",
+     "on",
+     {
+      "supported_color_modes": [
+       "rgb",
+       "rgbw",
+       "rgbww",
+       "white"
+      ],
+      "color_mode": "rgbww",
+      "brightness": 50,
+      "hs_color": [
+       24.286,
+       16.471
+      ],
+      "rgb_color": [
+       255,
+       230,
+       213
+      ],
+      "xy_color": [
+       0.365,
+       0.344
+      ],
+      "rgbw_color": null,
+      "rgbww_color": [
+       51,
+       102,
+       153,
+       204,
+       255
+      ],
+      "friendly_name": "Strip",
+      "supported_features": 0
+     }
+    ],
+    [
+     "light.tl",
+     "on",
+     {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "rainbow",
+       "colorloop"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs"
+      ],
+      "effect": "rainbow",
+      "color_mode": "hs",
+      "brightness": 10,
+      "color_temp_kelvin": null,
+      "hs_color": [
+       120.0,
+       100.0
+      ],
+      "rgb_color": [
+       0,
+       255,
+       0
+      ],
+      "xy_color": [
+       0.172,
+       0.747
+      ],
+      "friendly_name": "TL",
+      "supported_features": 44
+     }
+    ],
+    [
+     "light.to",
+     "off",
+     {
+      "supported_color_modes": [
+       "brightness"
+      ],
+      "color_mode": null,
+      "brightness": null,
+      "assumed_state": true,
+      "friendly_name": "TO",
+      "supported_features": 40
+     }
+    ],
+    [
+     "lock.door",
+     "opening",
+     {
+      "code_format": "^\\d{4}$",
+      "other": 1,
+      "friendly_name": "Door",
+      "supported_features": 1
+     }
+    ],
+    [
+     "lock.gate",
+     "unlocked",
+     {
+      "assumed_state": true,
+      "friendly_name": "Gate",
+      "supported_features": 0
+     }
+    ],
+    [
+     "lock.mqtt_lock",
+     "locking",
+     {
+      "assumed_state": true,
+      "friendly_name": "MQTT Lock",
+      "supported_features": 1
+     }
+    ],
+    [
+     "number.level",
+     "unknown",
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider",
+      "unit_of_measurement": "%",
+      "friendly_name": "Level"
+     }
+    ],
+    [
+     "number.num_opt",
+     "4",
+     {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto",
+      "assumed_state": true,
+      "friendly_name": "Num opt"
+     }
+    ],
+    [
+     "scene.movie",
+     "{activated}",
+     {
+      "icon": "mdi:movie",
+      "friendly_name": "Movie"
+     }
+    ],
+    [
+     "scene.mqtt_scene",
+     "{activated}",
+     {
+      "friendly_name": "MQTT Scene"
+     }
+    ],
+    [
+     "select.preset",
+     "unknown",
+     {
+      "options": [
+       "eco",
+       "comfort"
+      ],
+      "friendly_name": "Preset"
+     }
+    ],
+    [
+     "select.sel_opt",
+     "b",
+     {
+      "options": [
+       "a",
+       "b",
+       "c"
+      ],
+      "assumed_state": true,
+      "friendly_name": "Sel opt"
+     }
+    ],
+    [
+     "sensor.mode",
+     "b",
+     {
+      "options": [
+       "a",
+       "b"
+      ],
+      "device_class": "enum",
+      "icon": "mdi:tune",
+      "friendly_name": "Mode"
+     }
+    ],
+    [
+     "sensor.yaml_new",
+     "7",
+     {
+      "friendly_name": "Yaml new"
+     }
+    ],
+    [
+     "sensor.yaml_temp",
+     "unknown",
+     {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Yaml temp renamed"
+     }
+    ],
+    [
+     "siren.bell",
+     "on",
+     {
+      "available_tones": [
+       "a"
+      ],
+      "tone": "a",
+      "volume_level": 0.5,
+      "assumed_state": true,
+      "friendly_name": "Bell",
+      "supported_features": 15
+     }
+    ],
+    [
+     "siren.horn",
+     "unknown",
+     {
+      "available_tones": [
+       "ping",
+       "pong"
+      ],
+      "duration": 5,
+      "tone": "pong",
+      "volume_level": null,
+      "friendly_name": "Horn",
+      "supported_features": 31
+     }
+    ],
+    [
+     "siren.mqtt_siren",
+     "off",
+     {
+      "duration": null,
+      "friendly_name": "MQTT Siren",
+      "supported_features": 19
+     }
+    ],
+    [
+     "switch.bin",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Bin"
+     }
+    ],
+    [
+     "switch.lamp",
+     "unknown",
+     {
+      "friendly_name": "Lamp"
+     }
+    ],
+    [
+     "switch.raw",
+     "on",
+     {
+      "assumed_state": true,
+      "friendly_name": "Raw"
+     }
+    ],
+    [
+     "text.msg",
+     "abc",
+     {
+      "mode": "password",
+      "min": 2,
+      "max": 5,
+      "pattern": "[a-z]+",
+      "friendly_name": "Msg"
+     }
+    ],
+    [
+     "text.note",
+     "hi",
+     {
+      "mode": "text",
+      "min": 0,
+      "max": 255,
+      "pattern": null,
+      "assumed_state": true,
+      "friendly_name": "Note"
+     }
+    ],
+    [
+     "update.fw",
+     "on",
+     {
+      "auto_update": false,
+      "display_precision": 1,
+      "installed_version": "null",
+      "in_progress": false,
+      "latest_version": "1.2.0",
+      "release_summary": "S",
+      "release_url": "https://example.com/r",
+      "skipped_version": null,
+      "title": "T",
+      "update_percentage": null,
+      "device_class": "firmware",
+      "entity_picture": "https://example.com/e.png",
+      "friendly_name": "Fw",
+      "supported_features": 5
+     }
+    ],
+    [
+     "update.mqtt_update",
+     "on",
+     {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "1.0",
+      "in_progress": false,
+      "latest_version": "2.0",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": null,
+      "update_percentage": null,
+      "friendly_name": "MQTT Update",
+      "supported_features": 4
+     }
+    ],
+    [
+     "update.np",
+     "on",
+     {
+      "auto_update": false,
+      "display_precision": 0,
+      "installed_version": "1",
+      "in_progress": false,
+      "latest_version": "2",
+      "release_summary": null,
+      "release_url": null,
+      "skipped_version": null,
+      "title": null,
+      "update_percentage": null,
+      "friendly_name": "NP",
+      "supported_features": 5
+     }
+    ],
+    [
+     "valve.main",
+     "unknown",
+     {
+      "is_closed": null,
+      "current_position": null,
+      "friendly_name": "Main",
+      "supported_features": 15
+     }
+    ],
+    [
+     "valve.mqtt_valve",
+     "open",
+     {
+      "is_closed": false,
+      "assumed_state": true,
+      "friendly_name": "MQTT Valve",
+      "supported_features": 1
+     }
+    ],
+    [
+     "valve.optp",
+     "closed",
+     {
+      "is_closed": true,
+      "current_position": 0,
+      "assumed_state": true,
+      "friendly_name": "OptP",
+      "supported_features": 7
+     }
+    ],
+    [
+     "valve.tap",
+     "open",
+     {
+      "is_closed": false,
+      "device_class": "water",
+      "friendly_name": "Tap",
+      "supported_features": 11
+     }
+    ]
+   ],
+   "entities": [
+    {
+     "entity_id": "button.bell",
+     "unique_id": "bell1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bell",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "restart",
+     "capabilities": null
+    },
+    {
+     "entity_id": "button.oops",
+     "unique_id": "oops1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Oops",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "camera.cam",
+     "unique_id": "cam1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Cam",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "climate.therm",
+     "unique_id": "therm1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Therm",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "hvac_modes": [
+       "off",
+       "heat",
+       "cool",
+       "heat_cool"
+      ],
+      "temperature_unit": "°C",
+      "min_temp": 10.0,
+      "max_temp": 30.0,
+      "target_temp_step": 0.5,
+      "min_humidity": 30.0,
+      "max_humidity": 99.0,
+      "fan_modes": [
+       "auto",
+       "low",
+       "medium",
+       "high"
+      ],
+      "preset_modes": [
+       "none",
+       "eco",
+       "away"
+      ],
+      "swing_modes": [
+       "on",
+       "off"
+      ],
+      "swing_horizontal_modes": [
+       "on",
+       "off"
+      ]
+     }
+    },
+    {
+     "entity_id": "cover.blind",
+     "unique_id": "blind1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Blind",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": "blind",
+     "capabilities": null
+    },
+    {
+     "entity_id": "cover.door",
+     "unique_id": "door1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Door",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "cover.gate",
+     "unique_id": "gate1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Gate",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "device_tracker.phone",
+     "unique_id": "dt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Phone",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "tracking_type": "position"
+     }
+    },
+    {
+     "entity_id": "fan.ceil",
+     "unique_id": "ceil1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Ceil",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "preset_modes": [
+       "breeze"
+      ]
+     }
+    },
+    {
+     "entity_id": "fan.tf",
+     "unique_id": "tf1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TF",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "preset_modes": [
+       "eco"
+      ]
+     }
+    },
+    {
+     "entity_id": "fan.vent",
+     "unique_id": "vent1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Vent",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "preset_modes": [
+       "auto",
+       "sleep"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.bulb",
+     "unique_id": "bulb1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Bulb",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "rgb"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.ct",
+     "unique_id": "ct1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "CT",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2500,
+      "max_color_temp_kelvin": 5000,
+      "supported_color_modes": [
+       "color_temp"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.ctk",
+     "unique_id": "ctk1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "CTK",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2500,
+      "max_color_temp_kelvin": 5000,
+      "supported_color_modes": [
+       "color_temp"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.dim",
+     "unique_id": "dim1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Dim",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "brightness"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.jl",
+     "unique_id": "jl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "JL",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "a",
+       "b"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs",
+       "rgb"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.jo",
+     "unique_id": "jo1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "JO",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "rgbw",
+       "white"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.jp",
+     "unique_id": "jp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "JP",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "onoff"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.lamp",
+     "unique_id": "lamp1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Lamp",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "rainbow",
+       "colorloop"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs",
+       "rgb",
+       "xy"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.strip",
+     "unique_id": "strip1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Strip",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "rgb",
+       "rgbw",
+       "rgbww",
+       "white"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.tl",
+     "unique_id": "tl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TL",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min_color_temp_kelvin": 2000,
+      "max_color_temp_kelvin": 6535,
+      "effect_list": [
+       "rainbow",
+       "colorloop"
+      ],
+      "supported_color_modes": [
+       "color_temp",
+       "hs"
+      ]
+     }
+    },
+    {
+     "entity_id": "light.to",
+     "unique_id": "to1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "TO",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "supported_color_modes": [
+       "brightness"
+      ]
+     }
+    },
+    {
+     "entity_id": "lock.door",
+     "unique_id": "door1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Door",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": null
+    },
+    {
+     "entity_id": "number.level",
+     "unique_id": "lvl1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Level",
+     "has_entity_name": true,
+     "entity_category": "config",
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 10.0,
+      "step": 0.5,
+      "mode": "slider"
+     }
+    },
+    {
+     "entity_id": "number.num_opt",
+     "unique_id": "nopt1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Num opt",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": null,
+     "original_device_class": null,
+     "capabilities": {
+      "min": 0.0,
+      "max": 100.0,
+      "step": 1.0,
+      "mode": "auto"
+     }
+    },
+    {
+     "entity_id": "scene.movie",
+     "unique_id": "sc1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Movie",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": "mdi:movie",
+     "original_device_class": null,
+     "capabilities": null
     },
     {
      "entity_id": "select.preset",
@@ -482737,6 +490722,21 @@
      }
     ],
     [
+     "scene.movie",
+     "{activated}",
+     {
+      "icon": "mdi:movie",
+      "friendly_name": "Movie"
+     }
+    ],
+    [
+     "scene.mqtt_scene",
+     "{activated}",
+     {
+      "friendly_name": "MQTT Scene"
+     }
+    ],
+    [
      "select.preset",
      "unknown",
      {
@@ -483429,6 +491429,19 @@
       "step": 1.0,
       "mode": "auto"
      }
+    },
+    {
+     "entity_id": "scene.movie",
+     "unique_id": "sc1",
+     "device_id": null,
+     "disabled_by": null,
+     "hidden_by": null,
+     "original_name": "Movie",
+     "has_entity_name": true,
+     "entity_category": null,
+     "original_icon": "mdi:movie",
+     "original_device_class": null,
+     "capabilities": null
     },
     {
      "entity_id": "select.preset",

@@ -1,0 +1,716 @@
+[
+ {
+  "name": "states",
+  "entities": [
+   {
+    "name": "Plain"
+   },
+   {
+    "name": "Icon",
+    "attrs": {
+     "icon": "mdi:palette"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "scene.icon": {
+      "state": "unknown",
+      "attributes": {
+       "icon": "mdi:palette",
+       "friendly_name": "Icon"
+      }
+     },
+     "scene.plain": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Plain"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "scene.icon": {
+      "state": "unknown",
+      "attributes": {
+       "icon": "mdi:palette",
+       "friendly_name": "Icon"
+      }
+     },
+     "scene.plain": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Plain"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "available": true
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "scene.icon": {
+      "state": "unknown",
+      "attributes": {
+       "icon": "mdi:palette",
+       "friendly_name": "Icon"
+      }
+     },
+     "scene.plain": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Plain"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "turn_on",
+  "entities": [
+   {
+    "name": "A",
+    "methods": {
+     "async_activate": {}
+    }
+   },
+   {
+    "name": "B",
+    "methods": {
+     "async_activate": {}
+    }
+   },
+   {
+    "name": "Broken",
+    "raise": {
+     "async_activate": "boom"
+    }
+   },
+   {
+    "name": "Off",
+    "methods": {
+     "async_activate": {}
+    },
+    "attrs": {
+     "available": false
+    }
+   },
+   {
+    "name": "Bare"
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "scene.a": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "scene.b": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "scene.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "scene.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "scene.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "turn_on",
+      {
+       "entity_id": "scene.a"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_activate",
+      {}
+     ]
+    ],
+    "states": {
+     "scene.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "scene.b": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "scene.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "scene.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "scene.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "turn_on",
+      {
+       "entity_id": "scene.a",
+       "transition": "2.5"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_activate",
+      {
+       "transition": 2.5
+      }
+     ]
+    ],
+    "states": {
+     "scene.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "scene.b": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "scene.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "scene.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "scene.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "turn_on",
+      {
+       "entity_id": "scene.a",
+       "transition": 9000
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_activate",
+      {
+       "transition": 6553
+      }
+     ]
+    ],
+    "states": {
+     "scene.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "scene.b": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "scene.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "scene.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "scene.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "turn_on",
+      {
+       "entity_id": "scene.a",
+       "transition": -1
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_activate",
+      {
+       "transition": 0
+      }
+     ]
+    ],
+    "states": {
+     "scene.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "scene.b": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "scene.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "scene.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "scene.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "turn_on",
+      {
+       "entity_id": "scene.a",
+       "transition": "x"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: expected float at 'transition'",
+    "calls": [],
+    "states": {
+     "scene.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "scene.b": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "scene.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "scene.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "scene.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "turn_on",
+      {
+       "entity_id": [
+        "scene.b",
+        "scene.off"
+       ]
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_activate",
+      {}
+     ]
+    ],
+    "states": {
+     "scene.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "scene.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "scene.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "scene.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "scene.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "turn_on",
+      {
+       "entity_id": "scene.broken"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      2,
+      "async_activate",
+      {}
+     ]
+    ],
+    "states": {
+     "scene.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "scene.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "scene.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "scene.broken": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "scene.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "turn_on",
+      {
+       "entity_id": "scene.bare"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "scene.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "scene.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "scene.bare": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "scene.broken": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "scene.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "turn_on",
+      {
+       "entity_id": "all"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      0,
+      "async_activate",
+      {}
+     ],
+     [
+      1,
+      "async_activate",
+      {}
+     ],
+     [
+      2,
+      "async_activate",
+      {}
+     ]
+    ],
+    "states": {
+     "scene.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "scene.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "scene.bare": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "scene.broken": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "scene.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "turn_on",
+      {
+       "entity_id": "scene.a",
+       "extra": 1
+      }
+     ]
+    },
+    "error": "MultipleInvalid: not a valid option at 'extra'",
+    "calls": [],
+    "states": {
+     "scene.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "scene.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "scene.bare": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "scene.broken": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "scene.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      3,
+      {
+       "available": true
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "scene.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "scene.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "scene.bare": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "scene.broken": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     },
+     "scene.off": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Off"
+      }
+     }
+    }
+   }
+  ]
+ }
+]

@@ -195,3 +195,28 @@ func TestGolden(t *testing.T) {
 		})
 	}
 }
+
+// TestSceneHassDomain checks that a scene entry without a platform is a
+// homeassistant scene (_hass_domain_validator), which hago lacks.
+func TestSceneHassDomain(t *testing.T) {
+	dir := t.TempDir()
+	yaml := "scene:\n  - name: Movie\n    entities:\n      light.tv: \"on\"\n  - platform: nope\n"
+	if err := os.WriteFile(filepath.Join(dir, "configuration.yaml"), []byte(yaml), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	cfg, err := config.Load(dir, slog.New(&capture{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	entries := platforms.Check(cfg, "scene")
+	if len(entries) != 2 || entries[0].Kind != platforms.Unsupported || entries[0].Platform != "homeassistant" ||
+		entries[1].Kind != platforms.NotFound {
+		t.Fatalf("entries %+v", entries)
+	}
+	states, _ := entries[0].Config.GetStr("states")
+	if d, ok := states.(*pyval.Dict); !ok || pyval.Str(must(d.GetStr("name"))) != "Movie" {
+		t.Fatalf("states %v", states)
+	}
+}
+
+func must(v any, _ bool) any { return v }

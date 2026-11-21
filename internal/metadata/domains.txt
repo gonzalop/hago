@@ -46,6 +46,7 @@ camera
 climate
 device_tracker
 siren
+scene
 
 # Stage 3 helpers
 input_boolean

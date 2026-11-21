@@ -25,6 +25,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/light"
 	"github.com/gonzalop/hago/internal/components/lock"
 	"github.com/gonzalop/hago/internal/components/number"
+	"github.com/gonzalop/hago/internal/components/scene"
 	selectcomp "github.com/gonzalop/hago/internal/components/select"
 	"github.com/gonzalop/hago/internal/components/sensor"
 	"github.com/gonzalop/hago/internal/components/siren"
@@ -52,8 +53,9 @@ var Domains = map[string]func(*entity.Manager) *entity.Component{
 	fan.Domain:           fan.Setup,
 	light.Domain:         light.Setup,
 	lock.Domain:          lock.Setup,
-	siren.Domain:         siren.Setup,
 	number.Domain:        number.Setup,
+	scene.Domain:         scene.Setup,
+	siren.Domain:         siren.Setup,
 	selectcomp.Domain:    selectcomp.Setup,
 	sensor.Domain:        sensor.Setup,
 	switchcomp.Domain:    switchcomp.Setup,
@@ -102,6 +104,9 @@ type Entry struct {
 func Check(c *config.Config, domain string) []Entry {
 	var out []Entry
 	for _, it := range c.PerPlatform(domain) {
+		if domain == scene.Domain {
+			it.Config = hassDomain(it.Config)
+		}
 		e := Entry{Item: it}
 		v, err := schema.PlatformSchemaBase.Validate(it.Config)
 		if err != nil {
@@ -123,6 +128,17 @@ func Check(c *config.Config, domain string) []Entry {
 		out = append(out, e)
 	}
 	return out
+}
+
+// hassDomain is scene's _hass_domain_validator: an entry without a
+// platform is a scene of the homeassistant platform.
+func hassDomain(v any) any {
+	if d, ok := v.(*pyval.Dict); ok {
+		if _, ok := d.GetStr("platform"); ok {
+			return d
+		}
+	}
+	return pyval.DictOf("platform", "homeassistant", "states", v)
 }
 
 // NotFoundMsg is IntegrationNotFound's message.

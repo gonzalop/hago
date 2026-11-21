@@ -51,7 +51,7 @@ from onboarding_transcript import english_translations  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(HERE, "..", "..", "testdata", "golden", "mqtt")
 PUBLISHED: list[list[Any]] = []
-PLATFORMS = ("binary_sensor", "button", "camera", "climate", "cover", "device_tracker", "event", "fan", "light", "lock", "number", "select", "sensor", "siren", "switch", "text", "update", "valve")
+PLATFORMS = ("binary_sensor", "button", "camera", "climate", "cover", "device_tracker", "event", "fan", "light", "lock", "number", "scene", "select", "sensor", "siren", "switch", "text", "update", "valve")
 
 
 async def fake_connect(self, client_available):
@@ -116,6 +116,8 @@ def records(hass, entry_id):
         state = s.state
         if s.domain == "button" and state not in ("unknown", "unavailable"):
             state = "{pressed}"  # the press time
+        if s.domain == "scene" and state not in ("unknown", "unavailable"):
+            state = "{activated}"  # the activation time
         if s.domain == "event" and state not in ("unknown", "unavailable"):
             state = "{triggered}"  # the event time
         attrs = plain(dict(s.attributes))
@@ -973,6 +975,14 @@ STEPS = [
     call("siren", "turn_on", "siren.mqtt_siren", volume_level=0.2),
     call("siren", "turn_off", "siren.mqtt_siren"),
     disc("siren", "bsr1", {"name": "Bad"}),
+    # Scenes: the activation publishes payload_on; without one it raises
+    # KeyError after the state is written.
+    disc("scene", "sc1", {"name": "Movie", "uniq_id": "sc1", "cmd_t": "sc1/set", "pl_on": "go", "ret": True,
+                          "icon": "mdi:movie"}),
+    call("scene", "turn_on", "scene.movie", transition=2),
+    disc("scene", "sc2", {"cmd_t": "sc2/set"}),
+    call("scene", "turn_on", "scene.mqtt_scene"),
+    disc("scene", "bsc1", {"name": "Bad"}),
     disc("event", "be1", {"state_topic": "be1"}),
     disc("event", "be2", {"state_topic": "be2", "event_types": ["a"], "device_class": "nope"}),
 ]

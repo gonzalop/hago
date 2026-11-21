@@ -72,7 +72,7 @@ func (l *mqttLogs) take() *pyval.List {
 }
 
 // mqttGoldenPlatforms is mqtt_cases.PLATFORMS.
-var mqttGoldenPlatforms = []string{"binary_sensor", "button", "camera", "climate", "cover", "device_tracker", "event", "fan", "light", "lock", "number", "select", "sensor", "siren", "switch", "text", "update", "valve"}
+var mqttGoldenPlatforms = []string{"binary_sensor", "button", "camera", "climate", "cover", "device_tracker", "event", "fan", "light", "lock", "number", "scene", "select", "sensor", "siren", "switch", "text", "update", "valve"}
 
 var mqttGoldenID = regexp.MustCompile(`[0-9A-HJKMNP-TV-Z]{26}|[0-9a-f]{32}`)
 
@@ -141,6 +141,9 @@ func mqttRecords(in *Instance, entryID string) *pyval.Dict {
 		st := s.State
 		if strings.HasPrefix(s.EntityID, "button.") && st != "unknown" && st != "unavailable" {
 			st = "{pressed}"
+		}
+		if strings.HasPrefix(s.EntityID, "scene.") && st != "unknown" && st != "unavailable" {
+			st = "{activated}"
 		}
 		if strings.HasPrefix(s.EntityID, "event.") && st != "unknown" && st != "unavailable" {
 			st = "{triggered}"

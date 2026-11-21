@@ -99,14 +99,14 @@ func TestMQTTDiscoveryShortcuts(t *testing.T) {
 		settleMQTT(in)
 	}
 	logs.take()
-	fire("homeassistant/scene/horn/config", `{"cmd_t": "horn/set", "uniq_id": "horn"}`)
-	if !hasLog(logs, "hago does not support MQTT scene discovery yet") {
-		t.Error("scene discovery not reported")
+	fire("homeassistant/vacuum/horn/config", `{"cmd_t": "horn/set", "uniq_id": "horn"}`)
+	if !hasLog(logs, "hago does not support MQTT vacuum discovery yet") {
+		t.Error("vacuum discovery not reported")
 	}
 	// Reported once, and the discovery is not left pending.
-	fire("homeassistant/scene/horn/config", `{"cmd_t": "horn/set", "uniq_id": "horn"}`)
+	fire("homeassistant/vacuum/horn/config", `{"cmd_t": "horn/set", "uniq_id": "horn"}`)
 	if hasLog(logs, "hago does not support") {
-		t.Error("scene discovery reported twice")
+		t.Error("vacuum discovery reported twice")
 	}
 
 	fire("homeassistant/device/hub/config", `{"dev": {"ids": "hub", "name": "Hub"}, "o": {"name": "app"},
