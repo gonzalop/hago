@@ -39,6 +39,7 @@ select
 sensor
 switch
 text
+valve
 
 # Stage 3 helpers
 input_boolean

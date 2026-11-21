@@ -48,7 +48,7 @@ from onboarding_transcript import english_translations  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(HERE, "..", "..", "testdata", "golden", "mqtt")
 PUBLISHED: list[list[Any]] = []
-PLATFORMS = ("binary_sensor", "button", "cover", "fan", "light", "lock", "number", "select", "sensor", "switch", "text")
+PLATFORMS = ("binary_sensor", "button", "cover", "fan", "light", "lock", "number", "select", "sensor", "switch", "text", "valve")
 
 
 async def fake_connect(self, client_available):
@@ -663,6 +663,55 @@ STEPS = [
     call("lock", "open", "lock.mqtt_lock"),
     fire("tlock", '{"s": "LOCKING"}'),
     disc("lock", "bl1", {"command_topic": "bl1", "code_format": "(["}),
+    # Binary valve with a state topic, custom states and a stop payload.
+    disc("valve", "tap", {"command_topic": "tap/set", "state_topic": "tap", "state_open": "on",
+                          "state_closed": "off", "payload_stop": "HALT", "device_class": "Water",
+                          "command_template": "cmd-{{ value }}", "unique_id": "tap1", "name": "Tap"}),
+    fire("tap", "on"),
+    fire("tap", "opening"),
+    fire("tap", "off"),
+    fire("tap", "closing"),
+    fire("tap", "bogus"),
+    fire("tap", "None"),
+    fire("tap", '{"state": "on"}'),
+    fire("tap", '{"position": 3}'),
+    fire("tap", ""),
+    call("valve", "open_valve", "valve.tap"),
+    call("valve", "close_valve", "valve.tap"),
+    call("valve", "stop_valve", "valve.tap"),
+    call("valve", "toggle", "valve.tap"),
+    # Position valve with a 0-255 range and JSON states.
+    disc("valve", "main", {"command_topic": "main/set", "state_topic": "main", "reports_position": True,
+                           "position_closed": 0, "position_open": 255, "payload_stop": "STOP",
+                           "command_template": '{"pos": {{ value }}, "pct": {{ position }}, '
+                                               '"max": {{ position_open }}}',
+                           "unique_id": "main1", "name": "Main"}),
+    fire("main", "128"),
+    fire("main", "0"),
+    fire("main", "300"),
+    fire("main", "opening"),
+    fire("main", "x"),
+    fire("main", '{"position": 64, "state": "closing"}'),
+    fire("main", '{"position": 255}'),
+    fire("main", '{"state": "opening"}'),
+    fire("main", '{"position": "y", "state": "z"}'),
+    fire("main", "None"),
+    call("valve", "set_valve_position", "valve.main", position=50),
+    call("valve", "open_valve", "valve.main"),
+    call("valve", "close_valve", "valve.main"),
+    call("valve", "toggle", "valve.main"),
+    # Optimistic valves.
+    disc("valve", "opt", {"command_topic": "opt/set", "payload_open": "O", "payload_close": None,
+                          "value_template": "{{ value_json.v }}"}),
+    call("valve", "open_valve", "valve.mqtt_valve"),
+    call("valve", "toggle", "valve.mqtt_valve"),
+    disc("valve", "optp", {"command_topic": "optp/set", "reports_position": True, "position_closed": 10,
+                           "position_open": 20, "name": "OptP"}),
+    call("valve", "set_valve_position", "valve.optp", position=10),
+    call("valve", "set_valve_position", "valve.optp", position=60),
+    call("valve", "close_valve", "valve.optp"),
+    disc("valve", "bv1", {"command_topic": "bv1", "reports_position": True, "state_open": "on"}),
+    disc("valve", "bv2", {"command_topic": "bv2", "device_class": "air"}),
 ]
 
 

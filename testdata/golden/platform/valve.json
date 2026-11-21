@@ -1,0 +1,2170 @@
+[
+ {
+  "name": "states and attributes",
+  "entities": [
+   {
+    "name": "Pos",
+    "attrs": {
+     "reports_position": true,
+     "current_valve_position": 50,
+     "device_class": "water"
+    }
+   },
+   {
+    "name": "Zero",
+    "attrs": {
+     "reports_position": true,
+     "current_valve_position": 0,
+     "is_closed": false
+    }
+   },
+   {
+    "name": "Pos none",
+    "attrs": {
+     "reports_position": true
+    }
+   },
+   {
+    "name": "Bool",
+    "attrs": {
+     "reports_position": false,
+     "is_closed": true,
+     "current_valve_position": 40
+    }
+   },
+   {
+    "name": "Bool none",
+    "attrs": {
+     "reports_position": false
+    }
+   },
+   {
+    "name": "Moving",
+    "attrs": {
+     "reports_position": false,
+     "is_closed": true,
+     "is_opening": true,
+     "is_closing": true
+    }
+   },
+   {
+    "name": "Desc",
+    "attrs": {
+     "current_valve_position": 30
+    },
+    "description": {
+     "key": "d",
+     "reports_position": true,
+     "device_class": "gas"
+    }
+   },
+   {
+    "name": "Attr wins",
+    "attrs": {
+     "reports_position": false,
+     "is_closed": false
+    },
+    "description": {
+     "key": "d",
+     "reports_position": true
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "valve.attr_wins": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Attr wins",
+       "supported_features": 0
+      }
+     },
+     "valve.bool": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Bool",
+       "supported_features": 0
+      }
+     },
+     "valve.bool_none": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "friendly_name": "Bool none",
+       "supported_features": 0
+      }
+     },
+     "valve.desc": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 30,
+       "device_class": "gas",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Moving",
+       "supported_features": 0
+      }
+     },
+     "valve.pos": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "device_class": "water",
+       "friendly_name": "Pos",
+       "supported_features": 0
+      }
+     },
+     "valve.pos_none": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "current_position": null,
+       "friendly_name": "Pos none",
+       "supported_features": 0
+      }
+     },
+     "valve.zero": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "friendly_name": "Zero",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      5,
+      {
+       "is_opening": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "valve.attr_wins": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Attr wins",
+       "supported_features": 0
+      }
+     },
+     "valve.bool": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Bool",
+       "supported_features": 0
+      }
+     },
+     "valve.bool_none": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "friendly_name": "Bool none",
+       "supported_features": 0
+      }
+     },
+     "valve.desc": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 30,
+       "device_class": "gas",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "valve.moving": {
+      "state": "closing",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Moving",
+       "supported_features": 0
+      }
+     },
+     "valve.pos": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "device_class": "water",
+       "friendly_name": "Pos",
+       "supported_features": 0
+      }
+     },
+     "valve.pos_none": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "current_position": null,
+       "friendly_name": "Pos none",
+       "supported_features": 0
+      }
+     },
+     "valve.zero": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "friendly_name": "Zero",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      5,
+      {
+       "is_closing": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "valve.attr_wins": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Attr wins",
+       "supported_features": 0
+      }
+     },
+     "valve.bool": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Bool",
+       "supported_features": 0
+      }
+     },
+     "valve.bool_none": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "friendly_name": "Bool none",
+       "supported_features": 0
+      }
+     },
+     "valve.desc": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 30,
+       "device_class": "gas",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "valve.moving": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Moving",
+       "supported_features": 0
+      }
+     },
+     "valve.pos": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "device_class": "water",
+       "friendly_name": "Pos",
+       "supported_features": 0
+      }
+     },
+     "valve.pos_none": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "current_position": null,
+       "friendly_name": "Pos none",
+       "supported_features": 0
+      }
+     },
+     "valve.zero": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "friendly_name": "Zero",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "current_valve_position": 0
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "valve.attr_wins": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Attr wins",
+       "supported_features": 0
+      }
+     },
+     "valve.bool": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Bool",
+       "supported_features": 0
+      }
+     },
+     "valve.bool_none": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "friendly_name": "Bool none",
+       "supported_features": 0
+      }
+     },
+     "valve.desc": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 30,
+       "device_class": "gas",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "valve.moving": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Moving",
+       "supported_features": 0
+      }
+     },
+     "valve.pos": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "device_class": "water",
+       "friendly_name": "Pos",
+       "supported_features": 0
+      }
+     },
+     "valve.pos_none": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "current_position": null,
+       "friendly_name": "Pos none",
+       "supported_features": 0
+      }
+     },
+     "valve.zero": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "friendly_name": "Zero",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      2,
+      {
+       "current_valve_position": 100
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "valve.attr_wins": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Attr wins",
+       "supported_features": 0
+      }
+     },
+     "valve.bool": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Bool",
+       "supported_features": 0
+      }
+     },
+     "valve.bool_none": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "friendly_name": "Bool none",
+       "supported_features": 0
+      }
+     },
+     "valve.desc": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 30,
+       "device_class": "gas",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "valve.moving": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Moving",
+       "supported_features": 0
+      }
+     },
+     "valve.pos": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "device_class": "water",
+       "friendly_name": "Pos",
+       "supported_features": 0
+      }
+     },
+     "valve.pos_none": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "friendly_name": "Pos none",
+       "supported_features": 0
+      }
+     },
+     "valve.zero": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "friendly_name": "Zero",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      4,
+      {
+       "is_closed": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "valve.attr_wins": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Attr wins",
+       "supported_features": 0
+      }
+     },
+     "valve.bool": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Bool",
+       "supported_features": 0
+      }
+     },
+     "valve.bool_none": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bool none",
+       "supported_features": 0
+      }
+     },
+     "valve.desc": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 30,
+       "device_class": "gas",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "valve.moving": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Moving",
+       "supported_features": 0
+      }
+     },
+     "valve.pos": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "device_class": "water",
+       "friendly_name": "Pos",
+       "supported_features": 0
+      }
+     },
+     "valve.pos_none": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "friendly_name": "Pos none",
+       "supported_features": 0
+      }
+     },
+     "valve.zero": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "friendly_name": "Zero",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "reports_position": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "valve.attr_wins": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Attr wins",
+       "supported_features": 0
+      }
+     },
+     "valve.bool": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Bool",
+       "supported_features": 0
+      }
+     },
+     "valve.bool_none": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bool none",
+       "supported_features": 0
+      }
+     },
+     "valve.desc": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 30,
+       "device_class": "gas",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "valve.moving": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Moving",
+       "supported_features": 0
+      }
+     },
+     "valve.pos": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "device_class": "water",
+       "friendly_name": "Pos",
+       "supported_features": 0
+      }
+     },
+     "valve.pos_none": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "friendly_name": "Pos none",
+       "supported_features": 0
+      }
+     },
+     "valve.zero": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "friendly_name": "Zero",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "valve.attr_wins": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Attr wins",
+       "supported_features": 0
+      }
+     },
+     "valve.bool": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Bool",
+       "supported_features": 0
+      }
+     },
+     "valve.bool_none": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bool none",
+       "supported_features": 0
+      }
+     },
+     "valve.desc": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 30,
+       "device_class": "gas",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "valve.moving": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Moving",
+       "supported_features": 0
+      }
+     },
+     "valve.pos": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "device_class": "water",
+       "friendly_name": "Pos",
+       "supported_features": 0
+      }
+     },
+     "valve.pos_none": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "friendly_name": "Pos none",
+       "supported_features": 0
+      }
+     },
+     "valve.zero": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Zero",
+       "supported_features": 0
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "services",
+  "entities": [
+   {
+    "name": "Full",
+    "attrs": {
+     "reports_position": true,
+     "supported_features": 15,
+     "current_valve_position": 50
+    },
+    "methods": {
+     "async_set_valve_position": {},
+     "async_stop_valve": {},
+     "async_open_valve": {},
+     "async_close_valve": {}
+    }
+   },
+   {
+    "name": "Simple",
+    "attrs": {
+     "reports_position": false,
+     "supported_features": 11,
+     "is_closed": false
+    },
+    "methods": {
+     "async_open_valve": {
+      "is_closed": false
+     },
+     "async_close_valve": {
+      "is_closed": true
+     },
+     "async_stop_valve": {
+      "is_opening": false,
+      "is_closing": false
+     }
+    }
+   },
+   {
+    "name": "Bare",
+    "attrs": {
+     "reports_position": false,
+     "supported_features": 15,
+     "is_closed": false
+    }
+   },
+   {
+    "name": "Moving",
+    "attrs": {
+     "reports_position": false,
+     "supported_features": 3,
+     "is_closed": false,
+     "is_opening": true
+    },
+    "methods": {
+     "async_open_valve": {},
+     "async_close_valve": {}
+    }
+   },
+   {
+    "name": "Broken",
+    "attrs": {
+     "reports_position": false,
+     "supported_features": 3,
+     "is_closed": true
+    },
+    "raise": {
+     "async_open_valve": "boom"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "valve",
+      "open_valve",
+      {
+       "entity_id": "valve.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_valve_position",
+      {
+       "position": 100
+      }
+     ]
+    ],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "valve",
+      "close_valve",
+      {
+       "entity_id": "valve.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_valve_position",
+      {
+       "position": 0
+      }
+     ]
+    ],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "valve",
+      "set_valve_position",
+      {
+       "entity_id": "valve.full",
+       "position": "30"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_valve_position",
+      {
+       "position": 30
+      }
+     ]
+    ],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "valve",
+      "set_valve_position",
+      {
+       "entity_id": "valve.full",
+       "position": 101
+      }
+     ]
+    },
+    "error": "MultipleInvalid: expected a percentage between 0 and 100 at 'position'",
+    "calls": [],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "valve",
+      "stop_valve",
+      {
+       "entity_id": "valve.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_stop_valve",
+      {}
+     ]
+    ],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "valve",
+      "toggle",
+      {
+       "entity_id": "valve.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_valve_position",
+      {
+       "position": 0
+      }
+     ]
+    ],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "valve",
+      "toggle",
+      {
+       "entity_id": "valve.simple"
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_close_valve",
+      {}
+     ]
+    ],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "valve",
+      "toggle",
+      {
+       "entity_id": "valve.simple"
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_open_valve",
+      {}
+     ]
+    ],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "is_closing": true
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "closing",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "valve",
+      "toggle",
+      {
+       "entity_id": "valve.simple"
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_stop_valve",
+      {}
+     ]
+    ],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "valve",
+      "toggle",
+      {
+       "entity_id": "valve.simple"
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_open_valve",
+      {}
+     ]
+    ],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "is_closing": true
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "closing",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "is_closing": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "valve",
+      "toggle",
+      {
+       "entity_id": "valve.simple"
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_open_valve",
+      {}
+     ]
+    ],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "valve",
+      "set_valve_position",
+      {
+       "entity_id": "valve.simple",
+       "position": 10
+      }
+     ]
+    },
+    "error": "ServiceNotSupported: service_not_supported",
+    "calls": [],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "valve",
+      "open_valve",
+      {
+       "entity_id": "valve.bare"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "valve",
+      "close_valve",
+      {
+       "entity_id": "valve.bare"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "valve",
+      "stop_valve",
+      {
+       "entity_id": "valve.bare"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "valve",
+      "toggle",
+      {
+       "entity_id": "valve.moving"
+      }
+     ]
+    },
+    "calls": [
+     [
+      3,
+      "async_close_valve",
+      {}
+     ]
+    ],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "valve",
+      "stop_valve",
+      {
+       "entity_id": "valve.moving"
+      }
+     ]
+    },
+    "error": "ServiceNotSupported: service_not_supported",
+    "calls": [],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "valve",
+      "toggle",
+      {
+       "entity_id": "valve.broken"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      4,
+      "async_open_valve",
+      {}
+     ]
+    ],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "valve",
+      "open_valve",
+      {
+       "entity_id": "all"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [
+     [
+      0,
+      "async_set_valve_position",
+      {
+       "position": 100
+      }
+     ],
+     [
+      1,
+      "async_open_valve",
+      {}
+     ],
+     [
+      3,
+      "async_open_valve",
+      {}
+     ],
+     [
+      4,
+      "async_open_valve",
+      {}
+     ]
+    ],
+    "states": {
+     "valve.bare": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "valve.broken": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "valve.full": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50,
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "valve.moving": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Moving",
+       "supported_features": 3
+      }
+     },
+     "valve.simple": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "friendly_name": "Simple",
+       "supported_features": 11
+      }
+     }
+    }
+   }
+  ]
+ }
+]

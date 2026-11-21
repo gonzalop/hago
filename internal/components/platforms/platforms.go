@@ -25,6 +25,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/sensor"
 	switchcomp "github.com/gonzalop/hago/internal/components/switch"
 	"github.com/gonzalop/hago/internal/components/text"
+	"github.com/gonzalop/hago/internal/components/valve"
 	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/metadata"
@@ -46,6 +47,7 @@ var Domains = map[string]func(*entity.Manager) *entity.Component{
 	sensor.Domain:       sensor.Setup,
 	switchcomp.Domain:   switchcomp.Setup,
 	text.Domain:         text.Setup,
+	valve.Domain:        valve.Setup,
 }
 
 const templateDomain = "template"
