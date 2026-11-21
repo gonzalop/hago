@@ -1,0 +1,1387 @@
+[
+ {
+  "name": "states and attributes",
+  "entities": [
+   {
+    "name": "Plain"
+   },
+   {
+    "name": "Full",
+    "attrs": {
+     "brand": "Acme",
+     "model": "C1",
+     "motion_detection_enabled": true,
+     "supported_features": 3
+    }
+   },
+   {
+    "name": "Empty brand",
+    "attrs": {
+     "brand": "",
+     "model": "",
+     "motion_detection_enabled": false
+    }
+   },
+   {
+    "name": "Rec",
+    "attrs": {
+     "is_recording": true,
+     "is_streaming": true
+    }
+   },
+   {
+    "name": "Stream",
+    "attrs": {
+     "is_streaming": true
+    }
+   },
+   {
+    "name": "Picture",
+    "attrs": {
+     "entity_picture": "/local/cam.png"
+    }
+   },
+   {
+    "name": "Off",
+    "attrs": {
+     "is_on": false
+    }
+   },
+   {
+    "description": {
+     "key": "d",
+     "name": "Desc",
+     "icon": "mdi:cctv"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "camera.desc": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1007",
+       "entity_picture": "/api/camera_proxy/camera.desc?token=1007",
+       "icon": "mdi:cctv",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "camera.empty_brand": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1002",
+       "entity_picture": "/api/camera_proxy/camera.empty_brand?token=1002",
+       "friendly_name": "Empty brand",
+       "supported_features": 0
+      }
+     },
+     "camera.full": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1001",
+       "model_name": "C1",
+       "brand": "Acme",
+       "motion_detection": true,
+       "entity_picture": "/api/camera_proxy/camera.full?token=1001",
+       "friendly_name": "Full",
+       "supported_features": 3
+      }
+     },
+     "camera.off": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1006",
+       "entity_picture": "/api/camera_proxy/camera.off?token=1006",
+       "friendly_name": "Off",
+       "supported_features": 0
+      }
+     },
+     "camera.picture": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1005",
+       "entity_picture": "/local/cam.png",
+       "friendly_name": "Picture",
+       "supported_features": 0
+      }
+     },
+     "camera.plain": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1000",
+       "entity_picture": "/api/camera_proxy/camera.plain?token=1000",
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     },
+     "camera.rec": {
+      "state": "recording",
+      "attributes": {
+       "access_token": "1003",
+       "entity_picture": "/api/camera_proxy/camera.rec?token=1003",
+       "friendly_name": "Rec",
+       "supported_features": 0
+      }
+     },
+     "camera.stream": {
+      "state": "streaming",
+      "attributes": {
+       "access_token": "1004",
+       "entity_picture": "/api/camera_proxy/camera.stream?token=1004",
+       "friendly_name": "Stream",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "method": [
+      0,
+      "async_update_token",
+      []
+     ]
+    },
+    "calls": [],
+    "states": {
+     "camera.desc": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1007",
+       "entity_picture": "/api/camera_proxy/camera.desc?token=1007",
+       "icon": "mdi:cctv",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "camera.empty_brand": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1002",
+       "entity_picture": "/api/camera_proxy/camera.empty_brand?token=1002",
+       "friendly_name": "Empty brand",
+       "supported_features": 0
+      }
+     },
+     "camera.full": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1001",
+       "model_name": "C1",
+       "brand": "Acme",
+       "motion_detection": true,
+       "entity_picture": "/api/camera_proxy/camera.full?token=1001",
+       "friendly_name": "Full",
+       "supported_features": 3
+      }
+     },
+     "camera.off": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1006",
+       "entity_picture": "/api/camera_proxy/camera.off?token=1006",
+       "friendly_name": "Off",
+       "supported_features": 0
+      }
+     },
+     "camera.picture": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1005",
+       "entity_picture": "/local/cam.png",
+       "friendly_name": "Picture",
+       "supported_features": 0
+      }
+     },
+     "camera.plain": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1008",
+       "entity_picture": "/api/camera_proxy/camera.plain?token=1008",
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     },
+     "camera.rec": {
+      "state": "recording",
+      "attributes": {
+       "access_token": "1003",
+       "entity_picture": "/api/camera_proxy/camera.rec?token=1003",
+       "friendly_name": "Rec",
+       "supported_features": 0
+      }
+     },
+     "camera.stream": {
+      "state": "streaming",
+      "attributes": {
+       "access_token": "1004",
+       "entity_picture": "/api/camera_proxy/camera.stream?token=1004",
+       "friendly_name": "Stream",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "method": [
+      0,
+      "async_update_token",
+      []
+     ]
+    },
+    "calls": [],
+    "states": {
+     "camera.desc": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1007",
+       "entity_picture": "/api/camera_proxy/camera.desc?token=1007",
+       "icon": "mdi:cctv",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "camera.empty_brand": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1002",
+       "entity_picture": "/api/camera_proxy/camera.empty_brand?token=1002",
+       "friendly_name": "Empty brand",
+       "supported_features": 0
+      }
+     },
+     "camera.full": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1001",
+       "model_name": "C1",
+       "brand": "Acme",
+       "motion_detection": true,
+       "entity_picture": "/api/camera_proxy/camera.full?token=1001",
+       "friendly_name": "Full",
+       "supported_features": 3
+      }
+     },
+     "camera.off": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1006",
+       "entity_picture": "/api/camera_proxy/camera.off?token=1006",
+       "friendly_name": "Off",
+       "supported_features": 0
+      }
+     },
+     "camera.picture": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1005",
+       "entity_picture": "/local/cam.png",
+       "friendly_name": "Picture",
+       "supported_features": 0
+      }
+     },
+     "camera.plain": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1009",
+       "entity_picture": "/api/camera_proxy/camera.plain?token=1009",
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     },
+     "camera.rec": {
+      "state": "recording",
+      "attributes": {
+       "access_token": "1003",
+       "entity_picture": "/api/camera_proxy/camera.rec?token=1003",
+       "friendly_name": "Rec",
+       "supported_features": 0
+      }
+     },
+     "camera.stream": {
+      "state": "streaming",
+      "attributes": {
+       "access_token": "1004",
+       "entity_picture": "/api/camera_proxy/camera.stream?token=1004",
+       "friendly_name": "Stream",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "is_recording": true
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "camera.desc": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1007",
+       "entity_picture": "/api/camera_proxy/camera.desc?token=1007",
+       "icon": "mdi:cctv",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "camera.empty_brand": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1002",
+       "entity_picture": "/api/camera_proxy/camera.empty_brand?token=1002",
+       "friendly_name": "Empty brand",
+       "supported_features": 0
+      }
+     },
+     "camera.full": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1001",
+       "model_name": "C1",
+       "brand": "Acme",
+       "motion_detection": true,
+       "entity_picture": "/api/camera_proxy/camera.full?token=1001",
+       "friendly_name": "Full",
+       "supported_features": 3
+      }
+     },
+     "camera.off": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1006",
+       "entity_picture": "/api/camera_proxy/camera.off?token=1006",
+       "friendly_name": "Off",
+       "supported_features": 0
+      }
+     },
+     "camera.picture": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1005",
+       "entity_picture": "/local/cam.png",
+       "friendly_name": "Picture",
+       "supported_features": 0
+      }
+     },
+     "camera.plain": {
+      "state": "recording",
+      "attributes": {
+       "access_token": "1009",
+       "entity_picture": "/api/camera_proxy/camera.plain?token=1009",
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     },
+     "camera.rec": {
+      "state": "recording",
+      "attributes": {
+       "access_token": "1003",
+       "entity_picture": "/api/camera_proxy/camera.rec?token=1003",
+       "friendly_name": "Rec",
+       "supported_features": 0
+      }
+     },
+     "camera.stream": {
+      "state": "streaming",
+      "attributes": {
+       "access_token": "1004",
+       "entity_picture": "/api/camera_proxy/camera.stream?token=1004",
+       "friendly_name": "Stream",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "is_recording": false,
+       "model": "M2"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "camera.desc": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1007",
+       "entity_picture": "/api/camera_proxy/camera.desc?token=1007",
+       "icon": "mdi:cctv",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "camera.empty_brand": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1002",
+       "entity_picture": "/api/camera_proxy/camera.empty_brand?token=1002",
+       "friendly_name": "Empty brand",
+       "supported_features": 0
+      }
+     },
+     "camera.full": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1001",
+       "model_name": "C1",
+       "brand": "Acme",
+       "motion_detection": true,
+       "entity_picture": "/api/camera_proxy/camera.full?token=1001",
+       "friendly_name": "Full",
+       "supported_features": 3
+      }
+     },
+     "camera.off": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1006",
+       "entity_picture": "/api/camera_proxy/camera.off?token=1006",
+       "friendly_name": "Off",
+       "supported_features": 0
+      }
+     },
+     "camera.picture": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1005",
+       "entity_picture": "/local/cam.png",
+       "friendly_name": "Picture",
+       "supported_features": 0
+      }
+     },
+     "camera.plain": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1009",
+       "model_name": "M2",
+       "entity_picture": "/api/camera_proxy/camera.plain?token=1009",
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     },
+     "camera.rec": {
+      "state": "recording",
+      "attributes": {
+       "access_token": "1003",
+       "entity_picture": "/api/camera_proxy/camera.rec?token=1003",
+       "friendly_name": "Rec",
+       "supported_features": 0
+      }
+     },
+     "camera.stream": {
+      "state": "streaming",
+      "attributes": {
+       "access_token": "1004",
+       "entity_picture": "/api/camera_proxy/camera.stream?token=1004",
+       "friendly_name": "Stream",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      5,
+      {
+       "entity_picture": null
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "camera.desc": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1007",
+       "entity_picture": "/api/camera_proxy/camera.desc?token=1007",
+       "icon": "mdi:cctv",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "camera.empty_brand": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1002",
+       "entity_picture": "/api/camera_proxy/camera.empty_brand?token=1002",
+       "friendly_name": "Empty brand",
+       "supported_features": 0
+      }
+     },
+     "camera.full": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1001",
+       "model_name": "C1",
+       "brand": "Acme",
+       "motion_detection": true,
+       "entity_picture": "/api/camera_proxy/camera.full?token=1001",
+       "friendly_name": "Full",
+       "supported_features": 3
+      }
+     },
+     "camera.off": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1006",
+       "entity_picture": "/api/camera_proxy/camera.off?token=1006",
+       "friendly_name": "Off",
+       "supported_features": 0
+      }
+     },
+     "camera.picture": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1005",
+       "entity_picture": "/api/camera_proxy/camera.picture?token=1005",
+       "friendly_name": "Picture",
+       "supported_features": 0
+      }
+     },
+     "camera.plain": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1009",
+       "model_name": "M2",
+       "entity_picture": "/api/camera_proxy/camera.plain?token=1009",
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     },
+     "camera.rec": {
+      "state": "recording",
+      "attributes": {
+       "access_token": "1003",
+       "entity_picture": "/api/camera_proxy/camera.rec?token=1003",
+       "friendly_name": "Rec",
+       "supported_features": 0
+      }
+     },
+     "camera.stream": {
+      "state": "streaming",
+      "attributes": {
+       "access_token": "1004",
+       "entity_picture": "/api/camera_proxy/camera.stream?token=1004",
+       "friendly_name": "Stream",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      6,
+      {
+       "is_on": true
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "camera.desc": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1007",
+       "entity_picture": "/api/camera_proxy/camera.desc?token=1007",
+       "icon": "mdi:cctv",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "camera.empty_brand": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1002",
+       "entity_picture": "/api/camera_proxy/camera.empty_brand?token=1002",
+       "friendly_name": "Empty brand",
+       "supported_features": 0
+      }
+     },
+     "camera.full": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1001",
+       "model_name": "C1",
+       "brand": "Acme",
+       "motion_detection": true,
+       "entity_picture": "/api/camera_proxy/camera.full?token=1001",
+       "friendly_name": "Full",
+       "supported_features": 3
+      }
+     },
+     "camera.off": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1006",
+       "entity_picture": "/api/camera_proxy/camera.off?token=1006",
+       "friendly_name": "Off",
+       "supported_features": 0
+      }
+     },
+     "camera.picture": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1005",
+       "entity_picture": "/api/camera_proxy/camera.picture?token=1005",
+       "friendly_name": "Picture",
+       "supported_features": 0
+      }
+     },
+     "camera.plain": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1009",
+       "model_name": "M2",
+       "entity_picture": "/api/camera_proxy/camera.plain?token=1009",
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     },
+     "camera.rec": {
+      "state": "recording",
+      "attributes": {
+       "access_token": "1003",
+       "entity_picture": "/api/camera_proxy/camera.rec?token=1003",
+       "friendly_name": "Rec",
+       "supported_features": 0
+      }
+     },
+     "camera.stream": {
+      "state": "streaming",
+      "attributes": {
+       "access_token": "1004",
+       "entity_picture": "/api/camera_proxy/camera.stream?token=1004",
+       "friendly_name": "Stream",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "camera.desc": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1007",
+       "entity_picture": "/api/camera_proxy/camera.desc?token=1007",
+       "icon": "mdi:cctv",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "camera.empty_brand": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1002",
+       "entity_picture": "/api/camera_proxy/camera.empty_brand?token=1002",
+       "friendly_name": "Empty brand",
+       "supported_features": 0
+      }
+     },
+     "camera.full": {
+      "state": "unavailable",
+      "attributes": {
+       "entity_picture": "/api/camera_proxy/camera.full?token=1001",
+       "friendly_name": "Full",
+       "supported_features": 3
+      }
+     },
+     "camera.off": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1006",
+       "entity_picture": "/api/camera_proxy/camera.off?token=1006",
+       "friendly_name": "Off",
+       "supported_features": 0
+      }
+     },
+     "camera.picture": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1005",
+       "entity_picture": "/api/camera_proxy/camera.picture?token=1005",
+       "friendly_name": "Picture",
+       "supported_features": 0
+      }
+     },
+     "camera.plain": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "1009",
+       "model_name": "M2",
+       "entity_picture": "/api/camera_proxy/camera.plain?token=1009",
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     },
+     "camera.rec": {
+      "state": "recording",
+      "attributes": {
+       "access_token": "1003",
+       "entity_picture": "/api/camera_proxy/camera.rec?token=1003",
+       "friendly_name": "Rec",
+       "supported_features": 0
+      }
+     },
+     "camera.stream": {
+      "state": "streaming",
+      "attributes": {
+       "access_token": "1004",
+       "entity_picture": "/api/camera_proxy/camera.stream?token=1004",
+       "friendly_name": "Stream",
+       "supported_features": 0
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "services",
+  "entities": [
+   {
+    "name": "Cam",
+    "methods": {
+     "async_turn_on": {
+      "is_on": true
+     },
+     "async_turn_off": {
+      "is_on": false
+     },
+     "async_enable_motion_detection": {
+      "motion_detection_enabled": true
+     }
+    },
+    "raise": {
+     "async_disable_motion_detection": "nope"
+    }
+   },
+   {
+    "name": "Bare"
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "camera.bare": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100b",
+       "entity_picture": "/api/camera_proxy/camera.bare?token=100b",
+       "friendly_name": "Bare",
+       "supported_features": 0
+      }
+     },
+     "camera.cam": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100a",
+       "entity_picture": "/api/camera_proxy/camera.cam?token=100a",
+       "friendly_name": "Cam",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "camera",
+      "turn_off",
+      {
+       "entity_id": "camera.cam"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_turn_off",
+      {}
+     ]
+    ],
+    "states": {
+     "camera.bare": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100b",
+       "entity_picture": "/api/camera_proxy/camera.bare?token=100b",
+       "friendly_name": "Bare",
+       "supported_features": 0
+      }
+     },
+     "camera.cam": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100a",
+       "entity_picture": "/api/camera_proxy/camera.cam?token=100a",
+       "friendly_name": "Cam",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "camera",
+      "turn_on",
+      {
+       "entity_id": "camera.cam"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_turn_on",
+      {}
+     ]
+    ],
+    "states": {
+     "camera.bare": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100b",
+       "entity_picture": "/api/camera_proxy/camera.bare?token=100b",
+       "friendly_name": "Bare",
+       "supported_features": 0
+      }
+     },
+     "camera.cam": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100a",
+       "entity_picture": "/api/camera_proxy/camera.cam?token=100a",
+       "friendly_name": "Cam",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "camera",
+      "turn_off",
+      {
+       "entity_id": "camera.bare"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "camera.bare": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100b",
+       "entity_picture": "/api/camera_proxy/camera.bare?token=100b",
+       "friendly_name": "Bare",
+       "supported_features": 0
+      }
+     },
+     "camera.cam": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100a",
+       "entity_picture": "/api/camera_proxy/camera.cam?token=100a",
+       "friendly_name": "Cam",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "camera",
+      "turn_on",
+      {
+       "entity_id": "camera.bare"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "camera.bare": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100b",
+       "entity_picture": "/api/camera_proxy/camera.bare?token=100b",
+       "friendly_name": "Bare",
+       "supported_features": 0
+      }
+     },
+     "camera.cam": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100a",
+       "entity_picture": "/api/camera_proxy/camera.cam?token=100a",
+       "friendly_name": "Cam",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "camera",
+      "enable_motion_detection",
+      {
+       "entity_id": "camera.cam"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_enable_motion_detection",
+      {}
+     ]
+    ],
+    "states": {
+     "camera.bare": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100b",
+       "entity_picture": "/api/camera_proxy/camera.bare?token=100b",
+       "friendly_name": "Bare",
+       "supported_features": 0
+      }
+     },
+     "camera.cam": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100a",
+       "motion_detection": true,
+       "entity_picture": "/api/camera_proxy/camera.cam?token=100a",
+       "friendly_name": "Cam",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "camera",
+      "disable_motion_detection",
+      {
+       "entity_id": "camera.cam"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: nope",
+    "calls": [
+     [
+      0,
+      "async_disable_motion_detection",
+      {}
+     ]
+    ],
+    "states": {
+     "camera.bare": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100b",
+       "entity_picture": "/api/camera_proxy/camera.bare?token=100b",
+       "friendly_name": "Bare",
+       "supported_features": 0
+      }
+     },
+     "camera.cam": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100a",
+       "motion_detection": true,
+       "entity_picture": "/api/camera_proxy/camera.cam?token=100a",
+       "friendly_name": "Cam",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "camera",
+      "enable_motion_detection",
+      {
+       "entity_id": "camera.bare"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "camera.bare": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100b",
+       "entity_picture": "/api/camera_proxy/camera.bare?token=100b",
+       "friendly_name": "Bare",
+       "supported_features": 0
+      }
+     },
+     "camera.cam": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100a",
+       "motion_detection": true,
+       "entity_picture": "/api/camera_proxy/camera.cam?token=100a",
+       "friendly_name": "Cam",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "camera",
+      "snapshot",
+      {
+       "entity_id": "camera.cam",
+       "filename": "/nonexistent/snap.jpg"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: path_not_allowed",
+    "calls": [],
+    "states": {
+     "camera.bare": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100b",
+       "entity_picture": "/api/camera_proxy/camera.bare?token=100b",
+       "friendly_name": "Bare",
+       "supported_features": 0
+      }
+     },
+     "camera.cam": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100a",
+       "motion_detection": true,
+       "entity_picture": "/api/camera_proxy/camera.cam?token=100a",
+       "friendly_name": "Cam",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "camera",
+      "snapshot",
+      {
+       "entity_id": "camera.cam",
+       "filename": "/nonexistent/{{ 'a' ~ 'b' }}.jpg"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: path_not_allowed",
+    "calls": [],
+    "states": {
+     "camera.bare": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100b",
+       "entity_picture": "/api/camera_proxy/camera.bare?token=100b",
+       "friendly_name": "Bare",
+       "supported_features": 0
+      }
+     },
+     "camera.cam": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100a",
+       "motion_detection": true,
+       "entity_picture": "/api/camera_proxy/camera.cam?token=100a",
+       "friendly_name": "Cam",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "camera",
+      "snapshot",
+      {
+       "entity_id": "camera.cam",
+       "filename": "{{ x"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: invalid template (TemplateSyntaxError: unexpected end of template, expected 'end of print statement'.) at 'filename'",
+    "calls": [],
+    "states": {
+     "camera.bare": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100b",
+       "entity_picture": "/api/camera_proxy/camera.bare?token=100b",
+       "friendly_name": "Bare",
+       "supported_features": 0
+      }
+     },
+     "camera.cam": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100a",
+       "motion_detection": true,
+       "entity_picture": "/api/camera_proxy/camera.cam?token=100a",
+       "friendly_name": "Cam",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "camera",
+      "snapshot",
+      {
+       "entity_id": "camera.cam"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: required key not provided at 'filename'",
+    "calls": [],
+    "states": {
+     "camera.bare": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100b",
+       "entity_picture": "/api/camera_proxy/camera.bare?token=100b",
+       "friendly_name": "Bare",
+       "supported_features": 0
+      }
+     },
+     "camera.cam": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100a",
+       "motion_detection": true,
+       "entity_picture": "/api/camera_proxy/camera.cam?token=100a",
+       "friendly_name": "Cam",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "camera",
+      "play_stream",
+      {
+       "entity_id": "camera.cam",
+       "media_player": "media_player.tv"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: stream_not_supported",
+    "calls": [],
+    "states": {
+     "camera.bare": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100b",
+       "entity_picture": "/api/camera_proxy/camera.bare?token=100b",
+       "friendly_name": "Bare",
+       "supported_features": 0
+      }
+     },
+     "camera.cam": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100a",
+       "motion_detection": true,
+       "entity_picture": "/api/camera_proxy/camera.cam?token=100a",
+       "friendly_name": "Cam",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "camera",
+      "play_stream",
+      {
+       "entity_id": "camera.cam",
+       "media_player": "light.tv"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: Entity ID 'light.tv' does not belong to domain 'media_player' at 'media_player'",
+    "calls": [],
+    "states": {
+     "camera.bare": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100b",
+       "entity_picture": "/api/camera_proxy/camera.bare?token=100b",
+       "friendly_name": "Bare",
+       "supported_features": 0
+      }
+     },
+     "camera.cam": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100a",
+       "motion_detection": true,
+       "entity_picture": "/api/camera_proxy/camera.cam?token=100a",
+       "friendly_name": "Cam",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "camera",
+      "play_stream",
+      {
+       "entity_id": "camera.cam",
+       "media_player": "media_player.tv",
+       "format": "mp4"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: value must be one of ['hls'] at 'format'",
+    "calls": [],
+    "states": {
+     "camera.bare": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100b",
+       "entity_picture": "/api/camera_proxy/camera.bare?token=100b",
+       "friendly_name": "Bare",
+       "supported_features": 0
+      }
+     },
+     "camera.cam": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100a",
+       "motion_detection": true,
+       "entity_picture": "/api/camera_proxy/camera.cam?token=100a",
+       "friendly_name": "Cam",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "camera",
+      "record",
+      {
+       "entity_id": "camera.cam",
+       "filename": "/nonexistent/r.mp4"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: record_not_supported",
+    "calls": [],
+    "states": {
+     "camera.bare": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100b",
+       "entity_picture": "/api/camera_proxy/camera.bare?token=100b",
+       "friendly_name": "Bare",
+       "supported_features": 0
+      }
+     },
+     "camera.cam": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100a",
+       "motion_detection": true,
+       "entity_picture": "/api/camera_proxy/camera.cam?token=100a",
+       "friendly_name": "Cam",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "camera",
+      "record",
+      {
+       "entity_id": "camera.cam",
+       "filename": "/nonexistent/r.mp4",
+       "duration": "x"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: expected int at 'duration'",
+    "calls": [],
+    "states": {
+     "camera.bare": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100b",
+       "entity_picture": "/api/camera_proxy/camera.bare?token=100b",
+       "friendly_name": "Bare",
+       "supported_features": 0
+      }
+     },
+     "camera.cam": {
+      "state": "idle",
+      "attributes": {
+       "access_token": "100a",
+       "motion_detection": true,
+       "entity_picture": "/api/camera_proxy/camera.cam?token=100a",
+       "friendly_name": "Cam",
+       "supported_features": 0
+      }
+     }
+    }
+   }
+  ]
+ }
+]

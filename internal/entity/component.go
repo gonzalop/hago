@@ -33,9 +33,30 @@ func (m *Manager) NewComponent(domain string, scanInterval time.Duration) *Compo
 	c.own = c.initPlatform(domain, domain, PlatformOptions{})
 	m.mu.Lock()
 	m.components[domain] = c
+	hooks := m.onComponent[domain]
 	m.mu.Unlock()
 	c.unsubStop = m.hass.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) { c.shutdown() })
+	for _, fn := range hooks {
+		fn(c)
+	}
 	return c
+}
+
+// OnComponent runs fn when the domain's component is created, for the
+// parts of a component's setup that live outside the entity model (its
+// views and websocket commands).
+// fn runs at once when the component already exists.
+func (m *Manager) OnComponent(domain string, fn func(*Component)) {
+	m.mu.Lock()
+	if m.onComponent == nil {
+		m.onComponent = map[string][]func(*Component){}
+	}
+	m.onComponent[domain] = append(m.onComponent[domain], fn)
+	c := m.components[domain]
+	m.mu.Unlock()
+	if c != nil {
+		fn(c)
+	}
 }
 
 // Domain is the entity domain.

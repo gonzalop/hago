@@ -2,6 +2,7 @@ package bootstrap
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log/slog"
 	"net"
@@ -13,8 +14,10 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/gonzalop/hago/internal/components/camera"
 	"github.com/gonzalop/hago/internal/components/mqtt"
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
 )
@@ -69,7 +72,7 @@ func (l *mqttLogs) take() *pyval.List {
 }
 
 // mqttGoldenPlatforms is mqtt_cases.PLATFORMS.
-var mqttGoldenPlatforms = []string{"binary_sensor", "button", "cover", "event", "fan", "light", "lock", "number", "select", "sensor", "switch", "text", "update", "valve"}
+var mqttGoldenPlatforms = []string{"binary_sensor", "button", "camera", "cover", "event", "fan", "light", "lock", "number", "select", "sensor", "switch", "text", "update", "valve"}
 
 var mqttGoldenID = regexp.MustCompile(`[0-9A-HJKMNP-TV-Z]{26}|[0-9a-f]{32}`)
 
@@ -124,6 +127,8 @@ func pairs(ps [][2]string) *pyval.List {
 	return out
 }
 
+var cameraTokenRE = regexp.MustCompile(`token=\w+`)
+
 // mqttRecords is mqtt_cases.records.
 func mqttRecords(in *Instance, entryID string) *pyval.Dict {
 	states := pyval.NewList()
@@ -140,7 +145,18 @@ func mqttRecords(in *Instance, entryID string) *pyval.Dict {
 		if strings.HasPrefix(s.EntityID, "event.") && st != "unknown" && st != "unavailable" {
 			st = "{triggered}"
 		}
-		states.Items = append(states.Items, pyval.NewList(s.EntityID, st, jsonRoundTrip(s.Attributes)))
+		attrs := jsonRoundTrip(s.Attributes)
+		if strings.HasPrefix(s.EntityID, "camera.") {
+			// The random access token.
+			d := attrs.(*pyval.Dict)
+			if _, ok := d.GetStr("access_token"); ok {
+				_ = d.Set("access_token", "{token}")
+			}
+			if p, ok := d.GetStr("entity_picture"); ok {
+				_ = d.Set("entity_picture", cameraTokenRE.ReplaceAllString(p.(string), "token={token}"))
+			}
+		}
+		states.Items = append(states.Items, pyval.NewList(s.EntityID, st, attrs))
 	}
 	ents := pyval.NewList()
 	list := in.Registries.Entities.List()
@@ -297,7 +313,7 @@ func TestMQTTGolden(t *testing.T) {
 		step := sv.(*pyval.Dict)
 		get := func(k string) any { v, _ := step.GetStr(k); return v }
 		got := pyval.NewDict()
-		var result any
+		var result, image any
 		switch get("op") {
 		case "start":
 		case "fire":
@@ -331,6 +347,17 @@ func TestMQTTGolden(t *testing.T) {
 				core.CallOptions{Blocking: true}); err != nil {
 				result = errorText(err)
 			}
+		case "image":
+			img, err := camera.GetImage(context.Background(), in.Entities, get("entity_id").(string), nil, nil)
+			if err != nil {
+				result = errorText(err)
+			} else {
+				runes := make([]rune, len(img.Content)) // latin-1
+				for i, b := range img.Content {
+					runes[i] = rune(b)
+				}
+				image = pyval.NewList(img.ContentType, string(runes))
+			}
 		case "call":
 			if _, err := in.Hass.Services.Call(context.Background(), get("domain").(string), get("service").(string),
 				get("data").(*pyval.Dict), core.CallOptions{Blocking: true}); err != nil {
@@ -342,6 +369,9 @@ func TestMQTTGolden(t *testing.T) {
 		settle()
 		if result != nil {
 			_ = got.Set("result", result)
+		}
+		if image != nil {
+			_ = got.Set("image", image)
 		}
 		rec := mqttRecords(in, entryID)
 		for i := range rec.Len() {
@@ -355,7 +385,7 @@ func TestMQTTGolden(t *testing.T) {
 		_ = got.Set("published", pub)
 		_ = got.Set("logs", logs.take())
 		gotN := mqttNormalize(got, ids, dir).(*pyval.Dict)
-		for _, k := range []string{"result", "states", "entities", "devices", "issues", "published", "logs"} {
+		for _, k := range []string{"result", "image", "states", "entities", "devices", "issues", "published", "logs"} {
 			w, _ := want.GetStr(k)
 			if k == "logs" && w != nil {
 				// shortcut: hago logs from one mqtt logger; the level
@@ -399,6 +429,9 @@ func errorClass(err error) string {
 func errorText(err error) string {
 	if e, ok := err.(*pyval.Error); ok {
 		return e.Error()
+	}
+	if errors.Is(err, entity.ErrNotImplemented) {
+		return "NotImplementedError: "
 	}
 	return errorClass(err) + ": " + err.Error()
 }

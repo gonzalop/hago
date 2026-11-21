@@ -42,6 +42,7 @@ text
 valve
 update
 event
+camera
 
 # Stage 3 helpers
 input_boolean
@@ -60,3 +61,4 @@ template
 # Stage 4 integrations
 file_upload
 mqtt
+web_rtc

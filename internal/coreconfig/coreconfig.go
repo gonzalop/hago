@@ -12,6 +12,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"sync"
 	"time"
 
@@ -116,6 +117,31 @@ func New(h *core.Hass, o Options) *Config {
 	h.SetTimeZone(time.UTC)
 	units.SetFor(h, units.Metric)
 	return c
+}
+
+// IsAllowedPath is is_allowed_path: path (or its parent when it does not
+// exist), resolved, is inside an allowlist_external_dirs directory.
+func (c *Config) IsAllowedPath(path string) bool {
+	p, err := filepath.Abs(path)
+	if err != nil {
+		return false
+	}
+	if _, err := os.Stat(p); err != nil {
+		p = filepath.Dir(p)
+	}
+	// Path.resolve(strict=False) resolves what exists.
+	if r, err := filepath.EvalSymlinks(p); err == nil {
+		p = r
+	}
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	for _, d := range c.allowDirs {
+		d = filepath.Clean(d)
+		if p == d || strings.HasPrefix(p, d+string(filepath.Separator)) || d == string(filepath.Separator) {
+			return true
+		}
+	}
+	return false
 }
 
 func isDockerEnv() bool {

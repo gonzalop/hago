@@ -199,6 +199,33 @@ func (m *Manager) SetUserLookup(f func(userID string) (found, admin bool)) {
 	m.mu.Unlock()
 }
 
+// Templates is the template engine entity services use: Check is
+// cv.template's compile check and Render Template.async_render.
+type Templates struct {
+	Check  func(src string) error
+	Render func(src string) (any, error)
+}
+
+// SetTemplates sets the template engine of entity services.
+func (m *Manager) SetTemplates(t Templates) {
+	m.mu.Lock()
+	m.templates = t
+	m.mu.Unlock()
+}
+
+// Templates returns the template engine of entity services; its funcs are
+// nil before SetTemplates.
+func (m *Manager) Templates() Templates {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return m.templates
+}
+
+// IsAllowedPath is hass.config.is_allowed_path; false without the option.
+func (m *Manager) IsAllowedPath(path string) bool {
+	return m.opts.IsAllowedPath != nil && m.opts.IsAllowedPath(path)
+}
+
 // checkUser raises UnknownUser for a call from a user that does not exist
 // and Unauthorized for an admin-only service called by a non-admin.
 func (m *Manager) checkUser(s Service, call *core.ServiceCall) error {

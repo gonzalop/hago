@@ -16,6 +16,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/components/binarysensor"
 	"github.com/gonzalop/hago/internal/components/button"
+	"github.com/gonzalop/hago/internal/components/camera"
 	"github.com/gonzalop/hago/internal/components/cover"
 	"github.com/gonzalop/hago/internal/components/event"
 	"github.com/gonzalop/hago/internal/components/fan"
@@ -40,6 +41,7 @@ import (
 var Domains = map[string]func(*entity.Manager) *entity.Component{
 	binarysensor.Domain: binarysensor.Setup,
 	button.Domain:       button.Setup,
+	camera.Domain:       camera.Setup,
 	cover.Domain:        cover.Setup,
 	event.Domain:        event.Setup,
 	fan.Domain:          fan.Setup,
@@ -53,6 +55,10 @@ var Domains = map[string]func(*entity.Manager) *entity.Component{
 	update.Domain:       update.Setup,
 	valve.Domain:        valve.Setup,
 }
+
+// Dependencies are the integrations a domain in Domains sets up first
+// (manifest dependencies hago has beyond http).
+var Dependencies = map[string][]string{camera.Domain: {camera.WebRTCDomain}}
 
 const templateDomain = "template"
 
@@ -156,6 +162,11 @@ func Setup(o Options) ([]string, error) {
 		}
 		if o.Entities.Component(domain) == nil {
 			Domains[domain](o.Entities)
+		}
+		for _, d := range Dependencies[domain] {
+			if !slices.Contains(comps, d) {
+				comps = append(comps, d)
+			}
 		}
 		comps = append(comps, domain)
 		added, err := setupDomain(o, domain)

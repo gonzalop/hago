@@ -23,6 +23,7 @@ import os
 import re
 import sys
 import tempfile
+import types
 from typing import Any
 
 sys.path.insert(0, ".")
@@ -32,6 +33,8 @@ import pytest_homeassistant.patch_time  # noqa: E402, F401
 from pytest_homeassistant.common import async_fire_mqtt_message  # noqa: E402
 
 from homeassistant import bootstrap, config as conf_util, config_entries, loader  # noqa: E402
+# Imported before the log capture: img_util logs whether libturbojpeg loads.
+from homeassistant.components import camera  # noqa: E402
 from homeassistant.components.mqtt import client as mqtt_client  # noqa: E402
 from homeassistant.components.mqtt.const import MQTT_CONNECTION_STATE  # noqa: E402
 from homeassistant.core import HomeAssistant  # noqa: E402
@@ -48,7 +51,7 @@ from onboarding_transcript import english_translations  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(HERE, "..", "..", "testdata", "golden", "mqtt")
 PUBLISHED: list[list[Any]] = []
-PLATFORMS = ("binary_sensor", "button", "cover", "event", "fan", "light", "lock", "number", "select", "sensor", "switch", "text", "update", "valve")
+PLATFORMS = ("binary_sensor", "button", "camera", "cover", "event", "fan", "light", "lock", "number", "select", "sensor", "switch", "text", "update", "valve")
 
 
 async def fake_connect(self, client_available):
@@ -115,7 +118,14 @@ def records(hass, entry_id):
             state = "{pressed}"  # the press time
         if s.domain == "event" and state not in ("unknown", "unavailable"):
             state = "{triggered}"  # the event time
-        states.append([s.entity_id, state, plain(dict(s.attributes))])
+        attrs = plain(dict(s.attributes))
+        if s.domain == "camera":
+            # The random access token.
+            if "access_token" in attrs:
+                attrs["access_token"] = "{token}"
+            if "entity_picture" in attrs:
+                attrs["entity_picture"] = re.sub(r"token=\w+", "token={token}", attrs["entity_picture"])
+        states.append([s.entity_id, state, attrs])
     ents = []
     for e in sorted(er.async_get(hass).entities.values(), key=lambda e: e.entity_id):
         if e.platform != "mqtt":
@@ -172,8 +182,10 @@ async def run(steps):
         capture = Capture()
         logging.getLogger().addHandler(capture)
         logging.getLogger().setLevel(logging.INFO)
-        # mqtt's dependencies: the bare instance has no http server.
+        # mqtt's dependencies: the bare instance has no http server (camera
+        # registers views on it).
         hass.config.components.update({"http", "file_upload"})
+        hass.http = types.SimpleNamespace(register_view=lambda view: None)
         config = await conf_util.async_hass_config_yaml(hass)
         if not await async_setup_component(hass, "mqtt", config):
             raise RuntimeError("mqtt setup failed")
@@ -210,6 +222,9 @@ async def run(steps):
                         dst.write(src.read())
                 elif op == "reload":
                     await hass.services.async_call("mqtt", "reload", {}, blocking=True)
+                elif op == "image":
+                    img = await camera.async_get_image(hass, step["entity_id"])
+                    rec["image"] = [img.content_type, img.content.decode("latin-1")]
                 elif op == "call":
                     await hass.services.async_call(step["domain"], step["service"], step["data"], blocking=True)
                 else:
@@ -235,6 +250,10 @@ def disc(component, object_id, payload, node=None):
 
 def call(domain, service, entity_id, **data):
     return {"op": "call", "domain": domain, "service": service, "data": {"entity_id": entity_id, **data}}
+
+
+def image(entity_id):
+    return {"op": "image", "entity_id": entity_id}
 
 
 def fire(topic, payload, retain=False):
@@ -778,6 +797,24 @@ STEPS = [
     fire("evt", '{"t": "single", "n": 3}'),
     fire("evt", '{"x": 1}'),
     fire("evt", "not json"),
+    # Camera images, raw and base64, served by async_get_image.
+    disc("camera", "cam", {"topic": "cam/img", "name": "Cam", "uniq_id": "cam1",
+                           "json_attributes_topic": "cam/attr"}),
+    image("camera.cam"),
+    fire("cam/img", "jpeg-bytes"),
+    image("camera.cam"),
+    fire("cam/attr", '{"access_token": "x", "brand": "b", "model_name": "m", "motion_detection": true, "o": 1}'),
+    disc("camera", "b64", {"topic": "cam/b64", "image_encoding": "b64", "name": "B64"}),
+    fire("cam/b64", "aGVs\nbG8=xx"),
+    image("camera.b64"),
+    fire("cam/b64", "aGVsbG8"),
+    image("camera.b64"),
+    fire("cam/img", ""),
+    image("camera.cam"),
+    call("camera", "turn_off", "camera.cam"),
+    image("camera.nope"),
+    disc("camera", "bc1", {"topic": "bc1", "image_encoding": "b32"}),
+    disc("camera", "bc2", {"name": "No topic"}),
     disc("event", "be1", {"state_topic": "be1"}),
     disc("event", "be2", {"state_topic": "be2", "event_types": ["a"], "device_class": "nope"}),
 ]

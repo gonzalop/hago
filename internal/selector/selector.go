@@ -72,6 +72,9 @@ func configSchema(fields ...schema.Field) schema.Validator {
 // enums are the base component enums filters name as
 // <domain>.<enum>.<member>: member name to value.
 var enums = map[string]map[string]any{
+	// camera.FeatureOnOff and FeatureStream (camera imports wsapi, which
+	// imports this package).
+	"camera.CameraEntityFeature": {"ON_OFF": int64(1), "STREAM": int64(2)},
 	"cover.CoverEntityFeature": {"OPEN": cover.FeatureOpen, "CLOSE": cover.FeatureClose,
 		"SET_POSITION": cover.FeatureSetPosition, "STOP": cover.FeatureStop, "OPEN_TILT": cover.FeatureOpenTilt,
 		"CLOSE_TILT": cover.FeatureCloseTilt, "STOP_TILT": cover.FeatureStopTilt,

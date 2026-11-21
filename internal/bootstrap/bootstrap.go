@@ -22,6 +22,7 @@ import (
 	authcomp "github.com/gonzalop/hago/internal/components/auth"
 	"github.com/gonzalop/hago/internal/components/blueprint"
 	"github.com/gonzalop/hago/internal/components/brands"
+	"github.com/gonzalop/hago/internal/components/camera"
 	configcomp "github.com/gonzalop/hago/internal/components/config"
 	"github.com/gonzalop/hago/internal/components/counter"
 	"github.com/gonzalop/hago/internal/components/fileupload"
@@ -163,7 +164,8 @@ func Start(o Options) (*Instance, error) {
 	if err != nil {
 		return nil, err
 	}
-	m := entity.NewManager(h, reg, entity.Options{Log: o.Log, Customize: cfg.Customize})
+	m := entity.NewManager(h, reg, entity.Options{Log: o.Log, Customize: cfg.Customize,
+		IsAllowedPath: cfg.IsAllowedPath})
 	if err := m.LoadRestoreState(false); err != nil {
 		return nil, err
 	}
@@ -177,6 +179,9 @@ func Start(o Options) (*Instance, error) {
 				return nil
 			}
 			c := setup(m)
+			for _, d := range platforms.Dependencies[domain] {
+				cfg.Components().Add(d)
+			}
 			cfg.Components().Add(domain)
 			return c
 		}})
@@ -224,12 +229,27 @@ func Start(o Options) (*Instance, error) {
 		}
 		templates := template.NewProductionEnv(h, cfg, m)
 		templates.Loader = customTemplates.Get
+		m.SetTemplates(entity.Templates{
+			Check: func(src string) error {
+				if !template.IsTemplateString(src) {
+					return nil
+				}
+				if _, err := templates.Compile(src); err != nil {
+					return template.AsError(err)
+				}
+				return nil
+			},
+			Render: func(src string) (any, error) {
+				v, _, err := templates.RenderHA(src, nil, template.RenderOptions{ParseResult: true})
+				return v, err
+			}})
 		in.WS, err = wsapi.Setup(h, wsapi.Options{Auth: am, HTTP: srv, Config: cfg, Entities: m, Log: o.Log, Templates: templates,
 			Progress: func() *pyval.Dict { return runningProgress(cfg, started, in.running) }})
 		if err != nil {
 			in.Stop(context.Background())
 			return nil, err
 		}
+		camera.RegisterAPI(m, srv, in.WS, o.Log)
 		ob, err := onboarding.Load(h, am)
 		if err != nil {
 			in.Stop(context.Background())

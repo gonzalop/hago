@@ -40,6 +40,8 @@ type Options struct {
 	// GroupMembers returns the members of a group entity (new-style group
 	// helpers); old-style group.* states are expanded without it.
 	GroupMembers func(entityID string) ([]string, bool)
+	// IsAllowedPath is hass.config.is_allowed_path.
+	IsAllowedPath func(path string) bool
 }
 
 // Manager holds the entity model state of one instance: the hass.data
@@ -64,6 +66,8 @@ type Manager struct {
 	seq             uint64
 	restore         *restoreData
 	users           func(userID string) (found, admin bool)
+	templates       Templates
+	onComponent     map[string][]func(*Component)
 }
 
 // NewManager creates the entity model for h. It listens for registry
