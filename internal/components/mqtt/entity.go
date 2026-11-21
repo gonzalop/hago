@@ -76,6 +76,7 @@ func (v *valueTemplate) render(payload any, def any) (any, error) {
 	if v == nil || v.t == nil {
 		return payload, nil
 	}
+	v.t.renders.Add(1)
 	if v.t.static {
 		return v.t.src, nil
 	}

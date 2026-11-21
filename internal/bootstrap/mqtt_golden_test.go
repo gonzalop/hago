@@ -69,7 +69,7 @@ func (l *mqttLogs) take() *pyval.List {
 }
 
 // mqttGoldenPlatforms is mqtt_cases.PLATFORMS.
-var mqttGoldenPlatforms = []string{"binary_sensor", "button", "cover", "fan", "light", "lock", "number", "select", "sensor", "switch", "text", "valve"}
+var mqttGoldenPlatforms = []string{"binary_sensor", "button", "cover", "fan", "light", "lock", "number", "select", "sensor", "switch", "text", "update", "valve"}
 
 var mqttGoldenID = regexp.MustCompile(`[0-9A-HJKMNP-TV-Z]{26}|[0-9a-f]{32}`)
 
@@ -326,12 +326,12 @@ func TestMQTTGolden(t *testing.T) {
 		case "reload":
 			if _, err := in.Hass.Services.Call(context.Background(), mqtt.Domain, "reload", pyval.NewDict(),
 				core.CallOptions{Blocking: true}); err != nil {
-				result = errorClass(err) + ": " + err.Error()
+				result = errorText(err)
 			}
 		case "call":
 			if _, err := in.Hass.Services.Call(context.Background(), get("domain").(string), get("service").(string),
 				get("data").(*pyval.Dict), core.CallOptions{Blocking: true}); err != nil {
-				result = errorClass(err) + ": " + err.Error()
+				result = errorText(err)
 			}
 		default:
 			t.Fatalf("op %v", get("op"))
@@ -390,4 +390,12 @@ func errorClass(err error) string {
 		return "ServiceValidationError"
 	}
 	return "HomeAssistantError"
+}
+
+// errorText is "<class>: <message>" as the golden records an exception.
+func errorText(err error) string {
+	if e, ok := err.(*pyval.Error); ok {
+		return e.Error()
+	}
+	return errorClass(err) + ": " + err.Error()
 }

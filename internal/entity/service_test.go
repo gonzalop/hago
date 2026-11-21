@@ -165,3 +165,41 @@ func TestExtractFromService(t *testing.T) {
 		t.Fatalf("all minus excluded %v", all)
 	}
 }
+
+func TestEntityServiceUsers(t *testing.T) {
+	e := newEnv(t, nil)
+	c := e.m.NewComponent("light", 0)
+	l := newLamp("A", 0)
+	if err := c.AddEntities(context.Background(), []Entity{l}, false); err != nil {
+		t.Fatal(err)
+	}
+	run := func(_ context.Context, ent Entity, _ *core.ServiceCall) (any, error) {
+		ent.(*lamp).record("ran")
+		return nil, nil
+	}
+	c.RegisterEntityService("admin", Service{AdminOnly: true, Func: run})
+	c.RegisterEntityService("any", Service{Func: run})
+	e.m.SetUserLookup(func(uid string) (bool, bool) { return uid != "ghost", uid == "root" })
+	as := func(service, uid string) error {
+		_, err := e.hass.Services.Call(context.Background(), "light", service, pyval.DictOf("entity_id", "light.a"),
+			core.CallOptions{Blocking: true, Context: &core.Context{UserID: uid}})
+		return err
+	}
+	for _, tc := range []struct {
+		service, uid string
+		unknown, ok  bool
+	}{
+		{"admin", "", false, true}, {"admin", "root", false, true}, {"admin", "bob", false, false},
+		{"admin", "ghost", true, false}, {"any", "bob", false, true}, {"any", "ghost", true, false},
+	} {
+		err := as(tc.service, tc.uid)
+		ua, isUA := errors.AsType[*core.Unauthorized](err)
+		switch {
+		case tc.ok && err != nil, !tc.ok && !isUA, isUA && (ua.UserID != "") != tc.unknown:
+			t.Errorf("%s as %q: %v", tc.service, tc.uid, err)
+		}
+	}
+	if len(l.calls) != 3 {
+		t.Fatalf("calls %v", l.calls)
+	}
+}

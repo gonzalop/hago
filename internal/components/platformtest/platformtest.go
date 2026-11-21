@@ -405,6 +405,13 @@ func checkError(t *testing.T, label string, got error, want *string) {
 		if errors.Is(got, entity.ErrNotImplemented) && strings.HasPrefix(*want, "NotImplementedError") {
 			return
 		}
+		// HA's test instance has no translations: the message is the key.
+		if tr, ok := errors.AsType[*core.TranslatedError](got); ok {
+			if tr.Tr.Key != msg {
+				t.Errorf("%s: error key %q, want %q", label, tr.Tr.Key, msg)
+			}
+			return
+		}
 		if got.Error() != msg {
 			t.Errorf("%s: error %q, want %q", label, got.Error(), msg)
 		}

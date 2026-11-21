@@ -48,7 +48,7 @@ from onboarding_transcript import english_translations  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(HERE, "..", "..", "testdata", "golden", "mqtt")
 PUBLISHED: list[list[Any]] = []
-PLATFORMS = ("binary_sensor", "button", "cover", "fan", "light", "lock", "number", "select", "sensor", "switch", "text", "valve")
+PLATFORMS = ("binary_sensor", "button", "cover", "fan", "light", "lock", "number", "select", "sensor", "switch", "text", "update", "valve")
 
 
 async def fake_connect(self, client_available):
@@ -712,6 +712,48 @@ STEPS = [
     call("valve", "close_valve", "valve.optp"),
     disc("valve", "bv1", {"command_topic": "bv1", "reports_position": True, "state_open": "on"}),
     disc("valve", "bv2", {"command_topic": "bv2", "device_class": "air"}),
+    # Update with plain and JSON state payloads and a latest version topic.
+    disc("update", "fw", {"state_topic": "fw/state", "command_topic": "fw/set", "payload_install": "INSTALL",
+                          "latest_version_topic": "fw/latest", "name": "Fw", "unique_id": "fw1",
+                          "title": "Firmware", "release_url": "https://example.com/notes",
+                          "device_class": "Firmware", "display_precision": 1,
+                          "entity_picture": "https://example.com/p.png"}),
+    fire("fw/state", "1.0.0"),
+    fire("fw/latest", "1.1.0"),
+    fire("fw/state", '{"installed_version": "1.0.0", "latest_version": "1.2.0", "title": "T", '
+                     '"release_summary": "S", "release_url": "https://example.com/r", '
+                     '"entity_picture": "https://example.com/e.png"}'),
+    fire("fw/state", '{"update_percentage": 30}'),
+    fire("fw/state", '{"update_percentage": null}'),
+    fire("fw/state", '{"in_progress": true}'),
+    fire("fw/state", '{"in_progress": false, "update_percentage": 50}'),
+    fire("fw/state", '{"bogus": 1}'),
+    fire("fw/state", '{"release_url": "notaurl"}'),
+    fire("fw/state", '{"update_percentage": 101}'),
+    fire("fw/state", "{}"),
+    fire("fw/state", ""),
+    fire("fw/state", "[1, 2]"),
+    fire("fw/state", "2.5"),
+    fire("fw/state", "null"),
+    fire("fw/latest", ""),
+    call("update", "install", "update.fw"),
+    call("update", "skip", "update.fw"),
+    call("update", "clear_skipped", "update.fw"),
+    # Templates, no command topic.
+    disc("update", "tpl", {"state_topic": "tpl", "value_template": "{{ value_json.v }}",
+                           "latest_version_template": "{{ value_json.l }}", "latest_version_topic": "tpl/l"}),
+    fire("tpl", '{"v": "1.0"}'),
+    fire("tpl", '{"x": 1}'),
+    fire("tpl", "not json"),
+    fire("tpl/l", '{"l": "2.0"}'),
+    fire("tpl/l", '{"x": 1}'),
+    call("update", "install", "update.mqtt_update"),
+    # A command topic without payload_install, and invalid configs.
+    disc("update", "np", {"state_topic": "np", "command_topic": "np/set", "name": "NP"}),
+    fire("np", '{"installed_version": "1", "latest_version": "2"}'),
+    call("update", "install", "update.np"),
+    disc("update", "bu1", {"state_topic": "bu1", "display_precision": -1}),
+    disc("update", "bu2", {"command_topic": "bu2"}),
 ]
 
 

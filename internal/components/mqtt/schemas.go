@@ -4,11 +4,13 @@ package mqtt
 // validators of util.py the platforms use.
 
 import (
+	"fmt"
 	"log/slog"
 	"net/url"
 	"slices"
 	"sort"
 	"strings"
+	"sync/atomic"
 	"unicode/utf8"
 
 	"github.com/gonzalop/hago/internal/pyval"
@@ -52,6 +54,14 @@ var sharedOptions = []string{
 type tmpl struct {
 	src    string
 	static bool
+	// renders counts async_render_with_possible_json_value calls, for
+	// Template.__repr__.
+	renders atomic.Int64
+}
+
+// String is Template.__repr__.
+func (t *tmpl) String() string {
+	return fmt.Sprintf("Template<template=(%s) renders=%d>", t.src, t.renders.Load())
 }
 
 // templateV is cv.template.

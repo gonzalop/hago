@@ -40,6 +40,7 @@ sensor
 switch
 text
 valve
+update
 
 # Stage 3 helpers
 input_boolean

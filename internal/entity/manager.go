@@ -63,6 +63,7 @@ type Manager struct {
 	trCache         map[[3]string]map[string]string
 	seq             uint64
 	restore         *restoreData
+	users           func(userID string) (found, admin bool)
 }
 
 // NewManager creates the entity model for h. It listens for registry

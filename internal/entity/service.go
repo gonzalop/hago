@@ -36,8 +36,10 @@ type Service struct {
 	// classes (a nil element matches no device class).
 	DeviceClasses    []*string
 	SupportsResponse core.SupportsResponse
-	Func             ServiceFunc
-	Batched          BatchedServiceFunc
+	// AdminOnly refuses calls from users that are not admins.
+	AdminOnly bool
+	Func      ServiceFunc
+	Batched   BatchedServiceFunc
 }
 
 // entityServiceFieldKeys is cv.ENTITY_SERVICE_FIELDS' keys.
@@ -105,9 +107,14 @@ func (p *Platform) RegisterEntityService(name string, s Service) {
 	}, s)
 }
 
-// resolveEntities is _resolve_entity_service_call_entities (without user
-// permissions, which arrive with auth).
+// resolveEntities is _resolve_entity_service_call_entities.
+//
+// shortcut: a non-admin user may call every entity; HA filters the
+// candidates by the user's entity permissions.
 func (m *Manager) resolveEntities(entities func() []Entity, s Service, call *core.ServiceCall) ([]Entity, error) {
+	if err := m.checkUser(s, call); err != nil {
+		return nil, err
+	}
 	data := call.Data
 	if data == nil {
 		data = pyval.NewDict()
@@ -182,6 +189,33 @@ func notSupported(call *core.ServiceCall, entityID string) error {
 		TranslationKey:    "service_not_supported",
 		Placeholders:      map[string]string{"domain": call.Domain, "service": call.Service, "entity_id": entityID},
 	}
+}
+
+// SetUserLookup sets how entity service calls find their user (found and
+// admin by user id); without it calls are not checked.
+func (m *Manager) SetUserLookup(f func(userID string) (found, admin bool)) {
+	m.mu.Lock()
+	m.users = f
+	m.mu.Unlock()
+}
+
+// checkUser raises UnknownUser for a call from a user that does not exist
+// and Unauthorized for an admin-only service called by a non-admin.
+func (m *Manager) checkUser(s Service, call *core.ServiceCall) error {
+	m.mu.Lock()
+	users := m.users
+	m.mu.Unlock()
+	if users == nil || call.Context == nil || call.Context.UserID == "" {
+		return nil
+	}
+	found, admin := users(call.Context.UserID)
+	if !found {
+		return &core.Unauthorized{Context: call.Context, UserID: call.Context.UserID} // UnknownUser
+	}
+	if !admin && s.AdminOnly {
+		return &core.Unauthorized{Context: call.Context}
+	}
+	return nil
 }
 
 // entityServiceCall is entity_service_call / batched_entity_service_call.

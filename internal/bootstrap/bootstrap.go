@@ -199,6 +199,10 @@ func Start(o Options) (*Instance, error) {
 		return nil, err
 	}
 	in.Auth = am
+	m.SetUserLookup(func(uid string) (bool, bool) {
+		u := am.User(uid)
+		return u != nil, u != nil && u.IsAdmin()
+	})
 	if o.HTTP {
 		notifications := persistentnotification.New(h)
 		yamlCfg.NotifySetupError = notifications.NotifySetupError

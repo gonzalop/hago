@@ -1,0 +1,6293 @@
+[
+ {
+  "name": "states and attributes",
+  "entities": [
+   {
+    "name": "Current",
+    "attrs": {
+     "installed_version": "1.0.0",
+     "latest_version": "1.0.0"
+    }
+   },
+   {
+    "name": "Newer",
+    "attrs": {
+     "installed_version": "1.0.0",
+     "latest_version": "1.1.0",
+     "title": "Firmware",
+     "release_url": "https://example.com/r",
+     "release_summary": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+     "auto_update": true
+    }
+   },
+   {
+    "name": "Older",
+    "attrs": {
+     "installed_version": "2.0",
+     "latest_version": "1.0"
+    }
+   },
+   {
+    "name": "Unknown",
+    "attrs": {
+     "installed_version": "1.0"
+    }
+   },
+   {
+    "name": "Special",
+    "attrs": {
+     "installed_version": "1.0",
+     "latest_version": "dev"
+    }
+   },
+   {
+    "name": "Special same",
+    "attrs": {
+     "installed_version": "latest",
+     "latest_version": "stable"
+    }
+   },
+   {
+    "name": "Odd",
+    "attrs": {
+     "installed_version": "1.0",
+     "latest_version": "abc"
+    }
+   },
+   {
+    "name": "Progress",
+    "attrs": {
+     "installed_version": "1.0.0",
+     "latest_version": "1.1.0",
+     "supported_features": 4,
+     "in_progress": true,
+     "update_percentage": 42.5
+    }
+   },
+   {
+    "name": "No progress",
+    "attrs": {
+     "installed_version": "1.0.0",
+     "latest_version": "1.1.0",
+     "in_progress": true,
+     "update_percentage": 10
+    }
+   },
+   {
+    "name": "Desc",
+    "attrs": {
+     "installed_version": "1.0.0",
+     "latest_version": "1.1.0"
+    },
+    "description": {
+     "key": "d",
+     "device_class": "firmware",
+     "display_precision": 2
+    }
+   },
+   {
+    "name": "Precision",
+    "attrs": {
+     "installed_version": "1.0.0",
+     "latest_version": "1.1.0",
+     "display_precision": 1
+    },
+    "description": {
+     "key": "d",
+     "display_precision": 3
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "update.current": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.0.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Current",
+       "supported_features": 0
+      }
+     },
+     "update.desc": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 2,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "device_class": "firmware",
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "update.newer": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+       "release_url": "https://example.com/r",
+       "skipped_version": null,
+       "title": "Firmware",
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Newer",
+       "supported_features": 0
+      }
+     },
+     "update.no_progress": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No progress",
+       "supported_features": 0
+      }
+     },
+     "update.odd": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "abc",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Odd",
+       "supported_features": 0
+      }
+     },
+     "update.older": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "2.0",
+       "in_progress": false,
+       "latest_version": "1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Older",
+       "supported_features": 0
+      }
+     },
+     "update.precision": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 1,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Precision",
+       "supported_features": 0
+      }
+     },
+     "update.progress": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": 42.5,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Progress",
+       "supported_features": 4
+      }
+     },
+     "update.special": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "dev",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Special",
+       "supported_features": 0
+      }
+     },
+     "update.special_same": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "latest",
+       "in_progress": false,
+       "latest_version": "stable",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Special same",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "latest_version": "1.0.0"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "update.current": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.0.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Current",
+       "supported_features": 0
+      }
+     },
+     "update.desc": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 2,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "device_class": "firmware",
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "update.newer": {
+      "state": "off",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.0.0",
+       "release_summary": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+       "release_url": "https://example.com/r",
+       "skipped_version": null,
+       "title": "Firmware",
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Newer",
+       "supported_features": 0
+      }
+     },
+     "update.no_progress": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No progress",
+       "supported_features": 0
+      }
+     },
+     "update.odd": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "abc",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Odd",
+       "supported_features": 0
+      }
+     },
+     "update.older": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "2.0",
+       "in_progress": false,
+       "latest_version": "1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Older",
+       "supported_features": 0
+      }
+     },
+     "update.precision": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 1,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Precision",
+       "supported_features": 0
+      }
+     },
+     "update.progress": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": 42.5,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Progress",
+       "supported_features": 4
+      }
+     },
+     "update.special": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "dev",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Special",
+       "supported_features": 0
+      }
+     },
+     "update.special_same": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "latest",
+       "in_progress": false,
+       "latest_version": "stable",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Special same",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "installed_version": null
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "update.current": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.0.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Current",
+       "supported_features": 0
+      }
+     },
+     "update.desc": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 2,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "device_class": "firmware",
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "update.newer": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": null,
+       "in_progress": false,
+       "latest_version": "1.0.0",
+       "release_summary": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+       "release_url": "https://example.com/r",
+       "skipped_version": null,
+       "title": "Firmware",
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Newer",
+       "supported_features": 0
+      }
+     },
+     "update.no_progress": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No progress",
+       "supported_features": 0
+      }
+     },
+     "update.odd": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "abc",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Odd",
+       "supported_features": 0
+      }
+     },
+     "update.older": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "2.0",
+       "in_progress": false,
+       "latest_version": "1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Older",
+       "supported_features": 0
+      }
+     },
+     "update.precision": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 1,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Precision",
+       "supported_features": 0
+      }
+     },
+     "update.progress": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": 42.5,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Progress",
+       "supported_features": 4
+      }
+     },
+     "update.special": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "dev",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Special",
+       "supported_features": 0
+      }
+     },
+     "update.special_same": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "latest",
+       "in_progress": false,
+       "latest_version": "stable",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Special same",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      7,
+      {
+       "in_progress": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "update.current": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.0.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Current",
+       "supported_features": 0
+      }
+     },
+     "update.desc": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 2,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "device_class": "firmware",
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "update.newer": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": null,
+       "in_progress": false,
+       "latest_version": "1.0.0",
+       "release_summary": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+       "release_url": "https://example.com/r",
+       "skipped_version": null,
+       "title": "Firmware",
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Newer",
+       "supported_features": 0
+      }
+     },
+     "update.no_progress": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No progress",
+       "supported_features": 0
+      }
+     },
+     "update.odd": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "abc",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Odd",
+       "supported_features": 0
+      }
+     },
+     "update.older": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "2.0",
+       "in_progress": false,
+       "latest_version": "1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Older",
+       "supported_features": 0
+      }
+     },
+     "update.precision": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 1,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Precision",
+       "supported_features": 0
+      }
+     },
+     "update.progress": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Progress",
+       "supported_features": 4
+      }
+     },
+     "update.special": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "dev",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Special",
+       "supported_features": 0
+      }
+     },
+     "update.special_same": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "latest",
+       "in_progress": false,
+       "latest_version": "stable",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Special same",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      7,
+      {
+       "in_progress": null
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "update.current": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.0.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Current",
+       "supported_features": 0
+      }
+     },
+     "update.desc": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 2,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "device_class": "firmware",
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "update.newer": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": null,
+       "in_progress": false,
+       "latest_version": "1.0.0",
+       "release_summary": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+       "release_url": "https://example.com/r",
+       "skipped_version": null,
+       "title": "Firmware",
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Newer",
+       "supported_features": 0
+      }
+     },
+     "update.no_progress": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No progress",
+       "supported_features": 0
+      }
+     },
+     "update.odd": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "abc",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Odd",
+       "supported_features": 0
+      }
+     },
+     "update.older": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "2.0",
+       "in_progress": false,
+       "latest_version": "1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Older",
+       "supported_features": 0
+      }
+     },
+     "update.precision": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 1,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Precision",
+       "supported_features": 0
+      }
+     },
+     "update.progress": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Progress",
+       "supported_features": 4
+      }
+     },
+     "update.special": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "dev",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Special",
+       "supported_features": 0
+      }
+     },
+     "update.special_same": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "latest",
+       "in_progress": false,
+       "latest_version": "stable",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Special same",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      7,
+      {
+       "in_progress": true,
+       "update_percentage": 100
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "update.current": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.0.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Current",
+       "supported_features": 0
+      }
+     },
+     "update.desc": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 2,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "device_class": "firmware",
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "update.newer": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": null,
+       "in_progress": false,
+       "latest_version": "1.0.0",
+       "release_summary": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+       "release_url": "https://example.com/r",
+       "skipped_version": null,
+       "title": "Firmware",
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Newer",
+       "supported_features": 0
+      }
+     },
+     "update.no_progress": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No progress",
+       "supported_features": 0
+      }
+     },
+     "update.odd": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "abc",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Odd",
+       "supported_features": 0
+      }
+     },
+     "update.older": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "2.0",
+       "in_progress": false,
+       "latest_version": "1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Older",
+       "supported_features": 0
+      }
+     },
+     "update.precision": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 1,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Precision",
+       "supported_features": 0
+      }
+     },
+     "update.progress": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": 100,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Progress",
+       "supported_features": 4
+      }
+     },
+     "update.special": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "dev",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Special",
+       "supported_features": 0
+      }
+     },
+     "update.special_same": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "latest",
+       "in_progress": false,
+       "latest_version": "stable",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Special same",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      3,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "update.current": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.0.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Current",
+       "supported_features": 0
+      }
+     },
+     "update.desc": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 2,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "device_class": "firmware",
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "update.newer": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": null,
+       "in_progress": false,
+       "latest_version": "1.0.0",
+       "release_summary": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+       "release_url": "https://example.com/r",
+       "skipped_version": null,
+       "title": "Firmware",
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Newer",
+       "supported_features": 0
+      }
+     },
+     "update.no_progress": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No progress",
+       "supported_features": 0
+      }
+     },
+     "update.odd": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "abc",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Odd",
+       "supported_features": 0
+      }
+     },
+     "update.older": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "2.0",
+       "in_progress": false,
+       "latest_version": "1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Older",
+       "supported_features": 0
+      }
+     },
+     "update.precision": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 1,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Precision",
+       "supported_features": 0
+      }
+     },
+     "update.progress": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": 100,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Progress",
+       "supported_features": 4
+      }
+     },
+     "update.special": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "dev",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Special",
+       "supported_features": 0
+      }
+     },
+     "update.special_same": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "latest",
+       "in_progress": false,
+       "latest_version": "stable",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Special same",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unavailable",
+      "attributes": {
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "services",
+  "entities": [
+   {
+    "name": "Full",
+    "attrs": {
+     "installed_version": "1.0.0",
+     "latest_version": "1.1.0",
+     "supported_features": 15
+    },
+    "methods": {
+     "async_install": {
+      "installed_version": "1.1.0"
+     }
+    }
+   },
+   {
+    "name": "Basic",
+    "attrs": {
+     "installed_version": "1.0",
+     "latest_version": "2.0",
+     "supported_features": 1
+    },
+    "methods": {
+     "async_install": {}
+    }
+   },
+   {
+    "name": "Bare",
+    "attrs": {
+     "installed_version": "1.0.0",
+     "latest_version": "1.1.0",
+     "supported_features": 1
+    }
+   },
+   {
+    "name": "Auto",
+    "attrs": {
+     "installed_version": "1.0.0",
+     "latest_version": "1.1.0",
+     "auto_update": true
+    }
+   },
+   {
+    "name": "No install",
+    "attrs": {
+     "installed_version": "1.0.0",
+     "latest_version": "1.1.0"
+    }
+   },
+   {
+    "name": "Broken",
+    "attrs": {
+     "installed_version": "1.0.0",
+     "latest_version": "1.1.0",
+     "supported_features": 1
+    },
+    "raise": {
+     "async_install": "boom"
+    }
+   },
+   {
+    "name": "Busy",
+    "attrs": {
+     "installed_version": "1.0.0",
+     "latest_version": "1.1.0",
+     "supported_features": 5,
+     "in_progress": true
+    },
+    "methods": {
+     "async_install": {}
+    }
+   },
+   {
+    "name": "Busy none",
+    "attrs": {
+     "installed_version": "1.0.0",
+     "latest_version": "1.1.0",
+     "supported_features": 5,
+     "in_progress": null
+    },
+    "methods": {
+     "async_install": {}
+    }
+   },
+   {
+    "name": "Unknown",
+    "attrs": {
+     "installed_version": "1.0",
+     "supported_features": 1
+    },
+    "methods": {
+     "async_install": {}
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "2.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "install",
+      {
+       "entity_id": "update.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_install",
+      {
+       "version": null,
+       "backup": false
+      }
+     ]
+    ],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "2.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "install",
+      {
+       "entity_id": "update.full"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: no_update_available",
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "2.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "install",
+      {
+       "entity_id": "update.full",
+       "version": "0.9",
+       "backup": "yes"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_install",
+      {
+       "version": "0.9",
+       "backup": true
+      }
+     ]
+    ],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "2.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "install",
+      {
+       "entity_id": "update.basic",
+       "version": "1.5"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: specific_version_not_supported",
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "2.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "install",
+      {
+       "entity_id": "update.basic",
+       "backup": true
+      }
+     ]
+    },
+    "error": "HomeAssistantError: backup_not_supported",
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "2.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "install",
+      {
+       "entity_id": "update.basic"
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_install",
+      {
+       "version": null,
+       "backup": false
+      }
+     ]
+    ],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "2.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "install",
+      {
+       "entity_id": "update.bare"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "2.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "install",
+      {
+       "entity_id": "update.no_install"
+      }
+     ]
+    },
+    "error": "ServiceNotSupported: service_not_supported",
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "2.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "install",
+      {
+       "entity_id": "update.broken"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      5,
+      "async_install",
+      {
+       "version": null,
+       "backup": false
+      }
+     ]
+    ],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "2.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "install",
+      {
+       "entity_id": "update.busy"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: update_in_progress",
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "2.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "install",
+      {
+       "entity_id": "update.busy_none"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: update_in_progress",
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "2.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "install",
+      {
+       "entity_id": "update.unknown"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: no_update_available",
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "2.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "install",
+      {
+       "entity_id": "update.unknown",
+       "version": "2.0"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: specific_version_not_supported",
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "2.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "skip",
+      {
+       "entity_id": "update.basic"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "2.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": "2.0",
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "latest_version": "3.0"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "3.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "skip",
+      {
+       "entity_id": "update.basic"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "3.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": "3.0",
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "clear_skipped",
+      {
+       "entity_id": "update.basic"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "3.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "skip",
+      {
+       "entity_id": "update.basic"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": "3.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": "3.0",
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "installed_version": "3.0"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "3.0",
+       "in_progress": false,
+       "latest_version": "3.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "skip",
+      {
+       "entity_id": "update.basic"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: no_update_available_to_skip",
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "3.0",
+       "in_progress": false,
+       "latest_version": "3.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "skip",
+      {
+       "entity_id": "update.auto"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: skip_not_supported",
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "3.0",
+       "in_progress": false,
+       "latest_version": "3.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "clear_skipped",
+      {
+       "entity_id": "update.auto"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: clear_skipped_not_supported",
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "3.0",
+       "in_progress": false,
+       "latest_version": "3.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "skip",
+      {
+       "entity_id": "update.unknown"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: unknown_version_to_skip",
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "3.0",
+       "in_progress": false,
+       "latest_version": "3.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "skip",
+      {
+       "entity_id": "update.no_install"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "3.0",
+       "in_progress": false,
+       "latest_version": "3.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "on",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": "1.1.0",
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "update",
+      "skip",
+      {
+       "entity_id": "all"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: no_update_available_to_skip",
+    "calls": [],
+    "states": {
+     "update.auto": {
+      "state": "on",
+      "attributes": {
+       "auto_update": true,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Auto",
+       "supported_features": 0
+      }
+     },
+     "update.bare": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": "1.1.0",
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "update.basic": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "3.0",
+       "in_progress": false,
+       "latest_version": "3.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Basic",
+       "supported_features": 1
+      }
+     },
+     "update.broken": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": "1.1.0",
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "update.busy": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": true,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": "1.1.0",
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy",
+       "supported_features": 5
+      }
+     },
+     "update.busy_none": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": null,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": "1.1.0",
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Busy none",
+       "supported_features": 5
+      }
+     },
+     "update.full": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.1.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "update.no_install": {
+      "state": "off",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0.0",
+       "in_progress": false,
+       "latest_version": "1.1.0",
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": "1.1.0",
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "No install",
+       "supported_features": 0
+      }
+     },
+     "update.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "auto_update": false,
+       "display_precision": 0,
+       "installed_version": "1.0",
+       "in_progress": false,
+       "latest_version": null,
+       "release_summary": null,
+       "release_url": null,
+       "skipped_version": null,
+       "title": null,
+       "update_percentage": null,
+       "entity_picture": "/api/brands/integration/update/icon.png",
+       "friendly_name": "Unknown",
+       "supported_features": 1
+      }
+     }
+    }
+   }
+  ]
+ }
+]
