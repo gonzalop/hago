@@ -51,7 +51,7 @@ from onboarding_transcript import english_translations  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(HERE, "..", "..", "testdata", "golden", "mqtt")
 PUBLISHED: list[list[Any]] = []
-PLATFORMS = ("binary_sensor", "button", "camera", "climate", "cover", "device_tracker", "event", "fan", "light", "lock", "number", "select", "sensor", "switch", "text", "update", "valve")
+PLATFORMS = ("binary_sensor", "button", "camera", "climate", "cover", "device_tracker", "event", "fan", "light", "lock", "number", "select", "sensor", "siren", "switch", "text", "update", "valve")
 
 
 async def fake_connect(self, client_available):
@@ -941,6 +941,38 @@ STEPS = [
     fire("dt3/attr", '{"latitude": 0.0, "longitude": 0.0}'),
     disc("device_tracker", "bdt1", {"name": "Bad"}),
     disc("device_tracker", "bdt2", {"src_type": "car", "stat_t": "bdt2"}),
+    # Sirens: JSON command payloads with the turn_on arguments, JSON state
+    # payloads with the attributes; an optimistic one with a command
+    # template and no duration; a "None" command template publishes nothing.
+    disc("siren", "sr1", {"name": "Horn", "uniq_id": "sr1", "cmd_t": "sr1/set", "stat_t": "sr1",
+                          "av_tones": ["ping", "pong"]}),
+    call("siren", "turn_on", "siren.horn", tone="ping", duration=3, volume_level=0.4),
+    fire("sr1", "ON"),
+    fire("sr1", '{"state": "OFF", "tone": "pong", "duration": 5}'),
+    fire("sr1", '{"duration": 5}'),
+    fire("sr1", '{"volume_level": 2}'),
+    fire("sr1", '{"tone": "nope"}'),
+    fire("sr1", "[1]"),
+    fire("sr1", "bogus"),
+    fire("sr1", "{}"),
+    fire("sr1", '{"state": "weird"}'),
+    fire("sr1", "None"),
+    call("siren", "turn_off", "siren.horn"),
+    call("siren", "toggle", "siren.horn"),
+    disc("siren", "sr2", {"name": "Bell", "cmd_t": "sr2/set", "sup_dur": False, "av_tones": "a",
+                          "cmd_tpl": "{{ value }} {{ tone | default('x') }} {{ volume_level | default(0) }}"}),
+    call("siren", "turn_on", "siren.bell", tone="a", volume_level=0.5, duration=9),
+    call("siren", "turn_off", "siren.bell"),
+    call("siren", "toggle", "siren.bell"),
+    disc("siren", "sr3", {"cmd_t": "sr3/set", "cmd_tpl": "None", "cmd_off_tpl": "off {{ state }}", "stat_t": "sr3",
+                          "stat_val_tpl": "{{ value_json.s }}", "stat_on": "wail", "stat_off": "quiet",
+                          "sup_vol": False}),
+    fire("sr3", '{"s": "wail"}'),
+    fire("sr3", '{"s": "quiet"}'),
+    fire("sr3", '{"s": ""}'),
+    call("siren", "turn_on", "siren.mqtt_siren", volume_level=0.2),
+    call("siren", "turn_off", "siren.mqtt_siren"),
+    disc("siren", "bsr1", {"name": "Bad"}),
     disc("event", "be1", {"state_topic": "be1"}),
     disc("event", "be2", {"state_topic": "be2", "event_types": ["a"], "device_class": "nope"}),
 ]

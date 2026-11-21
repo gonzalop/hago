@@ -1,0 +1,2564 @@
+[
+ {
+  "name": "states and tones",
+  "entities": [
+   {
+    "name": "On",
+    "attrs": {
+     "is_on": true,
+     "supported_features": 31,
+     "available_tones": [
+      "ding",
+      "dong",
+      3
+     ]
+    }
+   },
+   {
+    "name": "Off",
+    "attrs": {
+     "is_on": false,
+     "supported_features": 3,
+     "available_tones": [
+      "ding",
+      "dong",
+      3
+     ]
+    }
+   },
+   {
+    "name": "Unknown"
+   },
+   {
+    "name": "Named",
+    "attrs": {
+     "supported_features": 4,
+     "available_tones": {
+      "1": "fire",
+      "2": "police"
+     }
+    }
+   },
+   {
+    "name": "Desc",
+    "attrs": {
+     "supported_features": 4
+    },
+    "description": {
+     "key": "d",
+     "available_tones": [
+      "a",
+      "b"
+     ],
+     "icon": "mdi:bell"
+    }
+   },
+   {
+    "name": "Attr wins",
+    "attrs": {
+     "supported_features": 4,
+     "available_tones": [
+      "x"
+     ]
+    },
+    "description": {
+     "key": "d",
+     "available_tones": [
+      "a"
+     ]
+    }
+   },
+   {
+    "name": "None wins",
+    "attrs": {
+     "supported_features": 4,
+     "available_tones": null
+    },
+    "description": {
+     "key": "d",
+     "available_tones": [
+      "a"
+     ]
+    }
+   },
+   {
+    "name": "Empty",
+    "attrs": {
+     "supported_features": 4,
+     "available_tones": []
+    }
+   },
+   {
+    "name": "No tones",
+    "attrs": {
+     "supported_features": 4
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "siren.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [
+        "x"
+       ],
+       "friendly_name": "Attr wins",
+       "supported_features": 4
+      }
+     },
+     "siren.desc": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [
+        "a",
+        "b"
+       ],
+       "icon": "mdi:bell",
+       "friendly_name": "Desc",
+       "supported_features": 4
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 4
+      }
+     },
+     "siren.named": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 4
+      }
+     },
+     "siren.no_tones": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "No tones",
+       "supported_features": 4
+      }
+     },
+     "siren.none_wins": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "None wins",
+       "supported_features": 4
+      }
+     },
+     "siren.off": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Off",
+       "supported_features": 3
+      }
+     },
+     "siren.on": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "On",
+       "supported_features": 31
+      }
+     },
+     "siren.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      2,
+      {
+       "is_on": true
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "siren.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [
+        "x"
+       ],
+       "friendly_name": "Attr wins",
+       "supported_features": 4
+      }
+     },
+     "siren.desc": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [
+        "a",
+        "b"
+       ],
+       "icon": "mdi:bell",
+       "friendly_name": "Desc",
+       "supported_features": 4
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 4
+      }
+     },
+     "siren.named": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 4
+      }
+     },
+     "siren.no_tones": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "No tones",
+       "supported_features": 4
+      }
+     },
+     "siren.none_wins": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "None wins",
+       "supported_features": 4
+      }
+     },
+     "siren.off": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Off",
+       "supported_features": 3
+      }
+     },
+     "siren.on": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "On",
+       "supported_features": 31
+      }
+     },
+     "siren.unknown": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "supported_features": 7
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "siren.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [
+        "x"
+       ],
+       "friendly_name": "Attr wins",
+       "supported_features": 4
+      }
+     },
+     "siren.desc": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [
+        "a",
+        "b"
+       ],
+       "icon": "mdi:bell",
+       "friendly_name": "Desc",
+       "supported_features": 4
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 4
+      }
+     },
+     "siren.named": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 4
+      }
+     },
+     "siren.no_tones": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "No tones",
+       "supported_features": 4
+      }
+     },
+     "siren.none_wins": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "None wins",
+       "supported_features": 4
+      }
+     },
+     "siren.off": {
+      "state": "off",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Off",
+       "supported_features": 7
+      }
+     },
+     "siren.on": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "On",
+       "supported_features": 31
+      }
+     },
+     "siren.unknown": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "siren.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [
+        "x"
+       ],
+       "friendly_name": "Attr wins",
+       "supported_features": 4
+      }
+     },
+     "siren.desc": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [
+        "a",
+        "b"
+       ],
+       "icon": "mdi:bell",
+       "friendly_name": "Desc",
+       "supported_features": 4
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 4
+      }
+     },
+     "siren.named": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 4
+      }
+     },
+     "siren.no_tones": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "No tones",
+       "supported_features": 4
+      }
+     },
+     "siren.none_wins": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "None wins",
+       "supported_features": 4
+      }
+     },
+     "siren.off": {
+      "state": "off",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Off",
+       "supported_features": 7
+      }
+     },
+     "siren.on": {
+      "state": "unavailable",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "On",
+       "supported_features": 31
+      }
+     },
+     "siren.unknown": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "services",
+  "entities": [
+   {
+    "name": "Full",
+    "attrs": {
+     "is_on": false,
+     "supported_features": 31,
+     "available_tones": [
+      "ding",
+      "dong",
+      3
+     ]
+    },
+    "methods": {
+     "async_turn_on": {
+      "is_on": true
+     },
+     "async_turn_off": {
+      "is_on": false
+     }
+    }
+   },
+   {
+    "name": "Plain",
+    "attrs": {
+     "is_on": false,
+     "supported_features": 3
+    },
+    "methods": {
+     "async_turn_on": {
+      "is_on": true
+     },
+     "async_turn_off": {
+      "is_on": false
+     }
+    }
+   },
+   {
+    "name": "On only",
+    "attrs": {
+     "is_on": false,
+     "supported_features": 1
+    },
+    "methods": {
+     "async_turn_on": {
+      "is_on": true
+     },
+     "async_turn_off": {
+      "is_on": false
+     }
+    }
+   },
+   {
+    "name": "Named",
+    "attrs": {
+     "is_on": true,
+     "supported_features": 7,
+     "available_tones": {
+      "1": "fire",
+      "2": "police"
+     }
+    },
+    "methods": {
+     "async_turn_on": {
+      "is_on": true
+     },
+     "async_turn_off": {
+      "is_on": false
+     }
+    }
+   },
+   {
+    "name": "Empty",
+    "attrs": {
+     "supported_features": 5,
+     "available_tones": []
+    },
+    "methods": {
+     "async_turn_on": {
+      "is_on": true
+     },
+     "async_turn_off": {
+      "is_on": false
+     }
+    }
+   },
+   {
+    "name": "Untoned",
+    "attrs": {
+     "supported_features": 5
+    },
+    "methods": {
+     "async_turn_on": {
+      "is_on": true
+     },
+     "async_turn_off": {
+      "is_on": false
+     }
+    }
+   },
+   {
+    "name": "Broken",
+    "attrs": {
+     "is_on": false,
+     "supported_features": 3
+    },
+    "raise": {
+     "async_turn_on": "boom"
+    }
+   },
+   {
+    "name": "Bare",
+    "attrs": {
+     "supported_features": 3
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "off",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "on",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "turn_on",
+      {
+       "entity_id": "siren.full",
+       "tone": "dong",
+       "duration": 5,
+       "volume_level": 0.5
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_turn_on",
+      {
+       "tone": "dong",
+       "duration": 5,
+       "volume_level": 0.5
+      }
+     ]
+    ],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "on",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "turn_on",
+      {
+       "entity_id": "siren.full",
+       "tone": "3"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_turn_on",
+      {
+       "tone": 3
+      }
+     ]
+    ],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "on",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "turn_on",
+      {
+       "entity_id": "siren.full",
+       "tone": "nope"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: invalid_tone",
+    "calls": [],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "on",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "turn_on",
+      {
+       "entity_id": "siren.full",
+       "tone": null
+      }
+     ]
+    },
+    "error": "MultipleInvalid: expected int at 'tone'",
+    "calls": [],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "on",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "turn_on",
+      {
+       "entity_id": "siren.plain",
+       "tone": "x",
+       "duration": "7",
+       "volume_level": 1
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_turn_on",
+      {}
+     ]
+    ],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "on",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "turn_on",
+      {
+       "entity_id": "siren.named",
+       "tone": "police"
+      }
+     ]
+    },
+    "calls": [
+     [
+      3,
+      "async_turn_on",
+      {
+       "tone": 2
+      }
+     ]
+    ],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "on",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "turn_on",
+      {
+       "entity_id": "siren.named",
+       "tone": 1
+      }
+     ]
+    },
+    "calls": [
+     [
+      3,
+      "async_turn_on",
+      {
+       "tone": 1
+      }
+     ]
+    ],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "on",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "turn_on",
+      {
+       "entity_id": "siren.named",
+       "tone": "1"
+      }
+     ]
+    },
+    "calls": [
+     [
+      3,
+      "async_turn_on",
+      {
+       "tone": 1
+      }
+     ]
+    ],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "on",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "turn_on",
+      {
+       "entity_id": "siren.named",
+       "tone": "fire2"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: invalid_tone",
+    "calls": [],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "on",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "turn_on",
+      {
+       "entity_id": "siren.empty",
+       "tone": "a"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: invalid_tone",
+    "calls": [],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "on",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "turn_on",
+      {
+       "entity_id": "siren.untoned",
+       "tone": "a"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: invalid_tone",
+    "calls": [],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "on",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "turn_on",
+      {
+       "entity_id": "siren.full",
+       "volume_level": 2
+      }
+     ]
+    },
+    "error": "MultipleInvalid: value must be at most 1 at 'volume_level'",
+    "calls": [],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "on",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "turn_on",
+      {
+       "entity_id": "siren.full",
+       "duration": -1
+      }
+     ]
+    },
+    "error": "MultipleInvalid: value must be at least 0 at 'duration'",
+    "calls": [],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "on",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "turn_on",
+      {
+       "entity_id": "siren.full",
+       "brightness": 5
+      }
+     ]
+    },
+    "error": "MultipleInvalid: not a valid option at 'brightness'",
+    "calls": [],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "on",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "turn_off",
+      {
+       "entity_id": "siren.on_only"
+      }
+     ]
+    },
+    "error": "ServiceNotSupported: service_not_supported",
+    "calls": [],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "on",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "toggle",
+      {
+       "entity_id": "siren.on_only"
+      }
+     ]
+    },
+    "error": "ServiceNotSupported: service_not_supported",
+    "calls": [],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "on",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "turn_off",
+      {
+       "entity_id": "all"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [
+     [
+      0,
+      "async_turn_off",
+      {}
+     ],
+     [
+      1,
+      "async_turn_off",
+      {}
+     ],
+     [
+      3,
+      "async_turn_off",
+      {}
+     ]
+    ],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "off",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "off",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "toggle",
+      {
+       "entity_id": "all"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      0,
+      "async_turn_on",
+      {}
+     ],
+     [
+      1,
+      "async_turn_on",
+      {}
+     ],
+     [
+      3,
+      "async_turn_on",
+      {}
+     ],
+     [
+      6,
+      "async_turn_on",
+      {}
+     ]
+    ],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "on",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "toggle",
+      {
+       "entity_id": "siren.named"
+      }
+     ]
+    },
+    "calls": [
+     [
+      3,
+      "async_turn_off",
+      {}
+     ]
+    ],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "off",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "turn_on",
+      {
+       "entity_id": "siren.broken"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      6,
+      "async_turn_on",
+      {}
+     ]
+    ],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "off",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "turn_on",
+      {
+       "entity_id": "siren.bare"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "off",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "siren",
+      "turn_off",
+      {
+       "entity_id": "siren.plain",
+       "tone": "x"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: not a valid option at 'tone'",
+    "calls": [],
+    "states": {
+     "siren.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 3
+      }
+     },
+     "siren.broken": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 3
+      }
+     },
+     "siren.empty": {
+      "state": "unknown",
+      "attributes": {
+       "available_tones": [],
+       "friendly_name": "Empty",
+       "supported_features": 5
+      }
+     },
+     "siren.full": {
+      "state": "on",
+      "attributes": {
+       "available_tones": [
+        "ding",
+        "dong",
+        3
+       ],
+       "friendly_name": "Full",
+       "supported_features": 31
+      }
+     },
+     "siren.named": {
+      "state": "off",
+      "attributes": {
+       "available_tones": {
+        "1": "fire",
+        "2": "police"
+       },
+       "friendly_name": "Named",
+       "supported_features": 7
+      }
+     },
+     "siren.on_only": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "On only",
+       "supported_features": 1
+      }
+     },
+     "siren.plain": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 3
+      }
+     },
+     "siren.untoned": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Untoned",
+       "supported_features": 5
+      }
+     }
+    }
+   }
+  ]
+ }
+]

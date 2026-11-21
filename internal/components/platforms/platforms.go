@@ -27,6 +27,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/number"
 	selectcomp "github.com/gonzalop/hago/internal/components/select"
 	"github.com/gonzalop/hago/internal/components/sensor"
+	"github.com/gonzalop/hago/internal/components/siren"
 	switchcomp "github.com/gonzalop/hago/internal/components/switch"
 	"github.com/gonzalop/hago/internal/components/text"
 	"github.com/gonzalop/hago/internal/components/update"
@@ -51,6 +52,7 @@ var Domains = map[string]func(*entity.Manager) *entity.Component{
 	fan.Domain:           fan.Setup,
 	light.Domain:         light.Setup,
 	lock.Domain:          lock.Setup,
+	siren.Domain:         siren.Setup,
 	number.Domain:        number.Setup,
 	selectcomp.Domain:    selectcomp.Setup,
 	sensor.Domain:        sensor.Setup,
