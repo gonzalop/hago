@@ -51,7 +51,7 @@ from onboarding_transcript import english_translations  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(HERE, "..", "..", "testdata", "golden", "mqtt")
 PUBLISHED: list[list[Any]] = []
-PLATFORMS = ("binary_sensor", "button", "camera", "climate", "cover", "event", "fan", "light", "lock", "number", "select", "sensor", "switch", "text", "update", "valve")
+PLATFORMS = ("binary_sensor", "button", "camera", "climate", "cover", "device_tracker", "event", "fan", "light", "lock", "number", "select", "sensor", "switch", "text", "update", "valve")
 
 
 async def fake_connect(self, client_available):
@@ -914,6 +914,33 @@ STEPS = [
     disc("climate", "bcl5", {"temperature_unit": "K"}),
     disc("climate", "bcl6", {"precision": 0.3}),
     disc("climate", "bcl7", {"preset_modes": ["eco"]}),
+    # Device trackers: location names from the state topic, coordinates from
+    # the JSON attributes (zone.home is at 0, 0).
+    disc("device_tracker", "dt1", {"name": "Phone", "uniq_id": "dt1", "stat_t": "dt1/state", "json_attr_t": "dt1/attr"}),
+    fire("dt1/state", "home"),
+    fire("dt1/state", "not_home"),
+    fire("dt1/state", "office"),
+    fire("dt1/state", "None"),
+    fire("dt1/state", "  "),
+    fire("dt1/attr", '{"latitude": 0.0, "longitude": 0.0, "gps_accuracy": 10, "battery": 50}'),
+    fire("dt1/attr", '{"latitude": 10, "longitude": 10}'),
+    fire("dt1/attr", '{"latitude": "x", "longitude": 1}'),
+    fire("dt1/attr", '{"latitude": 0.0005, "longitude": 0.0, "gps_accuracy": "bad"}'),
+    fire("dt1/attr", '{"foo": 1}'),
+    fire("dt1/attr", '{"latitude": 0.0005, "longitude": 0.0, "gps_accuracy": 10, "foo": 1}'),
+    fire("dt1/state", "home"),
+    fire("dt1/state", "None"),
+    disc("device_tracker", "dt2", {"name": "Car", "stat_t": "dt2", "val_tpl": "{{ value_json.loc }}", "pl_home": "in",
+                                   "pl_not_home": "out", "pl_rst": "gone", "src_type": "router"}),
+    fire("dt2", '{"loc": "in"}'),
+    fire("dt2", '{"loc": "elsewhere"}'),
+    fire("dt2", '{"loc": ""}'),
+    fire("dt2", '{"loc": "out"}'),
+    fire("dt2", '{"loc": "gone"}'),
+    disc("device_tracker", "dt3", {"json_attr_t": "dt3/attr", "src_type": "bluetooth_le"}),
+    fire("dt3/attr", '{"latitude": 0.0, "longitude": 0.0}'),
+    disc("device_tracker", "bdt1", {"name": "Bad"}),
+    disc("device_tracker", "bdt2", {"src_type": "car", "stat_t": "bdt2"}),
     disc("event", "be1", {"state_topic": "be1"}),
     disc("event", "be2", {"state_topic": "be2", "event_types": ["a"], "device_class": "nope"}),
 ]

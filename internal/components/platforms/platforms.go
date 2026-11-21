@@ -19,6 +19,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/camera"
 	"github.com/gonzalop/hago/internal/components/climate"
 	"github.com/gonzalop/hago/internal/components/cover"
+	"github.com/gonzalop/hago/internal/components/devicetracker"
 	"github.com/gonzalop/hago/internal/components/event"
 	"github.com/gonzalop/hago/internal/components/fan"
 	"github.com/gonzalop/hago/internal/components/light"
@@ -40,22 +41,23 @@ import (
 
 // Domains are the entity domains hago has, with their component setup.
 var Domains = map[string]func(*entity.Manager) *entity.Component{
-	binarysensor.Domain: binarysensor.Setup,
-	button.Domain:       button.Setup,
-	camera.Domain:       camera.Setup,
-	climate.Domain:      climate.Setup,
-	cover.Domain:        cover.Setup,
-	event.Domain:        event.Setup,
-	fan.Domain:          fan.Setup,
-	light.Domain:        light.Setup,
-	lock.Domain:         lock.Setup,
-	number.Domain:       number.Setup,
-	selectcomp.Domain:   selectcomp.Setup,
-	sensor.Domain:       sensor.Setup,
-	switchcomp.Domain:   switchcomp.Setup,
-	text.Domain:         text.Setup,
-	update.Domain:       update.Setup,
-	valve.Domain:        valve.Setup,
+	binarysensor.Domain:  binarysensor.Setup,
+	button.Domain:        button.Setup,
+	camera.Domain:        camera.Setup,
+	climate.Domain:       climate.Setup,
+	cover.Domain:         cover.Setup,
+	devicetracker.Domain: devicetracker.Setup,
+	event.Domain:         event.Setup,
+	fan.Domain:           fan.Setup,
+	light.Domain:         light.Setup,
+	lock.Domain:          lock.Setup,
+	number.Domain:        number.Setup,
+	selectcomp.Domain:    selectcomp.Setup,
+	sensor.Domain:        sensor.Setup,
+	switchcomp.Domain:    switchcomp.Setup,
+	text.Domain:          text.Setup,
+	update.Domain:        update.Setup,
+	valve.Domain:         valve.Setup,
 }
 
 // Dependencies are the integrations a domain in Domains sets up first

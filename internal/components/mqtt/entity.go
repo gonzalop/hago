@@ -272,7 +272,12 @@ func (e *mqttEntity) setName(conf *pyval.Dict) {
 	if v, ok := conf.GetStr("name"); ok {
 		b.Attr.Name = entity.Set(nilStr(v))
 	} else if n, ok := e.pe.(entity.DeviceClassNamer); !ok || !n.DefaultToDeviceClassName() {
-		b.Attr.Name = entity.Set(&e.defaultName)
+		// An empty default name is None.
+		var n *string
+		if e.defaultName != "" {
+			n = &e.defaultName
+		}
+		b.Attr.Name = entity.Set(n)
 	} else {
 		b.Attr.Name = entity.Opt[*string]{}
 	}
@@ -410,6 +415,14 @@ func (e *mqttEntity) setupAttributes(conf *pyval.Dict) {
 	e.attrTpl = e.newTemplate(conf, "json_attributes_template")
 }
 
+// attributesProcessor is a platform's _process_update_extra_state_attributes.
+type attributesProcessor interface {
+	processExtraStateAttributes(attrs *pyval.Dict)
+	// attributesTracked are the other attributes the hook sets, for the
+	// write check.
+	attributesTracked() any
+}
+
 func (e *mqttEntity) attributesSubs() map[string]subSpec {
 	t, ok := e.conf.GetStr("json_attributes_topic")
 	if !ok {
@@ -420,6 +433,9 @@ func (e *mqttEntity) attributesSubs() map[string]subSpec {
 	return map[string]subSpec{"json_attributes_topic": {topic: pyval.Str(t), qos: qos, encoding: enc, cb: e.attributesReceived,
 		track: func() any {
 			v, _ := b.Attr.ExtraStateAttributes.Get()
+			if p, ok := e.pe.(attributesProcessor); ok {
+				return pyval.NewList(v, p.attributesTracked())
+			}
 			return v
 		}}}
 }
@@ -453,6 +469,10 @@ func (e *mqttEntity) attributesReceived(msg receiveMessage) error {
 			continue
 		}
 		_ = out.Set(k, v)
+	}
+	if p, ok := e.pe.(attributesProcessor); ok {
+		p.processExtraStateAttributes(out)
+		return nil
 	}
 	e.pe.EntityBase().Attr.ExtraStateAttributes = entity.Set(out)
 	return nil

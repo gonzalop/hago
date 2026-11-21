@@ -48,12 +48,14 @@ type extStep struct {
 	States      json.RawMessage   `json:"states"`
 	Registry    json.RawMessage   `json:"registry"`
 	Logs        [][2]string       `json:"logs"`
+	Issues      json.RawMessage   `json:"issues"`
 }
 
 type extScenario struct {
 	Name     string            `json:"name"`
 	Units    *string           `json:"units"`
 	Registry []extRegistry     `json:"registry"`
+	Seed     json.RawMessage   `json:"seed"`
 	Entities []json.RawMessage `json:"entities"`
 	Steps    []extStep         `json:"steps"`
 }
@@ -201,6 +203,14 @@ func replayExt(t *testing.T, domain string, sc extScenario, setup func(m *entity
 		o.UnitSystem(env, *sc.Units, false)
 	}
 	comp := setup(env.M)
+	if len(sc.Seed) > 0 {
+		v, _ := pyval.FromJSON(sc.Seed)
+		d := v.(*pyval.Dict)
+		for i := range d.Len() {
+			k, st := d.At(i)
+			setState(t, env, pyval.NewList(k, get(st, "state"), get(st, "attributes")))
+		}
+	}
 	er := env.Reg.Entities
 	for _, r := range sc.Registry {
 		c := registry.EntityCreate{UnitOfMeasurement: registry.Set(r.UnitOfMeasurement)}
@@ -272,6 +282,10 @@ func replayExt(t *testing.T, domain string, sc extScenario, setup func(m *entity
 				_, stepErr = er.UpdateEntityOptions(ents[Int(l.Items[0])].EntityBase().EntityID(), l.Items[1].(string), opts)
 			} else if x, ok := step.GetStr("unit_system"); ok {
 				o.UnitSystem(env, x.(string), true)
+			} else if x, ok := step.GetStr("state"); ok {
+				setState(t, env, x.(*pyval.List))
+			} else if x, ok := step.GetStr("remove"); ok {
+				env.Hass.States.Remove(x.(string), nil)
 			} else if x, ok := step.GetStr("call"); ok {
 				l := x.(*pyval.List)
 				data, _ := l.Items[2].(*pyval.Dict)
@@ -307,6 +321,9 @@ func replayExt(t *testing.T, domain string, sc extScenario, setup func(m *entity
 			_ = regs.Set(e.EntityID, pyval.DictOf("unit_of_measurement", u, "options", opts))
 		}
 		compareJSON(t, label+" registry", regs, st.Registry)
+		if len(st.Issues) > 0 {
+			compareJSON(t, label+" issues", issuesSnapshot(env, domain), st.Issues)
+		}
 		got := capture.take()
 		if fmt.Sprint(got) != fmt.Sprint(st.Logs) {
 			t.Errorf("%s: logs\n got %q\nwant %q", label, got, st.Logs)
@@ -361,4 +378,60 @@ func checkExtError(t *testing.T, label string, got error, st extStep) {
 			t.Errorf("%s: error\n got %q\nwant %q", label, s, *st.Error)
 		}
 	}
+}
+
+func get(v any, k string) any {
+	x, _ := v.(*pyval.Dict).GetStr(k)
+	return x
+}
+
+// setState is a {"state": [entity_id, state, attrs]} step.
+func setState(t *testing.T, env *Env, l *pyval.List) {
+	t.Helper()
+	attrs, _ := l.Items[2].(*pyval.Dict)
+	if err := env.Hass.States.Set(l.Items[0].(string), l.Items[1].(string), attrs, core.SetOptions{}); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// issuesSnapshot is the domain's active issues, registry ids in issue ids
+// replaced by {entity_id}.
+func issuesSnapshot(env *Env, domain string) *pyval.Dict {
+	ids := map[string]string{}
+	for _, e := range env.Reg.Entities.List() {
+		ids[e.ID] = e.EntityID
+	}
+	type kv struct {
+		id string
+		v  *pyval.Dict
+	}
+	var out []kv
+	for _, i := range env.Reg.Issues.List() {
+		if i.Domain != domain || !i.Active {
+			continue
+		}
+		id := i.IssueID
+		for rid, eid := range ids {
+			id = strings.ReplaceAll(id, rid, "{"+eid+"}")
+		}
+		ph := i.TranslationPlaceholders
+		if ph == nil {
+			ph = pyval.NewDict()
+		}
+		out = append(out, kv{id, pyval.DictOf("translation_key", ptr(i.TranslationKey), "translation_placeholders", ph,
+			"severity", ptr(i.Severity), "is_fixable", ptr(i.IsFixable))})
+	}
+	sort.Slice(out, func(a, b int) bool { return out[a].id < out[b].id })
+	d := pyval.NewDict()
+	for _, x := range out {
+		_ = d.Set(x.id, x.v)
+	}
+	return d
+}
+
+func ptr[T any](p *T) any {
+	if p == nil {
+		return nil
+	}
+	return *p
 }

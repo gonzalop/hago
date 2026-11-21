@@ -1,0 +1,4171 @@
+{
+ "scenarios": [
+  {
+   "name": "tracker",
+   "units": null,
+   "registry": [],
+   "entities": [
+    {
+     "class": "tracker",
+     "name": "Home",
+     "attrs": {
+      "latitude": 32.87336,
+      "longitude": -117.22743,
+      "location_accuracy": 10,
+      "battery_level": 80
+     }
+    },
+    {
+     "class": "tracker",
+     "name": "Work",
+     "attrs": {
+      "latitude": 32.88,
+      "longitude": -117.23,
+      "location_accuracy": 5.5
+     }
+    },
+    {
+     "class": "tracker",
+     "name": "Far",
+     "attrs": {
+      "latitude": 33.5,
+      "longitude": -117.0
+     }
+    },
+    {
+     "class": "tracker",
+     "name": "Edge",
+     "attrs": {
+      "latitude": 32.87471,
+      "longitude": -117.22743,
+      "location_accuracy": 60
+     }
+    },
+    {
+     "class": "tracker",
+     "name": "Named",
+     "attrs": {
+      "latitude": 32.87336,
+      "longitude": -117.22743,
+      "location_name": "Office"
+     }
+    },
+    {
+     "class": "tracker",
+     "name": "Unknown"
+    },
+    {
+     "class": "tracker",
+     "name": "Zones",
+     "attrs": {
+      "in_zones": [
+       "zone.big",
+       "zone.missing",
+       "zone.work",
+       "zone.shop"
+      ]
+     }
+    },
+    {
+     "class": "tracker",
+     "name": "Empty zones",
+     "attrs": {
+      "in_zones": []
+     }
+    },
+    {
+     "class": "tracker",
+     "name": "Passive",
+     "attrs": {
+      "in_zones": [
+       "zone.shop"
+      ]
+     }
+    },
+    {
+     "class": "tracker",
+     "name": "Off",
+     "attrs": {
+      "latitude": 32.87336,
+      "longitude": -117.22743,
+      "available": false
+     }
+    },
+    {
+     "class": "tracker",
+     "name": "Int",
+     "attrs": {
+      "latitude": 33,
+      "longitude": -117
+     }
+    },
+    {
+     "class": "tracker",
+     "name": "Router",
+     "attrs": {
+      "latitude": 32.87336,
+      "longitude": -117.22743,
+      "source_type": "router"
+     }
+    },
+    {
+     "class": "tracker",
+     "name": "Lat only",
+     "attrs": {
+      "latitude": 32.87336
+     }
+    },
+    {
+     "class": "tracker",
+     "name": "Down",
+     "attrs": {
+      "in_zones": [
+       "zone.down"
+      ]
+     }
+    },
+    {
+     "class": "tracker",
+     "name": "Caps",
+     "attrs": {
+      "capability_attributes": {
+       "x": 1
+      }
+     }
+    }
+   ],
+   "steps": [
+    {
+     "step": null,
+     "calls": [],
+     "states": {
+      "device_tracker.caps": {
+       "state": "unknown",
+       "attributes": {
+        "x": 1,
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Caps"
+       }
+      },
+      "device_tracker.down": {
+       "state": "Down",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.down"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Down"
+       }
+      },
+      "device_tracker.edge": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87471,
+        "longitude": -117.22743,
+        "gps_accuracy": 60,
+        "friendly_name": "Edge"
+       }
+      },
+      "device_tracker.empty_zones": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Empty zones"
+       }
+      },
+      "device_tracker.far": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "latitude": 33.5,
+        "longitude": -117.0,
+        "gps_accuracy": 0,
+        "friendly_name": "Far"
+       }
+      },
+      "device_tracker.home": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "battery_level": 80,
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 10,
+        "friendly_name": "Home"
+       }
+      },
+      "device_tracker.int": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "latitude": 33,
+        "longitude": -117,
+        "gps_accuracy": 0,
+        "friendly_name": "Int"
+       }
+      },
+      "device_tracker.lat_only": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Lat only"
+       }
+      },
+      "device_tracker.named": {
+       "state": "Office",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Named"
+       }
+      },
+      "device_tracker.off": {
+       "state": "unavailable",
+       "attributes": {
+        "tracking_type": "position",
+        "friendly_name": "Off"
+       }
+      },
+      "device_tracker.passive": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Passive"
+       }
+      },
+      "device_tracker.router": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Router"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Unknown"
+       }
+      },
+      "device_tracker.work": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 5.5,
+        "friendly_name": "Work"
+       }
+      },
+      "device_tracker.zones": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Zones"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "set": [
+       2,
+       {
+        "latitude": 32.88,
+        "longitude": -117.23
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.caps": {
+       "state": "unknown",
+       "attributes": {
+        "x": 1,
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Caps"
+       }
+      },
+      "device_tracker.down": {
+       "state": "Down",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.down"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Down"
+       }
+      },
+      "device_tracker.edge": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87471,
+        "longitude": -117.22743,
+        "gps_accuracy": 60,
+        "friendly_name": "Edge"
+       }
+      },
+      "device_tracker.empty_zones": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Empty zones"
+       }
+      },
+      "device_tracker.far": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 0,
+        "friendly_name": "Far"
+       }
+      },
+      "device_tracker.home": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "battery_level": 80,
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 10,
+        "friendly_name": "Home"
+       }
+      },
+      "device_tracker.int": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "latitude": 33,
+        "longitude": -117,
+        "gps_accuracy": 0,
+        "friendly_name": "Int"
+       }
+      },
+      "device_tracker.lat_only": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Lat only"
+       }
+      },
+      "device_tracker.named": {
+       "state": "Office",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Named"
+       }
+      },
+      "device_tracker.off": {
+       "state": "unavailable",
+       "attributes": {
+        "tracking_type": "position",
+        "friendly_name": "Off"
+       }
+      },
+      "device_tracker.passive": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Passive"
+       }
+      },
+      "device_tracker.router": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Router"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Unknown"
+       }
+      },
+      "device_tracker.work": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 5.5,
+        "friendly_name": "Work"
+       }
+      },
+      "device_tracker.zones": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Zones"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "set": [
+       4,
+       {
+        "location_name": null
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.caps": {
+       "state": "unknown",
+       "attributes": {
+        "x": 1,
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Caps"
+       }
+      },
+      "device_tracker.down": {
+       "state": "Down",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.down"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Down"
+       }
+      },
+      "device_tracker.edge": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87471,
+        "longitude": -117.22743,
+        "gps_accuracy": 60,
+        "friendly_name": "Edge"
+       }
+      },
+      "device_tracker.empty_zones": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Empty zones"
+       }
+      },
+      "device_tracker.far": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 0,
+        "friendly_name": "Far"
+       }
+      },
+      "device_tracker.home": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "battery_level": 80,
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 10,
+        "friendly_name": "Home"
+       }
+      },
+      "device_tracker.int": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "latitude": 33,
+        "longitude": -117,
+        "gps_accuracy": 0,
+        "friendly_name": "Int"
+       }
+      },
+      "device_tracker.lat_only": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Lat only"
+       }
+      },
+      "device_tracker.named": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Named"
+       }
+      },
+      "device_tracker.off": {
+       "state": "unavailable",
+       "attributes": {
+        "tracking_type": "position",
+        "friendly_name": "Off"
+       }
+      },
+      "device_tracker.passive": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Passive"
+       }
+      },
+      "device_tracker.router": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Router"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Unknown"
+       }
+      },
+      "device_tracker.work": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 5.5,
+        "friendly_name": "Work"
+       }
+      },
+      "device_tracker.zones": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Zones"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "set": [
+       6,
+       {
+        "in_zones": null
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.caps": {
+       "state": "unknown",
+       "attributes": {
+        "x": 1,
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Caps"
+       }
+      },
+      "device_tracker.down": {
+       "state": "Down",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.down"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Down"
+       }
+      },
+      "device_tracker.edge": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87471,
+        "longitude": -117.22743,
+        "gps_accuracy": 60,
+        "friendly_name": "Edge"
+       }
+      },
+      "device_tracker.empty_zones": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Empty zones"
+       }
+      },
+      "device_tracker.far": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 0,
+        "friendly_name": "Far"
+       }
+      },
+      "device_tracker.home": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "battery_level": 80,
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 10,
+        "friendly_name": "Home"
+       }
+      },
+      "device_tracker.int": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "latitude": 33,
+        "longitude": -117,
+        "gps_accuracy": 0,
+        "friendly_name": "Int"
+       }
+      },
+      "device_tracker.lat_only": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Lat only"
+       }
+      },
+      "device_tracker.named": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Named"
+       }
+      },
+      "device_tracker.off": {
+       "state": "unavailable",
+       "attributes": {
+        "tracking_type": "position",
+        "friendly_name": "Off"
+       }
+      },
+      "device_tracker.passive": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Passive"
+       }
+      },
+      "device_tracker.router": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Router"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Unknown"
+       }
+      },
+      "device_tracker.work": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 5.5,
+        "friendly_name": "Work"
+       }
+      },
+      "device_tracker.zones": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Zones"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "state": [
+       "zone.work",
+       "0",
+       {
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "radius": 200.0,
+        "passive": true,
+        "friendly_name": "Work"
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.caps": {
+       "state": "unknown",
+       "attributes": {
+        "x": 1,
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Caps"
+       }
+      },
+      "device_tracker.down": {
+       "state": "Down",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.down"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Down"
+       }
+      },
+      "device_tracker.edge": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87471,
+        "longitude": -117.22743,
+        "gps_accuracy": 60,
+        "friendly_name": "Edge"
+       }
+      },
+      "device_tracker.empty_zones": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Empty zones"
+       }
+      },
+      "device_tracker.far": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 0,
+        "friendly_name": "Far"
+       }
+      },
+      "device_tracker.home": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "battery_level": 80,
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 10,
+        "friendly_name": "Home"
+       }
+      },
+      "device_tracker.int": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "latitude": 33,
+        "longitude": -117,
+        "gps_accuracy": 0,
+        "friendly_name": "Int"
+       }
+      },
+      "device_tracker.lat_only": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Lat only"
+       }
+      },
+      "device_tracker.named": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Named"
+       }
+      },
+      "device_tracker.off": {
+       "state": "unavailable",
+       "attributes": {
+        "tracking_type": "position",
+        "friendly_name": "Off"
+       }
+      },
+      "device_tracker.passive": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Passive"
+       }
+      },
+      "device_tracker.router": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Router"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Unknown"
+       }
+      },
+      "device_tracker.work": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 5.5,
+        "friendly_name": "Work"
+       }
+      },
+      "device_tracker.zones": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Zones"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "write": 1
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.caps": {
+       "state": "unknown",
+       "attributes": {
+        "x": 1,
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Caps"
+       }
+      },
+      "device_tracker.down": {
+       "state": "Down",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.down"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Down"
+       }
+      },
+      "device_tracker.edge": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87471,
+        "longitude": -117.22743,
+        "gps_accuracy": 60,
+        "friendly_name": "Edge"
+       }
+      },
+      "device_tracker.empty_zones": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Empty zones"
+       }
+      },
+      "device_tracker.far": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 0,
+        "friendly_name": "Far"
+       }
+      },
+      "device_tracker.home": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "battery_level": 80,
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 10,
+        "friendly_name": "Home"
+       }
+      },
+      "device_tracker.int": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "latitude": 33,
+        "longitude": -117,
+        "gps_accuracy": 0,
+        "friendly_name": "Int"
+       }
+      },
+      "device_tracker.lat_only": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Lat only"
+       }
+      },
+      "device_tracker.named": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Named"
+       }
+      },
+      "device_tracker.off": {
+       "state": "unavailable",
+       "attributes": {
+        "tracking_type": "position",
+        "friendly_name": "Off"
+       }
+      },
+      "device_tracker.passive": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Passive"
+       }
+      },
+      "device_tracker.router": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Router"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Unknown"
+       }
+      },
+      "device_tracker.work": {
+       "state": "Big",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 5.5,
+        "friendly_name": "Work"
+       }
+      },
+      "device_tracker.zones": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Zones"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "remove": "zone.work"
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.caps": {
+       "state": "unknown",
+       "attributes": {
+        "x": 1,
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Caps"
+       }
+      },
+      "device_tracker.down": {
+       "state": "Down",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.down"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Down"
+       }
+      },
+      "device_tracker.edge": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87471,
+        "longitude": -117.22743,
+        "gps_accuracy": 60,
+        "friendly_name": "Edge"
+       }
+      },
+      "device_tracker.empty_zones": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Empty zones"
+       }
+      },
+      "device_tracker.far": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 0,
+        "friendly_name": "Far"
+       }
+      },
+      "device_tracker.home": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "battery_level": 80,
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 10,
+        "friendly_name": "Home"
+       }
+      },
+      "device_tracker.int": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "latitude": 33,
+        "longitude": -117,
+        "gps_accuracy": 0,
+        "friendly_name": "Int"
+       }
+      },
+      "device_tracker.lat_only": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Lat only"
+       }
+      },
+      "device_tracker.named": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Named"
+       }
+      },
+      "device_tracker.off": {
+       "state": "unavailable",
+       "attributes": {
+        "tracking_type": "position",
+        "friendly_name": "Off"
+       }
+      },
+      "device_tracker.passive": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Passive"
+       }
+      },
+      "device_tracker.router": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Router"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Unknown"
+       }
+      },
+      "device_tracker.work": {
+       "state": "Big",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 5.5,
+        "friendly_name": "Work"
+       }
+      },
+      "device_tracker.zones": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Zones"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "write": 1
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.caps": {
+       "state": "unknown",
+       "attributes": {
+        "x": 1,
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Caps"
+       }
+      },
+      "device_tracker.down": {
+       "state": "Down",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.down"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Down"
+       }
+      },
+      "device_tracker.edge": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87471,
+        "longitude": -117.22743,
+        "gps_accuracy": 60,
+        "friendly_name": "Edge"
+       }
+      },
+      "device_tracker.empty_zones": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Empty zones"
+       }
+      },
+      "device_tracker.far": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 0,
+        "friendly_name": "Far"
+       }
+      },
+      "device_tracker.home": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "battery_level": 80,
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 10,
+        "friendly_name": "Home"
+       }
+      },
+      "device_tracker.int": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "latitude": 33,
+        "longitude": -117,
+        "gps_accuracy": 0,
+        "friendly_name": "Int"
+       }
+      },
+      "device_tracker.lat_only": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Lat only"
+       }
+      },
+      "device_tracker.named": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Named"
+       }
+      },
+      "device_tracker.off": {
+       "state": "unavailable",
+       "attributes": {
+        "tracking_type": "position",
+        "friendly_name": "Off"
+       }
+      },
+      "device_tracker.passive": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Passive"
+       }
+      },
+      "device_tracker.router": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Router"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Unknown"
+       }
+      },
+      "device_tracker.work": {
+       "state": "Big",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 5.5,
+        "friendly_name": "Work"
+       }
+      },
+      "device_tracker.zones": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Zones"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "state": [
+       "zone.big",
+       "unavailable",
+       {
+        "latitude": 32.875,
+        "longitude": -117.228,
+        "radius": 5000.0,
+        "passive": false,
+        "friendly_name": "Big"
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.caps": {
+       "state": "unknown",
+       "attributes": {
+        "x": 1,
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Caps"
+       }
+      },
+      "device_tracker.down": {
+       "state": "Down",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.down"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Down"
+       }
+      },
+      "device_tracker.edge": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87471,
+        "longitude": -117.22743,
+        "gps_accuracy": 60,
+        "friendly_name": "Edge"
+       }
+      },
+      "device_tracker.empty_zones": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Empty zones"
+       }
+      },
+      "device_tracker.far": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 0,
+        "friendly_name": "Far"
+       }
+      },
+      "device_tracker.home": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "battery_level": 80,
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 10,
+        "friendly_name": "Home"
+       }
+      },
+      "device_tracker.int": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "latitude": 33,
+        "longitude": -117,
+        "gps_accuracy": 0,
+        "friendly_name": "Int"
+       }
+      },
+      "device_tracker.lat_only": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Lat only"
+       }
+      },
+      "device_tracker.named": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Named"
+       }
+      },
+      "device_tracker.off": {
+       "state": "unavailable",
+       "attributes": {
+        "tracking_type": "position",
+        "friendly_name": "Off"
+       }
+      },
+      "device_tracker.passive": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Passive"
+       }
+      },
+      "device_tracker.router": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Router"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Unknown"
+       }
+      },
+      "device_tracker.work": {
+       "state": "Big",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 5.5,
+        "friendly_name": "Work"
+       }
+      },
+      "device_tracker.zones": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Zones"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "write": 1
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.caps": {
+       "state": "unknown",
+       "attributes": {
+        "x": 1,
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Caps"
+       }
+      },
+      "device_tracker.down": {
+       "state": "Down",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.down"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Down"
+       }
+      },
+      "device_tracker.edge": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87471,
+        "longitude": -117.22743,
+        "gps_accuracy": 60,
+        "friendly_name": "Edge"
+       }
+      },
+      "device_tracker.empty_zones": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Empty zones"
+       }
+      },
+      "device_tracker.far": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 0,
+        "friendly_name": "Far"
+       }
+      },
+      "device_tracker.home": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "battery_level": 80,
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 10,
+        "friendly_name": "Home"
+       }
+      },
+      "device_tracker.int": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "latitude": 33,
+        "longitude": -117,
+        "gps_accuracy": 0,
+        "friendly_name": "Int"
+       }
+      },
+      "device_tracker.lat_only": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Lat only"
+       }
+      },
+      "device_tracker.named": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Named"
+       }
+      },
+      "device_tracker.off": {
+       "state": "unavailable",
+       "attributes": {
+        "tracking_type": "position",
+        "friendly_name": "Off"
+       }
+      },
+      "device_tracker.passive": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Passive"
+       }
+      },
+      "device_tracker.router": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Router"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Unknown"
+       }
+      },
+      "device_tracker.work": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 5.5,
+        "friendly_name": "Work"
+       }
+      },
+      "device_tracker.zones": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Zones"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "set": [
+       9,
+       {
+        "available": true
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.caps": {
+       "state": "unknown",
+       "attributes": {
+        "x": 1,
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Caps"
+       }
+      },
+      "device_tracker.down": {
+       "state": "Down",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.down"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Down"
+       }
+      },
+      "device_tracker.edge": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87471,
+        "longitude": -117.22743,
+        "gps_accuracy": 60,
+        "friendly_name": "Edge"
+       }
+      },
+      "device_tracker.empty_zones": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Empty zones"
+       }
+      },
+      "device_tracker.far": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 0,
+        "friendly_name": "Far"
+       }
+      },
+      "device_tracker.home": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "battery_level": 80,
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 10,
+        "friendly_name": "Home"
+       }
+      },
+      "device_tracker.int": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "latitude": 33,
+        "longitude": -117,
+        "gps_accuracy": 0,
+        "friendly_name": "Int"
+       }
+      },
+      "device_tracker.lat_only": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Lat only"
+       }
+      },
+      "device_tracker.named": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Named"
+       }
+      },
+      "device_tracker.off": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Off"
+       }
+      },
+      "device_tracker.passive": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Passive"
+       }
+      },
+      "device_tracker.router": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Router"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Unknown"
+       }
+      },
+      "device_tracker.work": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 5.5,
+        "friendly_name": "Work"
+       }
+      },
+      "device_tracker.zones": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Zones"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "set": [
+       0,
+       {
+        "battery_level": null,
+        "location_accuracy": 0.5
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.caps": {
+       "state": "unknown",
+       "attributes": {
+        "x": 1,
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Caps"
+       }
+      },
+      "device_tracker.down": {
+       "state": "Down",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.down"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Down"
+       }
+      },
+      "device_tracker.edge": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87471,
+        "longitude": -117.22743,
+        "gps_accuracy": 60,
+        "friendly_name": "Edge"
+       }
+      },
+      "device_tracker.empty_zones": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Empty zones"
+       }
+      },
+      "device_tracker.far": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 0,
+        "friendly_name": "Far"
+       }
+      },
+      "device_tracker.home": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0.5,
+        "friendly_name": "Home"
+       }
+      },
+      "device_tracker.int": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "latitude": 33,
+        "longitude": -117,
+        "gps_accuracy": 0,
+        "friendly_name": "Int"
+       }
+      },
+      "device_tracker.lat_only": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Lat only"
+       }
+      },
+      "device_tracker.named": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Named"
+       }
+      },
+      "device_tracker.off": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home"
+        ],
+        "source_type": "gps",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Off"
+       }
+      },
+      "device_tracker.passive": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop"
+        ],
+        "source_type": "gps",
+        "friendly_name": "Passive"
+       }
+      },
+      "device_tracker.router": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [
+         "zone.shop",
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "latitude": 32.87336,
+        "longitude": -117.22743,
+        "gps_accuracy": 0,
+        "friendly_name": "Router"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Unknown"
+       }
+      },
+      "device_tracker.work": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "gps_accuracy": 5.5,
+        "friendly_name": "Work"
+       }
+      },
+      "device_tracker.zones": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "position",
+        "in_zones": [],
+        "source_type": "gps",
+        "friendly_name": "Zones"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    }
+   ],
+   "seed": {
+    "zone.big": {
+     "state": "0",
+     "attributes": {
+      "latitude": 32.875,
+      "longitude": -117.228,
+      "radius": 5000.0,
+      "passive": false,
+      "friendly_name": "Big"
+     }
+    },
+    "zone.down": {
+     "state": "unavailable",
+     "attributes": {
+      "latitude": 32.87336,
+      "longitude": -117.22743,
+      "radius": 1000.0,
+      "passive": false,
+      "friendly_name": "Down"
+     }
+    },
+    "zone.home": {
+     "state": "0",
+     "attributes": {
+      "latitude": 32.87336,
+      "longitude": -117.22743,
+      "radius": 100,
+      "passive": false,
+      "persons": [],
+      "device_trackers": [],
+      "editable": true,
+      "icon": "mdi:home",
+      "friendly_name": "test home"
+     }
+    },
+    "zone.shop": {
+     "state": "0",
+     "attributes": {
+      "latitude": 32.8733,
+      "longitude": -117.2274,
+      "radius": 50.0,
+      "passive": true,
+      "friendly_name": "Shop"
+     }
+    },
+    "zone.work": {
+     "state": "0",
+     "attributes": {
+      "latitude": 32.88,
+      "longitude": -117.23,
+      "radius": 200.0,
+      "passive": false,
+      "friendly_name": "Work"
+     }
+    }
+   }
+  },
+  {
+   "name": "scanner",
+   "units": null,
+   "registry": [
+    {
+     "unique_id": "b9",
+     "object_id": "preset",
+     "options": {
+      "device_tracker": {
+       "associated_zone": "zone.missing"
+      }
+     }
+    }
+   ],
+   "entities": [
+    {
+     "class": "base_scanner",
+     "name": "Beacon",
+     "unique_id": "b1",
+     "attrs": {
+      "source_type": "bluetooth_le",
+      "is_connected": true
+     }
+    },
+    {
+     "class": "base_scanner",
+     "name": "Away",
+     "unique_id": "b2",
+     "attrs": {
+      "source_type": "bluetooth",
+      "is_connected": false,
+      "battery_level": 5
+     }
+    },
+    {
+     "class": "base_scanner",
+     "name": "Unknown",
+     "unique_id": "b3",
+     "attrs": {
+      "source_type": "router"
+     }
+    },
+    {
+     "class": "base_scanner",
+     "name": "Preset",
+     "unique_id": "b9",
+     "attrs": {
+      "source_type": "bluetooth_le",
+      "is_connected": true
+     }
+    },
+    {
+     "class": "scanner",
+     "name": "Lan",
+     "attrs": {
+      "mac_address": "AA:BB:CC:DD:EE:FF",
+      "ip_address": "10.0.0.1",
+      "is_connected": true
+     }
+    },
+    {
+     "class": "scanner",
+     "name": "Lan2",
+     "attrs": {
+      "ip_address": "10.0.0.2",
+      "hostname": "lan2",
+      "is_connected": true
+     }
+    },
+    {
+     "class": "scanner",
+     "name": "Lan3",
+     "attrs": {
+      "ip_address": "",
+      "is_connected": false
+     }
+    }
+   ],
+   "steps": [
+    {
+     "step": null,
+     "calls": [],
+     "states": {
+      "device_tracker.away": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "bluetooth",
+        "battery_level": 5,
+        "friendly_name": "Away"
+       }
+      },
+      "device_tracker.beacon": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Beacon"
+       }
+      },
+      "device_tracker.lan2": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "ip": "10.0.0.2",
+        "host_name": "lan2",
+        "friendly_name": "Lan2"
+       }
+      },
+      "device_tracker.lan3": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Lan3"
+       }
+      },
+      "device_tracker.preset": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Preset"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Unknown"
+       }
+      }
+     },
+     "registry": {
+      "device_tracker.away": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.beacon": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.lan": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.preset": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": "zone.missing"
+        }
+       }
+      },
+      "device_tracker.unknown": {
+       "unit_of_measurement": null,
+       "options": {}
+      }
+     },
+     "logs": [],
+     "issues": {
+      "associated_zone_missing_{device_tracker.preset}": {
+       "translation_key": "associated_zone_missing",
+       "translation_placeholders": {
+        "entity_id": "device_tracker.preset",
+        "zone": "zone.missing"
+       },
+       "severity": "warning",
+       "is_fixable": false
+      }
+     }
+    },
+    {
+     "step": {
+      "options": [
+       0,
+       "device_tracker",
+       {
+        "associated_zone": "zone.work"
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.away": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "bluetooth",
+        "battery_level": 5,
+        "friendly_name": "Away"
+       }
+      },
+      "device_tracker.beacon": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Beacon"
+       }
+      },
+      "device_tracker.lan2": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "ip": "10.0.0.2",
+        "host_name": "lan2",
+        "friendly_name": "Lan2"
+       }
+      },
+      "device_tracker.lan3": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Lan3"
+       }
+      },
+      "device_tracker.preset": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Preset"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Unknown"
+       }
+      }
+     },
+     "registry": {
+      "device_tracker.away": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.beacon": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": "zone.work"
+        }
+       }
+      },
+      "device_tracker.lan": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.preset": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": "zone.missing"
+        }
+       }
+      },
+      "device_tracker.unknown": {
+       "unit_of_measurement": null,
+       "options": {}
+      }
+     },
+     "logs": [],
+     "issues": {
+      "associated_zone_missing_{device_tracker.preset}": {
+       "translation_key": "associated_zone_missing",
+       "translation_placeholders": {
+        "entity_id": "device_tracker.preset",
+        "zone": "zone.missing"
+       },
+       "severity": "warning",
+       "is_fixable": false
+      }
+     }
+    },
+    {
+     "step": {
+      "options": [
+       0,
+       "device_tracker",
+       {
+        "associated_zone": "zone.nope"
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.away": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "bluetooth",
+        "battery_level": 5,
+        "friendly_name": "Away"
+       }
+      },
+      "device_tracker.beacon": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Beacon"
+       }
+      },
+      "device_tracker.lan2": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "ip": "10.0.0.2",
+        "host_name": "lan2",
+        "friendly_name": "Lan2"
+       }
+      },
+      "device_tracker.lan3": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Lan3"
+       }
+      },
+      "device_tracker.preset": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Preset"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Unknown"
+       }
+      }
+     },
+     "registry": {
+      "device_tracker.away": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.beacon": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": "zone.nope"
+        }
+       }
+      },
+      "device_tracker.lan": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.preset": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": "zone.missing"
+        }
+       }
+      },
+      "device_tracker.unknown": {
+       "unit_of_measurement": null,
+       "options": {}
+      }
+     },
+     "logs": [],
+     "issues": {
+      "associated_zone_missing_{device_tracker.beacon}": {
+       "translation_key": "associated_zone_missing",
+       "translation_placeholders": {
+        "entity_id": "device_tracker.beacon",
+        "zone": "zone.nope"
+       },
+       "severity": "warning",
+       "is_fixable": false
+      },
+      "associated_zone_missing_{device_tracker.preset}": {
+       "translation_key": "associated_zone_missing",
+       "translation_placeholders": {
+        "entity_id": "device_tracker.preset",
+        "zone": "zone.missing"
+       },
+       "severity": "warning",
+       "is_fixable": false
+      }
+     }
+    },
+    {
+     "step": {
+      "state": [
+       "zone.nope",
+       "0",
+       {
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "radius": 10.0,
+        "passive": false,
+        "friendly_name": "Nope"
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.away": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "bluetooth",
+        "battery_level": 5,
+        "friendly_name": "Away"
+       }
+      },
+      "device_tracker.beacon": {
+       "state": "Nope",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.nope",
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Beacon"
+       }
+      },
+      "device_tracker.lan2": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "ip": "10.0.0.2",
+        "host_name": "lan2",
+        "friendly_name": "Lan2"
+       }
+      },
+      "device_tracker.lan3": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Lan3"
+       }
+      },
+      "device_tracker.preset": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Preset"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Unknown"
+       }
+      }
+     },
+     "registry": {
+      "device_tracker.away": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.beacon": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": "zone.nope"
+        }
+       }
+      },
+      "device_tracker.lan": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.preset": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": "zone.missing"
+        }
+       }
+      },
+      "device_tracker.unknown": {
+       "unit_of_measurement": null,
+       "options": {}
+      }
+     },
+     "logs": [],
+     "issues": {
+      "associated_zone_missing_{device_tracker.preset}": {
+       "translation_key": "associated_zone_missing",
+       "translation_placeholders": {
+        "entity_id": "device_tracker.preset",
+        "zone": "zone.missing"
+       },
+       "severity": "warning",
+       "is_fixable": false
+      }
+     }
+    },
+    {
+     "step": {
+      "remove": "zone.nope"
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.away": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "bluetooth",
+        "battery_level": 5,
+        "friendly_name": "Away"
+       }
+      },
+      "device_tracker.beacon": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Beacon"
+       }
+      },
+      "device_tracker.lan2": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "ip": "10.0.0.2",
+        "host_name": "lan2",
+        "friendly_name": "Lan2"
+       }
+      },
+      "device_tracker.lan3": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Lan3"
+       }
+      },
+      "device_tracker.preset": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Preset"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Unknown"
+       }
+      }
+     },
+     "registry": {
+      "device_tracker.away": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.beacon": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": "zone.nope"
+        }
+       }
+      },
+      "device_tracker.lan": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.preset": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": "zone.missing"
+        }
+       }
+      },
+      "device_tracker.unknown": {
+       "unit_of_measurement": null,
+       "options": {}
+      }
+     },
+     "logs": [],
+     "issues": {
+      "associated_zone_missing_{device_tracker.beacon}": {
+       "translation_key": "associated_zone_missing",
+       "translation_placeholders": {
+        "entity_id": "device_tracker.beacon",
+        "zone": "zone.nope"
+       },
+       "severity": "warning",
+       "is_fixable": false
+      },
+      "associated_zone_missing_{device_tracker.preset}": {
+       "translation_key": "associated_zone_missing",
+       "translation_placeholders": {
+        "entity_id": "device_tracker.preset",
+        "zone": "zone.missing"
+       },
+       "severity": "warning",
+       "is_fixable": false
+      }
+     }
+    },
+    {
+     "step": {
+      "options": [
+       0,
+       "device_tracker",
+       null
+      ]
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.away": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "bluetooth",
+        "battery_level": 5,
+        "friendly_name": "Away"
+       }
+      },
+      "device_tracker.beacon": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Beacon"
+       }
+      },
+      "device_tracker.lan2": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "ip": "10.0.0.2",
+        "host_name": "lan2",
+        "friendly_name": "Lan2"
+       }
+      },
+      "device_tracker.lan3": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Lan3"
+       }
+      },
+      "device_tracker.preset": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Preset"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Unknown"
+       }
+      }
+     },
+     "registry": {
+      "device_tracker.away": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.beacon": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.lan": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.preset": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": "zone.missing"
+        }
+       }
+      },
+      "device_tracker.unknown": {
+       "unit_of_measurement": null,
+       "options": {}
+      }
+     },
+     "logs": [],
+     "issues": {
+      "associated_zone_missing_{device_tracker.preset}": {
+       "translation_key": "associated_zone_missing",
+       "translation_placeholders": {
+        "entity_id": "device_tracker.preset",
+        "zone": "zone.missing"
+       },
+       "severity": "warning",
+       "is_fixable": false
+      }
+     }
+    },
+    {
+     "step": {
+      "options": [
+       0,
+       "device_tracker",
+       {
+        "associated_zone": ""
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.away": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "bluetooth",
+        "battery_level": 5,
+        "friendly_name": "Away"
+       }
+      },
+      "device_tracker.beacon": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Beacon"
+       }
+      },
+      "device_tracker.lan2": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "ip": "10.0.0.2",
+        "host_name": "lan2",
+        "friendly_name": "Lan2"
+       }
+      },
+      "device_tracker.lan3": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Lan3"
+       }
+      },
+      "device_tracker.preset": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Preset"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Unknown"
+       }
+      }
+     },
+     "registry": {
+      "device_tracker.away": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.beacon": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": ""
+        }
+       }
+      },
+      "device_tracker.lan": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.preset": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": "zone.missing"
+        }
+       }
+      },
+      "device_tracker.unknown": {
+       "unit_of_measurement": null,
+       "options": {}
+      }
+     },
+     "logs": [],
+     "issues": {
+      "associated_zone_missing_{device_tracker.preset}": {
+       "translation_key": "associated_zone_missing",
+       "translation_placeholders": {
+        "entity_id": "device_tracker.preset",
+        "zone": "zone.missing"
+       },
+       "severity": "warning",
+       "is_fixable": false
+      }
+     }
+    },
+    {
+     "step": {
+      "set": [
+       1,
+       {
+        "is_connected": true
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.away": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "bluetooth",
+        "battery_level": 5,
+        "friendly_name": "Away"
+       }
+      },
+      "device_tracker.beacon": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Beacon"
+       }
+      },
+      "device_tracker.lan2": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "ip": "10.0.0.2",
+        "host_name": "lan2",
+        "friendly_name": "Lan2"
+       }
+      },
+      "device_tracker.lan3": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Lan3"
+       }
+      },
+      "device_tracker.preset": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Preset"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Unknown"
+       }
+      }
+     },
+     "registry": {
+      "device_tracker.away": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.beacon": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": ""
+        }
+       }
+      },
+      "device_tracker.lan": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.preset": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": "zone.missing"
+        }
+       }
+      },
+      "device_tracker.unknown": {
+       "unit_of_measurement": null,
+       "options": {}
+      }
+     },
+     "logs": [],
+     "issues": {
+      "associated_zone_missing_{device_tracker.preset}": {
+       "translation_key": "associated_zone_missing",
+       "translation_placeholders": {
+        "entity_id": "device_tracker.preset",
+        "zone": "zone.missing"
+       },
+       "severity": "warning",
+       "is_fixable": false
+      }
+     }
+    },
+    {
+     "step": {
+      "state": [
+       "zone.missing",
+       "0",
+       {
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "radius": 10.0,
+        "passive": false,
+        "friendly_name": "Missing"
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.away": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "bluetooth",
+        "battery_level": 5,
+        "friendly_name": "Away"
+       }
+      },
+      "device_tracker.beacon": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Beacon"
+       }
+      },
+      "device_tracker.lan2": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "ip": "10.0.0.2",
+        "host_name": "lan2",
+        "friendly_name": "Lan2"
+       }
+      },
+      "device_tracker.lan3": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Lan3"
+       }
+      },
+      "device_tracker.preset": {
+       "state": "Missing",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.missing",
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Preset"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Unknown"
+       }
+      }
+     },
+     "registry": {
+      "device_tracker.away": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.beacon": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": ""
+        }
+       }
+      },
+      "device_tracker.lan": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.preset": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": "zone.missing"
+        }
+       }
+      },
+      "device_tracker.unknown": {
+       "unit_of_measurement": null,
+       "options": {}
+      }
+     },
+     "logs": [],
+     "issues": {}
+    },
+    {
+     "step": {
+      "options": [
+       1,
+       "device_tracker",
+       {
+        "associated_zone": "zone.work"
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.away": {
+       "state": "Work",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "bluetooth",
+        "battery_level": 5,
+        "friendly_name": "Away"
+       }
+      },
+      "device_tracker.beacon": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Beacon"
+       }
+      },
+      "device_tracker.lan2": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "ip": "10.0.0.2",
+        "host_name": "lan2",
+        "friendly_name": "Lan2"
+       }
+      },
+      "device_tracker.lan3": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Lan3"
+       }
+      },
+      "device_tracker.preset": {
+       "state": "Missing",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.missing",
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Preset"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Unknown"
+       }
+      }
+     },
+     "registry": {
+      "device_tracker.away": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": "zone.work"
+        }
+       }
+      },
+      "device_tracker.beacon": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": ""
+        }
+       }
+      },
+      "device_tracker.lan": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.preset": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": "zone.missing"
+        }
+       }
+      },
+      "device_tracker.unknown": {
+       "unit_of_measurement": null,
+       "options": {}
+      }
+     },
+     "logs": [],
+     "issues": {}
+    },
+    {
+     "step": {
+      "state": [
+       "zone.work",
+       "0",
+       {
+        "latitude": 32.88,
+        "longitude": -117.23,
+        "radius": 200.0,
+        "passive": false,
+        "friendly_name": "Work 2"
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.away": {
+       "state": "Work 2",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "bluetooth",
+        "battery_level": 5,
+        "friendly_name": "Away"
+       }
+      },
+      "device_tracker.beacon": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Beacon"
+       }
+      },
+      "device_tracker.lan2": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "ip": "10.0.0.2",
+        "host_name": "lan2",
+        "friendly_name": "Lan2"
+       }
+      },
+      "device_tracker.lan3": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Lan3"
+       }
+      },
+      "device_tracker.preset": {
+       "state": "Missing",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.missing",
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Preset"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "unknown",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Unknown"
+       }
+      }
+     },
+     "registry": {
+      "device_tracker.away": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": "zone.work"
+        }
+       }
+      },
+      "device_tracker.beacon": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": ""
+        }
+       }
+      },
+      "device_tracker.lan": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.preset": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": "zone.missing"
+        }
+       }
+      },
+      "device_tracker.unknown": {
+       "unit_of_measurement": null,
+       "options": {}
+      }
+     },
+     "logs": [],
+     "issues": {}
+    },
+    {
+     "step": {
+      "set": [
+       2,
+       {
+        "is_connected": true
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "device_tracker.away": {
+       "state": "Work 2",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "bluetooth",
+        "battery_level": 5,
+        "friendly_name": "Away"
+       }
+      },
+      "device_tracker.beacon": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Beacon"
+       }
+      },
+      "device_tracker.lan2": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "ip": "10.0.0.2",
+        "host_name": "lan2",
+        "friendly_name": "Lan2"
+       }
+      },
+      "device_tracker.lan3": {
+       "state": "not_home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [],
+        "source_type": "router",
+        "friendly_name": "Lan3"
+       }
+      },
+      "device_tracker.preset": {
+       "state": "Missing",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.missing",
+         "zone.work",
+         "zone.big"
+        ],
+        "source_type": "bluetooth_le",
+        "friendly_name": "Preset"
+       }
+      },
+      "device_tracker.unknown": {
+       "state": "home",
+       "attributes": {
+        "tracking_type": "connection",
+        "in_zones": [
+         "zone.home",
+         "zone.big"
+        ],
+        "source_type": "router",
+        "friendly_name": "Unknown"
+       }
+      }
+     },
+     "registry": {
+      "device_tracker.away": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": "zone.work"
+        }
+       }
+      },
+      "device_tracker.beacon": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": ""
+        }
+       }
+      },
+      "device_tracker.lan": {
+       "unit_of_measurement": null,
+       "options": {}
+      },
+      "device_tracker.preset": {
+       "unit_of_measurement": null,
+       "options": {
+        "device_tracker": {
+         "associated_zone": "zone.missing"
+        }
+       }
+      },
+      "device_tracker.unknown": {
+       "unit_of_measurement": null,
+       "options": {}
+      }
+     },
+     "logs": [],
+     "issues": {}
+    }
+   ],
+   "seed": {
+    "zone.big": {
+     "state": "0",
+     "attributes": {
+      "latitude": 32.875,
+      "longitude": -117.228,
+      "radius": 5000.0,
+      "passive": false,
+      "friendly_name": "Big"
+     }
+    },
+    "zone.down": {
+     "state": "unavailable",
+     "attributes": {
+      "latitude": 32.87336,
+      "longitude": -117.22743,
+      "radius": 1000.0,
+      "passive": false,
+      "friendly_name": "Down"
+     }
+    },
+    "zone.home": {
+     "state": "0",
+     "attributes": {
+      "latitude": 32.87336,
+      "longitude": -117.22743,
+      "radius": 100,
+      "passive": false,
+      "persons": [],
+      "device_trackers": [],
+      "editable": true,
+      "icon": "mdi:home",
+      "friendly_name": "test home"
+     }
+    },
+    "zone.shop": {
+     "state": "0",
+     "attributes": {
+      "latitude": 32.8733,
+      "longitude": -117.2274,
+      "radius": 50.0,
+      "passive": true,
+      "friendly_name": "Shop"
+     }
+    },
+    "zone.work": {
+     "state": "0",
+     "attributes": {
+      "latitude": 32.88,
+      "longitude": -117.23,
+      "radius": 200.0,
+      "passive": false,
+      "friendly_name": "Work"
+     }
+    }
+   }
+  },
+  {
+   "name": "no source type",
+   "units": null,
+   "registry": [],
+   "entities": [
+    {
+     "class": "base_scanner",
+     "name": "No source",
+     "attrs": {
+      "is_connected": true
+     }
+    },
+    {
+     "class": "base_scanner",
+     "name": "No source off",
+     "attrs": {
+      "is_connected": true,
+      "available": false
+     }
+    }
+   ],
+   "steps": [
+    {
+     "step": null,
+     "calls": [],
+     "states": {
+      "device_tracker.no_source_off": {
+       "state": "unavailable",
+       "attributes": {
+        "tracking_type": "connection",
+        "friendly_name": "No source off"
+       }
+      }
+     },
+     "registry": {},
+     "logs": [
+      [
+       "ERROR",
+       "Error adding entity device_tracker.no_source for domain device_tracker with platform device_tracker"
+      ]
+     ]
+    },
+    {
+     "step": {
+      "set": [
+       1,
+       {
+        "available": true
+       }
+      ]
+     },
+     "error": "NotImplementedError: ",
+     "calls": [],
+     "states": {
+      "device_tracker.no_source_off": {
+       "state": "unavailable",
+       "attributes": {
+        "tracking_type": "connection",
+        "friendly_name": "No source off"
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    }
+   ]
+  }
+ ]
+}

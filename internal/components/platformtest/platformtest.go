@@ -34,6 +34,8 @@ type Spec struct {
 	Methods     map[string]*pyval.Dict
 	Raise       map[string]string
 	Properties  *pyval.Dict
+	// Class is the entity's "class", for a domain with several.
+	Class string
 }
 
 // Settable is implemented by the domain's golden entity: set one _attr_
@@ -259,6 +261,7 @@ func parseSpec(t *testing.T, raw json.RawMessage) Spec {
 	if s.Attrs == nil {
 		s.Attrs = pyval.NewDict()
 	}
+	s.Class, _ = get("class").(string)
 	s.Description, _ = get("description").(*pyval.Dict)
 	s.Properties, _ = get("properties").(*pyval.Dict)
 	s.Methods = map[string]*pyval.Dict{}

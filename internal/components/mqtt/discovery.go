@@ -177,6 +177,10 @@ func supportURL(p *pyval.Dict) string {
 }
 
 // replaceAbbreviations is _replace_abbreviations.
+//
+// shortcut: the expanded keys move to the end in payload order; HA moves
+// them in set iteration order (string hashes), which only shows in the
+// order of a logged payload.
 func replaceAbbreviations(v any, table map[string]string) {
 	d, ok := v.(*pyval.Dict)
 	if !ok {

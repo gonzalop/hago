@@ -170,6 +170,10 @@ type (
 	RegistryEntryUpdated interface{ RegistryEntryUpdated() }
 	// IDChanged is async_entity_id_changed.
 	IDChanged interface{ EntityIDChanged(oldEntityID string) }
+	// StateCalculator runs before each state calculation (a write or a
+	// preview), with the attribute lock held: an override of
+	// _async_write_ha_state and _async_calculate_state.
+	StateCalculator interface{ BeforeCalculateState() }
 	// UnrecordedAttributes lists attributes the recorder must not store
 	// (_entity_component_unrecorded_attributes | _unrecorded_attributes).
 	UnrecordedAttributes interface{ UnrecordedAttributes() []string }
@@ -687,6 +691,9 @@ func mergeInto(dst, src *pyval.Dict) {
 
 // calculate runs with the attribute lock held.
 func calculate(e Entity, b *Base, pd *PlatformData, entry *registry.EntityEntry, er *registry.EntityRegistry) calculated {
+	if c, ok := e.(StateCalculator); ok {
+		c.BeforeCalculateState()
+	}
 	capAttr := e.CapabilityAttributes()
 	attrs := pyval.NewDict()
 	mergeInto(attrs, capAttr)

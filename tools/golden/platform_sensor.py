@@ -12,7 +12,13 @@ Extends platform_common's driver (run_ext, also used by platform_number.py):
   registry options, {"unit_system": key} switches the unit system and
   calls sensor.async_update_suggested_units;
 * every step records the registry entries (unit and options) of the
-  domain's entities and the WARNING+ records of the domain's logger.
+  domain's entities and the WARNING+ records of the domain's logger;
+* cls may map names to classes, picked by an entity's "class";
+* "states": [[entity_id, state, attrs]] are set before the entities are
+  added, and the states of the scenario's "seed_domains" are then recorded
+  (for the replay to set); steps {"state": [entity_id, state, attrs]} and
+  {"remove": entity_id} set and remove a state;
+* with "issues", every step records the domain's repair issues.
 """
 
 import asyncio
@@ -35,7 +41,7 @@ from homeassistant.components.sensor import (
     SensorStateClass,
 )
 from homeassistant.const import EntityCategory
-from homeassistant.helpers import entity_registry as er, frame
+from homeassistant.helpers import entity_registry as er, frame, issue_registry as ir
 from homeassistant.setup import async_setup_component
 from homeassistant.util.enum import try_parse_enum
 from homeassistant.util.unit_system import get_unit_system
@@ -101,6 +107,28 @@ def convert(domain: str, values: dict) -> dict:
     return out
 
 
+def issues_snapshot(hass, domain: str) -> dict:
+    """The domain's active issues; registry ids in issue ids become {entity_id}."""
+    ids = {e.id: e.entity_id for e in er.async_get(hass).entities.values()}
+
+    def issue_id(i: str) -> str:
+        for rid, eid in ids.items():
+            i = i.replace(rid, "{" + eid + "}")
+        return i
+
+    out = {
+        issue_id(i.issue_id): {
+            "translation_key": i.translation_key,
+            "translation_placeholders": i.translation_placeholders,
+            "severity": str(i.severity),
+            "is_fixable": i.is_fixable,
+        }
+        for (d, _), i in ir.async_get(hass).issues.items()
+        if d == domain and i.active
+    }
+    return dict(sorted(out.items()))
+
+
 def registry_snapshot(hass, domain: str) -> dict:
     reg = er.async_get(hass)
     return {
@@ -129,6 +157,12 @@ async def run_scenario(domain, cls, desc_cls, scenario) -> dict:
                 )
                 for d, o in r.get("options", {}).items():
                     reg.async_update_entity_options(entry.entity_id, d, o)
+            for eid, st, attrs in scenario.get("states", []):
+                hass.states.async_set(eid, st, attrs)
+            await hass.async_block_till_done()
+            seed = {}
+            for d in scenario.get("seed_domains", []):
+                seed |= snapshot(hass, d)
             capture = Capture()
             logger = logging.getLogger(f"homeassistant.components.{domain}")
             logger.addHandler(capture)
@@ -138,7 +172,8 @@ async def run_scenario(domain, cls, desc_cls, scenario) -> dict:
             for i, spec in enumerate(scenario["entities"]):
                 s = dict(spec)
                 s["attrs"] = convert(domain, spec.get("attrs", {}))
-                ent = make_entity(cls, desc_cls, {k: v for k, v in s.items() if k != "description"}, i, calls)
+                c = cls[spec["class"]] if isinstance(cls, dict) else cls
+                ent = make_entity(c, desc_cls, {k: v for k, v in s.items() if k != "description"}, i, calls)
                 if "description" in spec:
                     ent.entity_description = desc_cls(**convert(domain, spec["description"]))
                 entities.append(ent)
@@ -153,6 +188,8 @@ async def run_scenario(domain, cls, desc_cls, scenario) -> dict:
                     "logs": list(capture.records),
                 }
             ]
+            if scenario.get("issues"):
+                steps[0]["issues"] = issues_snapshot(hass, domain)
             for step in scenario.get("steps", []):
                 del calls[:]
                 del capture.records[:]
@@ -171,6 +208,11 @@ async def run_scenario(domain, cls, desc_cls, scenario) -> dict:
                     elif "unit_system" in step:
                         hass.config.units = get_unit_system(step["unit_system"])
                         sensor.async_update_suggested_units(hass)
+                    elif "state" in step:
+                        eid, st, attrs = step["state"]
+                        hass.states.async_set(eid, st, attrs)
+                    elif "remove" in step:
+                        hass.states.async_remove(step["remove"])
                     elif "call" in step:
                         dom, service, data, *rest = step["call"]
                         await hass.services.async_call(dom, service, data, blocking=True)
@@ -187,16 +229,21 @@ async def run_scenario(domain, cls, desc_cls, scenario) -> dict:
                 rec["states"] = snapshot(hass, domain)
                 rec["registry"] = registry_snapshot(hass, domain)
                 rec["logs"] = list(capture.records)
+                if scenario.get("issues"):
+                    rec["issues"] = issues_snapshot(hass, domain)
                 steps.append(rec)
             logger.removeHandler(capture)
             await hass.async_stop(force=True)
-            return {
+            out = {
                 "name": scenario["name"],
                 "units": scenario.get("units"),
                 "registry": scenario.get("registry", []),
                 "entities": scenario["entities"],
                 "steps": steps,
             }
+            if seed:
+                out["seed"] = seed
+            return out
 
 
 def run_ext(domain: str, cls, scenarios: list, desc_cls, extra=None) -> None:
