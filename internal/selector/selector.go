@@ -15,6 +15,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/cover"
 	"github.com/gonzalop/hago/internal/components/fan"
 	"github.com/gonzalop/hago/internal/components/light"
+	"github.com/gonzalop/hago/internal/components/lock"
 	"github.com/gonzalop/hago/internal/components/sensor"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -78,6 +79,7 @@ var enums = map[string]map[string]any{
 		"TURN_ON": fan.FeatureTurnOn},
 	"light.LightEntityFeature": {"EFFECT": int64(light.FeatureEffect), "FLASH": int64(light.FeatureFlash),
 		"TRANSITION": int64(light.FeatureTransition)},
+	"lock.LockEntityFeature": {"OPEN": lock.FeatureOpen},
 	"light.ColorMode": func() map[string]any {
 		m := map[string]any{}
 		for v, name := range light.ColorModeNames {

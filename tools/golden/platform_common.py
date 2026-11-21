@@ -21,6 +21,8 @@ Steps:
     {"set": [index, {attr: value}]}   set _attr_s and write the state
     {"call": [domain, service, data, return_response?]}
     {"write": index}                  write the state again
+    {"options": [index, domain, opts]} update the entity's registry options
+                                      (the entity needs a unique_id)
 
 Output (one JSON file per domain): a list of scenarios, each
 {"name", "entities": [...], "steps": [{"step", "error"?, "response"?,
@@ -42,7 +44,7 @@ sys.path.insert(0, ".")
 from pytest_homeassistant.common import async_test_home_assistant  # noqa: E402
 
 from homeassistant.exceptions import HomeAssistantError  # noqa: E402
-from homeassistant.helpers import frame  # noqa: E402
+from homeassistant.helpers import entity_registry as er, frame  # noqa: E402
 from homeassistant.helpers.entity import EntityDescription  # noqa: E402
 from homeassistant.setup import async_setup_component  # noqa: E402
 
@@ -145,6 +147,9 @@ async def run_scenario(domain, cls, desc_cls, scenario, config, bind=False) -> d
                         entities[idx].async_write_ha_state()
                     elif "write" in step:
                         entities[step["write"]].async_write_ha_state()
+                    elif "options" in step:
+                        idx, d, o = step["options"]
+                        er.async_get(hass).async_update_entity_options(entities[idx].entity_id, d, o)
                     elif "call" in step:
                         dom, service, data, *rest = step["call"]
                         ret = bool(rest and rest[0])

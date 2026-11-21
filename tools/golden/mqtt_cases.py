@@ -48,7 +48,7 @@ from onboarding_transcript import english_translations  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(HERE, "..", "..", "testdata", "golden", "mqtt")
 PUBLISHED: list[list[Any]] = []
-PLATFORMS = ("binary_sensor", "button", "cover", "fan", "light", "number", "select", "sensor", "switch", "text")
+PLATFORMS = ("binary_sensor", "button", "cover", "fan", "light", "lock", "number", "select", "sensor", "switch", "text")
 
 
 async def fake_connect(self, client_available):
@@ -631,6 +631,38 @@ STEPS = [
     disc("fan", "bf4", {"command_topic": "bf4", "preset_mode_command_topic": "bf4/pr"}),
     disc("fan", "bf5", {"command_topic": "bf5", "preset_modes": ["a"]}),
     disc("fan", "bf6", {"command_topic": "bf6", "speed_range_max": -1}),
+    # Lock with a state topic, a code format, an open payload and a
+    # command template using the code.
+    disc("lock", "door", {"command_topic": "fdoor/set", "state_topic": "fdoor", "code_format": r"^\d{4}$",
+                          "payload_open": "OPEN", "command_template": "{{ value }} {{ code }}",
+                          "state_locked": "closed", "payload_reset": "reset",
+                          "json_attributes_topic": "fdoor/attr", "unique_id": "door1", "name": "Door"}),
+    fire("fdoor", "closed"),
+    fire("fdoor", "UNLOCKING"),
+    fire("fdoor", "JAMMED"),
+    fire("fdoor", "OPEN"),
+    fire("fdoor", "LOCKED"),
+    fire("fdoor", "bogus"),
+    fire("fdoor", "  "),
+    fire("fdoor", "reset"),
+    fire("fdoor", "OPENING"),
+    fire("fdoor/attr", '{"changed_by": "x", "code_format": "y", "other": 1}'),
+    call("lock", "lock", "lock.door", code="1234"),
+    call("lock", "unlock", "lock.door", code="12"),
+    call("lock", "unlock", "lock.door", code="4321"),
+    call("lock", "open", "lock.door", code="0000"),
+    # Optimistic lock without a code: a value template, no open.
+    disc("lock", "gate", {"command_topic": "gate/set", "value_template": "{{ value_json.s }}",
+                          "payload_lock": "L", "name": "Gate"}),
+    call("lock", "lock", "lock.gate"),
+    call("lock", "unlock", "lock.gate"),
+    call("lock", "open", "lock.gate"),
+    disc("lock", "tlock", {"command_topic": "tlock/set", "state_topic": "tlock",
+                           "value_template": "{{ value_json.s }}", "optimistic": True, "payload_open": "O"}),
+    fire("tlock", '{"s": "UNLOCKED"}'),
+    call("lock", "open", "lock.mqtt_lock"),
+    fire("tlock", '{"s": "LOCKING"}'),
+    disc("lock", "bl1", {"command_topic": "bl1", "code_format": "(["}),
 ]
 
 

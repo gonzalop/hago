@@ -99,14 +99,14 @@ func TestMQTTDiscoveryShortcuts(t *testing.T) {
 		settleMQTT(in)
 	}
 	logs.take()
-	fire("homeassistant/lock/door/config", `{"cmd_t": "door/set", "uniq_id": "door"}`)
-	if !hasLog(logs, "hago does not support MQTT lock discovery yet") {
-		t.Error("lock discovery not reported")
+	fire("homeassistant/valve/gate/config", `{"cmd_t": "gate/set", "uniq_id": "gate"}`)
+	if !hasLog(logs, "hago does not support MQTT valve discovery yet") {
+		t.Error("valve discovery not reported")
 	}
 	// Reported once, and the discovery is not left pending.
-	fire("homeassistant/lock/door/config", `{"cmd_t": "door/set", "uniq_id": "door"}`)
+	fire("homeassistant/valve/gate/config", `{"cmd_t": "gate/set", "uniq_id": "gate"}`)
 	if hasLog(logs, "hago does not support") {
-		t.Error("lock discovery reported twice")
+		t.Error("valve discovery reported twice")
 	}
 
 	fire("homeassistant/device/hub/config", `{"dev": {"ids": "hub", "name": "Hub"}, "o": {"name": "app"},

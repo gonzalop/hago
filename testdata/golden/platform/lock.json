@@ -1,0 +1,1812 @@
+[
+ {
+  "name": "states and attributes",
+  "entities": [
+   {
+    "name": "Locked",
+    "attrs": {
+     "is_locked": true,
+     "changed_by": "keypad"
+    }
+   },
+   {
+    "name": "Unlocked",
+    "attrs": {
+     "is_locked": false,
+     "code_format": "^\\d{4}$"
+    }
+   },
+   {
+    "name": "Unknown"
+   },
+   {
+    "name": "Busy",
+    "attrs": {
+     "is_locked": true,
+     "is_jammed": true,
+     "is_opening": true,
+     "is_locking": true,
+     "is_open": true,
+     "is_unlocking": true
+    }
+   },
+   {
+    "name": "Desc",
+    "attrs": {
+     "is_locked": false
+    },
+    "description": {
+     "key": "d",
+     "icon": "mdi:lock"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "lock.busy": {
+      "state": "jammed",
+      "attributes": {
+       "friendly_name": "Busy",
+       "supported_features": 0
+      }
+     },
+     "lock.desc": {
+      "state": "unlocked",
+      "attributes": {
+       "icon": "mdi:lock",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "lock.locked": {
+      "state": "locked",
+      "attributes": {
+       "changed_by": "keypad",
+       "friendly_name": "Locked",
+       "supported_features": 0
+      }
+     },
+     "lock.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     },
+     "lock.unlocked": {
+      "state": "unlocked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Unlocked",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      3,
+      {
+       "is_jammed": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "lock.busy": {
+      "state": "opening",
+      "attributes": {
+       "friendly_name": "Busy",
+       "supported_features": 0
+      }
+     },
+     "lock.desc": {
+      "state": "unlocked",
+      "attributes": {
+       "icon": "mdi:lock",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "lock.locked": {
+      "state": "locked",
+      "attributes": {
+       "changed_by": "keypad",
+       "friendly_name": "Locked",
+       "supported_features": 0
+      }
+     },
+     "lock.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     },
+     "lock.unlocked": {
+      "state": "unlocked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Unlocked",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      3,
+      {
+       "is_opening": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "lock.busy": {
+      "state": "locking",
+      "attributes": {
+       "friendly_name": "Busy",
+       "supported_features": 0
+      }
+     },
+     "lock.desc": {
+      "state": "unlocked",
+      "attributes": {
+       "icon": "mdi:lock",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "lock.locked": {
+      "state": "locked",
+      "attributes": {
+       "changed_by": "keypad",
+       "friendly_name": "Locked",
+       "supported_features": 0
+      }
+     },
+     "lock.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     },
+     "lock.unlocked": {
+      "state": "unlocked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Unlocked",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      3,
+      {
+       "is_locking": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "lock.busy": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Busy",
+       "supported_features": 0
+      }
+     },
+     "lock.desc": {
+      "state": "unlocked",
+      "attributes": {
+       "icon": "mdi:lock",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "lock.locked": {
+      "state": "locked",
+      "attributes": {
+       "changed_by": "keypad",
+       "friendly_name": "Locked",
+       "supported_features": 0
+      }
+     },
+     "lock.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     },
+     "lock.unlocked": {
+      "state": "unlocked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Unlocked",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      3,
+      {
+       "is_open": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "lock.busy": {
+      "state": "unlocking",
+      "attributes": {
+       "friendly_name": "Busy",
+       "supported_features": 0
+      }
+     },
+     "lock.desc": {
+      "state": "unlocked",
+      "attributes": {
+       "icon": "mdi:lock",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "lock.locked": {
+      "state": "locked",
+      "attributes": {
+       "changed_by": "keypad",
+       "friendly_name": "Locked",
+       "supported_features": 0
+      }
+     },
+     "lock.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     },
+     "lock.unlocked": {
+      "state": "unlocked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Unlocked",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      3,
+      {
+       "is_unlocking": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "lock.busy": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Busy",
+       "supported_features": 0
+      }
+     },
+     "lock.desc": {
+      "state": "unlocked",
+      "attributes": {
+       "icon": "mdi:lock",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "lock.locked": {
+      "state": "locked",
+      "attributes": {
+       "changed_by": "keypad",
+       "friendly_name": "Locked",
+       "supported_features": 0
+      }
+     },
+     "lock.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     },
+     "lock.unlocked": {
+      "state": "unlocked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Unlocked",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      3,
+      {
+       "is_locked": null,
+       "is_unlocking": null
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "lock.busy": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Busy",
+       "supported_features": 0
+      }
+     },
+     "lock.desc": {
+      "state": "unlocked",
+      "attributes": {
+       "icon": "mdi:lock",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "lock.locked": {
+      "state": "locked",
+      "attributes": {
+       "changed_by": "keypad",
+       "friendly_name": "Locked",
+       "supported_features": 0
+      }
+     },
+     "lock.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     },
+     "lock.unlocked": {
+      "state": "unlocked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Unlocked",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "changed_by": null,
+       "code_format": ""
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "lock.busy": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Busy",
+       "supported_features": 0
+      }
+     },
+     "lock.desc": {
+      "state": "unlocked",
+      "attributes": {
+       "icon": "mdi:lock",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "lock.locked": {
+      "state": "locked",
+      "attributes": {
+       "code_format": "",
+       "friendly_name": "Locked",
+       "supported_features": 0
+      }
+     },
+     "lock.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     },
+     "lock.unlocked": {
+      "state": "unlocked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Unlocked",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "lock.busy": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Busy",
+       "supported_features": 0
+      }
+     },
+     "lock.desc": {
+      "state": "unlocked",
+      "attributes": {
+       "icon": "mdi:lock",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "lock.locked": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Locked",
+       "supported_features": 0
+      }
+     },
+     "lock.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     },
+     "lock.unlocked": {
+      "state": "unlocked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Unlocked",
+       "supported_features": 0
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "services",
+  "entities": [
+   {
+    "name": "Front",
+    "attrs": {
+     "is_locked": false,
+     "supported_features": 1
+    },
+    "methods": {
+     "async_lock": {
+      "is_locked": true
+     },
+     "async_unlock": {
+      "is_locked": false
+     },
+     "async_open": {
+      "is_open": true
+     }
+    }
+   },
+   {
+    "name": "Coded",
+    "unique_id": "coded",
+    "attrs": {
+     "is_locked": false,
+     "code_format": "^\\d{4}$"
+    },
+    "methods": {
+     "async_lock": {
+      "is_locked": true
+     },
+     "async_unlock": {
+      "is_locked": false
+     },
+     "async_open": {
+      "is_open": true
+     }
+    }
+   },
+   {
+    "name": "Bare",
+    "attrs": {
+     "is_locked": true,
+     "supported_features": 1
+    }
+   },
+   {
+    "name": "Broken",
+    "attrs": {
+     "is_locked": true
+    },
+    "raise": {
+     "async_unlock": "boom"
+    }
+   },
+   {
+    "name": "Free",
+    "unique_id": "free",
+    "attrs": {
+     "is_locked": true
+    },
+    "methods": {
+     "async_lock": {
+      "is_locked": true
+     },
+     "async_unlock": {
+      "is_locked": false
+     },
+     "async_open": {
+      "is_open": true
+     }
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "unlocked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "unlocked",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lock",
+      "unlock",
+      {
+       "entity_id": "lock.front"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_unlock",
+      {}
+     ]
+    ],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "unlocked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "unlocked",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lock",
+      "lock",
+      {
+       "entity_id": "lock.front",
+       "code": "abc"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_lock",
+      {
+       "code": "abc"
+      }
+     ]
+    ],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "unlocked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lock",
+      "open",
+      {
+       "entity_id": "lock.front",
+       "code": ""
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_open",
+      {}
+     ]
+    ],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "unlocked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lock",
+      "open",
+      {
+       "entity_id": "lock.coded"
+      }
+     ]
+    },
+    "error": "ServiceNotSupported: service_not_supported",
+    "calls": [],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "unlocked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lock",
+      "lock",
+      {
+       "entity_id": "lock.coded"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: add_default_code",
+    "calls": [],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "unlocked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lock",
+      "lock",
+      {
+       "entity_id": "lock.coded",
+       "code": "12"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: add_default_code",
+    "calls": [],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "unlocked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lock",
+      "lock",
+      {
+       "entity_id": "lock.coded",
+       "code": 1234
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_lock",
+      {
+       "code": "1234"
+      }
+     ]
+    ],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "locked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lock",
+      "unlock",
+      {
+       "entity_id": "lock.coded",
+       "code": "12345"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: add_default_code",
+    "calls": [],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "locked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "options": [
+      1,
+      "lock",
+      {
+       "default_code": "99"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "locked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lock",
+      "unlock",
+      {
+       "entity_id": "lock.coded"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: add_default_code",
+    "calls": [],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "locked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "options": [
+      1,
+      "lock",
+      {
+       "default_code": "9999"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "locked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lock",
+      "unlock",
+      {
+       "entity_id": "lock.coded"
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_unlock",
+      {
+       "code": "9999"
+      }
+     ]
+    ],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "unlocked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lock",
+      "lock",
+      {
+       "entity_id": "lock.coded",
+       "code": ""
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_lock",
+      {
+       "code": "9999"
+      }
+     ]
+    ],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "locked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lock",
+      "lock",
+      {
+       "entity_id": "lock.coded",
+       "code": "4321"
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_lock",
+      {
+       "code": "4321"
+      }
+     ]
+    ],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "locked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "options": [
+      1,
+      "lock",
+      {
+       "default_code": ""
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "locked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lock",
+      "lock",
+      {
+       "entity_id": "lock.coded"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: add_default_code",
+    "calls": [],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "locked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "options": [
+      4,
+      "lock",
+      {
+       "default_code": "1111"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "locked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lock",
+      "unlock",
+      {
+       "entity_id": "lock.free"
+      }
+     ]
+    },
+    "calls": [
+     [
+      4,
+      "async_unlock",
+      {}
+     ]
+    ],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "locked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "unlocked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lock",
+      "unlock",
+      {
+       "entity_id": "lock.bare"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "locked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "unlocked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lock",
+      "open",
+      {
+       "entity_id": "lock.bare"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "locked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "unlocked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lock",
+      "unlock",
+      {
+       "entity_id": "lock.broken"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      3,
+      "async_unlock",
+      {}
+     ]
+    ],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "locked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "unlocked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lock",
+      "lock",
+      {
+       "entity_id": "all"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: add_default_code",
+    "calls": [
+     [
+      0,
+      "async_lock",
+      {}
+     ],
+     [
+      4,
+      "async_lock",
+      {}
+     ]
+    ],
+    "states": {
+     "lock.bare": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "lock.broken": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "lock.coded": {
+      "state": "locked",
+      "attributes": {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Coded",
+       "supported_features": 0
+      }
+     },
+     "lock.free": {
+      "state": "locked",
+      "attributes": {
+       "friendly_name": "Free",
+       "supported_features": 0
+      }
+     },
+     "lock.front": {
+      "state": "open",
+      "attributes": {
+       "friendly_name": "Front",
+       "supported_features": 1
+      }
+     }
+    }
+   }
+  ]
+ }
+]

@@ -363,6 +363,10 @@ func replay(t *testing.T, domain string, sc goldenScenario, setup func(m *entity
 				entity.WriteState(e)
 			} else if x, ok := step.GetStr("write"); ok {
 				entity.WriteState(ents[Int(x)])
+			} else if x, ok := step.GetStr("options"); ok {
+				l := x.(*pyval.List)
+				opts, _ := l.Items[2].(*pyval.Dict)
+				_, stepErr = env.Reg.Entities.UpdateEntityOptions(ents[Int(l.Items[0])].EntityBase().EntityID(), l.Items[1].(string), opts)
 			} else if x, ok := step.GetStr("call"); ok {
 				l := x.(*pyval.List)
 				data, _ := l.Items[2].(*pyval.Dict)

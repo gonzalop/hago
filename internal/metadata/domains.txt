@@ -33,6 +33,7 @@ cover
 fan
 button
 light
+lock
 number
 select
 sensor
