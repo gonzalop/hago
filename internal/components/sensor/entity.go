@@ -400,16 +400,6 @@ func (e *Entity) warn(msg string) {
 	}
 }
 
-// suggestReportIssue is Entity._suggest_report_issue for a built-in
-// integration.
-func (e *Entity) suggestReportIssue() string {
-	tracker := "https://github.com/home-assistant/core/issues?q=is%3Aopen+is%3Aissue"
-	if p := e.Platform(); p != nil {
-		tracker += "+label%3A%22integration%3A+" + p.PlatformName() + "%22"
-	}
-	return "create a bug report at " + tracker
-}
-
 func (e *Entity) state() (any, error) {
 	p := e.props()
 	native := e.nativeCompat(p)
@@ -438,7 +428,7 @@ func (e *Entity) state() (any, error) {
 				quoted[i] = "'" + c + "'"
 			}
 			e.warn(fmt.Sprintf("Entity %s (%s) is using state class '%s' which is impossible considering device class ('%s') it is using; expected %s%s; Please update your configuration if your entity is manually configured, otherwise %s",
-				id, e.pyClass(), *stateClass, *dc, expected, strings.Join(quoted, ", "), e.suggestReportIssue()))
+				id, e.pyClass(), *stateClass, *dc, expected, strings.Join(quoted, ", "), e.SuggestReportIssue()))
 		}
 	}
 
@@ -542,7 +532,7 @@ func (e *Entity) state() (any, error) {
 				}
 			}
 			e.warn(fmt.Sprintf("Entity %s (%s) is using native unit of measurement '%s' which is not a valid unit for the device class ('%s') it is using; expected one of %s; Please update your configuration if your entity is manually configured, otherwise %s",
-				id, e.pyClass(), units.Str(native), *dc, pyval.Repr(l), e.suggestReportIssue()))
+				id, e.pyClass(), units.Str(native), *dc, pyval.Repr(l), e.SuggestReportIssue()))
 		}
 	}
 

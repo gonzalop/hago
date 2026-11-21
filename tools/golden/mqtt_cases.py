@@ -48,7 +48,7 @@ from onboarding_transcript import english_translations  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(HERE, "..", "..", "testdata", "golden", "mqtt")
 PUBLISHED: list[list[Any]] = []
-PLATFORMS = ("binary_sensor", "button", "cover", "fan", "light", "lock", "number", "select", "sensor", "switch", "text", "update", "valve")
+PLATFORMS = ("binary_sensor", "button", "cover", "event", "fan", "light", "lock", "number", "select", "sensor", "switch", "text", "update", "valve")
 
 
 async def fake_connect(self, client_available):
@@ -81,7 +81,10 @@ class Capture(logging.Handler):
 
     def emit(self, record):
         if record.name.startswith("homeassistant.components.mqtt"):
-            self.records.append([record.levelname, record.name, record.getMessage()])
+            # A logged exception keeps its message, not the traceback
+            # (it holds local paths).
+            msg = record.getMessage().split("\nTraceback (most recent call last):", 1)[0]
+            self.records.append([record.levelname, record.name, msg])
 
 
 ID = re.compile(r"[0-9A-HJKMNP-TV-Z]{26}|[0-9a-f]{32}")
@@ -110,6 +113,8 @@ def records(hass, entry_id):
         state = s.state
         if s.domain == "button" and state not in ("unknown", "unavailable"):
             state = "{pressed}"  # the press time
+        if s.domain == "event" and state not in ("unknown", "unavailable"):
+            state = "{triggered}"  # the event time
         states.append([s.entity_id, state, plain(dict(s.attributes))])
     ents = []
     for e in sorted(er.async_get(hass).entities.values(), key=lambda e: e.entity_id):
@@ -754,6 +759,27 @@ STEPS = [
     call("update", "install", "update.np"),
     disc("update", "bu1", {"state_topic": "bu1", "display_precision": -1}),
     disc("update", "bu2", {"command_topic": "bu2"}),
+    # Events from JSON payloads, through a template, and rejected payloads.
+    disc("event", "bell", {"state_topic": "bell", "event_types": ["ring", "press"], "name": "Bell",
+                           "device_class": "Doorbell", "json_attributes_topic": "bell/attr"}),
+    fire("bell", '{"event_type": "ring", "duration": 2}'),
+    fire("bell", '{"event_type": "press"}'),
+    fire("bell", '{"event_type": "knock"}'),
+    fire("bell", '{"duration": 2}'),
+    fire("bell", "ring"),
+    fire("bell", "[1]"),
+    fire("bell", "{}"),
+    fire("bell", "None"),
+    fire("bell", ""),
+    fire("bell", '{"event_type": "ring"}', retain=True),
+    fire("bell/attr", '{"event_type": "x", "event_types": "y", "other": 1}'),
+    disc("event", "tpl", {"state_topic": "evt", "event_types": "single",
+                          "value_template": '{"event_type": "{{ value_json.t }}", "n": {{ value_json.n }} }'}),
+    fire("evt", '{"t": "single", "n": 3}'),
+    fire("evt", '{"x": 1}'),
+    fire("evt", "not json"),
+    disc("event", "be1", {"state_topic": "be1"}),
+    disc("event", "be2", {"state_topic": "be2", "event_types": ["a"], "device_class": "nope"}),
 ]
 
 

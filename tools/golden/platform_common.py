@@ -23,6 +23,8 @@ Steps:
     {"write": index}                  write the state again
     {"options": [index, domain, opts]} update the entity's registry options
                                       (the entity needs a unique_id)
+    {"method": [index, name, args]}   call the entity's method and write
+                                      the state
 
 Output (one JSON file per domain): a list of scenarios, each
 {"name", "entities": [...], "steps": [{"step", "error"?, "response"?,
@@ -147,6 +149,10 @@ async def run_scenario(domain, cls, desc_cls, scenario, config, bind=False) -> d
                         entities[idx].async_write_ha_state()
                     elif "write" in step:
                         entities[step["write"]].async_write_ha_state()
+                    elif "method" in step:
+                        idx, name, args = step["method"]
+                        getattr(entities[idx], name)(*args)
+                        entities[idx].async_write_ha_state()
                     elif "options" in step:
                         idx, d, o = step["options"]
                         er.async_get(hass).async_update_entity_options(entities[idx].entity_id, d, o)

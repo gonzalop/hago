@@ -277,6 +277,16 @@ func (b *Base) SetDeviceEntry(d *registry.DeviceEntry) {
 	b.deviceEntry = d
 }
 
+// SuggestReportIssue is Entity._suggest_report_issue for a built-in
+// integration.
+func (b *Base) SuggestReportIssue() string {
+	tracker := "https://github.com/home-assistant/core/issues?q=is%3Aopen+is%3Aissue"
+	if p := b.Platform(); p != nil {
+		tracker += "+label%3A%22integration%3A+" + p.PlatformName() + "%22"
+	}
+	return "create a bug report at " + tracker
+}
+
 // Platform returns the platform the entity belongs to.
 func (b *Base) Platform() *Platform {
 	b.mu.Lock()

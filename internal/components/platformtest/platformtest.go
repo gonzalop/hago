@@ -44,6 +44,13 @@ type Settable interface {
 	SetAttr(name string, value any) bool
 }
 
+// MethodCaller is implemented by a golden entity whose scenarios call
+// entity methods directly ("method" steps). It is called inside the
+// entity's Mutate.
+type MethodCaller interface {
+	CallMethod(name string, args []any) error
+}
+
 // Factory builds the domain entity for a spec. rec records method calls.
 type Factory func(t *testing.T, spec Spec, rec *Recorder) Settable
 
@@ -363,6 +370,17 @@ func replay(t *testing.T, domain string, sc goldenScenario, setup func(m *entity
 				entity.WriteState(e)
 			} else if x, ok := step.GetStr("write"); ok {
 				entity.WriteState(ents[Int(x)])
+			} else if x, ok := step.GetStr("method"); ok {
+				l := x.(*pyval.List)
+				e := ents[Int(l.Items[0])]
+				c, ok := e.(MethodCaller)
+				if !ok {
+					t.Fatalf("%s: entity is not a MethodCaller", label)
+				}
+				e.EntityBase().Mutate(func() { stepErr = c.CallMethod(l.Items[1].(string), l.Items[2].(*pyval.List).Items) })
+				if stepErr == nil {
+					entity.WriteState(e)
+				}
 			} else if x, ok := step.GetStr("options"); ok {
 				l := x.(*pyval.List)
 				opts, _ := l.Items[2].(*pyval.Dict)
@@ -409,6 +427,13 @@ func checkError(t *testing.T, label string, got error, want *string) {
 		if tr, ok := errors.AsType[*core.TranslatedError](got); ok {
 			if tr.Tr.Key != msg {
 				t.Errorf("%s: error key %q, want %q", label, tr.Tr.Key, msg)
+			}
+			return
+		}
+		// A Python exception carries its class, as the golden does.
+		if pe, ok := errors.AsType[*pyval.Error](got); ok {
+			if pe.Error() != *want {
+				t.Errorf("%s: error %q, want %q", label, pe.Error(), *want)
 			}
 			return
 		}

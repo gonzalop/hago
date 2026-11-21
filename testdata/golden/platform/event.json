@@ -1,0 +1,1261 @@
+[
+ {
+  "name": "states and events",
+  "entities": [
+   {
+    "name": "Plain",
+    "attrs": {
+     "event_types": [
+      "a",
+      "b"
+     ]
+    }
+   },
+   {
+    "name": "Desc",
+    "description": {
+     "key": "d",
+     "device_class": "button",
+     "event_types": [
+      "x"
+     ]
+    }
+   },
+   {
+    "name": "Attr wins",
+    "attrs": {
+     "event_types": [
+      "y"
+     ],
+     "device_class": "motion"
+    },
+    "description": {
+     "key": "d",
+     "device_class": "button",
+     "event_types": [
+      "x"
+     ]
+    }
+   },
+   {
+    "name": "Bell",
+    "attrs": {
+     "event_types": [
+      "ring"
+     ],
+     "device_class": "doorbell"
+    }
+   },
+   {
+    "name": "Bell no ring",
+    "attrs": {
+     "event_types": [
+      "press"
+     ],
+     "device_class": "doorbell"
+    }
+   },
+   {
+    "attrs": {
+     "event_types": [
+      "m"
+     ],
+     "device_class": "motion",
+     "has_entity_name": true
+    }
+   },
+   {
+    "name": "Empty",
+    "attrs": {
+     "event_types": []
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "event.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "y"
+       ],
+       "event_type": null,
+       "device_class": "motion",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "event.bell": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "ring"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell"
+      }
+     },
+     "event.bell_no_ring": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "press"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell no ring"
+      }
+     },
+     "event.desc": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "x"
+       ],
+       "event_type": null,
+       "device_class": "button",
+       "friendly_name": "Desc"
+      }
+     },
+     "event.empty": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [],
+       "event_type": null,
+       "friendly_name": "Empty"
+      }
+     },
+     "event.plain": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "a",
+        "b"
+       ],
+       "event_type": null,
+       "friendly_name": "Plain"
+      }
+     },
+     "event.unnamed_device": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "m"
+       ],
+       "event_type": null,
+       "device_class": "motion"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "method": [
+      0,
+      "_trigger_event",
+      [
+       "a",
+       null
+      ]
+     ]
+    },
+    "calls": [],
+    "states": {
+     "event.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "y"
+       ],
+       "event_type": null,
+       "device_class": "motion",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "event.bell": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "ring"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell"
+      }
+     },
+     "event.bell_no_ring": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "press"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell no ring"
+      }
+     },
+     "event.desc": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "x"
+       ],
+       "event_type": null,
+       "device_class": "button",
+       "friendly_name": "Desc"
+      }
+     },
+     "event.empty": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [],
+       "event_type": null,
+       "friendly_name": "Empty"
+      }
+     },
+     "event.plain": {
+      "state": "2026-06-15T12:00:00.000+00:00",
+      "attributes": {
+       "event_types": [
+        "a",
+        "b"
+       ],
+       "event_type": "a",
+       "friendly_name": "Plain"
+      }
+     },
+     "event.unnamed_device": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "m"
+       ],
+       "event_type": null,
+       "device_class": "motion"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "method": [
+      0,
+      "_trigger_event",
+      [
+       "b",
+       {
+        "press_count": 2
+       }
+      ]
+     ]
+    },
+    "calls": [],
+    "states": {
+     "event.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "y"
+       ],
+       "event_type": null,
+       "device_class": "motion",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "event.bell": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "ring"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell"
+      }
+     },
+     "event.bell_no_ring": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "press"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell no ring"
+      }
+     },
+     "event.desc": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "x"
+       ],
+       "event_type": null,
+       "device_class": "button",
+       "friendly_name": "Desc"
+      }
+     },
+     "event.empty": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [],
+       "event_type": null,
+       "friendly_name": "Empty"
+      }
+     },
+     "event.plain": {
+      "state": "2026-06-15T12:00:00.001+00:00",
+      "attributes": {
+       "event_types": [
+        "a",
+        "b"
+       ],
+       "event_type": "b",
+       "press_count": 2,
+       "friendly_name": "Plain"
+      }
+     },
+     "event.unnamed_device": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "m"
+       ],
+       "event_type": null,
+       "device_class": "motion"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "method": [
+      0,
+      "_trigger_event",
+      [
+       "c",
+       null
+      ]
+     ]
+    },
+    "error": "ValueError: Invalid event type c for event.plain",
+    "calls": [],
+    "states": {
+     "event.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "y"
+       ],
+       "event_type": null,
+       "device_class": "motion",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "event.bell": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "ring"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell"
+      }
+     },
+     "event.bell_no_ring": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "press"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell no ring"
+      }
+     },
+     "event.desc": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "x"
+       ],
+       "event_type": null,
+       "device_class": "button",
+       "friendly_name": "Desc"
+      }
+     },
+     "event.empty": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [],
+       "event_type": null,
+       "friendly_name": "Empty"
+      }
+     },
+     "event.plain": {
+      "state": "2026-06-15T12:00:00.001+00:00",
+      "attributes": {
+       "event_types": [
+        "a",
+        "b"
+       ],
+       "event_type": "b",
+       "press_count": 2,
+       "friendly_name": "Plain"
+      }
+     },
+     "event.unnamed_device": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "m"
+       ],
+       "event_type": null,
+       "device_class": "motion"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "method": [
+      0,
+      "_trigger_event",
+      [
+       "a",
+       {}
+      ]
+     ]
+    },
+    "calls": [],
+    "states": {
+     "event.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "y"
+       ],
+       "event_type": null,
+       "device_class": "motion",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "event.bell": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "ring"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell"
+      }
+     },
+     "event.bell_no_ring": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "press"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell no ring"
+      }
+     },
+     "event.desc": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "x"
+       ],
+       "event_type": null,
+       "device_class": "button",
+       "friendly_name": "Desc"
+      }
+     },
+     "event.empty": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [],
+       "event_type": null,
+       "friendly_name": "Empty"
+      }
+     },
+     "event.plain": {
+      "state": "2026-06-15T12:00:00.002+00:00",
+      "attributes": {
+       "event_types": [
+        "a",
+        "b"
+       ],
+       "event_type": "a",
+       "friendly_name": "Plain"
+      }
+     },
+     "event.unnamed_device": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "m"
+       ],
+       "event_type": null,
+       "device_class": "motion"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "method": [
+      1,
+      "_trigger_event",
+      [
+       "x",
+       {
+        "event_type": "override",
+        "n": 1
+       }
+      ]
+     ]
+    },
+    "calls": [],
+    "states": {
+     "event.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "y"
+       ],
+       "event_type": null,
+       "device_class": "motion",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "event.bell": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "ring"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell"
+      }
+     },
+     "event.bell_no_ring": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "press"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell no ring"
+      }
+     },
+     "event.desc": {
+      "state": "2026-06-15T12:00:00.000+00:00",
+      "attributes": {
+       "event_types": [
+        "x"
+       ],
+       "event_type": "override",
+       "n": 1,
+       "device_class": "button",
+       "friendly_name": "Desc"
+      }
+     },
+     "event.empty": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [],
+       "event_type": null,
+       "friendly_name": "Empty"
+      }
+     },
+     "event.plain": {
+      "state": "2026-06-15T12:00:00.002+00:00",
+      "attributes": {
+       "event_types": [
+        "a",
+        "b"
+       ],
+       "event_type": "a",
+       "friendly_name": "Plain"
+      }
+     },
+     "event.unnamed_device": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "m"
+       ],
+       "event_type": null,
+       "device_class": "motion"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "method": [
+      2,
+      "_trigger_event",
+      [
+       "x",
+       null
+      ]
+     ]
+    },
+    "error": "ValueError: Invalid event type x for event.attr_wins",
+    "calls": [],
+    "states": {
+     "event.attr_wins": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "y"
+       ],
+       "event_type": null,
+       "device_class": "motion",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "event.bell": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "ring"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell"
+      }
+     },
+     "event.bell_no_ring": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "press"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell no ring"
+      }
+     },
+     "event.desc": {
+      "state": "2026-06-15T12:00:00.000+00:00",
+      "attributes": {
+       "event_types": [
+        "x"
+       ],
+       "event_type": "override",
+       "n": 1,
+       "device_class": "button",
+       "friendly_name": "Desc"
+      }
+     },
+     "event.empty": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [],
+       "event_type": null,
+       "friendly_name": "Empty"
+      }
+     },
+     "event.plain": {
+      "state": "2026-06-15T12:00:00.002+00:00",
+      "attributes": {
+       "event_types": [
+        "a",
+        "b"
+       ],
+       "event_type": "a",
+       "friendly_name": "Plain"
+      }
+     },
+     "event.unnamed_device": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "m"
+       ],
+       "event_type": null,
+       "device_class": "motion"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "method": [
+      2,
+      "_trigger_event",
+      [
+       "y",
+       null
+      ]
+     ]
+    },
+    "calls": [],
+    "states": {
+     "event.attr_wins": {
+      "state": "2026-06-15T12:00:00.000+00:00",
+      "attributes": {
+       "event_types": [
+        "y"
+       ],
+       "event_type": "y",
+       "device_class": "motion",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "event.bell": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "ring"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell"
+      }
+     },
+     "event.bell_no_ring": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "press"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell no ring"
+      }
+     },
+     "event.desc": {
+      "state": "2026-06-15T12:00:00.000+00:00",
+      "attributes": {
+       "event_types": [
+        "x"
+       ],
+       "event_type": "override",
+       "n": 1,
+       "device_class": "button",
+       "friendly_name": "Desc"
+      }
+     },
+     "event.empty": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [],
+       "event_type": null,
+       "friendly_name": "Empty"
+      }
+     },
+     "event.plain": {
+      "state": "2026-06-15T12:00:00.002+00:00",
+      "attributes": {
+       "event_types": [
+        "a",
+        "b"
+       ],
+       "event_type": "a",
+       "friendly_name": "Plain"
+      }
+     },
+     "event.unnamed_device": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "m"
+       ],
+       "event_type": null,
+       "device_class": "motion"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "method": [
+      3,
+      "_trigger_event",
+      [
+       "ring",
+       {
+        "nested": {
+         "k": [
+          1,
+          2
+         ]
+        }
+       }
+      ]
+     ]
+    },
+    "calls": [],
+    "states": {
+     "event.attr_wins": {
+      "state": "2026-06-15T12:00:00.000+00:00",
+      "attributes": {
+       "event_types": [
+        "y"
+       ],
+       "event_type": "y",
+       "device_class": "motion",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "event.bell": {
+      "state": "2026-06-15T12:00:00.000+00:00",
+      "attributes": {
+       "event_types": [
+        "ring"
+       ],
+       "event_type": "ring",
+       "nested": {
+        "k": [
+         1,
+         2
+        ]
+       },
+       "device_class": "doorbell",
+       "friendly_name": "Bell"
+      }
+     },
+     "event.bell_no_ring": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "press"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell no ring"
+      }
+     },
+     "event.desc": {
+      "state": "2026-06-15T12:00:00.000+00:00",
+      "attributes": {
+       "event_types": [
+        "x"
+       ],
+       "event_type": "override",
+       "n": 1,
+       "device_class": "button",
+       "friendly_name": "Desc"
+      }
+     },
+     "event.empty": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [],
+       "event_type": null,
+       "friendly_name": "Empty"
+      }
+     },
+     "event.plain": {
+      "state": "2026-06-15T12:00:00.002+00:00",
+      "attributes": {
+       "event_types": [
+        "a",
+        "b"
+       ],
+       "event_type": "a",
+       "friendly_name": "Plain"
+      }
+     },
+     "event.unnamed_device": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "m"
+       ],
+       "event_type": null,
+       "device_class": "motion"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "method": [
+      6,
+      "_trigger_event",
+      [
+       "a",
+       null
+      ]
+     ]
+    },
+    "error": "ValueError: Invalid event type a for event.empty",
+    "calls": [],
+    "states": {
+     "event.attr_wins": {
+      "state": "2026-06-15T12:00:00.000+00:00",
+      "attributes": {
+       "event_types": [
+        "y"
+       ],
+       "event_type": "y",
+       "device_class": "motion",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "event.bell": {
+      "state": "2026-06-15T12:00:00.000+00:00",
+      "attributes": {
+       "event_types": [
+        "ring"
+       ],
+       "event_type": "ring",
+       "nested": {
+        "k": [
+         1,
+         2
+        ]
+       },
+       "device_class": "doorbell",
+       "friendly_name": "Bell"
+      }
+     },
+     "event.bell_no_ring": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "press"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell no ring"
+      }
+     },
+     "event.desc": {
+      "state": "2026-06-15T12:00:00.000+00:00",
+      "attributes": {
+       "event_types": [
+        "x"
+       ],
+       "event_type": "override",
+       "n": 1,
+       "device_class": "button",
+       "friendly_name": "Desc"
+      }
+     },
+     "event.empty": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [],
+       "event_type": null,
+       "friendly_name": "Empty"
+      }
+     },
+     "event.plain": {
+      "state": "2026-06-15T12:00:00.002+00:00",
+      "attributes": {
+       "event_types": [
+        "a",
+        "b"
+       ],
+       "event_type": "a",
+       "friendly_name": "Plain"
+      }
+     },
+     "event.unnamed_device": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "m"
+       ],
+       "event_type": null,
+       "device_class": "motion"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "event.attr_wins": {
+      "state": "2026-06-15T12:00:00.000+00:00",
+      "attributes": {
+       "event_types": [
+        "y"
+       ],
+       "event_type": "y",
+       "device_class": "motion",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "event.bell": {
+      "state": "2026-06-15T12:00:00.000+00:00",
+      "attributes": {
+       "event_types": [
+        "ring"
+       ],
+       "event_type": "ring",
+       "nested": {
+        "k": [
+         1,
+         2
+        ]
+       },
+       "device_class": "doorbell",
+       "friendly_name": "Bell"
+      }
+     },
+     "event.bell_no_ring": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "press"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell no ring"
+      }
+     },
+     "event.desc": {
+      "state": "2026-06-15T12:00:00.000+00:00",
+      "attributes": {
+       "event_types": [
+        "x"
+       ],
+       "event_type": "override",
+       "n": 1,
+       "device_class": "button",
+       "friendly_name": "Desc"
+      }
+     },
+     "event.empty": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [],
+       "event_type": null,
+       "friendly_name": "Empty"
+      }
+     },
+     "event.plain": {
+      "state": "unavailable",
+      "attributes": {
+       "event_types": [
+        "a",
+        "b"
+       ],
+       "friendly_name": "Plain"
+      }
+     },
+     "event.unnamed_device": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "m"
+       ],
+       "event_type": null,
+       "device_class": "motion"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "available": true
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "event.attr_wins": {
+      "state": "2026-06-15T12:00:00.000+00:00",
+      "attributes": {
+       "event_types": [
+        "y"
+       ],
+       "event_type": "y",
+       "device_class": "motion",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "event.bell": {
+      "state": "2026-06-15T12:00:00.000+00:00",
+      "attributes": {
+       "event_types": [
+        "ring"
+       ],
+       "event_type": "ring",
+       "nested": {
+        "k": [
+         1,
+         2
+        ]
+       },
+       "device_class": "doorbell",
+       "friendly_name": "Bell"
+      }
+     },
+     "event.bell_no_ring": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "press"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell no ring"
+      }
+     },
+     "event.desc": {
+      "state": "2026-06-15T12:00:00.000+00:00",
+      "attributes": {
+       "event_types": [
+        "x"
+       ],
+       "event_type": "override",
+       "n": 1,
+       "device_class": "button",
+       "friendly_name": "Desc"
+      }
+     },
+     "event.empty": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [],
+       "event_type": null,
+       "friendly_name": "Empty"
+      }
+     },
+     "event.plain": {
+      "state": "2026-06-15T12:00:00.002+00:00",
+      "attributes": {
+       "event_types": [
+        "a",
+        "b"
+       ],
+       "event_type": "a",
+       "friendly_name": "Plain"
+      }
+     },
+     "event.unnamed_device": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "m"
+       ],
+       "event_type": null,
+       "device_class": "motion"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "event_types": [
+        "z"
+       ]
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "event.attr_wins": {
+      "state": "2026-06-15T12:00:00.000+00:00",
+      "attributes": {
+       "event_types": [
+        "y"
+       ],
+       "event_type": "y",
+       "device_class": "motion",
+       "friendly_name": "Attr wins"
+      }
+     },
+     "event.bell": {
+      "state": "2026-06-15T12:00:00.000+00:00",
+      "attributes": {
+       "event_types": [
+        "ring"
+       ],
+       "event_type": "ring",
+       "nested": {
+        "k": [
+         1,
+         2
+        ]
+       },
+       "device_class": "doorbell",
+       "friendly_name": "Bell"
+      }
+     },
+     "event.bell_no_ring": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "press"
+       ],
+       "event_type": null,
+       "device_class": "doorbell",
+       "friendly_name": "Bell no ring"
+      }
+     },
+     "event.desc": {
+      "state": "2026-06-15T12:00:00.000+00:00",
+      "attributes": {
+       "event_types": [
+        "x"
+       ],
+       "event_type": "override",
+       "n": 1,
+       "device_class": "button",
+       "friendly_name": "Desc"
+      }
+     },
+     "event.empty": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [],
+       "event_type": null,
+       "friendly_name": "Empty"
+      }
+     },
+     "event.plain": {
+      "state": "2026-06-15T12:00:00.002+00:00",
+      "attributes": {
+       "event_types": [
+        "z"
+       ],
+       "event_type": "a",
+       "friendly_name": "Plain"
+      }
+     },
+     "event.unnamed_device": {
+      "state": "unknown",
+      "attributes": {
+       "event_types": [
+        "m"
+       ],
+       "event_type": null,
+       "device_class": "motion"
+      }
+     }
+    }
+   }
+  ]
+ }
+]
