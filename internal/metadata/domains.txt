@@ -43,6 +43,7 @@ valve
 update
 event
 camera
+climate
 
 # Stage 3 helpers
 input_boolean

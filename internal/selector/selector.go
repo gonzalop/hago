@@ -12,6 +12,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/gonzalop/hago/internal/components/climate"
 	"github.com/gonzalop/hago/internal/components/cover"
 	"github.com/gonzalop/hago/internal/components/fan"
 	"github.com/gonzalop/hago/internal/components/light"
@@ -75,6 +76,11 @@ var enums = map[string]map[string]any{
 	// camera.FeatureOnOff and FeatureStream (camera imports wsapi, which
 	// imports this package).
 	"camera.CameraEntityFeature": {"ON_OFF": int64(1), "STREAM": int64(2)},
+	"climate.ClimateEntityFeature": {"TARGET_TEMPERATURE": climate.FeatureTargetTemperature,
+		"TARGET_TEMPERATURE_RANGE": climate.FeatureTargetTemperatureRange, "TARGET_HUMIDITY": climate.FeatureTargetHumidity,
+		"FAN_MODE": climate.FeatureFanMode, "PRESET_MODE": climate.FeaturePresetMode, "SWING_MODE": climate.FeatureSwingMode,
+		"TURN_OFF": climate.FeatureTurnOff, "TURN_ON": climate.FeatureTurnOn,
+		"SWING_HORIZONTAL_MODE": climate.FeatureSwingHorizontalMode},
 	"cover.CoverEntityFeature": {"OPEN": cover.FeatureOpen, "CLOSE": cover.FeatureClose,
 		"SET_POSITION": cover.FeatureSetPosition, "STOP": cover.FeatureStop, "OPEN_TILT": cover.FeatureOpenTilt,
 		"CLOSE_TILT": cover.FeatureCloseTilt, "STOP_TILT": cover.FeatureStopTilt,

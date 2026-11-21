@@ -29,6 +29,9 @@ type Service struct {
 	// Validate, when set, checks the validated data as a whole (the
 	// validators that follow make_entity_service_schema in an All).
 	Validate func(*pyval.Dict) (*pyval.Dict, error)
+	// Before, when set, checks the raw data before the schema (the
+	// validators that precede make_entity_service_schema in an All).
+	Before schema.Validator
 	// RequiredFeatures: an entity qualifies when its supported_features
 	// contain all bits of at least one element.
 	RequiredFeatures []int64
@@ -38,8 +41,11 @@ type Service struct {
 	SupportsResponse core.SupportsResponse
 	// AdminOnly refuses calls from users that are not admins.
 	AdminOnly bool
-	Func      ServiceFunc
-	Batched   BatchedServiceFunc
+	// RawData passes Func the call data with the target fields, as HA
+	// does for a service function (not a method name).
+	RawData bool
+	Func    ServiceFunc
+	Batched BatchedServiceFunc
 }
 
 // entityServiceFieldKeys is cv.ENTITY_SERVICE_FIELDS' keys.
@@ -62,6 +68,15 @@ func (m *Manager) registerEntityService(domain, name string, entities func() []E
 		s.SupportsResponse = core.ResponseNone
 	}
 	sch := ServiceSchema(s.Fields, s.Extra)
+	if s.Before != nil {
+		base := sch
+		sch = func(data *pyval.Dict) (*pyval.Dict, error) {
+			if _, err := s.Before(data); err != nil {
+				return nil, err
+			}
+			return base(data)
+		}
+	}
 	if s.Validate != nil {
 		base := sch
 		sch = func(data *pyval.Dict) (*pyval.Dict, error) {
@@ -252,7 +267,9 @@ func (m *Manager) entityServiceCall(ctx context.Context, entities func() []Entit
 		return nil, err
 	}
 	stripped := *call
-	stripped.Data = removeEntityServiceFields(call.Data)
+	if !s.RawData {
+		stripped.Data = removeEntityServiceFields(call.Data)
+	}
 	if s.Batched != nil {
 		resp, err := s.Batched(ctx, targets, &stripped)
 		if !call.ReturnResponse {

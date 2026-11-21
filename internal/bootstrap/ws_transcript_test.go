@@ -526,7 +526,9 @@ func replayScenario(t *testing.T, d *wsDir, base, clientID string, n *normalizer
 			_ = ws.Write(ctx, websocket.MessageText, []byte(n.subst(*st.Send)))
 			ids := answerIDs(*st.Send)
 			for len(ids) > 0 {
-				f, c, got := recvFrame(ws, 10*time.Second)
+				// change_password runs two cost-12 bcrypts: about 10s
+				// under -race on its own.
+				f, c, got := recvFrame(ws, 60*time.Second)
 				if !got {
 					closed = c
 					break

@@ -99,14 +99,14 @@ func TestMQTTDiscoveryShortcuts(t *testing.T) {
 		settleMQTT(in)
 	}
 	logs.take()
-	fire("homeassistant/climate/hvac/config", `{"cmd_t": "hvac/set", "uniq_id": "hvac"}`)
-	if !hasLog(logs, "hago does not support MQTT climate discovery yet") {
-		t.Error("climate discovery not reported")
+	fire("homeassistant/siren/horn/config", `{"cmd_t": "horn/set", "uniq_id": "horn"}`)
+	if !hasLog(logs, "hago does not support MQTT siren discovery yet") {
+		t.Error("siren discovery not reported")
 	}
 	// Reported once, and the discovery is not left pending.
-	fire("homeassistant/climate/hvac/config", `{"cmd_t": "hvac/set", "uniq_id": "hvac"}`)
+	fire("homeassistant/siren/horn/config", `{"cmd_t": "horn/set", "uniq_id": "horn"}`)
 	if hasLog(logs, "hago does not support") {
-		t.Error("climate discovery reported twice")
+		t.Error("siren discovery reported twice")
 	}
 
 	fire("homeassistant/device/hub/config", `{"dev": {"ids": "hub", "name": "Hub"}, "o": {"name": "app"},

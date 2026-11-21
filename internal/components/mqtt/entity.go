@@ -105,7 +105,7 @@ func (v *valueTemplate) render(payload any, def any) (any, error) {
 	te := template.AsError(err)
 	if slices.Contains(jinjaErrors, te.Class) {
 		if def == sentinelNone {
-			v.m.log.Error(fmt.Sprintf("Error parsing value: %s (value: %s, template: %s)", te.Msg, pyval.Str(pyPayload(payload)), v.t.src))
+			v.m.hass.Log.With("logger", "homeassistant.helpers.template").Error(fmt.Sprintf("Error parsing value: %s (value: %s, template: %s)", te.Msg, pyval.Str(pyPayload(payload)), v.t.src))
 			return payload, nil
 		}
 		return def, nil
