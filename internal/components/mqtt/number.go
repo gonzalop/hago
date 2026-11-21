@@ -68,8 +68,8 @@ func newNumber(m *MQTT, conf *pyval.Dict, entry *configentries.Entry, disc *disc
 // setupFromConfig is MqttNumber._setup_from_config.
 func (n *mqttNumber) setupFromConfig(conf *pyval.Dict) {
 	n.Attr.AssumedState = boolOr(conf, "optimistic", false)
-	n.cmd = n.newCommandTemplate(conf)
-	n.tpl = n.newValueTemplate(conf)
+	n.cmd = n.newCommandTemplate(conf, "command_template")
+	n.tpl = n.newValueTemplate(conf, "value_template", nil)
 	n.Attr.DeviceClass = entity.Set(optStr(conf, "device_class"))
 	n.AttrMode = entity.Set(pyval.Str(must(conf.GetStr("mode"))))
 	n.AttrNativeMaxValue = entity.Set(must(conf.GetStr("max")).(float64))

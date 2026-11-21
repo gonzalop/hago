@@ -43,7 +43,7 @@ from onboarding_transcript import english_translations  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(HERE, "..", "..", "testdata", "golden", "mqtt")
 PUBLISHED: list[list[Any]] = []
-PLATFORMS = ("binary_sensor", "button", "number", "select", "sensor", "switch")
+PLATFORMS = ("binary_sensor", "button", "cover", "number", "select", "sensor", "switch", "text")
 
 
 async def fake_connect(self, client_available):
@@ -338,6 +338,73 @@ STEPS = [
     disc("select", "sopt", {"cmd_t": "sopt/set", "opt": True, "ops": ["a", "b", "c"], "uniq_id": "sopt1",
                             "name": "Sel opt", "e": "latin-1"}),
     disc("switch", "plug", ""),
+    # Cover with state, position and tilt topics (not optimistic).
+    disc("cover", "blind", {"command_topic": "blind/set", "state_topic": "blind", "position_topic": "blind/pos",
+                            "set_position_topic": "blind/pos/set", "tilt_command_topic": "blind/tilt/set",
+                            "tilt_status_topic": "blind/tilt", "tilt_min": 0, "tilt_max": 180,
+                            "unique_id": "blind1", "name": "Blind", "device_class": "blind"}),
+    fire("blind", "open"),
+    fire("blind", "closing"),
+    fire("blind", "stopped"),
+    fire("blind", "bogus"),
+    fire("blind", "None"),
+    fire("blind", ""),
+    fire("blind/pos", "50"),
+    fire("blind/pos", "abc"),
+    fire("blind/pos", '{"position": 30, "tilt_position": 90}'),
+    fire("blind/pos", '{"tilt": 1}'),
+    fire("blind/pos", "0"),
+    fire("blind", "stopped"),
+    fire("blind/tilt", "45"),
+    fire("blind/tilt", "200"),
+    fire("blind/tilt", "x"),
+    fire("blind/tilt", "nan"),
+    fire("blind/tilt", "44.5"),
+    call("cover", "open_cover", "cover.blind"),
+    call("cover", "close_cover", "cover.blind"),
+    call("cover", "stop_cover", "cover.blind"),
+    call("cover", "set_cover_position", "cover.blind", position=40),
+    call("cover", "open_cover_tilt", "cover.blind"),
+    call("cover", "set_cover_tilt_position", "cover.blind", tilt_position=50),
+    call("cover", "toggle_cover_tilt", "cover.blind"),
+    call("cover", "stop_cover_tilt", "cover.blind"),
+    call("cover", "close_cover_tilt", "cover.blind"),
+    # Optimistic cover with templates and a custom position range.
+    disc("cover", "gate", {"command_topic": "gate/set", "position_topic": "gate/pos", "set_position_topic": "gate/pos/set",
+                           "set_position_template": "{{ {'p': value, 'pct': position, 'open': position_open} | tojson }}",
+                           "tilt_command_topic": "gate/tilt", "tilt_command_template": "{{ value }}-{{ tilt_position }}",
+                           "position_closed": 10, "position_open": 90, "payload_stop": None, "optimistic": True,
+                           "unique_id": "gate1", "name": "Gate"}),
+    call("cover", "open_cover", "cover.gate"),
+    call("cover", "set_cover_position", "cover.gate", position=5),
+    call("cover", "set_cover_position", "cover.gate", position=60),
+    call("cover", "toggle", "cover.gate"),
+    call("cover", "open_cover_tilt", "cover.gate"),
+    call("cover", "toggle_cover_tilt", "cover.gate"),
+    call("cover", "set_cover_tilt_position", "cover.gate", tilt_position=33),
+    fire("gate/pos", "50"),
+    # Stopped without a position topic follows the current state.
+    disc("cover", "door", {"command_topic": "door/set", "state_topic": "door", "unique_id": "door1", "name": "Door",
+                           "value_template": "{{ value | lower }}"}),
+    fire("door", "CLOSING"),
+    fire("door", "STOPPED"),
+    call("cover", "toggle", "cover.door"),
+    disc("cover", "badc", {"command_topic": "badc", "value_template": "{{ value }}"}),
+    disc("cover", "badp", {"set_position_topic": "badp"}),
+    # Text.
+    disc("text", "msg", {"command_topic": "text/set", "state_topic": "text", "min": 2, "max": 5, "pattern": "[a-z]+",
+                         "mode": "password", "unique_id": "msg1", "name": "Msg"}),
+    fire("text", "abc"),
+    fire("text", "x" * 300),
+    call("text", "set_value", "text.msg", value="hello"),
+    call("text", "set_value", "text.msg", value="x"),
+    call("text", "set_value", "text.msg", value="ABC"),
+    disc("text", "note", {"command_topic": "note/set", "command_template": "{{ value | upper }}", "unique_id": "note1",
+                          "name": "Note"}),
+    call("text", "set_value", "text.note", value="hi"),
+    disc("text", "badt", {"command_topic": "badt", "min": 5, "max": 2}),
+    disc("text", "badr", {"command_topic": "badr", "pattern": "("}),
+    disc("text", "badm", {"command_topic": "badm", "max": 300}),
 ]
 
 

@@ -14,17 +14,14 @@ import (
 
 // button are PLATFORM_SCHEMA_MODERN and DISCOVERY_SCHEMA.
 func (s *schemas) button() (yaml, discovery schema.Validator) {
-	fields := append([]schema.Field{
-		f(def("qos", int64(0)), validQoS),
-		f(def("encoding", defaultEncoding), validEncoding),
-		f(optional("group"), schema.All(schema.EnsureList, schema.ListOf(str))),
+	fields := append(append(baseFields(),
 		f(optional("command_template"), templateV(s.env)),
 		f(schema.Required("command_topic"), validPublishTopic),
 		f(optional("device_class"), schema.Any(button.DeviceClassesSchema, schema.Literal(nil))),
 		f(optional("name"), schema.Any(str, schema.Literal(nil))),
 		f(def("payload_press", "PRESS"), str),
 		f(def("retain", false), schema.Boolean),
-	}, entityCommonFields(s.env, s.log)...)
+	), entityCommonFields(s.env, s.log)...)
 	return platformSchemas(fields)
 }
 
@@ -44,7 +41,7 @@ func newButton(m *MQTT, conf *pyval.Dict, entry *configentries.Entry, disc *disc
 
 // setupFromConfig is MqttButton._setup_from_config.
 func (b *mqttButton) setupFromConfig(conf *pyval.Dict) {
-	b.cmd = b.newCommandTemplate(conf)
+	b.cmd = b.newCommandTemplate(conf, "command_template")
 	b.Attr.DeviceClass = entity.Set(optStr(conf, "device_class"))
 }
 

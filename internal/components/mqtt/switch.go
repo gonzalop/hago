@@ -71,8 +71,8 @@ func (s *mqttSwitch) setupFromConfig(conf *pyval.Dict) {
 	_, hasState := conf.GetStr("state_topic")
 	s.optimistic = boolOr(conf, "optimistic", false) || !hasState
 	s.Attr.AssumedState = s.optimistic
-	s.cmd = s.newCommandTemplate(conf)
-	s.tpl = s.newValueTemplate(conf)
+	s.cmd = s.newCommandTemplate(conf, "command_template")
+	s.tpl = s.newValueTemplate(conf, "value_template", nil)
 }
 
 // stateReceived is _state_message_received.

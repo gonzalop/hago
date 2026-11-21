@@ -8,6 +8,7 @@ package mqtt
 import (
 	"context"
 	"fmt"
+	"maps"
 
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -15,17 +16,23 @@ import (
 	"github.com/gonzalop/hago/internal/template"
 )
 
-// rwFields is MQTT_RW_SCHEMA (with SCHEMA_BASE).
-func rwFields() []schema.Field {
+// baseFields is MQTT_BASE_SCHEMA.
+func baseFields() []schema.Field {
 	return []schema.Field{
 		f(def("qos", int64(0)), validQoS),
 		f(def("encoding", defaultEncoding), validEncoding),
 		f(optional("group"), schema.All(schema.EnsureList, schema.ListOf(str))),
+	}
+}
+
+// rwFields is MQTT_RW_SCHEMA.
+func rwFields() []schema.Field {
+	return append(baseFields(),
 		f(schema.Required("command_topic"), validPublishTopic),
 		f(def("optimistic", false), schema.Boolean),
 		f(def("retain", false), schema.Boolean),
 		f(optional("state_topic"), validSubscribeTopic),
-	}
+	)
 }
 
 // commandTemplate is MqttCommandTemplate.
@@ -35,19 +42,20 @@ type commandTemplate struct {
 	e *mqttEntity
 }
 
-// newCommandTemplate is MqttCommandTemplate(config.get(CONF_COMMAND_TEMPLATE)).
-func (e *mqttEntity) newCommandTemplate(conf *pyval.Dict) *commandTemplate {
+// newCommandTemplate is MqttCommandTemplate(config.get(key)).
+func (e *mqttEntity) newCommandTemplate(conf *pyval.Dict, key string) *commandTemplate {
 	c := &commandTemplate{m: e.m, e: e}
-	if v, ok := conf.GetStr("command_template"); ok {
+	if v, ok := conf.GetStr(key); ok {
 		c.t, _ = v.(*tmpl)
 	}
 	return c
 }
 
-// newValueTemplate is MqttValueTemplate(config.get(CONF_VALUE_TEMPLATE)).
-func (e *mqttEntity) newValueTemplate(conf *pyval.Dict) *valueTemplate {
-	v := &valueTemplate{m: e.m, e: e}
-	if t, ok := conf.GetStr("value_template"); ok {
+// newValueTemplate is MqttValueTemplate(config.get(key),
+// config_attributes=attrs).
+func (e *mqttEntity) newValueTemplate(conf *pyval.Dict, key string, attrs map[string]any) *valueTemplate {
+	v := &valueTemplate{m: e.m, e: e, attrs: attrs}
+	if t, ok := conf.GetStr(key); ok {
 		v.t, _ = t.(*tmpl)
 	}
 	return v
@@ -62,7 +70,10 @@ func optBool(b *bool) any {
 
 // render is async_render: the value, or the template's output with a
 // bytes literal made bytes (pyval.Bytes).
-func (c *commandTemplate) render(value any) (any, error) {
+func (c *commandTemplate) render(value any) (any, error) { return c.renderVars(value, nil) }
+
+// renderVars is async_render with variables.
+func (c *commandTemplate) renderVars(value any, variables map[string]any) (any, error) {
 	if c.t == nil {
 		return value, nil
 	}
@@ -73,6 +84,7 @@ func (c *commandTemplate) render(value any) (any, error) {
 		vars["entity_id"] = entityID
 		vars["name"] = c.e.nameValue()
 		vars["this"] = c.m.o.Template.StateFromEntityID(entityID)
+		maps.Copy(vars, variables)
 		_, s, err := c.m.o.Template.RenderHA(c.t.src, vars, template.RenderOptions{})
 		if err != nil {
 			// async_render raises TemplateError wrapping the exception.

@@ -25,7 +25,7 @@ import (
 )
 
 // hagoPlatforms are the MQTT platforms hago has.
-var hagoPlatforms = []string{"binary_sensor", "button", "number", "select", "sensor", "switch"}
+var hagoPlatforms = []string{"binary_sensor", "button", "cover", "number", "select", "sensor", "switch", "text"}
 
 const invalidConfigPrefix = "invalid_platform_config_"
 
@@ -42,8 +42,8 @@ func newSchemas(env *template.Env, log *slog.Logger) *schemas {
 	s.deviceDiscovery = deviceDiscoverySchema(env, log)
 	s.platform = map[string][2]schema.Validator{}
 	for d, fn := range map[string]func() (schema.Validator, schema.Validator){
-		"binary_sensor": s.binarySensor, "button": s.button, "number": s.number,
-		"select": s.selectPlatform, "sensor": s.sensor, "switch": s.switchPlatform,
+		"binary_sensor": s.binarySensor, "button": s.button, "cover": s.cover, "number": s.number,
+		"select": s.selectPlatform, "sensor": s.sensor, "switch": s.switchPlatform, "text": s.text,
 	} {
 		y, disc := fn()
 		s.platform[d] = [2]schema.Validator{y, disc}
@@ -54,10 +54,12 @@ func newSchemas(env *template.Env, log *slog.Logger) *schemas {
 var platformCtors = map[string]func(*MQTT, *pyval.Dict, *configentries.Entry, *discoveryPayload) platformEntity{
 	"binary_sensor": newBinarySensor,
 	"button":        newButton,
+	"cover":         newCover,
 	"number":        newNumber,
 	"select":        newSelect,
 	"sensor":        newSensor,
 	"switch":        newSwitch,
+	"text":          newText,
 }
 
 // platformSetups are the entry's PlatformSetup functions

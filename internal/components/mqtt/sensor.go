@@ -240,7 +240,7 @@ func (s *mqttSensor) updateState(msg receiveMessage) error {
 }
 
 // stateTooLong is check_state_too_long.
-func (s *mqttSensor) stateTooLong(state string, msg receiveMessage) bool {
+func (e *mqttEntity) stateTooLong(state string, msg receiveMessage) bool {
 	n := utf8.RuneCountInString(state)
 	if n <= maxLengthState {
 		return false
@@ -249,8 +249,8 @@ func (s *mqttSensor) stateTooLong(state string, msg receiveMessage) bool {
 	if len(short) > 8192 {
 		short = short[:8192]
 	}
-	s.m.log.Warn(fmt.Sprintf("Cannot update state for entity %s after processing payload on topic %s. The requested state (%d) "+
-		"exceeds the maximum allowed length (%d). Fall back to unknown, failed state: %s", s.EntityID(), msg.Topic, n, maxLengthState, string(short)))
+	e.m.log.Warn(fmt.Sprintf("Cannot update state for entity %s after processing payload on topic %s. The requested state (%d) "+
+		"exceeds the maximum allowed length (%d). Fall back to unknown, failed state: %s", e.pe.EntityBase().EntityID(), msg.Topic, n, maxLengthState, string(short)))
 	return true
 }
 

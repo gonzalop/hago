@@ -132,6 +132,10 @@ type (
 	TiltStopper interface {
 		StopCoverTilt(ctx context.Context, params *pyval.Dict) error
 	}
+	// TiltToggler overrides async_toggle_tilt.
+	TiltToggler interface {
+		ToggleCoverTilt(ctx context.Context, params *pyval.Dict) error
+	}
 )
 
 // Entity is the base of cover entities (CoverEntity). Embed it, set the
@@ -340,6 +344,9 @@ func Toggle(ctx context.Context, c Cover, params *pyval.Dict) error {
 
 // ToggleTilt is async_toggle_tilt.
 func ToggleTilt(ctx context.Context, c Cover, params *pyval.Dict) error {
+	if t, ok := c.(TiltToggler); ok {
+		return t.ToggleCoverTilt(ctx, params)
+	}
 	var closed bool
 	c.EntityBase().Mutate(func() { closed = pyval.Equal(c.CurrentCoverTiltPosition(), int64(0)) })
 	if closed {

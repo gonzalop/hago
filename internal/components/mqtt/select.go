@@ -54,8 +54,8 @@ func (s *mqttSelect) setupFromConfig(conf *pyval.Dict) {
 			s.AttrOptions = append(s.AttrOptions, pyval.Str(o))
 		}
 	}
-	s.cmd = s.newCommandTemplate(conf)
-	s.tpl = s.newValueTemplate(conf)
+	s.cmd = s.newCommandTemplate(conf, "command_template")
+	s.tpl = s.newValueTemplate(conf, "value_template", nil)
 }
 
 // messageReceived is _message_received.

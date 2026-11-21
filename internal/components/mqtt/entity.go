@@ -6,6 +6,7 @@ package mqtt
 import (
 	"context"
 	"fmt"
+	"maps"
 	"reflect"
 	"slices"
 	"strings"
@@ -64,6 +65,8 @@ type valueTemplate struct {
 	t *tmpl
 	m *MQTT
 	e *mqttEntity // nil without an entity
+	// attrs are the config_attributes.
+	attrs map[string]any
 }
 
 // render is async_render_with_possible_json_value; def is a payload or
@@ -85,6 +88,7 @@ func (v *valueTemplate) render(payload any, def any) (any, error) {
 			vars["value_json"] = j
 		}
 	}
+	maps.Copy(vars, v.attrs)
 	var entityID string
 	if v.e != nil {
 		entityID = v.e.pe.EntityBase().EntityID()
