@@ -3,9 +3,8 @@
 // script.<key> action, and the turn_on, turn_off, toggle and reload
 // actions.
 //
-// shortcut: no blueprints (5l), no traces (5g), no config editor REST
-// view (comes with automation's in 5f), no logbook descriptions, no
-// referenced entities/devices/areas/floors/labels (search) yet.
+// shortcut: no blueprints (5l), no traces (5g), no logbook descriptions,
+// no referenced entities/devices/areas/floors/labels (search) yet.
 package script
 
 import (

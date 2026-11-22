@@ -306,7 +306,10 @@ func (s *Script) log(level slog.Level, format string, args ...any) {
 	if len(args) > 0 {
 		msg = s.Name + ": " + fmt.Sprintf(format, args...)
 	}
-	s.e.Hass.Log.Log(context.Background(), level, msg, "logger", s.logger)
+	s.mu.Lock()
+	logger := s.logger
+	s.mu.Unlock()
+	s.e.Hass.Log.Log(context.Background(), level, msg, "logger", logger)
 }
 
 // Result is ScriptRunResult.
@@ -489,8 +492,11 @@ func (s *Script) unload() {
 // subScript makes a nested script (script_mode parallel, not top level).
 func (s *Script) subScript(seq any, name string, enabled bool) *Script {
 	l, _ := seq.(*pyval.List)
+	s.mu.Lock()
+	logger := s.logger
+	s.mu.Unlock()
 	sub := s.e.New(l, name, s.Domain, Options{
-		Logger: s.logger, RunningDescription: s.runningDescription, Mode: ModeParallel, Max: s.maxRuns,
+		Logger: logger, RunningDescription: s.runningDescription, Mode: ModeParallel, Max: s.maxRuns,
 		notTopLevel: true, disabled: !enabled,
 	})
 	sub.changeListener = func() {

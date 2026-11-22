@@ -10,6 +10,7 @@
 #   tools/golden/run.sh config     # testdata/golden/config/cases.json
 #   tools/golden/run.sh templates  # testdata/golden/template_integration/cases.json
 #   tools/golden/run.sh script     # testdata/golden/script/*.json
+#   tools/golden/run.sh automation # testdata/golden/automation/component.json
 #   tools/golden/run.sh http       # testdata/golden/http/*.json
 #   tools/golden/run.sh auth       # testdata/golden/auth/{cases,transcript}.json
 #   tools/golden/run.sh ws         # testdata/golden/ws/transcript.json
@@ -286,6 +287,21 @@ run_script() {
 	echo ">> wrote $out" >&2
 }
 
+# run_automation: the automation component (automation_cases.py).
+run_automation() {
+	local out="$REPO/testdata/golden/automation"
+	common_env
+	mkdir -p "$out"
+	echo ">> recording automation_cases" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/automation_cases.py" "$out/component.json") \
+		>"$TMP/automation.log" 2>&1 || {
+		tail -n 30 "$TMP/automation.log" >&2
+		echo "automation_cases failed; see $TMP/automation.log" >&2
+		exit 1
+	}
+	echo ">> wrote $out" >&2
+}
+
 # run_exitcheck [<config dir>]: the stage 3 exit check (exitcheck.py) on
 # the fixture config dir, or on <config dir> into $TMP/exitcheck (with the
 # upgraded copy hago starts from; see exitcheck.sh).
@@ -516,6 +532,7 @@ core) ensure_venv && run_core ;;
 config) ensure_venv && run_config ;;
 templates) ensure_venv && run_templates ;;
 script) ensure_venv && run_script ;;
+automation) ensure_venv && run_automation ;;
 http) ensure_venv && run_http ;;
 auth) ensure_venv && run_auth ;;
 ws) ensure_venv && run_ws ;;
@@ -528,7 +545,7 @@ mqtt-exitcheck) ensure_venv && run_mqtt_exitcheck "${2:-}" "${3:-}" "${4:-}" ;;
 configentries) ensure_venv && run_configentries ;;
 flow) ensure_venv && run_flow ;;
 mqtt) ensure_venv && run_mqtt ;;
-all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser && run_exitcheck && run_configentries && run_flow && run_mqtt && run_script ;;
+all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser && run_exitcheck && run_configentries && run_flow && run_mqtt && run_script && run_automation ;;
 *)
 	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|exitcheck [dir]|mqtt-exitcheck [dir snap broker]|configentries|flow|mqtt|script|all}" >&2
 	exit 2

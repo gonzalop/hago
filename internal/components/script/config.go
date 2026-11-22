@@ -85,20 +85,26 @@ func humanize(err error, data any) string {
 type validator struct {
 	e   *script.Engine
 	log *slog.Logger
+	// raise returns the first error (raise_on_errors, the config editor)
+	// without logging it (warn_on_errors=False).
+	raise bool
 }
 
 // errDropped is the raise of _async_validate_config_item: the script is
 // left out.
 var errDropped = errors.New("dropped")
 
-// item is _async_validate_config_item(raise_on_errors=False,
-// warn_on_errors=True).
+// item is _async_validate_config_item: raise_on_errors=False and
+// warn_on_errors=True, or the reverse with v.raise.
 //
 // shortcut: no blueprints (use_blueprint configs validate as plain
 // scripts) until 5l.
 func (v *validator) item(objectID string, conf any) (*itemConfig, error) {
 	raw, _ := conf.(*pyval.Dict)
 	logInvalid := func(err error, name, problem string, data any) {
+		if v.raise {
+			return
+		}
 		v.log.Error(name+" "+problem+" and has been disabled: "+humanize(err, data), "logger", logger)
 	}
 	minimal := func(status string, err error) (*itemConfig, error) {
@@ -116,11 +122,17 @@ func (v *validator) item(objectID string, conf any) (*itemConfig, error) {
 	}
 	if _, err := objectIDSchema(objectID); err != nil {
 		logInvalid(err, name, "has invalid object id", objectID)
+		if v.raise {
+			return nil, err
+		}
 		return nil, errDropped
 	}
 	validated, err := entitySchema(v.e)(conf)
 	if err != nil {
 		logInvalid(err, name, "could not be validated", conf)
+		if v.raise {
+			return nil, err
+		}
 		return minimal(statusFailedSchema, err)
 	}
 	vd := validated.(*pyval.Dict)
@@ -134,6 +146,9 @@ func (v *validator) item(objectID string, conf any) (*itemConfig, error) {
 			return nil, err
 		}
 		logInvalid(err, name, "failed to setup sequence", vd)
+		if v.raise {
+			return nil, err
+		}
 		out.status, out.errorText = statusFailedSequence, humanize(err, vd)
 		return out, nil
 	}
@@ -169,4 +184,11 @@ func (v *validator) validateConfig(c *config.Config) []*itemConfig {
 		}
 	}
 	return out
+}
+
+// ValidateItem is async_validate_config_item, for the config editor: the
+// first error of the script, unlogged.
+func ValidateItem(e *script.Engine, key string, conf any) error {
+	_, err := (&validator{e: e, log: slog.New(slog.DiscardHandler), raise: true}).item(key, conf)
+	return err
 }

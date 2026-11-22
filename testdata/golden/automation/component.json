@@ -1,0 +1,7817 @@
+[
+ {
+  "name": "basic",
+  "yaml": "automation:\n  - id: hello\n    alias: Hello\n    triggers:\n      - trigger: event\n        event_type: ping\n    actions:\n      - event: test_event\n        event_data:\n          msg: \"hello {{ trigger.event.data.who | default('nobody') }}\"\n          this_state: \"{{ this.state }}\"\n          platform: \"{{ trigger.platform }}\"\n          idx: \"{{ trigger.idx }}\"\n  - alias: No id\n    trigger:\n      platform: state\n      entity_id: sensor.temp\n      to: \"on\"\n    action:\n      - event: test_event\n        event_data:\n          msg: \"state {{ trigger.to_state.state }}\"\n  - id: cond\n    alias: With condition\n    triggers:\n      - trigger: event\n        event_type: ping\n    conditions:\n      - condition: template\n        value_template: \"{{ trigger.event.data.who == 'world' }}\"\n    actions:\n      - event: test_event\n        event_data: {msg: cond passed}\n  - id: slow\n    alias: Slow\n    mode: queued\n    max: 2\n    triggers:\n      - trigger: event\n        event_type: slow\n    actions:\n      - event: test_event\n        event_data: {msg: slow start}\n      - delay: 5\n      - event: test_event\n        event_data: {msg: slow done}\n  - id: vars\n    alias: Variables\n    trigger_variables:\n      tv: from trigger vars\n    variables:\n      v: \"{{ tv }} and {{ trigger.event.data.x | default('none') }}\"\n    triggers:\n      - trigger: event\n        event_type: vars\n    actions:\n      - event: test_event\n        event_data:\n          v: \"{{ v }}\"\n  - id: off_initially\n    alias: Off\n    initial_state: false\n    triggers:\n      - trigger: event\n        event_type: ping\n    actions:\n      - event: test_event\n        event_data: {msg: off ran}\n  - id: started\n    alias: On start\n    triggers:\n      - trigger: homeassistant\n        event: start\n    actions:\n      - event: test_event\n        event_data: {msg: started}\n  - id: missing\n    alias: Missing action\n    triggers:\n      - trigger: event\n        event_type: missing\n    actions:\n      - action: nope.nothing\n  - id: error\n    alias: Erroring\n    triggers:\n      - trigger: event\n        event_type: err\n    actions:\n      - event: test_event\n        event_data:\n          x: \"{{ 1 / 0 }}\"\n  - id: cond_error\n    alias: Condition error\n    triggers:\n      - trigger: event\n        event_type: cond_error\n    conditions:\n      - condition: numeric_state\n        entity_id: sensor.temp\n        above: 5\n    actions:\n      - event: test_event\n        event_data: {msg: above}\n  - id: loop\n    alias: Loop\n    mode: parallel\n    triggers:\n      - trigger: event\n        event_type: loop\n    actions:\n      - event: test_event\n        event_data:\n          n: \"{{ trigger.event.data.n }}\"\n      - if: \"{{ trigger.event.data.n < 2 }}\"\n        then:\n          - event: loop\n            event_data:\n              n: \"{{ trigger.event.data.n + 1 }}\"\n",
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "On start",
+       "entity_id": "automation.on_start",
+       "source": "Home Assistant starting",
+       "item_id": "started",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": false
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "started"
+      },
+      "ctx": false,
+      "parent": false
+     }
+    ],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "on",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": null,
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": [],
+    "configs": {
+     "automation.condition_error": {
+      "id": "cond_error",
+      "alias": "Condition error",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "cond_error"
+       }
+      ],
+      "conditions": [
+       {
+        "condition": "numeric_state",
+        "entity_id": "sensor.temp",
+        "above": 5
+       }
+      ],
+      "actions": [
+       {
+        "event": "test_event",
+        "event_data": {
+         "msg": "above"
+        }
+       }
+      ]
+     },
+     "automation.erroring": {
+      "id": "error",
+      "alias": "Erroring",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "err"
+       }
+      ],
+      "actions": [
+       {
+        "event": "test_event",
+        "event_data": {
+         "x": "{{ 1 / 0 }}"
+        }
+       }
+      ]
+     },
+     "automation.false": {
+      "id": "off_initially",
+      "alias": false,
+      "initial_state": false,
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "ping"
+       }
+      ],
+      "actions": [
+       {
+        "event": "test_event",
+        "event_data": {
+         "msg": "off ran"
+        }
+       }
+      ]
+     },
+     "automation.hello": {
+      "id": "hello",
+      "alias": "Hello",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "ping"
+       }
+      ],
+      "actions": [
+       {
+        "event": "test_event",
+        "event_data": {
+         "msg": "hello {{ trigger.event.data.who | default('nobody') }}",
+         "this_state": "{{ this.state }}",
+         "platform": "{{ trigger.platform }}",
+         "idx": "{{ trigger.idx }}"
+        }
+       }
+      ]
+     },
+     "automation.loop": {
+      "id": "loop",
+      "alias": "Loop",
+      "mode": "parallel",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "loop"
+       }
+      ],
+      "actions": [
+       {
+        "event": "test_event",
+        "event_data": {
+         "n": "{{ trigger.event.data.n }}"
+        }
+       },
+       {
+        "if": "{{ trigger.event.data.n < 2 }}",
+        "then": [
+         {
+          "event": "loop",
+          "event_data": {
+           "n": "{{ trigger.event.data.n + 1 }}"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "automation.missing_action": {
+      "id": "missing",
+      "alias": "Missing action",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "missing"
+       }
+      ],
+      "actions": [
+       {
+        "action": "nope.nothing"
+       }
+      ]
+     },
+     "automation.no_id": {
+      "alias": "No id",
+      "trigger": {
+       "platform": "state",
+       "entity_id": "sensor.temp",
+       "to": "on"
+      },
+      "action": [
+       {
+        "event": "test_event",
+        "event_data": {
+         "msg": "state {{ trigger.to_state.state }}"
+        }
+       }
+      ]
+     },
+     "automation.on_start": {
+      "id": "started",
+      "alias": "On start",
+      "triggers": [
+       {
+        "trigger": "homeassistant",
+        "event": "start"
+       }
+      ],
+      "actions": [
+       {
+        "event": "test_event",
+        "event_data": {
+         "msg": "started"
+        }
+       }
+      ]
+     },
+     "automation.slow": {
+      "id": "slow",
+      "alias": "Slow",
+      "mode": "queued",
+      "max": 2,
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "slow"
+       }
+      ],
+      "actions": [
+       {
+        "event": "test_event",
+        "event_data": {
+         "msg": "slow start"
+        }
+       },
+       {
+        "delay": 5
+       },
+       {
+        "event": "test_event",
+        "event_data": {
+         "msg": "slow done"
+        }
+       }
+      ]
+     },
+     "automation.variables": {
+      "id": "vars",
+      "alias": "Variables",
+      "trigger_variables": {
+       "tv": "from trigger vars"
+      },
+      "variables": {
+       "v": "{{ tv }} and {{ trigger.event.data.x | default('none') }}"
+      },
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "vars"
+       }
+      ],
+      "actions": [
+       {
+        "event": "test_event",
+        "event_data": {
+         "v": "{{ v }}"
+        }
+       }
+      ]
+     },
+     "automation.with_condition": {
+      "id": "cond",
+      "alias": "With condition",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "ping"
+       }
+      ],
+      "conditions": [
+       {
+        "condition": "template",
+        "value_template": "{{ trigger.event.data.who == 'world' }}"
+       }
+      ],
+      "actions": [
+       {
+        "event": "test_event",
+        "event_data": {
+         "msg": "cond passed"
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "fire": [
+      "ping",
+      {
+       "who": "world"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "Hello",
+       "entity_id": "automation.hello",
+       "source": "event 'ping'",
+       "item_id": "hello",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "hello world",
+       "this_state": "on",
+       "platform": "event",
+       "idx": 0
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "With condition",
+       "entity_id": "automation.with_condition",
+       "source": "event 'ping'",
+       "item_id": "cond",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "cond passed"
+      },
+      "ctx": false,
+      "parent": true
+     }
+    ],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "on",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": null,
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "fire": [
+      "ping",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "Hello",
+       "entity_id": "automation.hello",
+       "source": "event 'ping'",
+       "item_id": "hello",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "hello nobody",
+       "this_state": "on",
+       "platform": "event",
+       "idx": 0
+      },
+      "ctx": false,
+      "parent": true
+     }
+    ],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "on",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": null,
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.temp",
+      "on"
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "No id",
+       "entity_id": "automation.no_id",
+       "source": "state of sensor.temp"
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "state on"
+      },
+      "ctx": false,
+      "parent": true
+     }
+    ],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "on",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": null,
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.temp",
+      "off"
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "on",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": null,
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "automation",
+      "trigger",
+      {
+       "entity_id": "automation.with_condition"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "With condition",
+       "entity_id": "automation.with_condition",
+       "item_id": "cond",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "cond passed"
+      },
+      "ctx": false,
+      "parent": true
+     }
+    ],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "on",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": null,
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "automation",
+      "trigger",
+      {
+       "entity_id": "automation.with_condition",
+       "skip_condition": false
+      }
+     ]
+    },
+    "logs": [
+     "ERROR homeassistant.helpers.template: Template variable error: 'dict object' has no attribute 'event' when rendering '{{ trigger.event.data.who == 'world' }}'",
+     "WARNING homeassistant.components.automation: Error evaluating condition in 'With condition':\nIn 'condition':\n  In 'template' condition: UndefinedError: 'dict object' has no attribute 'event'"
+    ],
+    "events": [],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "on",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": null,
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "automation",
+      "trigger",
+      {
+       "entity_id": "automation.hello",
+       "variables": {
+        "x": 1
+       }
+      }
+     ]
+    },
+    "logs": [
+     "ERROR homeassistant.helpers.template: Template variable error: 'dict object' has no attribute 'event' when rendering 'hello {{ trigger.event.data.who | default('nobody') }}'",
+     "ERROR homeassistant.components.automation.hello: Hello: Error rendering event data template: UndefinedError: 'dict object' has no attribute 'event'"
+    ],
+    "events": [
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "Hello",
+       "entity_id": "automation.hello",
+       "item_id": "hello",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "test_event",
+      "data": {},
+      "ctx": false,
+      "parent": true
+     }
+    ],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "on",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": null,
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "automation",
+      "trigger",
+      {
+       "entity_id": "automation.hello",
+       "skip_condition": "yes"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: expected bool at 'skip_condition'",
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "on",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": null,
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "automation",
+      "turn_on",
+      {
+       "entity_id": "automation.off"
+      }
+     ]
+    },
+    "logs": [
+     "WARNING homeassistant.helpers.service: Referenced entities automation.off are missing or not currently available"
+    ],
+    "events": [],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "on",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": null,
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "automation",
+      "turn_off",
+      {
+       "entity_id": "automation.hello"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "off",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "on",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": null,
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "fire": [
+      "ping",
+      {
+       "who": "world"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "With condition",
+       "entity_id": "automation.with_condition",
+       "source": "event 'ping'",
+       "item_id": "cond",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "cond passed"
+      },
+      "ctx": false,
+      "parent": true
+     }
+    ],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "off",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "on",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": null,
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "automation",
+      "toggle",
+      {
+       "entity_id": [
+        "automation.hello",
+        "automation.off"
+       ]
+      }
+     ]
+    },
+    "logs": [
+     "WARNING homeassistant.helpers.service: Referenced entities automation.off are missing or not currently available"
+    ],
+    "events": [],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "on",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": null,
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "fire": [
+      "ping",
+      {
+       "who": "world"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "With condition",
+       "entity_id": "automation.with_condition",
+       "source": "event 'ping'",
+       "item_id": "cond",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "cond passed"
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "Hello",
+       "entity_id": "automation.hello",
+       "source": "event 'ping'",
+       "item_id": "hello",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "hello world",
+       "this_state": "on",
+       "platform": "event",
+       "idx": 0
+      },
+      "ctx": false,
+      "parent": true
+     }
+    ],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "on",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": null,
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "fire": [
+      "slow",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "Slow",
+       "entity_id": "automation.slow",
+       "source": "event 'slow'",
+       "item_id": "slow",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "slow start"
+      },
+      "ctx": false,
+      "parent": true
+     }
+    ],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "on",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "queued",
+       "current": 1,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "fire": [
+      "slow",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "Slow",
+       "entity_id": "automation.slow",
+       "source": "event 'slow'",
+       "item_id": "slow",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": true
+     }
+    ],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "on",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "queued",
+       "current": 2,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "fire": [
+      "slow",
+      {}
+     ]
+    },
+    "logs": [
+     "WARNING homeassistant.components.automation.slow: Slow: Maximum number of runs exceeded"
+    ],
+    "events": [],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "on",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "queued",
+       "current": 2,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "advance": 5
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "slow done"
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "slow start"
+      },
+      "ctx": false,
+      "parent": true
+     }
+    ],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "on",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "queued",
+       "current": 1,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "automation",
+      "turn_off",
+      {
+       "entity_id": "automation.slow",
+       "stop_actions": false
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "off",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "queued",
+       "current": 1,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "fire": [
+      "slow",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "off",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "queued",
+       "current": 1,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "advance": 5
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "slow done"
+      },
+      "ctx": false,
+      "parent": true
+     }
+    ],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "off",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "automation",
+      "turn_on",
+      {
+       "entity_id": "automation.slow"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "on",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "fire": [
+      "slow",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "Slow",
+       "entity_id": "automation.slow",
+       "source": "event 'slow'",
+       "item_id": "slow",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "slow start"
+      },
+      "ctx": false,
+      "parent": true
+     }
+    ],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "on",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "queued",
+       "current": 1,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "automation",
+      "turn_off",
+      {
+       "entity_id": "automation.slow"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "off",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "fire": [
+      "vars",
+      {
+       "x": 1
+      }
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "Variables",
+       "entity_id": "automation.variables",
+       "source": "event 'vars'",
+       "item_id": "vars",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "v": "from trigger vars and 1"
+      },
+      "ctx": false,
+      "parent": true
+     }
+    ],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "off",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "automation",
+      "trigger",
+      {
+       "entity_id": "automation.variables"
+      }
+     ]
+    },
+    "logs": [
+     "ERROR homeassistant.helpers.template: Template variable error: 'dict object' has no attribute 'event' when rendering '{{ tv }} and {{ trigger.event.data.x | default('none') }}'",
+     "ERROR homeassistant.components.automation.variables: Error rendering variables: UndefinedError: 'dict object' has no attribute 'event'"
+    ],
+    "events": [],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "off",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "fire": [
+      "missing",
+      {}
+     ]
+    },
+    "logs": [
+     "ERROR homeassistant.components.automation.missing_action: Missing action: Error executing script. Service not found for call_service at pos 1: service_not_found"
+    ],
+    "events": [
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "Missing action",
+       "entity_id": "automation.missing_action",
+       "source": "event 'missing'",
+       "item_id": "missing",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": true
+     }
+    ],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "off",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": [
+     {
+      "domain": "automation",
+      "issue_id": "automation.missing_action_service_not_found_nope.nothing",
+      "translation_key": "service_not_found",
+      "severity": "error",
+      "is_fixable": true,
+      "placeholders": {
+       "service": "nope.nothing",
+       "entity_id": "automation.missing_action",
+       "name": "Missing action",
+       "edit": "/config/automation/edit/missing"
+      }
+     }
+    ]
+   },
+   {
+    "step": {
+     "fire": [
+      "err",
+      {}
+     ]
+    },
+    "logs": [
+     "ERROR homeassistant.components.automation.erroring: Erroring: Error rendering event data template: ZeroDivisionError: division by zero"
+    ],
+    "events": [
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "Erroring",
+       "entity_id": "automation.erroring",
+       "source": "event 'err'",
+       "item_id": "error",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "test_event",
+      "data": {},
+      "ctx": false,
+      "parent": true
+     }
+    ],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "off",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": [
+     {
+      "domain": "automation",
+      "issue_id": "automation.missing_action_service_not_found_nope.nothing",
+      "translation_key": "service_not_found",
+      "severity": "error",
+      "is_fixable": true,
+      "placeholders": {
+       "service": "nope.nothing",
+       "entity_id": "automation.missing_action",
+       "name": "Missing action",
+       "edit": "/config/automation/edit/missing"
+      }
+     }
+    ]
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.temp",
+      "abc"
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "off",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": [
+     {
+      "domain": "automation",
+      "issue_id": "automation.missing_action_service_not_found_nope.nothing",
+      "translation_key": "service_not_found",
+      "severity": "error",
+      "is_fixable": true,
+      "placeholders": {
+       "service": "nope.nothing",
+       "entity_id": "automation.missing_action",
+       "name": "Missing action",
+       "edit": "/config/automation/edit/missing"
+      }
+     }
+    ]
+   },
+   {
+    "step": {
+     "fire": [
+      "cond_error",
+      {}
+     ]
+    },
+    "logs": [
+     "WARNING homeassistant.components.automation: Error evaluating condition in 'Condition error':\nIn 'condition':\n  In 'numeric_state':\n    In 'numeric_state' condition: entity sensor.temp state 'abc' cannot be processed as a number"
+    ],
+    "events": [],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "off",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": [
+     {
+      "domain": "automation",
+      "issue_id": "automation.missing_action_service_not_found_nope.nothing",
+      "translation_key": "service_not_found",
+      "severity": "error",
+      "is_fixable": true,
+      "placeholders": {
+       "service": "nope.nothing",
+       "entity_id": "automation.missing_action",
+       "name": "Missing action",
+       "edit": "/config/automation/edit/missing"
+      }
+     }
+    ]
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.temp",
+      "7"
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "off",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": [
+     {
+      "domain": "automation",
+      "issue_id": "automation.missing_action_service_not_found_nope.nothing",
+      "translation_key": "service_not_found",
+      "severity": "error",
+      "is_fixable": true,
+      "placeholders": {
+       "service": "nope.nothing",
+       "entity_id": "automation.missing_action",
+       "name": "Missing action",
+       "edit": "/config/automation/edit/missing"
+      }
+     }
+    ]
+   },
+   {
+    "step": {
+     "fire": [
+      "cond_error",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "Condition error",
+       "entity_id": "automation.condition_error",
+       "source": "event 'cond_error'",
+       "item_id": "cond_error",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "above"
+      },
+      "ctx": false,
+      "parent": true
+     }
+    ],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "off",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": [
+     {
+      "domain": "automation",
+      "issue_id": "automation.missing_action_service_not_found_nope.nothing",
+      "translation_key": "service_not_found",
+      "severity": "error",
+      "is_fixable": true,
+      "placeholders": {
+       "service": "nope.nothing",
+       "entity_id": "automation.missing_action",
+       "name": "Missing action",
+       "edit": "/config/automation/edit/missing"
+      }
+     }
+    ]
+   },
+   {
+    "step": {
+     "fire": [
+      "loop",
+      {
+       "n": 0
+      }
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "Loop",
+       "entity_id": "automation.loop",
+       "source": "event 'loop'",
+       "item_id": "loop",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "n": 0
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "Loop",
+       "entity_id": "automation.loop",
+       "source": "event 'loop'",
+       "item_id": "loop",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": false
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "n": 1
+      },
+      "ctx": false,
+      "parent": false
+     },
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "Loop",
+       "entity_id": "automation.loop",
+       "source": "event 'loop'",
+       "item_id": "loop",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": false
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "n": 2
+      },
+      "ctx": false,
+      "parent": false
+     }
+    ],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "off",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": [
+     {
+      "domain": "automation",
+      "issue_id": "automation.missing_action_service_not_found_nope.nothing",
+      "translation_key": "service_not_found",
+      "severity": "error",
+      "is_fixable": true,
+      "placeholders": {
+       "service": "nope.nothing",
+       "entity_id": "automation.missing_action",
+       "name": "Missing action",
+       "edit": "/config/automation/edit/missing"
+      }
+     }
+    ]
+   },
+   {
+    "step": {
+     "call": [
+      "automation",
+      "trigger",
+      {
+       "entity_id": "automation.missing_entity"
+      }
+     ]
+    },
+    "logs": [
+     "WARNING homeassistant.helpers.service: Referenced entities automation.missing_entity are missing or not currently available"
+    ],
+    "events": [],
+    "states": {
+     "automation.condition_error": {
+      "state": "on",
+      "attributes": {
+       "id": "cond_error",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Condition error"
+      }
+     },
+     "automation.erroring": {
+      "state": "on",
+      "attributes": {
+       "id": "error",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Erroring"
+      }
+     },
+     "automation.false": {
+      "state": "off",
+      "attributes": {
+       "id": "off_initially",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "False"
+      }
+     },
+     "automation.hello": {
+      "state": "on",
+      "attributes": {
+       "id": "hello",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hello"
+      }
+     },
+     "automation.loop": {
+      "state": "on",
+      "attributes": {
+       "id": "loop",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "Loop"
+      }
+     },
+     "automation.missing_action": {
+      "state": "on",
+      "attributes": {
+       "id": "missing",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Missing action"
+      }
+     },
+     "automation.no_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id"
+      }
+     },
+     "automation.on_start": {
+      "state": "on",
+      "attributes": {
+       "id": "started",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "On start"
+      }
+     },
+     "automation.slow": {
+      "state": "off",
+      "attributes": {
+       "id": "slow",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "Slow"
+      }
+     },
+     "automation.variables": {
+      "state": "on",
+      "attributes": {
+       "id": "vars",
+       "last_triggered": "2026-06-15T12:00:10+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Variables"
+      }
+     },
+     "automation.with_condition": {
+      "state": "on",
+      "attributes": {
+       "id": "cond",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "With condition"
+      }
+     }
+    },
+    "issues": [
+     {
+      "domain": "automation",
+      "issue_id": "automation.missing_action_service_not_found_nope.nothing",
+      "translation_key": "service_not_found",
+      "severity": "error",
+      "is_fixable": true,
+      "placeholders": {
+       "service": "nope.nothing",
+       "entity_id": "automation.missing_action",
+       "name": "Missing action",
+       "edit": "/config/automation/edit/missing"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "validation",
+  "yaml": "automation:\n  - id: no_triggers\n    alias: No triggers\n    actions: []\n  - id: bad_trigger\n    alias: Bad trigger\n    triggers:\n      - trigger: nonexistent\n    actions: []\n  - id: bad_condition\n    alias: Bad condition\n    triggers:\n      - trigger: event\n        event_type: x\n    conditions:\n      - condition: nope\n    actions: []\n  - id: bad_action\n    alias: Bad action\n    triggers:\n      - trigger: event\n        event_type: x\n    actions:\n      - wait_for_trigger:\n          - trigger: nonexistent\n  - id: both_keys\n    triggers:\n      - trigger: event\n        event_type: x\n    trigger:\n      - trigger: event\n        event_type: y\n    actions: []\n  - id: hidden\n    alias: Hidden\n    hide_entity: true\n    triggers:\n      - trigger: event\n        event_type: x\n    actions: []\n  - triggers:\n      - trigger: event\n        event_type: x\n    actions: []\n  - id: 7\n    alias: Numeric id\n    triggers: []\n    actions: []\n  - alias: Bad mode\n    mode: sometimes\n    triggers: []\n    actions: []\nautomation 2:\n  id: single\n  alias: Single\n  triggers:\n    - trigger: event\n      event_type: x\n  actions: []\n",
+  "steps": [
+   {
+    "step": null,
+    "logs": [
+     "ERROR homeassistant.components.automation: Automation with alias 'No triggers' could not be validated and has been disabled: required key not provided at 'triggers'. Got None",
+     "ERROR homeassistant.components.automation: Automation with alias 'Bad trigger' failed to setup triggers and has been disabled: Invalid trigger 'nonexistent' specified at 'triggers[0]'. Got {'platform': 'nonexistent'}",
+     "ERROR homeassistant.components.automation: Automation with alias 'Bad condition' failed to setup conditions and has been disabled: Invalid condition \"nope\" specified",
+     "ERROR homeassistant.components.automation: Automation with alias 'Bad action' failed to setup actions and has been disabled: Invalid trigger 'nonexistent' specified at 'actions[0].wait_for_trigger[0]'. Got {'platform': 'nonexistent'}",
+     "ERROR homeassistant.components.automation: Automation with ID 'both_keys' could not be validated and has been disabled: Cannot specify both 'trigger' and 'triggers'. Please use 'triggers' only.. Got {'id': 'both_keys', 'triggers': [{'trigger': 'event', 'event_type': 'x'}], 'trigger': [{'trigger': 'event', 'event_type': 'y'}], 'actions': []}",
+     "WARNING homeassistant.components.automation: The 'hide_entity' option near <config>/configuration.yaml:34 is deprecated, please remove it from your configuration",
+     "ERROR homeassistant.components.automation: Automation with alias 'Numeric id' could not be validated and has been disabled: expected str at 'id'. Got 7",
+     "ERROR homeassistant.components.automation: Automation with alias 'Bad mode' could not be validated and has been disabled: value must be one of ['parallel', 'queued', 'restart', 'single'] at 'mode'. Got 'sometimes'"
+    ],
+    "events": [],
+    "states": {
+     "automation.automation_4": {
+      "state": "unavailable",
+      "attributes": {
+       "id": "both_keys",
+       "friendly_name": "automation 4"
+      }
+     },
+     "automation.automation_6": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "automation 6"
+      }
+     },
+     "automation.bad_action": {
+      "state": "unavailable",
+      "attributes": {
+       "id": "bad_action",
+       "friendly_name": "Bad action"
+      }
+     },
+     "automation.bad_condition": {
+      "state": "unavailable",
+      "attributes": {
+       "id": "bad_condition",
+       "friendly_name": "Bad condition"
+      }
+     },
+     "automation.bad_mode": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Bad mode"
+      }
+     },
+     "automation.bad_trigger": {
+      "state": "unavailable",
+      "attributes": {
+       "id": "bad_trigger",
+       "friendly_name": "Bad trigger"
+      }
+     },
+     "automation.hidden": {
+      "state": "on",
+      "attributes": {
+       "id": "hidden",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hidden"
+      }
+     },
+     "automation.no_triggers": {
+      "state": "unavailable",
+      "attributes": {
+       "id": "no_triggers",
+       "friendly_name": "No triggers"
+      }
+     },
+     "automation.single": {
+      "state": "on",
+      "attributes": {
+       "id": "single",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Single"
+      }
+     }
+    },
+    "issues": [
+     {
+      "domain": "automation",
+      "issue_id": "automation.automation_4_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/both_keys",
+       "entity_id": "automation.automation_4",
+       "error": "Cannot specify both 'trigger' and 'triggers'. Please use 'triggers' only.. Got {'id': 'both_keys', 'triggers': [{'trigger': 'event', 'event_type': 'x'}], 'trigger': [{'trigger': 'event', 'event_type': 'y'}], 'actions': []}",
+       "name": "automation 4"
+      }
+     },
+     {
+      "domain": "automation",
+      "issue_id": "automation.bad_action_validation_failed_actions",
+      "translation_key": "validation_failed_actions",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/bad_action",
+       "entity_id": "automation.bad_action",
+       "error": "Invalid trigger 'nonexistent' specified at 'actions[0].wait_for_trigger[0]'. Got {'platform': 'nonexistent'}",
+       "name": "Bad action"
+      }
+     },
+     {
+      "domain": "automation",
+      "issue_id": "automation.bad_condition_validation_failed_conditions",
+      "translation_key": "validation_failed_conditions",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/bad_condition",
+       "entity_id": "automation.bad_condition",
+       "error": "Invalid condition \"nope\" specified",
+       "name": "Bad condition"
+      }
+     },
+     {
+      "domain": "automation",
+      "issue_id": "automation.bad_mode_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/None",
+       "entity_id": "automation.bad_mode",
+       "error": "value must be one of ['parallel', 'queued', 'restart', 'single'] at 'mode'. Got 'sometimes'",
+       "name": "Bad mode"
+      }
+     },
+     {
+      "domain": "automation",
+      "issue_id": "automation.bad_trigger_validation_failed_triggers",
+      "translation_key": "validation_failed_triggers",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/bad_trigger",
+       "entity_id": "automation.bad_trigger",
+       "error": "Invalid trigger 'nonexistent' specified at 'triggers[0]'. Got {'platform': 'nonexistent'}",
+       "name": "Bad trigger"
+      }
+     },
+     {
+      "domain": "automation",
+      "issue_id": "automation.no_triggers_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/no_triggers",
+       "entity_id": "automation.no_triggers",
+       "error": "required key not provided at 'triggers'. Got None",
+       "name": "No triggers"
+      }
+     }
+    ],
+    "configs": {
+     "automation.automation_4": {
+      "id": "both_keys",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "x"
+       }
+      ],
+      "trigger": [
+       {
+        "trigger": "event",
+        "event_type": "y"
+       }
+      ],
+      "actions": []
+     },
+     "automation.automation_6": {
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "x"
+       }
+      ],
+      "actions": []
+     },
+     "automation.bad_action": {
+      "id": "bad_action",
+      "alias": "Bad action",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "x"
+       }
+      ],
+      "actions": [
+       {
+        "wait_for_trigger": [
+         {
+          "trigger": "nonexistent"
+         }
+        ]
+       }
+      ]
+     },
+     "automation.bad_condition": {
+      "id": "bad_condition",
+      "alias": "Bad condition",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "x"
+       }
+      ],
+      "conditions": [
+       {
+        "condition": "nope"
+       }
+      ],
+      "actions": []
+     },
+     "automation.bad_mode": {
+      "alias": "Bad mode",
+      "mode": "sometimes",
+      "triggers": [],
+      "actions": []
+     },
+     "automation.bad_trigger": {
+      "id": "bad_trigger",
+      "alias": "Bad trigger",
+      "triggers": [
+       {
+        "trigger": "nonexistent"
+       }
+      ],
+      "actions": []
+     },
+     "automation.hidden": {
+      "id": "hidden",
+      "alias": "Hidden",
+      "hide_entity": true,
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "x"
+       }
+      ],
+      "actions": []
+     },
+     "automation.no_triggers": {
+      "id": "no_triggers",
+      "alias": "No triggers",
+      "actions": []
+     },
+     "automation.single": {
+      "id": "single",
+      "alias": "Single",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "x"
+       }
+      ],
+      "actions": []
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "automation",
+      "trigger",
+      {
+       "entity_id": "automation.no_triggers"
+      }
+     ]
+    },
+    "logs": [
+     "WARNING homeassistant.helpers.service: Referenced entities automation.no_triggers are missing or not currently available"
+    ],
+    "events": [],
+    "states": {
+     "automation.automation_4": {
+      "state": "unavailable",
+      "attributes": {
+       "id": "both_keys",
+       "friendly_name": "automation 4"
+      }
+     },
+     "automation.automation_6": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "automation 6"
+      }
+     },
+     "automation.bad_action": {
+      "state": "unavailable",
+      "attributes": {
+       "id": "bad_action",
+       "friendly_name": "Bad action"
+      }
+     },
+     "automation.bad_condition": {
+      "state": "unavailable",
+      "attributes": {
+       "id": "bad_condition",
+       "friendly_name": "Bad condition"
+      }
+     },
+     "automation.bad_mode": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Bad mode"
+      }
+     },
+     "automation.bad_trigger": {
+      "state": "unavailable",
+      "attributes": {
+       "id": "bad_trigger",
+       "friendly_name": "Bad trigger"
+      }
+     },
+     "automation.hidden": {
+      "state": "on",
+      "attributes": {
+       "id": "hidden",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hidden"
+      }
+     },
+     "automation.no_triggers": {
+      "state": "unavailable",
+      "attributes": {
+       "id": "no_triggers",
+       "friendly_name": "No triggers"
+      }
+     },
+     "automation.single": {
+      "state": "on",
+      "attributes": {
+       "id": "single",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Single"
+      }
+     }
+    },
+    "issues": [
+     {
+      "domain": "automation",
+      "issue_id": "automation.automation_4_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/both_keys",
+       "entity_id": "automation.automation_4",
+       "error": "Cannot specify both 'trigger' and 'triggers'. Please use 'triggers' only.. Got {'id': 'both_keys', 'triggers': [{'trigger': 'event', 'event_type': 'x'}], 'trigger': [{'trigger': 'event', 'event_type': 'y'}], 'actions': []}",
+       "name": "automation 4"
+      }
+     },
+     {
+      "domain": "automation",
+      "issue_id": "automation.bad_action_validation_failed_actions",
+      "translation_key": "validation_failed_actions",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/bad_action",
+       "entity_id": "automation.bad_action",
+       "error": "Invalid trigger 'nonexistent' specified at 'actions[0].wait_for_trigger[0]'. Got {'platform': 'nonexistent'}",
+       "name": "Bad action"
+      }
+     },
+     {
+      "domain": "automation",
+      "issue_id": "automation.bad_condition_validation_failed_conditions",
+      "translation_key": "validation_failed_conditions",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/bad_condition",
+       "entity_id": "automation.bad_condition",
+       "error": "Invalid condition \"nope\" specified",
+       "name": "Bad condition"
+      }
+     },
+     {
+      "domain": "automation",
+      "issue_id": "automation.bad_mode_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/None",
+       "entity_id": "automation.bad_mode",
+       "error": "value must be one of ['parallel', 'queued', 'restart', 'single'] at 'mode'. Got 'sometimes'",
+       "name": "Bad mode"
+      }
+     },
+     {
+      "domain": "automation",
+      "issue_id": "automation.bad_trigger_validation_failed_triggers",
+      "translation_key": "validation_failed_triggers",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/bad_trigger",
+       "entity_id": "automation.bad_trigger",
+       "error": "Invalid trigger 'nonexistent' specified at 'triggers[0]'. Got {'platform': 'nonexistent'}",
+       "name": "Bad trigger"
+      }
+     },
+     {
+      "domain": "automation",
+      "issue_id": "automation.no_triggers_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/no_triggers",
+       "entity_id": "automation.no_triggers",
+       "error": "required key not provided at 'triggers'. Got None",
+       "name": "No triggers"
+      }
+     }
+    ]
+   },
+   {
+    "step": {
+     "call": [
+      "automation",
+      "turn_off",
+      {
+       "entity_id": "automation.bad_trigger"
+      }
+     ]
+    },
+    "logs": [
+     "WARNING homeassistant.helpers.service: Referenced entities automation.bad_trigger are missing or not currently available"
+    ],
+    "events": [],
+    "states": {
+     "automation.automation_4": {
+      "state": "unavailable",
+      "attributes": {
+       "id": "both_keys",
+       "friendly_name": "automation 4"
+      }
+     },
+     "automation.automation_6": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "automation 6"
+      }
+     },
+     "automation.bad_action": {
+      "state": "unavailable",
+      "attributes": {
+       "id": "bad_action",
+       "friendly_name": "Bad action"
+      }
+     },
+     "automation.bad_condition": {
+      "state": "unavailable",
+      "attributes": {
+       "id": "bad_condition",
+       "friendly_name": "Bad condition"
+      }
+     },
+     "automation.bad_mode": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Bad mode"
+      }
+     },
+     "automation.bad_trigger": {
+      "state": "unavailable",
+      "attributes": {
+       "id": "bad_trigger",
+       "friendly_name": "Bad trigger"
+      }
+     },
+     "automation.hidden": {
+      "state": "on",
+      "attributes": {
+       "id": "hidden",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Hidden"
+      }
+     },
+     "automation.no_triggers": {
+      "state": "unavailable",
+      "attributes": {
+       "id": "no_triggers",
+       "friendly_name": "No triggers"
+      }
+     },
+     "automation.single": {
+      "state": "on",
+      "attributes": {
+       "id": "single",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Single"
+      }
+     }
+    },
+    "issues": [
+     {
+      "domain": "automation",
+      "issue_id": "automation.automation_4_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/both_keys",
+       "entity_id": "automation.automation_4",
+       "error": "Cannot specify both 'trigger' and 'triggers'. Please use 'triggers' only.. Got {'id': 'both_keys', 'triggers': [{'trigger': 'event', 'event_type': 'x'}], 'trigger': [{'trigger': 'event', 'event_type': 'y'}], 'actions': []}",
+       "name": "automation 4"
+      }
+     },
+     {
+      "domain": "automation",
+      "issue_id": "automation.bad_action_validation_failed_actions",
+      "translation_key": "validation_failed_actions",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/bad_action",
+       "entity_id": "automation.bad_action",
+       "error": "Invalid trigger 'nonexistent' specified at 'actions[0].wait_for_trigger[0]'. Got {'platform': 'nonexistent'}",
+       "name": "Bad action"
+      }
+     },
+     {
+      "domain": "automation",
+      "issue_id": "automation.bad_condition_validation_failed_conditions",
+      "translation_key": "validation_failed_conditions",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/bad_condition",
+       "entity_id": "automation.bad_condition",
+       "error": "Invalid condition \"nope\" specified",
+       "name": "Bad condition"
+      }
+     },
+     {
+      "domain": "automation",
+      "issue_id": "automation.bad_mode_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/None",
+       "entity_id": "automation.bad_mode",
+       "error": "value must be one of ['parallel', 'queued', 'restart', 'single'] at 'mode'. Got 'sometimes'",
+       "name": "Bad mode"
+      }
+     },
+     {
+      "domain": "automation",
+      "issue_id": "automation.bad_trigger_validation_failed_triggers",
+      "translation_key": "validation_failed_triggers",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/bad_trigger",
+       "entity_id": "automation.bad_trigger",
+       "error": "Invalid trigger 'nonexistent' specified at 'triggers[0]'. Got {'platform': 'nonexistent'}",
+       "name": "Bad trigger"
+      }
+     },
+     {
+      "domain": "automation",
+      "issue_id": "automation.no_triggers_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/no_triggers",
+       "entity_id": "automation.no_triggers",
+       "error": "required key not provided at 'triggers'. Got None",
+       "name": "No triggers"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "reload",
+  "yaml": "automation:\n  - id: keep\n    alias: Keep\n    triggers:\n      - trigger: event\n        event_type: go\n    actions:\n      - event: test_event\n        event_data: {msg: keep}\n      - delay: 10\n  - id: change\n    alias: Before\n    triggers:\n      - trigger: event\n        event_type: go\n    actions:\n      - delay: 10\n  - alias: No id kept\n    triggers:\n      - trigger: event\n        event_type: go\n    actions: []\n  - id: gone\n    alias: Gone\n    triggers: []\n    actions: []\n  - id: broken\n    alias: Broken\n    triggers: 5\n    actions: []\n",
+  "steps": [
+   {
+    "step": null,
+    "logs": [
+     "ERROR homeassistant.components.automation: Automation with alias 'Broken' could not be validated and has been disabled: expected a mapping at 'triggers'. Got 5"
+    ],
+    "events": [],
+    "states": {
+     "automation.before": {
+      "state": "on",
+      "attributes": {
+       "id": "change",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Before"
+      }
+     },
+     "automation.broken": {
+      "state": "unavailable",
+      "attributes": {
+       "id": "broken",
+       "friendly_name": "Broken"
+      }
+     },
+     "automation.gone": {
+      "state": "on",
+      "attributes": {
+       "id": "gone",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Gone"
+      }
+     },
+     "automation.keep": {
+      "state": "on",
+      "attributes": {
+       "id": "keep",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Keep"
+      }
+     },
+     "automation.no_id_kept": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id kept"
+      }
+     }
+    },
+    "issues": [
+     {
+      "domain": "automation",
+      "issue_id": "automation.broken_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/broken",
+       "entity_id": "automation.broken",
+       "error": "expected a mapping at 'triggers'. Got 5",
+       "name": "Broken"
+      }
+     }
+    ],
+    "configs": {
+     "automation.before": {
+      "id": "change",
+      "alias": "Before",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "go"
+       }
+      ],
+      "actions": [
+       {
+        "delay": 10
+       }
+      ]
+     },
+     "automation.broken": {
+      "id": "broken",
+      "alias": "Broken",
+      "triggers": 5,
+      "actions": []
+     },
+     "automation.gone": {
+      "id": "gone",
+      "alias": "Gone",
+      "triggers": [],
+      "actions": []
+     },
+     "automation.keep": {
+      "id": "keep",
+      "alias": "Keep",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "go"
+       }
+      ],
+      "actions": [
+       {
+        "event": "test_event",
+        "event_data": {
+         "msg": "keep"
+        }
+       },
+       {
+        "delay": 10
+       }
+      ]
+     },
+     "automation.no_id_kept": {
+      "alias": "No id kept",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "go"
+       }
+      ],
+      "actions": []
+     }
+    }
+   },
+   {
+    "step": {
+     "fire": [
+      "go",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "Keep",
+       "entity_id": "automation.keep",
+       "source": "event 'go'",
+       "item_id": "keep",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "keep"
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "Before",
+       "entity_id": "automation.before",
+       "source": "event 'go'",
+       "item_id": "change",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "No id kept",
+       "entity_id": "automation.no_id_kept",
+       "source": "event 'go'"
+      },
+      "ctx": false,
+      "parent": true
+     }
+    ],
+    "states": {
+     "automation.before": {
+      "state": "on",
+      "attributes": {
+       "id": "change",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 1,
+       "friendly_name": "Before"
+      }
+     },
+     "automation.broken": {
+      "state": "unavailable",
+      "attributes": {
+       "id": "broken",
+       "friendly_name": "Broken"
+      }
+     },
+     "automation.gone": {
+      "state": "on",
+      "attributes": {
+       "id": "gone",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Gone"
+      }
+     },
+     "automation.keep": {
+      "state": "on",
+      "attributes": {
+       "id": "keep",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 1,
+       "friendly_name": "Keep"
+      }
+     },
+     "automation.no_id_kept": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id kept"
+      }
+     }
+    },
+    "issues": [
+     {
+      "domain": "automation",
+      "issue_id": "automation.broken_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/broken",
+       "entity_id": "automation.broken",
+       "error": "expected a mapping at 'triggers'. Got 5",
+       "name": "Broken"
+      }
+     }
+    ]
+   },
+   {
+    "step": {
+     "reload": "\nautomation:\n  - id: keep\n    alias: Keep\n    triggers:\n      - trigger: event\n        event_type: go\n    actions:\n      - event: test_event\n        event_data: {msg: keep}\n      - delay: 10\n  - id: change\n    alias: After\n    triggers:\n      - trigger: event\n        event_type: go\n    actions:\n      - delay: 10\n  - alias: No id kept\n    triggers:\n      - trigger: event\n        event_type: go\n    actions: []\n  - id: added\n    alias: Added\n    triggers: []\n    actions: []\n  - id: broken\n    alias: Broken\n    triggers: 6\n    actions: []\n"
+    },
+    "logs": [
+     "ERROR homeassistant.components.automation: Automation with alias 'Broken' could not be validated and has been disabled: expected a mapping at 'triggers'. Got 6"
+    ],
+    "events": [
+     {
+      "type": "automation_reloaded",
+      "data": {},
+      "ctx": true,
+      "parent": false
+     }
+    ],
+    "states": {
+     "automation.added": {
+      "state": "on",
+      "attributes": {
+       "id": "added",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Added"
+      }
+     },
+     "automation.before": {
+      "state": "on",
+      "attributes": {
+       "id": "change",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "After"
+      }
+     },
+     "automation.broken": {
+      "state": "unavailable",
+      "attributes": {
+       "id": "broken",
+       "friendly_name": "Broken"
+      }
+     },
+     "automation.gone": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "id": "gone",
+       "friendly_name": "Gone",
+       "supported_features": 0
+      }
+     },
+     "automation.keep": {
+      "state": "on",
+      "attributes": {
+       "id": "keep",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 1,
+       "friendly_name": "Keep"
+      }
+     },
+     "automation.no_id_kept": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id kept"
+      }
+     }
+    },
+    "issues": [
+     {
+      "domain": "automation",
+      "issue_id": "automation.broken_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/broken",
+       "entity_id": "automation.broken",
+       "error": "expected a mapping at 'triggers'. Got 6",
+       "name": "Broken"
+      }
+     }
+    ],
+    "configs": {
+     "automation.added": {
+      "id": "added",
+      "alias": "Added",
+      "triggers": [],
+      "actions": []
+     },
+     "automation.before": {
+      "id": "change",
+      "alias": "After",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "go"
+       }
+      ],
+      "actions": [
+       {
+        "delay": 10
+       }
+      ]
+     },
+     "automation.broken": {
+      "id": "broken",
+      "alias": "Broken",
+      "triggers": 6,
+      "actions": []
+     },
+     "automation.keep": {
+      "id": "keep",
+      "alias": "Keep",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "go"
+       }
+      ],
+      "actions": [
+       {
+        "event": "test_event",
+        "event_data": {
+         "msg": "keep"
+        }
+       },
+       {
+        "delay": 10
+       }
+      ]
+     },
+     "automation.no_id_kept": {
+      "alias": "No id kept",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "go"
+       }
+      ],
+      "actions": []
+     }
+    }
+   },
+   {
+    "step": {
+     "advance": 10
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.added": {
+      "state": "on",
+      "attributes": {
+       "id": "added",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Added"
+      }
+     },
+     "automation.before": {
+      "state": "on",
+      "attributes": {
+       "id": "change",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "After"
+      }
+     },
+     "automation.broken": {
+      "state": "unavailable",
+      "attributes": {
+       "id": "broken",
+       "friendly_name": "Broken"
+      }
+     },
+     "automation.gone": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "id": "gone",
+       "friendly_name": "Gone",
+       "supported_features": 0
+      }
+     },
+     "automation.keep": {
+      "state": "on",
+      "attributes": {
+       "id": "keep",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Keep"
+      }
+     },
+     "automation.no_id_kept": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id kept"
+      }
+     }
+    },
+    "issues": [
+     {
+      "domain": "automation",
+      "issue_id": "automation.broken_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/broken",
+       "entity_id": "automation.broken",
+       "error": "expected a mapping at 'triggers'. Got 6",
+       "name": "Broken"
+      }
+     }
+    ]
+   },
+   {
+    "step": {
+     "reload": "\nautomation:\n  - id: keep\n    alias: Keep changed\n    triggers: []\n    actions: []\n  - id: change\n    alias: After again\n    triggers: []\n    actions: []\n",
+     "id": "change"
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_reloaded",
+      "data": {},
+      "ctx": true,
+      "parent": false
+     }
+    ],
+    "states": {
+     "automation.added": {
+      "state": "on",
+      "attributes": {
+       "id": "added",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Added"
+      }
+     },
+     "automation.before": {
+      "state": "on",
+      "attributes": {
+       "id": "change",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "After again"
+      }
+     },
+     "automation.broken": {
+      "state": "unavailable",
+      "attributes": {
+       "id": "broken",
+       "friendly_name": "Broken"
+      }
+     },
+     "automation.gone": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "id": "gone",
+       "friendly_name": "Gone",
+       "supported_features": 0
+      }
+     },
+     "automation.keep": {
+      "state": "on",
+      "attributes": {
+       "id": "keep",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Keep"
+      }
+     },
+     "automation.no_id_kept": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "No id kept"
+      }
+     }
+    },
+    "issues": [
+     {
+      "domain": "automation",
+      "issue_id": "automation.broken_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/automation/edit/broken",
+       "entity_id": "automation.broken",
+       "error": "expected a mapping at 'triggers'. Got 6",
+       "name": "Broken"
+      }
+     }
+    ],
+    "configs": {
+     "automation.added": {
+      "id": "added",
+      "alias": "Added",
+      "triggers": [],
+      "actions": []
+     },
+     "automation.before": {
+      "id": "change",
+      "alias": "After again",
+      "triggers": [],
+      "actions": []
+     },
+     "automation.broken": {
+      "id": "broken",
+      "alias": "Broken",
+      "triggers": 6,
+      "actions": []
+     },
+     "automation.keep": {
+      "id": "keep",
+      "alias": "Keep",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "go"
+       }
+      ],
+      "actions": [
+       {
+        "event": "test_event",
+        "event_data": {
+         "msg": "keep"
+        }
+       },
+       {
+        "delay": 10
+       }
+      ]
+     },
+     "automation.no_id_kept": {
+      "alias": "No id kept",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "go"
+       }
+      ],
+      "actions": []
+     }
+    }
+   },
+   {
+    "step": {
+     "reload": "automation: []\n"
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_reloaded",
+      "data": {},
+      "ctx": true,
+      "parent": false
+     }
+    ],
+    "states": {
+     "automation.added": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "id": "added",
+       "friendly_name": "Added",
+       "supported_features": 0
+      }
+     },
+     "automation.before": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "id": "change",
+       "friendly_name": "After again",
+       "supported_features": 0
+      }
+     },
+     "automation.broken": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "id": "broken",
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "automation.gone": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "id": "gone",
+       "friendly_name": "Gone",
+       "supported_features": 0
+      }
+     },
+     "automation.keep": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "id": "keep",
+       "friendly_name": "Keep",
+       "supported_features": 0
+      }
+     }
+    },
+    "issues": [],
+    "configs": {}
+   },
+   {
+    "step": {
+     "reload": "default_config_off: true\n"
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_reloaded",
+      "data": {},
+      "ctx": true,
+      "parent": false
+     }
+    ],
+    "states": {
+     "automation.added": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "id": "added",
+       "friendly_name": "Added",
+       "supported_features": 0
+      }
+     },
+     "automation.before": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "id": "change",
+       "friendly_name": "After again",
+       "supported_features": 0
+      }
+     },
+     "automation.broken": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "id": "broken",
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "automation.gone": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "id": "gone",
+       "friendly_name": "Gone",
+       "supported_features": 0
+      }
+     },
+     "automation.keep": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "id": "keep",
+       "friendly_name": "Keep",
+       "supported_features": 0
+      }
+     }
+    },
+    "issues": [],
+    "configs": {}
+   }
+  ]
+ },
+ {
+  "name": "restore",
+  "yaml": "automation:\n  - id: a\n    alias: A\n    triggers: []\n    actions: []\n  - id: b\n    alias: B\n    triggers: []\n    actions: []\n  - id: c\n    alias: C\n    initial_state: true\n    triggers: []\n    actions: []\n  - id: d\n    alias: D\n    initial_state: false\n    triggers: []\n    actions: []\n  - id: e\n    alias: E\n    triggers: []\n    actions: []\n",
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.a": {
+      "state": "off",
+      "attributes": {
+       "id": "a",
+       "last_triggered": "2026-06-14T10:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "A"
+      }
+     },
+     "automation.b": {
+      "state": "on",
+      "attributes": {
+       "id": "b",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "B"
+      }
+     },
+     "automation.c": {
+      "state": "on",
+      "attributes": {
+       "id": "c",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "C"
+      }
+     },
+     "automation.d": {
+      "state": "off",
+      "attributes": {
+       "id": "d",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "D"
+      }
+     },
+     "automation.e": {
+      "state": "off",
+      "attributes": {
+       "id": "e",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "E"
+      }
+     }
+    },
+    "issues": [],
+    "configs": {
+     "automation.a": {
+      "id": "a",
+      "alias": "A",
+      "triggers": [],
+      "actions": []
+     },
+     "automation.b": {
+      "id": "b",
+      "alias": "B",
+      "triggers": [],
+      "actions": []
+     },
+     "automation.c": {
+      "id": "c",
+      "alias": "C",
+      "initial_state": true,
+      "triggers": [],
+      "actions": []
+     },
+     "automation.d": {
+      "id": "d",
+      "alias": "D",
+      "initial_state": false,
+      "triggers": [],
+      "actions": []
+     },
+     "automation.e": {
+      "id": "e",
+      "alias": "E",
+      "triggers": [],
+      "actions": []
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "automation",
+      "trigger",
+      {
+       "entity_id": "automation.a"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "A",
+       "entity_id": "automation.a",
+       "item_id": "a",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": true
+     }
+    ],
+    "states": {
+     "automation.a": {
+      "state": "off",
+      "attributes": {
+       "id": "a",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "A"
+      }
+     },
+     "automation.b": {
+      "state": "on",
+      "attributes": {
+       "id": "b",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "B"
+      }
+     },
+     "automation.c": {
+      "state": "on",
+      "attributes": {
+       "id": "c",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "C"
+      }
+     },
+     "automation.d": {
+      "state": "off",
+      "attributes": {
+       "id": "d",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "D"
+      }
+     },
+     "automation.e": {
+      "state": "off",
+      "attributes": {
+       "id": "e",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "E"
+      }
+     }
+    },
+    "issues": []
+   }
+  ],
+  "restore": [
+   [
+    "automation.a",
+    "off",
+    {
+     "last_triggered": "2026-06-14T10:00:00+00:00",
+     "mode": "single",
+     "current": 0
+    }
+   ],
+   [
+    "automation.b",
+    "on",
+    {
+     "last_triggered": null
+    }
+   ],
+   [
+    "automation.c",
+    "off",
+    {}
+   ],
+   [
+    "automation.d",
+    "on",
+    {}
+   ],
+   [
+    "automation.e",
+    "off",
+    {
+     "last_triggered": "bogus"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "editor",
+  "yaml": "automation: !include automations.yaml\nscript: !include scripts.yaml\n",
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.existing": {
+      "state": "on",
+      "attributes": {
+       "id": "existing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Existing"
+      }
+     },
+     "automation.without_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Without id"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "hello"
+      }
+     }
+    },
+    "issues": [],
+    "configs": {
+     "automation.existing": {
+      "id": "existing",
+      "alias": "Existing",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "x"
+       }
+      ],
+      "actions": []
+     },
+     "automation.without_id": {
+      "alias": "Without id",
+      "triggers": [],
+      "actions": []
+     }
+    }
+   },
+   {
+    "step": {
+     "edit": [
+      "automation",
+      "GET",
+      "existing",
+      null
+     ]
+    },
+    "status": 200,
+    "body": {
+     "id": "existing",
+     "alias": "Existing",
+     "triggers": [
+      {
+       "trigger": "event",
+       "event_type": "x"
+      }
+     ],
+     "actions": []
+    },
+    "file": "- id: existing\n  alias: Existing\n  triggers:\n  - trigger: event\n    event_type: x\n  actions: []\n- alias: Without id\n  triggers: []\n  actions: []\n",
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.existing": {
+      "state": "on",
+      "attributes": {
+       "id": "existing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Existing"
+      }
+     },
+     "automation.without_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Without id"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "hello"
+      }
+     }
+    },
+    "issues": [],
+    "configs": {
+     "automation.existing": {
+      "id": "existing",
+      "alias": "Existing",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "x"
+       }
+      ],
+      "actions": []
+     },
+     "automation.without_id": {
+      "alias": "Without id",
+      "triggers": [],
+      "actions": []
+     }
+    }
+   },
+   {
+    "step": {
+     "edit": [
+      "automation",
+      "GET",
+      "nope",
+      null
+     ]
+    },
+    "status": 404,
+    "body": {
+     "message": "Resource not found"
+    },
+    "file": "- id: existing\n  alias: Existing\n  triggers:\n  - trigger: event\n    event_type: x\n  actions: []\n- alias: Without id\n  triggers: []\n  actions: []\n",
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.existing": {
+      "state": "on",
+      "attributes": {
+       "id": "existing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Existing"
+      }
+     },
+     "automation.without_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Without id"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "hello"
+      }
+     }
+    },
+    "issues": [],
+    "configs": {
+     "automation.existing": {
+      "id": "existing",
+      "alias": "Existing",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "x"
+       }
+      ],
+      "actions": []
+     },
+     "automation.without_id": {
+      "alias": "Without id",
+      "triggers": [],
+      "actions": []
+     }
+    }
+   },
+   {
+    "step": {
+     "edit": [
+      "automation",
+      "POST",
+      "new_one",
+      "{\"mode\": \"single\", \"action\": [{\"event\": \"test_event\"}], \"trigger\": [{\"trigger\": \"event\", \"event_type\": \"new\"}], \"alias\": \"New one\", \"description\": \"\"}"
+     ]
+    },
+    "status": 200,
+    "body": {
+     "result": "ok"
+    },
+    "file": "- id: existing\n  alias: Existing\n  triggers:\n  - trigger: event\n    event_type: x\n  actions: []\n- alias: Without id\n  triggers: []\n  actions: []\n  id: 75a1dba29e554e738c701481a3a9afd5\n- id: new_one\n  alias: New one\n  description: ''\n  triggers:\n  - trigger: event\n    event_type: new\n  actions:\n  - event: test_event\n  mode: single\n",
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_reloaded",
+      "data": {},
+      "ctx": false,
+      "parent": false
+     }
+    ],
+    "states": {
+     "automation.existing": {
+      "state": "on",
+      "attributes": {
+       "id": "existing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Existing"
+      }
+     },
+     "automation.new_one": {
+      "state": "on",
+      "attributes": {
+       "id": "new_one",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "New one"
+      }
+     },
+     "automation.without_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Without id"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "hello"
+      }
+     }
+    },
+    "issues": [],
+    "configs": {
+     "automation.existing": {
+      "id": "existing",
+      "alias": "Existing",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "x"
+       }
+      ],
+      "actions": []
+     },
+     "automation.new_one": {
+      "id": "new_one",
+      "alias": "New one",
+      "description": "",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "new"
+       }
+      ],
+      "actions": [
+       {
+        "event": "test_event"
+       }
+      ],
+      "mode": "single"
+     },
+     "automation.without_id": {
+      "alias": "Without id",
+      "triggers": [],
+      "actions": []
+     }
+    }
+   },
+   {
+    "step": {
+     "fire": [
+      "new",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_triggered",
+      "data": {
+       "name": "New one",
+       "entity_id": "automation.new_one",
+       "source": "event 'new'",
+       "item_id": "new_one",
+       "run_id": true
+      },
+      "ctx": false,
+      "parent": true
+     },
+     {
+      "type": "test_event",
+      "data": {},
+      "ctx": false,
+      "parent": true
+     }
+    ],
+    "states": {
+     "automation.existing": {
+      "state": "on",
+      "attributes": {
+       "id": "existing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Existing"
+      }
+     },
+     "automation.new_one": {
+      "state": "on",
+      "attributes": {
+       "id": "new_one",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "New one"
+      }
+     },
+     "automation.without_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Without id"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "hello"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "edit": [
+      "automation",
+      "POST",
+      "existing",
+      "{\"alias\": \"Broken\"}"
+     ]
+    },
+    "status": 400,
+    "body": {
+     "message": "Message malformed: required key not provided at 'triggers'"
+    },
+    "file": "- id: existing\n  alias: Existing\n  triggers:\n  - trigger: event\n    event_type: x\n  actions: []\n- alias: Without id\n  triggers: []\n  actions: []\n  id: 75a1dba29e554e738c701481a3a9afd5\n- id: new_one\n  alias: New one\n  description: ''\n  triggers:\n  - trigger: event\n    event_type: new\n  actions:\n  - event: test_event\n  mode: single\n",
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.existing": {
+      "state": "on",
+      "attributes": {
+       "id": "existing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Existing"
+      }
+     },
+     "automation.new_one": {
+      "state": "on",
+      "attributes": {
+       "id": "new_one",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "New one"
+      }
+     },
+     "automation.without_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Without id"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "hello"
+      }
+     }
+    },
+    "issues": [],
+    "configs": {
+     "automation.existing": {
+      "id": "existing",
+      "alias": "Existing",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "x"
+       }
+      ],
+      "actions": []
+     },
+     "automation.new_one": {
+      "id": "new_one",
+      "alias": "New one",
+      "description": "",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "new"
+       }
+      ],
+      "actions": [
+       {
+        "event": "test_event"
+       }
+      ],
+      "mode": "single"
+     },
+     "automation.without_id": {
+      "alias": "Without id",
+      "triggers": [],
+      "actions": []
+     }
+    }
+   },
+   {
+    "step": {
+     "edit": [
+      "automation",
+      "POST",
+      "existing",
+      "not json"
+     ]
+    },
+    "status": 400,
+    "body": {
+     "message": "Invalid JSON specified"
+    },
+    "file": "- id: existing\n  alias: Existing\n  triggers:\n  - trigger: event\n    event_type: x\n  actions: []\n- alias: Without id\n  triggers: []\n  actions: []\n  id: 75a1dba29e554e738c701481a3a9afd5\n- id: new_one\n  alias: New one\n  description: ''\n  triggers:\n  - trigger: event\n    event_type: new\n  actions:\n  - event: test_event\n  mode: single\n",
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.existing": {
+      "state": "on",
+      "attributes": {
+       "id": "existing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Existing"
+      }
+     },
+     "automation.new_one": {
+      "state": "on",
+      "attributes": {
+       "id": "new_one",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "New one"
+      }
+     },
+     "automation.without_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Without id"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "hello"
+      }
+     }
+    },
+    "issues": [],
+    "configs": {
+     "automation.existing": {
+      "id": "existing",
+      "alias": "Existing",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "x"
+       }
+      ],
+      "actions": []
+     },
+     "automation.new_one": {
+      "id": "new_one",
+      "alias": "New one",
+      "description": "",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "new"
+       }
+      ],
+      "actions": [
+       {
+        "event": "test_event"
+       }
+      ],
+      "mode": "single"
+     },
+     "automation.without_id": {
+      "alias": "Without id",
+      "triggers": [],
+      "actions": []
+     }
+    }
+   },
+   {
+    "step": {
+     "edit": [
+      "automation",
+      "POST",
+      "existing",
+      "{\"alias\": \"Existing renamed\", \"triggers\": [], \"actions\": [], \"conditions\": []}"
+     ]
+    },
+    "status": 200,
+    "body": {
+     "result": "ok"
+    },
+    "file": "- id: existing\n  alias: Existing renamed\n  triggers: []\n  conditions: []\n  actions: []\n- alias: Without id\n  triggers: []\n  actions: []\n  id: 75a1dba29e554e738c701481a3a9afd5\n- id: new_one\n  alias: New one\n  description: ''\n  triggers:\n  - trigger: event\n    event_type: new\n  actions:\n  - event: test_event\n  mode: single\n",
+    "logs": [],
+    "events": [
+     {
+      "type": "automation_reloaded",
+      "data": {},
+      "ctx": false,
+      "parent": false
+     }
+    ],
+    "states": {
+     "automation.existing": {
+      "state": "on",
+      "attributes": {
+       "id": "existing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Existing renamed"
+      }
+     },
+     "automation.new_one": {
+      "state": "on",
+      "attributes": {
+       "id": "new_one",
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "New one"
+      }
+     },
+     "automation.without_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Without id"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "hello"
+      }
+     }
+    },
+    "issues": [],
+    "configs": {
+     "automation.existing": {
+      "id": "existing",
+      "alias": "Existing renamed",
+      "triggers": [],
+      "conditions": [],
+      "actions": []
+     },
+     "automation.new_one": {
+      "id": "new_one",
+      "alias": "New one",
+      "description": "",
+      "triggers": [
+       {
+        "trigger": "event",
+        "event_type": "new"
+       }
+      ],
+      "actions": [
+       {
+        "event": "test_event"
+       }
+      ],
+      "mode": "single"
+     },
+     "automation.without_id": {
+      "alias": "Without id",
+      "triggers": [],
+      "actions": []
+     }
+    }
+   },
+   {
+    "step": {
+     "edit": [
+      "automation",
+      "DELETE",
+      "new_one",
+      null
+     ]
+    },
+    "status": 200,
+    "body": {
+     "result": "ok"
+    },
+    "file": "- id: existing\n  alias: Existing renamed\n  triggers: []\n  conditions: []\n  actions: []\n- alias: Without id\n  triggers: []\n  actions: []\n  id: 75a1dba29e554e738c701481a3a9afd5\n",
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.existing": {
+      "state": "on",
+      "attributes": {
+       "id": "existing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Existing renamed"
+      }
+     },
+     "automation.without_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Without id"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "hello"
+      }
+     }
+    },
+    "issues": [],
+    "configs": {
+     "automation.existing": {
+      "id": "existing",
+      "alias": "Existing renamed",
+      "triggers": [],
+      "conditions": [],
+      "actions": []
+     },
+     "automation.without_id": {
+      "alias": "Without id",
+      "triggers": [],
+      "actions": []
+     }
+    }
+   },
+   {
+    "step": {
+     "edit": [
+      "automation",
+      "DELETE",
+      "new_one",
+      null
+     ]
+    },
+    "status": 400,
+    "body": {
+     "message": "Resource not found"
+    },
+    "file": "- id: existing\n  alias: Existing renamed\n  triggers: []\n  conditions: []\n  actions: []\n- alias: Without id\n  triggers: []\n  actions: []\n  id: 75a1dba29e554e738c701481a3a9afd5\n",
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.existing": {
+      "state": "on",
+      "attributes": {
+       "id": "existing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Existing renamed"
+      }
+     },
+     "automation.without_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Without id"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "hello"
+      }
+     }
+    },
+    "issues": [],
+    "configs": {
+     "automation.existing": {
+      "id": "existing",
+      "alias": "Existing renamed",
+      "triggers": [],
+      "conditions": [],
+      "actions": []
+     },
+     "automation.without_id": {
+      "alias": "Without id",
+      "triggers": [],
+      "actions": []
+     }
+    }
+   },
+   {
+    "step": {
+     "edit": [
+      "script",
+      "GET",
+      "hello",
+      null
+     ]
+    },
+    "status": 200,
+    "body": {
+     "sequence": []
+    },
+    "file": "hello:\n  sequence: []\n",
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.existing": {
+      "state": "on",
+      "attributes": {
+       "id": "existing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Existing renamed"
+      }
+     },
+     "automation.without_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Without id"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "hello"
+      }
+     }
+    },
+    "issues": [],
+    "configs": {
+     "automation.existing": {
+      "id": "existing",
+      "alias": "Existing renamed",
+      "triggers": [],
+      "conditions": [],
+      "actions": []
+     },
+     "automation.without_id": {
+      "alias": "Without id",
+      "triggers": [],
+      "actions": []
+     }
+    }
+   },
+   {
+    "step": {
+     "edit": [
+      "script",
+      "POST",
+      "Bad Key",
+      "{\"sequence\": []}"
+     ]
+    },
+    "status": 400,
+    "body": {
+     "message": "Key malformed: invalid slug Bad Key (try bad_key)"
+    },
+    "file": "hello:\n  sequence: []\n",
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.existing": {
+      "state": "on",
+      "attributes": {
+       "id": "existing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Existing renamed"
+      }
+     },
+     "automation.without_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Without id"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "hello"
+      }
+     }
+    },
+    "issues": [],
+    "configs": {
+     "automation.existing": {
+      "id": "existing",
+      "alias": "Existing renamed",
+      "triggers": [],
+      "conditions": [],
+      "actions": []
+     },
+     "automation.without_id": {
+      "alias": "Without id",
+      "triggers": [],
+      "actions": []
+     }
+    }
+   },
+   {
+    "step": {
+     "edit": [
+      "script",
+      "POST",
+      "new_script",
+      "{\"alias\": \"New script\", \"sequence\": [{\"event\": \"test_event\"}]}"
+     ]
+    },
+    "status": 200,
+    "body": {
+     "result": "ok"
+    },
+    "file": "hello:\n  sequence: []\nnew_script:\n  alias: New script\n  sequence:\n  - event: test_event\n",
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.existing": {
+      "state": "on",
+      "attributes": {
+       "id": "existing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Existing renamed"
+      }
+     },
+     "automation.without_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Without id"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "hello"
+      }
+     },
+     "script.new_script": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "New script"
+      }
+     }
+    },
+    "issues": [],
+    "configs": {
+     "automation.existing": {
+      "id": "existing",
+      "alias": "Existing renamed",
+      "triggers": [],
+      "conditions": [],
+      "actions": []
+     },
+     "automation.without_id": {
+      "alias": "Without id",
+      "triggers": [],
+      "actions": []
+     }
+    }
+   },
+   {
+    "step": {
+     "edit": [
+      "script",
+      "POST",
+      "broken",
+      "{\"sequence\": 5}"
+     ]
+    },
+    "status": 400,
+    "body": {
+     "message": "Message malformed: expected dictionary at 'sequence'"
+    },
+    "file": "hello:\n  sequence: []\nnew_script:\n  alias: New script\n  sequence:\n  - event: test_event\n",
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.existing": {
+      "state": "on",
+      "attributes": {
+       "id": "existing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Existing renamed"
+      }
+     },
+     "automation.without_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Without id"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "hello"
+      }
+     },
+     "script.new_script": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "New script"
+      }
+     }
+    },
+    "issues": [],
+    "configs": {
+     "automation.existing": {
+      "id": "existing",
+      "alias": "Existing renamed",
+      "triggers": [],
+      "conditions": [],
+      "actions": []
+     },
+     "automation.without_id": {
+      "alias": "Without id",
+      "triggers": [],
+      "actions": []
+     }
+    }
+   },
+   {
+    "step": {
+     "edit": [
+      "script",
+      "POST",
+      "turn_on",
+      "{\"sequence\": []}"
+     ]
+    },
+    "status": 400,
+    "body": {
+     "message": "Message malformed: A script's object_id must not be one of reload, toggle, turn_off, turn_on"
+    },
+    "file": "hello:\n  sequence: []\nnew_script:\n  alias: New script\n  sequence:\n  - event: test_event\n",
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.existing": {
+      "state": "on",
+      "attributes": {
+       "id": "existing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Existing renamed"
+      }
+     },
+     "automation.without_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Without id"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "hello"
+      }
+     },
+     "script.new_script": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "New script"
+      }
+     }
+    },
+    "issues": [],
+    "configs": {
+     "automation.existing": {
+      "id": "existing",
+      "alias": "Existing renamed",
+      "triggers": [],
+      "conditions": [],
+      "actions": []
+     },
+     "automation.without_id": {
+      "alias": "Without id",
+      "triggers": [],
+      "actions": []
+     }
+    }
+   },
+   {
+    "step": {
+     "edit": [
+      "script",
+      "DELETE",
+      "new_script",
+      null
+     ]
+    },
+    "status": 200,
+    "body": {
+     "result": "ok"
+    },
+    "file": "hello:\n  sequence: []\n",
+    "logs": [],
+    "events": [],
+    "states": {
+     "automation.existing": {
+      "state": "on",
+      "attributes": {
+       "id": "existing",
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Existing renamed"
+      }
+     },
+     "automation.without_id": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Without id"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "hello"
+      }
+     }
+    },
+    "issues": [],
+    "configs": {
+     "automation.existing": {
+      "id": "existing",
+      "alias": "Existing renamed",
+      "triggers": [],
+      "conditions": [],
+      "actions": []
+     },
+     "automation.without_id": {
+      "alias": "Without id",
+      "triggers": [],
+      "actions": []
+     }
+    }
+   }
+  ],
+  "files": {
+   "automations.yaml": "- id: existing\n  alias: Existing\n  triggers:\n  - trigger: event\n    event_type: x\n  actions: []\n- alias: Without id\n  triggers: []\n  actions: []\n",
+   "scripts.yaml": "hello:\n  sequence: []\n"
+  }
+ }
+]

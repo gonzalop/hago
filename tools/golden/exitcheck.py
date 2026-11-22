@@ -12,7 +12,8 @@ Three results, each from a fresh copy of that:
   ERROR lines it logs), without installing requirements;
 - states: the registries, core config and restore state are loaded as at
   a real start, then only the integrations hago has that make entities
-  (zone, person, the helpers, tag, group, template) are set up and hass
+  (zone, person, the helpers, tag, group, template, script,
+  automation) are set up and hass
   starts, with time frozen; every state and the WARNING+ log lines;
 - templates: every string in configuration.yaml (with its includes and
   packages) that is a template, rendered as the template dev tool does
@@ -61,7 +62,7 @@ requirements.RequirementsManager.async_process_requirements = _no_pip
 
 DOMAINS = [
     "zone", "person", "input_boolean", "input_button", "input_number", "input_text", "input_select",
-    "input_datetime", "counter", "timer", "schedule", "tag", "group", "template",
+    "input_datetime", "counter", "timer", "schedule", "tag", "group", "template", "script", "automation",
 ]
 TEMPLATE = re.compile(r"\{\{|\{%|\{#")
 

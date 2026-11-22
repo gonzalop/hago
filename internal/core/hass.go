@@ -43,6 +43,7 @@ type Hass struct {
 	// before final_write; storage flushes register here.
 	finalWriteHooks []func(context.Context)
 	shutdownJobs    []*func(context.Context)
+	startupJobs     []func(context.Context)
 	tasks           tasks
 }
 
@@ -118,11 +119,30 @@ func (h *Hass) AddShutdownJob(fn func(context.Context)) (remove func()) {
 	}
 }
 
-// Start moves to STARTING, fires homeassistant_start, then RUNNING and
-// homeassistant_started.
+// AddStartupJob is async_add_startup_job: fn runs during Start, after
+// homeassistant_start and before homeassistant_started.
+func (h *Hass) AddStartupJob(fn func(context.Context)) {
+	h.mu.Lock()
+	h.startupJobs = append(h.startupJobs, fn)
+	h.mu.Unlock()
+}
+
+// Start moves to STARTING, fires homeassistant_start, runs the startup
+// jobs, then moves to RUNNING and fires homeassistant_started.
+//
+// shortcut: HA first waits (up to 15 s) for the tasks the start event
+// made, and runs the startup jobs as concurrent tasks; here they run in
+// order without a timeout.
 func (h *Hass) Start() {
 	h.setState(StateStarting)
 	_ = h.Bus.Fire(EventHomeAssistantStart, nil, OriginLocal, nil)
+	h.mu.Lock()
+	jobs := h.startupJobs
+	h.startupJobs = nil
+	h.mu.Unlock()
+	for _, fn := range jobs {
+		fn(context.Background())
+	}
 	h.setState(StateRunning)
 	_ = h.Bus.Fire(EventHomeAssistantStarted, nil, OriginLocal, nil)
 }

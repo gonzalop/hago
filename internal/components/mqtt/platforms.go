@@ -10,7 +10,6 @@ import (
 	"encoding/hex"
 	"fmt"
 	"log/slog"
-	"math/big"
 	"slices"
 	"sort"
 	"strings"
@@ -243,42 +242,11 @@ func (m *MQTT) invalidYAML(domain string, item any, err error) {
 
 // yamlDump is util.yaml.dump of a configuration item.
 func yamlDump(v any) string {
-	b, err := hayaml.Dump(toYAML(v))
+	b, err := hayaml.Dump(hayaml.FromPy(v))
 	if err != nil {
 		return pyval.Repr(v)
 	}
 	return string(b)
-}
-
-func toYAML(v any) *hayaml.Value {
-	switch x := v.(type) {
-	case nil:
-		return &hayaml.Value{Kind: hayaml.Null}
-	case bool:
-		return &hayaml.Value{Kind: hayaml.Bool, B: x}
-	case int64:
-		return &hayaml.Value{Kind: hayaml.Int, I: x}
-	case *big.Int:
-		return &hayaml.Value{Kind: hayaml.Int, Big: x}
-	case float64:
-		return &hayaml.Value{Kind: hayaml.Float, F: x}
-	case string:
-		return &hayaml.Value{Kind: hayaml.String, S: x}
-	case *pyval.List:
-		out := &hayaml.Value{Kind: hayaml.Seq}
-		for _, it := range x.Items {
-			out.Seq = append(out.Seq, toYAML(it))
-		}
-		return out
-	case *pyval.Dict:
-		out := &hayaml.Value{Kind: hayaml.Map}
-		for i := range x.Len() {
-			k, val := x.At(i)
-			out.Map = append(out.Map, hayaml.Pair{Key: toYAML(k), Value: toYAML(val)})
-		}
-		return out
-	}
-	return &hayaml.Value{Kind: hayaml.String, S: pyval.Str(v)}
 }
 
 // onConnection connects to MQTT_CONNECTION_STATE.

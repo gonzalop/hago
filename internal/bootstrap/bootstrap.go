@@ -22,6 +22,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/analytics"
 	"github.com/gonzalop/hago/internal/components/api"
 	authcomp "github.com/gonzalop/hago/internal/components/auth"
+	automationcomp "github.com/gonzalop/hago/internal/components/automation"
 	"github.com/gonzalop/hago/internal/components/blueprint"
 	"github.com/gonzalop/hago/internal/components/brands"
 	"github.com/gonzalop/hago/internal/components/camera"
@@ -355,12 +356,28 @@ func Start(o Options) (*Instance, error) {
 			}
 		}
 		if scriptcomp.HasConfig(yamlCfg) {
-			if _, err := scriptcomp.Setup(context.Background(), scriptcomp.Options{Entities: m, Issues: reg.Issues, WS: in.WS,
-				Config: yamlCfg, Load: loadYAML}); err != nil {
+			sc, err := scriptcomp.Setup(context.Background(), scriptcomp.Options{Entities: m, Issues: reg.Issues, WS: in.WS,
+				Config: yamlCfg, Load: loadYAML})
+			if err == nil {
+				err = sc.RegisterEditor(srv, reg.Entities)
+			}
+			if err != nil {
 				in.Stop(context.Background())
 				return nil, err
 			}
 			extra = append(extra, scriptcomp.Domain)
+		}
+		if automationcomp.HasConfig(yamlCfg) {
+			ac, err := automationcomp.Setup(context.Background(), automationcomp.Options{Entities: m, Issues: reg.Issues, WS: in.WS,
+				Config: yamlCfg, Load: loadYAML})
+			if err == nil {
+				err = ac.RegisterEditor(srv, reg.Entities)
+			}
+			if err != nil {
+				in.Stop(context.Background())
+				return nil, err
+			}
+			extra = append(extra, automationcomp.Domain)
 		}
 		if !o.Offline {
 			uploads, err := fileupload.Setup(h, srv)

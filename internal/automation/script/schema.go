@@ -1,6 +1,7 @@
 package script
 
 import (
+	"context"
 	"time"
 
 	"github.com/gonzalop/hago/internal/automation/cv"
@@ -30,3 +31,24 @@ func (s *Script) SetLastTriggered(t time.Time) {
 	s.lastTriggered = t
 	s.mu.Unlock()
 }
+
+// SetLogger is update_logger: the logger name the script logs on.
+//
+// shortcut: HA also updates the loggers of the nested scripts already
+// made; here they keep the one they were made with.
+func (s *Script) SetLogger(name string) {
+	s.mu.Lock()
+	s.logger = name
+	s.mu.Unlock()
+}
+
+// WithEmptyStack is script_stack_cv.set([]): runs started with the
+// returned context may start scripts already running in ctx's execution
+// path.
+func WithEmptyStack(ctx context.Context) context.Context {
+	return context.WithValue(ctx, stackKey{}, []string(nil))
+}
+
+// IsHomeAssistantError reports whether err is a HomeAssistantError (or a
+// subclass), as an automation's except clauses see it.
+func IsHomeAssistantError(err error) bool { return isHomeAssistantError(err) }

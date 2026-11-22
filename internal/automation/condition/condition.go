@@ -379,3 +379,51 @@ func compound(typ string, checks []Checker) Checker {
 		return boolResult(typ != "or"), nil
 	})
 }
+
+// ConditionsChecker is the ConditionsChecker of automations: the AND of a
+// list of conditions that logs condition errors instead of raising them.
+type ConditionsChecker struct {
+	checks []Checker
+	// Log gets the warnings (on the checker's logger).
+	log  func(msg string)
+	name string
+}
+
+// ConditionsFromConfig is async_conditions_from_config: the checkers of
+// validated configs; log gets the warnings.
+func (e *Env) ConditionsFromConfig(configs *pyval.List, log func(msg string), name string) (*ConditionsChecker, error) {
+	c := &ConditionsChecker{log: log, name: name}
+	for _, x := range configs.Items {
+		ch, err := e.FromConfig(x.(*pyval.Dict))
+		if err != nil {
+			return nil, err
+		}
+		c.checks = append(c.checks, ch)
+	}
+	return c, nil
+}
+
+// Check is async_check: false at the first false condition; condition
+// errors are logged and make it false. Other errors are returned.
+func (c *ConditionsChecker) Check(vars map[string]any) (bool, error) {
+	var errs []Error
+	for i, ch := range c.checks {
+		r, err := ch.Check(vars)
+		if err != nil {
+			ce, ok := err.(Error)
+			if !ok {
+				return false, err
+			}
+			errs = append(errs, &Index{Type: "condition", Index: i, Total: len(c.checks), Err: ce})
+			continue
+		}
+		if r == False {
+			return false, nil
+		}
+	}
+	if errs != nil {
+		c.log("Error evaluating condition in '" + c.name + "':\n" + (&Container{Type: "condition", Errors: errs}).Error())
+		return false, nil
+	}
+	return true, nil
+}

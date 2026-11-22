@@ -1,6 +1,10 @@
 package hayaml
 
-import "github.com/gonzalop/hago/internal/pyval"
+import (
+	"math/big"
+
+	"github.com/gonzalop/hago/internal/pyval"
+)
 
 // InputRef is a blueprint !input reference (annotatedyaml's Input).
 type InputRef struct{ Name string }
@@ -156,4 +160,37 @@ func (r *Refs) SetItem(container, k any, p Pos) {
 		r.item[container] = map[any]Pos{}
 	}
 	r.item[container][k] = p
+}
+
+// FromPy is the Value of a pyval value, for Dump; other values dump as
+// their str().
+func FromPy(v any) *Value {
+	switch x := v.(type) {
+	case nil:
+		return &Value{Kind: Null}
+	case bool:
+		return &Value{Kind: Bool, B: x}
+	case int64:
+		return &Value{Kind: Int, I: x}
+	case *big.Int:
+		return &Value{Kind: Int, Big: x}
+	case float64:
+		return &Value{Kind: Float, F: x}
+	case string:
+		return &Value{Kind: String, S: x}
+	case *pyval.List:
+		out := &Value{Kind: Seq}
+		for _, it := range x.Items {
+			out.Seq = append(out.Seq, FromPy(it))
+		}
+		return out
+	case *pyval.Dict:
+		out := &Value{Kind: Map}
+		for i := range x.Len() {
+			k, val := x.At(i)
+			out.Map = append(out.Map, Pair{Key: FromPy(k), Value: FromPy(val)})
+		}
+		return out
+	}
+	return &Value{Kind: String, S: pyval.Str(v)}
 }
