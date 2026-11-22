@@ -324,6 +324,9 @@ func (v *mqttValve) SetValvePosition(ctx context.Context, pos int64) error {
 	})
 }
 
+// Available implements entity.Entity.
+func (v *mqttValve) Available() bool { return v.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (v *mqttValve) PrepareToAddToHass(context.Context) error {
 	v.prepareToAdd()

@@ -218,6 +218,9 @@ func (n *mqttNumber) SetNativeValue(ctx context.Context, value float64) error {
 	return n.publishWithConfig(ctx, getStr(conf, "command_topic", ""), payload)
 }
 
+// Available implements entity.Entity.
+func (n *mqttNumber) Available() bool { return n.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (n *mqttNumber) PrepareToAddToHass(context.Context) error {
 	n.prepareToAdd()

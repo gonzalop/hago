@@ -157,6 +157,9 @@ func (l *mqttLock) command(ctx context.Context, key string, p *pyval.Dict, optim
 	return nil
 }
 
+// Available implements entity.Entity.
+func (l *mqttLock) Available() bool { return l.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (l *mqttLock) PrepareToAddToHass(context.Context) error {
 	l.prepareToAdd()

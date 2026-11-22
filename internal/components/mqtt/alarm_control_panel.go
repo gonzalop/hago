@@ -213,6 +213,9 @@ func (a *mqttAlarm) validateCode(conf *pyval.Dict, code *string, state string) b
 	return false
 }
 
+// Available implements entity.Entity.
+func (a *mqttAlarm) Available() bool { return a.available() }
+
 func (a *mqttAlarm) PrepareToAddToHass(context.Context) error {
 	a.prepareToAdd()
 	return nil

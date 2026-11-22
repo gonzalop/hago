@@ -115,6 +115,9 @@ func (e *mqttEvent) prepareSubscribeTopics() map[string]subSpec {
 	return out
 }
 
+// Available implements entity.Entity.
+func (e *mqttEvent) Available() bool { return e.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (e *mqttEvent) PrepareToAddToHass(context.Context) error {
 	e.prepareToAdd()

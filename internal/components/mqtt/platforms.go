@@ -330,8 +330,38 @@ func (m *MQTT) removeYAMLEntities(ctx context.Context) []*platformHelper {
 	return hs
 }
 
-// goTask runs fn in the background, tracked for Settle.
-func (m *MQTT) goTask(fn func()) { m.tasks.Go(fn) }
+// goTask runs fn in the background, tracked for Settle without sync.WaitGroup
+// Add(0->1)/Wait races when live broker callbacks spawn tasks concurrently.
+func (m *MQTT) goTask(fn func()) {
+	m.tasksMu.Lock()
+	if m.tasksN == 0 {
+		m.tasksDone = make(chan struct{})
+	}
+	m.tasksN++
+	m.tasksMu.Unlock()
+	go func() {
+		defer func() {
+			m.tasksMu.Lock()
+			m.tasksN--
+			if m.tasksN == 0 {
+				close(m.tasksDone)
+			}
+			m.tasksMu.Unlock()
+		}()
+		fn()
+	}()
+}
 
 // Settle waits for the background discovery work (tests).
-func (m *MQTT) Settle() { m.tasks.Wait() }
+func (m *MQTT) Settle() {
+	for {
+		m.tasksMu.Lock()
+		n := m.tasksN
+		ch := m.tasksDone
+		m.tasksMu.Unlock()
+		if n == 0 || ch == nil {
+			return
+		}
+		<-ch
+	}
+}

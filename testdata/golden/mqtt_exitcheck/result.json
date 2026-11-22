@@ -1,0 +1,1618 @@
+{
+ "time": "2026-11-21T12:00:00+00:00",
+ "states": {
+  "alarm_control_panel.security_panel_house_alarm": {
+   "state": "armed_home",
+   "attributes": {
+    "code_format": "number",
+    "changed_by": null,
+    "code_arm_required": true,
+    "friendly_name": "Security Panel House Alarm",
+    "supported_features": 63
+   }
+  },
+  "binary_sensor.motion_sensor_occupancy": {
+   "state": "off",
+   "attributes": {
+    "device_class": "occupancy",
+    "friendly_name": "Motion Sensor Occupancy"
+   }
+  },
+  "binary_sensor.study_radiator_window_detection": {
+   "state": "off",
+   "attributes": {
+    "device_class": "window",
+    "friendly_name": "Study Radiator Window detection"
+   }
+  },
+  "binary_sensor.yaml_front_door": {
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Yaml Front Door"
+   }
+  },
+  "binary_sensor.zigbee2mqtt_bridge_connection_state": {
+   "state": "on",
+   "attributes": {
+    "device_class": "connectivity",
+    "friendly_name": "Zigbee2MQTT Bridge Connection state"
+   }
+  },
+  "button.office_plug_identify": {
+   "state": "unknown",
+   "attributes": {
+    "device_class": "identify",
+    "friendly_name": "Office Plug Identify"
+   }
+  },
+  "camera.front_camera": {
+   "state": "idle",
+   "attributes": {
+    "access_token": "{token}",
+    "entity_picture": "/api/camera_proxy/camera.front_camera?token={token}",
+    "friendly_name": "Front Camera",
+    "supported_features": 0
+   }
+  },
+  "climate.study_radiator": {
+   "state": "heat",
+   "attributes": {
+    "hvac_modes": [
+     "off",
+     "heat",
+     "auto"
+    ],
+    "temperature_unit": "°C",
+    "min_temp": 5.0,
+    "max_temp": 30.0,
+    "target_temp_step": 0.5,
+    "preset_modes": [
+     "none",
+     "schedule",
+     "manual",
+     "boost"
+    ],
+    "current_temperature": 20.5,
+    "temperature": 21.5,
+    "preset_mode": "manual",
+    "friendly_name": "Study Radiator",
+    "supported_features": 401
+   }
+  },
+  "cover.living_blind": {
+   "state": "open",
+   "attributes": {
+    "is_closed": false,
+    "current_position": 65,
+    "friendly_name": "Living Blind",
+    "supported_features": 15
+   }
+  },
+  "date.next_service_date": {
+   "state": "2026-12-01",
+   "attributes": {
+    "friendly_name": "Next Service Date"
+   }
+  },
+  "datetime.next_backup": {
+   "state": "2026-12-01T03:00:00+00:00",
+   "attributes": {
+    "friendly_name": "Next Backup"
+   }
+  },
+  "device_tracker.bike_tag": {
+   "state": "home",
+   "attributes": {
+    "tracking_type": "position",
+    "in_zones": [],
+    "source_type": "gps",
+    "friendly_name": "Bike Tag"
+   }
+  },
+  "event.motion_sensor_action": {
+   "state": "unknown",
+   "attributes": {
+    "event_types": [
+     "single",
+     "double",
+     "hold"
+    ],
+    "event_type": null,
+    "device_class": "button",
+    "friendly_name": "Motion Sensor Action"
+   }
+  },
+  "fan.environment_station_ventilation": {
+   "state": "on",
+   "attributes": {
+    "preset_modes": [
+     "auto",
+     "quiet"
+    ],
+    "percentage": 50,
+    "percentage_step": 1.0,
+    "preset_mode": "auto",
+    "friendly_name": "Environment Station Ventilation",
+    "supported_features": 57
+   }
+  },
+  "humidifier.environment_station_humidifier": {
+   "state": "on",
+   "attributes": {
+    "min_humidity": 0.0,
+    "max_humidity": 100.0,
+    "available_modes": [
+     "normal",
+     "eco"
+    ],
+    "humidity": 45,
+    "mode": "normal",
+    "device_class": "humidifier",
+    "friendly_name": "Environment Station Humidifier",
+    "supported_features": 1
+   }
+  },
+  "image.floorplan": {
+   "state": "{updated}",
+   "attributes": {
+    "access_token": "{token}",
+    "entity_picture": "/api/image_proxy/image.floorplan?token={token}",
+    "friendly_name": "Floorplan"
+   }
+  },
+  "lawn_mower.backyard_mower": {
+   "state": "docked",
+   "attributes": {
+    "friendly_name": "Backyard Mower",
+    "supported_features": 7
+   }
+  },
+  "light.desk_lamp": {
+   "state": "on",
+   "attributes": {
+    "min_color_temp_kelvin": 2000,
+    "max_color_temp_kelvin": 6500,
+    "effect_list": [
+     "blink",
+     "breathe",
+     "okay"
+    ],
+    "supported_color_modes": [
+     "color_temp",
+     "xy"
+    ],
+    "effect": "okay",
+    "color_mode": "color_temp",
+    "brightness": 181,
+    "color_temp_kelvin": 4000,
+    "hs_color": [
+     26.812,
+     34.87
+    ],
+    "rgb_color": [
+     255,
+     206,
+     166
+    ],
+    "xy_color": [
+     0.42,
+     0.365
+    ],
+    "friendly_name": "Desk Lamp",
+    "supported_features": 44
+   }
+  },
+  "lock.front_lock": {
+   "state": "locked",
+   "attributes": {
+    "friendly_name": "Front Lock",
+    "supported_features": 0
+   }
+  },
+  "notify.door_chime": {
+   "state": "unknown",
+   "attributes": {
+    "friendly_name": "Door Chime",
+    "supported_features": 0
+   }
+  },
+  "number.study_radiator_local_temperature_calibration": {
+   "state": "-0.5",
+   "attributes": {
+    "min": -5.0,
+    "max": 5.0,
+    "step": 0.5,
+    "mode": "auto",
+    "unit_of_measurement": "°C",
+    "friendly_name": "Study Radiator Local temperature calibration"
+   }
+  },
+  "scene.movie_night": {
+   "state": "unknown",
+   "attributes": {
+    "friendly_name": "Movie Night"
+   }
+  },
+  "select.desk_lamp_effect": {
+   "state": "okay",
+   "attributes": {
+    "options": [
+     "blink",
+     "breathe",
+     "okay",
+     "stop_effect"
+    ],
+    "friendly_name": "Desk Lamp Effect"
+   }
+  },
+  "sensor.desk_lamp_linkquality": {
+   "state": "132",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "lqi",
+    "icon": "mdi:signal",
+    "friendly_name": "Desk Lamp Linkquality"
+   }
+  },
+  "sensor.environment_station_pm2_5": {
+   "state": "8",
+   "attributes": {
+    "unit_of_measurement": "μg/m³",
+    "device_class": "pm25",
+    "friendly_name": "Environment Station PM2.5"
+   }
+  },
+  "sensor.living_blind_battery": {
+   "state": "88",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "%",
+    "device_class": "battery",
+    "friendly_name": "Living Blind Battery"
+   }
+  },
+  "sensor.motion_sensor_humidity": {
+   "state": "47.2",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "%",
+    "device_class": "humidity",
+    "friendly_name": "Motion Sensor Humidity"
+   }
+  },
+  "sensor.motion_sensor_temperature": {
+   "state": "21.3",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
+    "friendly_name": "Motion Sensor Temperature"
+   }
+  },
+  "sensor.office_plug_energy": {
+   "state": "12.4",
+   "attributes": {
+    "state_class": "total_increasing",
+    "unit_of_measurement": "kWh",
+    "device_class": "energy",
+    "friendly_name": "Office Plug Energy"
+   }
+  },
+  "sensor.office_plug_power": {
+   "state": "0.0",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "W",
+    "device_class": "power",
+    "friendly_name": "Office Plug Power"
+   }
+  },
+  "sensor.offline_temp": {
+   "state": "unavailable",
+   "attributes": {
+    "unit_of_measurement": "°C",
+    "friendly_name": "Offline Temp"
+   }
+  },
+  "sensor.yaml_room_temp": {
+   "state": "22.5",
+   "attributes": {
+    "state_class": "measurement",
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
+    "friendly_name": "Yaml Room Temp"
+   }
+  },
+  "sensor.zigbee2mqtt_bridge_version": {
+   "state": "1.42.0",
+   "attributes": {
+    "friendly_name": "Zigbee2MQTT Bridge Version"
+   }
+  },
+  "siren.security_panel_hall_siren": {
+   "state": "off",
+   "attributes": {
+    "available_tones": [
+     "alarm",
+     "chime"
+    ],
+    "duration": null,
+    "tone": null,
+    "volume_level": null,
+    "friendly_name": "Security Panel Hall Siren",
+    "supported_features": 31
+   }
+  },
+  "switch.office_plug": {
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Office Plug"
+   }
+  },
+  "switch.yaml_porch_switch": {
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Yaml Porch Switch"
+   }
+  },
+  "text.display_message": {
+   "state": "Welcome",
+   "attributes": {
+    "mode": "text",
+    "min": 0,
+    "max": 255,
+    "pattern": null,
+    "friendly_name": "Display Message"
+   }
+  },
+  "time.quiet_start": {
+   "state": "22:30:00",
+   "attributes": {
+    "friendly_name": "Quiet Start"
+   }
+  },
+  "update.desk_lamp": {
+   "state": "on",
+   "attributes": {
+    "auto_update": false,
+    "display_precision": 0,
+    "installed_version": "1.0.4",
+    "in_progress": false,
+    "latest_version": "1.0.5",
+    "release_summary": null,
+    "release_url": null,
+    "skipped_version": null,
+    "title": null,
+    "update_percentage": null,
+    "device_class": "firmware",
+    "friendly_name": "Desk Lamp",
+    "supported_features": 5
+   }
+  },
+  "vacuum.robovac": {
+   "state": "docked",
+   "attributes": {
+    "fan_speed_list": [
+     "quiet",
+     "balanced",
+     "turbo"
+    ],
+    "fan_speed": "balanced",
+    "friendly_name": "Robovac",
+    "supported_features": 12348
+   }
+  },
+  "valve.garden_controller_garden_valve": {
+   "state": "open",
+   "attributes": {
+    "is_closed": false,
+    "current_position": 75,
+    "friendly_name": "Garden Controller Garden Valve",
+    "supported_features": 7
+   }
+  },
+  "water_heater.boiler": {
+   "state": "eco",
+   "attributes": {
+    "min_temp": 43.3,
+    "max_temp": 60.0,
+    "temperature_unit": "°C",
+    "operation_list": [
+     "off",
+     "eco",
+     "electric"
+    ],
+    "current_temperature": 48.0,
+    "temperature": 55.0,
+    "target_temp_high": null,
+    "target_temp_low": null,
+    "operation_mode": "eco",
+    "friendly_name": "Boiler",
+    "supported_features": 3
+   }
+  },
+  "zone.home": {
+   "state": "0",
+   "attributes": {
+    "latitude": 40.4168,
+    "longitude": -3.7038,
+    "radius": 100,
+    "passive": false,
+    "persons": [],
+    "device_trackers": [],
+    "editable": true,
+    "icon": "mdi:home",
+    "friendly_name": "MQTT Exit Check"
+   }
+  }
+ },
+ "entities": [
+  {
+   "entity_id": "alarm_control_panel.security_panel_house_alarm",
+   "unique_id": "house_alarm_1",
+   "device": "id:[[\"mqtt\",\"hall_panel\"]]",
+   "name": null,
+   "original_name": "House Alarm",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": null,
+   "supported_features": 63,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "binary_sensor.motion_sensor_occupancy",
+   "unique_id": "0x00158d0001a00005_occupancy_zigbee2mqtt",
+   "device": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00005\"]]",
+   "name": null,
+   "original_name": "Occupancy",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": "occupancy",
+   "capabilities": null,
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "binary_sensor.study_radiator_window_detection",
+   "unique_id": "0x00158d0001a00003_window_detection_zigbee2mqtt",
+   "device": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00003\"]]",
+   "name": null,
+   "original_name": "Window detection",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": "window",
+   "capabilities": null,
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "binary_sensor.yaml_front_door",
+   "unique_id": "yaml_front_door",
+   "device": null,
+   "name": null,
+   "original_name": "Yaml Front Door",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": null,
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "binary_sensor.zigbee2mqtt_bridge_connection_state",
+   "unique_id": "bridge_0x00124b0018e1abcd_connection_state",
+   "device": "id:[[\"mqtt\",\"zigbee2mqtt_bridge_0x00124b0018e1abcd\"]]",
+   "name": null,
+   "original_name": "Connection state",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": "diagnostic",
+   "original_icon": null,
+   "original_device_class": "connectivity",
+   "capabilities": null,
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "button.office_plug_identify",
+   "unique_id": "0x00158d0001a00001_identify_zigbee2mqtt",
+   "device": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00001\"]]",
+   "name": null,
+   "original_name": "Identify",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": "diagnostic",
+   "original_icon": null,
+   "original_device_class": "identify",
+   "capabilities": null,
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "camera.front_camera",
+   "unique_id": "cam_1",
+   "device": null,
+   "name": null,
+   "original_name": "Front Camera",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": null,
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "climate.study_radiator",
+   "unique_id": "0x00158d0001a00003_climate_zigbee2mqtt",
+   "device": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00003\"]]",
+   "name": null,
+   "original_name": null,
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": {
+    "hvac_modes": [
+     "off",
+     "heat",
+     "auto"
+    ],
+    "temperature_unit": "°C",
+    "min_temp": 5.0,
+    "max_temp": 30.0,
+    "target_temp_step": 0.5,
+    "preset_modes": [
+     "none",
+     "schedule",
+     "manual",
+     "boost"
+    ]
+   },
+   "supported_features": 401,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "cover.living_blind",
+   "unique_id": "0x00158d0001a00004_cover_zigbee2mqtt",
+   "device": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00004\"]]",
+   "name": null,
+   "original_name": null,
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": null,
+   "supported_features": 15,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "date.next_service_date",
+   "unique_id": "date_1",
+   "device": null,
+   "name": null,
+   "original_name": "Next Service Date",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": null,
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "datetime.next_backup",
+   "unique_id": "datetime_1",
+   "device": null,
+   "name": null,
+   "original_name": "Next Backup",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": null,
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "device_tracker.bike_tag",
+   "unique_id": "tracker_1",
+   "device": null,
+   "name": null,
+   "original_name": "Bike Tag",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": {
+    "tracking_type": "position"
+   },
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "event.motion_sensor_action",
+   "unique_id": "0x00158d0001a00005_action_zigbee2mqtt",
+   "device": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00005\"]]",
+   "name": null,
+   "original_name": "Action",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": "button",
+   "capabilities": {
+    "event_types": [
+     "single",
+     "double",
+     "hold"
+    ]
+   },
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "fan.environment_station_ventilation",
+   "unique_id": "env1_fan",
+   "device": "id:[[\"mqtt\",\"env_station_1\"]]",
+   "name": null,
+   "original_name": "Ventilation",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": {
+    "preset_modes": [
+     "auto",
+     "quiet"
+    ]
+   },
+   "supported_features": 57,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "humidifier.environment_station_humidifier",
+   "unique_id": "env1_hum",
+   "device": "id:[[\"mqtt\",\"env_station_1\"]]",
+   "name": null,
+   "original_name": "Humidifier",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": "humidifier",
+   "capabilities": {
+    "min_humidity": 0.0,
+    "max_humidity": 100.0,
+    "available_modes": [
+     "normal",
+     "eco"
+    ]
+   },
+   "supported_features": 1,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "image.floorplan",
+   "unique_id": "img_1",
+   "device": null,
+   "name": null,
+   "original_name": "Floorplan",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": null,
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "lawn_mower.backyard_mower",
+   "unique_id": "mower_1",
+   "device": null,
+   "name": null,
+   "original_name": "Backyard Mower",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": null,
+   "supported_features": 7,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "light.desk_lamp",
+   "unique_id": "0x00158d0001a00002_light_zigbee2mqtt",
+   "device": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00002\"]]",
+   "name": null,
+   "original_name": null,
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": {
+    "min_color_temp_kelvin": 2000,
+    "max_color_temp_kelvin": 6500,
+    "effect_list": [
+     "blink",
+     "breathe",
+     "okay"
+    ],
+    "supported_color_modes": [
+     "color_temp",
+     "xy"
+    ]
+   },
+   "supported_features": 44,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "lock.front_lock",
+   "unique_id": "0x00158d0001a00006_lock_zigbee2mqtt",
+   "device": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00006\"]]",
+   "name": null,
+   "original_name": null,
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": null,
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "notify.door_chime",
+   "unique_id": "notify_1",
+   "device": null,
+   "name": null,
+   "original_name": "Door Chime",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": null,
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "number.study_radiator_local_temperature_calibration",
+   "unique_id": "0x00158d0001a00003_calibration_zigbee2mqtt",
+   "device": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00003\"]]",
+   "name": null,
+   "original_name": "Local temperature calibration",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": "config",
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": {
+    "min": -5.0,
+    "max": 5.0,
+    "step": 0.5,
+    "mode": "auto"
+   },
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": "°C",
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "scene.movie_night",
+   "unique_id": "scene_1",
+   "device": null,
+   "name": null,
+   "original_name": "Movie Night",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": null,
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "select.desk_lamp_effect",
+   "unique_id": "0x00158d0001a00002_effect_zigbee2mqtt",
+   "device": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00002\"]]",
+   "name": null,
+   "original_name": "Effect",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": {
+    "options": [
+     "blink",
+     "breathe",
+     "okay",
+     "stop_effect"
+    ]
+   },
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "sensor.desk_lamp_linkquality",
+   "unique_id": "0x00158d0001a00002_linkquality_zigbee2mqtt",
+   "device": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00002\"]]",
+   "name": null,
+   "original_name": "Linkquality",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": "diagnostic",
+   "original_icon": "mdi:signal",
+   "original_device_class": null,
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": "lqi",
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "sensor.environment_station_pm2_5",
+   "unique_id": "env1_pm25",
+   "device": "id:[[\"mqtt\",\"env_station_1\"]]",
+   "name": null,
+   "original_name": "PM2.5",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": "pm25",
+   "capabilities": null,
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": "μg/m³",
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "sensor.living_blind_battery",
+   "unique_id": "0x00158d0001a00004_battery_zigbee2mqtt",
+   "device": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00004\"]]",
+   "name": null,
+   "original_name": "Battery",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": "diagnostic",
+   "original_icon": null,
+   "original_device_class": "battery",
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": "%",
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "sensor.motion_sensor_humidity",
+   "unique_id": "0x00158d0001a00005_humidity_zigbee2mqtt",
+   "device": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00005\"]]",
+   "name": null,
+   "original_name": "Humidity",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": "humidity",
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": "%",
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "sensor.motion_sensor_temperature",
+   "unique_id": "0x00158d0001a00005_temperature_zigbee2mqtt",
+   "device": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00005\"]]",
+   "name": null,
+   "original_name": "Temperature",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": "temperature",
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": "°C",
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "sensor.office_plug_energy",
+   "unique_id": "0x00158d0001a00001_energy_zigbee2mqtt",
+   "device": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00001\"]]",
+   "name": null,
+   "original_name": "Energy",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": "energy",
+   "capabilities": {
+    "state_class": "total_increasing"
+   },
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": "kWh",
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "sensor.office_plug_power",
+   "unique_id": "0x00158d0001a00001_power_zigbee2mqtt",
+   "device": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00001\"]]",
+   "name": null,
+   "original_name": "Power",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": "power",
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": "W",
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "sensor.offline_temp",
+   "unique_id": "offline_temp_1",
+   "device": null,
+   "name": null,
+   "original_name": "Offline Temp",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": null,
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": "°C",
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "sensor.yaml_room_temp",
+   "unique_id": "yaml_room_temp",
+   "device": null,
+   "name": null,
+   "original_name": "Yaml Room Temp",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": "temperature",
+   "capabilities": {
+    "state_class": "measurement"
+   },
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": "°C",
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "sensor.zigbee2mqtt_bridge_version",
+   "unique_id": "bridge_0x00124b0018e1abcd_version",
+   "device": "id:[[\"mqtt\",\"zigbee2mqtt_bridge_0x00124b0018e1abcd\"]]",
+   "name": null,
+   "original_name": "Version",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": "diagnostic",
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": null,
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "siren.security_panel_hall_siren",
+   "unique_id": "hall_siren_1",
+   "device": "id:[[\"mqtt\",\"hall_panel\"]]",
+   "name": null,
+   "original_name": "Hall Siren",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": {
+    "available_tones": [
+     "alarm",
+     "chime"
+    ]
+   },
+   "supported_features": 31,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "switch.office_plug",
+   "unique_id": "0x00158d0001a00001_switch_zigbee2mqtt",
+   "device": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00001\"]]",
+   "name": null,
+   "original_name": null,
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": null,
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "switch.yaml_porch_switch",
+   "unique_id": "yaml_porch_switch",
+   "device": null,
+   "name": null,
+   "original_name": "Yaml Porch Switch",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": null,
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "text.display_message",
+   "unique_id": "text_1",
+   "device": null,
+   "name": null,
+   "original_name": "Display Message",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": {
+    "mode": "text",
+    "min": 0,
+    "max": 255,
+    "pattern": null
+   },
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "time.quiet_start",
+   "unique_id": "time_1",
+   "device": null,
+   "name": null,
+   "original_name": "Quiet Start",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": null,
+   "supported_features": 0,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "update.desk_lamp",
+   "unique_id": "0x00158d0001a00002_update_zigbee2mqtt",
+   "device": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00002\"]]",
+   "name": null,
+   "original_name": null,
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": "config",
+   "original_icon": null,
+   "original_device_class": "firmware",
+   "capabilities": null,
+   "supported_features": 5,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "vacuum.robovac",
+   "unique_id": "vac_1",
+   "device": null,
+   "name": null,
+   "original_name": "Robovac",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": {
+    "fan_speed_list": [
+     "quiet",
+     "balanced",
+     "turbo"
+    ]
+   },
+   "supported_features": 12348,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "valve.garden_controller_garden_valve",
+   "unique_id": "garden_valve_1",
+   "device": "id:[[\"mqtt\",\"garden_ctrl\"]]",
+   "name": null,
+   "original_name": "Garden Valve",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": null,
+   "supported_features": 7,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  },
+  {
+   "entity_id": "water_heater.boiler",
+   "unique_id": "boiler_1",
+   "device": null,
+   "name": null,
+   "original_name": "Boiler",
+   "has_entity_name": true,
+   "disabled_by": null,
+   "hidden_by": null,
+   "entity_category": null,
+   "original_icon": null,
+   "original_device_class": null,
+   "capabilities": {
+    "min_temp": 43.3,
+    "max_temp": 60.0,
+    "temperature_unit": "°C",
+    "operation_list": [
+     "off",
+     "eco",
+     "electric"
+    ]
+   },
+   "supported_features": 3,
+   "translation_key": null,
+   "unit_of_measurement": null,
+   "area_id": null,
+   "aliases": [],
+   "labels": []
+  }
+ ],
+ "devices": [
+  {
+   "key": "id:[[\"mqtt\",\"env_station_1\"]]",
+   "identifiers": [
+    [
+     "mqtt",
+     "env_station_1"
+    ]
+   ],
+   "connections": [
+    [
+     "mac",
+     "00:11:22:33:44:55"
+    ]
+   ],
+   "name": "Environment Station",
+   "name_by_user": null,
+   "manufacturer": "Acme",
+   "model": "ES-100",
+   "model_id": null,
+   "sw_version": null,
+   "hw_version": null,
+   "serial_number": null,
+   "configuration_url": null,
+   "via_device": null,
+   "area_id": null,
+   "disabled_by": null
+  },
+  {
+   "key": "id:[[\"mqtt\",\"garden_ctrl\"]]",
+   "identifiers": [
+    [
+     "mqtt",
+     "garden_ctrl"
+    ]
+   ],
+   "connections": [],
+   "name": "Garden Controller",
+   "name_by_user": null,
+   "manufacturer": "Hydro",
+   "model": "V2",
+   "model_id": null,
+   "sw_version": "1.1",
+   "hw_version": null,
+   "serial_number": null,
+   "configuration_url": null,
+   "via_device": null,
+   "area_id": null,
+   "disabled_by": null
+  },
+  {
+   "key": "id:[[\"mqtt\",\"hall_panel\"]]",
+   "identifiers": [
+    [
+     "mqtt",
+     "hall_panel"
+    ]
+   ],
+   "connections": [],
+   "name": "Security Panel",
+   "name_by_user": null,
+   "manufacturer": null,
+   "model": null,
+   "model_id": null,
+   "sw_version": null,
+   "hw_version": null,
+   "serial_number": null,
+   "configuration_url": null,
+   "via_device": null,
+   "area_id": null,
+   "disabled_by": null
+  },
+  {
+   "key": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00001\"]]",
+   "identifiers": [
+    [
+     "mqtt",
+     "zigbee2mqtt_0x00158d0001a00001"
+    ]
+   ],
+   "connections": [],
+   "name": "Office Plug",
+   "name_by_user": null,
+   "manufacturer": "IKEA",
+   "model": "TRADFRI control outlet",
+   "model_id": "E1603",
+   "sw_version": "2.3.089",
+   "hw_version": null,
+   "serial_number": null,
+   "configuration_url": null,
+   "via_device": "id:[[\"mqtt\",\"zigbee2mqtt_bridge_0x00124b0018e1abcd\"]]",
+   "area_id": null,
+   "disabled_by": null
+  },
+  {
+   "key": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00002\"]]",
+   "identifiers": [
+    [
+     "mqtt",
+     "zigbee2mqtt_0x00158d0001a00002"
+    ]
+   ],
+   "connections": [],
+   "name": "Desk Lamp",
+   "name_by_user": null,
+   "manufacturer": "Philips",
+   "model": "Hue White and Color Ambiance",
+   "model_id": null,
+   "sw_version": "1.0.4",
+   "hw_version": null,
+   "serial_number": null,
+   "configuration_url": null,
+   "via_device": "id:[[\"mqtt\",\"zigbee2mqtt_bridge_0x00124b0018e1abcd\"]]",
+   "area_id": null,
+   "disabled_by": null
+  },
+  {
+   "key": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00003\"]]",
+   "identifiers": [
+    [
+     "mqtt",
+     "zigbee2mqtt_0x00158d0001a00003"
+    ]
+   ],
+   "connections": [],
+   "name": "Study Radiator",
+   "name_by_user": null,
+   "manufacturer": "Sonoff",
+   "model": "TRVZB",
+   "model_id": null,
+   "sw_version": "1.2.1",
+   "hw_version": null,
+   "serial_number": null,
+   "configuration_url": null,
+   "via_device": "id:[[\"mqtt\",\"zigbee2mqtt_bridge_0x00124b0018e1abcd\"]]",
+   "area_id": null,
+   "disabled_by": null
+  },
+  {
+   "key": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00004\"]]",
+   "identifiers": [
+    [
+     "mqtt",
+     "zigbee2mqtt_0x00158d0001a00004"
+    ]
+   ],
+   "connections": [],
+   "name": "Living Blind",
+   "name_by_user": null,
+   "manufacturer": "Aqara",
+   "model": "Roller Shade E1",
+   "model_id": null,
+   "sw_version": null,
+   "hw_version": null,
+   "serial_number": null,
+   "configuration_url": null,
+   "via_device": "id:[[\"mqtt\",\"zigbee2mqtt_bridge_0x00124b0018e1abcd\"]]",
+   "area_id": null,
+   "disabled_by": null
+  },
+  {
+   "key": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00005\"]]",
+   "identifiers": [
+    [
+     "mqtt",
+     "zigbee2mqtt_0x00158d0001a00005"
+    ]
+   ],
+   "connections": [],
+   "name": "Motion Sensor",
+   "name_by_user": null,
+   "manufacturer": "Aqara",
+   "model": "Motion Sensor P1",
+   "model_id": null,
+   "sw_version": null,
+   "hw_version": null,
+   "serial_number": null,
+   "configuration_url": null,
+   "via_device": "id:[[\"mqtt\",\"zigbee2mqtt_bridge_0x00124b0018e1abcd\"]]",
+   "area_id": null,
+   "disabled_by": null
+  },
+  {
+   "key": "id:[[\"mqtt\",\"zigbee2mqtt_0x00158d0001a00006\"]]",
+   "identifiers": [
+    [
+     "mqtt",
+     "zigbee2mqtt_0x00158d0001a00006"
+    ]
+   ],
+   "connections": [],
+   "name": "Front Lock",
+   "name_by_user": null,
+   "manufacturer": "Yale",
+   "model": "YRD256",
+   "model_id": null,
+   "sw_version": null,
+   "hw_version": null,
+   "serial_number": null,
+   "configuration_url": null,
+   "via_device": "id:[[\"mqtt\",\"zigbee2mqtt_bridge_0x00124b0018e1abcd\"]]",
+   "area_id": null,
+   "disabled_by": null
+  },
+  {
+   "key": "id:[[\"mqtt\",\"zigbee2mqtt_bridge_0x00124b0018e1abcd\"]]",
+   "identifiers": [
+    [
+     "mqtt",
+     "zigbee2mqtt_bridge_0x00124b0018e1abcd"
+    ]
+   ],
+   "connections": [],
+   "name": "Zigbee2MQTT Bridge",
+   "name_by_user": null,
+   "manufacturer": "Zigbee2MQTT",
+   "model": "Bridge",
+   "model_id": null,
+   "sw_version": "1.42.0",
+   "hw_version": null,
+   "serial_number": null,
+   "configuration_url": null,
+   "via_device": null,
+   "area_id": null,
+   "disabled_by": null
+  }
+ ],
+ "logs": []
+}

@@ -177,6 +177,9 @@ func (l *lightBase) writeIf(fn func() bool) {
 	}
 }
 
+// Available implements entity.Entity.
+func (l *lightBase) Available() bool { return l.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (l *lightBase) PrepareToAddToHass(context.Context) error {
 	l.prepareToAdd()

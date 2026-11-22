@@ -89,6 +89,9 @@ func (t *mqttTime) SetValue(ctx context.Context, value pyval.Time) error {
 	return nil
 }
 
+// Available implements entity.Entity.
+func (t *mqttTime) Available() bool { return t.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (t *mqttTime) PrepareToAddToHass(context.Context) error {
 	t.prepareToAdd()

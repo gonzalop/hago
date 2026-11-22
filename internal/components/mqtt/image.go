@@ -142,6 +142,9 @@ func (i *mqttImage) AsyncImage(ctx context.Context) ([]byte, error) {
 	return i.Entity.AsyncImage(ctx)
 }
 
+// Available implements entity.Entity.
+func (i *mqttImage) Available() bool { return i.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (i *mqttImage) PrepareToAddToHass(context.Context) error {
 	i.prepareToAdd()

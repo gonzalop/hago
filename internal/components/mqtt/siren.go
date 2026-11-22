@@ -308,6 +308,9 @@ func (s *mqttSiren) TurnOff(ctx context.Context, _ *pyval.Dict) error {
 	return nil
 }
 
+// Available implements entity.Entity.
+func (s *mqttSiren) Available() bool { return s.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (s *mqttSiren) PrepareToAddToHass(context.Context) error {
 	s.prepareToAdd()

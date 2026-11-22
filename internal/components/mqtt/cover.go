@@ -514,6 +514,9 @@ func (c *mqttCover) ToggleCoverTilt(ctx context.Context, _ *pyval.Dict) error {
 	return c.tiltTo(ctx, closed)
 }
 
+// Available implements entity.Entity.
+func (c *mqttCover) Available() bool { return c.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (c *mqttCover) PrepareToAddToHass(context.Context) error {
 	c.prepareToAdd()

@@ -389,6 +389,9 @@ func (e *mqttFan) confLocked() (conf *pyval.Dict) {
 	return conf
 }
 
+// Available implements entity.Entity.
+func (e *mqttFan) Available() bool { return e.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (e *mqttFan) PrepareToAddToHass(context.Context) error {
 	e.prepareToAdd()

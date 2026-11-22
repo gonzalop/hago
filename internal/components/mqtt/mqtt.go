@@ -109,7 +109,9 @@ type MQTT struct {
 	nextHook   int
 	issuesSeen map[string]bool
 	unsubState func()
-	tasks      sync.WaitGroup
+	tasksMu    sync.Mutex
+	tasksN     int
+	tasksDone  chan struct{}
 	// yamlCfg is the configuration the YAML items were read from.
 	yamlCfg *config.Config
 }
@@ -221,6 +223,22 @@ func (m *MQTT) currentClient() *Client {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	return m.client
+}
+
+// Connected reports whether the active MQTT client is connected.
+func (m *MQTT) Connected() bool {
+	c := m.currentClient()
+	return c != nil && c.Connected()
+}
+
+// PendingSubscribes reports how many topic filters are still queued for
+// debounced subscription dispatch.
+func (m *MQTT) PendingSubscribes() int {
+	c := m.currentClient()
+	if c == nil {
+		return 0
+	}
+	return c.PendingSubscribes()
 }
 
 // Subscribe adds a subscriber to a topic filter (async_subscribe_internal)

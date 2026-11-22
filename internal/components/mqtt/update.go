@@ -176,6 +176,9 @@ func (u *mqttUpdate) Install(ctx context.Context, _ *string, _ bool) error {
 	return u.publishWithConfig(ctx, getStr(conf, "command_topic", ""), payload)
 }
 
+// Available implements entity.Entity.
+func (u *mqttUpdate) Available() bool { return u.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (u *mqttUpdate) PrepareToAddToHass(context.Context) error {
 	u.prepareToAdd()

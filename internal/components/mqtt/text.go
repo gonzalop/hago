@@ -132,6 +132,9 @@ func (t *mqttText) SetValue(ctx context.Context, value string) error {
 	return nil
 }
 
+// Available implements entity.Entity.
+func (t *mqttText) Available() bool { return t.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (t *mqttText) PrepareToAddToHass(context.Context) error {
 	t.prepareToAdd()

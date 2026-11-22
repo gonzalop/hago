@@ -61,6 +61,9 @@ func (b *mqttButton) Press(ctx context.Context) error {
 	return b.publishWithConfig(ctx, getStr(conf, "command_topic", ""), payload)
 }
 
+// Available implements entity.Entity.
+func (b *mqttButton) Available() bool { return b.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (b *mqttButton) PrepareToAddToHass(context.Context) error {
 	b.prepareToAdd()

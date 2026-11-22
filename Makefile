@@ -88,7 +88,7 @@ test: ## Run unit tests with race detector
 # Tests that need the host's MQTT broker (HAGO_MQTT_BROKER, default
 # 127.0.0.1:1883); they skip without one, which test-host treats as a failure.
 HOST_PKGS  := ./internal/bootstrap ./internal/components/mqtt
-HOST_TESTS := ^(TestMQTTBroker|TestSubscribeOverlappingFilters|TestRetainedOncePerSubscriber|TestUnsubscribe|TestSubscribeBatches|TestReconnectResubscribes|TestBirthAndWill|TestWebsockets|TestTLS)$$
+HOST_TESTS := ^(TestMQTTBroker|TestMQTTExitCheckHost|TestSubscribeOverlappingFilters|TestRetainedOncePerSubscriber|TestUnsubscribe|TestSubscribeBatches|TestReconnectResubscribes|TestBirthAndWill|TestWebsockets|TestTLS)$$
 
 test-host: ## Run the MQTT broker tests (outside the sandbox, broker running)
 	@echo "Running host tests..."

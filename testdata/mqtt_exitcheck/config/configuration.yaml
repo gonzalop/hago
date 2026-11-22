@@ -1,0 +1,31 @@
+homeassistant:
+  name: MQTT Exit Check
+  latitude: 40.4168
+  longitude: -3.7038
+  elevation: 650
+  unit_system: metric
+  time_zone: UTC
+  currency: EUR
+  country: ES
+
+mqtt:
+  - sensor:
+      - name: Yaml Room Temp
+        state_topic: "{prefix}yaml/room/temp"
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        value_template: "{{ value_json.temp }}"
+        unique_id: yaml_room_temp
+  - binary_sensor:
+      - name: Yaml Front Door
+        state_topic: "{prefix}yaml/door/state"
+        payload_on: "open"
+        payload_off: "closed"
+        availability_topic: "{prefix}yaml/door/availability"
+        unique_id: yaml_front_door
+  - switch:
+      - name: Yaml Porch Switch
+        state_topic: "{prefix}yaml/porch/state"
+        command_topic: "{prefix}yaml/porch/set"
+        unique_id: yaml_porch_switch

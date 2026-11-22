@@ -141,6 +141,9 @@ func (s *mqttSelect) SelectOption(ctx context.Context, option string) error {
 	return s.publishWithConfig(ctx, getStr(conf, "command_topic", ""), payload)
 }
 
+// Available implements entity.Entity.
+func (s *mqttSelect) Available() bool { return s.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (s *mqttSelect) PrepareToAddToHass(context.Context) error {
 	s.prepareToAdd()

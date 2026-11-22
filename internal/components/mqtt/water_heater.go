@@ -294,6 +294,9 @@ func (w *mqttWaterHeater) TurnOff(ctx context.Context) error {
 	return w.power(ctx, "payload_off", "OFF")
 }
 
+// Available implements entity.Entity.
+func (w *mqttWaterHeater) Available() bool { return w.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (w *mqttWaterHeater) PrepareToAddToHass(context.Context) error {
 	w.prepareToAdd()

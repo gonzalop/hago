@@ -251,6 +251,14 @@ func (c *Client) Connected() bool {
 	return c.connected
 }
 
+// PendingSubscribes reports how many topic filters are waiting for debounced
+// subscription dispatch.
+func (c *Client) PendingSubscribes() int {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return len(c.pending)
+}
+
 // IsMQTTv5 reports whether the entry uses MQTT 5.
 func (c *Client) IsMQTTv5() bool { return c.conf.Protocol == Protocol5 }
 

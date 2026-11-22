@@ -190,6 +190,9 @@ func (l *mqttLawnMower) Stop(ctx context.Context) error {
 	return l.operate(ctx, "stop", lawnmower.ActivityIdle)
 }
 
+// Available implements entity.Entity.
+func (l *mqttLawnMower) Available() bool { return l.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (l *mqttLawnMower) PrepareToAddToHass(context.Context) error {
 	l.prepareToAdd()

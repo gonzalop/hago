@@ -57,6 +57,9 @@ func (n *mqttNotify) SendMessage(ctx context.Context, message string, _ *string)
 	return n.publishWithConfig(ctx, getStr(conf, "command_topic", ""), payload)
 }
 
+// Available implements entity.Entity.
+func (n *mqttNotify) Available() bool { return n.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (n *mqttNotify) PrepareToAddToHass(context.Context) error {
 	n.prepareToAdd()

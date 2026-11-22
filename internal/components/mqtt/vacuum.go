@@ -347,6 +347,9 @@ func (v *mqttVacuum) CleanSegments(ctx context.Context, segmentIDs []string) err
 	return v.publishWithConfig(ctx, topic, payload)
 }
 
+// Available implements entity.Entity.
+func (v *mqttVacuum) Available() bool { return v.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (v *mqttVacuum) PrepareToAddToHass(context.Context) error {
 	v.prepareToAdd()

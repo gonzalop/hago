@@ -141,6 +141,9 @@ func (c *mqttCamera) CameraImage(context.Context, *int, *int) ([]byte, error) {
 	return nil, nil
 }
 
+// Available implements entity.Entity.
+func (c *mqttCamera) Available() bool { return c.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (c *mqttCamera) PrepareToAddToHass(context.Context) error {
 	c.prepareToAdd()

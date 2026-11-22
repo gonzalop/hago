@@ -174,6 +174,9 @@ func (d *mqttDate) SetValue(ctx context.Context, value pyval.Date) error {
 	return nil
 }
 
+// Available implements entity.Entity.
+func (d *mqttDate) Available() bool { return d.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (d *mqttDate) PrepareToAddToHass(context.Context) error {
 	d.prepareToAdd()

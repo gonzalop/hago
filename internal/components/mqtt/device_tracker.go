@@ -167,6 +167,9 @@ func (t *mqttDeviceTracker) attributesTracked() any {
 	return []any{t.AttrLocationAccuracy, t.AttrLatitude, t.AttrLocationName, t.AttrLongitude}
 }
 
+// Available implements entity.Entity.
+func (t *mqttDeviceTracker) Available() bool { return t.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (t *mqttDeviceTracker) PrepareToAddToHass(context.Context) error {
 	t.prepareToAdd()

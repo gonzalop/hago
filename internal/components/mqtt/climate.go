@@ -740,6 +740,9 @@ func (c *mqttClimate) TurnOff(ctx context.Context) error {
 	return climate.DefaultTurnOff(ctx, c)
 }
 
+// Available implements entity.Entity.
+func (c *mqttClimate) Available() bool { return c.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (c *mqttClimate) PrepareToAddToHass(context.Context) error {
 	c.prepareToAdd()

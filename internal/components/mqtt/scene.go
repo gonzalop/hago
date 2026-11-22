@@ -52,6 +52,9 @@ func (s *mqttScene) Activate(ctx context.Context, _ *pyval.Dict) error {
 	return s.publishWithConfig(ctx, getStr(conf, "command_topic", ""), payload)
 }
 
+// Available implements entity.Entity.
+func (s *mqttScene) Available() bool { return s.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (s *mqttScene) PrepareToAddToHass(context.Context) error {
 	s.prepareToAdd()

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace",
+  "data": {
+    "config": {
+      "title": "MQTT Exit Check",
+      "views": [
+        {
+          "title": "Main",
+          "cards": [
+            {
+              "type": "entities",
+              "title": "Zigbee2MQTT Controls",
+              "entities": [
+                "switch.office_plug",
+                "light.desk_lamp",
+                "switch.yaml_porch_switch",
+                "cover.living_blind",
+                "lock.front_lock",
+                "climate.study_radiator",
+                "number.study_radiator_local_temperature_calibration",
+                "select.desk_lamp_effect",
+                "sensor.office_plug_power",
+                "binary_sensor.motion_sensor_occupancy"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

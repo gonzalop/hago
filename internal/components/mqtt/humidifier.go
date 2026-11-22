@@ -346,6 +346,9 @@ func (h *mqttHumidifier) SetMode(ctx context.Context, mode string) error {
 	return nil
 }
 
+// Available implements entity.Entity.
+func (h *mqttHumidifier) Available() bool { return h.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (h *mqttHumidifier) PrepareToAddToHass(context.Context) error {
 	h.prepareToAdd()

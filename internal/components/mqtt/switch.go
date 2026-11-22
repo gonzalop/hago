@@ -144,6 +144,9 @@ func (s *mqttSwitch) turn(ctx context.Context, on bool) error {
 	return nil
 }
 
+// Available implements entity.Entity.
+func (s *mqttSwitch) Available() bool { return s.available() }
+
 // PrepareToAddToHass implements entity.PreparingToAdd.
 func (s *mqttSwitch) PrepareToAddToHass(context.Context) error {
 	s.prepareToAdd()

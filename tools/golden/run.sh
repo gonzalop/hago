@@ -18,6 +18,8 @@
 #   tools/golden/run.sh browser-hago  # the same pages against hago; lists commands it failed
 #   tools/golden/run.sh configentries # testdata/golden/configentries/cases.json
 #   tools/golden/run.sh flow       # testdata/golden/flow/cases.json
+#   tools/golden/run.sh exitcheck [dir]           # stage 3 exit check
+#   tools/golden/run.sh mqtt-exitcheck [dir snap broker] # stage 4 exit check
 #   tools/golden/run.sh mqtt       # testdata/golden/mqtt/cases.json
 #   tools/golden/run.sh all
 #
@@ -452,6 +454,36 @@ run_mqtt() {
 	echo ">> wrote $out" >&2
 }
 
+run_mqtt_exitcheck() {
+	local src="${1:-$REPO/testdata/mqtt_exitcheck/config}"
+	local snap="${2:-$REPO/testdata/mqtt_exitcheck/snapshot.jsonl}"
+	local broker="${3:-${HAGO_MQTT_BROKER:-127.0.0.1:1883}}"
+	local prefix="" out
+	if [[ -n "${1:-}" ]]; then
+		mkdir -p "$TMP/mqtt-exitcheck"
+		out="$TMP/mqtt-exitcheck/result.json"
+	else
+		out="$REPO/testdata/golden/mqtt_exitcheck/result.json"
+		mkdir -p "$(dirname "$out")"
+		prefix="hagorecord/$$-${RANDOM}/"
+	fi
+	src="$(cd "$src" && pwd)"
+	snap="$(cd "$(dirname "$snap")" && pwd)/$(basename "$snap")"
+	common_env
+	echo ">> recording mqtt_exitcheck ($src)" >&2
+	local args=("$src" "$out" --snapshot "$snap" --broker "$broker")
+	if [[ -n "$prefix" ]]; then
+		args+=(--prefix "$prefix")
+	fi
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/mqtt_exitcheck.py" "${args[@]}") >"$TMP/mqtt-exitcheck.log" 2>&1 || {
+		tail -n 30 "$TMP/mqtt-exitcheck.log" >&2
+		echo "mqtt_exitcheck failed; see $TMP/mqtt-exitcheck.log" >&2
+		exit 1
+	}
+	[[ -n "${1:-}" ]] || rm -rf "${out%.json}.config"
+	echo ">> wrote $out" >&2
+}
+
 case "${1:-}" in
 template) ensure_venv && run_template ;;
 storage) ensure_venv && run_storage ;;
@@ -469,12 +501,13 @@ rest) ensure_venv && run_rest ;;
 browser) ensure_venv && run_browser ;;
 browser-hago) ensure_venv && run_browser_hago ;;
 exitcheck) ensure_venv && run_exitcheck "${2:-}" ;;
+mqtt-exitcheck) ensure_venv && run_mqtt_exitcheck "${2:-}" "${3:-}" "${4:-}" ;;
 configentries) ensure_venv && run_configentries ;;
 flow) ensure_venv && run_flow ;;
 mqtt) ensure_venv && run_mqtt ;;
 all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser && run_exitcheck && run_configentries && run_flow && run_mqtt ;;
 *)
-	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|exitcheck [dir]|configentries|flow|mqtt|all}" >&2
+	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|exitcheck [dir]|mqtt-exitcheck [dir snap broker]|configentries|flow|mqtt|all}" >&2
 	exit 2
 	;;
 esac
