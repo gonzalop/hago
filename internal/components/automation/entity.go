@@ -2,8 +2,6 @@ package automation
 
 import (
 	"context"
-	"crypto/rand"
-	"encoding/hex"
 	"errors"
 	"log/slog"
 	"strings"
@@ -13,6 +11,8 @@ import (
 	"github.com/gonzalop/hago/internal/automation/condition"
 	acv "github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/automation/script"
+	"github.com/gonzalop/hago/internal/automation/trace"
+	tracecomp "github.com/gonzalop/hago/internal/components/trace"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/dtutil"
 	"github.com/gonzalop/hago/internal/entity"
@@ -54,6 +54,7 @@ type Entity struct {
 	initialState     *bool
 	variables        *acv.ScriptVariables
 	triggerVariables *acv.ScriptVariables
+	storedTraces     int
 
 	mu      sync.Mutex
 	enabled bool   // _is_enabled
@@ -275,9 +276,8 @@ func (e *Entity) triggerAction(vars *pyval.Dict, hctx *core.Context) {
 	})
 }
 
-// trigger is async_trigger.
-//
-// shortcut: no traces (5g); run_id is a fresh random id.
+// trigger is async_trigger, traced (trace_automation) when the
+// automation has an id.
 func (e *Entity) trigger(ctx context.Context, runVars *pyval.Dict, hctx *core.Context, skipCondition bool) {
 	h := e.Hass()
 	parentID := ""
@@ -285,6 +285,11 @@ func (e *Entity) trigger(ctx context.Context, runVars *pyval.Dict, hctx *core.Co
 		parentID = hctx.ID
 	}
 	triggerCtx := core.NewContext("", parentID)
+	ctx, at := tracecomp.NewActionTrace(ctx, h, Domain, e.id, e.raw, nil, triggerCtx)
+	if e.id != nil && *e.id != "" {
+		e.a.traces.Store(at, e.storedTraces)
+		defer func() { at.Finished(ctx) }()
+	}
 	var this any
 	if st := h.States.Get(e.EntityID()); st != nil {
 		this = st.AsDict()
@@ -300,46 +305,59 @@ func (e *Entity) trigger(ctx context.Context, runVars *pyval.Dict, hctx *core.Co
 		v, err := e.variables.Render(variables, false)
 		if err != nil {
 			e.log(slog.LevelError, "Error rendering variables: "+err.Error())
+			at.SetError(err)
 			return
 		}
 		variables = v
 	}
+	ctx = at.Begin(ctx)
+	var trig *pyval.Dict
+	if t, ok := variables.GetStr("trigger"); ok {
+		trig, _ = t.(*pyval.Dict)
+	}
+	triggerPath := "trigger"
+	var description any
+	if trig != nil {
+		description, _ = trig.GetStr("description")
+		if idx, ok := trig.GetStr("idx"); ok {
+			triggerPath += "/" + pyval.Str(idx)
+		}
+	}
+	at.SetTriggerDescription(description)
+	trace.Append(ctx, trace.NewElement(ctx, variables, triggerPath), 0)
 	if !skipCondition && e.cond != nil {
-		pass, err := e.cond.Check(acv.VarsMap(variables))
+		pass, err := e.cond.Check(ctx, acv.VarsMap(variables))
 		if err != nil {
 			if isHomeAssistantError(err) || isInvalid(err) {
 				e.log(slog.LevelError, "Error while checking conditions of automation "+e.EntityID()+": "+err.Error())
 			} else {
 				e.log(slog.LevelError, "Unexpected error while checking conditions of automation "+e.EntityID())
 			}
+			at.SetError(err)
 			return
 		}
 		if !pass {
+			trace.SetExecution(ctx, "failed_conditions", nil)
 			return
 		}
 	}
 	e.SetContext(triggerCtx)
 	data := pyval.DictOf("name", e.nm, "entity_id", e.EntityID())
-	var trig *pyval.Dict
-	if t, ok := variables.GetStr("trigger"); ok {
-		trig, _ = t.(*pyval.Dict)
-	}
 	if trig != nil {
 		if d, ok := trig.GetStr("description"); ok {
 			_ = data.Set("source", d)
 		}
 	}
 	if e.id != nil && *e.id != "" {
-		var runID [16]byte
-		_, _ = rand.Read(runID[:])
 		_ = data.Set("item_id", *e.id)
-		_ = data.Set("run_id", hex.EncodeToString(runID[:]))
+		_ = data.Set("run_id", at.RunID())
 	}
 	started := func() { _ = h.Bus.Fire(EventAutomationTriggered, data, core.OriginLocal, triggerCtx) }
-	_, err := e.script.Run(script.WithEmptyStack(ctx), variables, triggerCtx, started)
+	_, err := e.script.Run(script.WithEmptyStack(trace.WithPath(ctx, "action")), variables, triggerCtx, started)
 	switch {
 	case err == nil, errors.Is(err, script.ErrCancelled):
 	default:
+		at.SetError(err)
 		if snf, ok := errors.AsType[*core.ServiceNotFound](err); ok {
 			e.createServiceNotFoundIssue(snf.Domain + "." + snf.Service)
 			return

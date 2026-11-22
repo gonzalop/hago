@@ -8,6 +8,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/automation/condition"
 	"github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/automation/trace"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/template"
@@ -32,10 +33,11 @@ func (r *run) timeoutSeconds() (*float64, error) {
 }
 
 // handleTimeout is _async_handle_timeout.
-func (r *run) handleTimeout(wait *pyval.Dict) error {
+func (r *run) handleTimeout(ctx context.Context, wait *pyval.Dict) error {
 	r.vars.SetIn(wait, "remaining", 0.0)
 	if c, ok := r.action.GetStr("continue_on_timeout"); ok && !pyval.Truthy(c) {
 		r.log(slog.LevelInfo, timeoutMsg)
+		trace.SetResult(ctx, "wait", wait, "timeout", true)
 		return &abortScript{cause: errTimeout}
 	}
 	return nil
@@ -54,6 +56,7 @@ func (r *run) waitTemplate(ctx context.Context) error {
 	}
 	wait := pyval.DictOf("remaining", remaining, "completed", false)
 	r.vars.AssignParallelProtected("wait", wait)
+	trace.SetResult(ctx, "wait", wait)
 	v, _ := r.action.GetStr("wait_template")
 	tpl := v.(*cv.Template)
 	ok, err := condition.Template(tpl, r.vars.Map())
@@ -67,7 +70,7 @@ func (r *run) waitTemplate(ctx context.Context) error {
 	}
 	if timeout != nil && *timeout == 0 {
 		r.changed()
-		return r.handleTimeout(wait)
+		return r.handleTimeout(ctx, wait)
 	}
 	h := r.s.e.Hass
 	futures := []*core.Future{r.stop}
@@ -106,7 +109,7 @@ func (r *run) waitTemplate(ctx context.Context) error {
 	r.changed()
 	h.Wait(ctx, futures...)
 	if timedOut != nil && timedOut.Done() {
-		return r.handleTimeout(wait)
+		return r.handleTimeout(ctx, wait)
 	}
 	return nil
 }
@@ -125,9 +128,10 @@ func (r *run) waitForTrigger(ctx context.Context) error {
 	}
 	wait := pyval.DictOf("remaining", remaining, "completed", false, "trigger", nil)
 	r.vars.AssignParallelProtected("wait", wait)
+	trace.SetResult(ctx, "wait", wait)
 	if timeout != nil && *timeout == 0 {
 		r.changed()
-		return r.handleTimeout(wait)
+		return r.handleTimeout(ctx, wait)
 	}
 	h := r.s.e.Hass
 	futures := []*core.Future{r.stop}
@@ -165,7 +169,7 @@ func (r *run) waitForTrigger(ctx context.Context) error {
 	r.changed()
 	h.Wait(ctx, futures...)
 	if timedOut != nil && timedOut.Done() {
-		return r.handleTimeout(wait)
+		return r.handleTimeout(ctx, wait)
 	}
 	return nil
 }

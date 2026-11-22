@@ -1,10 +1,13 @@
 package condition
 
 import (
+	"context"
 	"time"
 
 	"github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/automation/trace"
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/dtutil"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
@@ -102,8 +105,8 @@ var sunCondition = &platformCondition{
 			return d.Duration()
 		}
 		bo, ao := offset("before_offset"), offset("after_offset")
-		return CheckerFunc(func(map[string]any) (Result, error) {
-			return boolResult(e.Sun(deref(before), deref(after), bo, ao)), nil
+		return CheckerFunc(func(ctx context.Context, _ map[string]any) (Result, error) {
+			return boolResult(e.Sun(ctx, deref(before), deref(after), bo, ao)), nil
 		})
 	},
 }
@@ -129,8 +132,9 @@ func dateOf(t time.Time) time.Time {
 	return time.Date(y, m, d, 0, 0, 0, 0, time.UTC)
 }
 
-// Sun is the sun condition's sun(); before and after are "" or a sun event.
-func (e *Env) Sun(before, after string, beforeOffset, afterOffset time.Duration) bool {
+// Sun is the sun condition's sun(); before and after are "" or a sun
+// event. ctx gets the trace results.
+func (e *Env) Sun(ctx context.Context, before, after string, beforeOffset, afterOffset time.Duration) bool {
 	loc := e.location()
 	o := e.observer()
 	utcnow := e.now()
@@ -153,22 +157,33 @@ func (e *Env) Sun(before, after string, beforeOffset, afterOffset time.Duration)
 	if sunset != nil && today.After(dateOf(sunset.In(loc))) && hasSunset {
 		sunset = event(sun.EventSunset, tomorrow)
 	}
-	if (sunrise == nil && hasSunrise) || (sunset == nil && hasSunset) {
+	if sunrise == nil && hasSunrise {
+		trace.SetResult(ctx, "result", false, "message", "no sunrise today")
 		return false
+	}
+	if sunset == nil && hasSunset {
+		trace.SetResult(ctx, "result", false, "message", "no sunset today")
+		return false
+	}
+	wanted := func(k string, t time.Time) time.Time {
+		trace.UpdateResult(ctx, k, pyval.FromInstant(t, dtutil.Zone(time.UTC)))
+		return t
 	}
 	if before == sun.EventSunrise && after == sun.EventSunset {
-		return utcnow.Before(sunrise.Add(beforeOffset)) || utcnow.After(sunset.Add(afterOffset))
+		b := wanted("wanted_time_before", sunrise.Add(beforeOffset))
+		a := wanted("wanted_time_after", sunset.Add(afterOffset))
+		return utcnow.Before(b) || utcnow.After(a)
 	}
-	if before == sun.EventSunrise && utcnow.After(sunrise.Add(beforeOffset)) {
+	if before == sun.EventSunrise && utcnow.After(wanted("wanted_time_before", sunrise.Add(beforeOffset))) {
 		return false
 	}
-	if before == sun.EventSunset && utcnow.After(sunset.Add(beforeOffset)) {
+	if before == sun.EventSunset && utcnow.After(wanted("wanted_time_before", sunset.Add(beforeOffset))) {
 		return false
 	}
-	if after == sun.EventSunrise && utcnow.Before(sunrise.Add(afterOffset)) {
+	if after == sun.EventSunrise && utcnow.Before(wanted("wanted_time_after", sunrise.Add(afterOffset))) {
 		return false
 	}
-	if after == sun.EventSunset && utcnow.Before(sunset.Add(afterOffset)) {
+	if after == sun.EventSunset && utcnow.Before(wanted("wanted_time_after", sunset.Add(afterOffset))) {
 		return false
 	}
 	return true
@@ -184,7 +199,7 @@ var zoneCondition = &platformCondition{
 		ids, _ := o.GetStr("entity_id")
 		zones, _ := o.GetStr("zone")
 		entityIDs, zoneIDs := strList(ids), strList(zones)
-		return CheckerFunc(func(map[string]any) (Result, error) {
+		return CheckerFunc(func(context.Context, map[string]any) (Result, error) {
 			var errs []Error
 			allOK := true
 			for _, id := range entityIDs {

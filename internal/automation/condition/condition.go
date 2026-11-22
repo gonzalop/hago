@@ -7,10 +7,14 @@
 package condition
 
 import (
+	"context"
+	"slices"
+	"strconv"
 	"strings"
 	"time"
 
 	"github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/automation/trace"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/metadata"
@@ -75,19 +79,77 @@ func boolResult(b bool) Result {
 // PyRepr is the Python repr of r.
 func (r Result) PyRepr() string { return [...]string{"False", "True", "None"}[r] }
 
+// PyValue is r as a Python value: True, False or None.
+func (r Result) PyValue() any {
+	switch r {
+	case True:
+		return true
+	case False:
+		return false
+	}
+	return nil
+}
+
 // Checker is ConditionChecker. Check returns an Error when the condition
-// cannot be evaluated.
+// cannot be evaluated. ctx carries the run's trace.
 type Checker interface {
-	Check(vars map[string]any) (Result, error)
+	Check(ctx context.Context, vars map[string]any) (Result, error)
 }
 
 // CheckerFunc is a Checker made from a function (LegacyConditionChecker).
-type CheckerFunc func(vars map[string]any) (Result, error)
+type CheckerFunc func(ctx context.Context, vars map[string]any) (Result, error)
 
 // Check implements Checker.
-func (f CheckerFunc) Check(vars map[string]any) (Result, error) { return f(vars) }
+func (f CheckerFunc) Check(ctx context.Context, vars map[string]any) (Result, error) {
+	return f(ctx, vars)
+}
 
-func disabled(map[string]any) (Result, error) { return None, nil }
+func disabled(context.Context, map[string]any) (Result, error) { return None, nil }
+
+// traced is ConditionChecker.async_check: the check records its trace
+// element (trace_condition) and result.
+type traced struct{ c Checker }
+
+func (t traced) Check(ctx context.Context, vars map[string]any) (Result, error) {
+	ctx, el := trace.Condition(ctx, Snapshot(ctx, vars))
+	r, err := t.c.Check(ctx, vars)
+	if err != nil {
+		el.SetError(err)
+		return r, err
+	}
+	el.UpdateResult("result", r.PyValue())
+	return r, nil
+}
+
+// Snapshot is vars as the dict a trace element compares; nil when ctx has
+// no trace.
+// shortcut: the keys are sorted (the map has no order); HA's follow the
+// run variables' ChainMap.
+func Snapshot(ctx context.Context, vars map[string]any) *pyval.Dict {
+	if trace.Current(ctx) == nil {
+		return nil
+	}
+	keys := make([]string, 0, len(vars))
+	for k := range vars {
+		keys = append(keys, k)
+	}
+	slices.Sort(keys)
+	d := pyval.NewDict()
+	for _, k := range keys {
+		_ = d.Set(k, vars[k])
+	}
+	return d
+}
+
+// entityStep is the per-entity trace of state and numeric_state
+// (trace_path(["entity_id", index]) and trace_condition).
+func entityStep(ctx context.Context, vars map[string]any, i int, test func(context.Context) (bool, error)) (bool, error) {
+	ctx = trace.WithPath(ctx, "entity_id", strconv.Itoa(i))
+	ctx, el := trace.Condition(ctx, Snapshot(ctx, vars))
+	ok, err := test(ctx)
+	trace.ConditionDone(el, err)
+	return ok, err
+}
 
 // baseFields is models.CONDITION_BASE_SCHEMA.
 var baseFields = []schema.Field{
@@ -276,6 +338,14 @@ func moveOptionsToTopLevel(config *pyval.Dict) *pyval.Dict {
 
 // FromConfig is async_from_config on a validated config.
 func (e *Env) FromConfig(config *pyval.Dict) (Checker, error) {
+	c, err := e.fromConfig(config)
+	if err != nil {
+		return nil, err
+	}
+	return traced{c}, nil
+}
+
+func (e *Env) fromConfig(config *pyval.Dict) (Checker, error) {
 	if en, ok := config.GetStr("enabled"); ok {
 		if t, isTpl := en.(*cv.Template); isTpl {
 			out, err := t.RenderLimited(nil)
@@ -320,8 +390,8 @@ func (e *Env) FromConfig(config *pyval.Dict) (Checker, error) {
 	case "template":
 		t, _ := config.GetStr("value_template")
 		tpl := t.(*cv.Template)
-		return CheckerFunc(func(vars map[string]any) (Result, error) {
-			ok, err := Template(tpl, vars)
+		return CheckerFunc(func(ctx context.Context, vars map[string]any) (Result, error) {
+			ok, err := templateTraced(ctx, tpl, vars)
 			return boolResult(ok), err
 		}), nil
 	case "time":
@@ -331,13 +401,13 @@ func (e *Env) FromConfig(config *pyval.Dict) (Checker, error) {
 		if !hasWeekday {
 			weekday = nil
 		}
-		return CheckerFunc(func(map[string]any) (Result, error) {
-			ok, err := e.Time(before, after, weekday)
+		return CheckerFunc(func(ctx context.Context, _ map[string]any) (Result, error) {
+			ok, err := e.Time(ctx, before, after, weekday)
 			return boolResult(ok), err
 		}), nil
 	case "trigger":
 		ids, _ := config.GetStr("id")
-		return CheckerFunc(func(vars map[string]any) (Result, error) {
+		return CheckerFunc(func(_ context.Context, vars map[string]any) (Result, error) {
 			trig, ok := vars["trigger"].(*pyval.Dict)
 			if !ok {
 				return False, nil
@@ -352,10 +422,10 @@ func (e *Env) FromConfig(config *pyval.Dict) (Checker, error) {
 
 // compound is the and/or/not condition checkers.
 func compound(typ string, checks []Checker) Checker {
-	return CheckerFunc(func(vars map[string]any) (Result, error) {
+	return CheckerFunc(func(ctx context.Context, vars map[string]any) (Result, error) {
 		var errs []Error
 		for i, c := range checks {
-			r, err := c.Check(vars)
+			r, err := c.Check(trace.WithPath(ctx, "conditions", strconv.Itoa(i)), vars)
 			if err != nil {
 				ce, ok := err.(Error)
 				if !ok {
@@ -405,10 +475,10 @@ func (e *Env) ConditionsFromConfig(configs *pyval.List, log func(msg string), na
 
 // Check is async_check: false at the first false condition; condition
 // errors are logged and make it false. Other errors are returned.
-func (c *ConditionsChecker) Check(vars map[string]any) (bool, error) {
+func (c *ConditionsChecker) Check(ctx context.Context, vars map[string]any) (bool, error) {
 	var errs []Error
 	for i, ch := range c.checks {
-		r, err := ch.Check(vars)
+		r, err := ch.Check(trace.WithPath(ctx, "condition", strconv.Itoa(i)), vars)
 		if err != nil {
 			ce, ok := err.(Error)
 			if !ok {

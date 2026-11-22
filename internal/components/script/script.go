@@ -3,7 +3,7 @@
 // script.<key> action, and the turn_on, turn_off, toggle and reload
 // actions.
 //
-// shortcut: no blueprints (5l), no traces (5g), no logbook descriptions,
+// shortcut: no blueprints (5l), no logbook descriptions,
 // no referenced entities/devices/areas/floors/labels (search) yet.
 package script
 
@@ -14,6 +14,7 @@ import (
 
 	acv "github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/automation/script"
+	tracecomp "github.com/gonzalop/hago/internal/components/trace"
 	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
@@ -49,6 +50,7 @@ type Scripts struct {
 	comp   *entity.Component
 	engine *script.Engine
 	issues *registry.IssueRegistry
+	traces *tracecomp.Traces // nil without the trace integration
 	load   func() (*config.Config, error)
 	log    *slog.Logger
 
@@ -68,7 +70,7 @@ func HasConfig(c *config.Config) bool { return len(c.ExtractDomainConfigs(Domain
 func Setup(ctx context.Context, o Options) (*Scripts, error) {
 	h := o.Entities.Hass()
 	s := &Scripts{m: o.Entities, comp: o.Entities.NewComponent(Domain, 0), engine: script.Shared(h), issues: o.Issues,
-		load: o.Load, log: h.Log}
+		traces: tracecomp.Get(h), load: o.Load, log: h.Log}
 	if err := s.processConfig(ctx, s.validator().validateConfig(o.Config)); err != nil {
 		return nil, err
 	}

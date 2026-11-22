@@ -1,6 +1,7 @@
 package condition
 
 import (
+	"context"
 	"encoding/json"
 	"os"
 	"testing"
@@ -182,7 +183,7 @@ func TestConditionsGolden(t *testing.T) {
 						vars[k.(string)] = x
 					}
 				}
-				r, err := ch.Check(vars)
+				r, err := ch.Check(context.Background(), vars)
 				if err != nil {
 					if got := errString(err); got != st.Error {
 						t.Errorf("step %d: error %q, want %q", n, got, st.Error)

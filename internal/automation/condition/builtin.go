@@ -1,16 +1,20 @@
 package condition
 
 import (
+	"context"
 	"maps"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
 
 	"github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/automation/trace"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/dtutil"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/template"
 )
 
 func strList(v any) []string {
@@ -28,11 +32,11 @@ func strList(v any) []string {
 // eachEntity is the loop of state_from_config and
 // async_numeric_state_from_config: test reports whether one entity
 // matches; with any, one match is enough.
-func eachEntity(typ string, ids []string, matchAny bool, test func(string) (bool, error)) (Result, error) {
+func eachEntity(ctx context.Context, vars map[string]any, typ string, ids []string, matchAny bool, test func(context.Context, string) (bool, error)) (Result, error) {
 	var errs []Error
 	result := !matchAny
 	for i, id := range ids {
-		ok, err := test(id)
+		ok, err := entityStep(ctx, vars, i, func(ctx context.Context) (bool, error) { return test(ctx, id) })
 		if err != nil {
 			ce, isCond := err.(Error)
 			if !isCond {
@@ -75,15 +79,15 @@ func (e *Env) stateFromConfig(config *pyval.Dict) Checker {
 	match, _ := config.GetStr("match")
 	matchAny := match == "any"
 	entityIDs := strList(ids)
-	return CheckerFunc(func(vars map[string]any) (Result, error) {
-		return eachEntity("state", entityIDs, matchAny, func(id string) (bool, error) {
-			return e.State(id, reqStates, forPeriod, attribute, vars)
+	return CheckerFunc(func(ctx context.Context, vars map[string]any) (Result, error) {
+		return eachEntity(ctx, vars, "state", entityIDs, matchAny, func(ctx context.Context, id string) (bool, error) {
+			return e.State(ctx, id, reqStates, forPeriod, attribute, vars)
 		})
 	})
 }
 
-// State is condition.state for one entity.
-func (e *Env) State(entityID string, reqStates []any, forPeriod any, attribute *string, vars map[string]any) (bool, error) {
+// State is condition.state for one entity; ctx gets the trace result.
+func (e *Env) State(ctx context.Context, entityID string, reqStates []any, forPeriod any, attribute *string, vars map[string]any) (bool, error) {
 	st := e.Hass.States.Get(entityID)
 	if st == nil {
 		return false, msgf("state", "unknown entity "+entityID)
@@ -92,13 +96,15 @@ func (e *Env) State(entityID string, reqStates []any, forPeriod any, attribute *
 	if attribute != nil {
 		v, ok := st.Attributes.GetStr(*attribute)
 		if !ok {
+			trace.SetResult(ctx, "result", false, "message", "attribute '"+*attribute+"' of entity "+entityID+" does not exist")
 			return false, nil
 		}
 		value = v
 	}
 	isState := false
+	var want any
 	for _, req := range reqStates {
-		want := req
+		want = req
 		if s, ok := req.(string); ok && cv.InputEntityID.MatchString(s) {
 			ref := e.Hass.States.Get(s)
 			if ref == nil {
@@ -111,6 +117,7 @@ func (e *Env) State(entityID string, reqStates []any, forPeriod any, attribute *
 		}
 	}
 	if forPeriod == nil || !isState {
+		trace.SetResult(ctx, "result", isState, "state", value, "wanted_state", want)
 		return isState, nil
 	}
 	rendered, err := cv.RenderComplex(forPeriod, vars, false)
@@ -121,7 +128,10 @@ func (e *Env) State(entityID string, reqStates []any, forPeriod any, attribute *
 	if err != nil {
 		return false, msgf("state", "schema error: "+err.Error())
 	}
-	return e.now().Add(-period.(pyval.TimeDelta).Duration()).After(st.LastChanged), nil
+	duration := e.now().Add(-period.(pyval.TimeDelta).Duration())
+	ok := duration.After(st.LastChanged)
+	trace.SetResult(ctx, "result", ok, "state", value, "duration", pyval.FromInstant(duration, dtutil.Zone(time.UTC)))
+	return ok, nil
 }
 
 // numericStateFromConfig is async_numeric_state_from_config.
@@ -133,9 +143,9 @@ func (e *Env) numericStateFromConfig(config *pyval.Dict) Checker {
 	t, _ := tpl.(*cv.Template)
 	attribute := optStr(config, "attribute")
 	entityIDs := strList(ids)
-	return CheckerFunc(func(vars map[string]any) (Result, error) {
-		return eachEntity("numeric_state", entityIDs, false, func(id string) (bool, error) {
-			return e.NumericState(id, below, above, t, vars, attribute)
+	return CheckerFunc(func(ctx context.Context, vars map[string]any) (Result, error) {
+		return eachEntity(ctx, vars, "numeric_state", entityIDs, false, func(ctx context.Context, id string) (bool, error) {
+			return e.NumericState(ctx, id, below, above, t, vars, attribute)
 		})
 	})
 }
@@ -144,12 +154,12 @@ func unavailable(s string) bool { return s == entity.StateUnavailable || s == en
 
 // NumericState is condition.async_numeric_state for one entity; below and
 // above are nil, a float64 or an entity id.
-func (e *Env) NumericState(entityID string, below, above any, tpl *cv.Template, vars map[string]any, attribute *string) (bool, error) {
+func (e *Env) NumericState(ctx context.Context, entityID string, below, above any, tpl *cv.Template, vars map[string]any, attribute *string) (bool, error) {
 	st := e.Hass.States.Get(entityID)
 	if st == nil {
 		return false, msgf("numeric_state", "unknown entity "+entityID)
 	}
-	return e.numericState(st, e.stateVar(tpl, entityID), below, above, tpl, vars, attribute)
+	return e.numericState(ctx, st, e.stateVar(tpl, entityID), below, above, tpl, vars, attribute)
 }
 
 func (e *Env) stateVar(tpl *cv.Template, entityID string) any {
@@ -161,15 +171,16 @@ func (e *Env) stateVar(tpl *cv.Template, entityID string) any {
 
 // NumericStateOf is condition.async_numeric_state with a State object:
 // value_template sees it as state.
-func (e *Env) NumericStateOf(st *core.State, below, above any, tpl *cv.Template, vars map[string]any, attribute *string) (bool, error) {
-	return e.numericState(st, st, below, above, tpl, vars, attribute)
+func (e *Env) NumericStateOf(ctx context.Context, st *core.State, below, above any, tpl *cv.Template, vars map[string]any, attribute *string) (bool, error) {
+	return e.numericState(ctx, st, st, below, above, tpl, vars, attribute)
 }
 
-func (e *Env) numericState(st *core.State, stateVar, below, above any, tpl *cv.Template, vars map[string]any, attribute *string) (bool, error) {
+func (e *Env) numericState(ctx context.Context, st *core.State, stateVar, below, above any, tpl *cv.Template, vars map[string]any, attribute *string) (bool, error) {
 	const typ = "numeric_state"
 	entityID := st.EntityID
 	if attribute != nil {
 		if _, ok := st.Attributes.GetStr(*attribute); !ok {
+			trace.SetResult(ctx, "result", false, "message", "attribute '"+*attribute+"' of entity "+entityID+" does not exist")
 			return false, nil
 		}
 	}
@@ -190,6 +201,7 @@ func (e *Env) numericState(st *core.State, stateVar, below, above any, tpl *cv.T
 		value = st.State
 	}
 	if value == nil || pyval.Equal(value, entity.StateUnavailable) || pyval.Equal(value, entity.StateUnknown) {
+		trace.SetResult(ctx, "result", false, "message", "value '"+pyval.Str(value)+"' is non-numeric and treated as False")
 		return false, nil
 	}
 	f, err := pyval.PyFloat(value)
@@ -197,6 +209,8 @@ func (e *Env) numericState(st *core.State, stateVar, below, above any, tpl *cv.T
 		return false, msgf(typ, "entity "+entityID+" state '"+pyval.Str(value)+"' cannot be processed as a number")
 	}
 	bound := func(which string, limit any, fails func(f, b float64) bool) (bool, error) {
+		var wanted any
+		var bf float64
 		switch b := limit.(type) {
 		case nil:
 			return true, nil
@@ -208,29 +222,59 @@ func (e *Env) numericState(st *core.State, stateVar, below, above any, tpl *cv.T
 			if unavailable(ref.State) {
 				return false, nil
 			}
-			bf, err := pyval.PyFloat(ref.State)
-			if err != nil {
+			var err error
+			if bf, err = pyval.PyFloat(ref.State); err != nil {
 				return false, msgf(typ, "the '"+which+"' entity "+b+" state '"+ref.State+"' cannot be processed as a number")
 			}
-			return !fails(f, bf), nil
+			wanted = bf
 		default:
-			bf, _ := pyval.AsFloat(b)
-			return !fails(f, bf), nil
+			bf, _ = pyval.AsFloat(b)
+			wanted = b
 		}
+		if fails(f, bf) {
+			trace.SetResult(ctx, "result", false, "state", f, "wanted_state_"+which, wanted)
+			return false, nil
+		}
+		return true, nil
 	}
 	if ok, err := bound("below", below, func(f, b float64) bool { return f >= b }); !ok || err != nil {
 		return false, err
 	}
-	return bound("above", above, func(f, b float64) bool { return f <= b })
+	if ok, err := bound("above", above, func(f, b float64) bool { return f <= b }); !ok || err != nil {
+		return false, err
+	}
+	trace.SetResult(ctx, "result", true, "state", f)
+	return true, nil
 }
 
-// Template is condition.async_template: whether tpl renders "true".
+// Template is condition.async_template(trace_result=False): whether tpl
+// renders "true".
 func Template(tpl *cv.Template, vars map[string]any) (bool, error) {
 	out, err := tpl.RenderString(vars)
 	if err != nil {
 		return false, msgf("template", err.Error())
 	}
 	return strings.ToLower(out) == "true", nil
+}
+
+// templateTraced is condition.async_template: the result and the
+// entities the render read go to the trace (entities sorted; HA's come
+// from a set).
+func templateTraced(ctx context.Context, tpl *cv.Template, vars map[string]any) (bool, error) {
+	if trace.Top(ctx) == nil {
+		return Template(tpl, vars)
+	}
+	info, rendered := tpl.Env().RenderToInfo(tpl.Src, vars, template.RenderOptions{})
+	if info.Err != nil {
+		return false, msgf("template", template.AsError(info.Err).Error())
+	}
+	ok := strings.ToLower(rendered) == "true"
+	ents := pyval.NewList()
+	for _, id := range slices.Sorted(maps.Keys(info.Entities)) {
+		ents.Items = append(ents.Items, id)
+	}
+	trace.SetResult(ctx, "result", ok, "entities", ents)
+	return ok, nil
 }
 
 var weekdays = [...]string{"mon", "tue", "wed", "thu", "fri", "sat", "sun"}
@@ -313,7 +357,7 @@ func (e *Env) timeBound(which string, v any, loc *time.Location) (t pyval.Time, 
 
 // Time is condition.time: before and after are nil, a pyval.Time or an
 // entity id; weekday is nil, a string or a list.
-func (e *Env) Time(before, after, weekday any) (bool, error) {
+func (e *Env) Time(ctx context.Context, before, after, weekday any) (bool, error) {
 	loc := e.location()
 	now := e.now().In(loc)
 	nowTime := micros(timeOf(now))
@@ -334,6 +378,7 @@ func (e *Env) Time(before, after, weekday any) (bool, error) {
 		b = t
 	}
 	am, bm := micros(a), micros(b)
+	trace.UpdateResult(ctx, "after", a, "now_time", timeOf(now), "before", b)
 	if am < bm {
 		if !(am <= nowTime && nowTime < bm) {
 			return false, nil
@@ -343,6 +388,7 @@ func (e *Env) Time(before, after, weekday any) (bool, error) {
 	}
 	if weekday != nil {
 		day := weekdays[(int(now.Weekday())+6)%7]
+		trace.UpdateResult(ctx, "weekday", weekday, "now_weekday", day)
 		if s, ok := weekday.(string); ok && s != day {
 			return false, nil
 		}

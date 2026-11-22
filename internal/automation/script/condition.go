@@ -1,9 +1,11 @@
 package script
 
 import (
+	"context"
 	"log/slog"
 
 	"github.com/gonzalop/hago/internal/automation/condition"
+	"github.com/gonzalop/hago/internal/automation/trace"
 	"github.com/gonzalop/hago/internal/pyval"
 )
 
@@ -36,7 +38,7 @@ func (s *Script) getCondition(config *pyval.Dict, dropEnabled bool) (condition.C
 }
 
 // condition is _async_step_condition.
-func (r *run) condition() error {
+func (r *run) condition(ctx context.Context) error {
 	name, _ := r.action.GetStr("condition")
 	last := aliasOr(r.action, pyval.Str(name))
 	r.s.setLastAction(&last)
@@ -45,7 +47,8 @@ func (r *run) condition() error {
 	if err != nil {
 		return err
 	}
-	check, err := cond.Check(r.vars.Map())
+	trace.Top(ctx).SetReuseByChild()
+	check, err := cond.Check(ctx, r.vars.Map())
 	if err != nil {
 		ce, ok := err.(condition.Error)
 		if !ok {
@@ -55,6 +58,7 @@ func (r *run) condition() error {
 		check = condition.False
 	}
 	r.log(slog.LevelDebug, "Test condition %s: %s", last, check.PyRepr())
+	trace.UpdateResult(ctx, "result", check.PyValue())
 	if check != condition.True {
 		return conditionFail{}
 	}

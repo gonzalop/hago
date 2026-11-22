@@ -5,10 +5,12 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"strconv"
 	"sync"
 	"time"
 
 	"github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/automation/trace"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
@@ -88,20 +90,27 @@ func (r *run) execute(ctx context.Context) (*Result, error) {
 	}
 	r.log(level, "Running %s", r.s.runningDescription)
 	var response any
+	finished := true
 	for i, a := range r.s.Sequence {
 		r.step, r.action = i, a
 		if r.stop.Done() {
+			trace.SetExecution(ctx, "cancelled", nil)
+			finished = false
 			break
 		}
 		if err := r.runStep(ctx, false); err != nil {
+			finished = false
 			var stop *stopScript
 			switch {
 			case errors.As(err, new(*abortScript)):
+				trace.SetExecution(ctx, "aborted", nil)
 				if !r.s.topLevel {
 					return nil, err
 				}
 			case errors.As(err, new(conditionFail)):
+				trace.SetExecution(ctx, "aborted", nil)
 			case errors.As(err, &stop):
+				trace.SetExecution(ctx, "finished", stop.response)
 				if !r.s.topLevel {
 					return nil, err
 				}
@@ -110,10 +119,16 @@ func (r *run) execute(ctx context.Context) (*Result, error) {
 					r.conversationResponse = stop.conversationResponse
 				}
 			default:
+				if !errors.Is(err, ErrCancelled) {
+					trace.SetExecution(ctx, "error", nil)
+				}
 				return nil, err
 			}
 			break
 		}
+	}
+	if finished {
+		trace.SetExecution(ctx, "finished", nil)
 	}
 	return &Result{ConversationResponse: r.conversationResponse, ServiceResponse: response, Variables: r.vars.Local()}, nil
 }
@@ -140,12 +155,17 @@ func (r *run) finish() {
 	r.stopped.Set()
 }
 
+// actionTraceNodeMaxLen is ACTION_TRACE_NODE_MAX_LEN.
+const actionTraceNodeMaxLen = 20
+
 // runStep is _async_step.
-func (r *run) runStep(ctx context.Context, logExceptions bool) error {
+func (r *run) runStep(ctx context.Context, logExceptions bool) (err error) {
 	continueOnError := false
 	if v, ok := r.action.GetStr("continue_on_error"); ok {
 		continueOnError = pyval.Truthy(v)
 	}
+	ctx, el := r.traceAction(trace.WithPath(ctx, strconv.Itoa(r.step)))
+	defer func() { traceActionExit(el, err) }()
 	if r.stop.Done() {
 		return nil
 	}
@@ -155,7 +175,7 @@ func (r *run) runStep(ctx context.Context, logExceptions bool) error {
 		if t, isTpl := e.(*cv.Template); isTpl {
 			out, err := t.Render(r.vars.Map())
 			if err != nil {
-				if herr := r.handleException(err, continueOnError, r.logExceptions || logExceptions); herr != nil {
+				if herr := r.handleException(el, err, continueOnError, r.logExceptions || logExceptions); herr != nil {
 					return herr
 				}
 			} else {
@@ -164,13 +184,56 @@ func (r *run) runStep(ctx context.Context, logExceptions bool) error {
 		}
 		if !pyval.Truthy(enabled) {
 			r.log(slog.LevelDebug, "Skipped disabled step %s", aliasOr(r.action, action))
+			trace.SetResult(ctx, "enabled", false)
 			return nil
 		}
 	}
-	if err := r.dispatch(ctx, action); err != nil {
-		return r.handleException(err, continueOnError, r.logExceptions || logExceptions)
+	err = r.dispatch(ctx, action)
+	if err != nil {
+		err = r.handleException(el, err, continueOnError, r.logExceptions || logExceptions)
 	}
-	return nil
+	if el != nil {
+		el.UpdateVariables(ctx, r.vars.NonParallel())
+	}
+	return err
+}
+
+// traceAction is trace_action's enter: the step's element, pushed on the
+// returned context, and its breakpoint.
+func (r *run) traceAction(ctx context.Context) (context.Context, *trace.Element) {
+	if trace.Current(ctx) == nil {
+		return ctx, nil
+	}
+	path := trace.Path(ctx)
+	el := trace.NewElement(ctx, r.vars.NonParallel(), path)
+	trace.Append(ctx, el, actionTraceNodeMaxLen)
+	ctx = trace.Push(ctx, el)
+	if id := trace.GetID(ctx); id != nil && r.s.e.debug.hasBreakpoint(id.Key, id.RunID, path) {
+		r.s.e.debug.pause(ctx, r.s.e.Hass, id.Key, id.RunID, path, r.stop)
+	}
+	return ctx, el
+}
+
+// traceActionExit is trace_action's exit: the error the step raised.
+func traceActionExit(el *trace.Element, err error) {
+	if el == nil || err == nil {
+		return
+	}
+	switch x := err.(type) {
+	case *abortScript:
+		if x.cause != nil {
+			el.SetError(x.cause)
+		} else {
+			el.SetError(x)
+		}
+	case conditionFail:
+		el.SetError(nil)
+	case *stopScript:
+	default:
+		if !errors.Is(err, ErrCancelled) {
+			el.SetError(err)
+		}
+	}
 }
 
 func (r *run) dispatch(ctx context.Context, action string) error {
@@ -178,7 +241,7 @@ func (r *run) dispatch(ctx context.Context, action string) error {
 	case cv.ActionCallService:
 		return r.callService(ctx)
 	case cv.ActionCondition:
-		return r.condition()
+		return r.condition(ctx)
 	case cv.ActionChoose:
 		return r.choose(ctx)
 	case cv.ActionIf:
@@ -194,15 +257,15 @@ func (r *run) dispatch(ctx context.Context, action string) error {
 	case cv.ActionDelay:
 		return r.delay(ctx)
 	case cv.ActionEvent:
-		return r.event()
+		return r.event(ctx)
 	case cv.ActionScene:
 		return r.scene(ctx)
 	case cv.ActionSequence:
 		return r.sequence(ctx)
 	case cv.ActionSetConversationResponse:
-		return r.setConversationResponse()
+		return r.setConversationResponse(ctx)
 	case cv.ActionStop:
-		return r.stopAction()
+		return r.stopAction(ctx)
 	case cv.ActionVariables:
 		return r.variables()
 	}
@@ -210,8 +273,9 @@ func (r *run) dispatch(ctx context.Context, action string) error {
 	return &core.HomeAssistantError{Msg: "hago does not run " + action + " actions yet"}
 }
 
-// handleException is _handle_exception: nil when the run continues.
-func (r *run) handleException(err error, continueOnError, logExceptions bool) error {
+// handleException is _handle_exception: nil when the run continues, the
+// error marked on the step's trace element.
+func (r *run) handleException(el *trace.Element, err error, continueOnError, logExceptions bool) error {
 	if errors.Is(err, ErrCancelled) {
 		return err
 	}
@@ -227,6 +291,7 @@ func (r *run) handleException(err error, continueOnError, logExceptions bool) er
 	if isConfigurationError(err) || !isHomeAssistantError(err) {
 		return err
 	}
+	el.SetError(err)
 	return nil
 }
 
@@ -310,6 +375,7 @@ func (c *cancelScope) cancel() {
 func (r *run) runScript(ctx context.Context, sub *Script, parallel bool) error {
 	if !sub.enabled {
 		r.log(slog.LevelInfo, "Skipping disabled script: %s", sub.Name)
+		trace.SetResult(ctx, "enabled", false)
 		return nil
 	}
 	var res *Result
@@ -327,9 +393,13 @@ func (r *run) runScript(ctx context.Context, sub *Script, parallel bool) error {
 	return nil
 }
 
-func (r *run) stopAction() error {
+func (r *run) stopAction(ctx context.Context) error {
 	stop, _ := r.action.GetStr("stop")
-	isErr, _ := r.action.GetStr("error")
+	isErr, ok := r.action.GetStr("error")
+	if !ok {
+		isErr = false
+	}
+	trace.SetResult(ctx, "stop", stop, "error", isErr)
 	msg := pyval.Str(stop)
 	if pyval.Truthy(isErr) {
 		r.log(slog.LevelInfo, "Error script sequence: %s", msg)
@@ -340,7 +410,7 @@ func (r *run) stopAction() error {
 	if rv, ok := r.action.GetStr("response_variable"); ok {
 		v, found := r.vars.Get(rv.(string))
 		if !found {
-			return &abortScript{msg: fmt.Sprintf("Response variable '%s' is not defined", rv)}
+			return &abortScript{msg: fmt.Sprintf("Response variable '%s' is not defined", rv), cause: keyError{rv}}
 		}
 		response = v
 	}
@@ -358,23 +428,23 @@ func (r *run) variables() error {
 	return nil
 }
 
-func (r *run) setConversationResponse() error {
+func (r *run) setConversationResponse(ctx context.Context) error {
 	r.stepLog("setting conversation response", nil)
 	v, _ := r.action.GetStr("set_conversation_response")
-	t, ok := v.(*cv.Template)
-	if !ok {
+	if t, ok := v.(*cv.Template); ok {
+		out, err := t.RenderString(r.vars.Map())
+		if err != nil {
+			return err
+		}
+		r.conversationResponse = out
+	} else {
 		r.conversationResponse = nil
-		return nil
 	}
-	out, err := t.RenderString(r.vars.Map())
-	if err != nil {
-		return err
-	}
-	r.conversationResponse = out
+	trace.SetResult(ctx, "conversation_response", r.conversationResponse)
 	return nil
 }
 
-func (r *run) event() error {
+func (r *run) event(ctx context.Context) error {
 	name, _ := r.action.GetStr("event")
 	r.stepLog(aliasOr(r.action, pyval.Str(name)), nil)
 	data := pyval.NewDict()
@@ -395,12 +465,14 @@ func (r *run) event() error {
 			}
 		}
 	}
+	trace.SetResult(ctx, "event", name, "event_data", data)
 	return r.s.e.Hass.Bus.Fire(pyval.Str(name), data, core.OriginLocal, r.hctx)
 }
 
 func (r *run) scene(ctx context.Context) error {
 	r.stepLog("activate scene", nil)
 	sc, _ := r.action.GetStr("scene")
+	trace.SetResult(ctx, "scene", sc)
 	_, err := r.s.e.Hass.Services.Call(ctx, "scene", "turn_on", pyval.DictOf("entity_id", sc),
 		core.CallOptions{Blocking: true, Context: r.hctx})
 	return err
@@ -428,13 +500,19 @@ func (r *run) delay(ctx context.Context) error {
 	r.stepLog("delay "+pyval.Str(d), nil)
 	r.changed()
 	dur := d.Duration()
+	delay := d.TotalSeconds()
 	if dur <= 0 {
+		trace.SetResult(ctx, "delay", delay, "done", true)
 		return nil
 	}
+	trace.SetResult(ctx, "delay", delay, "done", false)
 	h := r.s.e.Hass
 	timeout := core.NewFuture()
 	cancel := h.CallLater(dur, func(time.Time) { timeout.Set() })
 	defer cancel()
 	h.Wait(ctx, r.stop, timeout)
+	if timeout.Done() {
+		trace.SetResult(ctx, "delay", delay, "done", true)
+	}
 	return nil
 }

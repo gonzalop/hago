@@ -11,6 +11,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/automation/condition"
 	"github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/automation/trace"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/template"
@@ -77,11 +78,25 @@ func (s *Script) stepName(action *pyval.Dict, def string, step int) string {
 }
 
 // testConditions is _test_conditions: None (condition.None) when a
-// condition failed with a ConditionError.
-func (r *run) testConditions(conds []condition.Checker, name string) (condition.Result, error) {
+// condition failed with a ConditionError. The test is traced at the
+// current path (trace_condition_function), each condition under
+// condPath ("" for name).
+func (r *run) testConditions(ctx context.Context, conds []condition.Checker, name, condPath string) (res condition.Result, err error) {
+	if condPath == "" {
+		condPath = name
+	}
 	vars := r.vars.Map()
+	ctx, el := trace.Condition(ctx, condition.Snapshot(ctx, vars))
+	defer func() {
+		if err != nil {
+			el.SetError(err)
+			return
+		}
+		el.UpdateResult("result", res.PyValue())
+	}()
+	ctx = trace.WithPath(ctx, condPath)
 	for i, c := range conds {
-		res, err := c.Check(vars)
+		res, err := c.Check(trace.WithPath(ctx, strconv.Itoa(i)), vars)
 		if err != nil {
 			ce, ok := err.(condition.Error)
 			if !ok {
@@ -105,7 +120,7 @@ func (r *run) sequence(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	return r.runScript(ctx, d.scripts[0], false)
+	return r.runScript(trace.WithPath(ctx, "sequence"), d.scripts[0], false)
 }
 
 // choose is _async_step_choose.
@@ -135,17 +150,21 @@ func (r *run) choose(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
+	cctx := trace.WithPath(ctx, "choose")
 	for i, conds := range d.conds {
-		res, err := r.testConditions(conds, "choose")
+		ictx := trace.WithPath(cctx, strconv.Itoa(i))
+		res, err := r.testConditions(ictx, conds, "choose", "conditions")
 		if err != nil {
 			return err
 		}
 		if res == condition.True {
-			return r.runScript(ctx, d.scripts[i], false)
+			trace.SetResult(ictx, "choice", int64(i))
+			return r.runScript(trace.WithPath(ictx, "sequence"), d.scripts[i], false)
 		}
 	}
 	if def := d.scripts[len(d.scripts)-1]; def != nil {
-		return r.runScript(ctx, def, false)
+		trace.SetResult(ctx, "choice", "default")
+		return r.runScript(trace.WithPath(ctx, "default"), def, false)
 	}
 	return nil
 }
@@ -169,15 +188,17 @@ func (r *run) ifStep(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	res, err := r.testConditions(d.conds[0], "if")
+	res, err := r.testConditions(trace.WithPath(ctx, "if"), d.conds[0], "if", "condition")
 	if err != nil {
 		return err
 	}
 	if res == condition.True {
-		return r.runScript(ctx, d.scripts[0], false)
+		trace.SetResult(ctx, "choice", "then")
+		return r.runScript(trace.WithPath(ctx, "then"), d.scripts[0], false)
 	}
 	if d.scripts[1] != nil {
-		return r.runScript(ctx, d.scripts[1], false)
+		trace.SetResult(ctx, "choice", "else")
+		return r.runScript(trace.WithPath(ctx, "else"), d.scripts[1], false)
 	}
 	return nil
 }
@@ -211,10 +232,12 @@ func (r *run) parallel(ctx context.Context) error {
 	h := r.s.e.Hass
 	errs := make([]error, len(d.scripts))
 	dones := make([]*core.Future, len(d.scripts))
+	pctx := trace.WithPath(ctx, "parallel")
 	for i, sub := range d.scripts {
 		done := core.NewFuture()
 		dones[i] = done
-		h.GoEager(ctx, func(ctx context.Context) {
+		bctx := trace.Fork(trace.WithPath(pctx, strconv.Itoa(i), "sequence"))
+		h.GoEager(bctx, func(ctx context.Context) {
 			errs[i] = r.runScript(ctx, sub, true)
 			done.Set()
 		})
@@ -260,6 +283,7 @@ func pyInt(v any) (int64, error) {
 
 // repeat is _async_step_repeat.
 func (r *run) repeat(ctx context.Context) error {
+	ctx = trace.WithPath(ctx, "repeat")
 	outer := r.vars
 	r.vars = r.vars.EnterScope(false)
 	defer func() { r.vars = outer }()
@@ -286,7 +310,7 @@ func (r *run) repeat(ctx context.Context) error {
 	}
 	runSeq := func(i int, extra string) error {
 		r.log(slog.LevelDebug, "Repeating %s: Iteration %d%s", description, i, extra)
-		return r.runScript(ctx, sub, false)
+		return r.runScript(trace.WithPath(ctx, "sequence"), sub, false)
 	}
 	if c, ok := repeat.GetStr("count"); ok {
 		var count int64
@@ -358,7 +382,7 @@ func (r *run) repeat(ctx context.Context) error {
 			if r.stop.Done() {
 				return nil
 			}
-			res, err := r.testConditions(conds, "while")
+			res, err := r.testConditions(ctx, conds, "while", "")
 			if err != nil {
 				return err
 			}
@@ -394,7 +418,7 @@ func (r *run) repeat(ctx context.Context) error {
 		if r.stop.Done() {
 			return nil
 		}
-		res, err := r.testConditions(conds, "until")
+		res, err := r.testConditions(ctx, conds, "until", "")
 		if err != nil {
 			return err
 		}

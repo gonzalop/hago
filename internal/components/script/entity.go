@@ -2,13 +2,14 @@ package script
 
 import (
 	"context"
-	"crypto/rand"
-	"encoding/hex"
+	"errors"
 	"sync"
 	"time"
 
 	acv "github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/automation/script"
+	"github.com/gonzalop/hago/internal/automation/trace"
+	tracecomp "github.com/gonzalop/hago/internal/components/trace"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/dtutil"
 	"github.com/gonzalop/hago/internal/entity"
@@ -36,6 +37,8 @@ type Entity struct {
 	script      *script.Script
 	description string
 	fields      any
+	// storedTraces is trace: stored_traces.
+	storedTraces int
 
 	mu      sync.Mutex
 	changed *core.Future // _changed: set by the change listener
@@ -45,6 +48,12 @@ func (s *Scripts) newEntity(ic *itemConfig) *Entity {
 	c := ic.conf
 	e := &Entity{s: s, id: ic.key, raw: ic.raw, changed: core.NewFuture()}
 	e.description = pyval.Str(get(c, "description"))
+	e.storedTraces = tracecomp.DefaultStoredTraces
+	if tc, ok := get(c, "trace").(*pyval.Dict); ok {
+		if n, ok := pyval.AsIndex(get(tc, "stored_traces")); ok {
+			e.storedTraces = n
+		}
+	}
 	e.fields = get(c, "fields")
 	name := ic.key
 	if alias, ok := c.GetStr("alias"); ok {
@@ -138,20 +147,27 @@ func (e *Entity) startRun(ctx context.Context, variables *pyval.Dict, hctx *core
 	e.changed = changed
 	e.mu.Unlock()
 	h := e.Hass()
-	h.GoEager(context.Background(), func(ctx context.Context) { _, _ = e.run(ctx, variables, hctx) })
+	// A new task: it keeps the caller's trace (to link the run from it)
+	// but not its script stack or cancellation.
+	h.GoEager(trace.Carry(context.Background(), ctx), func(ctx context.Context) { _, _ = e.run(ctx, variables, hctx) })
 	h.Wait(ctx, changed)
 	return nil, nil
 }
 
-// run is _async_run.
-//
-// shortcut: no traces (5g); run_id is a fresh random id.
-func (e *Entity) run(ctx context.Context, variables *pyval.Dict, hctx *core.Context) (*script.Result, error) {
+// run is _async_run, traced (trace_script).
+func (e *Entity) run(ctx context.Context, variables *pyval.Dict, hctx *core.Context) (res *script.Result, err error) {
 	h := e.Hass()
-	var runID [16]byte
-	_, _ = rand.Read(runID[:])
+	ctx, st := tracecomp.NewActionTrace(ctx, h, Domain, &e.id, e.raw, nil, hctx)
+	e.s.traces.Store(st, e.storedTraces)
+	ctx = st.Begin(ctx)
+	defer func() {
+		if err != nil && !errors.Is(err, script.ErrCancelled) {
+			st.SetError(err)
+		}
+		st.Finished(ctx)
+	}()
 	_ = h.Bus.Fire(EventScriptStarted, pyval.DictOf("name", e.script.Name, "entity_id", e.EntityID(),
-		"item_id", e.id, "run_id", hex.EncodeToString(runID[:])), core.OriginLocal, hctx)
+		"item_id", e.id, "run_id", st.RunID()), core.OriginLocal, hctx)
 	var this any
 	if st := h.States.Get(e.EntityID()); st != nil {
 		this = st.AsDict()
@@ -163,7 +179,7 @@ func (e *Entity) run(ctx context.Context, variables *pyval.Dict, hctx *core.Cont
 			_ = vars.Set(k, v)
 		}
 	}
-	return e.script.Run(ctx, vars, hctx, nil)
+	return e.script.Run(trace.WithPath(ctx, "sequence"), vars, hctx, nil)
 }
 
 // serviceHandler is _service_handler: script.<key>.

@@ -416,10 +416,10 @@ func attachNumericState(e *Env, config *pyval.Dict, action Action, info *Info) (
 			"below", below, "above", above, "attribute", attribute))
 	}
 	check := func(entity string, st *core.State) (bool, error) {
-		return e.Cond.NumericStateOf(st, below, above, tpl, variables(entity), attr)
+		return e.Cond.NumericStateOf(context.Background(), st, below, above, tpl, variables(entity), attr)
 	}
 	for _, id := range ids {
-		ok, err := e.Cond.NumericState(id, below, above, tpl, variables(id), attr)
+		ok, err := e.Cond.NumericState(context.Background(), id, below, above, tpl, variables(id), attr)
 		if err != nil {
 			h.Log.Warn("Error initializing '"+info.Name+"' trigger: "+err.Error(), "logger", loggerNumericState)
 			continue

@@ -37,7 +37,8 @@ type Conn struct {
 	// invalid.
 	Remote netip.Addr
 
-	sock *socket
+	sock  *socket
+	local func([]byte) // the sink of a LocalConn
 
 	mu        sync.Mutex
 	subs      map[any]func()
@@ -68,6 +69,10 @@ func (c *Conn) Send(msg any) {
 		b = marshal(m)
 	default:
 		panic("wsapi: Send of unsupported type")
+	}
+	if c.sock == nil {
+		c.local(b)
+		return
 	}
 	c.sock.send(b)
 }
@@ -126,8 +131,9 @@ func (c *Conn) setSupportedFeatures(f *pyval.Dict) {
 	c.mu.Lock()
 	c.features = f
 	c.mu.Unlock()
-	_, ok := f.GetStr("coalesce_messages")
-	c.sock.coalesce.Store(ok)
+	if _, ok := f.GetStr("coalesce_messages"); c.sock != nil {
+		c.sock.coalesce.Store(ok)
+	}
 }
 
 // DeferAuthClose runs fn; if it revokes the connection's own token, the
@@ -141,7 +147,7 @@ func (c *Conn) DeferAuthClose(fn func()) {
 	c.deferring--
 	revoked := c.revoked
 	c.mu.Unlock()
-	if revoked {
+	if revoked && c.sock != nil {
 		c.Hass.CallLater(authCloseDelay, func(time.Time) { c.sock.cancel() })
 	}
 }
@@ -151,7 +157,9 @@ func (c *Conn) authRevoked() {
 	c.mu.Lock()
 	if c.deferring == 0 {
 		c.mu.Unlock()
-		c.sock.cancel()
+		if c.sock != nil {
+			c.sock.cancel()
+		}
 		return
 	}
 	c.revoked = true
@@ -426,8 +434,10 @@ func nestedGet(data any, path []any) any {
 	for _, p := range path {
 		switch d := data.(type) {
 		case *pyval.Dict:
-			if _, isGroup := p.(schema.Group); isGroup {
-				return nil
+			// A group is probatio's VirtualPathComponent: a str of the
+			// group's name (shown as <name>), looked up as such.
+			if g, isGroup := p.(schema.Group); isGroup {
+				p = string(g)
 			}
 			v, ok := d.Get(p)
 			if !ok {

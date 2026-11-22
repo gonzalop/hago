@@ -2,9 +2,12 @@ package script
 
 import (
 	"context"
+	"errors"
 	"fmt"
-	"github.com/gonzalop/hago/internal/automation/condition"
 	"strings"
+
+	"github.com/gonzalop/hago/internal/automation/condition"
+	"github.com/gonzalop/hago/internal/automation/trace"
 
 	"github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/core"
@@ -18,6 +21,11 @@ import (
 type ServiceParams struct {
 	Domain, Service string
 	Data, Target    *pyval.Dict
+}
+
+// Dict is the params as a dict (domain, service, service_data, target).
+func (p *ServiceParams) Dict() *pyval.Dict {
+	return pyval.DictOf("domain", p.Domain, "service", p.Service, "service_data", p.Data, "target", p.Target)
 }
 
 func haErr(format string, args ...any) error {
@@ -115,6 +123,25 @@ func (e *Engine) renderTarget(conf any, vars map[string]any, target *pyval.Dict)
 	return nil
 }
 
+// mergeTarget is the service_data.update(target) of ServiceRegistry.async_call,
+// which the trace's params show: it happens once the action is found and
+// the response request is valid.
+func mergeTarget(p *ServiceParams, err error) {
+	if p.Target.Len() == 0 {
+		return
+	}
+	if _, ok := errors.AsType[*core.ServiceNotFound](err); ok {
+		return
+	}
+	if _, ok := errors.AsType[*core.ServiceValidationError](err); ok {
+		return
+	}
+	for i := range p.Target.Len() {
+		k, v := p.Target.At(i)
+		_ = p.Data.Set(k, v)
+	}
+}
+
 // callService is _async_step_call_service.
 func (r *run) callService(ctx context.Context) error {
 	r.stepLog("call service", nil)
@@ -136,6 +163,8 @@ func (r *run) callService(ctx context.Context) error {
 			}
 		}
 	}
+	running := (p.Domain == "automation" && p.Service == "trigger") || p.Domain == "python_script" || p.Domain == "script"
+	trace.SetResult(ctx, "params", p.Dict(), "running_script", running)
 	var resp *pyval.Dict
 	err = r.long(ctx, func(ctx context.Context) error {
 		var err error
@@ -143,6 +172,7 @@ func (r *run) callService(ctx context.Context) error {
 			core.CallOptions{Blocking: true, Context: r.hctx, Target: p.Target, ReturnResponse: hasRV})
 		return err
 	})
+	mergeTarget(p, err)
 	if err != nil {
 		if err == ErrCancelled || isConfigurationError(err) || isHomeAssistantError(err) {
 			return err

@@ -3,9 +3,9 @@
 // automations.yaml), their triggers, conditions and actions, and the
 // trigger, turn_on, turn_off, toggle and reload actions.
 //
-// shortcut: no blueprints (5l), no traces (5g), no logbook descriptions,
-// no referenced entities/devices/areas/floors/labels (search), no
-// reproduce_state and no did_not_trigger reporting yet.
+// shortcut: no blueprints (5l), no logbook descriptions, no referenced
+// entities/devices/areas/floors/labels (search), no reproduce_state and
+// no did_not_trigger reporting (not-triggered traces) yet.
 package automation
 
 import (
@@ -15,6 +15,7 @@ import (
 
 	acv "github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/automation/script"
+	tracecomp "github.com/gonzalop/hago/internal/components/trace"
 	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
@@ -54,6 +55,7 @@ type Automations struct {
 	comp   *entity.Component
 	engine *script.Engine
 	issues *registry.IssueRegistry
+	traces *tracecomp.Traces // nil without the trace integration
 	load   func() (*config.Config, error)
 	log    *slog.Logger
 
@@ -73,7 +75,7 @@ func HasConfig(c *config.Config) bool { return len(c.ExtractDomainConfigs(Domain
 func Setup(ctx context.Context, o Options) (*Automations, error) {
 	h := o.Entities.Hass()
 	a := &Automations{m: o.Entities, comp: o.Entities.NewComponent(Domain, 0), engine: script.Shared(h),
-		issues: o.Issues, load: o.Load, log: h.Log}
+		issues: o.Issues, traces: tracecomp.Get(h), load: o.Load, log: h.Log}
 	if err := a.processConfig(ctx, a.validator(o.Config).validateConfig(o.Config)); err != nil {
 		return nil, err
 	}
@@ -308,6 +310,12 @@ func (a *Automations) newEntity(ic *itemConfig, name string) *Entity {
 		e.initialState = &b
 	}
 	e.triggers = get(c, "triggers").(*pyval.List)
+	e.storedTraces = tracecomp.DefaultStoredTraces
+	if tc, ok := get(c, "trace").(*pyval.Dict); ok {
+		if n, ok := pyval.AsIndex(get(tc, "stored_traces")); ok {
+			e.storedTraces = n
+		}
+	}
 	e.Attr.UniqueID = e.id
 	e.Attr.Name = entity.Set(&e.nm)
 	return e

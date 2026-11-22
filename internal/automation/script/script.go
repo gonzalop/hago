@@ -18,6 +18,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/automation/condition"
 	"github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/automation/trace"
 	"github.com/gonzalop/hago/internal/automation/trigger"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -65,6 +66,7 @@ type Engine struct {
 	mu      sync.Mutex
 	config  condition.Config
 	scripts map[*Script]bool // top-level scripts: started before shutdown
+	debug   *debugger
 }
 
 // NewEngine returns the engine of h. Scripts started before shutdown are
@@ -72,7 +74,7 @@ type Engine struct {
 // shortcut: scripts started after shutdown are not stopped 60s later, and
 // new runs are not refused then.
 func NewEngine(h *core.Hass, v *cv.V, entities *registry.EntityRegistry) *Engine {
-	e := &Engine{Hass: h, CV: v, Entities: entities, scripts: map[*Script]bool{}}
+	e := &Engine{Hass: h, CV: v, Entities: entities, scripts: map[*Script]bool{}, debug: newDebugger()}
 	e.Cond = &condition.Env{Hass: h, Entities: e.entities, Config: e.coreConfig}
 	e.Trig = &trigger.Env{Hass: h, Cond: e.Cond, CV: e.validatorsCV}
 	h.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) {
@@ -360,12 +362,14 @@ func (s *Script) run(ctx context.Context, runVars *pyval.Dict, scope *Variables,
 			if s.maxExceeded != "SILENT" {
 				s.log(logSeverity[s.maxExceeded], "Already running")
 			}
+			trace.SetExecution(ctx, "failed_single", nil)
 			return nil, nil
 		}
 		if s.mode != ModeRestart && s.Runs() == s.maxRuns {
 			if s.maxExceeded != "SILENT" {
 				s.log(logSeverity[s.maxExceeded], "Maximum number of runs exceeded")
 			}
+			trace.SetExecution(ctx, "failed_max_runs", nil)
 			return nil, nil
 		}
 	}
@@ -386,6 +390,7 @@ func (s *Script) run(ctx context.Context, runVars *pyval.Dict, scope *Variables,
 	}
 	stack := stackOf(ctx)
 	if (s.mode == ModeRestart || s.mode == ModeQueued) && slices.Contains(stack, s.uniqueID) {
+		trace.SetExecution(ctx, "disallowed_recursion_detected", nil)
 		lines := make([]string, len(stack))
 		for i, id := range stack {
 			lines[i] = "- " + strings.SplitN(id, "-", 2)[0]
@@ -416,7 +421,8 @@ func (s *Script) run(ctx context.Context, runVars *pyval.Dict, scope *Variables,
 	}
 	stopOnCancel := context.AfterFunc(ctx, func() { r.stop.Set() })
 	defer stopOnCancel()
-	runCtx := context.WithValue(ctx, stackKey{}, append(slices.Clone(stack), s.uniqueID))
+	// create_eager_task(run.async_run()) copies the context.
+	runCtx := trace.Fork(context.WithValue(ctx, stackKey{}, append(slices.Clone(stack), s.uniqueID)))
 	res, err := r.execute(runCtx)
 	if ctx.Err() != nil {
 		s.changed()

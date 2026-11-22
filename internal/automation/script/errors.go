@@ -2,9 +2,11 @@ package script
 
 import (
 	"errors"
+
 	"github.com/gonzalop/hago/internal/automation/condition"
 
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/template"
 )
@@ -22,6 +24,11 @@ type abortScript struct {
 
 func (e *abortScript) Error() string { return e.msg }
 func (e *abortScript) Unwrap() error { return e.cause }
+
+// keyError is a KeyError: its str() is the key's repr.
+type keyError struct{ key any }
+
+func (e keyError) Error() string { return pyval.Repr(e.key) }
 
 // conditionFail is _ConditionFail.
 type conditionFail struct{}

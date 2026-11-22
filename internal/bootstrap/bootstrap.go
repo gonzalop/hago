@@ -6,14 +6,15 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"github.com/gonzalop/hago/internal/automation/cv"
-	"github.com/gonzalop/hago/internal/automation/script"
 	"log/slog"
 	"net/netip"
 	"os"
 	"path/filepath"
 	"strings"
 	"time"
+
+	"github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/automation/script"
 
 	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/checkconfig"
@@ -56,6 +57,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/tag"
 	templatecomp "github.com/gonzalop/hago/internal/components/template"
 	"github.com/gonzalop/hago/internal/components/timer"
+	tracecomp "github.com/gonzalop/hago/internal/components/trace"
 	"github.com/gonzalop/hago/internal/components/vacuum"
 	"github.com/gonzalop/hago/internal/components/webhook"
 	"github.com/gonzalop/hago/internal/components/zone"
@@ -354,6 +356,11 @@ func Start(o Options) (*Instance, error) {
 				in.Stop(context.Background())
 				return nil, err
 			}
+		}
+		if scriptcomp.HasConfig(yamlCfg) || automationcomp.HasConfig(yamlCfg) {
+			// trace is a dependency of both.
+			tracecomp.Setup(h, in.WS)
+			extra = append(extra, tracecomp.Domain)
 		}
 		if scriptcomp.HasConfig(yamlCfg) {
 			sc, err := scriptcomp.Setup(context.Background(), scriptcomp.Options{Entities: m, Issues: reg.Issues, WS: in.WS,
