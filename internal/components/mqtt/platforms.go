@@ -25,7 +25,7 @@ import (
 )
 
 // hagoPlatforms are the MQTT platforms hago has.
-var hagoPlatforms = []string{"alarm_control_panel", "binary_sensor", "button", "camera", "climate", "cover", "date", "datetime", "device_tracker", "event", "fan", "light", "lock", "number", "scene", "select", "sensor", "siren", "switch", "text", "time", "update", "valve"}
+var hagoPlatforms = []string{"alarm_control_panel", "binary_sensor", "button", "camera", "climate", "cover", "date", "datetime", "device_tracker", "event", "fan", "humidifier", "light", "lock", "number", "scene", "select", "sensor", "siren", "switch", "text", "time", "update", "valve"}
 
 const invalidConfigPrefix = "invalid_platform_config_"
 
@@ -43,7 +43,7 @@ func newSchemas(env *template.Env, log *slog.Logger) *schemas {
 	s.deviceDiscovery = deviceDiscoverySchema(env, log)
 	s.platform = map[string][2]schema.Validator{}
 	for d, fn := range map[string]func() (schema.Validator, schema.Validator){
-		"alarm_control_panel": s.alarmControlPanel, "binary_sensor": s.binarySensor, "button": s.button, "camera": s.camera, "climate": s.climate, "cover": s.cover, "date": s.datePlatform, "datetime": s.datetimePlatform, "device_tracker": s.deviceTracker, "event": s.event, "fan": s.fan, "light": s.light, "lock": s.lock, "number": s.number, "scene": s.scenePlatform,
+		"alarm_control_panel": s.alarmControlPanel, "binary_sensor": s.binarySensor, "button": s.button, "camera": s.camera, "climate": s.climate, "cover": s.cover, "date": s.datePlatform, "datetime": s.datetimePlatform, "device_tracker": s.deviceTracker, "event": s.event, "fan": s.fan, "humidifier": s.humidifierPlatform, "light": s.light, "lock": s.lock, "number": s.number, "scene": s.scenePlatform,
 		"select": s.selectPlatform, "sensor": s.sensor, "siren": s.sirenPlatform, "switch": s.switchPlatform, "text": s.text, "time": s.timePlatform, "update": s.update, "valve": s.valve,
 	} {
 		y, disc := fn()
@@ -64,6 +64,7 @@ var platformCtors = map[string]func(*MQTT, *pyval.Dict, *configentries.Entry, *d
 	"device_tracker":      newDeviceTracker,
 	"event":               newEvent,
 	"fan":                 newFan,
+	"humidifier":          newHumidifier,
 	"light":               newLight,
 	"lock":                newLock,
 	"number":              newNumber,

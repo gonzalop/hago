@@ -51,6 +51,7 @@ scene
 date
 time
 datetime
+humidifier
 
 # Stage 3 helpers
 input_boolean

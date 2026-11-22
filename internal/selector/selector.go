@@ -16,6 +16,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/climate"
 	"github.com/gonzalop/hago/internal/components/cover"
 	"github.com/gonzalop/hago/internal/components/fan"
+	"github.com/gonzalop/hago/internal/components/humidifier"
 	"github.com/gonzalop/hago/internal/components/light"
 	"github.com/gonzalop/hago/internal/components/lock"
 	"github.com/gonzalop/hago/internal/components/sensor"
@@ -98,6 +99,7 @@ var enums = map[string]map[string]any{
 	"fan.FanEntityFeature": {"SET_SPEED": fan.FeatureSetSpeed, "OSCILLATE": fan.FeatureOscillate,
 		"DIRECTION": fan.FeatureDirection, "PRESET_MODE": fan.FeaturePresetMode, "TURN_OFF": fan.FeatureTurnOff,
 		"TURN_ON": fan.FeatureTurnOn},
+	"humidifier.HumidifierEntityFeature": {"MODES": humidifier.FeatureModes},
 	"light.LightEntityFeature": {"EFFECT": int64(light.FeatureEffect), "FLASH": int64(light.FeatureFlash),
 		"TRANSITION": int64(light.FeatureTransition)},
 	"lock.LockEntityFeature": {"OPEN": lock.FeatureOpen},

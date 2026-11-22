@@ -1,0 +1,2871 @@
+[
+ {
+  "name": "states and attributes",
+  "entities": [
+   {
+    "name": "Unknown"
+   },
+   {
+    "name": "Full",
+    "attrs": {
+     "is_on": true,
+     "supported_features": 1,
+     "action": "humidifying",
+     "current_humidity": 42,
+     "target_humidity": 50,
+     "mode": "auto",
+     "available_modes": [
+      "normal",
+      "auto",
+      "away"
+     ],
+     "min_humidity": 20.0,
+     "max_humidity": 80.0,
+     "target_humidity_step": 5,
+     "device_class": "humidifier"
+    }
+   },
+   {
+    "name": "OffAction",
+    "attrs": {
+     "is_on": false,
+     "action": "drying",
+     "device_class": "dehumidifier"
+    }
+   },
+   {
+    "name": "UnknownAction",
+    "attrs": {
+     "action": "idle"
+    }
+   },
+   {
+    "name": "ModesNil",
+    "attrs": {
+     "is_on": true,
+     "supported_features": 1,
+     "available_modes": null,
+     "mode": null
+    }
+   },
+   {
+    "name": "Desc",
+    "attrs": {
+     "is_on": false
+    },
+    "description": {
+     "key": "d",
+     "device_class": "dehumidifier",
+     "icon": "mdi:air-humidifier"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "humidifier.desc": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "device_class": "dehumidifier",
+       "icon": "mdi:air-humidifier",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 20.0,
+       "max_humidity": 80.0,
+       "target_humidity_step": 5,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "action": "humidifying",
+       "current_humidity": 42,
+       "humidity": 50,
+       "mode": "auto",
+       "device_class": "humidifier",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.modesnil": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": null,
+       "mode": null,
+       "friendly_name": "ModesNil",
+       "supported_features": 1
+      }
+     },
+     "humidifier.offaction": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "action": "off",
+       "device_class": "dehumidifier",
+       "friendly_name": "OffAction",
+       "supported_features": 0
+      }
+     },
+     "humidifier.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     },
+     "humidifier.unknownaction": {
+      "state": "unknown",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "action": "off",
+       "friendly_name": "UnknownAction",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "is_on": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "humidifier.desc": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "device_class": "dehumidifier",
+       "icon": "mdi:air-humidifier",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20.0,
+       "max_humidity": 80.0,
+       "target_humidity_step": 5,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "action": "off",
+       "current_humidity": 42,
+       "humidity": 50,
+       "mode": "auto",
+       "device_class": "humidifier",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.modesnil": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": null,
+       "mode": null,
+       "friendly_name": "ModesNil",
+       "supported_features": 1
+      }
+     },
+     "humidifier.offaction": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "action": "off",
+       "device_class": "dehumidifier",
+       "friendly_name": "OffAction",
+       "supported_features": 0
+      }
+     },
+     "humidifier.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     },
+     "humidifier.unknownaction": {
+      "state": "unknown",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "action": "off",
+       "friendly_name": "UnknownAction",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "is_on": true,
+       "action": "idle",
+       "current_humidity": 45.5,
+       "target_humidity": 55
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "humidifier.desc": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "device_class": "dehumidifier",
+       "icon": "mdi:air-humidifier",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 20.0,
+       "max_humidity": 80.0,
+       "target_humidity_step": 5,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "action": "idle",
+       "current_humidity": 45.5,
+       "humidity": 55,
+       "mode": "auto",
+       "device_class": "humidifier",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.modesnil": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": null,
+       "mode": null,
+       "friendly_name": "ModesNil",
+       "supported_features": 1
+      }
+     },
+     "humidifier.offaction": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "action": "off",
+       "device_class": "dehumidifier",
+       "friendly_name": "OffAction",
+       "supported_features": 0
+      }
+     },
+     "humidifier.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     },
+     "humidifier.unknownaction": {
+      "state": "unknown",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "action": "off",
+       "friendly_name": "UnknownAction",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "supported_features": 0
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "humidifier.desc": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "device_class": "dehumidifier",
+       "icon": "mdi:air-humidifier",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 20.0,
+       "max_humidity": 80.0,
+       "target_humidity_step": 5,
+       "action": "idle",
+       "current_humidity": 45.5,
+       "humidity": 55,
+       "device_class": "humidifier",
+       "friendly_name": "Full",
+       "supported_features": 0
+      }
+     },
+     "humidifier.modesnil": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": null,
+       "mode": null,
+       "friendly_name": "ModesNil",
+       "supported_features": 1
+      }
+     },
+     "humidifier.offaction": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "action": "off",
+       "device_class": "dehumidifier",
+       "friendly_name": "OffAction",
+       "supported_features": 0
+      }
+     },
+     "humidifier.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     },
+     "humidifier.unknownaction": {
+      "state": "unknown",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "action": "off",
+       "friendly_name": "UnknownAction",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      2,
+      {
+       "is_on": true
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "humidifier.desc": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "device_class": "dehumidifier",
+       "icon": "mdi:air-humidifier",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 20.0,
+       "max_humidity": 80.0,
+       "target_humidity_step": 5,
+       "action": "idle",
+       "current_humidity": 45.5,
+       "humidity": 55,
+       "device_class": "humidifier",
+       "friendly_name": "Full",
+       "supported_features": 0
+      }
+     },
+     "humidifier.modesnil": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": null,
+       "mode": null,
+       "friendly_name": "ModesNil",
+       "supported_features": 1
+      }
+     },
+     "humidifier.offaction": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "action": "drying",
+       "device_class": "dehumidifier",
+       "friendly_name": "OffAction",
+       "supported_features": 0
+      }
+     },
+     "humidifier.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     },
+     "humidifier.unknownaction": {
+      "state": "unknown",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "action": "off",
+       "friendly_name": "UnknownAction",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      3,
+      {
+       "is_on": true
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "humidifier.desc": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "device_class": "dehumidifier",
+       "icon": "mdi:air-humidifier",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 20.0,
+       "max_humidity": 80.0,
+       "target_humidity_step": 5,
+       "action": "idle",
+       "current_humidity": 45.5,
+       "humidity": 55,
+       "device_class": "humidifier",
+       "friendly_name": "Full",
+       "supported_features": 0
+      }
+     },
+     "humidifier.modesnil": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": null,
+       "mode": null,
+       "friendly_name": "ModesNil",
+       "supported_features": 1
+      }
+     },
+     "humidifier.offaction": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "action": "drying",
+       "device_class": "dehumidifier",
+       "friendly_name": "OffAction",
+       "supported_features": 0
+      }
+     },
+     "humidifier.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     },
+     "humidifier.unknownaction": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "action": "idle",
+       "friendly_name": "UnknownAction",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "action": null,
+       "current_humidity": null,
+       "target_humidity": null
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "humidifier.desc": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "device_class": "dehumidifier",
+       "icon": "mdi:air-humidifier",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 20.0,
+       "max_humidity": 80.0,
+       "target_humidity_step": 5,
+       "device_class": "humidifier",
+       "friendly_name": "Full",
+       "supported_features": 0
+      }
+     },
+     "humidifier.modesnil": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": null,
+       "mode": null,
+       "friendly_name": "ModesNil",
+       "supported_features": 1
+      }
+     },
+     "humidifier.offaction": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "action": "drying",
+       "device_class": "dehumidifier",
+       "friendly_name": "OffAction",
+       "supported_features": 0
+      }
+     },
+     "humidifier.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     },
+     "humidifier.unknownaction": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "action": "idle",
+       "friendly_name": "UnknownAction",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "humidifier.desc": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "device_class": "dehumidifier",
+       "icon": "mdi:air-humidifier",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 20.0,
+       "max_humidity": 80.0,
+       "target_humidity_step": 5,
+       "device_class": "humidifier",
+       "friendly_name": "Full",
+       "supported_features": 0
+      }
+     },
+     "humidifier.modesnil": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": null,
+       "mode": null,
+       "friendly_name": "ModesNil",
+       "supported_features": 1
+      }
+     },
+     "humidifier.offaction": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "action": "drying",
+       "device_class": "dehumidifier",
+       "friendly_name": "OffAction",
+       "supported_features": 0
+      }
+     },
+     "humidifier.unknown": {
+      "state": "unavailable",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     },
+     "humidifier.unknownaction": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "action": "idle",
+       "friendly_name": "UnknownAction",
+       "supported_features": 0
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "services",
+  "entities": [
+   {
+    "name": "Full",
+    "attrs": {
+     "is_on": false,
+     "supported_features": 1,
+     "available_modes": [
+      "normal",
+      "auto",
+      "away"
+     ],
+     "mode": "normal",
+     "min_humidity": 20,
+     "max_humidity": 80
+    },
+    "methods": {
+     "async_turn_on": {
+      "is_on": true
+     },
+     "async_turn_off": {
+      "is_on": false
+     },
+     "async_set_humidity": {},
+     "async_set_mode": {}
+    }
+   },
+   {
+    "name": "DefaultBounds",
+    "attrs": {
+     "is_on": true,
+     "supported_features": 0
+    },
+    "methods": {
+     "async_turn_on": {
+      "is_on": true
+     },
+     "async_turn_off": {
+      "is_on": false
+     },
+     "async_set_humidity": {},
+     "async_set_mode": {}
+    }
+   },
+   {
+    "name": "NoModes",
+    "attrs": {
+     "is_on": false,
+     "supported_features": 0
+    },
+    "methods": {
+     "async_turn_on": {
+      "is_on": true
+     },
+     "async_turn_off": {
+      "is_on": false
+     },
+     "async_set_humidity": {},
+     "async_set_mode": {}
+    }
+   },
+   {
+    "name": "Bare",
+    "attrs": {
+     "is_on": false,
+     "supported_features": 1,
+     "available_modes": [
+      "normal",
+      "auto",
+      "away"
+     ],
+     "mode": "normal",
+     "min_humidity": 30,
+     "max_humidity": 70
+    }
+   },
+   {
+    "name": "Broken",
+    "attrs": {
+     "is_on": true,
+     "supported_features": 1,
+     "available_modes": [
+      "normal",
+      "auto",
+      "away"
+     ],
+     "mode": "normal"
+    },
+    "raise": {
+     "async_set_mode": "boom"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "turn_on",
+      {
+       "entity_id": "humidifier.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_turn_on",
+      {}
+     ]
+    ],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "turn_off",
+      {
+       "entity_id": "humidifier.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_turn_off",
+      {}
+     ]
+    ],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "toggle",
+      {
+       "entity_id": "humidifier.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_turn_on",
+      {}
+     ]
+    ],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "toggle",
+      {
+       "entity_id": "humidifier.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_turn_off",
+      {}
+     ]
+    ],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "set_humidity",
+      {
+       "entity_id": "humidifier.full",
+       "humidity": 50
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_humidity",
+      {
+       "humidity": 50
+      }
+     ]
+    ],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "set_humidity",
+      {
+       "entity_id": "humidifier.full",
+       "humidity": 45.8
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_humidity",
+      {
+       "humidity": 45
+      }
+     ]
+    ],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "set_humidity",
+      {
+       "entity_id": "humidifier.full",
+       "humidity": "60"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_humidity",
+      {
+       "humidity": 60
+      }
+     ]
+    ],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "set_humidity",
+      {
+       "entity_id": "humidifier.full",
+       "humidity": 20
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_humidity",
+      {
+       "humidity": 20
+      }
+     ]
+    ],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "set_humidity",
+      {
+       "entity_id": "humidifier.full",
+       "humidity": 80
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_humidity",
+      {
+       "humidity": 80
+      }
+     ]
+    ],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "set_humidity",
+      {
+       "entity_id": "humidifier.full",
+       "humidity": 19
+      }
+     ]
+    },
+    "error": "ServiceValidationError: humidity_out_of_range",
+    "calls": [],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "set_humidity",
+      {
+       "entity_id": "humidifier.full",
+       "humidity": 81
+      }
+     ]
+    },
+    "error": "ServiceValidationError: humidity_out_of_range",
+    "calls": [],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "set_humidity",
+      {
+       "entity_id": "humidifier.full",
+       "humidity": -1
+      }
+     ]
+    },
+    "error": "MultipleInvalid: expected a percentage between 0 and 100 at 'humidity'",
+    "calls": [],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "set_humidity",
+      {
+       "entity_id": "humidifier.full",
+       "humidity": 101
+      }
+     ]
+    },
+    "error": "MultipleInvalid: expected a percentage between 0 and 100 at 'humidity'",
+    "calls": [],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "set_humidity",
+      {
+       "entity_id": "humidifier.defaultbounds",
+       "humidity": 0
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_set_humidity",
+      {
+       "humidity": 0
+      }
+     ]
+    ],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "set_humidity",
+      {
+       "entity_id": "humidifier.defaultbounds",
+       "humidity": 100
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_set_humidity",
+      {
+       "humidity": 100
+      }
+     ]
+    ],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "set_humidity",
+      {
+       "entity_id": "humidifier.bare",
+       "humidity": 29
+      }
+     ]
+    },
+    "error": "ServiceValidationError: humidity_out_of_range",
+    "calls": [],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "set_humidity",
+      {
+       "entity_id": "humidifier.bare",
+       "humidity": 50
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "set_mode",
+      {
+       "entity_id": "humidifier.full",
+       "mode": "auto"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_mode",
+      {
+       "mode": "auto"
+      }
+     ]
+    ],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "set_mode",
+      {
+       "entity_id": "humidifier.full",
+       "mode": "custom"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_mode",
+      {
+       "mode": "custom"
+      }
+     ]
+    ],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "set_mode",
+      {
+       "entity_id": "humidifier.nomodes",
+       "mode": "auto"
+      }
+     ]
+    },
+    "error": "ServiceNotSupported: service_not_supported",
+    "calls": [],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "set_mode",
+      {
+       "entity_id": "humidifier.bare",
+       "mode": "auto"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "set_mode",
+      {
+       "entity_id": "humidifier.broken",
+       "mode": "away"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      4,
+      "async_set_mode",
+      {
+       "mode": "away"
+      }
+     ]
+    ],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "turn_on",
+      {
+       "entity_id": "humidifier.bare"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "humidifier",
+      "toggle",
+      {
+       "entity_id": "all"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [
+     [
+      0,
+      "async_turn_on",
+      {}
+     ],
+     [
+      1,
+      "async_turn_off",
+      {}
+     ],
+     [
+      2,
+      "async_turn_on",
+      {}
+     ]
+    ],
+    "states": {
+     "humidifier.bare": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 30,
+       "max_humidity": 70,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Bare",
+       "supported_features": 1
+      }
+     },
+     "humidifier.broken": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Broken",
+       "supported_features": 1
+      }
+     },
+     "humidifier.defaultbounds": {
+      "state": "off",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "DefaultBounds",
+       "supported_features": 0
+      }
+     },
+     "humidifier.full": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 20,
+       "max_humidity": 80,
+       "available_modes": [
+        "normal",
+        "auto",
+        "away"
+       ],
+       "mode": "normal",
+       "friendly_name": "Full",
+       "supported_features": 1
+      }
+     },
+     "humidifier.nomodes": {
+      "state": "on",
+      "attributes": {
+       "min_humidity": 0,
+       "max_humidity": 100,
+       "friendly_name": "NoModes",
+       "supported_features": 0
+      }
+     }
+    }
+   }
+  ]
+ }
+]
