@@ -67,9 +67,19 @@ func (c *ManualClock) AfterFunc(d time.Duration, f func()) func() bool {
 
 // Advance moves time forward by d, firing timers due on the way at their
 // scheduled times (timers scheduled by callbacks fire too if due).
-func (c *ManualClock) Advance(d time.Duration) {
+func (c *ManualClock) Advance(d time.Duration) { c.advance(d, false) }
+
+// Jump moves the clock forward by d at once and then runs the timers due
+// by then, in order: callbacks see the new time, as with Home Assistant's
+// test helper async_fire_time_changed.
+func (c *ManualClock) Jump(d time.Duration) { c.advance(d, true) }
+
+func (c *ManualClock) advance(d time.Duration, jump bool) {
 	c.mu.Lock()
 	target := c.now.Add(d)
+	if jump {
+		c.now = target
+	}
 	c.mu.Unlock()
 	for {
 		c.mu.Lock()

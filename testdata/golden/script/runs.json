@@ -6299,5 +6299,1010 @@
     "last_action": null
    }
   ]
+ },
+ {
+  "name": "wait for trigger event",
+  "sequence": "\n- wait_for_trigger:\n    - trigger: event\n      event_type: \"{{ ev }}\"\n      event_data: {k: \"{{ k }}\"}\n      id: go\n  alias: Wait go\n- event: after\n  event_data:\n    c: \"{{ wait.completed }}\"\n    r: \"{{ wait.remaining }}\"\n    id: \"{{ wait.trigger.id }}\"\n    p: \"{{ wait.trigger.platform }}\"\n    x: \"{{ wait.trigger.event.data.x }}\"\n    d: \"{{ wait.trigger.description }}\"\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "ev": "go",
+      "k": 1
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step Wait go",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Initialized trigger"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "Wait go"
+   },
+   {
+    "step": {
+     "fire": [
+      "go",
+      {
+       "k": 2,
+       "x": "no"
+      }
+     ]
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "go",
+      "data": {
+       "k": 2,
+       "x": "no"
+      },
+      "context": true
+     }
+    ],
+    "logs": [],
+    "results": [],
+    "running": 1,
+    "last_action": "Wait go"
+   },
+   {
+    "step": {
+     "fire": [
+      "go",
+      {
+       "k": 1,
+       "x": "yes"
+      }
+     ]
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "go",
+      "data": {
+       "k": 1,
+       "x": "yes"
+      },
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {
+       "c": true,
+       "r": null,
+       "id": "go",
+       "p": "event",
+       "x": "yes",
+       "d": "event 'go'"
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "ev": "go",
+        "k": 1,
+        "wait": {
+         "remaining": null,
+         "completed": true,
+         "trigger": {
+          "id": "go",
+          "idx": "0",
+          "alias": null,
+          "platform": "event",
+          "event": {
+           "!event": [
+            "go",
+            {
+             "k": 1,
+             "x": "yes"
+            },
+            true
+           ]
+          },
+          "description": "event 'go'"
+         }
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "fire": [
+      "go",
+      {
+       "k": 1,
+       "x": "again"
+      }
+     ]
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "go",
+      "data": {
+       "k": 1,
+       "x": "again"
+      },
+      "context": true
+     }
+    ],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "wait for trigger state",
+  "sequence": "\n- wait_for_trigger:\n    - trigger: state\n      entity_id: light.a\n      to: \"on\"\n    - trigger: state\n      entity_id: light.b\n      to: \"on\"\n      id: b\n- event: after\n  event_data:\n    id: \"{{ wait.trigger.idx }}/{{ wait.trigger.id }}\"\n    e: \"{{ wait.trigger.entity_id }}\"\n    to: \"{{ wait.trigger.to_state.state }}\"\n    from: \"{{ wait.trigger.from_state.state }}\"\n    lc: \"{{ wait.trigger.to_state.last_changed }}\"\n    ctx: \"{{ wait.trigger.to_state.context.id == context.id }}\"\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "set": [
+      "light.b",
+      "off"
+     ]
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step wait for trigger",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Initialized trigger"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "wait for trigger"
+   },
+   {
+    "step": {
+     "set": [
+      "light.b",
+      "on"
+     ]
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {
+       "id": "1/b",
+       "e": "light.b",
+       "to": "on",
+       "from": "off",
+       "lc": "2026-06-15 12:00:00+00:00",
+       "ctx": false
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "wait": {
+         "remaining": null,
+         "completed": true,
+         "trigger": {
+          "id": "b",
+          "idx": "1",
+          "alias": null,
+          "platform": "state",
+          "entity_id": "light.b",
+          "from_state": {
+           "!state": [
+            "light.b",
+            "off",
+            {}
+           ]
+          },
+          "to_state": {
+           "!state": [
+            "light.b",
+            "on",
+            {}
+           ]
+          },
+          "for": null,
+          "attribute": null,
+          "description": "state of light.b"
+         }
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "wait for trigger timeout",
+  "sequence": "\n- wait_for_trigger:\n    - trigger: event\n      event_type: go\n  timeout: 2\n  continue_on_timeout: false\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step wait for trigger (timeout: 0:00:02)",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Initialized trigger"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "wait for trigger"
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 1,
+    "last_action": "wait for trigger"
+   },
+   {
+    "step": {
+     "advance": 1.5
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Timeout reached, abort script."
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "wait": {
+         "remaining": 0.0,
+         "completed": false,
+         "trigger": null
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "wait for trigger timeout continue",
+  "sequence": "\n- wait_for_trigger:\n    - trigger: event\n      event_type: go\n  timeout: \"{{ t }}\"\n- event: after\n  event_data:\n    c: \"{{ wait.completed }}\"\n    r: \"{{ wait.remaining }}\"\n    t: \"{{ wait.trigger }}\"\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "t": 2
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step wait for trigger (timeout: 0:00:02)",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Initialized trigger"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "wait for trigger"
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {
+       "c": false,
+       "r": 0.0,
+       "t": null
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "t": 2,
+        "wait": {
+         "remaining": 0.0,
+         "completed": false,
+         "trigger": null
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "t": 5
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step wait for trigger (timeout: 0:00:05)",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Initialized trigger"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "wait for trigger"
+   },
+   {
+    "step": {
+     "advance": 1.5
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 1,
+    "last_action": "wait for trigger"
+   },
+   {
+    "step": {
+     "fire": [
+      "go",
+      {}
+     ]
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "go",
+      "data": {},
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {
+       "c": true,
+       "r": 3.5,
+       "t": "{'id': '0', 'idx': '0', 'alias': None, 'platform': 'event', 'event': <Event go[L]>, 'description': \"event 'go'\"}"
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "t": 5,
+        "wait": {
+         "remaining": 3.5,
+         "completed": true,
+         "trigger": {
+          "id": "0",
+          "idx": "0",
+          "alias": null,
+          "platform": "event",
+          "event": {
+           "!event": [
+            "go",
+            {},
+            true
+           ]
+          },
+          "description": "event 'go'"
+         }
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "wait for trigger timeout zero",
+  "sequence": "- wait_for_trigger:\n    - trigger: event\n      event_type: go\n  timeout: 0\n- event: after\n  event_data: {c: \"{{ wait.completed }}\", r: \"{{ wait.remaining }}\"}\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {
+       "c": false,
+       "r": 0.0
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step wait for trigger (timeout: 0:00:00)",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "wait": {
+         "remaining": 0.0,
+         "completed": false,
+         "trigger": null
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "wait for trigger disabled",
+  "sequence": "- wait_for_trigger:\n    - trigger: event\n      event_type: go\n      enabled: \"{{ on }}\"\n- event: after\n  event_data: {c: \"{{ wait.completed }}\"}\n",
+  "options": {
+   "mode": "parallel"
+  },
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "on": false
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {
+       "c": false
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step wait for trigger",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "on": false,
+        "wait": {
+         "remaining": null,
+         "completed": false,
+         "trigger": null
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "on": true
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step wait for trigger",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Initialized trigger"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "wait for trigger"
+   },
+   {
+    "step": {
+     "fire": [
+      "go",
+      {}
+     ]
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "go",
+      "data": {},
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {
+       "c": true
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "on": true,
+        "wait": {
+         "remaining": null,
+         "completed": true,
+         "trigger": {
+          "id": "0",
+          "idx": "0",
+          "alias": null,
+          "platform": "event",
+          "event": {
+           "!event": [
+            "go",
+            {},
+            true
+           ]
+          },
+          "description": "event 'go'"
+         }
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "wait for trigger attach error",
+  "sequence": "- wait_for_trigger:\n    - trigger: time\n      at: \"{{ 'soon' }}\"\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step wait for trigger",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Got error 'Limited Template for 'at' rendered a unexpected value 'soon', expected HH:MM, HH:MM:SS or Entity ID with domain 'input_datetime' or 'sensor'' when setting up triggers for",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "wait": {
+         "remaining": null,
+         "completed": false,
+         "trigger": null
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "wait for trigger stop",
+  "sequence": "- wait_for_trigger:\n    - trigger: event\n      event_type: go\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step wait for trigger",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Initialized trigger"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "wait for trigger"
+   },
+   {
+    "step": {
+     "stop": true
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "wait": {
+         "remaining": null,
+         "completed": false,
+         "trigger": null
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "fire": [
+      "go",
+      {}
+     ]
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "go",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "wait for trigger template",
+  "sequence": "\n- wait_for_trigger:\n    - trigger: template\n      value_template: \"{{ is_state('light.a', 'on') }}\"\n      for: 2\n- event: after\n  event_data:\n    f: \"{{ wait.trigger.for }}\"\n    d: \"{{ wait.trigger.description }}\"\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step wait for trigger",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Initialized trigger"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "wait for trigger"
+   },
+   {
+    "step": {
+     "set": [
+      "light.a",
+      "on"
+     ]
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 1,
+    "last_action": "wait for trigger"
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 1,
+    "last_action": "wait for trigger"
+   },
+   {
+    "step": {
+     "advance": 1.5
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {
+       "f": "0:00:02",
+       "d": "light.a via template"
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "wait": {
+         "remaining": null,
+         "completed": true,
+         "trigger": {
+          "platform": "template",
+          "entity_id": "light.a",
+          "from_state": null,
+          "to_state": {
+           "!state": [
+            "light.a",
+            "on",
+            {}
+           ]
+          },
+          "id": "0",
+          "idx": "0",
+          "alias": null,
+          "for": {
+           "!timedelta": 2.0
+          },
+          "description": "light.a via template"
+         }
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "wait for trigger parallel",
+  "sequence": "\n- parallel:\n    - - wait_for_trigger:\n          - trigger: event\n            event_type: a\n      - event: got_a\n        event_data: {t: \"{{ wait.trigger.event.event_type }}\"}\n    - - wait_for_trigger:\n          - trigger: event\n            event_type: b\n      - event: got_b\n        event_data: {t: \"{{ wait.trigger.event.event_type }}\"}\n- event: after\n  event_data: {w: \"{{ wait is defined }}\"}\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 1: Executing step wait for trigger",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 1: Initialized trigger",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Executing step wait for trigger",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Initialized trigger"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "wait for trigger"
+   },
+   {
+    "step": {
+     "fire": [
+      "b",
+      {}
+     ]
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "b",
+      "data": {},
+      "context": true
+     },
+     {
+      "type": "got_b",
+      "data": {
+       "t": "b"
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Executing step got_b"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "wait for trigger"
+   },
+   {
+    "step": {
+     "fire": [
+      "a",
+      {}
+     ]
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "a",
+      "data": {},
+      "context": true
+     },
+     {
+      "type": "got_a",
+      "data": {
+       "t": "a"
+      },
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {
+       "w": false
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 1: Executing step got_a",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "wait for trigger variables",
+  "sequence": "\n- variables: {n: 3}\n- wait_for_trigger:\n    - trigger: event\n      event_type: go\n      variables:\n        m: \"{{ n * 2 }}\"\n- event: after\n  event_data: {m: \"{{ wait.trigger.m | default('none') }}\"}\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step assigning variables",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step wait for trigger",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Initialized trigger"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "wait for trigger"
+   },
+   {
+    "step": {
+     "fire": [
+      "go",
+      {}
+     ]
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "go",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [],
+    "results": [],
+    "running": 1,
+    "last_action": "wait for trigger"
+   }
+  ]
  }
 ]

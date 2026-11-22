@@ -89,6 +89,9 @@ type V struct {
 	Condition, Conditions, ConditionAction schema.Validator
 	// Trigger is cv.TRIGGER_SCHEMA; TriggerBase is cv.TRIGGER_BASE_SCHEMA.
 	Trigger, TriggerBase schema.Validator
+	// TriggerBaseFields are the fields of TriggerBase, for the platform
+	// schemas that extend it.
+	TriggerBaseFields []schema.Field
 }
 
 // Env returns the environment the templates compile with.

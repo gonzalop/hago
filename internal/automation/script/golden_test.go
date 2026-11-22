@@ -42,9 +42,20 @@ func parseYAML(t *testing.T, src string) any {
 	return out
 }
 
-// enc is script_cases.py's enc.
+// enc is script_cases.py's enc (and enc_run for the run variables).
 func enc(v any) any {
 	switch x := v.(type) {
+	case *core.State:
+		return pyval.DictOf("!state", pyval.NewList(x.EntityID, x.State, enc(x.Attributes)))
+	case *core.Event:
+		data := x.Data
+		if data == nil {
+			data = pyval.NewDict()
+		}
+		return pyval.DictOf("!event", pyval.NewList(x.Type, enc(data), x.Context.ID == goldenCtx))
+	case pyval.DateTime:
+		iso := x.IsoFormat("T") // isoformat(timespec="seconds")
+		return pyval.DictOf("!dt", iso[:19]+iso[len(iso)-6:])
 	case *cv.Template:
 		return pyval.DictOf("!template", x.Src)
 	case *cv.ScriptVariables:
@@ -89,11 +100,9 @@ func (testConfig) Elevation() float64           { return 0 }
 func (testConfig) Units() *units.System         { return units.Metric }
 func (testConfig) TimeZone() string             { return "US/Pacific" }
 
-// fullPending are schema cases whose second pass needs the trigger or
-// device automation validators (5d, 5j).
-var fullPending = map[string]bool{
-	"wait for trigger": true, "wait for trigger sublist": true, "device": true, "wait for trigger platform": true,
-}
+// fullPending are schema cases whose second pass needs the device
+// automation validators (5j).
+var fullPending = map[string]bool{"device": true}
 
 // errString is the recorder's str() of an error: an Invalid's message,
 // else "<class>: <message>".
@@ -191,7 +200,8 @@ func (c *logCapture) Handle(_ context.Context, r slog.Record) error {
 		}
 		return true
 	})
-	if !strings.HasPrefix(name, "homeassistant.helpers.script") {
+	if !strings.HasPrefix(name, "homeassistant.helpers.script") && !strings.HasPrefix(name, "homeassistant.helpers.trigger") &&
+		!strings.HasPrefix(name, "homeassistant.components.homeassistant.triggers") && !strings.HasPrefix(name, "homeassistant.components.template.trigger") {
 		return nil
 	}
 	level := map[slog.Level]string{slog.LevelDebug: "DEBUG", slog.LevelInfo: "INFO", slog.LevelWarn: "WARNING",
@@ -371,6 +381,7 @@ func replayRun(t *testing.T, c runCase) {
 			Advance float64
 			Stop    bool
 			Set     []string
+			Fire    []json.RawMessage
 		}
 		if err := json.Unmarshal(gs.Step, &step); err != nil {
 			t.Fatal(err)
@@ -415,6 +426,15 @@ func replayRun(t *testing.T, c runCase) {
 			s.Stop(ctx)
 		case step.Set != nil:
 			if err := h.States.Set(step.Set[0], step.Set[1], nil, core.SetOptions{}); err != nil {
+				t.Fatal(err)
+			}
+		case step.Fire != nil:
+			var typ string
+			if err := json.Unmarshal(step.Fire[0], &typ); err != nil {
+				t.Fatal(err)
+			}
+			data, _ := pyval.FromJSON(step.Fire[1])
+			if err := h.Bus.Fire(typ, data.(*pyval.Dict), core.OriginLocal, &core.Context{ID: goldenCtx}); err != nil {
 				t.Fatal(err)
 			}
 		}

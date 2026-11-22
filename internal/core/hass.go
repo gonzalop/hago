@@ -42,6 +42,7 @@ type Hass struct {
 	// stopHooks run (in registration order) after homeassistant_stop and
 	// before final_write; storage flushes register here.
 	finalWriteHooks []func(context.Context)
+	shutdownJobs    []*func(context.Context)
 	tasks           tasks
 }
 
@@ -98,6 +99,25 @@ func (h *Hass) OnFinalWrite(fn func(context.Context)) {
 	h.mu.Unlock()
 }
 
+// AddShutdownJob is async_add_shutdown_job: fn runs when Stop starts,
+// before homeassistant_stop.
+func (h *Hass) AddShutdownJob(fn func(context.Context)) (remove func()) {
+	j := &fn
+	h.mu.Lock()
+	h.shutdownJobs = append(h.shutdownJobs, j)
+	h.mu.Unlock()
+	return func() {
+		h.mu.Lock()
+		defer h.mu.Unlock()
+		for i, x := range h.shutdownJobs {
+			if x == j {
+				h.shutdownJobs = append(h.shutdownJobs[:i:i], h.shutdownJobs[i+1:]...)
+				return
+			}
+		}
+	}
+}
+
 // Start moves to STARTING, fires homeassistant_start, then RUNNING and
 // homeassistant_started.
 func (h *Hass) Start() {
@@ -112,6 +132,16 @@ func (h *Hass) Start() {
 func (h *Hass) Stop(ctx context.Context) {
 	if s := h.State(); s == StateStopping || s == StateStopped || s == StateFinalWrite {
 		return
+	}
+	h.mu.Lock()
+	jobs := make([]func(context.Context), 0, len(h.shutdownJobs))
+	for _, j := range h.shutdownJobs {
+		jobs = append(jobs, *j)
+	}
+	h.mu.Unlock()
+	// shortcut: shutdown jobs run in order without the 30 s stage timeout.
+	for _, fn := range jobs {
+		fn(ctx)
 	}
 	h.setState(StateStopping)
 	_ = h.Bus.Fire(EventHomeAssistantStop, nil, OriginLocal, nil)

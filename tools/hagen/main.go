@@ -164,17 +164,19 @@ func writeIntegrations(src, dst string) error {
 		}
 	}
 	buf.WriteString("}\n")
-	conds, err := filepath.Glob(filepath.Join(src, "*", "condition.py"))
-	if err != nil {
-		return err
+	for _, p := range []struct{ file, name string }{{"condition.py", "Condition"}, {"trigger.py", "Trigger"}} {
+		files, err := filepath.Glob(filepath.Join(src, "*", p.file))
+		if err != nil {
+			return err
+		}
+		sort.Strings(files)
+		fmt.Fprintf(&buf, "\n// %sPlatforms lists the integrations with a %s platform, sorted.\n", p.name, strings.ToLower(p.name))
+		fmt.Fprintf(&buf, "var %sPlatforms = []string{\n", p.name)
+		for _, c := range files {
+			fmt.Fprintf(&buf, "\t%q,\n", filepath.Base(filepath.Dir(c)))
+		}
+		buf.WriteString("}\n")
 	}
-	sort.Strings(conds)
-	buf.WriteString("\n// ConditionPlatforms lists the integrations with a condition platform, sorted.\n")
-	buf.WriteString("var ConditionPlatforms = []string{\n")
-	for _, c := range conds {
-		fmt.Fprintf(&buf, "\t%q,\n", filepath.Base(filepath.Dir(c)))
-	}
-	buf.WriteString("}\n")
 	formatted, err := format.Source(buf.Bytes())
 	if err != nil {
 		return err

@@ -92,3 +92,10 @@ func HasConditions(domain string) bool {
 	_, ok := slices.BinarySearch(ConditionPlatforms, domain)
 	return ok
 }
+
+// HasTriggers reports whether an integration of the pinned release has a
+// trigger platform.
+func HasTriggers(domain string) bool {
+	_, ok := slices.BinarySearch(TriggerPlatforms, domain)
+	return ok
+}

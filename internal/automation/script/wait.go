@@ -110,3 +110,62 @@ func (r *run) waitTemplate(ctx context.Context) error {
 	}
 	return nil
 }
+
+// waitForTrigger is _async_step_wait_for_trigger.
+func (r *run) waitForTrigger(ctx context.Context) error {
+	timeout, err := r.timeoutSeconds()
+	if err != nil {
+		return err
+	}
+	r.stepLog("wait for trigger", timeout)
+	variables := r.vars.Map()
+	var remaining any
+	if timeout != nil {
+		remaining = *timeout
+	}
+	wait := pyval.DictOf("remaining", remaining, "completed", false, "trigger", nil)
+	r.vars.AssignParallelProtected("wait", wait)
+	if timeout != nil && *timeout == 0 {
+		r.changed()
+		return r.handleTimeout(wait)
+	}
+	h := r.s.e.Hass
+	futures := []*core.Future{r.stop}
+	var timedOut *core.Future
+	var deadline time.Time
+	if timeout != nil {
+		timedOut = core.NewFuture()
+		dur := time.Duration(*timeout * float64(time.Second))
+		deadline = h.Now().Add(dur)
+		cancel := h.CallLater(dur, func(time.Time) { timedOut.Set() })
+		defer cancel()
+		futures = append(futures, timedOut)
+	}
+	done := core.NewFuture()
+	futures = append(futures, done)
+	triggers, _ := r.action.GetStr("wait_for_trigger")
+	remove, err := r.s.e.Trig.Initialize(triggers.(*pyval.List), func(vars *pyval.Dict, _ *core.Context) {
+		var rem any
+		if timedOut != nil {
+			rem = deadline.Sub(h.Now()).Seconds()
+		}
+		trig, _ := vars.GetStr("trigger")
+		r.vars.SetIn(wait, "remaining", rem)
+		r.vars.SetIn(wait, "completed", true)
+		r.vars.SetIn(wait, "trigger", trig)
+		done.Set()
+	}, r.s.Domain, r.s.Name, func(level slog.Level, msg string) { r.log(level, "%s", msg) }, variables)
+	if err != nil {
+		return err
+	}
+	if remove == nil {
+		return nil
+	}
+	defer remove()
+	r.changed()
+	h.Wait(ctx, futures...)
+	if timedOut != nil && timedOut.Done() {
+		return r.handleTimeout(wait)
+	}
+	return nil
+}

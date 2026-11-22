@@ -189,6 +189,8 @@ func (r *run) dispatch(ctx context.Context, action string) error {
 		return r.repeat(ctx)
 	case cv.ActionWaitTemplate:
 		return r.waitTemplate(ctx)
+	case cv.ActionWaitForTrigger:
+		return r.waitForTrigger(ctx)
 	case cv.ActionDelay:
 		return r.delay(ctx)
 	case cv.ActionEvent:
@@ -204,8 +206,7 @@ func (r *run) dispatch(ctx context.Context, action string) error {
 	case cv.ActionVariables:
 		return r.variables()
 	}
-	// shortcut: wait_for_trigger (5d) and
-	// device actions (5j) do not run yet.
+	// shortcut: device actions (5j) do not run yet.
 	return &core.HomeAssistantError{Msg: "hago does not run " + action + " actions yet"}
 }
 
@@ -255,16 +256,54 @@ func (r *run) long(ctx context.Context, fn func(ctx context.Context) error) erro
 	h := r.s.e.Hass
 	done := core.NewFuture()
 	var err error
-	lctx, cancel := context.WithCancel(ctx)
+	sc := &cancelScope{}
+	lctx, cancel := context.WithCancel(context.WithValue(ctx, scopeKey{}, sc))
 	defer cancel()
 	h.Go(lctx, func(ctx context.Context) {
 		err = fn(ctx)
 		done.Set()
 	})
 	if h.Wait(ctx, r.stop, done) == 0 && !done.Done() {
+		// long_task.cancel(): the runs started by fn stop now, before
+		// any timer can wake them.
+		sc.cancel()
 		return ErrCancelled
 	}
 	return err
+}
+
+type scopeKey struct{}
+
+// cancelScope collects the stop futures of the script runs started under
+// a long action, so cancelling it stops them synchronously.
+type cancelScope struct {
+	mu        sync.Mutex
+	stops     []*core.Future
+	cancelled bool
+}
+
+// add registers stop; it is set at once when the scope is cancelled.
+func (c *cancelScope) add(stop *core.Future) {
+	c.mu.Lock()
+	cancelled := c.cancelled
+	if !cancelled {
+		c.stops = append(c.stops, stop)
+	}
+	c.mu.Unlock()
+	if cancelled {
+		stop.Set()
+	}
+}
+
+func (c *cancelScope) cancel() {
+	c.mu.Lock()
+	c.cancelled = true
+	stops := c.stops
+	c.stops = nil
+	c.mu.Unlock()
+	for _, s := range stops {
+		s.Set()
+	}
 }
 
 // runScript is _async_run_script.

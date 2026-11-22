@@ -6,17 +6,17 @@ import (
 	"github.com/gonzalop/hago/internal/schema"
 )
 
-// Validators are the second validation pass of the trigger blocks and
-// device actions (trigger.async_validate_trigger_config and
-// device_action.async_validate_action_config). A nil one returns the
-// block unchanged.
+// Validators override the second validation pass of the trigger blocks
+// and device actions (trigger.async_validate_trigger_config and
+// device_action.async_validate_action_config). A nil Triggers uses
+// Engine.Trig; a nil Device returns the action unchanged.
 type Validators struct {
 	Triggers func(*pyval.List) (*pyval.List, error)
 	Device   func(*pyval.Dict) (*pyval.Dict, error)
 }
 
-// shortcut: until triggers (5d) and device automations (5j) are ported,
-// their blocks keep their static validation.
+// shortcut: until device automations (5j) are ported, device actions
+// keep their static validation.
 func (e *Engine) validators() Validators { return e.Validators }
 
 type blockKind int
@@ -126,7 +126,7 @@ func (e *Engine) validateBlock(kind blockKind, b *pyval.List) (*pyval.List, erro
 	switch kind {
 	case blockTriggers:
 		if vs.Triggers == nil {
-			return b, nil
+			return e.Trig.ValidateList(b)
 		}
 		return vs.Triggers(b)
 	case blockConditions:

@@ -11,6 +11,7 @@ Steps:
     {"advance": seconds} move the frozen clock forward
     {"stop": true}       await script.async_stop()
     {"set": [entity_id, state]}
+    {"fire": [event_type, data]} fires an event with context CTX
 
 Mock services (case "services": {"domain.service": behavior}): ok, response
 (returns {"echo": data}), only (supports_response ONLY), none (supports
@@ -50,7 +51,8 @@ from homeassistant.core import Context, ServiceResponse, SupportsResponse, callb
 from homeassistant.exceptions import HomeAssistantError  # noqa: E402
 from onboarding_transcript import english_translations  # noqa: E402
 
-from homeassistant.helpers import condition, config_validation as cv, script, translation  # noqa: E402
+from homeassistant.core import Event, State  # noqa: E402
+from homeassistant.helpers import condition, config_validation as cv, script, translation, trigger  # noqa: E402
 from homeassistant.helpers.script_variables import ScriptVariables  # noqa: E402
 from homeassistant.helpers.template import Template  # noqa: E402
 from homeassistant.util.yaml import parse_yaml  # noqa: E402
@@ -206,6 +208,15 @@ SCHEMA_CASES = {
     "wait for trigger both": "- wait_for_trigger:\n    - platform: event\n      trigger: event\n",
     "wait for trigger missing": "- wait_for_trigger:\n    - event_type: x\n",
     "wait for trigger sublist": "- wait_for_trigger:\n    - triggers:\n        - trigger: event\n          event_type: x\n",
+    "wait for trigger invalid": "- wait_for_trigger:\n    - trigger: nope_not_here\n",
+    "wait for trigger no support": "- wait_for_trigger:\n    - trigger: http\n",
+    "wait for trigger state from": "- wait_for_trigger:\n    - trigger: state\n      entity_id: light.a\n      from: 1\n",
+    "wait for trigger state exclusive": "- wait_for_trigger:\n    - trigger: state\n      entity_id: light.a\n      from: 'on'\n      not_from: 'off'\n",
+    "wait for trigger numeric": "- wait_for_trigger:\n    - trigger: numeric_state\n      entity_id: sensor.t\n      above: 30\n      below: 20\n",
+    "wait for trigger numeric none": "- wait_for_trigger:\n    - trigger: numeric_state\n      entity_id: sensor.t\n",
+    "wait for trigger time pattern": "- wait_for_trigger:\n    - trigger: time_pattern\n      minutes: '/61'\n",
+    "wait for trigger options": "- wait_for_trigger:\n    - trigger: event\n      id: x\n      options:\n        event_type: a\n",
+    "wait for trigger new style": "- wait_for_trigger:\n    - trigger: homeassistant.nope\n",
     # device
     "device": "- device_id: abc\n  domain: light\n  type: turn_on\n  entity_id: light.a\n",
     # determine_script_action
@@ -673,6 +684,103 @@ RUN_CASES = [
 """, "steps": [{"run": None}, {"advance": 1}, {"set": ["light.a", "on"]}, {"set": ["light.b", "on"]}]},
     {"name": "condition state for", "sequence": "- condition: state\n  entity_id: light.a\n  state: \"on\"\n  for: \"{{ secs }}\"\n- event: after\n",
      "steps": [{"set": ["light.a", "on"]}, {"advance": 5}, {"run": {"secs": 10}}, {"run": {"secs": 4}}, {"run": {"secs": "x"}}]},
+    {"name": "wait for trigger event", "sequence": """
+- wait_for_trigger:
+    - trigger: event
+      event_type: "{{ ev }}"
+      event_data: {k: "{{ k }}"}
+      id: go
+  alias: Wait go
+- event: after
+  event_data:
+    c: "{{ wait.completed }}"
+    r: "{{ wait.remaining }}"
+    id: "{{ wait.trigger.id }}"
+    p: "{{ wait.trigger.platform }}"
+    x: "{{ wait.trigger.event.data.x }}"
+    d: "{{ wait.trigger.description }}"
+""", "steps": [{"run": {"ev": "go", "k": 1}}, {"fire": ["go", {"k": 2, "x": "no"}]}, {"fire": ["go", {"k": 1, "x": "yes"}]},
+               {"fire": ["go", {"k": 1, "x": "again"}]}]},
+    {"name": "wait for trigger state", "sequence": """
+- wait_for_trigger:
+    - trigger: state
+      entity_id: light.a
+      to: "on"
+    - trigger: state
+      entity_id: light.b
+      to: "on"
+      id: b
+- event: after
+  event_data:
+    id: "{{ wait.trigger.idx }}/{{ wait.trigger.id }}"
+    e: "{{ wait.trigger.entity_id }}"
+    to: "{{ wait.trigger.to_state.state }}"
+    from: "{{ wait.trigger.from_state.state }}"
+    lc: "{{ wait.trigger.to_state.last_changed }}"
+    ctx: "{{ wait.trigger.to_state.context.id == context.id }}"
+""", "steps": [{"set": ["light.b", "off"]}, {"run": None}, {"set": ["light.b", "on"]}]},
+    {"name": "wait for trigger timeout", "sequence": """
+- wait_for_trigger:
+    - trigger: event
+      event_type: go
+  timeout: 2
+  continue_on_timeout: false
+- event: after
+""", "steps": [{"run": None}, {"advance": 1}, {"advance": 1.5}]},
+    {"name": "wait for trigger timeout continue", "sequence": """
+- wait_for_trigger:
+    - trigger: event
+      event_type: go
+  timeout: "{{ t }}"
+- event: after
+  event_data:
+    c: "{{ wait.completed }}"
+    r: "{{ wait.remaining }}"
+    t: "{{ wait.trigger }}"
+""", "steps": [{"run": {"t": 2}}, {"advance": 3}, {"run": {"t": 5}}, {"advance": 1.5}, {"fire": ["go", {}]}]},
+    {"name": "wait for trigger timeout zero", "sequence": "- wait_for_trigger:\n    - trigger: event\n      event_type: go\n  timeout: 0\n- event: after\n  event_data: {c: \"{{ wait.completed }}\", r: \"{{ wait.remaining }}\"}\n",
+     "steps": [{"run": None}]},
+    {"name": "wait for trigger disabled", "sequence": "- wait_for_trigger:\n    - trigger: event\n      event_type: go\n      enabled: \"{{ on }}\"\n- event: after\n  event_data: {c: \"{{ wait.completed }}\"}\n",
+     "steps": [{"run": {"on": False}}, {"run": {"on": True}}, {"fire": ["go", {}]}], "options": {"mode": "parallel"}},
+    {"name": "wait for trigger attach error", "sequence": "- wait_for_trigger:\n    - trigger: time\n      at: \"{{ 'soon' }}\"\n- event: after\n",
+     "steps": [{"run": None}]},
+    {"name": "wait for trigger stop", "sequence": "- wait_for_trigger:\n    - trigger: event\n      event_type: go\n- event: after\n",
+     "steps": [{"run": None}, {"stop": True}, {"fire": ["go", {}]}]},
+    {"name": "wait for trigger template", "sequence": """
+- wait_for_trigger:
+    - trigger: template
+      value_template: "{{ is_state('light.a', 'on') }}"
+      for: 2
+- event: after
+  event_data:
+    f: "{{ wait.trigger.for }}"
+    d: "{{ wait.trigger.description }}"
+""", "steps": [{"run": None}, {"set": ["light.a", "on"]}, {"advance": 1}, {"advance": 1.5}]},
+    {"name": "wait for trigger parallel", "sequence": """
+- parallel:
+    - - wait_for_trigger:
+          - trigger: event
+            event_type: a
+      - event: got_a
+        event_data: {t: "{{ wait.trigger.event.event_type }}"}
+    - - wait_for_trigger:
+          - trigger: event
+            event_type: b
+      - event: got_b
+        event_data: {t: "{{ wait.trigger.event.event_type }}"}
+- event: after
+  event_data: {w: "{{ wait is defined }}"}
+""", "steps": [{"run": None}, {"fire": ["b", {}]}, {"fire": ["a", {}]}]},
+    {"name": "wait for trigger variables", "sequence": """
+- variables: {n: 3}
+- wait_for_trigger:
+    - trigger: event
+      event_type: go
+      variables:
+        m: "{{ n * 2 }}"
+- event: after
+  event_data: {m: "{{ wait.trigger.m | default('none') }}"}
+""", "steps": [{"run": None}, {"fire": ["go", {}]}]},
 ]
 
 # Each condition case is one condition: validated with cv.CONDITION_SCHEMA
@@ -854,13 +962,257 @@ async def record_conditions():
     return out
 
 
+# triggers.json: each trigger list (or single trigger) runs through
+# cv.TRIGGER_SCHEMA and trigger.async_validate_trigger_config, then
+# async_initialize_triggers(hass, triggers, action, "test", "Test Name",
+# log_cb, variables=case variables) with the TRIGGER_STATES set. After
+# each step it records the action calls (run variables encoded, whether
+# the context is CTX), the log_cb lines and the trigger platform logs.
+# Steps: {"set": {entity_id: [state, attributes]}} (context CTX),
+# {"delete": entity_id}, {"event": [type, data]} (context CTX, user u1),
+# {"advance": seconds}, {"remove": true}. The clock starts at 12:00:00
+# UTC (05:00:00 in US/Pacific). Run variables encode State as
+# {"!state": [entity_id, state, attributes]}, Event as {"!event": [type,
+# data, context is CTX]} and datetimes as {"!dt": isoformat to the second}.
+TRIG_STATES = {
+    "light.a": ["on", {"brightness": 100}],
+    "light.b": ["off", {}],
+    "sensor.t": ["21.5", {"level": 3}],
+    "sensor.low": ["10", {}],
+    "sensor.bad": ["abc", {}],
+    "input_datetime.wake": ["05:00:04", {"has_date": False, "has_time": True, "hour": 5, "minute": 0, "second": 4}],
+    "input_datetime.day": ["2026-06-15 05:00:03", {"has_date": True, "has_time": True, "year": 2026, "month": 6,
+                                                   "day": 15, "hour": 5, "minute": 0, "second": 3}],
+    "sensor.ts": ["2026-06-15T12:00:03+00:00", {"device_class": "timestamp"}],
+}
+
+ADV = {"advance": 1}
+
+TRIGGER_CASES = [
+    {"name": "state to", "yaml": "trigger: state\nentity_id: light.a\nto: 'off'\n",
+     "steps": [{"set": {"light.a": ["off", {}]}}, {"set": {"light.a": ["on", {}]}}, {"set": {"light.a": ["off", {"x": 1}]}},
+               {"set": {"light.a": ["off", {"x": 2}]}}]},
+    {"name": "state from to", "yaml": "trigger: state\nentity_id: [light.a, light.b]\nfrom: 'off'\nto: ['on', 'dim']\n",
+     "steps": [{"set": {"light.b": ["dim", {}]}}, {"set": {"light.a": ["off", {}]}}, {"set": {"light.a": ["on", {}]}},
+               {"set": {"light.b": ["bright", {}]}}]},
+    {"name": "state any change", "yaml": "trigger: state\nentity_id: light.a\n",
+     "steps": [{"set": {"light.a": ["on", {"brightness": 50}]}}, {"set": {"light.a": ["off", {}]}}]},
+    {"name": "state to null", "yaml": "trigger: state\nentity_id: light.a\nto: null\n",
+     "steps": [{"set": {"light.a": ["on", {"brightness": 50}]}}, {"set": {"light.a": ["off", {}]}}]},
+    {"name": "state not", "yaml": "trigger: state\nentity_id: light.a\nnot_from: 'off'\nnot_to: [unavailable, unknown]\n",
+     "steps": [{"set": {"light.a": ["unavailable", {}]}}, {"set": {"light.a": ["off", {}]}}, {"set": {"light.a": ["on", {}]}},
+               {"set": {"light.a": ["dim", {}]}}]},
+    {"name": "state attribute", "yaml": "trigger: state\nentity_id: light.a\nattribute: brightness\nto: 50\n",
+     "steps": [{"set": {"light.a": ["on", {"brightness": 50}]}}, {"set": {"light.a": ["off", {"brightness": 50}]}},
+               {"set": {"light.a": ["on", {"brightness": 60}]}}, {"set": {"light.a": ["on", {"brightness": 50}]}}]},
+    {"name": "state attribute any", "yaml": "trigger: state\nentity_id: light.a\nattribute: brightness\n",
+     "steps": [{"set": {"light.a": ["off", {"brightness": 100}]}}, {"set": {"light.a": ["off", {}]}}]},
+    {"name": "state deleted", "yaml": "trigger: state\nentity_id: [light.a, light.new]\n",
+     "steps": [{"delete": "light.a"}, {"set": {"light.new": ["on", {}]}}]},
+    {"name": "state for", "yaml": "trigger: state\nentity_id: light.a\nto: 'off'\nfor: 3\n",
+     "steps": [{"set": {"light.a": ["off", {}]}}, {"advance": 2}, {"set": {"light.a": ["off", {"x": 1}]}}, {"advance": 2},
+               {"set": {"light.a": ["on", {}]}}, {"set": {"light.a": ["off", {}]}}, {"advance": 1}, {"set": {"light.a": ["on", {}]}},
+               {"advance": 5}]},
+    {"name": "state for zero", "yaml": "trigger: state\nentity_id: light.a\nto: 'off'\nfor: 0\n",
+     "steps": [{"set": {"light.a": ["off", {}]}}]},
+    {"name": "state for template", "yaml": "trigger: state\nentity_id: light.a\nfor:\n  seconds: \"{{ trigger.to_state.attributes.delay | default(s) }}\"\n",
+     "variables": {"s": 2},
+     "steps": [{"set": {"light.a": ["off", {"delay": 4}]}}, {"advance": 3}, ADV, {"set": {"light.a": ["on", {}]}}, {"advance": 2}]},
+    {"name": "state for template error", "yaml": "trigger: state\nentity_id: light.a\nfor: \"{{ 1 / 0 }}\"\n",
+     "steps": [{"set": {"light.a": ["off", {}]}}]},
+    {"name": "state for negative", "yaml": "trigger: state\nentity_id: light.a\nfor: \"{{ -5 }}\"\n",
+     "steps": [{"set": {"light.a": ["off", {}]}}]},
+    {"name": "state from only for", "yaml": "trigger: state\nentity_id: light.a\nfrom: 'on'\nfor: 2\n",
+     "steps": [{"set": {"light.a": ["off", {}]}}, ADV, {"set": {"light.a": ["dim", {}]}}, {"advance": 2}]},
+    {"name": "state for two entities", "yaml": "trigger: state\nentity_id: [light.a, light.b]\nto: 'dim'\nfor: 2\n",
+     "steps": [{"set": {"light.a": ["dim", {}]}}, ADV, {"set": {"light.b": ["dim", {}]}}, ADV, ADV]},
+    {"name": "state id alias variables", "yaml": "trigger: state\nentity_id: light.a\nid: lamp\nalias: Lamp\nvariables:\n  who: \"{{ trigger.entity_id }}\"\n  n: \"{{ who ~ '!' }}\"\n  trigger: ignored\n",
+     "variables": {"x": 1}, "steps": [{"set": {"light.a": ["off", {}]}}]},
+    {"name": "variables error", "yaml": "trigger: state\nentity_id: light.a\nvariables:\n  n: \"{{ x + 1 }}\"\n",
+     "variables": {"x": 1}, "steps": [{"set": {"light.a": ["off", {}]}}]},
+    {"name": "state list", "yaml": "- trigger: state\n  entity_id: light.a\n  to: 'off'\n- trigger: state\n  entity_id: light.a\n  to: 'off'\n  id: second\n  enabled: false\n- triggers:\n    - trigger: state\n      entity_id: light.b\n",
+     "steps": [{"set": {"light.a": ["off", {}]}}, {"set": {"light.b": ["on", {}]}}, {"remove": True}, {"set": {"light.a": ["on", {}]}}]},
+    {"name": "enabled template", "yaml": "- trigger: state\n  entity_id: light.a\n  enabled: \"{{ x }}\"\n- trigger: state\n  entity_id: light.b\n  enabled: \"{{ 1 / 0 }}\"\n",
+     "variables": {"x": True}, "steps": [{"set": {"light.a": ["off", {}], "light.b": ["on", {}]}}]},
+    {"name": "all disabled", "yaml": "trigger: state\nentity_id: light.a\nenabled: false\n", "steps": []},
+    {"name": "state options", "yaml": "trigger: state\noptions:\n  entity_id: light.a\n  to: 'off'\n",
+     "steps": [{"set": {"light.a": ["off", {}]}}]},
+    {"name": "state bad from", "yaml": "trigger: state\nentity_id: light.a\nfrom: 5\n", "steps": []},
+    {"name": "state bad entity", "yaml": "trigger: state\nentity_id: nope\n", "steps": []},
+    {"name": "state attribute from int", "yaml": "trigger: state\nentity_id: light.a\nattribute: brightness\nfrom: 100\n",
+     "steps": [{"set": {"light.a": ["on", {"brightness": 5}]}}]},
+    {"name": "numeric above", "yaml": "trigger: numeric_state\nentity_id: sensor.t\nabove: 22\n",
+     "steps": [{"set": {"sensor.t": ["23", {}]}}, {"set": {"sensor.t": ["24", {}]}}, {"set": {"sensor.t": ["20", {}]}},
+               {"set": {"sensor.t": ["25", {}]}}, {"set": {"sensor.t": ["unknown", {}]}}, {"set": {"sensor.t": ["26", {}]}}]},
+    {"name": "numeric in range at start", "yaml": "trigger: numeric_state\nentity_id: sensor.t\nabove: 20\nbelow: 30\n",
+     "steps": [{"set": {"sensor.t": ["23", {}]}}, {"set": {"sensor.t": ["31", {}]}}, {"set": {"sensor.t": ["29", {}]}}]},
+    {"name": "numeric for", "yaml": "trigger: numeric_state\nentity_id: sensor.t\nbelow: 20\nfor:\n  seconds: 2\n",
+     "steps": [{"set": {"sensor.t": ["19", {}]}}, ADV, {"set": {"sensor.t": ["18", {}]}}, ADV, {"set": {"sensor.t": ["25", {}]}},
+               {"set": {"sensor.t": ["10", {}]}}, ADV, {"set": {"sensor.t": ["30", {}]}}, {"advance": 3}]},
+    {"name": "numeric value template", "yaml": "trigger: numeric_state\nentity_id: sensor.t\nvalue_template: \"{{ state.attributes.level * f }}\"\nabove: 10\n",
+     "variables": {"f": 2}, "steps": [{"set": {"sensor.t": ["1", {"level": 6}]}}, {"set": {"sensor.t": ["1", {"level": "x"}]}}]},
+    {"name": "numeric attribute", "yaml": "trigger: numeric_state\nentity_id: sensor.t\nattribute: level\nbelow: 2\n",
+     "steps": [{"set": {"sensor.t": ["1", {"level": 1}]}}, {"set": {"sensor.t": ["1", {}]}}, {"set": {"sensor.t": ["1", {"level": 0}]}}]},
+    {"name": "numeric entity threshold", "yaml": "trigger: numeric_state\nentity_id: sensor.t\nbelow: sensor.low\n",
+     "steps": [{"set": {"sensor.t": ["5", {}]}}, {"set": {"sensor.low": ["x", {}]}}, {"set": {"sensor.t": ["6", {}]}}]},
+    {"name": "numeric errors", "yaml": "trigger: numeric_state\nentity_id: [sensor.bad, sensor.none]\nabove: 1\n",
+     "steps": [{"set": {"sensor.bad": ["2", {}]}}, {"set": {"sensor.none": ["x", {}]}}]},
+    {"name": "numeric for template error", "yaml": "trigger: numeric_state\nentity_id: sensor.t\nabove: 22\nfor: \"{{ x }}\"\n",
+     "steps": [{"set": {"sensor.t": ["23", {}]}}]},
+    {"name": "event", "yaml": "trigger: event\nevent_type: test_event\n",
+     "steps": [{"event": ["test_event", {"a": 1}]}, {"event": ["other", {}]}]},
+    {"name": "event data", "yaml": "trigger: event\nevent_type: [a, b]\nevent_data:\n  x: 1\n  y: \"{{ v }}\"\n",
+     "variables": {"v": "yes"},
+     "steps": [{"event": ["a", {"x": 1, "y": "yes", "z": 3}]}, {"event": ["b", {"x": 1}]}, {"event": ["b", {"x": 1, "y": "yes"}]}]},
+    {"name": "event data nested", "yaml": "trigger: event\nevent_type: a\nevent_data:\n  d:\n    k: [1, 2]\n",
+     "steps": [{"event": ["a", {"d": {"k": [2], "o": 1}}]}, {"event": ["a", {"d": {"k": [3]}}]}, {"event": ["a", {"d": {"k": []}}]},
+               {"event": ["a", {"d": 5}]}]},
+    {"name": "event context", "yaml": "trigger: event\nevent_type: a\ncontext:\n  user_id: [u1, u2]\n",
+     "steps": [{"event": ["a", {}]}]},
+    {"name": "event context other", "yaml": "trigger: event\nevent_type: a\ncontext:\n  user_id: u2\n",
+     "steps": [{"event": ["a", {}]}]},
+    {"name": "event type template", "yaml": "trigger: event\nevent_type: \"{{ 'ev_' ~ n }}\"\n", "variables": {"n": "x"},
+     "steps": [{"event": ["ev_x", {}]}]},
+    {"name": "event state reported", "yaml": "trigger: event\nevent_type: state_reported\n", "steps": []},
+    {"name": "event state reported template", "yaml": "trigger: event\nevent_type: \"{{ 'state_reported' }}\"\n", "steps": []},
+    {"name": "event bad data", "yaml": "trigger: event\nevent_type: a\nevent_data: [1]\n", "steps": []},
+    {"name": "homeassistant start", "yaml": "trigger: homeassistant\nevent: start\n",
+     "steps": [{"event": ["homeassistant_started", {}]}, {"event": ["homeassistant_started", {}]}]},
+    {"name": "homeassistant bad", "yaml": "trigger: homeassistant\nevent: restart\n", "steps": []},
+    {"name": "time", "yaml": "trigger: time\nat: '05:00:02'\n", "steps": [ADV, ADV, ADV]},
+    {"name": "time list weekday", "yaml": "trigger: time\nat: ['05:00:01', '05:00:02']\nweekday: [mon, tue]\n", "steps": [ADV, ADV, ADV]},
+    {"name": "time other weekday", "yaml": "trigger: time\nat: '05:00:01'\nweekday: sun\n", "steps": [ADV, ADV]},
+    {"name": "time input datetime", "yaml": "trigger: time\nat: [input_datetime.wake, input_datetime.day]\n",
+     "steps": [{"advance": 2.5}, ADV, ADV, {"set": {"input_datetime.wake": ["05:00:06", {"has_date": False, "has_time": True,
+                                                                                         "hour": 5, "minute": 0, "second": 6}]}}, ADV, ADV]},
+    {"name": "time sensor", "yaml": "trigger: time\nat: sensor.ts\n",
+     "steps": [{"advance": 2.5}, ADV, {"set": {"sensor.ts": ["2026-06-15T12:00:05+00:00", {"device_class": "timestamp"}]}}, ADV, ADV,
+               {"set": {"sensor.ts": ["2026-06-15T12:00:01+00:00", {"device_class": "timestamp"}]}}]},
+    {"name": "time sensor offset", "yaml": "trigger: time\nat:\n  - entity_id: sensor.ts\n    offset: '00:00:02'\n  - entity_id: input_datetime.wake\n    offset: -2\n",
+     "steps": [ADV, ADV, ADV, ADV, ADV, ADV]},
+    {"name": "time template", "yaml": "trigger: time\nat: \"{{ t }}\"\n", "variables": {"t": "05:00:02"}, "steps": [ADV, ADV, ADV]},
+    {"name": "time template entity", "yaml": "trigger: time\nat: \"{{ 'sensor.ts' }}\"\n", "steps": [ADV, ADV, ADV, ADV]},
+    {"name": "time template bad", "yaml": "trigger: time\nat: \"{{ 'soon' }}\"\n", "steps": []},
+    {"name": "time bad", "yaml": "trigger: time\nat: '25:00'\n", "steps": []},
+    {"name": "time bad entity", "yaml": "trigger: time\nat: light.a\n", "steps": []},
+    {"name": "time pattern seconds", "yaml": "trigger: time_pattern\nseconds: '/2'\n",
+     "steps": [ADV, ADV, ADV, ADV, {"remove": True}, {"advance": 2}]},
+    {"name": "time pattern hours", "yaml": "trigger: time_pattern\nhours: 5\n", "steps": [{"advance": 0.6}, ADV]},
+    {"name": "time pattern minutes", "yaml": "trigger: time_pattern\nminutes: '*'\n", "steps": [{"advance": 0.6}, {"advance": 60}]},
+    {"name": "time pattern bad", "yaml": "trigger: time_pattern\nseconds: 60\n", "steps": []},
+    {"name": "time pattern zero", "yaml": "trigger: time_pattern\nseconds: '/0'\n", "steps": []},
+    {"name": "time pattern word", "yaml": "trigger: time_pattern\nhours: x\n", "steps": []},
+    {"name": "time pattern none", "yaml": "trigger: time_pattern\n", "steps": []},
+    {"name": "template", "yaml": "trigger: template\nvalue_template: \"{{ is_state('light.a', 'off') }}\"\n",
+     "steps": [{"set": {"light.a": ["off", {}]}}, {"set": {"light.a": ["off", {"x": 1}]}}, {"set": {"light.a": ["on", {}]}},
+               {"set": {"light.a": ["off", {}]}}]},
+    {"name": "template true at start", "yaml": "trigger: template\nvalue_template: \"{{ is_state('light.a', 'on') }}\"\nid: t\n",
+     "steps": [{"set": {"light.a": ["on", {"x": 1}]}}, {"set": {"light.a": ["off", {}]}}, {"set": {"light.a": ["on", {}]}}]},
+    {"name": "template for", "yaml": "trigger: template\nvalue_template: \"{{ states('sensor.t') | float(0) > 22 }}\"\nfor: \"{{ d }}\"\n",
+     "variables": {"d": 2},
+     "steps": [{"set": {"sensor.t": ["23", {}]}}, ADV, {"set": {"sensor.t": ["24", {}]}}, ADV, ADV, {"set": {"sensor.t": ["1", {}]}},
+               {"set": {"sensor.t": ["30", {}]}}, ADV, {"set": {"sensor.t": ["2", {}]}}, {"advance": 3}]},
+    {"name": "template error", "yaml": "trigger: template\nvalue_template: \"{{ states('sensor.t') | float > 22 }}\"\n",
+     "steps": [{"set": {"sensor.t": ["abc", {}]}}, {"set": {"sensor.t": ["23", {}]}}, {"set": {"sensor.t": ["20", {}]}},
+               {"set": {"sensor.t": ["25", {}]}}]},
+    {"name": "template variables", "yaml": "trigger: template\nvalue_template: \"{{ is_state(e, 'off') }}\"\n",
+     "variables": {"e": "light.b"}, "steps": [{"set": {"light.b": ["on", {}]}}, {"set": {"light.b": ["off", {}]}}]},
+    {"name": "invalid platform", "yaml": "trigger: nope_not_here\n", "steps": []},
+    {"name": "no trigger support", "yaml": "trigger: http\n", "steps": []},
+    {"name": "new style only", "yaml": "trigger: light\n", "steps": []},
+    {"name": "new style unknown", "yaml": "trigger: homeassistant.nope\n", "steps": []},
+]
+
+
+def enc_run(v):
+    if isinstance(v, State):
+        return {"!state": [v.entity_id, v.state, enc_run(dict(v.attributes))]}
+    if isinstance(v, Event):
+        return {"!event": [v.event_type, enc_run(dict(v.data)), v.context.id == CTX]}
+    if isinstance(v, datetime):
+        return {"!dt": v.isoformat(timespec="seconds")}
+    if isinstance(v, dict):
+        return {str(k): enc_run(x) for k, x in v.items()}
+    if isinstance(v, (list, tuple)):
+        return [enc_run(x) for x in v]
+    return enc(v)
+
+
+TRIGGER_LOGGERS = ("homeassistant.components.homeassistant.triggers", "homeassistant.components.template.trigger",
+                   "homeassistant.helpers.trigger")
+
+
+async def record_triggers(cap):
+    out = []
+    for case in TRIGGER_CASES:
+        rec = {"name": case["name"], "yaml": case["yaml"], "variables": case.get("variables"), "states": TRIG_STATES,
+               "steps": []}
+        with freeze_time(START) as frozen:
+            async with async_test_home_assistant() as hass:
+                await hass.config.async_set_time_zone("US/Pacific")
+                ctx = Context(id=CTX, user_id="u1")
+                for eid, (st, attrs) in TRIG_STATES.items():
+                    hass.states.async_set(eid, st, attrs)
+                await hass.async_block_till_done()
+                calls, cb_logs = [], []
+                cap.lines.clear()
+                try:
+                    validated = await trigger.async_validate_trigger_config(
+                        hass, cv.TRIGGER_SCHEMA(parse_yaml(case["yaml"])))
+                    rec["validated"] = enc(validated)
+                except probatio.Invalid as err:
+                    rec["error"] = str(err)
+                except Exception as err:  # noqa: BLE001
+                    rec["error"] = f"{type(err).__name__}: {err}"
+                remove = None
+                if "error" not in rec:
+                    @callback
+                    def action(run_variables, context=None):
+                        calls.append({"vars": enc_run(run_variables), "context": context is not None and context.id == CTX})
+
+                    def log_cb(level, msg, **kwargs):
+                        cb_logs.append(f"{logging.getLevelName(level)} {msg}")
+
+                    remove = await trigger.async_initialize_triggers(
+                        hass, validated, action, "test", "Test Name", log_cb, variables=case.get("variables"))
+                    await settle()
+                    rec["attached"] = remove is not None
+                    rec["init_logs"] = list(cb_logs) + [x for x in cap.lines if x.split(" ")[1].startswith(TRIGGER_LOGGERS)]
+                    for step in case["steps"]:
+                        calls.clear()
+                        cb_logs.clear()
+                        cap.lines.clear()
+                        if "set" in step:
+                            for eid, (st, attrs) in step["set"].items():
+                                hass.states.async_set(eid, st, attrs, context=ctx)
+                        elif "delete" in step:
+                            hass.states.async_remove(step["delete"], context=ctx)
+                        elif "event" in step:
+                            hass.bus.async_fire(step["event"][0], step["event"][1], context=ctx)
+                        elif "advance" in step:
+                            frozen.tick(timedelta(seconds=step["advance"]))
+                            async_fire_time_changed(hass)
+                        elif "remove" in step and remove is not None:
+                            remove()
+                            remove = None
+                        await settle()
+                        await hass.async_block_till_done()
+                        rec["steps"].append({"step": step, "calls": list(calls),
+                                             "logs": list(cb_logs) + [x for x in cap.lines if x.split(" ")[1].startswith(TRIGGER_LOGGERS)]})
+                if remove is not None:
+                    remove()
+                await hass.async_stop(force=True)
+        out.append(rec)
+    return out
+
+
 class Capture(logging.Handler):
     def __init__(self):
         super().__init__(logging.DEBUG)
         self.lines = []
 
     def emit(self, record):
-        if record.name.startswith("homeassistant.helpers.script"):
+        if record.name.startswith(("homeassistant.helpers.script",) + TRIGGER_LOGGERS):
             self.lines.append(f"{record.levelname} {record.name}: {record.getMessage()}")
 
 
@@ -872,7 +1224,7 @@ def enc_result(res):
     return {
         "conversation_response": "!undefined" if conv is script.Undefined else conv,
         "service_response": enc(res.service_response),
-        "variables": enc(variables),
+        "variables": enc_run(variables),
     }
 
 
@@ -969,6 +1321,8 @@ async def run_case(case, cap):
                     await obj.async_stop()
                 elif "set" in step:
                     hass.states.async_set(*step["set"])
+                elif "fire" in step:
+                    hass.bus.async_fire(step["fire"][0], step["fire"][1], context=ctx)
                 await settle()
                 rec["steps"].append({
                     "step": step, "calls": list(calls), "events": list(events), "logs": list(cap.lines),
@@ -996,6 +1350,10 @@ async def main():
     cap = Capture()
     logging.getLogger().addHandler(cap)
     logging.getLogger().setLevel(logging.DEBUG)
+    trigs = await record_triggers(cap)
+    with open(os.path.join(out_dir, "triggers.json"), "w") as f:
+        json.dump(trigs, f, indent=1, ensure_ascii=False)
+        f.write("\n")
     with english_translations(["homeassistant"]):
         runs = [await run_case(c, cap) for c in RUN_CASES]
     with open(os.path.join(out_dir, "runs.json"), "w") as f:

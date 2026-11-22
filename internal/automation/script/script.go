@@ -18,6 +18,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/automation/condition"
 	"github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/automation/trigger"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
@@ -58,6 +59,8 @@ type Engine struct {
 	Validators Validators
 	// Cond validates and makes conditions.
 	Cond *condition.Env
+	// Trig validates and attaches triggers.
+	Trig *trigger.Env
 
 	mu      sync.Mutex
 	config  condition.Config
@@ -71,6 +74,7 @@ type Engine struct {
 func NewEngine(h *core.Hass, v *cv.V, entities *registry.EntityRegistry) *Engine {
 	e := &Engine{Hass: h, CV: v, Entities: entities, scripts: map[*Script]bool{}}
 	e.Cond = &condition.Env{Hass: h, Entities: e.entities, Config: e.coreConfig}
+	e.Trig = &trigger.Env{Hass: h, Cond: e.Cond, CV: e.validatorsCV}
 	h.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) {
 		e.mu.Lock()
 		var running []*Script
@@ -104,6 +108,19 @@ func (e *Engine) SetEntities(r *registry.EntityRegistry) {
 	e.mu.Lock()
 	e.Entities = r
 	e.mu.Unlock()
+}
+
+// SetCV sets the validators trigger blocks compile templates with.
+func (e *Engine) SetCV(v *cv.V) {
+	e.mu.Lock()
+	e.CV = v
+	e.mu.Unlock()
+}
+
+func (e *Engine) validatorsCV() *cv.V {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	return e.CV
 }
 
 // SetConfig sets the core config conditions read the location and time
@@ -391,6 +408,9 @@ func (s *Script) run(ctx context.Context, runVars *pyval.Dict, scope *Variables,
 	s.lastTriggered = s.e.Hass.Now()
 	s.mu.Unlock()
 	s.changed()
+	if sc, ok := ctx.Value(scopeKey{}).(*cancelScope); ok {
+		sc.add(r.stop)
+	}
 	stopOnCancel := context.AfterFunc(ctx, func() { r.stop.Set() })
 	defer stopOnCancel()
 	runCtx := context.WithValue(ctx, stackKey{}, append(slices.Clone(stack), s.uniqueID))

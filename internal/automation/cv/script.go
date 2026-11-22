@@ -467,14 +467,15 @@ func (v *V) buildConditions(base []schema.Field, condition schema.Validator) {
 }
 
 func (v *V) buildTriggers() {
-	v.TriggerBase = dict(schema.PreventExtra, []schema.Field{
+	v.TriggerBaseFields = []schema.Field{
 		f(opt("alias"), schema.Str),
 		f(req("platform"), schema.Str),
 		f(opt("id"), schema.Str),
 		f(opt("variables"), v.ScriptVariables),
 		f(opt("enabled"), schema.Any(schema.Boolean, v.template)),
 		f(rem("note"), schema.Str),
-	})
+	}
+	v.TriggerBase = dict(schema.PreventExtra, v.TriggerBaseFields)
 	baseCheck := dict(schema.AllowExtra, []schema.Field{
 		f(opt("alias"), schema.Str),
 		f(req("platform"), schema.Str),

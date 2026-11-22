@@ -2380,6 +2380,196 @@
   }
  },
  {
+  "name": "wait for trigger invalid",
+  "yaml": "- wait_for_trigger:\n    - trigger: nope_not_here\n",
+  "static": {
+   "value": [
+    {
+     "wait_for_trigger": [
+      {
+       "platform": "nope_not_here"
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "error": "Invalid trigger 'nope_not_here' specified at '[0].wait_for_trigger[0]'"
+  }
+ },
+ {
+  "name": "wait for trigger no support",
+  "yaml": "- wait_for_trigger:\n    - trigger: http\n",
+  "static": {
+   "value": [
+    {
+     "wait_for_trigger": [
+      {
+       "platform": "http"
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "error": "Integration 'http' does not provide trigger support at '[0].wait_for_trigger[0]'"
+  }
+ },
+ {
+  "name": "wait for trigger state from",
+  "yaml": "- wait_for_trigger:\n    - trigger: state\n      entity_id: light.a\n      from: 1\n",
+  "static": {
+   "value": [
+    {
+     "wait_for_trigger": [
+      {
+       "entity_id": "light.a",
+       "from": 1,
+       "platform": "state"
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "error": "expected str at '[0].wait_for_trigger[0].from'"
+  }
+ },
+ {
+  "name": "wait for trigger state exclusive",
+  "yaml": "- wait_for_trigger:\n    - trigger: state\n      entity_id: light.a\n      from: 'on'\n      not_from: 'off'\n",
+  "static": {
+   "value": [
+    {
+     "wait_for_trigger": [
+      {
+       "entity_id": "light.a",
+       "from": "on",
+       "not_from": "off",
+       "platform": "state"
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "error": "two or more values in the same group of exclusion <StateTriggerArgument.FROM: 'from'> at '[0].wait_for_trigger[0].<from>'"
+  }
+ },
+ {
+  "name": "wait for trigger numeric",
+  "yaml": "- wait_for_trigger:\n    - trigger: numeric_state\n      entity_id: sensor.t\n      above: 30\n      below: 20\n",
+  "static": {
+   "value": [
+    {
+     "wait_for_trigger": [
+      {
+       "entity_id": "sensor.t",
+       "above": 30,
+       "below": 20,
+       "platform": "numeric_state"
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "error": "A value can never be above 30.0 and below 20.0 at the same time. You probably want two different triggers. at '[0].wait_for_trigger[0]'"
+  }
+ },
+ {
+  "name": "wait for trigger numeric none",
+  "yaml": "- wait_for_trigger:\n    - trigger: numeric_state\n      entity_id: sensor.t\n",
+  "static": {
+   "value": [
+    {
+     "wait_for_trigger": [
+      {
+       "entity_id": "sensor.t",
+       "platform": "numeric_state"
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "error": "at least one of [<NumericStateTriggerArgument.BELOW: 'below'>, <NumericStateTriggerArgument.ABOVE: 'above'>] is required at '[0].wait_for_trigger[0]'"
+  }
+ },
+ {
+  "name": "wait for trigger time pattern",
+  "yaml": "- wait_for_trigger:\n    - trigger: time_pattern\n      minutes: '/61'\n",
+  "static": {
+   "value": [
+    {
+     "wait_for_trigger": [
+      {
+       "minutes": "/61",
+       "platform": "time_pattern"
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "error": "must be a value between 0 and 59 at '[0].wait_for_trigger[0].minutes'"
+  }
+ },
+ {
+  "name": "wait for trigger options",
+  "yaml": "- wait_for_trigger:\n    - trigger: event\n      id: x\n      options:\n        event_type: a\n",
+  "static": {
+   "value": [
+    {
+     "wait_for_trigger": [
+      {
+       "id": "x",
+       "options": {
+        "event_type": "a"
+       },
+       "platform": "event"
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "wait_for_trigger": [
+      {
+       "id": "x",
+       "platform": "event",
+       "event_type": [
+        {
+         "!template": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "wait for trigger new style",
+  "yaml": "- wait_for_trigger:\n    - trigger: homeassistant.nope\n",
+  "static": {
+   "value": [
+    {
+     "wait_for_trigger": [
+      {
+       "platform": "homeassistant.nope"
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "error": "Invalid trigger 'homeassistant.nope' specified at '[0].wait_for_trigger[0]'"
+  }
+ },
+ {
   "name": "device",
   "yaml": "- device_id: abc\n  domain: light\n  type: turn_on\n  entity_id: light.a\n",
   "static": {

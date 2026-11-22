@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/automation/script"
 	"log/slog"
 	"net/netip"
@@ -234,6 +235,7 @@ func Start(o Options) (*Instance, error) {
 		}
 		templates := template.NewProductionEnv(h, cfg, m)
 		templates.Loader = customTemplates.Get
+		script.Shared(h).SetCV(cv.New(templates))
 		m.SetTemplates(entity.Templates{
 			Check: func(src string) error {
 				if !template.IsTemplateString(src) {

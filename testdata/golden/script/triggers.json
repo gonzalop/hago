@@ -1,0 +1,8816 @@
+[
+ {
+  "name": "state to",
+  "yaml": "trigger: state\nentity_id: light.a\nto: 'off'\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 100
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {}
+         ]
+        },
+        "for": null,
+        "attribute": null,
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {
+        "x": 1
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {
+           "x": 1
+          }
+         ]
+        },
+        "for": null,
+        "attribute": null,
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {
+        "x": 2
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a"
+    ],
+    "to": "off",
+    "platform": "state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "state from to",
+  "yaml": "trigger: state\nentity_id: [light.a, light.b]\nfrom: 'off'\nto: ['on', 'dim']\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.b": [
+       "dim",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.b",
+        "from_state": {
+         "!state": [
+          "light.b",
+          "off",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.b",
+          "dim",
+          {}
+         ]
+        },
+        "for": null,
+        "attribute": null,
+        "description": "state of light.b"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {}
+         ]
+        },
+        "for": null,
+        "attribute": null,
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.b": [
+       "bright",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a",
+     "light.b"
+    ],
+    "from": "off",
+    "to": [
+     "on",
+     "dim"
+    ],
+    "platform": "state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "state any change",
+  "yaml": "trigger: state\nentity_id: light.a\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {
+        "brightness": 50
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 100
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 50
+          }
+         ]
+        },
+        "for": null,
+        "attribute": null,
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 50
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {}
+         ]
+        },
+        "for": null,
+        "attribute": null,
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a"
+    ],
+    "platform": "state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "state to null",
+  "yaml": "trigger: state\nentity_id: light.a\nto: null\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {
+        "brightness": 50
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 50
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {}
+         ]
+        },
+        "for": null,
+        "attribute": null,
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a"
+    ],
+    "to": null,
+    "platform": "state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "state not",
+  "yaml": "trigger: state\nentity_id: light.a\nnot_from: 'off'\nnot_to: [unavailable, unknown]\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "unavailable",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "unavailable",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {}
+         ]
+        },
+        "for": null,
+        "attribute": null,
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "dim",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "dim",
+          {}
+         ]
+        },
+        "for": null,
+        "attribute": null,
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a"
+    ],
+    "not_from": "off",
+    "not_to": [
+     "unavailable",
+     "unknown"
+    ],
+    "platform": "state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "state attribute",
+  "yaml": "trigger: state\nentity_id: light.a\nattribute: brightness\nto: 50\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {
+        "brightness": 50
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 100
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 50
+          }
+         ]
+        },
+        "for": null,
+        "attribute": "brightness",
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {
+        "brightness": 50
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {
+        "brightness": 60
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {
+        "brightness": 50
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 60
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 50
+          }
+         ]
+        },
+        "for": null,
+        "attribute": "brightness",
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a"
+    ],
+    "attribute": "brightness",
+    "to": 50,
+    "platform": "state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "state attribute any",
+  "yaml": "trigger: state\nentity_id: light.a\nattribute: brightness\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {
+        "brightness": 100
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {
+           "brightness": 100
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {}
+         ]
+        },
+        "for": null,
+        "attribute": "brightness",
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a"
+    ],
+    "attribute": "brightness",
+    "platform": "state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "state deleted",
+  "yaml": "trigger: state\nentity_id: [light.a, light.new]\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "delete": "light.a"
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 100
+          }
+         ]
+        },
+        "to_state": null,
+        "for": null,
+        "attribute": null,
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.new": [
+       "on",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.new",
+        "from_state": null,
+        "to_state": {
+         "!state": [
+          "light.new",
+          "on",
+          {}
+         ]
+        },
+        "for": null,
+        "attribute": null,
+        "description": "state of light.new"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a",
+     "light.new"
+    ],
+    "platform": "state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "state for",
+  "yaml": "trigger: state\nentity_id: light.a\nto: 'off'\nfor: 3\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 2
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {
+        "x": 1
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 2
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 100
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {}
+         ]
+        },
+        "for": {
+         "!timedelta": 3.0
+        },
+        "attribute": null,
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 5
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a"
+    ],
+    "to": "off",
+    "for": {
+     "!timedelta": 3.0
+    },
+    "platform": "state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "state for zero",
+  "yaml": "trigger: state\nentity_id: light.a\nto: 'off'\nfor: 0\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 100
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {}
+         ]
+        },
+        "for": {
+         "!timedelta": 0.0
+        },
+        "attribute": null,
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a"
+    ],
+    "to": "off",
+    "for": {
+     "!timedelta": 0.0
+    },
+    "platform": "state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "state for template",
+  "yaml": "trigger: state\nentity_id: light.a\nfor:\n  seconds: \"{{ trigger.to_state.attributes.delay | default(s) }}\"\n",
+  "variables": {
+   "s": 2
+  },
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {
+        "delay": 4
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 100
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {
+           "delay": 4
+          }
+         ]
+        },
+        "for": {
+         "!timedelta": 4.0
+        },
+        "attribute": null,
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 2
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {
+           "delay": 4
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {}
+         ]
+        },
+        "for": {
+         "!timedelta": 2.0
+        },
+        "attribute": null,
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a"
+    ],
+    "for": {
+     "seconds": {
+      "!template": "{{ trigger.to_state.attributes.delay | default(s) }}"
+     }
+    },
+    "platform": "state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "state for template error",
+  "yaml": "trigger: state\nentity_id: light.a\nfor: \"{{ 1 / 0 }}\"\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": [
+     "ERROR homeassistant.components.homeassistant.triggers.state: Error rendering 'Test Name' for template: ZeroDivisionError: division by zero"
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a"
+    ],
+    "for": {
+     "!template": "{{ 1 / 0 }}"
+    },
+    "platform": "state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "state for negative",
+  "yaml": "trigger: state\nentity_id: light.a\nfor: \"{{ -5 }}\"\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": [
+     "ERROR homeassistant.components.homeassistant.triggers.state: Error rendering 'Test Name' for template: Time period should be positive"
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a"
+    ],
+    "for": {
+     "!template": "{{ -5 }}"
+    },
+    "platform": "state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "state from only for",
+  "yaml": "trigger: state\nentity_id: light.a\nfrom: 'on'\nfor: 2\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "dim",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 2
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 100
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {}
+         ]
+        },
+        "for": {
+         "!timedelta": 2.0
+        },
+        "attribute": null,
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a"
+    ],
+    "from": "on",
+    "for": {
+     "!timedelta": 2.0
+    },
+    "platform": "state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "state for two entities",
+  "yaml": "trigger: state\nentity_id: [light.a, light.b]\nto: 'dim'\nfor: 2\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "dim",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.b": [
+       "dim",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 100
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "dim",
+          {}
+         ]
+        },
+        "for": {
+         "!timedelta": 2.0
+        },
+        "attribute": null,
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.b",
+        "from_state": {
+         "!state": [
+          "light.b",
+          "off",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.b",
+          "dim",
+          {}
+         ]
+        },
+        "for": {
+         "!timedelta": 2.0
+        },
+        "attribute": null,
+        "description": "state of light.b"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a",
+     "light.b"
+    ],
+    "to": "dim",
+    "for": {
+     "!timedelta": 2.0
+    },
+    "platform": "state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "state id alias variables",
+  "yaml": "trigger: state\nentity_id: light.a\nid: lamp\nalias: Lamp\nvariables:\n  who: \"{{ trigger.entity_id }}\"\n  n: \"{{ who ~ '!' }}\"\n  trigger: ignored\n",
+  "variables": {
+   "x": 1
+  },
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "lamp",
+        "idx": "0",
+        "alias": "Lamp",
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 100
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {}
+         ]
+        },
+        "for": null,
+        "attribute": null,
+        "description": "state of light.a"
+       },
+       "who": "light.a",
+       "n": "light.a!"
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a"
+    ],
+    "id": "lamp",
+    "alias": "Lamp",
+    "variables": {
+     "!vars": {
+      "who": {
+       "!template": "{{ trigger.entity_id }}"
+      },
+      "n": {
+       "!template": "{{ who ~ '!' }}"
+      },
+      "trigger": "ignored"
+     }
+    },
+    "platform": "state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "variables error",
+  "yaml": "trigger: state\nentity_id: light.a\nvariables:\n  n: \"{{ x + 1 }}\"\n",
+  "variables": {
+   "x": 1
+  },
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a"
+    ],
+    "variables": {
+     "!vars": {
+      "n": {
+       "!template": "{{ x + 1 }}"
+      }
+     }
+    },
+    "platform": "state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "state list",
+  "yaml": "- trigger: state\n  entity_id: light.a\n  to: 'off'\n- trigger: state\n  entity_id: light.a\n  to: 'off'\n  id: second\n  enabled: false\n- triggers:\n    - trigger: state\n      entity_id: light.b\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 100
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {}
+         ]
+        },
+        "for": null,
+        "attribute": null,
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.b": [
+       "on",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "2",
+        "idx": "2",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.b",
+        "from_state": {
+         "!state": [
+          "light.b",
+          "off",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.b",
+          "on",
+          {}
+         ]
+        },
+        "for": null,
+        "attribute": null,
+        "description": "state of light.b"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "remove": true
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a"
+    ],
+    "to": "off",
+    "platform": "state"
+   },
+   {
+    "entity_id": [
+     "light.a"
+    ],
+    "to": "off",
+    "id": "second",
+    "enabled": false,
+    "platform": "state"
+   },
+   {
+    "entity_id": [
+     "light.b"
+    ],
+    "platform": "state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "enabled template",
+  "yaml": "- trigger: state\n  entity_id: light.a\n  enabled: \"{{ x }}\"\n- trigger: state\n  entity_id: light.b\n  enabled: \"{{ 1 / 0 }}\"\n",
+  "variables": {
+   "x": true
+  },
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ],
+      "light.b": [
+       "on",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 100
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {}
+         ]
+        },
+        "for": null,
+        "attribute": null,
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a"
+    ],
+    "enabled": {
+     "!template": "{{ x }}"
+    },
+    "platform": "state"
+   },
+   {
+    "entity_id": [
+     "light.b"
+    ],
+    "enabled": {
+     "!template": "{{ 1 / 0 }}"
+    },
+    "platform": "state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "ERROR Error rendering enabled template: ZeroDivisionError: division by zero",
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "all disabled",
+  "yaml": "trigger: state\nentity_id: light.a\nenabled: false\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a"
+    ],
+    "enabled": false,
+    "platform": "state"
+   }
+  ],
+  "attached": false,
+  "init_logs": []
+ },
+ {
+  "name": "state options",
+  "yaml": "trigger: state\noptions:\n  entity_id: light.a\n  to: 'off'\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 100
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {}
+         ]
+        },
+        "for": null,
+        "attribute": null,
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "state",
+    "entity_id": [
+     "light.a"
+    ],
+    "to": "off"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "state bad from",
+  "yaml": "trigger: state\nentity_id: light.a\nfrom: 5\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "expected str at '[0].from'"
+ },
+ {
+  "name": "state bad entity",
+  "yaml": "trigger: state\nentity_id: nope\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "Entity nope is neither a valid entity ID nor a valid UUID at '[0].entity_id'"
+ },
+ {
+  "name": "state attribute from int",
+  "yaml": "trigger: state\nentity_id: light.a\nattribute: brightness\nfrom: 100\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {
+        "brightness": 5
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "state",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 100
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 5
+          }
+         ]
+        },
+        "for": null,
+        "attribute": "brightness",
+        "description": "state of light.a"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "light.a"
+    ],
+    "attribute": "brightness",
+    "from": 100,
+    "platform": "state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "numeric above",
+  "yaml": "trigger: numeric_state\nentity_id: sensor.t\nabove: 22\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "23",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "numeric_state",
+        "entity_id": "sensor.t",
+        "below": null,
+        "above": 22.0,
+        "from_state": {
+         "!state": [
+          "sensor.t",
+          "21.5",
+          {
+           "level": 3
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t",
+          "23",
+          {}
+         ]
+        },
+        "for": null,
+        "description": "numeric state of sensor.t"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "24",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "20",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "25",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "numeric_state",
+        "entity_id": "sensor.t",
+        "below": null,
+        "above": 22.0,
+        "from_state": {
+         "!state": [
+          "sensor.t",
+          "20",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t",
+          "25",
+          {}
+         ]
+        },
+        "for": null,
+        "description": "numeric state of sensor.t"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "unknown",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "26",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "numeric_state",
+        "entity_id": "sensor.t",
+        "below": null,
+        "above": 22.0,
+        "from_state": {
+         "!state": [
+          "sensor.t",
+          "unknown",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t",
+          "26",
+          {}
+         ]
+        },
+        "for": null,
+        "description": "numeric state of sensor.t"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "sensor.t"
+    ],
+    "above": 22.0,
+    "platform": "numeric_state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "numeric in range at start",
+  "yaml": "trigger: numeric_state\nentity_id: sensor.t\nabove: 20\nbelow: 30\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "23",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "31",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "29",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "numeric_state",
+        "entity_id": "sensor.t",
+        "below": 30.0,
+        "above": 20.0,
+        "from_state": {
+         "!state": [
+          "sensor.t",
+          "31",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t",
+          "29",
+          {}
+         ]
+        },
+        "for": null,
+        "description": "numeric state of sensor.t"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "sensor.t"
+    ],
+    "above": 20.0,
+    "below": 30.0,
+    "platform": "numeric_state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "numeric for",
+  "yaml": "trigger: numeric_state\nentity_id: sensor.t\nbelow: 20\nfor:\n  seconds: 2\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "19",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "18",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "numeric_state",
+        "entity_id": "sensor.t",
+        "below": 20.0,
+        "above": null,
+        "from_state": {
+         "!state": [
+          "sensor.t",
+          "21.5",
+          {
+           "level": 3
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t",
+          "19",
+          {}
+         ]
+        },
+        "for": {
+         "!timedelta": 2.0
+        },
+        "description": "numeric state of sensor.t"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "25",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "10",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "30",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "sensor.t"
+    ],
+    "below": 20.0,
+    "for": {
+     "!timedelta": 2.0
+    },
+    "platform": "numeric_state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "numeric value template",
+  "yaml": "trigger: numeric_state\nentity_id: sensor.t\nvalue_template: \"{{ state.attributes.level * f }}\"\nabove: 10\n",
+  "variables": {
+   "f": 2
+  },
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "1",
+       {
+        "level": 6
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "numeric_state",
+        "entity_id": "sensor.t",
+        "below": null,
+        "above": 10.0,
+        "from_state": {
+         "!state": [
+          "sensor.t",
+          "21.5",
+          {
+           "level": 3
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t",
+          "1",
+          {
+           "level": 6
+          }
+         ]
+        },
+        "for": null,
+        "description": "numeric state of sensor.t"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "1",
+       {
+        "level": "x"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": [
+     "WARNING homeassistant.components.homeassistant.triggers.numeric_state: Error in 'Test Name' trigger: In 'numeric_state' condition: entity sensor.t state 'xx' cannot be processed as a number"
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "sensor.t"
+    ],
+    "value_template": {
+     "!template": "{{ state.attributes.level * f }}"
+    },
+    "above": 10.0,
+    "platform": "numeric_state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "numeric attribute",
+  "yaml": "trigger: numeric_state\nentity_id: sensor.t\nattribute: level\nbelow: 2\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "1",
+       {
+        "level": 1
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "numeric_state",
+        "entity_id": "sensor.t",
+        "below": 2.0,
+        "above": null,
+        "from_state": {
+         "!state": [
+          "sensor.t",
+          "21.5",
+          {
+           "level": 3
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t",
+          "1",
+          {
+           "level": 1
+          }
+         ]
+        },
+        "for": null,
+        "description": "numeric state of sensor.t"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "1",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "1",
+       {
+        "level": 0
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "numeric_state",
+        "entity_id": "sensor.t",
+        "below": 2.0,
+        "above": null,
+        "from_state": {
+         "!state": [
+          "sensor.t",
+          "1",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t",
+          "1",
+          {
+           "level": 0
+          }
+         ]
+        },
+        "for": null,
+        "description": "numeric state of sensor.t"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "sensor.t"
+    ],
+    "attribute": "level",
+    "below": 2.0,
+    "platform": "numeric_state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "numeric entity threshold",
+  "yaml": "trigger: numeric_state\nentity_id: sensor.t\nbelow: sensor.low\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "5",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "numeric_state",
+        "entity_id": "sensor.t",
+        "below": "sensor.low",
+        "above": null,
+        "from_state": {
+         "!state": [
+          "sensor.t",
+          "21.5",
+          {
+           "level": 3
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t",
+          "5",
+          {}
+         ]
+        },
+        "for": null,
+        "description": "numeric state of sensor.t"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.low": [
+       "x",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "6",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": [
+     "WARNING homeassistant.components.homeassistant.triggers.numeric_state: Error in 'Test Name' trigger: In 'numeric_state' condition: the 'below' entity sensor.low state 'x' cannot be processed as a number"
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "sensor.t"
+    ],
+    "below": "sensor.low",
+    "platform": "numeric_state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "numeric errors",
+  "yaml": "trigger: numeric_state\nentity_id: [sensor.bad, sensor.none]\nabove: 1\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sensor.bad": [
+       "2",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.none": [
+       "x",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": [
+     "WARNING homeassistant.components.homeassistant.triggers.numeric_state: Error in 'Test Name' trigger: In 'numeric_state' condition: entity sensor.none state 'x' cannot be processed as a number"
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "sensor.bad",
+     "sensor.none"
+    ],
+    "above": 1.0,
+    "platform": "numeric_state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger",
+   "WARNING homeassistant.components.homeassistant.triggers.numeric_state: Error initializing 'Test Name' trigger: In 'numeric_state' condition: entity sensor.bad state 'abc' cannot be processed as a number",
+   "WARNING homeassistant.components.homeassistant.triggers.numeric_state: Error initializing 'Test Name' trigger: In 'numeric_state' condition: unknown entity sensor.none"
+  ]
+ },
+ {
+  "name": "numeric for template error",
+  "yaml": "trigger: numeric_state\nentity_id: sensor.t\nabove: 22\nfor: \"{{ x }}\"\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "23",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": [
+     "ERROR homeassistant.components.homeassistant.triggers.numeric_state: Error rendering 'Test Name' for template: offset  should be format 'HH:MM', 'HH:MM:SS' or 'HH:MM:SS.F'"
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "entity_id": [
+     "sensor.t"
+    ],
+    "above": 22.0,
+    "for": {
+     "!template": "{{ x }}"
+    },
+    "platform": "numeric_state"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "event",
+  "yaml": "trigger: event\nevent_type: test_event\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "event": [
+      "test_event",
+      {
+       "a": 1
+      }
+     ]
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "event",
+        "event": {
+         "!event": [
+          "test_event",
+          {
+           "a": 1
+          },
+          true
+         ]
+        },
+        "description": "event 'test_event'"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "event": [
+      "other",
+      {}
+     ]
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "event_type": [
+     {
+      "!template": "test_event"
+     }
+    ],
+    "platform": "event"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "event data",
+  "yaml": "trigger: event\nevent_type: [a, b]\nevent_data:\n  x: 1\n  y: \"{{ v }}\"\n",
+  "variables": {
+   "v": "yes"
+  },
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "event": [
+      "a",
+      {
+       "x": 1,
+       "y": "yes",
+       "z": 3
+      }
+     ]
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "event",
+        "event": {
+         "!event": [
+          "a",
+          {
+           "x": 1,
+           "y": "yes",
+           "z": 3
+          },
+          true
+         ]
+        },
+        "description": "event 'a'"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "event": [
+      "b",
+      {
+       "x": 1
+      }
+     ]
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "event": [
+      "b",
+      {
+       "x": 1,
+       "y": "yes"
+      }
+     ]
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "event",
+        "event": {
+         "!event": [
+          "b",
+          {
+           "x": 1,
+           "y": "yes"
+          },
+          true
+         ]
+        },
+        "description": "event 'b'"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "event_type": [
+     {
+      "!template": "a"
+     },
+     {
+      "!template": "b"
+     }
+    ],
+    "event_data": {
+     "x": 1,
+     "y": {
+      "!template": "{{ v }}"
+     }
+    },
+    "platform": "event"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "event data nested",
+  "yaml": "trigger: event\nevent_type: a\nevent_data:\n  d:\n    k: [1, 2]\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "event": [
+      "a",
+      {
+       "d": {
+        "k": [
+         2
+        ],
+        "o": 1
+       }
+      }
+     ]
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "event",
+        "event": {
+         "!event": [
+          "a",
+          {
+           "d": {
+            "k": [
+             2
+            ],
+            "o": 1
+           }
+          },
+          true
+         ]
+        },
+        "description": "event 'a'"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "event": [
+      "a",
+      {
+       "d": {
+        "k": [
+         3
+        ]
+       }
+      }
+     ]
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "event": [
+      "a",
+      {
+       "d": {
+        "k": []
+       }
+      }
+     ]
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "event",
+        "event": {
+         "!event": [
+          "a",
+          {
+           "d": {
+            "k": []
+           }
+          },
+          true
+         ]
+        },
+        "description": "event 'a'"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "event": [
+      "a",
+      {
+       "d": 5
+      }
+     ]
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "event_type": [
+     {
+      "!template": "a"
+     }
+    ],
+    "event_data": {
+     "d": {
+      "k": [
+       1,
+       2
+      ]
+     }
+    },
+    "platform": "event"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "event context",
+  "yaml": "trigger: event\nevent_type: a\ncontext:\n  user_id: [u1, u2]\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "event": [
+      "a",
+      {}
+     ]
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "event",
+        "event": {
+         "!event": [
+          "a",
+          {},
+          true
+         ]
+        },
+        "description": "event 'a'"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "event_type": [
+     {
+      "!template": "a"
+     }
+    ],
+    "context": {
+     "user_id": [
+      "u1",
+      "u2"
+     ]
+    },
+    "platform": "event"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "event context other",
+  "yaml": "trigger: event\nevent_type: a\ncontext:\n  user_id: u2\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "event": [
+      "a",
+      {}
+     ]
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "event_type": [
+     {
+      "!template": "a"
+     }
+    ],
+    "context": {
+     "user_id": "u2"
+    },
+    "platform": "event"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "event type template",
+  "yaml": "trigger: event\nevent_type: \"{{ 'ev_' ~ n }}\"\n",
+  "variables": {
+   "n": "x"
+  },
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "event": [
+      "ev_x",
+      {}
+     ]
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "event",
+        "event": {
+         "!event": [
+          "ev_x",
+          {},
+          true
+         ]
+        },
+        "description": "event 'ev_x'"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "event_type": [
+     {
+      "!template": "{{ 'ev_' ~ n }}"
+     }
+    ],
+    "platform": "event"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "event state reported",
+  "yaml": "trigger: event\nevent_type: state_reported\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "Can't listen to state_reported in event trigger at '[0].event_type'"
+ },
+ {
+  "name": "event state reported template",
+  "yaml": "trigger: event\nevent_type: \"{{ 'state_reported' }}\"\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "validated": [
+   {
+    "event_type": [
+     {
+      "!template": "{{ 'state_reported' }}"
+     }
+    ],
+    "platform": "event"
+   }
+  ],
+  "attached": false,
+  "init_logs": [
+   "ERROR Got error 'Can't listen to state_reported in event trigger' when setting up triggers for"
+  ]
+ },
+ {
+  "name": "event bad data",
+  "yaml": "trigger: event\nevent_type: a\nevent_data: [1]\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "expected dict at '[0].event_data'"
+ },
+ {
+  "name": "homeassistant start",
+  "yaml": "trigger: homeassistant\nevent: start\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "event": [
+      "homeassistant_started",
+      {}
+     ]
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "homeassistant",
+        "event": "start",
+        "description": "Home Assistant starting"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "event": [
+      "homeassistant_started",
+      {}
+     ]
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "event": "start",
+    "platform": "homeassistant"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "homeassistant bad",
+  "yaml": "trigger: homeassistant\nevent: restart\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "expected 'start' or 'shutdown' at '[0].event'"
+ },
+ {
+  "name": "time",
+  "yaml": "trigger: time\nat: '05:00:02'\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "time",
+        "now": {
+         "!dt": "2026-06-15T05:00:02-07:00"
+        },
+        "description": "time",
+        "entity_id": null
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "at": [
+     {
+      "!time": "05:00:02"
+     }
+    ],
+    "platform": "time"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "time list weekday",
+  "yaml": "trigger: time\nat: ['05:00:01', '05:00:02']\nweekday: [mon, tue]\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "time",
+        "now": {
+         "!dt": "2026-06-15T05:00:01-07:00"
+        },
+        "description": "time",
+        "entity_id": null
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "time",
+        "now": {
+         "!dt": "2026-06-15T05:00:02-07:00"
+        },
+        "description": "time",
+        "entity_id": null
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "at": [
+     {
+      "!time": "05:00:01"
+     },
+     {
+      "!time": "05:00:02"
+     }
+    ],
+    "weekday": [
+     "mon",
+     "tue"
+    ],
+    "platform": "time"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "time other weekday",
+  "yaml": "trigger: time\nat: '05:00:01'\nweekday: sun\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "at": [
+     {
+      "!time": "05:00:01"
+     }
+    ],
+    "weekday": "sun",
+    "platform": "time"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "time input datetime",
+  "yaml": "trigger: time\nat: [input_datetime.wake, input_datetime.day]\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 2.5
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "time",
+        "now": {
+         "!dt": "2026-06-15T05:00:03-07:00"
+        },
+        "description": "time set in input_datetime.day",
+        "entity_id": "input_datetime.day"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "time",
+        "now": {
+         "!dt": "2026-06-15T05:00:05-07:00"
+        },
+        "description": "time set in input_datetime.wake",
+        "entity_id": "input_datetime.wake"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "input_datetime.wake": [
+       "05:00:06",
+       {
+        "has_date": false,
+        "has_time": true,
+        "hour": 5,
+        "minute": 0,
+        "second": 6
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "time",
+        "now": {
+         "!dt": "2026-06-15T05:00:07-07:00"
+        },
+        "description": "time set in input_datetime.wake",
+        "entity_id": "input_datetime.wake"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "at": [
+     "input_datetime.wake",
+     "input_datetime.day"
+    ],
+    "platform": "time"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "time sensor",
+  "yaml": "trigger: time\nat: sensor.ts\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 2.5
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "time",
+        "now": {
+         "!dt": "2026-06-15T05:00:03-07:00"
+        },
+        "description": "time set in sensor.ts",
+        "entity_id": "sensor.ts"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.ts": [
+       "2026-06-15T12:00:05+00:00",
+       {
+        "device_class": "timestamp"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "time",
+        "now": {
+         "!dt": "2026-06-15T05:00:05-07:00"
+        },
+        "description": "time set in sensor.ts",
+        "entity_id": "sensor.ts"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.ts": [
+       "2026-06-15T12:00:01+00:00",
+       {
+        "device_class": "timestamp"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "at": [
+     "sensor.ts"
+    ],
+    "platform": "time"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "time sensor offset",
+  "yaml": "trigger: time\nat:\n  - entity_id: sensor.ts\n    offset: '00:00:02'\n  - entity_id: input_datetime.wake\n    offset: -2\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "time",
+        "now": {
+         "!dt": "2026-06-15T05:00:02-07:00"
+        },
+        "description": "time set in input_datetime.wake",
+        "entity_id": "input_datetime.wake"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "time",
+        "now": {
+         "!dt": "2026-06-15T05:00:05-07:00"
+        },
+        "description": "time set in sensor.ts",
+        "entity_id": "sensor.ts"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "at": [
+     {
+      "entity_id": "sensor.ts",
+      "offset": {
+       "!timedelta": 2.0
+      }
+     },
+     {
+      "entity_id": "input_datetime.wake",
+      "offset": {
+       "!timedelta": -2.0
+      }
+     }
+    ],
+    "platform": "time"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "time template",
+  "yaml": "trigger: time\nat: \"{{ t }}\"\n",
+  "variables": {
+   "t": "05:00:02"
+  },
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "time",
+        "now": {
+         "!dt": "2026-06-15T05:00:02-07:00"
+        },
+        "description": "time",
+        "entity_id": null
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "at": [
+     {
+      "!template": "{{ t }}"
+     }
+    ],
+    "platform": "time"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "time template entity",
+  "yaml": "trigger: time\nat: \"{{ 'sensor.ts' }}\"\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "time",
+        "now": {
+         "!dt": "2026-06-15T05:00:03-07:00"
+        },
+        "description": "time set in sensor.ts",
+        "entity_id": "sensor.ts"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "at": [
+     {
+      "!template": "{{ 'sensor.ts' }}"
+     }
+    ],
+    "platform": "time"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "time template bad",
+  "yaml": "trigger: time\nat: \"{{ 'soon' }}\"\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "validated": [
+   {
+    "at": [
+     {
+      "!template": "{{ 'soon' }}"
+     }
+    ],
+    "platform": "time"
+   }
+  ],
+  "attached": false,
+  "init_logs": [
+   "ERROR Got error 'Limited Template for 'at' rendered a unexpected value 'soon', expected HH:MM, HH:MM:SS or Entity ID with domain 'input_datetime' or 'sensor'' when setting up triggers for"
+  ]
+ },
+ {
+  "name": "time bad",
+  "yaml": "trigger: time\nat: '25:00'\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "Expected HH:MM, HH:MM:SS, an Entity ID with domain 'input_datetime' or 'sensor', a combination of a timestamp sensor entity and an offset, or Limited Template at '[0].at[0]'"
+ },
+ {
+  "name": "time bad entity",
+  "yaml": "trigger: time\nat: light.a\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "Expected HH:MM, HH:MM:SS, an Entity ID with domain 'input_datetime' or 'sensor', a combination of a timestamp sensor entity and an offset, or Limited Template at '[0].at[0]'"
+ },
+ {
+  "name": "time pattern seconds",
+  "yaml": "trigger: time_pattern\nseconds: '/2'\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "time_pattern",
+        "now": {
+         "!dt": "2026-06-15T05:00:01-07:00"
+        },
+        "description": "time pattern"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "time_pattern",
+        "now": {
+         "!dt": "2026-06-15T05:00:02-07:00"
+        },
+        "description": "time pattern"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "time_pattern",
+        "now": {
+         "!dt": "2026-06-15T05:00:04-07:00"
+        },
+        "description": "time pattern"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "remove": true
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 2
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "seconds": "/2",
+    "platform": "time_pattern"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "time pattern hours",
+  "yaml": "trigger: time_pattern\nhours: 5\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 0.6
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "time_pattern",
+        "now": {
+         "!dt": "2026-06-15T05:00:01-07:00"
+        },
+        "description": "time pattern"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "hours": 5,
+    "platform": "time_pattern"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "time pattern minutes",
+  "yaml": "trigger: time_pattern\nminutes: '*'\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 0.6
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "time_pattern",
+        "now": {
+         "!dt": "2026-06-15T05:00:01-07:00"
+        },
+        "description": "time pattern"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 60
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "time_pattern",
+        "now": {
+         "!dt": "2026-06-15T05:01:01-07:00"
+        },
+        "description": "time pattern"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "minutes": "*",
+    "platform": "time_pattern"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "time pattern bad",
+  "yaml": "trigger: time_pattern\nseconds: 60\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "must be a value between 0 and 59 at '[0].seconds'"
+ },
+ {
+  "name": "time pattern zero",
+  "yaml": "trigger: time_pattern\nseconds: '/0'\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "must be a value between 1 and 59 at '[0].seconds'"
+ },
+ {
+  "name": "time pattern word",
+  "yaml": "trigger: time_pattern\nhours: x\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "invalid time_pattern value at '[0].hours'"
+ },
+ {
+  "name": "time pattern none",
+  "yaml": "trigger: time_pattern\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "at least one of ['hours', 'minutes', 'seconds'] is required at '[0]'"
+ },
+ {
+  "name": "template",
+  "yaml": "trigger: template\nvalue_template: \"{{ is_state('light.a', 'off') }}\"\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "platform": "template",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 100
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {}
+         ]
+        },
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "for": null,
+        "description": "light.a via template"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {
+        "x": 1
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "platform": "template",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {}
+         ]
+        },
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "for": null,
+        "description": "light.a via template"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "value_template": {
+     "!template": "{{ is_state('light.a', 'off') }}"
+    },
+    "platform": "template"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "template true at start",
+  "yaml": "trigger: template\nvalue_template: \"{{ is_state('light.a', 'on') }}\"\nid: t\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {
+        "x": 1
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "platform": "template",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {}
+         ]
+        },
+        "id": "t",
+        "idx": "0",
+        "alias": null,
+        "for": null,
+        "description": "light.a via template"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "value_template": {
+     "!template": "{{ is_state('light.a', 'on') }}"
+    },
+    "id": "t",
+    "platform": "template"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "template for",
+  "yaml": "trigger: template\nvalue_template: \"{{ states('sensor.t') | float(0) > 22 }}\"\nfor: \"{{ d }}\"\n",
+  "variables": {
+   "d": 2
+  },
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "23",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "24",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "platform": "template",
+        "entity_id": "sensor.t",
+        "from_state": {
+         "!state": [
+          "sensor.t",
+          "21.5",
+          {
+           "level": 3
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t",
+          "23",
+          {}
+         ]
+        },
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "for": {
+         "!timedelta": 2.0
+        },
+        "description": "sensor.t via template"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "1",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "30",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "2",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "value_template": {
+     "!template": "{{ states('sensor.t') | float(0) > 22 }}"
+    },
+    "for": {
+     "!template": "{{ d }}"
+    },
+    "platform": "template"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "template error",
+  "yaml": "trigger: template\nvalue_template: \"{{ states('sensor.t') | float > 22 }}\"\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "abc",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": [
+     "WARNING homeassistant.components.template.trigger: Error evaluating 'template' trigger for 'Test Name': ValueError: Template error: float got invalid input 'abc' when rendering template '{{ states('sensor.t') | float > 22 }}' but no default was specified"
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "23",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "platform": "template",
+        "entity_id": "sensor.t",
+        "from_state": {
+         "!state": [
+          "sensor.t",
+          "abc",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t",
+          "23",
+          {}
+         ]
+        },
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "for": null,
+        "description": "sensor.t via template"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "20",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "25",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "platform": "template",
+        "entity_id": "sensor.t",
+        "from_state": {
+         "!state": [
+          "sensor.t",
+          "20",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t",
+          "25",
+          {}
+         ]
+        },
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "for": null,
+        "description": "sensor.t via template"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "value_template": {
+     "!template": "{{ states('sensor.t') | float > 22 }}"
+    },
+    "platform": "template"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "template variables",
+  "yaml": "trigger: template\nvalue_template: \"{{ is_state(e, 'off') }}\"\n",
+  "variables": {
+   "e": "light.b"
+  },
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.b": [
+       "on",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.b": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "platform": "template",
+        "entity_id": "light.b",
+        "from_state": {
+         "!state": [
+          "light.b",
+          "on",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.b",
+          "off",
+          {}
+         ]
+        },
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "for": null,
+        "description": "light.b via template"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "value_template": {
+     "!template": "{{ is_state(e, 'off') }}"
+    },
+    "platform": "template"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "invalid platform",
+  "yaml": "trigger: nope_not_here\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "Invalid trigger 'nope_not_here' specified at '[0]'"
+ },
+ {
+  "name": "no trigger support",
+  "yaml": "trigger: http\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "Integration 'http' does not provide trigger support at '[0]'"
+ },
+ {
+  "name": "new style only",
+  "yaml": "trigger: light\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "Invalid trigger 'light' specified at '[0]'"
+ },
+ {
+  "name": "new style unknown",
+  "yaml": "trigger: homeassistant.nope\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "Invalid trigger 'homeassistant.nope' specified at '[0]'"
+ }
+]

@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/dtutil"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -144,11 +145,29 @@ func unavailable(s string) bool { return s == entity.StateUnavailable || s == en
 // NumericState is condition.async_numeric_state for one entity; below and
 // above are nil, a float64 or an entity id.
 func (e *Env) NumericState(entityID string, below, above any, tpl *cv.Template, vars map[string]any, attribute *string) (bool, error) {
-	const typ = "numeric_state"
 	st := e.Hass.States.Get(entityID)
 	if st == nil {
-		return false, msgf(typ, "unknown entity "+entityID)
+		return false, msgf("numeric_state", "unknown entity "+entityID)
 	}
+	return e.numericState(st, e.stateVar(tpl, entityID), below, above, tpl, vars, attribute)
+}
+
+func (e *Env) stateVar(tpl *cv.Template, entityID string) any {
+	if tpl == nil {
+		return nil
+	}
+	return tpl.Env().StateFromEntityID(entityID)
+}
+
+// NumericStateOf is condition.async_numeric_state with a State object:
+// value_template sees it as state.
+func (e *Env) NumericStateOf(st *core.State, below, above any, tpl *cv.Template, vars map[string]any, attribute *string) (bool, error) {
+	return e.numericState(st, st, below, above, tpl, vars, attribute)
+}
+
+func (e *Env) numericState(st *core.State, stateVar, below, above any, tpl *cv.Template, vars map[string]any, attribute *string) (bool, error) {
+	const typ = "numeric_state"
+	entityID := st.EntityID
 	if attribute != nil {
 		if _, ok := st.Attributes.GetStr(*attribute); !ok {
 			return false, nil
@@ -159,7 +178,7 @@ func (e *Env) NumericState(entityID string, below, above any, tpl *cv.Template, 
 	case tpl != nil:
 		v := make(map[string]any, len(vars)+1)
 		maps.Copy(v, vars)
-		v["state"] = tpl.Env().StateFromEntityID(entityID)
+		v["state"] = stateVar
 		out, err := tpl.Render(v)
 		if err != nil {
 			return false, msgf(typ, "template error: "+err.Error())
