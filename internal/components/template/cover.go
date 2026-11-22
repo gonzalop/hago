@@ -13,7 +13,7 @@ import (
 	"github.com/gonzalop/hago/internal/template"
 )
 
-// Cover is StateCoverEntity.
+// Cover is StateCoverEntity and TriggerCoverEntity.
 type Cover struct {
 	cover.Entity
 	entity.Restore
@@ -27,9 +27,9 @@ var coverScripts = []string{"close_cover", "open_cover", "set_cover_position", "
 // coverBlocked are the cover's _BLOCKED_ATTRIBUTES.
 var coverBlocked = slices.Concat([]string{cover.AttrSupportedSpeeds}, cover.StateAttributeNames, []string{"device_class"})
 
-func newCover(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string) *Cover {
+func newCover(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string, coord *coordinator) *Cover {
 	c := &Cover{}
-	c.init(c, env, h, conf, cover.Domain, coverBlocked, true, "state")
+	c.init(c, env, h, conf, cover.Domain, coverBlocked, true, "state", coord)
 	if opt, _ := conf.GetStr("optimistic"); opt == nil {
 		if p, _ := conf.GetStr("position"); p != nil {
 			c.assumedState = false // _extra_optimistic_options

@@ -11,16 +11,16 @@ import (
 	"github.com/gonzalop/hago/internal/template"
 )
 
-// Select is TemplateSelect.
+// Select is TemplateSelect and TriggerSelectEntity.
 type Select struct {
 	selectcomp.Entity
 	entity.Restore
 	common
 }
 
-func newSelect(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string) *Select {
+func newSelect(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string, coord *coordinator) *Select {
 	s := &Select{}
-	s.init(s, env, h, conf, selectcomp.Domain, []string{selectcomp.AttrOptions}, true, "state")
+	s.init(s, env, h, conf, selectcomp.Domain, []string{selectcomp.AttrOptions}, true, "state", coord)
 	s.Attr.UniqueID = uid
 	s.Attr.ShouldPoll = entity.Set(false)
 	s.AttrOptions = []string{}

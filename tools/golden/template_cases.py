@@ -1022,6 +1022,269 @@ template:
             {"call": ["select", "select_option", {"entity_id": "select.pick", "option": "b"}]},
         ],
     },
+    {
+        "name": "trigger sensor basics",
+        "yaml": """
+template:
+  - trigger_variables:
+      prefix: trig
+      a: from_tv
+      b: from_tv
+      trigger:
+        id: shadowed_tv
+    variables:
+      b: from_vars
+      c: "{{ a }}_{{ trigger.id }}"
+      trigger:
+        id: shadowed_vars
+    triggers:
+      - trigger: event
+        event_type: "{{ prefix }}_go"
+        id: ev
+      - trigger: state
+        entity_id: sensor.c
+        id: st
+    conditions:
+      - condition: template
+        value_template: "{{ trigger.id != 'ev' or trigger.event.data.ok | default(true) }}"
+    actions:
+      - variables:
+          acted: "{{ c }}-acted"
+    sensor:
+      - name: "{{ acted | default('Dyn') }}"
+        unique_id: dyn_sens
+        icon: "{{ 'mdi:home' if states('sensor.c') != 'badicon' else 'invalid' }}"
+        availability: "{{ states('input_boolean.b') != 'badavail' and states('sensor.c') != 'unavail' }}"
+        state: "{{ states('sensor.c') | float * 2 if states('sensor.c') != 'err' else bad_var }}"
+        variables:
+          ev: "{{ acted }}-{{ trigger.id }}"
+        attributes:
+          ev: "{{ ev }}"
+          base_a: "{{ a }}"
+          base_b: "{{ b }}"
+          prev: "{{ this.state | default('none') }}"
+      - name: Attr Tpl
+        state: "{{ trigger.id }}"
+        attributes: "{{ {'k': b, 'n': states('sensor.c') | int(0)} }}"
+        conditions:
+          - condition: template
+            value_template: "{{ trigger.id == 'ev' }}"
+  - triggers:
+      - trigger: homeassistant
+        event: start
+        id: ha_start
+    sensor:
+      - name: Started
+        state: "{{ trigger.id }}"
+""",
+        "steps": [
+            {"event": ["trig_go", {"ok": False}]},
+            {"event": ["trig_go", {"ok": True}]},
+            {"set": ["sensor.c", "badicon"]},
+            {"set": ["sensor.c", "err"]},
+            {"set": ["sensor.c", "10"]},
+            {"set": ["sensor.c", "unavail"]},
+            {"set": ["sensor.c", "20"]},
+            {"set": ["input_boolean.b", "badavail"]},
+        ],
+    },
+    {
+        "name": "trigger binary_sensor delays and auto_off",
+        "yaml": """
+template:
+  - triggers:
+      - trigger: event
+        event_type: motion
+    binary_sensor:
+      - name: Delayed Motion
+        device_class: motion
+        state: "{{ trigger.event.data.on }}"
+        delay_on: "00:00:02"
+        auto_off: '{{ {"seconds": 3} }}'
+  - triggers:
+      - trigger: state
+        entity_id: input_boolean.b
+    binary_sensor:
+      - name: Retrig
+        state: "{{ is_state('input_boolean.b', 'on') }}"
+        delay_off: "00:00:04"
+        auto_off: "00:00:05"
+""",
+        "steps": [
+            {"event": ["motion", {"on": True}]},
+            {"advance": 1},
+            {"event": ["motion", {"on": True}]},
+            {"advance": 1},
+            {"advance": 3},
+            {"set": ["input_boolean.b", "on"]},
+            {"advance": 4},
+            {"set": ["input_boolean.b", "on"]},
+            {"set": ["input_boolean.b", "on"]},
+            {"advance": 2},
+        ],
+    },
+    {
+        "name": "trigger binary_sensor restore",
+        "yaml": """
+template:
+  - triggers:
+      - trigger: event
+        event_type: trig
+    binary_sensor:
+      - name: Restored Active
+        device_class: motion
+        auto_off: '{{ {"seconds": 5} }}'
+        state: "{{ true }}"
+      - name: Restored Expired
+        device_class: motion
+        auto_off: "00:00:05"
+        state: "{{ true }}"
+      - name: Restored Bad Key
+        device_class: motion
+        auto_off: "00:00:05"
+        state: "{{ true }}"
+      - name: Restored Bad Type
+        device_class: motion
+        auto_off: "00:00:05"
+        state: "{{ true }}"
+""",
+        "restore": [
+            [
+                "binary_sensor.restored_active",
+                "on",
+                {"friendly_name": "Restored Active"},
+                {"auto_off_time": {"__type": "<class 'datetime.datetime'>", "isoformat": "2026-06-15T12:00:04+00:00"}},
+            ],
+            [
+                "binary_sensor.restored_expired",
+                "on",
+                {},
+                {"auto_off_time": {"__type": "<class 'datetime.datetime'>", "isoformat": "2026-06-15T12:00:00+00:00"}},
+            ],
+            [
+                "binary_sensor.restored_bad_key",
+                "on",
+                {},
+                {"wrong_key": None},
+            ],
+            [
+                "binary_sensor.restored_bad_type",
+                "on",
+                {},
+                {"auto_off_time": {"_type": "<class 'datetime.datetime'>", "isoformat": "2026-06-15T12:00:04+00:00"}},
+            ],
+        ],
+        "steps": [
+            {"advance": 5},
+        ],
+    },
+    {
+        "name": "trigger action platforms",
+        "yaml": """
+template:
+  - select:
+      - name: Sink
+        options: ["init"]
+        state: "{{ states('select.sink') }}"
+        select_option:
+          - action: input_text.set_value
+            target: {entity_id: input_text.t}
+            data: {value: "{{ option }}"}
+  - trigger_variables:
+      tv: tv_val
+      over: from_tv
+    variables:
+      over: from_vars
+    triggers:
+      - trigger: event
+        event_type: act_trig
+    switch:
+      - name: Tr Sw
+        state: "{{ trigger.event.data.on }}"
+        turn_on:
+          - action: select.select_option
+            target: {entity_id: select.sink}
+            data: {option: "sw:{{ tv }}:{{ over }}"}
+        turn_off: []
+    number:
+      - name: Tr Num
+        min: 0
+        max: 100
+        step: 1
+        state: "{{ trigger.event.data.num }}"
+        set_value:
+          - action: select.select_option
+            target: {entity_id: select.sink}
+            data: {option: "num:{{ value }}:{{ over }}"}
+    select:
+      - name: Tr Sel
+        options: "{{ ['a', 'b'] }}"
+        state: "{{ trigger.event.data.sel }}"
+        select_option:
+          - action: select.select_option
+            target: {entity_id: select.sink}
+            data: {option: "sel:{{ option }}"}
+    light:
+      - name: Tr Light
+        state: "{{ trigger.event.data.on }}"
+        level: "{{ trigger.event.data.level }}"
+        effect_list: "{{ ['none', 'pulse'] }}"
+        effect: "{{ trigger.event.data.effect }}"
+        turn_on: []
+        turn_off: []
+        set_level: []
+        set_effect: []
+    cover:
+      - name: Tr Cover
+        state: "{{ trigger.event.data.cover_state }}"
+        position: "{{ trigger.event.data.pos }}"
+        tilt: "{{ trigger.event.data.tilt }}"
+        open_cover: []
+        close_cover: []
+        set_cover_position: []
+        set_cover_tilt_position: []
+""",
+        "steps": [
+            {"call": ["switch", "turn_on", {"entity_id": "switch.tr_sw"}]},
+            {"event": ["act_trig", {"on": True, "num": 42, "sel": "b", "level": 128, "effect": "pulse", "cover_state": "opening", "pos": 50, "tilt": 25}]},
+            {"call": ["switch", "turn_on", {"entity_id": "switch.tr_sw"}]},
+            {"call": ["number", "set_value", {"entity_id": "number.tr_num", "value": 7}]},
+            {"call": ["select", "select_option", {"entity_id": "select.tr_sel", "option": "a"}]},
+        ],
+    },
+    {
+        "name": "trigger reload",
+        "yaml": """
+template:
+  - trigger_variables:
+      ev: first_ev
+    triggers:
+      - trigger: event
+        event_type: "{{ ev }}"
+    actions:
+      - variables:
+          done_val: "{{ ev }}-acted"
+    sensor:
+      - name: Rel Sensor
+        state: "{{ done_val }}"
+""",
+        "steps": [
+            {"event": ["first_ev"]},
+            {"reload": """
+template:
+  - trigger_variables:
+      ev: second_ev
+    triggers:
+      - trigger: event
+        event_type: "{{ ev }}"
+    sensor:
+      - name: Rel Sensor
+        state: "{{ ev }}"
+"""},
+            {"event": ["first_ev"]},
+            {"event": ["second_ev"]},
+        ],
+    },
 ]
 
 
@@ -1095,6 +1358,9 @@ async def run_case(case: dict, cap: Capture) -> dict:
                         hass.states.async_set(entity_id, state, attrs[0] if attrs else None)
                     elif "remove" in step:
                         hass.states.async_remove(step["remove"])
+                    elif "event" in step:
+                        event_type, *edata = step["event"]
+                        hass.bus.async_fire(event_type, edata[0] if edata else None)
                     elif "call" in step:
                         domain, service, data = step["call"]
                         await hass.services.async_call(domain, service, data, blocking=True)

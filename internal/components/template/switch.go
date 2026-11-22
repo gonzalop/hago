@@ -10,16 +10,16 @@ import (
 	"github.com/gonzalop/hago/internal/template"
 )
 
-// Switch is StateSwitchEntity.
+// Switch is StateSwitchEntity and TriggerSwitchEntity.
 type Switch struct {
 	switchcomp.Entity
 	entity.Restore
 	common
 }
 
-func newSwitch(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string) *Switch {
+func newSwitch(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string, coord *coordinator) *Switch {
 	s := &Switch{}
-	s.init(s, env, h, conf, switchcomp.Domain, []string{"device_class"}, true, "state")
+	s.init(s, env, h, conf, switchcomp.Domain, []string{"device_class"}, true, "state", coord)
 	s.Attr.UniqueID = uid
 	s.Attr.ShouldPoll = entity.Set(false)
 	s.setupStateTemplate("_attr_is_on", func(v any) any { return s.boolean("state", v) }, nil, func(v any) {

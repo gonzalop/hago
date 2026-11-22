@@ -1,26 +1,30 @@
 // Package templatecomp is the template integration
-// (homeassistant/components/template): state-based template
-// sensors, binary sensors, switches, buttons, covers, lights, numbers and selects whose
-// state and attributes are templates re-rendered when the entities they
-// read change.
+// (homeassistant/components/template): state-based and trigger-based
+// template sensors, binary sensors, switches, buttons, covers, lights,
+// numbers and selects whose state and attributes are templates.
 //
 // Template helpers (config entries, their flows and
 // template/start_preview) are in helpers.go.
 //
-// shortcut: no trigger-based sections, actions or conditions (they need
-// the automation engine, stage 5); no platforms beyond sensor,
-// binary_sensor, switch, button, cover, light, number and select;
-// invalid sections are logged without the persistent "Invalid config"
-// notification.
+// shortcut: no platforms beyond sensor, binary_sensor, switch, button,
+// cover, light, number and select; invalid sections are logged without
+// the persistent "Invalid config" notification and invalid trigger/action
+// format sections log without creating repair issues.
 package templatecomp
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"log/slog"
 	"slices"
 	"strings"
 
 	"github.com/gonzalop/hago/internal/auth"
+	"github.com/gonzalop/hago/internal/automation/condition"
+	acv "github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/automation/script"
+	"github.com/gonzalop/hago/internal/automation/trigger"
 	"github.com/gonzalop/hago/internal/components/binarysensor"
 	"github.com/gonzalop/hago/internal/components/blueprint"
 	"github.com/gonzalop/hago/internal/components/button"
@@ -36,6 +40,7 @@ import (
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/template"
+	"github.com/gonzalop/hago/internal/wsapi"
 )
 
 // Domain is the template domain.
@@ -55,12 +60,13 @@ var componentSetup = map[string]func(*entity.Manager) *entity.Component{
 
 // Integration is the set-up template integration.
 type Integration struct {
-	m       *entity.Manager
-	env     *template.Env
-	bp      *blueprint.DomainBlueprints
-	load    func() (*config.Config, error)
-	schemas *schemas
-	log     *slog.Logger
+	m            *entity.Manager
+	env          *template.Env
+	bp           *blueprint.DomainBlueprints
+	load         func() (*config.Config, error)
+	schemas      *schemas
+	log          *slog.Logger
+	coordinators []*coordinator
 	// Components are the components set up so far (the entity domains
 	// and their template platforms), for hass.config.components.
 	Components []string
@@ -113,7 +119,9 @@ func Setup(ctx context.Context, o Options) (*Integration, error) {
 			return err
 		},
 	})
-	sections := validateConfig(t.schemas, t.bp, o.Config, func(msg string) { t.log.Error(msg) })
+	eng := script.Shared(h)
+	sections := validateConfig(t.schemas, t.bp, eng.Trig, eng.Cond, o.Config,
+		func(msg string) { t.log.Warn(msg) }, func(msg string) { t.log.Error(msg) })
 	if err := t.processConfig(ctx, sections); err != nil {
 		return nil, err
 	}
@@ -151,15 +159,14 @@ func Check(env *template.Env, cfg *config.Config) ([]*pyval.Dict, []string) {
 			Schema:    templateBlueprintSchema,
 		})
 	}
-	resolved := validateConfig(newSchemas(env), bp, cfg, func(msg string) { msgs = append(msgs, msg) })
+	cvv := acv.New(env)
+	cond := &condition.Env{}
+	trig := &trigger.Env{Cond: cond, CV: func() *acv.V { return cvv }}
+	resolved := validateConfig(newSchemas(env), bp, trig, cond, cfg, nil, func(msg string) { msgs = append(msgs, msg) })
 	sections := make([]*pyval.Dict, len(resolved))
 	for i, r := range resolved {
 		s := r.conf
 		sections[i] = s
-		if _, ok := s.GetStr("triggers"); ok {
-			msgs = append(msgs, msgTriggers)
-			continue
-		}
 		for _, p := range Platforms {
 			if _, ok := s.GetStr(p); ok && !supported[p] {
 				msgs = append(msgs, msgPlatform(p))
@@ -169,13 +176,11 @@ func Check(env *template.Env, cfg *config.Config) ([]*pyval.Dict, []string) {
 	return sections, msgs
 }
 
-const msgTriggers = "hago does not support trigger-based template entities yet; skipping a template section"
-
 func msgPlatform(p string) string { return "hago does not support template " + p + " entities yet" }
 
 // validateConfig is async_validate_config: the valid sections of every
 // template key; invalid ones go to logErr and are dropped.
-func validateConfig(schemas *schemas, bp *blueprint.DomainBlueprints, cfg *config.Config, logErr func(string)) []resolvedSection {
+func validateConfig(schemas *schemas, bp *blueprint.DomainBlueprints, trig *trigger.Env, cond *condition.Env, cfg *config.Config, logWarn, logErr func(string)) []resolvedSection {
 	var out []resolvedSection
 	for i := range cfg.Data.Len() {
 		k, v := cfg.Data.At(i)
@@ -202,10 +207,59 @@ func validateConfig(schemas *schemas, bp *blueprint.DomainBlueprints, cfg *confi
 				logErr(cfg.SchemaErrorAt(err, bases[j], Domain, ""))
 				continue
 			}
+			if logWarn != nil {
+				validateTriggerFormat(res.conf, logWarn)
+			}
+			if trig != nil {
+				if trigs, ok := res.conf.GetStr("triggers"); ok && trigs != nil {
+					vt, err := trig.ValidateList(trigs.(*pyval.List))
+					if err != nil {
+						if iv, ok := errors.AsType[*schema.Invalid](err); ok {
+							err = schema.Prepend(iv, "triggers")
+						}
+						logErr(cfg.SchemaErrorAt(err, bases[j], Domain, ""))
+						continue
+					}
+					_ = res.conf.Set("triggers", vt)
+				}
+			}
+			if cond != nil {
+				if conds, ok := res.conf.GetStr("conditions"); ok && conds != nil {
+					vc, err := cond.ValidateList(conds.(*pyval.List))
+					if err != nil {
+						if iv, ok := errors.AsType[*schema.Invalid](err); ok {
+							err = schema.Prepend(iv, "conditions")
+						}
+						logErr(cfg.SchemaErrorAt(err, bases[j], Domain, ""))
+						continue
+					}
+					_ = res.conf.Set("conditions", vc)
+				}
+			}
 			out = append(out, res)
 		}
 	}
 	return out
+}
+
+func validateTriggerFormat(s *pyval.Dict, logWarn func(string)) {
+	_, hasTrig := s.GetStr("triggers")
+	if hasTrig {
+		hasPlat := false
+		for _, p := range Platforms {
+			if _, ok := s.GetStr(p); ok {
+				hasPlat = true
+				break
+			}
+		}
+		if !hasPlat {
+			logWarn("Invalid template configuration found, trigger option is missing matching domain")
+		}
+		return
+	}
+	if _, hasAct := s.GetStr("actions"); hasAct {
+		logWarn("Invalid template configuration found, action option requires a trigger")
+	}
 }
 
 // resolve is _async_resolve_template_config. Like HA it changes the raw
@@ -332,14 +386,102 @@ func mergeSectionVariables(conf *pyval.Dict, sectionVars any) {
 	_ = conf.Set("variables", sectionVars)
 }
 
+var platformScriptOptions = map[string][]string{
+	button.Domain:     {"press"},
+	cover.Domain:      coverScripts,
+	light.Domain:      lightScripts,
+	number.Domain:     {"set_value"},
+	selectcomp.Domain: {"select_option"},
+	switchcomp.Domain: {"turn_on", "turn_off"},
+}
+
+func configBreadcrumbs(conf *pyval.Dict) string {
+	if v, ok := conf.GetStr("default_entity_id"); ok && v != nil {
+		s := pyval.Str(v)
+		if _, obj, ok := strings.Cut(s, "."); ok {
+			return obj
+		}
+		return s
+	}
+	if v, ok := conf.GetStr("unique_id"); ok && v != nil {
+		return "unique_id: " + pyval.Str(v)
+	}
+	if v, ok := conf.GetStr("name"); ok {
+		if t, ok := v.(*Template); ok {
+			return t.Src
+		}
+	}
+	return "Template Entity"
+}
+
+func humanizeErr(err error, data any) string {
+	if iv, ok := errors.AsType[*schema.Invalid](err); ok {
+		return wsapi.Humanize(data, iv)
+	}
+	return err.Error()
+}
+
+func validateActionsAndConditions(h *core.Hass, typ string, conf *pyval.Dict) bool {
+	eng := script.Shared(h)
+	var breadcrumb string
+	if conds, ok := conf.GetStr("conditions"); ok && conds != nil {
+		vc, err := eng.Cond.ValidateList(conds.(*pyval.List))
+		if err != nil {
+			breadcrumb = configBreadcrumbs(conf)
+			h.Log.Error(fmt.Sprintf("The condition for %s failed to setup: %s", breadcrumb, humanizeErr(err, conds)))
+			return false
+		}
+		_ = conf.Set("conditions", vc)
+	}
+	for _, opt := range platformScriptOptions[typ] {
+		act, ok := conf.GetStr(opt)
+		if !ok || act == nil {
+			continue
+		}
+		va, err := eng.ValidateActions(act.(*pyval.List))
+		if err != nil {
+			if breadcrumb == "" {
+				breadcrumb = configBreadcrumbs(conf)
+			}
+			h.Log.Error(fmt.Sprintf("The '%s' actions for %s failed to setup: %s", opt, breadcrumb, humanizeErr(err, act)))
+			return false
+		}
+		_ = conf.Set(opt, va)
+	}
+	return true
+}
+
+func (t *Integration) shutdownCoordinators(ctx context.Context) {
+	for _, coord := range t.coordinators {
+		coord.shutdown(ctx)
+	}
+	t.coordinators = nil
+}
+
 // processConfig is process_config.
 func (t *Integration) processConfig(ctx context.Context, sections []resolvedSection) error {
+	t.shutdownCoordinators(ctx)
 	h := t.m.Hass()
+	eng := script.Shared(h)
 	for _, res := range sections {
 		s := res.conf
+		var coord *coordinator
 		if _, ok := s.GetStr("triggers"); ok {
-			t.log.Error(msgTriggers)
-			continue
+			if actions, ok := s.GetStr("actions"); ok && actions != nil {
+				va, err := eng.ValidateActions(actions.(*pyval.List))
+				if err != nil {
+					breadcrumb := "template section"
+					if uid, ok := s.GetStr("unique_id"); ok && uid != nil {
+						breadcrumb = "template section with unique_id: " + pyval.Str(uid)
+					}
+					t.log.Error(fmt.Sprintf("The 'actions' for %s failed to setup: %s", breadcrumb, humanizeErr(err, actions)))
+					continue
+				}
+				_ = s.Set("actions", va)
+			}
+			coord = newCoordinator(h, t.env, s, res.blueprintPath, t.log)
+			t.coordinators = append(t.coordinators, coord)
+			coord.setup()
 		}
 		prefix, _ := s.GetStr("unique_id")
 		for _, p := range Platforms {
@@ -358,8 +500,11 @@ func (t *Integration) processConfig(ctx context.Context, sections []resolvedSect
 			var ents []entity.Entity
 			for _, item := range l.Items {
 				conf := item.(*pyval.Dict)
+				if !validateActionsAndConditions(h, p, conf) {
+					continue
+				}
 				uid := uniqueID(conf, prefix)
-				e := newEntity(t.env, h, p, conf, uid)
+				e := newEntity(t.env, h, p, conf, uid, coord)
 				if res.blueprintPath != "" {
 					if wb, ok := e.(withBlueprint); ok {
 						wb.setBlueprintPath(res.blueprintPath)
@@ -367,8 +512,10 @@ func (t *Integration) processConfig(ctx context.Context, sections []resolvedSect
 				}
 				ents = append(ents, e)
 			}
-			if err := t.platform(p).AddEntities(ctx, ents, false, nil); err != nil {
-				return err
+			if len(ents) > 0 {
+				if err := t.platform(p).AddEntities(ctx, ents, false, nil); err != nil {
+					return err
+				}
 			}
 		}
 	}
@@ -408,7 +555,10 @@ func (t *Integration) reload(ctx context.Context, call *core.ServiceCall) error 
 	if err != nil {
 		return &reloadFailed{err}
 	}
-	sections := validateConfig(t.schemas, t.bp, cfg, func(msg string) { t.log.Error(msg) })
+	eng := script.Shared(t.m.Hass())
+	sections := validateConfig(t.schemas, t.bp, eng.Trig, eng.Cond, cfg,
+		func(msg string) { t.log.Warn(msg) }, func(msg string) { t.log.Error(msg) })
+	t.shutdownCoordinators(ctx)
 	for _, p := range t.m.Platforms(Domain) {
 		p.Reset(ctx)
 	}

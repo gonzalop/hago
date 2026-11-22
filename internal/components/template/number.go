@@ -10,7 +10,7 @@ import (
 	"github.com/gonzalop/hago/internal/template"
 )
 
-// Number is StateNumberEntity.
+// Number is StateNumberEntity and TriggerNumberEntity.
 type Number struct {
 	number.RestoreEntity
 	common
@@ -19,9 +19,9 @@ type Number struct {
 // numberBlocked are the number's _BLOCKED_ATTRIBUTES.
 var numberBlocked = []string{number.AttrMin, number.AttrMax, number.AttrStep, number.AttrMode, "device_class"}
 
-func newNumber(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string) *Number {
+func newNumber(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string, coord *coordinator) *Number {
 	n := &Number{}
-	n.init(n, env, h, conf, number.Domain, numberBlocked, true, "state")
+	n.init(n, env, h, conf, number.Domain, numberBlocked, true, "state", coord)
 	n.Attr.UniqueID = uid
 	n.Attr.ShouldPoll = entity.Set(false)
 	get := func(k string) *string {

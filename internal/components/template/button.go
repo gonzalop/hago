@@ -18,7 +18,7 @@ type Button struct {
 
 func newButton(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string) *Button {
 	b := &Button{}
-	b.init(b, env, h, conf, button.Domain, []string{"device_class"}, false, "state")
+	b.init(b, env, h, conf, button.Domain, []string{"device_class"}, false, "state", nil)
 	b.Attr.UniqueID = uid
 	b.Attr.ShouldPoll = entity.Set(false)
 	dc, _ := conf.GetStr("device_class")

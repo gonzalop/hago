@@ -402,7 +402,7 @@ func (h *Helpers) setupPlatform(ctx context.Context, e *configentries.Entry, p *
 		return err
 	}
 	uid := e.EntryID
-	ent := newEntity(h.env, h.m.Hass(), typ, conf, &uid)
+	ent := newEntity(h.env, h.m.Hass(), typ, conf, &uid, nil)
 	h.linkDevice(ent, conf)
 	return p.AddEntities(ctx, []entity.Entity{ent}, false, nil)
 }
@@ -417,25 +417,25 @@ func (h *Helpers) linkDevice(ent entity.Entity, conf *pyval.Dict) {
 	}
 }
 
-// newEntity is the state-based entity of a platform.
-func newEntity(env *template.Env, h *core.Hass, typ string, conf *pyval.Dict, uid *string) entity.Entity {
+// newEntity is the state-based or trigger-based entity of a platform.
+func newEntity(env *template.Env, h *core.Hass, typ string, conf *pyval.Dict, uid *string, coord *coordinator) entity.Entity {
 	switch typ {
 	case sensor.Domain:
-		return newSensor(env, h, conf, uid)
+		return newSensor(env, h, conf, uid, coord)
 	case binarysensor.Domain:
-		return newBinarySensor(env, h, conf, uid)
+		return newBinarySensor(env, h, conf, uid, coord)
 	case switchcomp.Domain:
-		return newSwitch(env, h, conf, uid)
+		return newSwitch(env, h, conf, uid, coord)
 	case button.Domain:
 		return newButton(env, h, conf, uid)
 	case light.Domain:
-		return newLight(env, h, conf, uid)
+		return newLight(env, h, conf, uid, coord)
 	case cover.Domain:
-		return newCover(env, h, conf, uid)
+		return newCover(env, h, conf, uid, coord)
 	case number.Domain:
-		return newNumber(env, h, conf, uid)
+		return newNumber(env, h, conf, uid, coord)
 	case selectcomp.Domain:
-		return newSelect(env, h, conf, uid)
+		return newSelect(env, h, conf, uid, coord)
 	}
 	return nil
 }
@@ -537,7 +537,7 @@ func (h *Helpers) startPreview(c *wsapi.Conn, msg *wsapi.Msg) error {
 	if err != nil {
 		return err
 	}
-	pe, ok := newEntity(h.env, h.m.Hass(), typ, conf, nil).(previewer)
+	pe, ok := newEntity(h.env, h.m.Hass(), typ, conf, nil, nil).(previewer)
 	if !ok {
 		return errors.New("KeyError: " + pyval.Repr(typ))
 	}

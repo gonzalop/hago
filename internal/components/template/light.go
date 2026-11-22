@@ -16,7 +16,7 @@ import (
 	"github.com/gonzalop/hago/internal/template"
 )
 
-// Light is StateLightEntity.
+// Light is StateLightEntity and TriggerLightEntity.
 type Light struct {
 	light.Entity
 	entity.Restore
@@ -45,9 +45,9 @@ var lightColors = []struct{ option, action, mode string }{
 	{"xy", "set_xy", light.ColorModeXY},
 }
 
-func newLight(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string) *Light {
+func newLight(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string, coord *coordinator) *Light {
 	l := &Light{}
-	l.init(l, env, h, conf, light.Domain, lightBlocked, true, "state")
+	l.init(l, env, h, conf, light.Domain, lightBlocked, true, "state", coord)
 	l.Attr.UniqueID = uid
 	l.Attr.ShouldPoll = entity.Set(false)
 	maxK, minK := int64(light.DefaultMaxKelvin), int64(light.DefaultMinKelvin)

@@ -12,15 +12,15 @@ import (
 	"github.com/gonzalop/hago/internal/template"
 )
 
-// Sensor is StateSensorEntity.
+// Sensor is StateSensorEntity and TriggerSensorEntity.
 type Sensor struct {
 	sensor.RestoreEntity
 	common
 }
 
-func newSensor(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string) *Sensor {
+func newSensor(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string, coord *coordinator) *Sensor {
 	s := &Sensor{}
-	s.init(s, env, h, conf, sensor.Domain, nil, false, "state")
+	s.init(s, env, h, conf, sensor.Domain, nil, false, "state", coord)
 	s.Attr.UniqueID = uid
 	s.Attr.ShouldPoll = entity.Set(false)
 	get := func(k string) *string {

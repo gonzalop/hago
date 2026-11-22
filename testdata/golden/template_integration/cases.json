@@ -8724,5 +8724,1288 @@
     }
    }
   ]
+ },
+ {
+  "name": "trigger sensor basics",
+  "yaml": "template:\n  - trigger_variables:\n      prefix: trig\n      a: from_tv\n      b: from_tv\n      trigger:\n        id: shadowed_tv\n    variables:\n      b: from_vars\n      c: \"{{ a }}_{{ trigger.id }}\"\n      trigger:\n        id: shadowed_vars\n    triggers:\n      - trigger: event\n        event_type: \"{{ prefix }}_go\"\n        id: ev\n      - trigger: state\n        entity_id: sensor.c\n        id: st\n    conditions:\n      - condition: template\n        value_template: \"{{ trigger.id != 'ev' or trigger.event.data.ok | default(true) }}\"\n    actions:\n      - variables:\n          acted: \"{{ c }}-acted\"\n    sensor:\n      - name: \"{{ acted | default('Dyn') }}\"\n        unique_id: dyn_sens\n        icon: \"{{ 'mdi:home' if states('sensor.c') != 'badicon' else 'invalid' }}\"\n        availability: \"{{ states('input_boolean.b') != 'badavail' and states('sensor.c') != 'unavail' }}\"\n        state: \"{{ states('sensor.c') | float * 2 if states('sensor.c') != 'err' else bad_var }}\"\n        variables:\n          ev: \"{{ acted }}-{{ trigger.id }}\"\n        attributes:\n          ev: \"{{ ev }}\"\n          base_a: \"{{ a }}\"\n          base_b: \"{{ b }}\"\n          prev: \"{{ this.state | default('none') }}\"\n      - name: Attr Tpl\n        state: \"{{ trigger.id }}\"\n        attributes: \"{{ {'k': b, 'n': states('sensor.c') | int(0)} }}\"\n        conditions:\n          - condition: template\n            value_template: \"{{ trigger.id == 'ev' }}\"\n  - triggers:\n      - trigger: homeassistant\n        event: start\n        id: ha_start\n    sensor:\n      - name: Started\n        state: \"{{ trigger.id }}\"\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "states": {
+     "sensor.attr_tpl": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Attr Tpl"
+      }
+     },
+     "sensor.started": {
+      "state": "ha_start",
+      "attributes": {
+       "friendly_name": "Started"
+      }
+     },
+     "sensor.template_dyn_sens": {
+      "state": "unknown",
+      "attributes": {}
+     }
+    }
+   },
+   {
+    "step": {
+     "event": [
+      "trig_go",
+      {
+       "ok": false
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "sensor.attr_tpl": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Attr Tpl"
+      }
+     },
+     "sensor.started": {
+      "state": "ha_start",
+      "attributes": {
+       "friendly_name": "Started"
+      }
+     },
+     "sensor.template_dyn_sens": {
+      "state": "unknown",
+      "attributes": {}
+     }
+    }
+   },
+   {
+    "step": {
+     "event": [
+      "trig_go",
+      {
+       "ok": true
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "sensor.attr_tpl": {
+      "state": "ev",
+      "attributes": {
+       "k": "from_vars",
+       "n": 20,
+       "friendly_name": "Attr Tpl"
+      }
+     },
+     "sensor.started": {
+      "state": "ha_start",
+      "attributes": {
+       "friendly_name": "Started"
+      }
+     },
+     "sensor.template_dyn_sens": {
+      "state": "40.0",
+      "attributes": {
+       "ev": "from_tv_ev-acted-ev",
+       "base_a": "from_tv",
+       "base_b": "from_vars",
+       "prev": "unknown",
+       "icon": "mdi:home",
+       "friendly_name": "from_tv_ev-acted"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.c",
+      "badicon"
+     ]
+    },
+    "logs": [
+     "Error rendering state template for sensor.template_dyn_sens: ValueError: Template error: float got invalid input 'badicon' when rendering template '{{ states('sensor.c') | float * 2 if states('sensor.c') != 'err' else bad_var }}' but no default was specified"
+    ],
+    "states": {
+     "sensor.attr_tpl": {
+      "state": "ev",
+      "attributes": {
+       "k": "from_vars",
+       "n": 20,
+       "friendly_name": "Attr Tpl"
+      }
+     },
+     "sensor.started": {
+      "state": "ha_start",
+      "attributes": {
+       "friendly_name": "Started"
+      }
+     },
+     "sensor.template_dyn_sens": {
+      "state": "unavailable",
+      "attributes": {}
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.c",
+      "err"
+     ]
+    },
+    "logs": [
+     "Template variable warning: 'bad_var' is undefined when rendering '{{ states('sensor.c') | float * 2 if states('sensor.c') != 'err' else bad_var }}'"
+    ],
+    "states": {
+     "sensor.attr_tpl": {
+      "state": "ev",
+      "attributes": {
+       "k": "from_vars",
+       "n": 20,
+       "friendly_name": "Attr Tpl"
+      }
+     },
+     "sensor.started": {
+      "state": "ha_start",
+      "attributes": {
+       "friendly_name": "Started"
+      }
+     },
+     "sensor.template_dyn_sens": {
+      "state": "",
+      "attributes": {
+       "ev": "from_tv_st-acted-st",
+       "base_a": "from_tv",
+       "base_b": "from_vars",
+       "prev": "unavailable",
+       "icon": "mdi:home",
+       "friendly_name": "from_tv_st-acted"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.c",
+      "10"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "sensor.attr_tpl": {
+      "state": "ev",
+      "attributes": {
+       "k": "from_vars",
+       "n": 20,
+       "friendly_name": "Attr Tpl"
+      }
+     },
+     "sensor.started": {
+      "state": "ha_start",
+      "attributes": {
+       "friendly_name": "Started"
+      }
+     },
+     "sensor.template_dyn_sens": {
+      "state": "20.0",
+      "attributes": {
+       "ev": "from_tv_st-acted-st",
+       "base_a": "from_tv",
+       "base_b": "from_vars",
+       "prev": "",
+       "icon": "mdi:home",
+       "friendly_name": "from_tv_st-acted"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.c",
+      "unavail"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "sensor.attr_tpl": {
+      "state": "ev",
+      "attributes": {
+       "k": "from_vars",
+       "n": 20,
+       "friendly_name": "Attr Tpl"
+      }
+     },
+     "sensor.started": {
+      "state": "ha_start",
+      "attributes": {
+       "friendly_name": "Started"
+      }
+     },
+     "sensor.template_dyn_sens": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "from_tv_st-acted"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.c",
+      "20"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "sensor.attr_tpl": {
+      "state": "ev",
+      "attributes": {
+       "k": "from_vars",
+       "n": 20,
+       "friendly_name": "Attr Tpl"
+      }
+     },
+     "sensor.started": {
+      "state": "ha_start",
+      "attributes": {
+       "friendly_name": "Started"
+      }
+     },
+     "sensor.template_dyn_sens": {
+      "state": "40.0",
+      "attributes": {
+       "ev": "from_tv_st-acted-st",
+       "base_a": "from_tv",
+       "base_b": "from_vars",
+       "prev": "unavailable",
+       "icon": "mdi:home",
+       "friendly_name": "from_tv_st-acted"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_boolean.b",
+      "badavail"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "sensor.attr_tpl": {
+      "state": "ev",
+      "attributes": {
+       "k": "from_vars",
+       "n": 20,
+       "friendly_name": "Attr Tpl"
+      }
+     },
+     "sensor.started": {
+      "state": "ha_start",
+      "attributes": {
+       "friendly_name": "Started"
+      }
+     },
+     "sensor.template_dyn_sens": {
+      "state": "40.0",
+      "attributes": {
+       "ev": "from_tv_st-acted-st",
+       "base_a": "from_tv",
+       "base_b": "from_vars",
+       "prev": "unavailable",
+       "icon": "mdi:home",
+       "friendly_name": "from_tv_st-acted"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "trigger binary_sensor delays and auto_off",
+  "yaml": "template:\n  - triggers:\n      - trigger: event\n        event_type: motion\n    binary_sensor:\n      - name: Delayed Motion\n        device_class: motion\n        state: \"{{ trigger.event.data.on }}\"\n        delay_on: \"00:00:02\"\n        auto_off: '{{ {\"seconds\": 3} }}'\n  - triggers:\n      - trigger: state\n        entity_id: input_boolean.b\n    binary_sensor:\n      - name: Retrig\n        state: \"{{ is_state('input_boolean.b', 'on') }}\"\n        delay_off: \"00:00:04\"\n        auto_off: \"00:00:05\"\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed_motion": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Delayed Motion"
+      }
+     },
+     "binary_sensor.retrig": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Retrig"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "event": [
+      "motion",
+      {
+       "on": true
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed_motion": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Delayed Motion"
+      }
+     },
+     "binary_sensor.retrig": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Retrig"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed_motion": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Delayed Motion"
+      }
+     },
+     "binary_sensor.retrig": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Retrig"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "event": [
+      "motion",
+      {
+       "on": true
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed_motion": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Delayed Motion"
+      }
+     },
+     "binary_sensor.retrig": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Retrig"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed_motion": {
+      "state": "on",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Delayed Motion"
+      }
+     },
+     "binary_sensor.retrig": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Retrig"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed_motion": {
+      "state": "off",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Delayed Motion"
+      }
+     },
+     "binary_sensor.retrig": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Retrig"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_boolean.b",
+      "on"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed_motion": {
+      "state": "off",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Delayed Motion"
+      }
+     },
+     "binary_sensor.retrig": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Retrig"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "advance": 4
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed_motion": {
+      "state": "off",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Delayed Motion"
+      }
+     },
+     "binary_sensor.retrig": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Retrig"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_boolean.b",
+      "on"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed_motion": {
+      "state": "off",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Delayed Motion"
+      }
+     },
+     "binary_sensor.retrig": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Retrig"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      "input_boolean.b",
+      "on"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed_motion": {
+      "state": "off",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Delayed Motion"
+      }
+     },
+     "binary_sensor.retrig": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Retrig"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "advance": 2
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.delayed_motion": {
+      "state": "off",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Delayed Motion"
+      }
+     },
+     "binary_sensor.retrig": {
+      "state": "off",
+      "attributes": {
+       "friendly_name": "Retrig"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "trigger binary_sensor restore",
+  "yaml": "template:\n  - triggers:\n      - trigger: event\n        event_type: trig\n    binary_sensor:\n      - name: Restored Active\n        device_class: motion\n        auto_off: '{{ {\"seconds\": 5} }}'\n        state: \"{{ true }}\"\n      - name: Restored Expired\n        device_class: motion\n        auto_off: \"00:00:05\"\n        state: \"{{ true }}\"\n      - name: Restored Bad Key\n        device_class: motion\n        auto_off: \"00:00:05\"\n        state: \"{{ true }}\"\n      - name: Restored Bad Type\n        device_class: motion\n        auto_off: \"00:00:05\"\n        state: \"{{ true }}\"\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "states": {
+     "binary_sensor.restored_active": {
+      "state": "on",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Restored Active"
+      }
+     },
+     "binary_sensor.restored_bad_key": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Restored Bad Key"
+      }
+     },
+     "binary_sensor.restored_bad_type": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Restored Bad Type"
+      }
+     },
+     "binary_sensor.restored_expired": {
+      "state": "off",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Restored Expired"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "advance": 5
+    },
+    "logs": [],
+    "states": {
+     "binary_sensor.restored_active": {
+      "state": "off",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Restored Active"
+      }
+     },
+     "binary_sensor.restored_bad_key": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Restored Bad Key"
+      }
+     },
+     "binary_sensor.restored_bad_type": {
+      "state": "unknown",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Restored Bad Type"
+      }
+     },
+     "binary_sensor.restored_expired": {
+      "state": "off",
+      "attributes": {
+       "device_class": "motion",
+       "friendly_name": "Restored Expired"
+      }
+     }
+    }
+   }
+  ],
+  "restore": [
+   [
+    "binary_sensor.restored_active",
+    "on",
+    {
+     "friendly_name": "Restored Active"
+    },
+    {
+     "auto_off_time": {
+      "__type": "<class 'datetime.datetime'>",
+      "isoformat": "2026-06-15T12:00:04+00:00"
+     }
+    }
+   ],
+   [
+    "binary_sensor.restored_expired",
+    "on",
+    {},
+    {
+     "auto_off_time": {
+      "__type": "<class 'datetime.datetime'>",
+      "isoformat": "2026-06-15T12:00:00+00:00"
+     }
+    }
+   ],
+   [
+    "binary_sensor.restored_bad_key",
+    "on",
+    {},
+    {
+     "wrong_key": null
+    }
+   ],
+   [
+    "binary_sensor.restored_bad_type",
+    "on",
+    {},
+    {
+     "auto_off_time": {
+      "_type": "<class 'datetime.datetime'>",
+      "isoformat": "2026-06-15T12:00:04+00:00"
+     }
+    }
+   ]
+  ],
+  "restored": {
+   "logs": [],
+   "states": {
+    "binary_sensor.restored_active": {
+     "state": "on",
+     "attributes": {
+      "device_class": "motion",
+      "friendly_name": "Restored Active"
+     }
+    },
+    "binary_sensor.restored_bad_key": {
+     "state": "unknown",
+     "attributes": {
+      "device_class": "motion",
+      "friendly_name": "Restored Bad Key"
+     }
+    },
+    "binary_sensor.restored_bad_type": {
+     "state": "unknown",
+     "attributes": {
+      "device_class": "motion",
+      "friendly_name": "Restored Bad Type"
+     }
+    },
+    "binary_sensor.restored_expired": {
+     "state": "off",
+     "attributes": {
+      "device_class": "motion",
+      "friendly_name": "Restored Expired"
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "trigger action platforms",
+  "yaml": "template:\n  - select:\n      - name: Sink\n        options: [\"init\"]\n        state: \"{{ states('select.sink') }}\"\n        select_option:\n          - action: input_text.set_value\n            target: {entity_id: input_text.t}\n            data: {value: \"{{ option }}\"}\n  - trigger_variables:\n      tv: tv_val\n      over: from_tv\n    variables:\n      over: from_vars\n    triggers:\n      - trigger: event\n        event_type: act_trig\n    switch:\n      - name: Tr Sw\n        state: \"{{ trigger.event.data.on }}\"\n        turn_on:\n          - action: select.select_option\n            target: {entity_id: select.sink}\n            data: {option: \"sw:{{ tv }}:{{ over }}\"}\n        turn_off: []\n    number:\n      - name: Tr Num\n        min: 0\n        max: 100\n        step: 1\n        state: \"{{ trigger.event.data.num }}\"\n        set_value:\n          - action: select.select_option\n            target: {entity_id: select.sink}\n            data: {option: \"num:{{ value }}:{{ over }}\"}\n    select:\n      - name: Tr Sel\n        options: \"{{ ['a', 'b'] }}\"\n        state: \"{{ trigger.event.data.sel }}\"\n        select_option:\n          - action: select.select_option\n            target: {entity_id: select.sink}\n            data: {option: \"sel:{{ option }}\"}\n    light:\n      - name: Tr Light\n        state: \"{{ trigger.event.data.on }}\"\n        level: \"{{ trigger.event.data.level }}\"\n        effect_list: \"{{ ['none', 'pulse'] }}\"\n        effect: \"{{ trigger.event.data.effect }}\"\n        turn_on: []\n        turn_off: []\n        set_level: []\n        set_effect: []\n    cover:\n      - name: Tr Cover\n        state: \"{{ trigger.event.data.cover_state }}\"\n        position: \"{{ trigger.event.data.pos }}\"\n        tilt: \"{{ trigger.event.data.tilt }}\"\n        open_cover: []\n        close_cover: []\n        set_cover_position: []\n        set_cover_tilt_position: []\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [
+     "Invalid config for 'template' at configuration.yaml, line 4: template value should be a string for dictionary value 'select->0->options', got ['init']"
+    ],
+    "states": {
+     "cover.tr_cover": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "friendly_name": "Tr Cover",
+       "supported_features": 247
+      }
+     },
+     "light.tr_light": {
+      "state": "unknown",
+      "attributes": {
+       "effect_list": null,
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "effect": null,
+       "color_mode": null,
+       "brightness": null,
+       "friendly_name": "Tr Light",
+       "supported_features": 4
+      }
+     },
+     "number.tr_num": {
+      "state": "unknown",
+      "attributes": {
+       "min": 0.0,
+       "max": 100.0,
+       "step": 1.0,
+       "mode": "auto",
+       "friendly_name": "Tr Num"
+      }
+     },
+     "select.tr_sel": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Tr Sel"
+      }
+     },
+     "switch.tr_sw": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Tr Sw"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "switch",
+      "turn_on",
+      {
+       "entity_id": "switch.tr_sw"
+      }
+     ]
+    },
+    "logs": [
+     "Referenced entities select.sink are missing or not currently available"
+    ],
+    "states": {
+     "cover.tr_cover": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "friendly_name": "Tr Cover",
+       "supported_features": 247
+      }
+     },
+     "light.tr_light": {
+      "state": "unknown",
+      "attributes": {
+       "effect_list": null,
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "effect": null,
+       "color_mode": null,
+       "brightness": null,
+       "friendly_name": "Tr Light",
+       "supported_features": 4
+      }
+     },
+     "number.tr_num": {
+      "state": "unknown",
+      "attributes": {
+       "min": 0.0,
+       "max": 100.0,
+       "step": 1.0,
+       "mode": "auto",
+       "friendly_name": "Tr Num"
+      }
+     },
+     "select.tr_sel": {
+      "state": "unknown",
+      "attributes": {
+       "options": [],
+       "friendly_name": "Tr Sel"
+      }
+     },
+     "switch.tr_sw": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Tr Sw"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "event": [
+      "act_trig",
+      {
+       "on": true,
+       "num": 42,
+       "sel": "b",
+       "level": 128,
+       "effect": "pulse",
+       "cover_state": "opening",
+       "pos": 50,
+       "tilt": 25
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "cover.tr_cover": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50.0,
+       "current_tilt_position": 25.0,
+       "friendly_name": "Tr Cover",
+       "supported_features": 247
+      }
+     },
+     "light.tr_light": {
+      "state": "on",
+      "attributes": {
+       "effect_list": [
+        "none",
+        "pulse"
+       ],
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "effect": "pulse",
+       "color_mode": "brightness",
+       "brightness": 128,
+       "friendly_name": "Tr Light",
+       "supported_features": 4
+      }
+     },
+     "number.tr_num": {
+      "state": "42.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 100.0,
+       "step": 1.0,
+       "mode": "auto",
+       "friendly_name": "Tr Num"
+      }
+     },
+     "select.tr_sel": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b"
+       ],
+       "friendly_name": "Tr Sel"
+      }
+     },
+     "switch.tr_sw": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Tr Sw"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "switch",
+      "turn_on",
+      {
+       "entity_id": "switch.tr_sw"
+      }
+     ]
+    },
+    "logs": [
+     "Referenced entities select.sink are missing or not currently available"
+    ],
+    "states": {
+     "cover.tr_cover": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50.0,
+       "current_tilt_position": 25.0,
+       "friendly_name": "Tr Cover",
+       "supported_features": 247
+      }
+     },
+     "light.tr_light": {
+      "state": "on",
+      "attributes": {
+       "effect_list": [
+        "none",
+        "pulse"
+       ],
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "effect": "pulse",
+       "color_mode": "brightness",
+       "brightness": 128,
+       "friendly_name": "Tr Light",
+       "supported_features": 4
+      }
+     },
+     "number.tr_num": {
+      "state": "42.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 100.0,
+       "step": 1.0,
+       "mode": "auto",
+       "friendly_name": "Tr Num"
+      }
+     },
+     "select.tr_sel": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b"
+       ],
+       "friendly_name": "Tr Sel"
+      }
+     },
+     "switch.tr_sw": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Tr Sw"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "number",
+      "set_value",
+      {
+       "entity_id": "number.tr_num",
+       "value": 7
+      }
+     ]
+    },
+    "logs": [
+     "Referenced entities select.sink are missing or not currently available"
+    ],
+    "states": {
+     "cover.tr_cover": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50.0,
+       "current_tilt_position": 25.0,
+       "friendly_name": "Tr Cover",
+       "supported_features": 247
+      }
+     },
+     "light.tr_light": {
+      "state": "on",
+      "attributes": {
+       "effect_list": [
+        "none",
+        "pulse"
+       ],
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "effect": "pulse",
+       "color_mode": "brightness",
+       "brightness": 128,
+       "friendly_name": "Tr Light",
+       "supported_features": 4
+      }
+     },
+     "number.tr_num": {
+      "state": "42.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 100.0,
+       "step": 1.0,
+       "mode": "auto",
+       "friendly_name": "Tr Num"
+      }
+     },
+     "select.tr_sel": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b"
+       ],
+       "friendly_name": "Tr Sel"
+      }
+     },
+     "switch.tr_sw": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Tr Sw"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_option",
+      {
+       "entity_id": "select.tr_sel",
+       "option": "a"
+      }
+     ]
+    },
+    "logs": [
+     "Referenced entities select.sink are missing or not currently available"
+    ],
+    "states": {
+     "cover.tr_cover": {
+      "state": "opening",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 50.0,
+       "current_tilt_position": 25.0,
+       "friendly_name": "Tr Cover",
+       "supported_features": 247
+      }
+     },
+     "light.tr_light": {
+      "state": "on",
+      "attributes": {
+       "effect_list": [
+        "none",
+        "pulse"
+       ],
+       "supported_color_modes": [
+        "brightness"
+       ],
+       "effect": "pulse",
+       "color_mode": "brightness",
+       "brightness": 128,
+       "friendly_name": "Tr Light",
+       "supported_features": 4
+      }
+     },
+     "number.tr_num": {
+      "state": "42.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 100.0,
+       "step": 1.0,
+       "mode": "auto",
+       "friendly_name": "Tr Num"
+      }
+     },
+     "select.tr_sel": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b"
+       ],
+       "friendly_name": "Tr Sel"
+      }
+     },
+     "switch.tr_sw": {
+      "state": "on",
+      "attributes": {
+       "friendly_name": "Tr Sw"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "trigger reload",
+  "yaml": "template:\n  - trigger_variables:\n      ev: first_ev\n    triggers:\n      - trigger: event\n        event_type: \"{{ ev }}\"\n    actions:\n      - variables:\n          done_val: \"{{ ev }}-acted\"\n    sensor:\n      - name: Rel Sensor\n        state: \"{{ done_val }}\"\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "states": {
+     "sensor.rel_sensor": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Rel Sensor"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "event": [
+      "first_ev"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "sensor.rel_sensor": {
+      "state": "first_ev-acted",
+      "attributes": {
+       "friendly_name": "Rel Sensor"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "reload": "\ntemplate:\n  - trigger_variables:\n      ev: second_ev\n    triggers:\n      - trigger: event\n        event_type: \"{{ ev }}\"\n    sensor:\n      - name: Rel Sensor\n        state: \"{{ ev }}\"\n"
+    },
+    "logs": [],
+    "states": {
+     "sensor.rel_sensor": {
+      "state": "first_ev-acted",
+      "attributes": {
+       "friendly_name": "Rel Sensor"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "event": [
+      "first_ev"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "sensor.rel_sensor": {
+      "state": "first_ev-acted",
+      "attributes": {
+       "friendly_name": "Rel Sensor"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "event": [
+      "second_ev"
+     ]
+    },
+    "logs": [],
+    "states": {
+     "sensor.rel_sensor": {
+      "state": "second_ev",
+      "attributes": {
+       "friendly_name": "Rel Sensor"
+      }
+     }
+    }
+   }
+  ]
  }
 ]

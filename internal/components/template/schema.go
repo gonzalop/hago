@@ -2,6 +2,7 @@ package templatecomp
 
 import (
 	"fmt"
+	"maps"
 	"slices"
 	"strings"
 
@@ -136,6 +137,101 @@ func scriptVariablesV(env *template.Env) schema.Validator {
 	})
 }
 
+func (s *scriptVariables) cloneWithout(drop *pyval.Dict) *scriptVariables {
+	if drop == nil || drop.Len() == 0 {
+		return s
+	}
+	out := pyval.NewDict()
+	for i := range s.vars.Len() {
+		k, v := s.vars.At(i)
+		if ks, ok := k.(string); ok {
+			if _, found := drop.GetStr(ks); found {
+				continue
+			}
+		}
+		_ = out.Set(k, v)
+	}
+	return &scriptVariables{out}
+}
+
+func renderComplexStrict(env *template.Env, v any, vars map[string]any, limited bool) (any, error) {
+	switch x := v.(type) {
+	case *pyval.List:
+		out := pyval.NewList()
+		for _, item := range x.Items {
+			nv, err := renderComplexStrict(env, item, vars, limited)
+			if err != nil {
+				return nil, err
+			}
+			out.Items = append(out.Items, nv)
+		}
+		return out, nil
+	case *pyval.Dict:
+		out := pyval.NewDict()
+		for i := range x.Len() {
+			k, item := x.At(i)
+			nk, err := renderComplexStrict(env, k, vars, limited)
+			if err != nil {
+				return nil, err
+			}
+			nv, err := renderComplexStrict(env, item, vars, limited)
+			if err != nil {
+				return nil, err
+			}
+			if err := out.Set(nk, nv); err != nil {
+				return nil, err
+			}
+		}
+		return out, nil
+	case *Template:
+		x.renders++
+		res, _, err := env.RenderHA(x.Src, vars, template.RenderOptions{ParseResult: true, Limited: limited})
+		if err != nil {
+			return nil, err
+		}
+		return res, nil
+	}
+	return v, nil
+}
+
+// render renders s with run variables winning, returning a new dict.
+func (s *scriptVariables) render(env *template.Env, run map[string]any, limited bool) (map[string]any, error) {
+	out := make(map[string]any, len(run)+s.vars.Len())
+	maps.Copy(out, run)
+	for i := range s.vars.Len() {
+		k, x := s.vars.At(i)
+		key := k.(string)
+		if _, ok := out[key]; ok {
+			continue
+		}
+		nv, err := renderComplexStrict(env, x, out, limited)
+		if err != nil {
+			return nil, err
+		}
+		out[key] = nv
+	}
+	return out, nil
+}
+
+// simpleRender is ScriptVariables.async_simple_render: returns only the
+// rendered variables defined in s, each seeing run plus earlier variables.
+func (s *scriptVariables) simpleRender(env *template.Env, run map[string]any) (map[string]any, error) {
+	vars := make(map[string]any, len(run)+s.vars.Len())
+	maps.Copy(vars, run)
+	out := make(map[string]any, s.vars.Len())
+	for i := range s.vars.Len() {
+		k, x := s.vars.At(i)
+		key := k.(string)
+		nv, err := renderComplexStrict(env, x, vars, false)
+		if err != nil {
+			return nil, err
+		}
+		out[key] = nv
+		vars[key] = nv
+	}
+	return out, nil
+}
+
 // whitespace is cv.whitespace.
 func whitespace(v any) (any, error) {
 	if s, ok := v.(string); ok && strings.TrimSpace(s) == "" && strings.TrimFunc(s, isPySpace) == "" {
@@ -223,9 +319,8 @@ func validateAttributes(breadcrumb string, blocked []string) schema.Validator {
 	}
 }
 
-// anyValue accepts any value: options hago validates no further.
-// shortcut: conditions and triggers are not validated until they are
-// ported (5b, 5d); trigger-based sections' actions wait for 5m.
+// anyValue accepts any value: platforms hago validates no further.
+// shortcut: platforms hago lacks are not validated.
 func anyValue(v any) (any, error) { return v, nil }
 
 // schemas are the template integration's validators, bound to the
@@ -239,7 +334,8 @@ type schemas struct {
 func newSchemas(env *template.Env) *schemas {
 	f, opt, req := schema.F, schema.Optional, schema.Required
 	tpl := templateV(env)
-	act := cv.New(env).Script // cv.SCRIPT_SCHEMA
+	cvv := cv.New(env)
+	act := cvv.Script // cv.SCRIPT_SCHEMA
 	common := func(domain string, blocked []string) []schema.Field {
 		def := defaultNames[domain]
 		return []schema.Field{
@@ -250,7 +346,7 @@ func newSchemas(env *template.Env) *schemas {
 			f(opt("picture"), tpl),
 			f(opt("unique_id"), schema.String),
 			f(opt("variables"), scriptVariablesV(env)),
-			f(opt("conditions"), anyValue),
+			f(opt("conditions"), cvv.Conditions),
 			f(opt("attributes"), schema.Any(schema.All(stringKeyed(tpl), validateAttributes(def, blocked)), tpl)),
 		}
 	}
@@ -350,9 +446,9 @@ func newSchemas(env *template.Env) *schemas {
 		"cover":  schema.All(dict(coverCommon, entryCommon), coverOne),
 	}
 	sectionFields := []schema.Field{
-		f(opt("actions"), anyValue),
-		f(opt("conditions"), anyValue),
-		f(opt("triggers"), anyValue),
+		f(opt("actions"), act),
+		f(opt("conditions"), cvv.Conditions),
+		f(opt("triggers"), cvv.Trigger),
 		f(opt("trigger_variables"), scriptVariablesV(env)),
 		f(opt("unique_id"), schema.String),
 		f(opt("variables"), scriptVariablesV(env)),

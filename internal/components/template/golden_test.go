@@ -13,6 +13,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/automation/script"
 	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
@@ -108,6 +110,7 @@ var loopEvent = regexp.MustCompile(`processing event: <Event .*>, skipping`)
 type testConfig struct{}
 
 func (testConfig) Location() (float64, float64) { return 32.87336, -117.22743 }
+func (testConfig) Elevation() float64           { return 0 }
 func (testConfig) Units() *units.System         { return units.Metric }
 func (testConfig) TimeZone() string             { return "US/Pacific" }
 
@@ -162,6 +165,11 @@ func replay(t *testing.T, gc goldenCase) {
 		}
 	}
 	env := template.NewProductionEnv(h, testConfig{}, m)
+	eng := script.Shared(h)
+	eng.SetEntities(reg.Entities)
+	eng.SetManager(m)
+	eng.SetConfig(testConfig{})
+	eng.SetCV(cv.New(env))
 	load := func() (*config.Config, error) { return config.Load(dir, log) }
 	cfg, err := load()
 	if err != nil {
@@ -221,6 +229,7 @@ func replay(t *testing.T, gc goldenCase) {
 			var step struct {
 				Set     []any
 				Remove  string
+				Event   []json.RawMessage
 				Call    []json.RawMessage
 				Advance float64
 				Reload  *string
@@ -240,6 +249,15 @@ func replay(t *testing.T, gc goldenCase) {
 				stepErr = h.States.Set(step.Set[0].(string), step.Set[1].(string), attrs, core.SetOptions{})
 			case step.Remove != "":
 				h.States.Remove(step.Remove, nil)
+			case step.Event != nil:
+				var eventType string
+				_ = json.Unmarshal(step.Event[0], &eventType)
+				var data *pyval.Dict
+				if len(step.Event) > 1 {
+					v, _ := pyval.FromJSON(step.Event[1])
+					data, _ = v.(*pyval.Dict)
+				}
+				stepErr = h.Bus.Fire(eventType, data, core.OriginLocal, nil)
 			case step.Call != nil:
 				var domain, service string
 				_ = json.Unmarshal(step.Call[0], &domain)

@@ -5,12 +5,14 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"maps"
 	"math"
 	"slices"
 	"strings"
 	"sync"
 	"unicode/utf8"
 
+	"github.com/gonzalop/hago/internal/automation/condition"
 	"github.com/gonzalop/hago/internal/automation/script"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
@@ -95,6 +97,16 @@ type common struct {
 	selfRefCount int
 	writing      bool
 	renderStates []*core.State
+
+	// Trigger-based entity state (nil coord means state-based).
+	coord              *coordinator
+	condFunc           *condition.ConditionsChecker
+	renderedEntityVars map[string]any
+	staticRendered     map[string]string
+	rendered           map[string]any
+	stateRenderErr     bool
+	skipRendered       map[string]bool
+	onUnavailable      func()
 }
 
 // logger is the hass log, for the messages HA's loggers print.
@@ -103,10 +115,11 @@ type logger interface {
 	Warn(msg string, args ...any)
 }
 
-// init is AbstractTemplateEntity.__init__ and TemplateEntity.__init__.
-// optimistic is _optimistic_entity, stateOption _state_option.
-func (c *common) init(self entity.Entity, env *template.Env, h *core.Hass, conf *pyval.Dict, domain string, blocked []string, optimistic bool, stateOption string) {
-	c.self, c.b, c.hass, c.env, c.conf, c.log, c.idFormat = self, self.EntityBase(), h, env, conf, h.Log, domain
+// init is AbstractTemplateEntity.__init__, TemplateEntity.__init__ and
+// TriggerEntity.__init__. optimistic is _optimistic_entity, stateOption
+// _state_option, coord nil for state-based entities.
+func (c *common) init(self entity.Entity, env *template.Env, h *core.Hass, conf *pyval.Dict, domain string, blocked []string, optimistic bool, stateOption string, coord *coordinator) {
+	c.self, c.b, c.hass, c.env, c.conf, c.log, c.idFormat, c.coord = self, self.EntityBase(), h, env, conf, h.Log, domain, coord
 	c.blocked, c.stateOption, c.available = blocked, stateOption, true
 	c.extra = pyval.NewDict()
 	if v, _ := conf.GetStr("attributes"); v != nil {
@@ -133,13 +146,7 @@ func (c *common) init(self entity.Entity, env *template.Env, h *core.Hass, conf 
 		c.runVars = v.(*scriptVariables)
 	}
 	c.availability, _ = c.confTemplate("availability")
-	c.addTemplate("availability", "_attr_available", nil, c.updateAvailable, func(v any) {
-		c.available = v == nil || template.ResultAsBoolean(v)
-	}, false, true)
-	// shortcut: the dummy this of the early renders is an unknown state of
-	// unknown.unknown, without HA's entity_id None and name "<None>".
-	vars := c.renderVariables(env.StateFromEntityID("unknown.unknown"))
-	for _, o := range []struct {
+	attrs := []struct {
 		option, attribute string
 		validator         schema.Validator
 		set               func(any)
@@ -147,7 +154,34 @@ func (c *common) init(self entity.Entity, env *template.Env, h *core.Hass, conf 
 		{"icon", "_attr_icon", schema.Any(whitespace, schema.Icon), func(v any) { c.icon = optStr(v) }},
 		{"picture", "_attr_entity_picture", schema.String, func(v any) { c.picture = optStr(v) }},
 		{"name", "_attr_name", schema.String, func(v any) { c.name = optStr(v) }},
-	} {
+	}
+	if coord != nil {
+		c.staticRendered = map[string]string{}
+		c.rendered = map[string]any{}
+		if c.availability != nil && c.availability.static() {
+			c.staticRendered["availability"] = c.availability.Src
+		}
+		for _, o := range attrs {
+			t, ok := c.confTemplate(o.option)
+			if !ok {
+				continue
+			}
+			if t.static() {
+				c.staticRendered[o.option] = t.Src
+				o.set(t.Src)
+			} else {
+				c.addTemplate(o.option, o.attribute, o.validator, nil, o.set, false, true)
+			}
+		}
+		return
+	}
+	c.addTemplate("availability", "_attr_available", nil, c.updateAvailable, func(v any) {
+		c.available = v == nil || template.ResultAsBoolean(v)
+	}, false, true)
+	// shortcut: the dummy this of the early renders is an unknown state of
+	// unknown.unknown, without HA's entity_id None and name "<None>".
+	vars := c.renderVariables(env.StateFromEntityID("unknown.unknown"))
+	for _, o := range attrs {
 		t := c.addTemplate(o.option, o.attribute, o.validator, nil, o.set, false, o.option != "name")
 		if t == nil {
 			continue
@@ -399,9 +433,39 @@ func (c *common) logResultError(attribute string, value any, expected string) {
 	c.log.Error(fmt.Sprintf("Received invalid %s %s: %s for entity %s, %s", domain, attribute, pyval.Str(value), id, expected))
 }
 
-// addedToHass is TemplateEntity.async_added_to_hass: the templates start
-// tracking once hass starts, then the last state is restored.
+// addedToHass is TemplateEntity.async_added_to_hass and
+// TriggerEntity.async_added_to_hass.
 func (c *common) addedToHass() {
+	if len(c.scripts) > 0 {
+		c.b.OnRemove(func() {
+			for _, s := range c.scripts {
+				s.Unload(context.Background())
+			}
+		})
+	}
+	if c.coord != nil {
+		if v, ok := c.conf.GetStr("conditions"); ok && v != nil {
+			if conds, ok := v.(*pyval.List); ok {
+				cc, err := script.Shared(c.hass).Cond.ConditionsFromConfig(conds, func(msg string) {
+					c.log.Warn(msg)
+				}, "template "+c.idFormat+" entity")
+				if err != nil {
+					c.log.Error("Invalid condition: " + err.Error())
+				} else {
+					c.condFunc = cc
+					c.b.OnRemove(cc.Unload)
+				}
+			}
+		}
+		c.coord.addEntity(c)
+		c.b.OnRemove(func() { c.coord.removeEntity(c) })
+		if data := c.coord.getData(); data != nil {
+			c.processData(context.Background(), data)
+		} else {
+			c.restoreLastState()
+		}
+		return
+	}
 	c.mu.Lock()
 	c.b.Mutate(c.setupTemplates)
 	c.mu.Unlock()
@@ -433,6 +497,10 @@ type extraRestorer interface {
 	restoreExtraData(extra any)
 }
 
+type conditionalExtraRestorer interface {
+	hasExtra() bool
+}
+
 // restoreLastState is async_restore_last_state.
 func (c *common) restoreLastState() {
 	r, ok := c.self.(stateRestorer)
@@ -444,6 +512,9 @@ func (c *common) restoreLastState() {
 		return
 	}
 	x, hasExtra := c.self.(extraRestorer)
+	if cer, ok := c.self.(conditionalExtraRestorer); ok && !cer.hasExtra() {
+		hasExtra = false
+	}
 	var extra any
 	if hasExtra {
 		d := c.b.LastExtraData()
@@ -678,10 +749,13 @@ func (c *common) addRenderState(st *core.State) {
 	}
 }
 
-// entityIDChanged is async_entity_id_changed: the templates track again,
-// their this was bound to the old entity id.
+// entityIDChanged is async_entity_id_changed: state-based templates track
+// again because their this was bound to the old entity id.
 func (c *common) entityIDChanged() {
 	entity.WriteState(c.self)
+	if c.coord != nil {
+		return
+	}
 	c.mu.Lock()
 	tr := c.tracker
 	c.mu.Unlock()
@@ -692,10 +766,229 @@ func (c *common) entityIDChanged() {
 	c.startup()
 }
 
+// processData is TriggerEntity._process_data.
+func (c *common) processData(ctx context.Context, data *triggerData) {
+	id := c.b.EntityID()
+	coordVars := data.runVars
+	renderedEntityVars := coordVars
+	if c.runVars != nil {
+		evars, err := c.runVars.simpleRender(c.env, coordVars)
+		if err != nil {
+			c.log.Error("Error rendering variables for " + id + ": " + err.Error())
+			return
+		}
+		renderedEntityVars = make(map[string]any, len(coordVars)+len(evars))
+		maps.Copy(renderedEntityVars, coordVars)
+		maps.Copy(renderedEntityVars, evars)
+	}
+	c.mu.Lock()
+	c.renderedEntityVars = renderedEntityVars
+	c.mu.Unlock()
+
+	vars := make(map[string]any, len(renderedEntityVars)+1)
+	maps.Copy(vars, renderedEntityVars)
+	vars["this"] = c.env.StateFromEntityID(id)
+
+	if c.condFunc != nil {
+		pass, err := c.condFunc.Check(ctx, vars)
+		if err != nil || !pass {
+			return
+		}
+	}
+
+	c.b.SetContext(data.hctx)
+
+	if !c.renderTriggerAvailability(id, vars) {
+		entity.WriteState(c.self)
+		return
+	}
+
+	var writeState bool
+	c.b.Mutate(func() {
+		c.renderTriggerTemplates(id, vars)
+		writeState = c.handleRenderedResults()
+		if len(c.rendered) > 0 {
+			writeState = true
+		}
+	})
+	if writeState && c.b.Added() {
+		c.writeRenderState()
+	}
+}
+
+func (c *common) logTriggeredTemplateError(id string, err error, key, attr string) {
+	target := ""
+	switch {
+	case key != "":
+		target = " " + key
+	case attr != "":
+		target = " attributes." + attr
+	}
+	c.log.Error(fmt.Sprintf("Error rendering%s template for %s: %s", target, id, err.Error()))
+}
+
+func (c *common) resetStaticAttr(opt string) {
+	v, ok := c.staticRendered[opt]
+	var ptr *string
+	if ok {
+		s := v
+		ptr = &s
+	}
+	switch opt {
+	case "icon":
+		c.icon = ptr
+	case "picture":
+		c.picture = ptr
+	case "name":
+		c.name = ptr
+	}
+}
+
+func (c *common) renderTriggerAvailability(id string, vars map[string]any) bool {
+	if c.availability == nil {
+		return true
+	}
+	res, _, err := c.env.RenderHA(c.availability.Src, vars, template.RenderOptions{ParseResult: true, Strict: true})
+	if err != nil {
+		c.b.Mutate(func() { c.available = true })
+		c.logTriggeredTemplateError(id, err, "availability", "")
+		return true
+	}
+	avail := template.ResultAsBoolean(res)
+	c.b.Mutate(func() {
+		if res == false {
+			c.rendered = map[string]any{}
+			for k, v := range c.staticRendered {
+				c.rendered[k] = v
+			}
+			c.resetStaticAttr("icon")
+			c.resetStaticAttr("picture")
+			if c.name == nil {
+				c.resetStaticAttr("name")
+			}
+		}
+		c.available = avail
+		if !avail && c.onUnavailable != nil {
+			c.onUnavailable()
+		}
+	})
+	return avail
+}
+
+// renderTriggerTemplates runs with the entity attribute lock held.
+func (c *common) renderTriggerTemplates(id string, vars map[string]any) {
+	c.stateRenderErr = false
+	rendered := make(map[string]any, len(c.staticRendered)+len(c.templates))
+	for k, v := range c.staticRendered {
+		rendered[k] = v
+	}
+
+	if c.stateOption != "" {
+		for _, et := range c.templates {
+			if et.option != c.stateOption {
+				continue
+			}
+			res, _, err := c.env.RenderHA(et.t.Src, vars, template.RenderOptions{ParseResult: true})
+			if err != nil {
+				c.logTriggeredTemplateError(id, err, c.stateOption, "")
+				c.rendered = rendered
+				c.resetStaticAttr("icon")
+				c.resetStaticAttr("picture")
+				c.resetStaticAttr("name")
+				c.stateRenderErr = true
+				return
+			}
+			rendered[c.stateOption] = res
+			break
+		}
+	}
+
+	for _, et := range c.templates {
+		if et.option == c.stateOption || et.option == "availability" {
+			continue
+		}
+		res, _, err := c.env.RenderHA(et.t.Src, vars, template.RenderOptions{ParseResult: true})
+		if err != nil {
+			c.logTriggeredTemplateError(id, err, et.option, "")
+			c.resetStaticAttr(et.option)
+			continue
+		}
+		rendered[et.option] = res
+	}
+
+	if c.attrTemplates != nil {
+		attrVars := maps.Clone(vars)
+		attrs := pyval.NewDict()
+		for i := range c.attrTemplates.Len() {
+			k, v := c.attrTemplates.At(i)
+			attr := k.(string)
+			t := v.(*Template)
+			val, _, err := c.env.RenderHA(t.Src, attrVars, template.RenderOptions{ParseResult: true})
+			if err != nil {
+				c.logTriggeredTemplateError(id, err, "", attr)
+				continue
+			}
+			_ = attrs.Set(attr, val)
+			attrVars[attr] = val
+		}
+		c.extra = attrs
+	} else if c.attrsTemplate != nil {
+		validated := pyval.NewDict()
+		res, _, err := c.env.RenderHA(c.attrsTemplate.Src, vars, template.RenderOptions{ParseResult: true})
+		if err != nil {
+			c.logTriggeredTemplateError(id, err, "", "attributes")
+		} else if d, ok := res.(*pyval.Dict); !ok {
+			c.logValidationError(res, c.attrsTemplate, "attributes", schema.Errorf("expected dict"))
+		} else if v, verr := validateAttributes(id, c.blocked)(d); verr != nil {
+			c.logValidationError(res, c.attrsTemplate, "attributes", verr)
+		} else {
+			validated = v.(*pyval.Dict)
+		}
+		c.extra = validated
+	}
+
+	c.rendered = rendered
+}
+
+// handleRenderedResults runs with the entity attribute lock held.
+func (c *common) handleRenderedResults() bool {
+	if c.stateRenderErr {
+		return true
+	}
+	writeState := false
+	for _, et := range c.templates {
+		if et.option == "availability" || c.skipRendered[et.option] {
+			continue
+		}
+		res, ok := c.rendered[et.option]
+		if !ok {
+			writeState = true
+			continue
+		}
+		val := res
+		if et.validator != nil {
+			v, err := et.validator(res)
+			if err != nil {
+				c.logValidationError(res, et.t, et.attribute, err)
+				val = nil
+			} else {
+				val = v
+			}
+		}
+		if et.onUpdate != nil {
+			et.onUpdate(val)
+		} else {
+			et.set(val)
+		}
+		writeState = true
+	}
+	return writeState
+}
+
 // The entity properties TemplateEntity sets; they run with the attribute
 // lock held.
 
-func (c *common) Available() bool           { return c.available }
+func (c *common) Available() bool           { return !c.stateRenderErr && c.available }
 func (c *common) Icon() *string             { return c.icon }
 func (c *common) EntityPicture() *string    { return c.picture }
 func (c *common) Name() entity.Opt[*string] { return entity.Set(c.name) }
@@ -823,6 +1116,10 @@ func (c *common) addScripts(conf *pyval.Dict, keys ...string) map[string]*script
 	name := "None"
 	if c.name != nil {
 		name = *c.name
+	} else if c.coord != nil {
+		if def := defaultNames[c.idFormat]; def != "" {
+			name = def
+		}
 	}
 	e := script.Shared(c.hass)
 	for _, k := range keys {
@@ -850,11 +1147,23 @@ func (c *common) runScript(ctx context.Context, key string, vars *pyval.Dict) er
 	}
 	this := c.env.StateFromEntityID(c.thisID())
 	run := pyval.DictOf("this", this)
-	rendered := c.renderVariables(this)
-	if c.runVars != nil {
-		for i := range c.runVars.vars.Len() {
-			k, _ := c.runVars.vars.At(i)
-			_ = run.Set(k, rendered[k.(string)])
+	if c.coord != nil {
+		for k, v := range c.coord.triggerVariables() {
+			_ = run.Set(k, v)
+		}
+		c.mu.Lock()
+		evars := c.renderedEntityVars
+		c.mu.Unlock()
+		for k, v := range evars {
+			_ = run.Set(k, v)
+		}
+	} else {
+		rendered := c.renderVariables(this)
+		if c.runVars != nil {
+			for i := range c.runVars.vars.Len() {
+				k, _ := c.runVars.vars.At(i)
+				_ = run.Set(k, rendered[k.(string)])
+			}
 		}
 	}
 	if vars != nil {
