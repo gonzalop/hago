@@ -1,4 +1,4 @@
-.PHONY: all full help fmt fix lint vuln frontend build test coverage coverage-html \
+.PHONY: all full help fmt fix lint vuln frontend build test test-host coverage coverage-html \
         install-tools version clean image
 
 GO       ?= go
@@ -84,6 +84,21 @@ build: ## Build binary
 test: ## Run unit tests with race detector
 	@echo "Running tests..."
 	$(call RUN,$(GO) test -race $(TEST_V) $(PKGS))
+
+# Tests that need the host's MQTT broker (HAGO_MQTT_BROKER, default
+# 127.0.0.1:1883); they skip without one, which test-host treats as a failure.
+HOST_PKGS  := ./internal/bootstrap ./internal/components/mqtt
+HOST_TESTS := ^(TestMQTTBroker|TestSubscribeOverlappingFilters|TestRetainedOncePerSubscriber|TestUnsubscribe|TestSubscribeBatches|TestReconnectResubscribes|TestBirthAndWill|TestWebsockets|TestTLS)$$
+
+test-host: ## Run the MQTT broker tests (outside the sandbox, broker running)
+	@echo "Running host tests..."
+	@out=$$($(GO) test -race -count=1 -v -run '$(HOST_TESTS)' $(HOST_PKGS) 2>&1); st=$$?; \
+	if [ $$st -ne 0 ] || [ "$(V)" != 0 ]; then printf '%s\n' "$$out"; fi; \
+	if printf '%s\n' "$$out" | grep -q -- '--- SKIP'; then \
+		printf '%s\n' "$$out" | grep -m1 -B1 -- '--- SKIP' >&2; \
+		echo "Error: host tests skipped (is the MQTT broker running?)" >&2; exit 1; \
+	fi; \
+	exit $$st
 
 coverage: ## Generate coverage.out and print summary
 	@echo "Generating coverage..."
