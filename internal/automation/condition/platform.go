@@ -118,6 +118,9 @@ func deref(s *string) string {
 	return *s
 }
 
+// Observer is get_astral_observer: the configured location.
+func (e *Env) Observer() sun.Observer { return e.observer() }
+
 func (e *Env) observer() sun.Observer {
 	c := e.config()
 	if c == nil {
@@ -238,6 +241,12 @@ func (e *Env) Zone(zoneID, entityID string) (bool, error) {
 	if st == nil {
 		return false, msgf("zone", "unknown entity "+entityID)
 	}
+	return ZoneState(z, st)
+}
+
+// ZoneState is zone() over the zone and entity states.
+func ZoneState(z, st *core.State) (bool, error) {
+	entityID := st.EntityID
 	if unavailable(st.State) {
 		return false, nil
 	}

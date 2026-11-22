@@ -151,6 +151,10 @@ func (n *Notifications) send(typ string, items *pyval.Dict) {
 	}
 }
 
+// Subscribe is async_register_callback: fn gets every update type with
+// the notifications it concerns, by id.
+func (n *Notifications) Subscribe(fn func(string, *pyval.Dict)) func() { return n.subscribe(fn) }
+
 func (n *Notifications) subscribe(fn func(string, *pyval.Dict)) func() {
 	p := &fn
 	n.mu.Lock()

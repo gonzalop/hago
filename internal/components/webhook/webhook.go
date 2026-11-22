@@ -97,6 +97,17 @@ func (r *recorder) Header() http.Header         { return r.header }
 func (r *recorder) Write(b []byte) (int, error) { return r.body.Write(b) }
 func (r *recorder) WriteHeader(status int)      { r.status = status }
 
+// New returns the webhooks without the view or commands.
+func New(h *core.Hass) *Webhooks {
+	return &Webhooks{log: h.Log.With("component", Domain), hooks: map[string]*hook{}}
+}
+
+// Handle is async_handle_webhook for a request received from from; it
+// returns the response status.
+func (wh *Webhooks) Handle(r *http.Request, webhookID, from string) int {
+	return wh.handle(r, webhookID, from).status
+}
+
 // handle is async_handle_webhook. It always answers, so callers cannot
 // tell whether a webhook exists.
 func (wh *Webhooks) handle(r *http.Request, webhookID, from string) *recorder {
@@ -149,7 +160,7 @@ func (wh *Webhooks) serve(w http.ResponseWriter, r *http.Request) error {
 // shortcut: no cloudhooks and no supervisor socket; a handler's response
 // streams nothing until it returns.
 func Setup(h *core.Hass, srv *httpapi.Server, ws *wsapi.API) (*Webhooks, error) {
-	wh := &Webhooks{log: h.Log.With("component", Domain), hooks: map[string]*hook{}}
+	wh := New(h)
 	methods := map[string]httpapi.HandlerFunc{}
 	for _, m := range supportedMethods {
 		methods[m] = wh.serve

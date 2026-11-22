@@ -3,6 +3,7 @@ package trigger
 import (
 	"strconv"
 	"strings"
+	"sync"
 
 	"github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -15,6 +16,27 @@ type schemas struct {
 	homeassistant, event, numericState    schema.Validator
 	stateState, stateAttribute            schema.Validator
 	time, timePattern, template, timeAtAt schema.Validator
+	v                                     *cv.V
+	// complete is models._TRIGGER_SCHEMA.
+	complete schema.Validator
+
+	mu    sync.Mutex
+	extra map[string]schema.Validator
+}
+
+// extraSchema is a registered platform's TRIGGER_SCHEMA, built once.
+func (s *schemas) extraSchema(domain string, build func(*cv.V) schema.Validator) schema.Validator {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if v, ok := s.extra[domain]; ok {
+		return v
+	}
+	if s.extra == nil {
+		s.extra = map[string]schema.Validator{}
+	}
+	v := build(s.v)
+	s.extra[domain] = v
+	return v
 }
 
 var (
@@ -58,7 +80,8 @@ func extend(v *cv.V, fields ...schema.Field) schema.Validator {
 var weekdays = []any{"mon", "tue", "wed", "thu", "fri", "sat", "sun"}
 
 func buildSchemas(v *cv.V) *schemas {
-	s := &schemas{base: v.TriggerBase}
+	s := &schemas{base: v.TriggerBase, v: v}
+	s.complete = extend(v, completeFields()...)
 	s.homeassistant = extend(v,
 		f(req("platform"), schema.Literal("homeassistant")),
 		f(req("event"), schema.AnyLiteral("start", "shutdown")))

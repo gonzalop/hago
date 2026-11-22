@@ -34,6 +34,7 @@ type Env struct {
 
 	mu      sync.Mutex
 	schemas map[*cv.V]*schemas
+	extra   map[string]*platform
 }
 
 // Action is the trigger action: vars are the run variables
@@ -69,8 +70,9 @@ func (i *Info) variables() map[string]any {
 	return i.Variables
 }
 
-// platform is a legacy trigger platform module.
+// platform is a trigger platform module, or a Trigger class (newStyle).
 type platform struct {
+	newStyle bool
 	validate func(e *Env, s *schemas, config *pyval.Dict) (*pyval.Dict, error)
 	attach   func(e *Env, config *pyval.Dict, action Action, info *Info) (func(), error)
 }
@@ -88,7 +90,7 @@ var newStyle = map[string][]string{
 }
 
 // lookup is _async_get_trigger_platform plus _async_is_legacy_trigger.
-func lookup(key string) (*platform, error) {
+func (e *Env) lookup(key string) (*platform, error) {
 	parts := strings.Split(key, ".")
 	domain := parts[0]
 	if len(parts) == 1 {
@@ -116,8 +118,29 @@ func lookup(key string) (*platform, error) {
 		}
 		return nil, schema.Errorf("Invalid trigger '" + key + "' specified")
 	}
-	// shortcut: sun, zone, mqtt, webhook, tag, calendar, ... come with 5h,
-	// new-style entity triggers with 5i, device triggers with 5j.
+	if cls, ok := classes[domain]; ok {
+		c, known := cls[relativeKey(domain, key)]
+		if !known {
+			return nil, schema.Errorf("Invalid trigger '" + key + "' specified")
+		}
+		if c == nil {
+			// shortcut: new-style entity triggers come with 5i.
+			return nil, &core.HomeAssistantError{Msg: "hago does not support the " + key + " trigger yet"}
+		}
+		return c.platform(), nil
+	}
+	if p, ok := legacyPlatforms[domain]; ok {
+		return p, nil
+	}
+	e.mu.Lock()
+	p, ok := e.extra[domain]
+	e.mu.Unlock()
+	if ok {
+		return p, nil
+	}
+	// shortcut: calendar and conversation (no such integrations yet),
+	// the integrations hago lacks, new-style entity triggers (5i) and
+	// device triggers (5j).
 	return nil, &core.HomeAssistantError{Msg: "hago does not support " + domain + " triggers yet"}
 }
 
@@ -161,7 +184,7 @@ func (e *Env) Validate(x any) (*pyval.Dict, error) {
 	config, _ := x.(*pyval.Dict)
 	key, _ := config.GetStr("platform")
 	k, _ := key.(string)
-	p, err := lookup(k)
+	p, err := e.lookup(k)
 	if err != nil {
 		return nil, err
 	}
@@ -170,7 +193,9 @@ func (e *Env) Validate(x any) (*pyval.Dict, error) {
 		return nil, &core.HomeAssistantError{Msg: "triggers cannot be validated without template validators"}
 	}
 	s := e.schemasFor(v)
-	config = s.moveOptionsToTopLevel(config)
+	if !p.newStyle {
+		config = s.moveOptionsToTopLevel(config)
+	}
 	return p.validate(e, s, config)
 }
 
@@ -193,7 +218,7 @@ func (e *Env) Initialize(configs *pyval.List, action Action, domain, name string
 			}
 		}
 		key, _ := conf.GetStr("platform")
-		p, err := lookup(key.(string))
+		p, err := e.lookup(key.(string))
 		if err != nil {
 			return nil, err
 		}

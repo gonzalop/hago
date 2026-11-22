@@ -17,7 +17,7 @@ import (
 func TestShutdownTrigger(t *testing.T) {
 	for _, removed := range []bool{false, true} {
 		h := core.New(core.Options{})
-		v := cv.New(template.NewProductionEnv(h, testConfig{}, nil))
+		v := cv.New(template.NewProductionEnv(h, newTestConfig(), nil))
 		e := &Env{Hass: h, Cond: &condition.Env{Hass: h}, CV: func() *cv.V { return v }}
 		static, err := v.Trigger(pyval.DictOf("trigger", "homeassistant", "event", "shutdown"))
 		if err != nil {

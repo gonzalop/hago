@@ -8566,6 +8566,4617 @@
   ]
  },
  {
+  "name": "sun legacy sunrise",
+  "yaml": "trigger: sun\nevent: sunrise\nid: s\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 3600
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "s",
+        "idx": "0",
+        "alias": null,
+        "platform": "sun",
+        "description": "sun event sunrise",
+        "event": "sunrise",
+        "offset": {
+         "!timedelta": 0.0
+        }
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 86400
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "s",
+        "idx": "0",
+        "alias": null,
+        "platform": "sun",
+        "description": "sun event sunrise",
+        "event": "sunrise",
+        "offset": {
+         "!timedelta": 0.0
+        }
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "remove": true
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 86400
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "id": "s",
+    "platform": "sun",
+    "options": {
+     "event": "sunrise",
+     "offset": {
+      "!timedelta": 0.0
+     }
+    }
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "sun legacy sunset offset",
+  "yaml": "trigger: sun\nevent: SUNSET\noffset: '-01:00:00'\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 50000
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 4000
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "sun",
+        "description": "sun event sunset",
+        "event": "sunset",
+        "offset": {
+         "!timedelta": -3600.0
+        }
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "sun",
+    "options": {
+     "event": "sunset",
+     "offset": {
+      "!timedelta": -3600.0
+     }
+    }
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "sun legacy options",
+  "yaml": "trigger: sun\noptions:\n  event: sunrise\n  offset: 600\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 4000
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "sun",
+        "description": "sun event sunrise",
+        "event": "sunrise",
+        "offset": {
+         "!timedelta": 600.0
+        }
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "sun",
+    "options": {
+     "event": "sunrise",
+     "offset": {
+      "!timedelta": 600.0
+     }
+    }
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "sun legacy bad event",
+  "yaml": "trigger: sun\nevent: noon\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "expected 'sunset' or 'sunrise' at '[0].options.event'"
+ },
+ {
+  "name": "sun legacy no event",
+  "yaml": "trigger: sun\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "required key not provided at '[0].options.event'"
+ },
+ {
+  "name": "sun legacy extra",
+  "yaml": "trigger: sun\nevent: sunset\nfoo: 1\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "not a valid option at '[0].foo'"
+ },
+ {
+  "name": "sun sunrise before",
+  "yaml": "trigger: sun.sunrise\noptions:\n  offset: '00:10:00'\n  offset_type: before\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 3600
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "sun.sunrise",
+        "description": "sun event sunrise"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "sun.sunrise",
+    "options": {
+     "offset": {
+      "!timedelta": -600.0
+     }
+    }
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "sun sunrise after",
+  "yaml": "trigger: sun.sunrise\noptions:\n  offset: 120\n  offset_type: after\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 3600
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "sun.sunrise",
+        "description": "sun event sunrise"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "sun.sunrise",
+    "options": {
+     "offset": {
+      "!timedelta": 120.0
+     }
+    }
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "sun sunset",
+  "yaml": "trigger: sun.sunset\nalias: evening\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 54000
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": "evening",
+        "platform": "sun.sunset",
+        "description": "sun event sunset"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "alias": "evening",
+    "platform": "sun.sunset",
+    "options": {
+     "offset": {
+      "!timedelta": 0.0
+     }
+    }
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "sun solar noon",
+  "yaml": "trigger: sun.solar_noon\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 30000
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "sun.solar_noon",
+        "description": "sun event noon"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "sun.solar_noon",
+    "options": {
+     "offset": {
+      "!timedelta": 0.0
+     }
+    }
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "sun solar midnight",
+  "yaml": "trigger: sun.solar_midnight\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 72000
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "sun.solar_midnight",
+        "description": "sun event midnight"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "sun.solar_midnight",
+    "options": {
+     "offset": {
+      "!timedelta": 0.0
+     }
+    }
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "sun dawn nautical",
+  "yaml": "trigger: sun.dawn\noptions:\n  type: nautical\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 86400
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "sun.dawn",
+        "description": "sun event dawn",
+        "type": "nautical"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "sun.dawn",
+    "options": {
+     "type": "nautical",
+     "offset": {
+      "!timedelta": 0.0
+     }
+    }
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "sun dusk",
+  "yaml": "trigger: sun.dusk\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 57600
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "sun.dusk",
+        "description": "sun event dusk",
+        "type": "civil"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "sun.dusk",
+    "options": {
+     "type": "civil",
+     "offset": {
+      "!timedelta": 0.0
+     }
+    }
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "sun golden hour started",
+  "yaml": "trigger: sun.golden_hour_started\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 3600
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "sun.golden_hour_started",
+        "description": "sun event golden_hour_started",
+        "period": "any"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 30000
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 30000
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "sun.golden_hour_started",
+        "description": "sun event golden_hour_started",
+        "period": "any"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "sun.golden_hour_started",
+    "options": {
+     "period": "any",
+     "offset": {
+      "!timedelta": 0.0
+     }
+    }
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "sun blue hour ended evening",
+  "yaml": "trigger: sun.blue_hour_ended\noptions:\n  period: evening\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 60000
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "sun.blue_hour_ended",
+        "description": "sun event blue_hour_ended",
+        "period": "evening"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "sun.blue_hour_ended",
+    "options": {
+     "period": "evening",
+     "offset": {
+      "!timedelta": 0.0
+     }
+    }
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "sun bad offset type",
+  "yaml": "trigger: sun.sunrise\noptions:\n  offset_type: sideways\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "value must be one of ['after', 'before'] at '[0].options.offset_type'"
+ },
+ {
+  "name": "sun bad dawn type",
+  "yaml": "trigger: sun.dawn\noptions:\n  type: x\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "value must be one of ['astronomical', 'civil', 'nautical'] at '[0].options.type'"
+ },
+ {
+  "name": "sun bad option",
+  "yaml": "trigger: sun.sunset\noptions:\n  event: sunset\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "not a valid option at '[0].options.event'"
+ },
+ {
+  "name": "sun unknown",
+  "yaml": "trigger: sun.nope\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "Invalid trigger 'sun.nope' specified at '[0]'"
+ },
+ {
+  "name": "sun midnight sun ended",
+  "yaml": "trigger: sun.midnight_sun_ended\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 3600
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "location": [
+      70,
+      20
+     ]
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 4320000
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "sun.midnight_sun_ended",
+        "description": "sun event midnight_sun_ended"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "sun.midnight_sun_ended",
+    "options": {
+     "offset": {
+      "!timedelta": 0.0
+     }
+    }
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "sun polar night started",
+  "yaml": "trigger: sun.polar_night_started\noptions:\n  offset: 60\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "location": [
+      70,
+      20
+     ]
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 14688000
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "sun.polar_night_started",
+        "description": "sun event polar_night_started"
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "sun.polar_night_started",
+    "options": {
+     "offset": {
+      "!timedelta": 60.0
+     }
+    }
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "zone enter",
+  "yaml": "trigger: zone\nentity_id: device_tracker.p\nzone: zone.home\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100,
+     "friendly_name": "Home"
+    }
+   ],
+   "device_tracker.p": [
+    "not_home",
+    {
+     "latitude": 33.0,
+     "longitude": -117.0,
+     "gps_accuracy": 0
+    }
+   ],
+   "person.q": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "device_tracker.p": [
+       "home",
+       {
+        "latitude": 32.8734,
+        "longitude": -117.2274,
+        "gps_accuracy": 0
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "zone",
+        "description": "device_tracker.p entering Home",
+        "entity_id": "device_tracker.p",
+        "from_state": {
+         "!state": [
+          "device_tracker.p",
+          "not_home",
+          {
+           "latitude": 33.0,
+           "longitude": -117.0,
+           "gps_accuracy": 0
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "device_tracker.p",
+          "home",
+          {
+           "latitude": 32.8734,
+           "longitude": -117.2274,
+           "gps_accuracy": 0
+          }
+         ]
+        },
+        "zone": {
+         "!state": [
+          "zone.home",
+          "0",
+          {
+           "latitude": 32.87336,
+           "longitude": -117.22743,
+           "radius": 100,
+           "friendly_name": "Home"
+          }
+         ]
+        },
+        "event": "enter"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "device_tracker.p": [
+       "home",
+       {
+        "latitude": 32.8735,
+        "longitude": -117.2274,
+        "gps_accuracy": 0
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "device_tracker.p": [
+       "not_home",
+       {
+        "latitude": 33.0,
+        "longitude": -117.0
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "device_tracker.p": [
+       "home",
+       {
+        "latitude": 32,
+        "longitude": -117
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "device_tracker.p": [
+       "home",
+       {
+        "in_zones": [
+         "zone.home"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "zone",
+        "description": "device_tracker.p entering Home",
+        "entity_id": "device_tracker.p",
+        "from_state": {
+         "!state": [
+          "device_tracker.p",
+          "home",
+          {
+           "latitude": 32,
+           "longitude": -117
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "device_tracker.p",
+          "home",
+          {
+           "in_zones": [
+            "zone.home"
+           ]
+          }
+         ]
+        },
+        "zone": {
+         "!state": [
+          "zone.home",
+          "0",
+          {
+           "latitude": 32.87336,
+           "longitude": -117.22743,
+           "radius": 100,
+           "friendly_name": "Home"
+          }
+         ]
+        },
+        "event": "enter"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "zone",
+    "options": {
+     "entity_id": [
+      "device_tracker.p"
+     ],
+     "zone": "zone.home",
+     "event": "enter"
+    }
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "zone leave options",
+  "yaml": "trigger: zone\noptions:\n  entity_id: [person.q, device_tracker.p]\n  zone: zone.home\n  event: leave\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100,
+     "friendly_name": "Home"
+    }
+   ],
+   "device_tracker.p": [
+    "not_home",
+    {
+     "latitude": 33.0,
+     "longitude": -117.0,
+     "gps_accuracy": 0
+    }
+   ],
+   "person.q": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "person.q": [
+       "not_home",
+       {
+        "in_zones": []
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "zone",
+        "description": "person.q leaving Home",
+        "entity_id": "person.q",
+        "from_state": {
+         "!state": [
+          "person.q",
+          "home",
+          {
+           "in_zones": [
+            "zone.home"
+           ]
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "person.q",
+          "not_home",
+          {
+           "in_zones": []
+          }
+         ]
+        },
+        "zone": {
+         "!state": [
+          "zone.home",
+          "0",
+          {
+           "latitude": 32.87336,
+           "longitude": -117.22743,
+           "radius": 100,
+           "friendly_name": "Home"
+          }
+         ]
+        },
+        "event": "leave"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "device_tracker.p": [
+       "home",
+       {
+        "latitude": 32.8734,
+        "longitude": -117.2274
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "device_tracker.p": [
+       "away",
+       {
+        "latitude": 33.0,
+        "longitude": -117.0
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "zone",
+        "description": "device_tracker.p leaving Home",
+        "entity_id": "device_tracker.p",
+        "from_state": {
+         "!state": [
+          "device_tracker.p",
+          "home",
+          {
+           "latitude": 32.8734,
+           "longitude": -117.2274
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "device_tracker.p",
+          "away",
+          {
+           "latitude": 33.0,
+           "longitude": -117.0
+          }
+         ]
+        },
+        "zone": {
+         "!state": [
+          "zone.home",
+          "0",
+          {
+           "latitude": 32.87336,
+           "longitude": -117.22743,
+           "radius": 100,
+           "friendly_name": "Home"
+          }
+         ]
+        },
+        "event": "leave"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "delete": "person.q"
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "zone",
+    "options": {
+     "entity_id": [
+      "person.q",
+      "device_tracker.p"
+     ],
+     "zone": "zone.home",
+     "event": "leave"
+    }
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "zone missing zone",
+  "yaml": "trigger: zone\nentity_id: device_tracker.p\nzone: zone.nowhere\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100,
+     "friendly_name": "Home"
+    }
+   ],
+   "device_tracker.p": [
+    "not_home",
+    {
+     "latitude": 33.0,
+     "longitude": -117.0,
+     "gps_accuracy": 0
+    }
+   ],
+   "person.q": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "device_tracker.p": [
+       "home",
+       {
+        "latitude": 32.8734,
+        "longitude": -117.2274
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": [
+     "WARNING homeassistant.components.zone.trigger: Non-existing zone 'zone.nowhere' in a zone trigger"
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "platform": "zone",
+    "options": {
+     "entity_id": [
+      "device_tracker.p"
+     ],
+     "zone": "zone.nowhere",
+     "event": "enter"
+    }
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "zone bad event",
+  "yaml": "trigger: zone\nentity_id: device_tracker.p\nzone: zone.home\nevent: stay\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "expected 'enter' or 'leave' at '[0].options.event'"
+ },
+ {
+  "name": "zone bad zone",
+  "yaml": "trigger: zone\nentity_id: device_tracker.p\nzone: [zone.a, zone.b]\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "value should be a string at '[0].options.zone'"
+ },
+ {
+  "name": "zone new style",
+  "yaml": "trigger: zone.nope\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "Invalid trigger 'zone.nope' specified at '[0]'"
+ },
+ {
+  "name": "geo location enter",
+  "yaml": "trigger: geo_location\nsource: USGS\nzone: zone.home\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100,
+     "friendly_name": "Home"
+    }
+   ],
+   "device_tracker.p": [
+    "not_home",
+    {
+     "latitude": 33.0,
+     "longitude": -117.0,
+     "gps_accuracy": 0
+    }
+   ],
+   "person.q": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "geo_location.q": [
+       "5",
+       {
+        "latitude": 32.8734,
+        "longitude": -117.2274,
+        "source": "usgs"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "geo_location",
+        "source": "usgs",
+        "entity_id": "geo_location.q",
+        "from_state": null,
+        "to_state": {
+         "!state": [
+          "geo_location.q",
+          "5",
+          {
+           "latitude": 32.8734,
+           "longitude": -117.2274,
+           "source": "usgs"
+          }
+         ]
+        },
+        "zone": {
+         "!state": [
+          "zone.home",
+          "0",
+          {
+           "latitude": 32.87336,
+           "longitude": -117.22743,
+           "radius": 100,
+           "friendly_name": "Home"
+          }
+         ]
+        },
+        "event": "enter",
+        "description": "geo_location - usgs"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "geo_location.r": [
+       "1",
+       {
+        "latitude": 32.8734,
+        "longitude": -117.2274,
+        "source": "usgs"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "geo_location",
+        "source": "usgs",
+        "entity_id": "geo_location.r",
+        "from_state": null,
+        "to_state": {
+         "!state": [
+          "geo_location.r",
+          "1",
+          {
+           "latitude": 32.8734,
+           "longitude": -117.2274,
+           "source": "usgs"
+          }
+         ]
+        },
+        "zone": {
+         "!state": [
+          "zone.home",
+          "0",
+          {
+           "latitude": 32.87336,
+           "longitude": -117.22743,
+           "radius": 100,
+           "friendly_name": "Home"
+          }
+         ]
+        },
+        "event": "enter",
+        "description": "geo_location - usgs"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "geo_location.s": [
+       "1",
+       {
+        "latitude": 32.8734,
+        "longitude": -117.2274,
+        "source": "other"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "delete": "geo_location.r"
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "source": "USGS",
+    "zone": "zone.home",
+    "platform": "geo_location",
+    "event": "enter"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "geo location leave missing zone",
+  "yaml": "trigger: geo_location\nsource: usgs\nzone: zone.gone\nevent: leave\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100,
+     "friendly_name": "Home"
+    }
+   ],
+   "device_tracker.p": [
+    "not_home",
+    {
+     "latitude": 33.0,
+     "longitude": -117.0,
+     "gps_accuracy": 0
+    }
+   ],
+   "person.q": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "geo_location.q": [
+       "5",
+       {
+        "latitude": 1.0,
+        "longitude": 1.0,
+        "source": "usgs"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": [
+     "WARNING homeassistant.components.geo_location.trigger: Unable to execute automation Test Name: Zone zone.gone not found"
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "source": "usgs",
+    "zone": "zone.gone",
+    "event": "leave",
+    "platform": "geo_location"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "geo location bad zone",
+  "yaml": "trigger: geo_location\nsource: usgs\nzone: light.a\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "Entity ID 'light.a' does not belong to domain 'zone' at '[0].zone'"
+ },
+ {
+  "name": "tag",
+  "yaml": "trigger: tag\ntag_id: abc\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "event": [
+      "tag_scanned",
+      {
+       "tag_id": "abc",
+       "device_id": "d1"
+      }
+     ]
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "tag",
+        "event": {
+         "!event": [
+          "tag_scanned",
+          {
+           "tag_id": "abc",
+           "device_id": "d1"
+          },
+          true
+         ]
+        },
+        "description": "Tag scanned"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "event": [
+      "tag_scanned",
+      {
+       "tag_id": "x"
+      }
+     ]
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "tag_id": [
+     "abc"
+    ],
+    "platform": "tag"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "tag devices",
+  "yaml": "trigger: tag\ntag_id: [abc, 12]\ndevice_id: d2\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "event": [
+      "tag_scanned",
+      {
+       "tag_id": "abc",
+       "device_id": "d1"
+      }
+     ]
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "event": [
+      "tag_scanned",
+      {
+       "tag_id": "12",
+       "device_id": "d2"
+      }
+     ]
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "tag",
+        "event": {
+         "!event": [
+          "tag_scanned",
+          {
+           "tag_id": "12",
+           "device_id": "d2"
+          },
+          true
+         ]
+        },
+        "description": "Tag scanned"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "tag_id": [
+     "abc",
+     "12"
+    ],
+    "device_id": [
+     "d2"
+    ],
+    "platform": "tag"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "tag missing id",
+  "yaml": "trigger: tag\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "required key not provided at '[0].tag_id'"
+ },
+ {
+  "name": "notification added",
+  "yaml": "trigger: persistent_notification\nupdate_type: added\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "notify": [
+      "create",
+      "hello",
+      "Hi",
+      "n1"
+     ]
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "persistent_notification",
+        "update_type": "added",
+        "notification": {
+         "message": "hello",
+         "notification_id": "n1",
+         "title": "Hi",
+         "created_at": {
+          "!dt": "2026-06-15T12:00:00+00:00"
+         }
+        }
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "notify": [
+      "create",
+      "again",
+      null,
+      "n1"
+     ]
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "notify": [
+      "dismiss",
+      "n1"
+     ]
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "update_type": [
+     "added"
+    ],
+    "platform": "persistent_notification"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger",
+   "DEBUG homeassistant.components.persistent_notification.trigger: Attaching persistent_notification trigger for ID: 'None', update_types: [<UpdateType.ADDED: 'added'>]"
+  ]
+ },
+ {
+  "name": "notification id",
+  "yaml": "trigger: persistent_notification\nnotification_id: n2\nupdate_type: [removed, updated]\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "notify": [
+      "create",
+      "a",
+      null,
+      "n1"
+     ]
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "notify": [
+      "create",
+      "b",
+      null,
+      "n2"
+     ]
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "notify": [
+      "create",
+      "c",
+      "T",
+      "n2"
+     ]
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "persistent_notification",
+        "update_type": "updated",
+        "notification": {
+         "message": "c",
+         "notification_id": "n2",
+         "title": "T",
+         "created_at": {
+          "!dt": "2026-06-15T12:00:00+00:00"
+         }
+        }
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "notify": [
+      "dismiss",
+      "n1"
+     ]
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "notify": [
+      "dismiss",
+      "n2"
+     ]
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "persistent_notification",
+        "update_type": "removed",
+        "notification": {
+         "message": "c",
+         "notification_id": "n2",
+         "title": "T",
+         "created_at": {
+          "!dt": "2026-06-15T12:00:00+00:00"
+         }
+        }
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "notification_id": "n2",
+    "update_type": [
+     "removed",
+     "updated"
+    ],
+    "platform": "persistent_notification"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger",
+   "DEBUG homeassistant.components.persistent_notification.trigger: Attaching persistent_notification trigger for ID: 'n2', update_types: [<UpdateType.REMOVED: 'removed'>, <UpdateType.UPDATED: 'updated'>]"
+  ]
+ },
+ {
+  "name": "notification any",
+  "yaml": "trigger: persistent_notification\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "notify": [
+      "create",
+      "a",
+      null,
+      "n1"
+     ]
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "persistent_notification",
+        "update_type": "added",
+        "notification": {
+         "message": "a",
+         "notification_id": "n1",
+         "title": null,
+         "created_at": {
+          "!dt": "2026-06-15T12:00:00+00:00"
+         }
+        }
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "notify": [
+      "dismiss",
+      "n1"
+     ]
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "persistent_notification",
+        "update_type": "removed",
+        "notification": {
+         "message": "a",
+         "notification_id": "n1",
+         "title": null,
+         "created_at": {
+          "!dt": "2026-06-15T12:00:00+00:00"
+         }
+        }
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "persistent_notification"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger",
+   "DEBUG homeassistant.components.persistent_notification.trigger: Attaching persistent_notification trigger for ID: 'None', update_types: None"
+  ]
+ },
+ {
+  "name": "notification bad type",
+  "yaml": "trigger: persistent_notification\nupdate_type: gone\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "expected UpdateType or one of 'current', 'added', 'removed', 'updated' at '[0].update_type[0]'"
+ },
+ {
+  "name": "notification bad id",
+  "yaml": "trigger: persistent_notification\nnotification_id: 5\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "expected str at '[0].notification_id'"
+ },
+ {
+  "name": "webhook",
+  "yaml": "trigger: webhook\nwebhook_id: hook1\nallowed_methods: [post, PUT]\nid: w\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "webhook": [
+      "hook1",
+      "POST",
+      "application/json",
+      "{\"a\": [1, 2]}",
+      "x=1&y=a+b&x=2"
+     ]
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "platform": "webhook",
+        "webhook_id": "hook1",
+        "json": {
+         "a": [
+          1,
+          2
+         ]
+        },
+        "query": {
+         "x": "1",
+         "y": "a b"
+        },
+        "description": "webhook",
+        "id": "w",
+        "idx": "0",
+        "alias": null
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "webhook": [
+      "hook1",
+      "PUT",
+      "application/x-www-form-urlencoded",
+      "a=1&b=two%21&a=3",
+      ""
+     ]
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "platform": "webhook",
+        "webhook_id": "hook1",
+        "data": {
+         "a": "1",
+         "b": "two!"
+        },
+        "query": {},
+        "description": "webhook",
+        "id": "w",
+        "idx": "0",
+        "alias": null
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "webhook": [
+      "hook1",
+      "POST",
+      "application/json",
+      "",
+      "flag"
+     ]
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "platform": "webhook",
+        "webhook_id": "hook1",
+        "json": {},
+        "query": {
+         "flag": ""
+        },
+        "description": "webhook",
+        "id": "w",
+        "idx": "0",
+        "alias": null
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "webhook": [
+      "hook1",
+      "GET",
+      "",
+      "",
+      ""
+     ]
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "webhook": [
+      "other",
+      "POST",
+      "application/json",
+      "{}",
+      ""
+     ]
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "remove": true
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "webhook": [
+      "hook1",
+      "POST",
+      "application/json",
+      "{}",
+      ""
+     ]
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "webhook_id": {
+     "!template": "hook1"
+    },
+    "allowed_methods": [
+     "POST",
+     "PUT"
+    ],
+    "id": "w",
+    "platform": "webhook"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "webhook template",
+  "yaml": "trigger: webhook\nwebhook_id: \"{{ hid }}\"\nlocal_only: false\n",
+  "variables": {
+   "hid": "h2"
+  },
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "webhook": [
+      "h2",
+      "POST",
+      "",
+      "body",
+      ""
+     ]
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "platform": "webhook",
+        "webhook_id": "h2",
+        "data": {
+         "body": ""
+        },
+        "query": {},
+        "description": "webhook",
+        "id": "0",
+        "idx": "0",
+        "alias": null
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "webhook_id": {
+     "!template": "{{ hid }}"
+    },
+    "local_only": false,
+    "platform": "webhook"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "webhook two triggers",
+  "yaml": "- trigger: webhook\n  webhook_id: h3\n- trigger: webhook\n  webhook_id: h3\n  id: second\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "webhook": [
+      "h3",
+      "POST",
+      "application/json",
+      "[1]",
+      ""
+     ]
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "platform": "webhook",
+        "webhook_id": "h3",
+        "json": [
+         1
+        ],
+        "query": {},
+        "description": "webhook",
+        "id": "0",
+        "idx": "0",
+        "alias": null
+       }
+      },
+      "context": false
+     },
+     {
+      "vars": {
+       "trigger": {
+        "platform": "webhook",
+        "webhook_id": "h3",
+        "json": [
+         1
+        ],
+        "query": {},
+        "description": "webhook",
+        "id": "second",
+        "idx": "1",
+        "alias": null
+       }
+      },
+      "context": false
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "webhook_id": {
+     "!template": "h3"
+    },
+    "platform": "webhook"
+   },
+   {
+    "webhook_id": {
+     "!template": "h3"
+    },
+    "id": "second",
+    "platform": "webhook"
+   }
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "webhook duplicate methods",
+  "yaml": "trigger: webhook\nwebhook_id: h\nallowed_methods: [POST, post]\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "contains duplicate items: ['POST'] at '[0].allowed_methods'"
+ },
+ {
+  "name": "webhook bad method",
+  "yaml": "trigger: webhook\nwebhook_id: h\nallowed_methods: DELETE\n",
+  "variables": null,
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "level": 3
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "input_datetime.wake": [
+    "05:00:04",
+    {
+     "has_date": false,
+     "has_time": true,
+     "hour": 5,
+     "minute": 0,
+     "second": 4
+    }
+   ],
+   "input_datetime.day": [
+    "2026-06-15 05:00:03",
+    {
+     "has_date": true,
+     "has_time": true,
+     "year": 2026,
+     "month": 6,
+     "day": 15,
+     "hour": 5,
+     "minute": 0,
+     "second": 3
+    }
+   ],
+   "sensor.ts": [
+    "2026-06-15T12:00:03+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ]
+  },
+  "steps": [],
+  "error": "value must be one of ['GET', 'HEAD', 'POST', 'PUT'] at '[0].allowed_methods[0]'"
+ },
+ {
   "name": "invalid platform",
   "yaml": "trigger: nope_not_here\n",
   "variables": null,

@@ -15,6 +15,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/automation/script"
+	"github.com/gonzalop/hago/internal/automation/trigger"
 
 	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/checkconfig"
@@ -283,6 +284,13 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
+		triggers := script.Shared(h).Trig
+		triggers.SetNotifications(notifications.Subscribe)
+		triggers.SetWebhooks(trigger.Webhooks{
+			Register: func(domain, name, id string, hd trigger.WebhookHandler, localOnly bool, methods []string) error {
+				return in.Webhooks.Register(domain, name, id, hd, localOnly, methods)
+			},
+			Unregister: in.Webhooks.Unregister})
 		systemlog.Setup(h, logStore, in.WS, section(yamlCfg, o.Log, systemlog.Domain, systemlog.ConfigSchema))
 		health := systemhealth.Setup(h, cfg, in.WS)
 		netw := network.Setup(h, srv, in.WS)
@@ -404,6 +412,7 @@ func Start(o Options) (*Instance, error) {
 					}
 				}})
 			in.MQTT = mq
+			script.Shared(h).Trig.Register(mqtt.Domain, mq.TriggerPlatform())
 			if mqtt.HasConfig(yamlCfg) || len(entries.Entries(mqtt.Domain, false, false)) > 0 {
 				if !mq.Setup() {
 					entries.SkipDomain(mqtt.Domain)

@@ -45,12 +45,18 @@ from homeassistant.helpers import (  # noqa: E402
     translation,
 )
 from homeassistant.helpers.dispatcher import async_dispatcher_send  # noqa: E402
+from homeassistant.core import callback  # noqa: E402
+from homeassistant.helpers import config_validation as cv, trigger  # noqa: E402
+from homeassistant.util.yaml import parse_yaml  # noqa: E402
 from homeassistant.setup import async_setup_component  # noqa: E402
 from onboarding_transcript import english_translations  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(HERE, "..", "..", "testdata", "golden", "mqtt")
 PUBLISHED: list[list[Any]] = []
+TRIGGER_CALLS: list[Any] = []
+TRIGGER_LOGS: list[str] = []
+REMOVES: dict[str, Any] = {}
 PLATFORMS = ("alarm_control_panel", "binary_sensor", "button", "camera", "climate", "cover", "date", "datetime", "device_tracker", "event", "fan", "humidifier", "image", "lawn_mower", "light", "lock", "notify", "number", "scene", "select", "sensor", "siren", "switch", "text", "time", "update", "vacuum", "valve", "water_heater")
 
 
@@ -236,6 +242,21 @@ async def run(steps):
                     rec["image"] = [img.content_type, img.content.decode("latin-1")]
                 elif op == "call":
                     await hass.services.async_call(step["domain"], step["service"], step["data"], blocking=True)
+                elif op == "trigger":
+                    validated = await trigger.async_validate_trigger_config(
+                        hass, cv.TRIGGER_SCHEMA(parse_yaml(step["yaml"])))
+
+                    @callback
+                    def action(run_variables, context=None):
+                        TRIGGER_CALLS.append(run_variables)
+
+                    def log_cb(level, msg, **kwargs):
+                        TRIGGER_LOGS.append(f"{logging.getLevelName(level)} {msg}")
+
+                    REMOVES[step["name"]] = await trigger.async_initialize_triggers(
+                        hass, validated, action, "test", "Test Name", log_cb, variables=step["variables"])
+                elif op == "untrigger":
+                    REMOVES.pop(step["name"])()
                 else:
                     raise ValueError(op)
             except Exception as err:  # noqa: BLE001
@@ -244,8 +265,12 @@ async def run(steps):
             rec.update(records(hass, entry.entry_id))
             rec["published"] = list(PUBLISHED)
             rec["logs"] = list(capture.records)
+            if TRIGGER_CALLS or TRIGGER_LOGS:
+                rec["triggers"] = plain({"calls": TRIGGER_CALLS, "logs": TRIGGER_LOGS})
             PUBLISHED.clear()
             capture.records.clear()
+            TRIGGER_CALLS.clear()
+            TRIGGER_LOGS.clear()
             out.append({"step": step, **normalize(rec, ids)})
         logging.getLogger().removeHandler(capture)
         await hass.async_stop(force=True)
@@ -263,6 +288,10 @@ def call(domain, service, entity_id, **data):
 
 def image(entity_id):
     return {"op": "image", "entity_id": entity_id}
+
+
+def trig(name, yaml, variables=None):
+    return {"op": "trigger", "name": name, "yaml": yaml, "variables": variables}
 
 
 def fire(topic, payload, retain=False):
@@ -1294,6 +1323,25 @@ STEPS = [
     disc("vacuum", "bvac1", {"clean_segments_command_topic": "vac/seg"}),
     disc("vacuum", "bvac2", {"command_topic": "#"}),
     disc("vacuum", "bvac3", {"supported_features": ["bogus"]}),
+    # Triggers (trigger.py), attached as async_initialize_triggers does.
+    trig("t1", "trigger: mqtt\ntopic: trig/a\n"),
+    trig("t2", "trigger: mqtt\ntopic: \"trig/{{ room }}\"\npayload: \"on\"\nvalue_template: \"{{ value_json.state }}\"\nqos: 1\n",
+         {"room": "b"}),
+    trig("t3", "trigger: mqtt\ntopic: trig/c\npayload: \"{{ 'x' ~ 1 }}\"\nencoding: ''\n"),
+    trig("t4", "trigger: mqtt\ntopic: trig/d/+\nencoding: ''\nid: raw\n"),
+    trig("bad topic", "trigger: mqtt\ntopic: \"trig/#/x\"\n"),
+    trig("bad rendered topic", "trigger: mqtt\ntopic: \"{{ 'trig/#/x' }}\"\n"),
+    trig("bad qos", "trigger: mqtt\ntopic: trig/q\nqos: 3\n"),
+    trig("bad encoding", "trigger: mqtt\ntopic: trig/q\nencoding: nope\n"),
+    fire("trig/a", "hello"),
+    fire("trig/a", '{"x": [1, 2]}'),
+    fire("trig/b", '{"state": "on"}'),
+    fire("trig/b", '{"state": "off"}'),
+    fire("trig/b", "notjson"),
+    fire("trig/c", "x1"),
+    fire("trig/d/e", '{"n": 1}'),
+    {"op": "untrigger", "name": "t1"},
+    fire("trig/a", "hello"),
 ]
 
 

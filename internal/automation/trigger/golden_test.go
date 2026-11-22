@@ -4,6 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"log/slog"
+	"net/http/httptest"
+	"net/netip"
 	"os"
 	"slices"
 	"strings"
@@ -13,19 +15,32 @@ import (
 
 	"github.com/gonzalop/hago/internal/automation/condition"
 	"github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/components/persistentnotification"
+	"github.com/gonzalop/hago/internal/components/webhook"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/hayaml"
+	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/template"
 	"github.com/gonzalop/hago/internal/units"
 )
 
-type testConfig struct{}
+// testConfig is the core config; a location step moves it.
+type testConfig struct {
+	mu       sync.Mutex
+	lat, lon float64
+}
 
-func (testConfig) Location() (float64, float64) { return 32.87336, -117.22743 }
-func (testConfig) Elevation() float64           { return 0 }
-func (testConfig) Units() *units.System         { return units.Metric }
-func (testConfig) TimeZone() string             { return "US/Pacific" }
+func newTestConfig() *testConfig { return &testConfig{lat: 32.87336, lon: -117.22743} }
+
+func (c *testConfig) Location() (float64, float64) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.lat, c.lon
+}
+func (*testConfig) Elevation() float64   { return 0 }
+func (*testConfig) Units() *units.System { return units.Metric }
+func (*testConfig) TimeZone() string     { return "US/Pacific" }
 
 const goldenCtx = "01J0000000000000000000000A"
 
@@ -68,6 +83,8 @@ func enc(v any) any {
 		return pyval.DictOf("!timedelta", x.TotalSeconds())
 	case pyval.Time:
 		return pyval.DictOf("!time", x.PyStr())
+	case pyval.StrEnum:
+		return x.Value
 	case *pyval.Dict:
 		out := pyval.NewDict()
 		for i := range x.Len() {
@@ -105,7 +122,8 @@ func errString(err error) string {
 }
 
 var triggerLoggers = []string{"homeassistant.components.homeassistant.triggers", "homeassistant.components.template.trigger",
-	"homeassistant.helpers.trigger"}
+	"homeassistant.helpers.trigger", "homeassistant.components.sun.trigger", "homeassistant.components.zone.trigger",
+	"homeassistant.components.geo_location.trigger", "homeassistant.components.persistent_notification.trigger"}
 
 type logCapture struct {
 	mu    sync.Mutex
@@ -200,9 +218,16 @@ func replayTrigger(t *testing.T, c triggerCase) {
 		t.Fatal(err)
 	}
 	h.SetTimeZone(loc)
-	v := cv.New(template.NewProductionEnv(h, testConfig{}, nil))
-	cond := &condition.Env{Hass: h, Config: func() condition.Config { return testConfig{} }}
+	config := newTestConfig()
+	v := cv.New(template.NewProductionEnv(h, config, nil))
+	cond := &condition.Env{Hass: h, Config: func() condition.Config { return config }}
 	e := &Env{Hass: h, Cond: cond, CV: func() *cv.V { return v }}
+	notifications := persistentnotification.New(h)
+	e.SetNotifications(notifications.Subscribe)
+	webhooks := webhook.New(h)
+	e.SetWebhooks(Webhooks{Register: func(domain, name, id string, hd WebhookHandler, localOnly bool, methods []string) error {
+		return webhooks.Register(domain, name, id, hd, localOnly, methods)
+	}, Unregister: webhooks.Unregister})
 	ctx := &core.Context{ID: goldenCtx, UserID: "u1"}
 	setAll := func(states any, hctx *core.Context) {
 		d := states.(*pyval.Dict)
@@ -299,6 +324,39 @@ func replayTrigger(t *testing.T, c triggerCase) {
 				remove()
 				remove = nil
 			}
+		case has(step, "location"):
+			loc := get(step, "location").(*pyval.List).Items
+			lat, _ := pyval.AsFloat(loc[0])
+			lon, _ := pyval.AsFloat(loc[1])
+			config.mu.Lock()
+			config.lat, config.lon = lat, lon
+			config.mu.Unlock()
+			if err := h.Bus.Fire(core.EventCoreConfigUpdate, pyval.DictOf("latitude", lat, "longitude", lon), core.OriginLocal, nil); err != nil {
+				t.Fatal(err)
+			}
+		case has(step, "notify"):
+			args := get(step, "notify").(*pyval.List).Items
+			if args[0] == "create" {
+				var title *string
+				if s, ok := args[2].(string); ok {
+					title = &s
+				}
+				notifications.Create(args[1].(string), title, args[3].(string))
+			} else {
+				notifications.Dismiss(args[1].(string))
+			}
+		case has(step, "webhook"):
+			args := get(step, "webhook").(*pyval.List).Items
+			target := "/api/webhook/" + args[0].(string)
+			if q := args[4].(string); q != "" {
+				target += "?" + q
+			}
+			r := httptest.NewRequest(args[1].(string), target, strings.NewReader(args[3].(string)))
+			if ct := args[2].(string); ct != "" {
+				r.Header.Set("Content-Type", ct)
+			}
+			r = httpapi.WithInfo(r, &httpapi.RequestInfo{Remote: netip.MustParseAddr("127.0.0.1")})
+			webhooks.Handle(r, args[0].(string), "golden (127.0.0.1)")
 		}
 		h.BlockTillDone()
 		mu.Lock()

@@ -360,11 +360,26 @@ func Event(o Observer, event string, date time.Time) (time.Time, error) {
 // (plus offset) strictly after now, searching day by day from the local
 // date in loc minus one, for up to a year.
 func Next(o Observer, event string, now time.Time, loc *time.Location, offset time.Duration) (time.Time, error) {
+	return NextFunc(func(date time.Time) (time.Time, error) { return Event(o, event, date) }, now, loc, offset)
+}
+
+// NextDepression is Next for dawn or dusk at depression degrees below
+// the horizon (get_observer_astral_event_next with depression).
+func NextDepression(o Observer, event string, now time.Time, loc *time.Location, offset time.Duration, depression float64) (time.Time, error) {
+	f := Dawn
+	if event == EventDusk {
+		f = Dusk
+	}
+	return NextFunc(func(date time.Time) (time.Time, error) { return f(o, date, depression) }, now, loc, offset)
+}
+
+// NextFunc is Next over an event function of the date.
+func NextFunc(event func(date time.Time) (time.Time, error), now time.Time, loc *time.Location, offset time.Duration) (time.Time, error) {
 	y, m, d := now.In(loc).Date()
 	var firstErr error
 	for mod := -1; mod < 367; mod++ {
 		date := time.Date(y, m, d+mod, 0, 0, 0, 0, time.UTC)
-		t, err := Event(o, event, date)
+		t, err := event(date)
 		if err != nil {
 			if firstErr == nil {
 				firstErr = err

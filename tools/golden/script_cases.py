@@ -56,6 +56,10 @@ from homeassistant.helpers import condition, config_validation as cv, script, tr
 from homeassistant.helpers.script_variables import ScriptVariables  # noqa: E402
 from homeassistant.helpers.template import Template  # noqa: E402
 from homeassistant.util.yaml import parse_yaml  # noqa: E402
+from collections.abc import Mapping  # noqa: E402
+from homeassistant.components import persistent_notification, webhook  # noqa: E402
+from homeassistant.setup import async_setup_component  # noqa: E402
+from homeassistant.util.aiohttp import MockRequest  # noqa: E402
 
 SCHEMA_CASES = {
     # call_service
@@ -988,6 +992,12 @@ TRIG_STATES = {
 
 ADV = {"advance": 1}
 
+ZONE_STATES = {
+    "zone.home": ["0", {"latitude": 32.87336, "longitude": -117.22743, "radius": 100, "friendly_name": "Home"}],
+    "device_tracker.p": ["not_home", {"latitude": 33.0, "longitude": -117.0, "gps_accuracy": 0}],
+    "person.q": ["home", {"in_zones": ["zone.home"]}],
+}
+
 TRIGGER_CASES = [
     {"name": "state to", "yaml": "trigger: state\nentity_id: light.a\nto: 'off'\n",
      "steps": [{"set": {"light.a": ["off", {}]}}, {"set": {"light.a": ["on", {}]}}, {"set": {"light.a": ["off", {"x": 1}]}},
@@ -1117,6 +1127,97 @@ TRIGGER_CASES = [
                {"set": {"sensor.t": ["25", {}]}}]},
     {"name": "template variables", "yaml": "trigger: template\nvalue_template: \"{{ is_state(e, 'off') }}\"\n",
      "variables": {"e": "light.b"}, "steps": [{"set": {"light.b": ["on", {}]}}, {"set": {"light.b": ["off", {}]}}]},
+    # 5h: sun (sunrise ~12:41 UTC, sunset ~03:00 UTC the next day), zone,
+    # geo_location, tag, persistent_notification and webhook.
+    {"name": "sun legacy sunrise", "yaml": "trigger: sun\nevent: sunrise\nid: s\n",
+     "steps": [{"advance": 3600}, {"advance": 86400}, {"remove": True}, {"advance": 86400}]},
+    {"name": "sun legacy sunset offset", "yaml": "trigger: sun\nevent: SUNSET\noffset: '-01:00:00'\n",
+     "steps": [{"advance": 50000}, {"advance": 4000}]},
+    {"name": "sun legacy options", "yaml": "trigger: sun\noptions:\n  event: sunrise\n  offset: 600\n",
+     "steps": [{"advance": 4000}]},
+    {"name": "sun legacy bad event", "yaml": "trigger: sun\nevent: noon\n", "steps": []},
+    {"name": "sun legacy no event", "yaml": "trigger: sun\n", "steps": []},
+    {"name": "sun legacy extra", "yaml": "trigger: sun\nevent: sunset\nfoo: 1\n", "steps": []},
+    {"name": "sun sunrise before", "yaml": "trigger: sun.sunrise\noptions:\n  offset: '00:10:00'\n  offset_type: before\n",
+     "steps": [{"advance": 3600}]},
+    {"name": "sun sunrise after", "yaml": "trigger: sun.sunrise\noptions:\n  offset: 120\n  offset_type: after\n",
+     "steps": [{"advance": 3600}]},
+    {"name": "sun sunset", "yaml": "trigger: sun.sunset\nalias: evening\n", "steps": [{"advance": 54000}]},
+    {"name": "sun solar noon", "yaml": "trigger: sun.solar_noon\n", "steps": [{"advance": 30000}]},
+    {"name": "sun solar midnight", "yaml": "trigger: sun.solar_midnight\n", "steps": [{"advance": 72000}]},
+    {"name": "sun dawn nautical", "yaml": "trigger: sun.dawn\noptions:\n  type: nautical\n", "steps": [{"advance": 86400}]},
+    {"name": "sun dusk", "yaml": "trigger: sun.dusk\n", "steps": [{"advance": 57600}]},
+    {"name": "sun golden hour started", "yaml": "trigger: sun.golden_hour_started\n",
+     "steps": [{"advance": 3600}, {"advance": 30000}, {"advance": 30000}]},
+    {"name": "sun blue hour ended evening", "yaml": "trigger: sun.blue_hour_ended\noptions:\n  period: evening\n",
+     "steps": [{"advance": 60000}]},
+    {"name": "sun bad offset type", "yaml": "trigger: sun.sunrise\noptions:\n  offset_type: sideways\n", "steps": []},
+    {"name": "sun bad dawn type", "yaml": "trigger: sun.dawn\noptions:\n  type: x\n", "steps": []},
+    {"name": "sun bad option", "yaml": "trigger: sun.sunset\noptions:\n  event: sunset\n", "steps": []},
+    {"name": "sun unknown", "yaml": "trigger: sun.nope\n", "steps": []},
+    {"name": "sun midnight sun ended", "yaml": "trigger: sun.midnight_sun_ended\n",
+     "steps": [{"advance": 3600}, {"location": [70, 20]}, {"advance": 4320000}]},
+    {"name": "sun polar night started", "yaml": "trigger: sun.polar_night_started\noptions:\n  offset: 60\n",
+     "steps": [{"location": [70, 20]}, {"advance": 14688000}]},
+    {"name": "zone enter", "yaml": "trigger: zone\nentity_id: device_tracker.p\nzone: zone.home\n",
+     "states": ZONE_STATES,
+     "steps": [{"set": {"device_tracker.p": ["home", {"latitude": 32.8734, "longitude": -117.2274, "gps_accuracy": 0}]}},
+               {"set": {"device_tracker.p": ["home", {"latitude": 32.8735, "longitude": -117.2274, "gps_accuracy": 0}]}},
+               {"set": {"device_tracker.p": ["not_home", {"latitude": 33.0, "longitude": -117.0}]}},
+               {"set": {"device_tracker.p": ["home", {"latitude": 32, "longitude": -117}]}},
+               {"set": {"device_tracker.p": ["home", {"in_zones": ["zone.home"]}]}}]},
+    {"name": "zone leave options", "yaml": "trigger: zone\noptions:\n  entity_id: [person.q, device_tracker.p]\n  zone: zone.home\n  event: leave\n",
+     "states": ZONE_STATES,
+     "steps": [{"set": {"person.q": ["not_home", {"in_zones": []}]}},
+               {"set": {"device_tracker.p": ["home", {"latitude": 32.8734, "longitude": -117.2274}]}},
+               {"set": {"device_tracker.p": ["away", {"latitude": 33.0, "longitude": -117.0}]}},
+               {"delete": "person.q"}]},
+    {"name": "zone missing zone", "yaml": "trigger: zone\nentity_id: device_tracker.p\nzone: zone.nowhere\n",
+     "states": ZONE_STATES,
+     "steps": [{"set": {"device_tracker.p": ["home", {"latitude": 32.8734, "longitude": -117.2274}]}}]},
+    {"name": "zone bad event", "yaml": "trigger: zone\nentity_id: device_tracker.p\nzone: zone.home\nevent: stay\n", "steps": []},
+    {"name": "zone bad zone", "yaml": "trigger: zone\nentity_id: device_tracker.p\nzone: [zone.a, zone.b]\n", "steps": []},
+    {"name": "zone new style", "yaml": "trigger: zone.nope\n", "steps": []},
+    {"name": "geo location enter", "yaml": "trigger: geo_location\nsource: USGS\nzone: zone.home\n",
+     "states": ZONE_STATES,
+     "steps": [{"set": {"geo_location.q": ["5", {"latitude": 32.8734, "longitude": -117.2274, "source": "usgs"}]}},
+               {"set": {"geo_location.r": ["1", {"latitude": 32.8734, "longitude": -117.2274, "source": "usgs"}]}},
+               {"set": {"geo_location.s": ["1", {"latitude": 32.8734, "longitude": -117.2274, "source": "other"}]}},
+               {"delete": "geo_location.r"}]},
+    {"name": "geo location leave missing zone", "yaml": "trigger: geo_location\nsource: usgs\nzone: zone.gone\nevent: leave\n",
+     "states": ZONE_STATES,
+     "steps": [{"set": {"geo_location.q": ["5", {"latitude": 1.0, "longitude": 1.0, "source": "usgs"}]}}]},
+    {"name": "geo location bad zone", "yaml": "trigger: geo_location\nsource: usgs\nzone: light.a\n", "steps": []},
+    {"name": "tag", "yaml": "trigger: tag\ntag_id: abc\n",
+     "steps": [{"event": ["tag_scanned", {"tag_id": "abc", "device_id": "d1"}]}, {"event": ["tag_scanned", {"tag_id": "x"}]}]},
+    {"name": "tag devices", "yaml": "trigger: tag\ntag_id: [abc, 12]\ndevice_id: d2\n",
+     "steps": [{"event": ["tag_scanned", {"tag_id": "abc", "device_id": "d1"}]},
+               {"event": ["tag_scanned", {"tag_id": "12", "device_id": "d2"}]}]},
+    {"name": "tag missing id", "yaml": "trigger: tag\n", "steps": []},
+    {"name": "notification added", "yaml": "trigger: persistent_notification\nupdate_type: added\n",
+     "steps": [{"notify": ["create", "hello", "Hi", "n1"]}, {"notify": ["create", "again", None, "n1"]},
+               {"notify": ["dismiss", "n1"]}]},
+    {"name": "notification id", "yaml": "trigger: persistent_notification\nnotification_id: n2\nupdate_type: [removed, updated]\n",
+     "steps": [{"notify": ["create", "a", None, "n1"]}, {"notify": ["create", "b", None, "n2"]},
+               {"notify": ["create", "c", "T", "n2"]}, {"notify": ["dismiss", "n1"]}, {"notify": ["dismiss", "n2"]}]},
+    {"name": "notification any", "yaml": "trigger: persistent_notification\n",
+     "steps": [{"notify": ["create", "a", None, "n1"]}, {"notify": ["dismiss", "n1"]}]},
+    {"name": "notification bad type", "yaml": "trigger: persistent_notification\nupdate_type: gone\n", "steps": []},
+    {"name": "notification bad id", "yaml": "trigger: persistent_notification\nnotification_id: 5\n", "steps": []},
+    {"name": "webhook", "yaml": "trigger: webhook\nwebhook_id: hook1\nallowed_methods: [post, PUT]\nid: w\n",
+     "steps": [{"webhook": ["hook1", "POST", "application/json", "{\"a\": [1, 2]}", "x=1&y=a+b&x=2"]},
+               {"webhook": ["hook1", "PUT", "application/x-www-form-urlencoded", "a=1&b=two%21&a=3", ""]},
+               {"webhook": ["hook1", "POST", "application/json", "", "flag"]},
+               {"webhook": ["hook1", "GET", "", "", ""]},
+               {"webhook": ["other", "POST", "application/json", "{}", ""]},
+               {"remove": True},
+               {"webhook": ["hook1", "POST", "application/json", "{}", ""]}]},
+    {"name": "webhook template", "yaml": "trigger: webhook\nwebhook_id: \"{{ hid }}\"\nlocal_only: false\n",
+     "variables": {"hid": "h2"}, "steps": [{"webhook": ["h2", "POST", "", "body", ""]}]},
+    {"name": "webhook two triggers", "yaml": "- trigger: webhook\n  webhook_id: h3\n- trigger: webhook\n  webhook_id: h3\n  id: second\n",
+     "steps": [{"webhook": ["h3", "POST", "application/json", "[1]", ""]}]},
+    {"name": "webhook duplicate methods", "yaml": "trigger: webhook\nwebhook_id: h\nallowed_methods: [POST, post]\n", "steps": []},
+    {"name": "webhook bad method", "yaml": "trigger: webhook\nwebhook_id: h\nallowed_methods: DELETE\n", "steps": []},
     {"name": "invalid platform", "yaml": "trigger: nope_not_here\n", "steps": []},
     {"name": "no trigger support", "yaml": "trigger: http\n", "steps": []},
     {"name": "new style only", "yaml": "trigger: light\n", "steps": []},
@@ -1131,28 +1232,35 @@ def enc_run(v):
         return {"!event": [v.event_type, enc_run(dict(v.data)), v.context.id == CTX]}
     if isinstance(v, datetime):
         return {"!dt": v.isoformat(timespec="seconds")}
-    if isinstance(v, dict):
-        return {str(k): enc_run(x) for k, x in v.items()}
+    if isinstance(v, Mapping):
+        # A webhook's query and form data (MultiDictProxy) as dict() sees
+        # them: the first value of each key.
+        return {str(k): enc_run(x) for k, x in dict(v).items()}
     if isinstance(v, (list, tuple)):
         return [enc_run(x) for x in v]
     return enc(v)
 
 
 TRIGGER_LOGGERS = ("homeassistant.components.homeassistant.triggers", "homeassistant.components.template.trigger",
-                   "homeassistant.helpers.trigger")
+                   "homeassistant.helpers.trigger", "homeassistant.components.sun.trigger",
+                   "homeassistant.components.zone.trigger", "homeassistant.components.geo_location.trigger",
+                   "homeassistant.components.persistent_notification.trigger")
 
 
 async def record_triggers(cap):
     out = []
     for case in TRIGGER_CASES:
-        rec = {"name": case["name"], "yaml": case["yaml"], "variables": case.get("variables"), "states": TRIG_STATES,
+        states = {**TRIG_STATES, **case.get("states", {})}
+        rec = {"name": case["name"], "yaml": case["yaml"], "variables": case.get("variables"), "states": states,
                "steps": []}
         with freeze_time(START) as frozen:
             async with async_test_home_assistant() as hass:
                 await hass.config.async_set_time_zone("US/Pacific")
                 ctx = Context(id=CTX, user_id="u1")
-                for eid, (st, attrs) in TRIG_STATES.items():
+                for eid, (st, attrs) in states.items():
                     hass.states.async_set(eid, st, attrs)
+                if any("notify" in step for step in case["steps"]):
+                    await async_setup_component(hass, "persistent_notification", {})
                 await hass.async_block_till_done()
                 calls, cb_logs = [], []
                 cap.lines.clear()
@@ -1195,6 +1303,21 @@ async def record_triggers(cap):
                         elif "remove" in step and remove is not None:
                             remove()
                             remove = None
+                        elif "location" in step:
+                            lat, lon = step["location"]
+                            await hass.config.async_update(latitude=lat, longitude=lon)
+                        elif "notify" in step:
+                            op, *args = step["notify"]
+                            if op == "create":
+                                persistent_notification.async_create(hass, args[0], args[1], args[2])
+                            else:
+                                persistent_notification.async_dismiss(hass, args[0])
+                        elif "webhook" in step:
+                            hook_id, method, ctype, body, query = step["webhook"]
+                            await webhook.async_handle_webhook(hass, hook_id, MockRequest(
+                                content=body.encode(), mock_source="golden", method=method,
+                                headers={"Content-Type": ctype} if ctype else {}, query_string=query,
+                                remote="127.0.0.1"))
                         await settle()
                         await hass.async_block_till_done()
                         rec["steps"].append({"step": step, "calls": list(calls),

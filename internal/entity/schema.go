@@ -40,6 +40,9 @@ func entityIDValidator(v any) (string, error) {
 	return "", invalid(fmt.Sprintf("Entity ID %s is an invalid entity ID", pyval.Str(v)))
 }
 
+// IDValidator is cv.entity_id.
+func IDValidator(v any) (any, error) { return entityIDValidator(v) }
+
 // entityIDs is cv.entity_ids.
 func entityIDs(v any) (any, error) {
 	var items []any

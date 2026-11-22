@@ -769,3 +769,28 @@ func ExactSequence(vs ...Validator) Validator {
 		return out, nil
 	}
 }
+
+// Unique is probatio.Unique() over a list of hashable values.
+//
+// shortcut: with several duplicates the message lists them in first
+// duplicate order (HA: set order).
+func Unique(v any) (any, error) {
+	l, ok := v.(*pyval.List)
+	if !ok {
+		return v, nil
+	}
+	var seen, dups []any
+	for _, x := range l.Items {
+		if slices.ContainsFunc(seen, func(y any) bool { return pyval.Equal(x, y) }) {
+			if !slices.ContainsFunc(dups, func(y any) bool { return pyval.Equal(x, y) }) {
+				dups = append(dups, x)
+			}
+			continue
+		}
+		seen = append(seen, x)
+	}
+	if dups != nil {
+		return nil, Errorf("contains duplicate items: " + pyval.Repr(pyval.NewList(dups...)))
+	}
+	return v, nil
+}

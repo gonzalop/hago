@@ -14,11 +14,14 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/automation/script"
 	"github.com/gonzalop/hago/internal/components/camera"
 	imagecomp "github.com/gonzalop/hago/internal/components/image"
 	"github.com/gonzalop/hago/internal/components/mqtt"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
+	"github.com/gonzalop/hago/internal/hayaml"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
 )
@@ -317,6 +320,9 @@ func TestMQTTGolden(t *testing.T) {
 	settle()
 	ids := map[string]string{}
 	failed := 0
+	var trigMu sync.Mutex
+	var trigCalls, trigLogs []any
+	removes := map[string]func(){}
 	for n, r := range recs.Items {
 		want := r.(*pyval.Dict)
 		sv, _ := want.GetStr("step")
@@ -387,10 +393,48 @@ func TestMQTTGolden(t *testing.T) {
 				get("data").(*pyval.Dict), core.CallOptions{Blocking: true}); err != nil {
 				result = errorText(err)
 			}
+		case "trigger":
+			engine := script.Shared(in.Hass)
+			var validated *pyval.List
+			static, err := engine.V().Trigger(parseTriggerYAML(t, get("yaml").(string)))
+			if err == nil {
+				validated, err = engine.Trig.ValidateList(static.(*pyval.List))
+			}
+			if err != nil {
+				result = "MultipleInvalid: " + err.Error()
+				break
+			}
+			var variables map[string]any
+			if vd, ok := get("variables").(*pyval.Dict); ok {
+				variables = cv.VarsMap(vd)
+			}
+			action := func(vars *pyval.Dict, _ *core.Context) {
+				trigMu.Lock()
+				trigCalls = append(trigCalls, plainBytes(vars))
+				trigMu.Unlock()
+			}
+			logCB := func(level slog.Level, msg string) {
+				trigMu.Lock()
+				trigLogs = append(trigLogs, map[slog.Level]string{slog.LevelInfo: "INFO", slog.LevelError: "ERROR"}[level]+" "+msg)
+				trigMu.Unlock()
+			}
+			remove, err := engine.Trig.Initialize(validated, action, "test", "Test Name", logCB, variables)
+			if err != nil {
+				result = errorText(err)
+			}
+			removes[get("name").(string)] = remove
+		case "untrigger":
+			removes[get("name").(string)]()
 		default:
 			t.Fatalf("op %v", get("op"))
 		}
 		settle()
+		trigMu.Lock()
+		if trigCalls != nil || trigLogs != nil {
+			_ = got.Set("triggers", pyval.DictOf("calls", pyval.NewList(trigCalls...), "logs", pyval.NewList(trigLogs...)))
+		}
+		trigCalls, trigLogs = nil, nil
+		trigMu.Unlock()
 		if result != nil {
 			_ = got.Set("result", result)
 		}
@@ -409,7 +453,7 @@ func TestMQTTGolden(t *testing.T) {
 		_ = got.Set("published", pub)
 		_ = got.Set("logs", logs.take())
 		gotN := mqttNormalize(got, ids, dir).(*pyval.Dict)
-		for _, k := range []string{"result", "image", "states", "entities", "devices", "issues", "published", "logs"} {
+		for _, k := range []string{"result", "image", "states", "entities", "devices", "issues", "published", "logs", "triggers"} {
 			w, _ := want.GetStr(k)
 			if k == "logs" && w != nil {
 				// shortcut: hago logs from one mqtt logger; the level
@@ -431,6 +475,42 @@ func TestMQTTGolden(t *testing.T) {
 			t.Fatal("too many differences")
 		}
 	}
+}
+
+// plainBytes is json.dumps(default=str) for trigger run variables: bytes
+// become their str().
+func plainBytes(v any) any {
+	switch x := v.(type) {
+	case pyval.Bytes:
+		return pyval.Repr(x)
+	case *pyval.Dict:
+		out := pyval.NewDict()
+		for i := range x.Len() {
+			k, item := x.At(i)
+			_ = out.Set(k, plainBytes(item))
+		}
+		return out
+	case *pyval.List:
+		out := pyval.NewList()
+		for _, item := range x.Items {
+			out.Items = append(out.Items, plainBytes(item))
+		}
+		return out
+	}
+	return v
+}
+
+func parseTriggerYAML(t *testing.T, src string) any {
+	t.Helper()
+	v, err := (&hayaml.Loader{}).Parse("case.yaml", []byte(src))
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := hayaml.ToPy(v, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return out
 }
 
 func errorClass(err error) string {
