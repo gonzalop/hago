@@ -15,6 +15,7 @@ import (
 	"testing"
 
 	"github.com/gonzalop/hago/internal/components/camera"
+	imagecomp "github.com/gonzalop/hago/internal/components/image"
 	"github.com/gonzalop/hago/internal/components/mqtt"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
@@ -72,7 +73,7 @@ func (l *mqttLogs) take() *pyval.List {
 }
 
 // mqttGoldenPlatforms is mqtt_cases.PLATFORMS.
-var mqttGoldenPlatforms = []string{"alarm_control_panel", "binary_sensor", "button", "camera", "climate", "cover", "date", "datetime", "device_tracker", "event", "fan", "humidifier", "lawn_mower", "light", "lock", "notify", "number", "scene", "select", "sensor", "siren", "switch", "text", "time", "update", "valve", "water_heater"}
+var mqttGoldenPlatforms = []string{"alarm_control_panel", "binary_sensor", "button", "camera", "climate", "cover", "date", "datetime", "device_tracker", "event", "fan", "humidifier", "image", "lawn_mower", "light", "lock", "notify", "number", "scene", "select", "sensor", "siren", "switch", "text", "time", "update", "valve", "water_heater"}
 
 var mqttGoldenID = regexp.MustCompile(`[0-9A-HJKMNP-TV-Z]{26}|[0-9a-f]{32}`)
 
@@ -151,8 +152,11 @@ func mqttRecords(in *Instance, entryID string) *pyval.Dict {
 		if strings.HasPrefix(s.EntityID, "notify.") && st != "unknown" && st != "unavailable" {
 			st = "{notified}"
 		}
+		if strings.HasPrefix(s.EntityID, "image.") && st != "unknown" && st != "unavailable" {
+			st = "{updated}"
+		}
 		attrs := jsonRoundTrip(s.Attributes)
-		if strings.HasPrefix(s.EntityID, "camera.") {
+		if strings.HasPrefix(s.EntityID, "camera.") || strings.HasPrefix(s.EntityID, "image.") {
 			// The random access token.
 			d := attrs.(*pyval.Dict)
 			if _, ok := d.GetStr("access_token"); ok {
@@ -354,15 +358,29 @@ func TestMQTTGolden(t *testing.T) {
 				result = errorText(err)
 			}
 		case "image":
-			img, err := camera.GetImage(context.Background(), in.Entities, get("entity_id").(string), nil, nil)
+			eid := get("entity_id").(string)
+			var contentType string
+			var content []byte
+			var err error
+			if strings.HasPrefix(eid, "image.") {
+				var img *imagecomp.Image
+				if img, err = imagecomp.GetImage(context.Background(), in.Entities, eid, 0); img != nil {
+					contentType, content = img.ContentType, img.Content
+				}
+			} else {
+				var img *camera.Image
+				if img, err = camera.GetImage(context.Background(), in.Entities, eid, nil, nil); img != nil {
+					contentType, content = img.ContentType, img.Content
+				}
+			}
 			if err != nil {
 				result = errorText(err)
 			} else {
-				runes := make([]rune, len(img.Content)) // latin-1
-				for i, b := range img.Content {
+				runes := make([]rune, len(content)) // latin-1
+				for i, b := range content {
 					runes[i] = rune(b)
 				}
-				image = pyval.NewList(img.ContentType, string(runes))
+				image = pyval.NewList(contentType, string(runes))
 			}
 		case "call":
 			if _, err := in.Hass.Services.Call(context.Background(), get("domain").(string), get("service").(string),

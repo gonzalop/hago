@@ -1,0 +1,447 @@
+[
+ {
+  "name": "states and attributes",
+  "entities": [
+   {
+    "name": "Plain"
+   },
+   {
+    "name": "Updated",
+    "attrs": {
+     "image_last_updated": "2026-06-15T12:00:00+00:00"
+    }
+   },
+   {
+    "name": "Offset",
+    "attrs": {
+     "image_last_updated": "2026-06-15T12:00:00.500000+02:00"
+    }
+   },
+   {
+    "name": "Picture",
+    "attrs": {
+     "entity_picture": "/local/img.png"
+    }
+   },
+   {
+    "description": {
+     "key": "d",
+     "name": "Desc",
+     "icon": "mdi:image"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "image.desc": {
+      "state": "unknown",
+      "attributes": {
+       "access_token": "1004",
+       "entity_picture": "/api/image_proxy/image.desc?token=1004",
+       "icon": "mdi:image",
+       "friendly_name": "Desc"
+      }
+     },
+     "image.offset": {
+      "state": "2026-06-15T12:00:00.500000+02:00",
+      "attributes": {
+       "access_token": "1002",
+       "entity_picture": "/api/image_proxy/image.offset?token=1002",
+       "friendly_name": "Offset"
+      }
+     },
+     "image.picture": {
+      "state": "unknown",
+      "attributes": {
+       "access_token": "1003",
+       "entity_picture": "/local/img.png",
+       "friendly_name": "Picture"
+      }
+     },
+     "image.plain": {
+      "state": "unknown",
+      "attributes": {
+       "access_token": "1000",
+       "entity_picture": "/api/image_proxy/image.plain?token=1000",
+       "friendly_name": "Plain"
+      }
+     },
+     "image.updated": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "access_token": "1001",
+       "entity_picture": "/api/image_proxy/image.updated?token=1001",
+       "friendly_name": "Updated"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "method": [
+      0,
+      "async_update_token",
+      []
+     ]
+    },
+    "calls": [],
+    "states": {
+     "image.desc": {
+      "state": "unknown",
+      "attributes": {
+       "access_token": "1004",
+       "entity_picture": "/api/image_proxy/image.desc?token=1004",
+       "icon": "mdi:image",
+       "friendly_name": "Desc"
+      }
+     },
+     "image.offset": {
+      "state": "2026-06-15T12:00:00.500000+02:00",
+      "attributes": {
+       "access_token": "1002",
+       "entity_picture": "/api/image_proxy/image.offset?token=1002",
+       "friendly_name": "Offset"
+      }
+     },
+     "image.picture": {
+      "state": "unknown",
+      "attributes": {
+       "access_token": "1003",
+       "entity_picture": "/local/img.png",
+       "friendly_name": "Picture"
+      }
+     },
+     "image.plain": {
+      "state": "unknown",
+      "attributes": {
+       "access_token": "1005",
+       "entity_picture": "/api/image_proxy/image.plain?token=1005",
+       "friendly_name": "Plain"
+      }
+     },
+     "image.updated": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "access_token": "1001",
+       "entity_picture": "/api/image_proxy/image.updated?token=1001",
+       "friendly_name": "Updated"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "method": [
+      0,
+      "async_update_token",
+      []
+     ]
+    },
+    "calls": [],
+    "states": {
+     "image.desc": {
+      "state": "unknown",
+      "attributes": {
+       "access_token": "1004",
+       "entity_picture": "/api/image_proxy/image.desc?token=1004",
+       "icon": "mdi:image",
+       "friendly_name": "Desc"
+      }
+     },
+     "image.offset": {
+      "state": "2026-06-15T12:00:00.500000+02:00",
+      "attributes": {
+       "access_token": "1002",
+       "entity_picture": "/api/image_proxy/image.offset?token=1002",
+       "friendly_name": "Offset"
+      }
+     },
+     "image.picture": {
+      "state": "unknown",
+      "attributes": {
+       "access_token": "1003",
+       "entity_picture": "/local/img.png",
+       "friendly_name": "Picture"
+      }
+     },
+     "image.plain": {
+      "state": "unknown",
+      "attributes": {
+       "access_token": "1006",
+       "entity_picture": "/api/image_proxy/image.plain?token=1006",
+       "friendly_name": "Plain"
+      }
+     },
+     "image.updated": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "access_token": "1001",
+       "entity_picture": "/api/image_proxy/image.updated?token=1001",
+       "friendly_name": "Updated"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "image_last_updated": "2026-06-15T13:00:00+00:00"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "image.desc": {
+      "state": "unknown",
+      "attributes": {
+       "access_token": "1004",
+       "entity_picture": "/api/image_proxy/image.desc?token=1004",
+       "icon": "mdi:image",
+       "friendly_name": "Desc"
+      }
+     },
+     "image.offset": {
+      "state": "2026-06-15T12:00:00.500000+02:00",
+      "attributes": {
+       "access_token": "1002",
+       "entity_picture": "/api/image_proxy/image.offset?token=1002",
+       "friendly_name": "Offset"
+      }
+     },
+     "image.picture": {
+      "state": "unknown",
+      "attributes": {
+       "access_token": "1003",
+       "entity_picture": "/local/img.png",
+       "friendly_name": "Picture"
+      }
+     },
+     "image.plain": {
+      "state": "2026-06-15T13:00:00+00:00",
+      "attributes": {
+       "access_token": "1006",
+       "entity_picture": "/api/image_proxy/image.plain?token=1006",
+       "friendly_name": "Plain"
+      }
+     },
+     "image.updated": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "access_token": "1001",
+       "entity_picture": "/api/image_proxy/image.updated?token=1001",
+       "friendly_name": "Updated"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      3,
+      {
+       "entity_picture": null
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "image.desc": {
+      "state": "unknown",
+      "attributes": {
+       "access_token": "1004",
+       "entity_picture": "/api/image_proxy/image.desc?token=1004",
+       "icon": "mdi:image",
+       "friendly_name": "Desc"
+      }
+     },
+     "image.offset": {
+      "state": "2026-06-15T12:00:00.500000+02:00",
+      "attributes": {
+       "access_token": "1002",
+       "entity_picture": "/api/image_proxy/image.offset?token=1002",
+       "friendly_name": "Offset"
+      }
+     },
+     "image.picture": {
+      "state": "unknown",
+      "attributes": {
+       "access_token": "1003",
+       "entity_picture": "/api/image_proxy/image.picture?token=1003",
+       "friendly_name": "Picture"
+      }
+     },
+     "image.plain": {
+      "state": "2026-06-15T13:00:00+00:00",
+      "attributes": {
+       "access_token": "1006",
+       "entity_picture": "/api/image_proxy/image.plain?token=1006",
+       "friendly_name": "Plain"
+      }
+     },
+     "image.updated": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "access_token": "1001",
+       "entity_picture": "/api/image_proxy/image.updated?token=1001",
+       "friendly_name": "Updated"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "image.desc": {
+      "state": "unknown",
+      "attributes": {
+       "access_token": "1004",
+       "entity_picture": "/api/image_proxy/image.desc?token=1004",
+       "icon": "mdi:image",
+       "friendly_name": "Desc"
+      }
+     },
+     "image.offset": {
+      "state": "2026-06-15T12:00:00.500000+02:00",
+      "attributes": {
+       "access_token": "1002",
+       "entity_picture": "/api/image_proxy/image.offset?token=1002",
+       "friendly_name": "Offset"
+      }
+     },
+     "image.picture": {
+      "state": "unknown",
+      "attributes": {
+       "access_token": "1003",
+       "entity_picture": "/api/image_proxy/image.picture?token=1003",
+       "friendly_name": "Picture"
+      }
+     },
+     "image.plain": {
+      "state": "2026-06-15T13:00:00+00:00",
+      "attributes": {
+       "access_token": "1006",
+       "entity_picture": "/api/image_proxy/image.plain?token=1006",
+       "friendly_name": "Plain"
+      }
+     },
+     "image.updated": {
+      "state": "unavailable",
+      "attributes": {
+       "entity_picture": "/api/image_proxy/image.updated?token=1001",
+       "friendly_name": "Updated"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "snapshot",
+  "entities": [
+   {
+    "name": "Bare"
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "image.bare": {
+      "state": "unknown",
+      "attributes": {
+       "access_token": "1007",
+       "entity_picture": "/api/image_proxy/image.bare?token=1007",
+       "friendly_name": "Bare"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "image",
+      "snapshot",
+      {
+       "entity_id": "image.bare",
+       "filename": "/nonexistent/snap.jpg"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: path_not_allowed",
+    "calls": [],
+    "states": {
+     "image.bare": {
+      "state": "unknown",
+      "attributes": {
+       "access_token": "1007",
+       "entity_picture": "/api/image_proxy/image.bare?token=1007",
+       "friendly_name": "Bare"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "image",
+      "snapshot",
+      {
+       "entity_id": "image.bare"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: required key not provided at 'filename'",
+    "calls": [],
+    "states": {
+     "image.bare": {
+      "state": "unknown",
+      "attributes": {
+       "access_token": "1007",
+       "entity_picture": "/api/image_proxy/image.bare?token=1007",
+       "friendly_name": "Bare"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "image",
+      "snapshot",
+      {
+       "entity_id": "image.bare",
+       "filename": "/nonexistent/x.jpg",
+       "extra": 1
+      }
+     ]
+    },
+    "error": "MultipleInvalid: not a valid option at 'extra'",
+    "calls": [],
+    "states": {
+     "image.bare": {
+      "state": "unknown",
+      "attributes": {
+       "access_token": "1007",
+       "entity_picture": "/api/image_proxy/image.bare?token=1007",
+       "friendly_name": "Bare"
+      }
+     }
+    }
+   }
+  ]
+ }
+]

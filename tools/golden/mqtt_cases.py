@@ -34,7 +34,7 @@ from pytest_homeassistant.common import async_fire_mqtt_message  # noqa: E402
 
 from homeassistant import bootstrap, config as conf_util, config_entries, loader  # noqa: E402
 # Imported before the log capture: img_util logs whether libturbojpeg loads.
-from homeassistant.components import camera  # noqa: E402
+from homeassistant.components import camera, image as ha_image  # noqa: E402
 from homeassistant.components.mqtt import client as mqtt_client  # noqa: E402
 from homeassistant.components.mqtt.const import MQTT_CONNECTION_STATE  # noqa: E402
 from homeassistant.core import HomeAssistant  # noqa: E402
@@ -51,7 +51,7 @@ from onboarding_transcript import english_translations  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(HERE, "..", "..", "testdata", "golden", "mqtt")
 PUBLISHED: list[list[Any]] = []
-PLATFORMS = ("alarm_control_panel", "binary_sensor", "button", "camera", "climate", "cover", "date", "datetime", "device_tracker", "event", "fan", "humidifier", "lawn_mower", "light", "lock", "notify", "number", "scene", "select", "sensor", "siren", "switch", "text", "time", "update", "valve", "water_heater")
+PLATFORMS = ("alarm_control_panel", "binary_sensor", "button", "camera", "climate", "cover", "date", "datetime", "device_tracker", "event", "fan", "humidifier", "image", "lawn_mower", "light", "lock", "notify", "number", "scene", "select", "sensor", "siren", "switch", "text", "time", "update", "valve", "water_heater")
 
 
 async def fake_connect(self, client_available):
@@ -122,8 +122,10 @@ def records(hass, entry_id):
             state = "{triggered}"  # the event time
         if s.domain == "notify" and state not in ("unknown", "unavailable"):
             state = "{notified}"  # the notification time
+        if s.domain == "image" and state not in ("unknown", "unavailable"):
+            state = "{updated}"  # image_last_updated
         attrs = plain(dict(s.attributes))
-        if s.domain == "camera":
+        if s.domain in ("camera", "image"):
             # The random access token.
             if "access_token" in attrs:
                 attrs["access_token"] = "{token}"
@@ -227,7 +229,10 @@ async def run(steps):
                 elif op == "reload":
                     await hass.services.async_call("mqtt", "reload", {}, blocking=True)
                 elif op == "image":
-                    img = await camera.async_get_image(hass, step["entity_id"])
+                    if step["entity_id"].startswith("image."):
+                        img = await ha_image.async_get_image(hass, step["entity_id"])
+                    else:
+                        img = await camera.async_get_image(hass, step["entity_id"])
                     rec["image"] = [img.content_type, img.content.decode("latin-1")]
                 elif op == "call":
                     await hass.services.async_call(step["domain"], step["service"], step["data"], blocking=True)
@@ -1232,6 +1237,26 @@ STEPS = [
     disc("water_heater", "bwh1", {"mode_command_topic": "#"}),
     disc("water_heater", "bwh2", {"temperature_unit": "K"}),
     disc("water_heater", "bwh3", {"precision": 0.2}),
+    # image
+    disc("image", "rawimg", {"image_topic": "img/raw", "content_type": "image/png", "name": "Raw Img",
+                             "uniq_id": "img1", "device": {"identifiers": ["imgdev1"], "name": "ImgDev"}}),
+    image("image.raw_img"),
+    fire("img/raw", "\x89PNG\x00"),
+    image("image.raw_img"),
+    disc("image", "b64img", {"image_topic": "img/b64", "image_encoding": "b64", "name": "B64 Img"}),
+    fire("img/b64", "aGVsbG8="),
+    image("image.b64_img"),
+    fire("img/b64", "bad!"),
+    image("image.b64_img"),
+    disc("image", "urlimg", {"url_topic": "img/url", "url_template": "{{ value_json.u }}", "name": "URL Img"}),
+    fire("img/url", '{"u": "https://example.com/pic.jpg"}'),
+    fire("img/url", '{"u": "not-a-url"}'),
+    fire("img/url", "not-json"),
+    image("image.nope"),
+    disc("image", "bi1", {"name": "No topic"}),
+    disc("image", "bi2", {"image_topic": "bi2/i", "url_topic": "bi2/u"}),
+    disc("image", "bi3", {"url_topic": "bi3/u", "content_type": "image/png"}),
+    disc("image", "bi4", {"image_topic": "bi4/i", "image_encoding": "b32"}),
 ]
 
 

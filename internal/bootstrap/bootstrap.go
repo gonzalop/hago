@@ -28,6 +28,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/fileupload"
 	"github.com/gonzalop/hago/internal/components/group"
 	"github.com/gonzalop/hago/internal/components/homeassistant"
+	"github.com/gonzalop/hago/internal/components/image"
 	"github.com/gonzalop/hago/internal/components/inputboolean"
 	"github.com/gonzalop/hago/internal/components/inputbutton"
 	"github.com/gonzalop/hago/internal/components/inputdatetime"
@@ -250,6 +251,7 @@ func Start(o Options) (*Instance, error) {
 			return nil, err
 		}
 		camera.RegisterAPI(m, srv, in.WS, o.Log)
+		image.RegisterAPI(m, srv, o.Log)
 		ob, err := onboarding.Load(h, am)
 		if err != nil {
 			in.Stop(context.Background())

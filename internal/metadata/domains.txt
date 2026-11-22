@@ -55,6 +55,7 @@ humidifier
 lawn_mower
 notify
 water_heater
+image
 
 # Stage 3 helpers
 input_boolean

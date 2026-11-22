@@ -26,6 +26,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/event"
 	"github.com/gonzalop/hago/internal/components/fan"
 	"github.com/gonzalop/hago/internal/components/humidifier"
+	"github.com/gonzalop/hago/internal/components/image"
 	"github.com/gonzalop/hago/internal/components/lawnmower"
 	"github.com/gonzalop/hago/internal/components/light"
 	"github.com/gonzalop/hago/internal/components/lock"
@@ -63,6 +64,7 @@ var Domains = map[string]func(*entity.Manager) *entity.Component{
 	event.Domain:             event.Setup,
 	fan.Domain:               fan.Setup,
 	humidifier.Domain:        humidifier.Setup,
+	image.Domain:             image.Setup,
 	lawnmower.Domain:         lawnmower.Setup,
 	light.Domain:             light.Setup,
 	lock.Domain:              lock.Setup,
@@ -92,7 +94,7 @@ const templateDomain = "template"
 // templatePlatforms are the entity domains with a platform module in the
 // template integration (of those in Domains).
 var templatePlatforms = map[string]bool{
-	alarmcontrolpanel.Domain: true, binarysensor.Domain: true, button.Domain: true, cover.Domain: true, light.Domain: true, number.Domain: true,
+	alarmcontrolpanel.Domain: true, binarysensor.Domain: true, button.Domain: true, cover.Domain: true, image.Domain: true, light.Domain: true, number.Domain: true,
 	selectcomp.Domain: true, sensor.Domain: true, switchcomp.Domain: true, waterheater.Domain: true,
 }
 
