@@ -287,6 +287,6 @@ func isUnknownHandler(err error) bool {
 }
 
 func TestMain(m *testing.M) {
-	bcryptCost = 4
+	FastHashingForTests()
 	m.Run()
 }

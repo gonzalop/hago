@@ -25,6 +25,28 @@ const HassProviderStorageKey = "auth_provider.homeassistant"
 // bcryptCost is bcrypt.gensalt(rounds=12); tests lower it.
 var bcryptCost = 12
 
+// compareHash is bcrypt.CompareHashAndPassword; tests memoize it.
+var compareHash = bcrypt.CompareHashAndPassword
+
+// FastHashingForTests lowers the bcrypt cost of new hashes and memoizes
+// hash checks, so cost-12 hashes from goldens are checked once per test
+// binary (bcrypt is about 10x slower under -race). Only call it from
+// TestMain.
+func FastHashingForTests() {
+	bcryptCost = 4
+	var memo sync.Map
+	compareHash = func(h, pw []byte) error {
+		k := string(h) + "\x00" + string(pw)
+		if v, ok := memo.Load(k); ok {
+			err, _ := v.(error)
+			return err
+		}
+		err := bcrypt.CompareHashAndPassword(h, pw)
+		memo.Store(k, err)
+		return err
+	}
+}
+
 // dummyHash is checked when the user does not exist, so the time taken
 // does not tell.
 var dummyHash = []byte("$2b$12$CiuFGszHx9eNHxPuQcwBWez4CwDTOcLTX5CbOpV6gef2nYuXkY7BO")
@@ -196,14 +218,14 @@ func (p *HassProvider) ValidateLogin(username, password string) error {
 	}
 	p.mu.Unlock()
 	if found == nil {
-		_ = bcrypt.CompareHashAndPassword(dummyHash, []byte("foo"))
+		_ = compareHash(dummyHash, []byte("foo"))
 		return ErrInvalidLogin
 	}
 	h, err := base64.StdEncoding.DecodeString(stored)
 	if err != nil {
 		return err
 	}
-	if bcrypt.CompareHashAndPassword(h, truncate72(password)) != nil {
+	if compareHash(h, truncate72(password)) != nil {
 		return ErrInvalidLogin
 	}
 	return nil
