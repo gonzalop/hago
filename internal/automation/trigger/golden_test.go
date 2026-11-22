@@ -44,9 +44,8 @@ func (*testConfig) TimeZone() string     { return "US/Pacific" }
 
 const goldenCtx = "01J0000000000000000000000A"
 
-// pending are cases hago answers differently on purpose: light has only
-// new-style triggers (5i).
-var pending = map[string]bool{"new style only": true}
+// pending are cases hago answers differently on purpose.
+var pending = map[string]bool{}
 
 func parseYAML(t *testing.T, src string) any {
 	t.Helper()

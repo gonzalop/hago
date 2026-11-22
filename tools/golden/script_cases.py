@@ -34,6 +34,7 @@ import json
 import logging
 import os
 import sys
+import tempfile
 
 sys.path.insert(0, ".")
 
@@ -1339,6 +1340,299 @@ class Capture(logging.Handler):
             self.lines.append(f"{record.levelname} {record.name}: {record.getMessage()}")
 
 
+# entity.json: new-style entity triggers and conditions
+# (helpers/trigger/entity_trigger.py, helpers/condition/entity_condition.py)
+# over the ENTITY_REGISTRY fixture (a config entry "demo", areas, labels,
+# devices and registry entries) and ENTITY_STATES. Trigger cases record as
+# triggers.json does; condition cases record async_check results at
+# {"check": vars} steps. Steps add {"area": [entity_id, area_id]} (an
+# entity registry update). "issues" are the homeassistant repair issue ids
+# after validation.
+ENTITY_REGISTRY = {
+    "areas": ["Hall", "Garage"],
+    "labels": ["Doors"],
+    "devices": [{"name": "Front", "area_id": "hall"}],
+    "entities": [
+        {"entity_id": "binary_sensor.front_door", "device": "Front"},
+        {"entity_id": "binary_sensor.front_diag", "device": "Front", "entity_category": "diagnostic"},
+        {"entity_id": "binary_sensor.back_door"},
+        {"entity_id": "cover.garage_door", "area_id": "garage", "labels": ["doors"]},
+        {"entity_id": "binary_sensor.hall_motion", "area_id": "hall"},
+    ],
+}
+
+ENTITY_STATES = {
+    "binary_sensor.front_door": ["off", {"device_class": "door"}],
+    "binary_sensor.front_diag": ["off", {"device_class": "door"}],
+    "binary_sensor.back_door": ["off", {"device_class": "door"}],
+    "binary_sensor.hall_motion": ["off", {"device_class": "motion"}],
+    "cover.front": ["closed", {"device_class": "door", "is_closed": True}],
+    "cover.garage_door": ["closed", {"device_class": "garage", "is_closed": True}],
+    "light.a": ["off", {}],
+    "lock.a": ["unlocked", {}],
+    "switch.s": ["off", {}],
+    "input_boolean.ib": ["off", {}],
+    "valve.v": ["closed", {"is_closed": True}],
+    "event.e": ["unknown", {"event_type": None, "event_types": ["press", "hold"]}],
+    "scene.s": ["unknown", {}],
+    "select.s": ["a", {"options": ["a", "b"]}],
+    "input_select.i": ["a", {"options": ["a", "b"]}],
+    "text.t": ["hi", {}],
+    "humidifier.h": ["on", {"mode": "normal", "action": "idle", "supported_features": 1}],
+    "humidifier.nomodes": ["on", {"mode": "normal", "supported_features": 0}],
+    "alarm_control_panel.a": ["disarmed", {"supported_features": 2}],
+    "alarm_control_panel.b": ["disarmed", {"supported_features": 1}],
+    "timer.t": ["idle", {"last_transition": None}],
+    "schedule.s": ["off", {"next_event": "2026-06-15T13:00:00+00:00"}],
+    "water_heater.w": ["off", {}],
+    "climate.c": ["off", {"hvac_action": "off"}],
+    "update.u": ["off", {}],
+}
+
+DOORS = "target:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n"
+FRONT_ON = {"set": {"binary_sensor.front_door": ["on", {"device_class": "door"}]}}
+FRONT_OFF = {"set": {"binary_sensor.front_door": ["off", {"device_class": "door"}]}}
+BACK_ON = {"set": {"binary_sensor.back_door": ["on", {"device_class": "door"}]}}
+BACK_OFF = {"set": {"binary_sensor.back_door": ["off", {"device_class": "door"}]}}
+CHK = {"check": {}}
+
+
+def _st(eid, state, attrs=None):
+    return {"set": {eid: [state, {**ENTITY_STATES.get(eid, [None, {}])[1], **(attrs or {})}]}}
+
+
+ENTITY_CASES = [
+    {"kind": "trigger", "name": "door opened", "yaml": "trigger: door.opened\n" + DOORS,
+     "steps": [FRONT_ON, _st("binary_sensor.front_door", "on", {"x": 1}), _st("binary_sensor.back_door", "unavailable"),
+               BACK_ON, _st("cover.front", "open", {"is_closed": False}), _st("binary_sensor.hall_motion", "on"),
+               _st("cover.front", "closed", {"is_closed": None}), _st("cover.front", "open", {"is_closed": False})]},
+    {"kind": "trigger", "name": "door closed all", "yaml": "trigger: door.closed\noptions:\n  behavior: all\n" + DOORS,
+     "steps": [FRONT_ON, BACK_ON, FRONT_OFF, BACK_OFF, FRONT_ON, _st("cover.front", "unavailable"), FRONT_OFF]},
+    {"kind": "trigger", "name": "door opened first for",
+     "yaml": "trigger: door.opened\noptions:\n  behavior: first\n  for: 5\n" + DOORS,
+     "steps": [FRONT_ON, {"advance": 3}, BACK_ON, {"advance": 3}, FRONT_OFF, BACK_OFF, FRONT_ON, {"advance": 2},
+               FRONT_OFF, {"advance": 5}]},
+    {"kind": "trigger", "name": "door opened each for", "yaml": "trigger: door.opened\noptions:\n  for:\n    seconds: 2\n" + DOORS,
+     "steps": [FRONT_ON, BACK_ON, {"advance": 1}, _st("binary_sensor.back_door", "unavailable"), {"advance": 2}, {"remove": True},
+               FRONT_OFF, FRONT_ON, {"advance": 3}]},
+    {"kind": "trigger", "name": "door opened all for", "yaml": "trigger: door.opened\noptions:\n  behavior: all\n  for: 2\n"
+     "target:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door]\n",
+     "steps": [FRONT_ON, BACK_ON, {"advance": 1}, FRONT_OFF, {"advance": 2}, FRONT_ON, {"advance": 3}]},
+    {"kind": "trigger", "name": "door area", "yaml": "trigger: door.opened\ntarget:\n  area_id: hall\n",
+     "steps": [_st("binary_sensor.front_diag", "on"), _st("binary_sensor.hall_motion", "on"), FRONT_ON]},
+    {"kind": "trigger", "name": "garage label", "yaml": "trigger: garage_door.opened\ntarget:\n  label_id: doors\n",
+     "steps": [_st("cover.garage_door", "open", {"is_closed": False}), _st("cover.front", "open", {"is_closed": False})]},
+    {"kind": "trigger", "name": "door area moved", "yaml": "trigger: door.opened\ntarget:\n  area_id: garage\n",
+     "steps": [BACK_ON, BACK_OFF, {"area": ["binary_sensor.back_door", "garage"]}, BACK_ON, BACK_OFF,
+               {"area": ["binary_sensor.back_door", None]}, BACK_ON]},
+    {"kind": "trigger", "name": "door exclude", "yaml": "trigger: door.opened\ntarget:\n  area_id: hall\n  exclude:\n    entity_id: binary_sensor.front_door\n",
+     "steps": [FRONT_ON]},
+    {"kind": "trigger", "name": "behavior any", "yaml": "trigger: door.opened\noptions:\n  behavior: any\n" + DOORS, "steps": []},
+    {"kind": "trigger", "name": "behavior last", "yaml": "trigger: door.opened\noptions:\n  behavior: last\n" + DOORS, "steps": []},
+    {"kind": "trigger", "name": "no target", "yaml": "trigger: door.opened\n", "steps": []},
+    {"kind": "trigger", "name": "empty target", "yaml": "trigger: door.opened\ntarget: {}\n", "steps": []},
+    {"kind": "trigger", "name": "bad behavior", "yaml": "trigger: door.opened\noptions:\n  behavior: most\n" + DOORS, "steps": []},
+    {"kind": "trigger", "name": "bad for", "yaml": "trigger: door.opened\noptions:\n  for: -1\n" + DOORS, "steps": []},
+    {"kind": "trigger", "name": "extra option", "yaml": "trigger: door.opened\noptions:\n  x: 1\n" + DOORS, "steps": []},
+    {"kind": "trigger", "name": "top level field", "yaml": "trigger: door.opened\nbehavior: all\n" + DOORS, "steps": []},
+    {"kind": "trigger", "name": "unknown key", "yaml": "trigger: door.ajar\n" + DOORS, "steps": []},
+    {"kind": "trigger", "name": "legacy key", "yaml": "trigger: door\n" + DOORS, "steps": []},
+    {"kind": "trigger", "name": "light on off", "yaml": "- trigger: light.turned_on\n  target:\n    entity_id: light.a\n"
+     "- trigger: light.turned_off\n  id: 'off'\n  target:\n    entity_id: light.a\n",
+     "steps": [_st("light.a", "on"), _st("light.a", "on", {"brightness": 3}), _st("light.a", "off"), _st("light.a", "unknown"),
+               _st("light.a", "on")]},
+    {"kind": "trigger", "name": "lock locked", "yaml": "trigger: lock.locked\ntarget:\n  entity_id: lock.a\n",
+     "steps": [_st("lock.a", "locking"), _st("lock.a", "locked"), _st("lock.a", "unlocked")]},
+    {"kind": "trigger", "name": "switch input boolean", "yaml": "trigger: switch.turned_on\ntarget:\n  entity_id: [switch.s, input_boolean.ib, light.a]\n",
+     "steps": [_st("input_boolean.ib", "on"), _st("switch.s", "on"), _st("light.a", "on")]},
+    {"kind": "trigger", "name": "valve opened", "yaml": "trigger: valve.opened\ntarget:\n  entity_id: valve.v\n",
+     "steps": [_st("valve.v", "opening", {"is_closed": True}), _st("valve.v", "open", {"is_closed": False}),
+               _st("valve.v", "closed", {"is_closed": None}), _st("valve.v", "open", {"is_closed": False})]},
+    {"kind": "trigger", "name": "event received", "yaml": "trigger: event.received\noptions:\n  event_type: press\ntarget:\n  entity_id: event.e\n",
+     "steps": [_st("event.e", "2026-06-15T12:00:01.000+00:00", {"event_type": "press"}),
+               _st("event.e", "2026-06-15T12:00:02.000+00:00", {"event_type": "hold"}),
+               _st("event.e", "2026-06-15T12:00:03.000+00:00", {"event_type": "press"}),
+               _st("event.e", "unavailable"), _st("event.e", "2026-06-15T12:00:04.000+00:00", {"event_type": "press"})]},
+    {"kind": "trigger", "name": "event no type", "yaml": "trigger: event.received\ntarget:\n  entity_id: event.e\n", "steps": []},
+    {"kind": "trigger", "name": "event behavior", "yaml": "trigger: event.received\noptions:\n  event_type: [press]\n  behavior: all\ntarget:\n  entity_id: event.e\n", "steps": []},
+    {"kind": "trigger", "name": "scene activated", "yaml": "trigger: scene.activated\ntarget:\n  entity_id: scene.s\n",
+     "steps": [_st("scene.s", "2026-06-15T12:00:01.000+00:00"), _st("scene.s", "2026-06-15T12:00:01.000+00:00", {"x": 1}),
+               _st("scene.s", "unavailable"), _st("scene.s", "2026-06-15T12:00:02.000+00:00")]},
+    {"kind": "trigger", "name": "selection changed", "yaml": "trigger: select.selection_changed\ntarget:\n  entity_id: [select.s, input_select.i]\n",
+     "steps": [_st("select.s", "b"), _st("input_select.i", "b"), _st("select.s", "unknown"), _st("select.s", "a")]},
+    {"kind": "trigger", "name": "text changed", "yaml": "trigger: text.changed\ntarget:\n  entity_id: text.t\n",
+     "steps": [_st("text.t", "ho"), _st("text.t", "ho", {"x": 1})]},
+    {"kind": "trigger", "name": "humidifier mode", "yaml": "trigger: humidifier.mode_changed\noptions:\n  mode: [eco, away]\ntarget:\n  entity_id: [humidifier.h, humidifier.nomodes]\n",
+     "steps": [_st("humidifier.h", "on", {"mode": "eco"}), _st("humidifier.h", "on", {"mode": "away"}), _st("humidifier.h", "on", {"mode": "normal"}),
+               _st("humidifier.nomodes", "on", {"mode": "eco"})]},
+    {"kind": "trigger", "name": "humidifier mode missing", "yaml": "trigger: humidifier.mode_changed\ntarget:\n  entity_id: humidifier.h\n", "steps": []},
+    {"kind": "trigger", "name": "humidifier action", "yaml": "trigger: humidifier.started_drying\ntarget:\n  entity_id: humidifier.h\n",
+     "steps": [_st("humidifier.h", "on", {"action": "drying"}), _st("humidifier.h", "off", {"action": "drying"})]},
+    {"kind": "trigger", "name": "alarm armed away", "yaml": "trigger: alarm_control_panel.armed_away\ntarget:\n  entity_id: [alarm_control_panel.a, alarm_control_panel.b]\n",
+     "steps": [_st("alarm_control_panel.a", "armed_away"), _st("alarm_control_panel.b", "armed_away")]},
+    {"kind": "trigger", "name": "alarm armed", "yaml": "trigger: alarm_control_panel.armed\ntarget:\n  entity_id: alarm_control_panel.a\n",
+     "steps": [_st("alarm_control_panel.a", "arming"), _st("alarm_control_panel.a", "armed_home"), _st("alarm_control_panel.a", "armed_away")]},
+    {"kind": "trigger", "name": "timer started", "yaml": "trigger: timer.started\ntarget:\n  entity_id: timer.t\n",
+     "steps": [_st("timer.t", "active", {"last_transition": "started"}), _st("timer.t", "paused", {"last_transition": "paused"}),
+               _st("timer.t", "active", {"last_transition": "started"})]},
+    {"kind": "trigger", "name": "schedule block started", "yaml": "trigger: schedule.block_started\ntarget:\n  entity_id: schedule.s\n",
+     "steps": [_st("schedule.s", "on", {"next_event": "2026-06-15T14:00:00+00:00"}),
+               _st("schedule.s", "on", {"next_event": "2026-06-15T15:00:00+00:00"}),
+               _st("schedule.s", "on", {"next_event": "2026-06-15T15:00:00+00:00", "x": 1})]},
+    {"kind": "trigger", "name": "water heater on", "yaml": "trigger: water_heater.turned_on\ntarget:\n  entity_id: water_heater.w\n",
+     "steps": [_st("water_heater.w", "eco"), _st("water_heater.w", "gas"), _st("water_heater.w", "off"), _st("water_heater.w", "unknown")]},
+    {"kind": "trigger", "name": "climate on", "yaml": "trigger: climate.turned_on\ntarget:\n  entity_id: climate.c\n",
+     "steps": [_st("climate.c", "heat"), _st("climate.c", "cool"), _st("climate.c", "off"), _st("climate.c", "dry")]},
+    {"kind": "trigger", "name": "trigger variables", "yaml": "trigger: update.became_available\nvariables:\n  e: '{{ trigger.entity_id }}'\ntarget:\n  entity_id: update.u\n",
+     "steps": [_st("update.u", "on")]},
+    {"kind": "condition", "name": "door is open", "yaml": "condition: door.is_open\n" + DOORS,
+     "steps": [CHK, FRONT_ON, CHK, _st("binary_sensor.front_door", "unavailable"), CHK, _st("cover.front", "open", {"is_closed": False}), CHK]},
+    {"kind": "condition", "name": "door is closed all", "yaml": "condition: door.is_closed\noptions:\n  behavior: all\n" + DOORS,
+     "steps": [CHK, FRONT_ON, CHK, _st("binary_sensor.front_door", "unknown"), CHK]},
+    {"kind": "condition", "name": "door is open for", "yaml": "condition: door.is_open\noptions:\n  for: 10\n" + DOORS,
+     "steps": [CHK, FRONT_ON, CHK, {"advance": 5}, _st("binary_sensor.front_door", "on", {"x": 1}), CHK, {"advance": 6}, CHK,
+               FRONT_OFF, FRONT_ON, {"advance": 5}, CHK]},
+    {"kind": "condition", "name": "door is closed for primed", "yaml": "condition: door.is_closed\noptions:\n  for: 10\n  behavior: all\n" + DOORS,
+     "steps": [CHK, {"advance": 11}, CHK]},
+    {"kind": "condition", "name": "light is on for", "yaml": "condition: light.is_on\noptions:\n  for: 10\ntarget:\n  entity_id: light.a\n",
+     "steps": [CHK, _st("light.a", "on"), {"advance": 5}, _st("light.a", "on", {"brightness": 1}), CHK, {"advance": 6}, CHK]},
+    {"kind": "condition", "name": "door area", "yaml": "condition: door.is_open\ntarget:\n  area_id: hall\n",
+     "steps": [CHK, _st("binary_sensor.front_diag", "on"), CHK, FRONT_ON, CHK]},
+    {"kind": "condition", "name": "empty match", "yaml": "- condition: door.is_open\n  target:\n    entity_id: light.a\n"
+     "- condition: door.is_open\n  options:\n    behavior: all\n  target:\n    entity_id: light.a\n",
+     "steps": [CHK]},
+    {"kind": "condition", "name": "option selected", "yaml": "condition: select.is_option_selected\noptions:\n  option: b\ntarget:\n  entity_id: [select.s, input_select.i]\n",
+     "steps": [CHK, _st("input_select.i", "b"), CHK]},
+    {"kind": "condition", "name": "option missing", "yaml": "condition: select.is_option_selected\ntarget:\n  entity_id: select.s\n", "steps": []},
+    {"kind": "condition", "name": "text equal", "yaml": "condition: text.is_equal_to\noptions:\n  value: hi\n  behavior: all\ntarget:\n  entity_id: text.t\n",
+     "steps": [CHK, _st("text.t", "ho"), CHK]},
+    {"kind": "condition", "name": "alarm armed away", "yaml": "condition: alarm_control_panel.is_armed_away\noptions:\n  behavior: all\ntarget:\n  entity_id: [alarm_control_panel.a, alarm_control_panel.b]\n",
+     "steps": [CHK, _st("alarm_control_panel.a", "armed_away"), CHK]},
+    {"kind": "condition", "name": "water heater on", "yaml": "condition: water_heater.is_on\ntarget:\n  entity_id: water_heater.w\n",
+     "steps": [CHK, _st("water_heater.w", "eco"), CHK]},
+    {"kind": "condition", "name": "valve and switch", "yaml": "- condition: valve.is_open\n  target:\n    entity_id: valve.v\n"
+     "- condition: switch.is_off\n  target:\n    entity_id: input_boolean.ib\n",
+     "steps": [CHK, _st("valve.v", "open", {"is_closed": False}), CHK]},
+    {"kind": "condition", "name": "humidifier mode", "yaml": "condition: humidifier.is_mode\noptions:\n  mode: normal\n  for: 5\ntarget:\n  entity_id: [humidifier.h, humidifier.nomodes]\n",
+     "steps": [CHK, {"advance": 6}, CHK]},
+    {"kind": "condition", "name": "condition bad behavior", "yaml": "condition: door.is_open\noptions:\n  behavior: each\n" + DOORS, "steps": []},
+    {"kind": "condition", "name": "condition no target", "yaml": "condition: door.is_open\n", "steps": []},
+    {"kind": "condition", "name": "condition unknown key", "yaml": "condition: door.is_ajar\n" + DOORS, "steps": []},
+]
+
+
+async def setup_entity_registry(hass):
+    from pytest_homeassistant.common import MockConfigEntry
+    from homeassistant.const import EntityCategory
+    from homeassistant.helpers import area_registry as ar, device_registry as dr, entity_registry as er, label_registry as lr
+    entry = MockConfigEntry(domain="demo", entry_id="e1")
+    entry.add_to_hass(hass)
+    for name in ENTITY_REGISTRY["labels"]:
+        lr.async_get(hass).async_create(name)
+    for name in ENTITY_REGISTRY["areas"]:
+        ar.async_get(hass).async_create(name)
+    dev_reg, ent_reg = dr.async_get(hass), er.async_get(hass)
+    devices = {}
+    for d in ENTITY_REGISTRY["devices"]:
+        dev = dev_reg.async_get_or_create(config_entry_id=entry.entry_id, identifiers={("demo", d["name"])}, name=d["name"])
+        dev_reg.async_update_device(dev.id, area_id=d.get("area_id"))
+        devices[d["name"]] = dev.id
+    for i, e in enumerate(ENTITY_REGISTRY["entities"]):
+        domain = e["entity_id"].split(".")[0]
+        created = ent_reg.async_get_or_create(
+            domain, "demo", f"u{i}", config_entry=entry, device_id=devices.get(e.get("device")),
+            entity_category=EntityCategory(e["entity_category"]) if "entity_category" in e else None)
+        ent_reg.async_update_entity(created.entity_id, new_entity_id=e["entity_id"], area_id=e.get("area_id"),
+                                    labels=set(e.get("labels", [])))
+
+
+async def record_entity(cap):
+    from homeassistant.helpers import entity_registry as er, issue_registry as ir
+    out = []
+    for case in ENTITY_CASES:
+        rec = {"name": case["name"], "kind": case["kind"], "yaml": case["yaml"], "steps": []}
+        with freeze_time(START) as frozen, tempfile.TemporaryDirectory() as config_dir:
+            async with async_test_home_assistant(config_dir=config_dir) as hass:
+                await hass.config.async_set_time_zone("US/Pacific")
+                await setup_entity_registry(hass)
+                ctx = Context(id=CTX, user_id="u1")
+                for eid, (st, attrs) in ENTITY_STATES.items():
+                    hass.states.async_set(eid, st, attrs)
+                await hass.async_block_till_done()
+                calls, cb_logs = [], []
+                cap.lines.clear()
+                try:
+                    if case["kind"] == "trigger":
+                        validated = await trigger.async_validate_trigger_config(hass, cv.TRIGGER_SCHEMA(parse_yaml(case["yaml"])))
+                    else:
+                        static = parse_yaml(case["yaml"])
+                        static = static if isinstance(static, list) else [static]
+                        validated = await condition.async_validate_conditions_config(
+                            hass, [cv.CONDITION_SCHEMA(c) for c in static])
+                    rec["validated"] = enc(validated)
+                except probatio.Invalid as err:
+                    rec["error"] = str(err)
+                except Exception as err:  # noqa: BLE001
+                    rec["error"] = f"{type(err).__name__}: {err}"
+                rec["issues"] = sorted(i for d, i in ir.async_get(hass).issues if d == "homeassistant")
+                remove, checkers = None, None
+                if "error" not in rec and case["kind"] == "trigger":
+                    @callback
+                    def action(run_variables, context=None):
+                        calls.append({"vars": enc_run(run_variables), "context": context is not None and context.id == CTX})
+
+                    def log_cb(level, msg, **kwargs):
+                        cb_logs.append(f"{logging.getLevelName(level)} {msg}")
+
+                    remove = await trigger.async_initialize_triggers(hass, validated, action, "test", "Test Name", log_cb)
+                    await settle()
+                    rec["attached"] = remove is not None
+                    rec["init_logs"] = list(cb_logs)
+                elif "error" not in rec:
+                    try:
+                        checkers = [await condition.async_from_config(hass, c) for c in validated]
+                    except Exception as err:  # noqa: BLE001
+                        rec["from_config_error"] = f"{type(err).__name__}: {err}"
+                for step in case["steps"]:
+                    if "error" in rec or "from_config_error" in rec:
+                        break
+                    calls.clear()
+                    cb_logs.clear()
+                    res = {"step": step}
+                    if "set" in step:
+                        for eid, (st, attrs) in step["set"].items():
+                            hass.states.async_set(eid, st, attrs, context=ctx)
+                    elif "advance" in step:
+                        frozen.tick(timedelta(seconds=step["advance"]))
+                        async_fire_time_changed(hass)
+                    elif "remove" in step and remove is not None:
+                        remove()
+                        remove = None
+                    elif "area" in step:
+                        er.async_get(hass).async_update_entity(step["area"][0], area_id=step["area"][1])
+                    elif "check" in step:
+                        results = []
+                        for c in checkers:
+                            try:
+                                results.append(c.async_check(variables=step["check"]))
+                            except HomeAssistantError as err:
+                                results.append(f"{type(err).__name__}: {err}")
+                        res["results"] = results
+                    await settle()
+                    await hass.async_block_till_done()
+                    if case["kind"] == "trigger":
+                        res["calls"] = list(calls)
+                        res["logs"] = list(cb_logs)
+                    rec["steps"].append(res)
+                if remove is not None:
+                    remove()
+                for c in checkers or []:
+                    c.async_unload()
+                await hass.async_stop(force=True)
+        out.append(rec)
+    return out
+
+
 def enc_result(res):
     if res is None:
         return None
@@ -1476,6 +1770,10 @@ async def main():
     trigs = await record_triggers(cap)
     with open(os.path.join(out_dir, "triggers.json"), "w") as f:
         json.dump(trigs, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    ents = await record_entity(cap)
+    with open(os.path.join(out_dir, "entity.json"), "w") as f:
+        json.dump(ents, f, indent=1, ensure_ascii=False)
         f.write("\n")
     with english_translations(["homeassistant"]):
         runs = [await run_case(c, cap) for c in RUN_CASES]

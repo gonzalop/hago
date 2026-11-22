@@ -180,6 +180,7 @@ func Start(o Options) (*Instance, error) {
 	if err := m.LoadRestoreState(false); err != nil {
 		return nil, err
 	}
+	script.Shared(h).SetManager(m)
 	entries.Attach(configentries.Env{Registries: reg, Entities: m, AddComponent: cfg.Components().Add,
 		Component: func(domain string) *entity.Component {
 			if c := m.Component(domain); c != nil {

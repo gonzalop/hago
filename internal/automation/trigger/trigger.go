@@ -113,7 +113,7 @@ func (e *Env) lookup(key string) (*platform, error) {
 		}
 		rel := relativeKey(domain, key)
 		if slices.Contains(newStyle[domain], rel) {
-			// shortcut: new-style triggers come with 5i.
+			// shortcut: homeassistant's new-style triggers are not ported.
 			return nil, &core.HomeAssistantError{Msg: "hago does not support the " + key + " trigger yet"}
 		}
 		return nil, schema.Errorf("Invalid trigger '" + key + "' specified")
@@ -124,7 +124,8 @@ func (e *Env) lookup(key string) (*platform, error) {
 			return nil, schema.Errorf("Invalid trigger '" + key + "' specified")
 		}
 		if c == nil {
-			// shortcut: new-style entity triggers come with 5i.
+			// shortcut: the numerical and integration-specific
+			// entity triggers are not ported yet.
 			return nil, &core.HomeAssistantError{Msg: "hago does not support the " + key + " trigger yet"}
 		}
 		return c.platform(), nil
@@ -139,8 +140,7 @@ func (e *Env) lookup(key string) (*platform, error) {
 		return p, nil
 	}
 	// shortcut: calendar and conversation (no such integrations yet),
-	// the integrations hago lacks, new-style entity triggers (5i) and
-	// device triggers (5j).
+	// the integrations hago lacks and device triggers (5j).
 	return nil, &core.HomeAssistantError{Msg: "hago does not support " + domain + " triggers yet"}
 }
 

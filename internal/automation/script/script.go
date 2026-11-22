@@ -21,6 +21,7 @@ import (
 	"github.com/gonzalop/hago/internal/automation/trace"
 	"github.com/gonzalop/hago/internal/automation/trigger"
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/slug"
@@ -65,6 +66,7 @@ type Engine struct {
 
 	mu      sync.Mutex
 	config  condition.Config
+	manager *entity.Manager
 	scripts map[*Script]bool // top-level scripts: started before shutdown
 	debug   *debugger
 }
@@ -75,7 +77,7 @@ type Engine struct {
 // new runs are not refused then.
 func NewEngine(h *core.Hass, v *cv.V, entities *registry.EntityRegistry) *Engine {
 	e := &Engine{Hass: h, CV: v, Entities: entities, scripts: map[*Script]bool{}, debug: newDebugger()}
-	e.Cond = &condition.Env{Hass: h, Entities: e.entities, Config: e.coreConfig}
+	e.Cond = &condition.Env{Hass: h, Entities: e.entities, Config: e.coreConfig, Manager: e.entityManager}
 	e.Trig = &trigger.Env{Hass: h, Cond: e.Cond, CV: e.validatorsCV}
 	h.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) {
 		e.mu.Lock()
@@ -110,6 +112,20 @@ func (e *Engine) SetEntities(r *registry.EntityRegistry) {
 	e.mu.Lock()
 	e.Entities = r
 	e.mu.Unlock()
+}
+
+// SetManager sets the entity manager triggers and conditions resolve
+// targets with.
+func (e *Engine) SetManager(m *entity.Manager) {
+	e.mu.Lock()
+	e.manager = m
+	e.mu.Unlock()
+}
+
+func (e *Engine) entityManager() *entity.Manager {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	return e.manager
 }
 
 // SetCV sets the validators trigger blocks compile templates with.
@@ -480,13 +496,23 @@ func (s *Script) unload() {
 	s.unloaded = true
 	steps := s.steps
 	s.steps = map[int]*stepData{}
+	conds := s.conditions
+	s.conditions = nil
 	s.mu.Unlock()
+	for _, c := range conds {
+		condition.Unload(c)
+	}
 	if s.topLevel {
 		s.e.mu.Lock()
 		delete(s.e.scripts, s)
 		s.e.mu.Unlock()
 	}
 	for _, d := range steps {
+		for _, l := range d.conds {
+			for _, c := range l {
+				condition.Unload(c)
+			}
+		}
 		for _, sub := range d.scripts {
 			if sub != nil {
 				sub.unload()

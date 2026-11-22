@@ -403,6 +403,9 @@ func (e *Entity) createServiceNotFoundIssue(service string) {
 func (e *Entity) WillRemoveFromHass(ctx context.Context) {
 	e.disable(ctx, false)
 	e.script.Unload(ctx)
+	if e.cond != nil {
+		e.cond.Unload()
+	}
 }
 
 // EntityIDChanged is async_entity_id_changed: the logger follows the

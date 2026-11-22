@@ -23,6 +23,8 @@ type class struct {
 	validate func(e *Env, config *pyval.Dict) (*pyval.Dict, error)
 	// attach is async_attach_runner; options is never nil.
 	attach func(e *Env, options *pyval.Dict, run Runner, info *Info) (func(), error)
+	// attachTarget is attach for a trigger with a target.
+	attachTarget func(e *Env, options, target *pyval.Dict, run Runner, info *Info) (func(), error)
 }
 
 // classes are the ported trigger platforms with Trigger classes, by
@@ -30,7 +32,9 @@ type class struct {
 var classes map[string]map[string]*class
 
 func init() {
-	classes = map[string]map[string]*class{"sun": sunClasses(), "zone": zoneClasses()}
+	classes = entityClasses()
+	classes["sun"] = sunClasses()
+	classes["zone"] = zoneClasses()
 }
 
 // completeFields are models._TRIGGER_SCHEMA's fields over
@@ -102,6 +106,14 @@ func (c *class) attachAction(e *Env, config *pyval.Dict, action Action, info *In
 			}
 		}
 		action(info.payload(kv...), ctx)
+	}
+	if c.attachTarget != nil {
+		target, _ := config.GetStr("target")
+		td, _ := target.(*pyval.Dict)
+		if td == nil {
+			td = pyval.NewDict()
+		}
+		return c.attachTarget(e, od, td, run, info)
 	}
 	return c.attach(e, od, run, info)
 }

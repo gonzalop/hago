@@ -24,6 +24,8 @@ type platformCondition struct {
 	// options validates the options (async_validate_config).
 	options schema.Validator
 	make    func(e *Env, options *pyval.Dict) Checker
+	// makeTarget is make for a condition with a target.
+	makeTarget func(e *Env, options, target *pyval.Dict) (Checker, error)
 }
 
 // platforms are the ported condition platforms: a nil condition is one

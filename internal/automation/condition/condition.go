@@ -17,6 +17,7 @@ import (
 	"github.com/gonzalop/hago/internal/automation/trace"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
+	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/metadata"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
@@ -38,6 +39,9 @@ type Env struct {
 	// Entities returns the entity registry entity ids resolve with; nil
 	// or a nil result resolves none.
 	Entities func() *registry.EntityRegistry
+	// Manager returns the entity manager targets resolve with (nil for
+	// none).
+	Manager func() *entity.Manager
 }
 
 func (e *Env) config() Config {
@@ -193,8 +197,8 @@ func lookup(key string) (*platformCondition, error) {
 		if !metadata.HasConditions(domain) {
 			return nil, &core.HomeAssistantError{Msg: "Integration '" + domain + "' does not provide condition support"}
 		}
-		// shortcut: only the classic sun and zone conditions are ported;
-		// device conditions wait for 5j, new-style entity conditions for 5i.
+		// shortcut: the entity condition platforms of integrations hago
+		// lacks; device conditions wait for 5j.
 		return nil, &core.HomeAssistantError{Msg: "hago does not support " + domain + " conditions yet"}
 	}
 	rel := relativeKey(domain, key)
@@ -203,7 +207,8 @@ func lookup(key string) (*platformCondition, error) {
 		return nil, schema.Errorf("Invalid condition '" + key + "' specified")
 	}
 	if c == nil {
-		// shortcut: see above.
+		// shortcut: the numerical and integration-specific entity
+		// conditions are not ported yet.
 		return nil, &core.HomeAssistantError{Msg: "hago does not support the " + key + " condition yet"}
 	}
 	return c, nil
@@ -367,6 +372,17 @@ func (e *Env) fromConfig(config *pyval.Dict) (Checker, error) {
 	if p != nil {
 		options, _ := config.GetStr("options")
 		od, _ := options.(*pyval.Dict)
+		if p.makeTarget != nil {
+			target, _ := config.GetStr("target")
+			td, _ := target.(*pyval.Dict)
+			if td == nil {
+				td = pyval.NewDict()
+			}
+			if od == nil {
+				od = pyval.NewDict()
+			}
+			return p.makeTarget(e, od, td)
+		}
 		return p.make(e, od), nil
 	}
 	switch k {
@@ -420,9 +436,35 @@ func (e *Env) fromConfig(config *pyval.Dict) (Checker, error) {
 	return nil, &core.HomeAssistantError{Msg: `Invalid condition "` + k + `" specified`}
 }
 
+// Unloader is a checker holding resources until unloaded (async_unload).
+type Unloader interface{ Unload() }
+
+// Unload is ConditionChecker.async_unload: it releases what c holds.
+func Unload(c Checker) {
+	if u, ok := c.(Unloader); ok {
+		u.Unload()
+	}
+}
+
+// Unload implements Unloader.
+func (t traced) Unload() { Unload(t.c) }
+
+// group is a checker of child checkers, unloaded with it.
+type group struct {
+	CheckerFunc
+	children []Checker
+}
+
+// Unload implements Unloader.
+func (g *group) Unload() {
+	for _, c := range g.children {
+		Unload(c)
+	}
+}
+
 // compound is the and/or/not condition checkers.
 func compound(typ string, checks []Checker) Checker {
-	return CheckerFunc(func(ctx context.Context, vars map[string]any) (Result, error) {
+	return &group{children: checks, CheckerFunc: func(ctx context.Context, vars map[string]any) (Result, error) {
 		var errs []Error
 		for i, c := range checks {
 			r, err := c.Check(trace.WithPath(ctx, "conditions", strconv.Itoa(i)), vars)
@@ -447,7 +489,7 @@ func compound(typ string, checks []Checker) Checker {
 			return False, &Container{Type: typ, Errors: errs}
 		}
 		return boolResult(typ != "or"), nil
-	})
+	}}
 }
 
 // ConditionsChecker is the ConditionsChecker of automations: the AND of a
@@ -466,11 +508,19 @@ func (e *Env) ConditionsFromConfig(configs *pyval.List, log func(msg string), na
 	for _, x := range configs.Items {
 		ch, err := e.FromConfig(x.(*pyval.Dict))
 		if err != nil {
+			c.Unload()
 			return nil, err
 		}
 		c.checks = append(c.checks, ch)
 	}
 	return c, nil
+}
+
+// Unload is async_unload of the conditions.
+func (c *ConditionsChecker) Unload() {
+	for _, ch := range c.checks {
+		Unload(ch)
+	}
 }
 
 // Check is async_check: false at the first false condition; condition

@@ -1,0 +1,4342 @@
+[
+ {
+  "name": "door opened",
+  "kind": "trigger",
+  "yaml": "trigger: door.opened\ntarget:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "door.opened",
+        "description": "state of binary_sensor.front_door",
+        "entity_id": "binary_sensor.front_door",
+        "from_state": {
+         "!state": [
+          "binary_sensor.front_door",
+          "off",
+          {
+           "device_class": "door"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "binary_sensor.front_door",
+          "on",
+          {
+           "device_class": "door"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "on",
+       {
+        "device_class": "door",
+        "x": 1
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.back_door": [
+       "unavailable",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.back_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "cover.front": [
+       "open",
+       {
+        "device_class": "door",
+        "is_closed": false
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "door.opened",
+        "description": "state of cover.front",
+        "entity_id": "cover.front",
+        "from_state": {
+         "!state": [
+          "cover.front",
+          "closed",
+          {
+           "device_class": "door",
+           "is_closed": true
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "cover.front",
+          "open",
+          {
+           "device_class": "door",
+           "is_closed": false
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.hall_motion": [
+       "on",
+       {
+        "device_class": "motion"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "cover.front": [
+       "closed",
+       {
+        "device_class": "door",
+        "is_closed": null
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "cover.front": [
+       "open",
+       {
+        "device_class": "door",
+        "is_closed": false
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "door.opened",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "binary_sensor.front_door",
+      "binary_sensor.back_door",
+      "cover.front",
+      "binary_sensor.hall_motion"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "door closed all",
+  "kind": "trigger",
+  "yaml": "trigger: door.closed\noptions:\n  behavior: all\ntarget:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.back_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "off",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.back_door": [
+       "off",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "door.closed",
+        "description": "state of binary_sensor.back_door",
+        "entity_id": "binary_sensor.back_door",
+        "from_state": {
+         "!state": [
+          "binary_sensor.back_door",
+          "on",
+          {
+           "device_class": "door"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "binary_sensor.back_door",
+          "off",
+          {
+           "device_class": "door"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "cover.front": [
+       "unavailable",
+       {
+        "device_class": "door",
+        "is_closed": true
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "off",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "door.closed",
+        "description": "state of binary_sensor.front_door",
+        "entity_id": "binary_sensor.front_door",
+        "from_state": {
+         "!state": [
+          "binary_sensor.front_door",
+          "on",
+          {
+           "device_class": "door"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "binary_sensor.front_door",
+          "off",
+          {
+           "device_class": "door"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "door.closed",
+    "options": {
+     "behavior": "all"
+    },
+    "target": {
+     "entity_id": [
+      "binary_sensor.front_door",
+      "binary_sensor.back_door",
+      "cover.front",
+      "binary_sensor.hall_motion"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "door opened first for",
+  "kind": "trigger",
+  "yaml": "trigger: door.opened\noptions:\n  behavior: first\n  for: 5\ntarget:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.back_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "door.opened",
+        "description": "state of binary_sensor.front_door",
+        "entity_id": "binary_sensor.front_door",
+        "from_state": {
+         "!state": [
+          "binary_sensor.front_door",
+          "off",
+          {
+           "device_class": "door"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "binary_sensor.front_door",
+          "on",
+          {
+           "device_class": "door"
+          }
+         ]
+        },
+        "for": {
+         "!timedelta": 5.0
+        }
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "off",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.back_door": [
+       "off",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 2
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "off",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 5
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "door.opened",
+    "options": {
+     "behavior": "first",
+     "for": {
+      "!timedelta": 5.0
+     }
+    },
+    "target": {
+     "entity_id": [
+      "binary_sensor.front_door",
+      "binary_sensor.back_door",
+      "cover.front",
+      "binary_sensor.hall_motion"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "door opened each for",
+  "kind": "trigger",
+  "yaml": "trigger: door.opened\noptions:\n  for:\n    seconds: 2\ntarget:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.back_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.back_door": [
+       "unavailable",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 2
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "door.opened",
+        "description": "state of binary_sensor.front_door",
+        "entity_id": "binary_sensor.front_door",
+        "from_state": {
+         "!state": [
+          "binary_sensor.front_door",
+          "off",
+          {
+           "device_class": "door"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "binary_sensor.front_door",
+          "on",
+          {
+           "device_class": "door"
+          }
+         ]
+        },
+        "for": {
+         "!timedelta": 2.0
+        }
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "remove": true
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "off",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "door.opened",
+    "options": {
+     "for": {
+      "!timedelta": 2.0
+     },
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "binary_sensor.front_door",
+      "binary_sensor.back_door",
+      "cover.front",
+      "binary_sensor.hall_motion"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "door opened all for",
+  "kind": "trigger",
+  "yaml": "trigger: door.opened\noptions:\n  behavior: all\n  for: 2\ntarget:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door]\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.back_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "off",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 2
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "door.opened",
+        "description": "state of binary_sensor.front_door",
+        "entity_id": "binary_sensor.front_door",
+        "from_state": {
+         "!state": [
+          "binary_sensor.front_door",
+          "off",
+          {
+           "device_class": "door"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "binary_sensor.front_door",
+          "on",
+          {
+           "device_class": "door"
+          }
+         ]
+        },
+        "for": {
+         "!timedelta": 2.0
+        }
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "door.opened",
+    "options": {
+     "behavior": "all",
+     "for": {
+      "!timedelta": 2.0
+     }
+    },
+    "target": {
+     "entity_id": [
+      "binary_sensor.front_door",
+      "binary_sensor.back_door"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "door area",
+  "kind": "trigger",
+  "yaml": "trigger: door.opened\ntarget:\n  area_id: hall\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_diag": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.hall_motion": [
+       "on",
+       {
+        "device_class": "motion"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "door.opened",
+        "description": "state of binary_sensor.front_door",
+        "entity_id": "binary_sensor.front_door",
+        "from_state": {
+         "!state": [
+          "binary_sensor.front_door",
+          "off",
+          {
+           "device_class": "door"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "binary_sensor.front_door",
+          "on",
+          {
+           "device_class": "door"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "door.opened",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "area_id": [
+      "hall"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "garage label",
+  "kind": "trigger",
+  "yaml": "trigger: garage_door.opened\ntarget:\n  label_id: doors\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "cover.garage_door": [
+       "open",
+       {
+        "device_class": "garage",
+        "is_closed": false
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "garage_door.opened",
+        "description": "state of cover.garage_door",
+        "entity_id": "cover.garage_door",
+        "from_state": {
+         "!state": [
+          "cover.garage_door",
+          "closed",
+          {
+           "device_class": "garage",
+           "is_closed": true
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "cover.garage_door",
+          "open",
+          {
+           "device_class": "garage",
+           "is_closed": false
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "cover.front": [
+       "open",
+       {
+        "device_class": "door",
+        "is_closed": false
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "garage_door.opened",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "label_id": [
+      "doors"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "door area moved",
+  "kind": "trigger",
+  "yaml": "trigger: door.opened\ntarget:\n  area_id: garage\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "binary_sensor.back_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.back_door": [
+       "off",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "area": [
+      "binary_sensor.back_door",
+      "garage"
+     ]
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.back_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "door.opened",
+        "description": "state of binary_sensor.back_door",
+        "entity_id": "binary_sensor.back_door",
+        "from_state": {
+         "!state": [
+          "binary_sensor.back_door",
+          "off",
+          {
+           "device_class": "door"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "binary_sensor.back_door",
+          "on",
+          {
+           "device_class": "door"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.back_door": [
+       "off",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "area": [
+      "binary_sensor.back_door",
+      null
+     ]
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.back_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "door.opened",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "area_id": [
+      "garage"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "door exclude",
+  "kind": "trigger",
+  "yaml": "trigger: door.opened\ntarget:\n  area_id: hall\n  exclude:\n    entity_id: binary_sensor.front_door\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "door.opened",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "area_id": [
+      "hall"
+     ],
+     "exclude": {
+      "entity_id": [
+       "binary_sensor.front_door"
+      ]
+     }
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "behavior any",
+  "kind": "trigger",
+  "yaml": "trigger: door.opened\noptions:\n  behavior: any\ntarget:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n",
+  "steps": [],
+  "validated": [
+   {
+    "platform": "door.opened",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "binary_sensor.front_door",
+      "binary_sensor.back_door",
+      "cover.front",
+      "binary_sensor.hall_motion"
+     ]
+    }
+   }
+  ],
+  "issues": [
+   "deprecated_trigger_behavior_any"
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "behavior last",
+  "kind": "trigger",
+  "yaml": "trigger: door.opened\noptions:\n  behavior: last\ntarget:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n",
+  "steps": [],
+  "validated": [
+   {
+    "platform": "door.opened",
+    "options": {
+     "behavior": "all"
+    },
+    "target": {
+     "entity_id": [
+      "binary_sensor.front_door",
+      "binary_sensor.back_door",
+      "cover.front",
+      "binary_sensor.hall_motion"
+     ]
+    }
+   }
+  ],
+  "issues": [
+   "deprecated_trigger_behavior_last"
+  ],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "no target",
+  "kind": "trigger",
+  "yaml": "trigger: door.opened\n",
+  "steps": [],
+  "error": "required key not provided at '[0].target'",
+  "issues": []
+ },
+ {
+  "name": "empty target",
+  "kind": "trigger",
+  "yaml": "trigger: door.opened\ntarget: {}\n",
+  "steps": [],
+  "validated": [
+   {
+    "platform": "door.opened",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {}
+   }
+  ],
+  "issues": [],
+  "attached": false,
+  "init_logs": [
+   "ERROR Got error 'Target selector {} does not have any selectors defined' when setting up triggers for"
+  ]
+ },
+ {
+  "name": "bad behavior",
+  "kind": "trigger",
+  "yaml": "trigger: door.opened\noptions:\n  behavior: most\ntarget:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n",
+  "steps": [],
+  "error": "value must be one of ['all', 'each', 'first'] at '[0].options.behavior'",
+  "issues": []
+ },
+ {
+  "name": "bad for",
+  "kind": "trigger",
+  "yaml": "trigger: door.opened\noptions:\n  for: -1\ntarget:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n",
+  "steps": [],
+  "error": "Time period should be positive at '[0].options.for'",
+  "issues": []
+ },
+ {
+  "name": "extra option",
+  "kind": "trigger",
+  "yaml": "trigger: door.opened\noptions:\n  x: 1\ntarget:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n",
+  "steps": [],
+  "error": "not a valid option at '[0].options.x'",
+  "issues": []
+ },
+ {
+  "name": "top level field",
+  "kind": "trigger",
+  "yaml": "trigger: door.opened\nbehavior: all\ntarget:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n",
+  "steps": [],
+  "error": "not a valid option at '[0].behavior'",
+  "issues": []
+ },
+ {
+  "name": "unknown key",
+  "kind": "trigger",
+  "yaml": "trigger: door.ajar\ntarget:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n",
+  "steps": [],
+  "error": "Invalid trigger 'door.ajar' specified at '[0]'",
+  "issues": []
+ },
+ {
+  "name": "legacy key",
+  "kind": "trigger",
+  "yaml": "trigger: door\ntarget:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n",
+  "steps": [],
+  "error": "Invalid trigger 'door' specified at '[0]'",
+  "issues": []
+ },
+ {
+  "name": "light on off",
+  "kind": "trigger",
+  "yaml": "- trigger: light.turned_on\n  target:\n    entity_id: light.a\n- trigger: light.turned_off\n  id: 'off'\n  target:\n    entity_id: light.a\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "light.turned_on",
+        "description": "state of light.a",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {}
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {
+        "brightness": 3
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "off",
+        "idx": "1",
+        "alias": null,
+        "platform": "light.turned_off",
+        "description": "state of light.a",
+        "entity_id": "light.a",
+        "from_state": {
+         "!state": [
+          "light.a",
+          "on",
+          {
+           "brightness": 3
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.a",
+          "off",
+          {}
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "unknown",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "light.turned_on",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "light.a"
+     ]
+    }
+   },
+   {
+    "id": "off",
+    "platform": "light.turned_off",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "light.a"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "lock locked",
+  "kind": "trigger",
+  "yaml": "trigger: lock.locked\ntarget:\n  entity_id: lock.a\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "lock.a": [
+       "locking",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "lock.a": [
+       "locked",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "lock.locked",
+        "description": "state of lock.a",
+        "entity_id": "lock.a",
+        "from_state": {
+         "!state": [
+          "lock.a",
+          "locking",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "lock.a",
+          "locked",
+          {}
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "lock.a": [
+       "unlocked",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "lock.locked",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "lock.a"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "switch input boolean",
+  "kind": "trigger",
+  "yaml": "trigger: switch.turned_on\ntarget:\n  entity_id: [switch.s, input_boolean.ib, light.a]\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "input_boolean.ib": [
+       "on",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "switch.turned_on",
+        "description": "state of input_boolean.ib",
+        "entity_id": "input_boolean.ib",
+        "from_state": {
+         "!state": [
+          "input_boolean.ib",
+          "off",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "input_boolean.ib",
+          "on",
+          {}
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "switch.s": [
+       "on",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "switch.turned_on",
+        "description": "state of switch.s",
+        "entity_id": "switch.s",
+        "from_state": {
+         "!state": [
+          "switch.s",
+          "off",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "switch.s",
+          "on",
+          {}
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "switch.turned_on",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "switch.s",
+      "input_boolean.ib",
+      "light.a"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "valve opened",
+  "kind": "trigger",
+  "yaml": "trigger: valve.opened\ntarget:\n  entity_id: valve.v\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "valve.v": [
+       "opening",
+       {
+        "is_closed": true
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "valve.v": [
+       "open",
+       {
+        "is_closed": false
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "valve.opened",
+        "description": "state of valve.v",
+        "entity_id": "valve.v",
+        "from_state": {
+         "!state": [
+          "valve.v",
+          "opening",
+          {
+           "is_closed": true
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "valve.v",
+          "open",
+          {
+           "is_closed": false
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "valve.v": [
+       "closed",
+       {
+        "is_closed": null
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "valve.v": [
+       "open",
+       {
+        "is_closed": false
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "valve.opened",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "valve.v"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "event received",
+  "kind": "trigger",
+  "yaml": "trigger: event.received\noptions:\n  event_type: press\ntarget:\n  entity_id: event.e\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "event.e": [
+       "2026-06-15T12:00:01.000+00:00",
+       {
+        "event_type": "press",
+        "event_types": [
+         "press",
+         "hold"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "event.received",
+        "description": "state of event.e",
+        "entity_id": "event.e",
+        "from_state": {
+         "!state": [
+          "event.e",
+          "unknown",
+          {
+           "event_type": null,
+           "event_types": [
+            "press",
+            "hold"
+           ]
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "event.e",
+          "2026-06-15T12:00:01.000+00:00",
+          {
+           "event_type": "press",
+           "event_types": [
+            "press",
+            "hold"
+           ]
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "event.e": [
+       "2026-06-15T12:00:02.000+00:00",
+       {
+        "event_type": "hold",
+        "event_types": [
+         "press",
+         "hold"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "event.e": [
+       "2026-06-15T12:00:03.000+00:00",
+       {
+        "event_type": "press",
+        "event_types": [
+         "press",
+         "hold"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "event.received",
+        "description": "state of event.e",
+        "entity_id": "event.e",
+        "from_state": {
+         "!state": [
+          "event.e",
+          "2026-06-15T12:00:02.000+00:00",
+          {
+           "event_type": "hold",
+           "event_types": [
+            "press",
+            "hold"
+           ]
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "event.e",
+          "2026-06-15T12:00:03.000+00:00",
+          {
+           "event_type": "press",
+           "event_types": [
+            "press",
+            "hold"
+           ]
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "event.e": [
+       "unavailable",
+       {
+        "event_type": null,
+        "event_types": [
+         "press",
+         "hold"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "event.e": [
+       "2026-06-15T12:00:04.000+00:00",
+       {
+        "event_type": "press",
+        "event_types": [
+         "press",
+         "hold"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "event.received",
+    "options": {
+     "event_type": [
+      "press"
+     ]
+    },
+    "target": {
+     "entity_id": [
+      "event.e"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "event no type",
+  "kind": "trigger",
+  "yaml": "trigger: event.received\ntarget:\n  entity_id: event.e\n",
+  "steps": [],
+  "error": "required key not provided at '[0].options'",
+  "issues": []
+ },
+ {
+  "name": "event behavior",
+  "kind": "trigger",
+  "yaml": "trigger: event.received\noptions:\n  event_type: [press]\n  behavior: all\ntarget:\n  entity_id: event.e\n",
+  "steps": [],
+  "error": "not a valid option at '[0].options.behavior'",
+  "issues": []
+ },
+ {
+  "name": "scene activated",
+  "kind": "trigger",
+  "yaml": "trigger: scene.activated\ntarget:\n  entity_id: scene.s\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "scene.s": [
+       "2026-06-15T12:00:01.000+00:00",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "scene.activated",
+        "description": "state of scene.s",
+        "entity_id": "scene.s",
+        "from_state": {
+         "!state": [
+          "scene.s",
+          "unknown",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "scene.s",
+          "2026-06-15T12:00:01.000+00:00",
+          {}
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "scene.s": [
+       "2026-06-15T12:00:01.000+00:00",
+       {
+        "x": 1
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "scene.s": [
+       "unavailable",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "scene.s": [
+       "2026-06-15T12:00:02.000+00:00",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "scene.activated",
+    "options": {},
+    "target": {
+     "entity_id": [
+      "scene.s"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "selection changed",
+  "kind": "trigger",
+  "yaml": "trigger: select.selection_changed\ntarget:\n  entity_id: [select.s, input_select.i]\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "select.s": [
+       "b",
+       {
+        "options": [
+         "a",
+         "b"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "select.selection_changed",
+        "description": "state of select.s",
+        "entity_id": "select.s",
+        "from_state": {
+         "!state": [
+          "select.s",
+          "a",
+          {
+           "options": [
+            "a",
+            "b"
+           ]
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "select.s",
+          "b",
+          {
+           "options": [
+            "a",
+            "b"
+           ]
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "input_select.i": [
+       "b",
+       {
+        "options": [
+         "a",
+         "b"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "select.selection_changed",
+        "description": "state of input_select.i",
+        "entity_id": "input_select.i",
+        "from_state": {
+         "!state": [
+          "input_select.i",
+          "a",
+          {
+           "options": [
+            "a",
+            "b"
+           ]
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "input_select.i",
+          "b",
+          {
+           "options": [
+            "a",
+            "b"
+           ]
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "select.s": [
+       "unknown",
+       {
+        "options": [
+         "a",
+         "b"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "select.s": [
+       "a",
+       {
+        "options": [
+         "a",
+         "b"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "select.selection_changed",
+    "options": {},
+    "target": {
+     "entity_id": [
+      "select.s",
+      "input_select.i"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "text changed",
+  "kind": "trigger",
+  "yaml": "trigger: text.changed\ntarget:\n  entity_id: text.t\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "text.t": [
+       "ho",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "text.changed",
+        "description": "state of text.t",
+        "entity_id": "text.t",
+        "from_state": {
+         "!state": [
+          "text.t",
+          "hi",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "text.t",
+          "ho",
+          {}
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "text.t": [
+       "ho",
+       {
+        "x": 1
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "text.changed",
+    "options": {},
+    "target": {
+     "entity_id": [
+      "text.t"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "humidifier mode",
+  "kind": "trigger",
+  "yaml": "trigger: humidifier.mode_changed\noptions:\n  mode: [eco, away]\ntarget:\n  entity_id: [humidifier.h, humidifier.nomodes]\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "humidifier.h": [
+       "on",
+       {
+        "mode": "eco",
+        "action": "idle",
+        "supported_features": 1
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "humidifier.mode_changed",
+        "description": "state of humidifier.h",
+        "entity_id": "humidifier.h",
+        "from_state": {
+         "!state": [
+          "humidifier.h",
+          "on",
+          {
+           "mode": "normal",
+           "action": "idle",
+           "supported_features": 1
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "humidifier.h",
+          "on",
+          {
+           "mode": "eco",
+           "action": "idle",
+           "supported_features": 1
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "humidifier.h": [
+       "on",
+       {
+        "mode": "away",
+        "action": "idle",
+        "supported_features": 1
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "humidifier.h": [
+       "on",
+       {
+        "mode": "normal",
+        "action": "idle",
+        "supported_features": 1
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "humidifier.nomodes": [
+       "on",
+       {
+        "mode": "eco",
+        "supported_features": 0
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "humidifier.mode_changed",
+    "options": {
+     "mode": [
+      "eco",
+      "away"
+     ],
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "humidifier.h",
+      "humidifier.nomodes"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "humidifier mode missing",
+  "kind": "trigger",
+  "yaml": "trigger: humidifier.mode_changed\ntarget:\n  entity_id: humidifier.h\n",
+  "steps": [],
+  "error": "required key not provided at '[0].options'",
+  "issues": []
+ },
+ {
+  "name": "humidifier action",
+  "kind": "trigger",
+  "yaml": "trigger: humidifier.started_drying\ntarget:\n  entity_id: humidifier.h\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "humidifier.h": [
+       "on",
+       {
+        "mode": "normal",
+        "action": "drying",
+        "supported_features": 1
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "humidifier.started_drying",
+        "description": "state of humidifier.h",
+        "entity_id": "humidifier.h",
+        "from_state": {
+         "!state": [
+          "humidifier.h",
+          "on",
+          {
+           "mode": "normal",
+           "action": "idle",
+           "supported_features": 1
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "humidifier.h",
+          "on",
+          {
+           "mode": "normal",
+           "action": "drying",
+           "supported_features": 1
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "humidifier.h": [
+       "off",
+       {
+        "mode": "normal",
+        "action": "drying",
+        "supported_features": 1
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "humidifier.started_drying",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "humidifier.h"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "alarm armed away",
+  "kind": "trigger",
+  "yaml": "trigger: alarm_control_panel.armed_away\ntarget:\n  entity_id: [alarm_control_panel.a, alarm_control_panel.b]\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "alarm_control_panel.a": [
+       "armed_away",
+       {
+        "supported_features": 2
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "alarm_control_panel.armed_away",
+        "description": "state of alarm_control_panel.a",
+        "entity_id": "alarm_control_panel.a",
+        "from_state": {
+         "!state": [
+          "alarm_control_panel.a",
+          "disarmed",
+          {
+           "supported_features": 2
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "alarm_control_panel.a",
+          "armed_away",
+          {
+           "supported_features": 2
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "alarm_control_panel.b": [
+       "armed_away",
+       {
+        "supported_features": 1
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "alarm_control_panel.armed_away",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "alarm_control_panel.a",
+      "alarm_control_panel.b"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "alarm armed",
+  "kind": "trigger",
+  "yaml": "trigger: alarm_control_panel.armed\ntarget:\n  entity_id: alarm_control_panel.a\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "alarm_control_panel.a": [
+       "arming",
+       {
+        "supported_features": 2
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "alarm_control_panel.a": [
+       "armed_home",
+       {
+        "supported_features": 2
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "alarm_control_panel.armed",
+        "description": "state of alarm_control_panel.a",
+        "entity_id": "alarm_control_panel.a",
+        "from_state": {
+         "!state": [
+          "alarm_control_panel.a",
+          "arming",
+          {
+           "supported_features": 2
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "alarm_control_panel.a",
+          "armed_home",
+          {
+           "supported_features": 2
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "alarm_control_panel.a": [
+       "armed_away",
+       {
+        "supported_features": 2
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "alarm_control_panel.armed",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "alarm_control_panel.a"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "timer started",
+  "kind": "trigger",
+  "yaml": "trigger: timer.started\ntarget:\n  entity_id: timer.t\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "timer.t": [
+       "active",
+       {
+        "last_transition": "started"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "timer.started",
+        "description": "state of timer.t",
+        "entity_id": "timer.t",
+        "from_state": {
+         "!state": [
+          "timer.t",
+          "idle",
+          {
+           "last_transition": null
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "timer.t",
+          "active",
+          {
+           "last_transition": "started"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "timer.t": [
+       "paused",
+       {
+        "last_transition": "paused"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "timer.t": [
+       "active",
+       {
+        "last_transition": "started"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "timer.started",
+        "description": "state of timer.t",
+        "entity_id": "timer.t",
+        "from_state": {
+         "!state": [
+          "timer.t",
+          "paused",
+          {
+           "last_transition": "paused"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "timer.t",
+          "active",
+          {
+           "last_transition": "started"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "timer.started",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "timer.t"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "schedule block started",
+  "kind": "trigger",
+  "yaml": "trigger: schedule.block_started\ntarget:\n  entity_id: schedule.s\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "schedule.s": [
+       "on",
+       {
+        "next_event": "2026-06-15T14:00:00+00:00"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "schedule.block_started",
+        "description": "state of schedule.s",
+        "entity_id": "schedule.s",
+        "from_state": {
+         "!state": [
+          "schedule.s",
+          "off",
+          {
+           "next_event": "2026-06-15T13:00:00+00:00"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "schedule.s",
+          "on",
+          {
+           "next_event": "2026-06-15T14:00:00+00:00"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "schedule.s": [
+       "on",
+       {
+        "next_event": "2026-06-15T15:00:00+00:00"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "schedule.block_started",
+        "description": "state of schedule.s",
+        "entity_id": "schedule.s",
+        "from_state": {
+         "!state": [
+          "schedule.s",
+          "on",
+          {
+           "next_event": "2026-06-15T14:00:00+00:00"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "schedule.s",
+          "on",
+          {
+           "next_event": "2026-06-15T15:00:00+00:00"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "schedule.s": [
+       "on",
+       {
+        "next_event": "2026-06-15T15:00:00+00:00",
+        "x": 1
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "schedule.block_started",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "schedule.s"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "water heater on",
+  "kind": "trigger",
+  "yaml": "trigger: water_heater.turned_on\ntarget:\n  entity_id: water_heater.w\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "water_heater.w": [
+       "eco",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "water_heater.turned_on",
+        "description": "state of water_heater.w",
+        "entity_id": "water_heater.w",
+        "from_state": {
+         "!state": [
+          "water_heater.w",
+          "off",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "water_heater.w",
+          "eco",
+          {}
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "water_heater.w": [
+       "gas",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "water_heater.w": [
+       "off",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "water_heater.w": [
+       "unknown",
+       {}
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "water_heater.turned_on",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "water_heater.w"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "climate on",
+  "kind": "trigger",
+  "yaml": "trigger: climate.turned_on\ntarget:\n  entity_id: climate.c\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "climate.c": [
+       "heat",
+       {
+        "hvac_action": "off"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "climate.turned_on",
+        "description": "state of climate.c",
+        "entity_id": "climate.c",
+        "from_state": {
+         "!state": [
+          "climate.c",
+          "off",
+          {
+           "hvac_action": "off"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "climate.c",
+          "heat",
+          {
+           "hvac_action": "off"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "climate.c": [
+       "cool",
+       {
+        "hvac_action": "off"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "climate.c": [
+       "off",
+       {
+        "hvac_action": "off"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "climate.c": [
+       "dry",
+       {
+        "hvac_action": "off"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "climate.turned_on",
+        "description": "state of climate.c",
+        "entity_id": "climate.c",
+        "from_state": {
+         "!state": [
+          "climate.c",
+          "off",
+          {
+           "hvac_action": "off"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "climate.c",
+          "dry",
+          {
+           "hvac_action": "off"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "climate.turned_on",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "climate.c"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "trigger variables",
+  "kind": "trigger",
+  "yaml": "trigger: update.became_available\nvariables:\n  e: '{{ trigger.entity_id }}'\ntarget:\n  entity_id: update.u\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "update.u": [
+       "on",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "update.became_available",
+        "description": "state of update.u",
+        "entity_id": "update.u",
+        "from_state": {
+         "!state": [
+          "update.u",
+          "off",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "update.u",
+          "on",
+          {}
+         ]
+        },
+        "for": null
+       },
+       "e": "update.u"
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "variables": {
+     "!vars": {
+      "e": {
+       "!template": "{{ trigger.entity_id }}"
+      }
+     }
+    },
+    "platform": "update.became_available",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "update.u"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "door is open",
+  "kind": "condition",
+  "yaml": "condition: door.is_open\ntarget:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "unavailable",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "cover.front": [
+       "open",
+       {
+        "device_class": "door",
+        "is_closed": false
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "door.is_open",
+    "options": {
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "binary_sensor.front_door",
+      "binary_sensor.back_door",
+      "cover.front",
+      "binary_sensor.hall_motion"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "door is closed all",
+  "kind": "condition",
+  "yaml": "condition: door.is_closed\noptions:\n  behavior: all\ntarget:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "unknown",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "door.is_closed",
+    "options": {
+     "behavior": "all"
+    },
+    "target": {
+     "entity_id": [
+      "binary_sensor.front_door",
+      "binary_sensor.back_door",
+      "cover.front",
+      "binary_sensor.hall_motion"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "door is open for",
+  "kind": "condition",
+  "yaml": "condition: door.is_open\noptions:\n  for: 10\ntarget:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   },
+   {
+    "step": {
+     "advance": 5
+    }
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "on",
+       {
+        "device_class": "door",
+        "x": 1
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   },
+   {
+    "step": {
+     "advance": 6
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "off",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "advance": 5
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "door.is_open",
+    "options": {
+     "for": {
+      "!timedelta": 10.0
+     },
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "binary_sensor.front_door",
+      "binary_sensor.back_door",
+      "cover.front",
+      "binary_sensor.hall_motion"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "door is closed for primed",
+  "kind": "condition",
+  "yaml": "condition: door.is_closed\noptions:\n  for: 10\n  behavior: all\ntarget:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   },
+   {
+    "step": {
+     "advance": 11
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "door.is_closed",
+    "options": {
+     "for": {
+      "!timedelta": 10.0
+     },
+     "behavior": "all"
+    },
+    "target": {
+     "entity_id": [
+      "binary_sensor.front_door",
+      "binary_sensor.back_door",
+      "cover.front",
+      "binary_sensor.hall_motion"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "light is on for",
+  "kind": "condition",
+  "yaml": "condition: light.is_on\noptions:\n  for: 10\ntarget:\n  entity_id: light.a\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "advance": 5
+    }
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {
+        "brightness": 1
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   },
+   {
+    "step": {
+     "advance": 6
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "light.is_on",
+    "options": {
+     "for": {
+      "!timedelta": 10.0
+     },
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "light.a"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "door area",
+  "kind": "condition",
+  "yaml": "condition: door.is_open\ntarget:\n  area_id: hall\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_diag": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "binary_sensor.front_door": [
+       "on",
+       {
+        "device_class": "door"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "door.is_open",
+    "options": {
+     "behavior": "any"
+    },
+    "target": {
+     "area_id": [
+      "hall"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "empty match",
+  "kind": "condition",
+  "yaml": "- condition: door.is_open\n  target:\n    entity_id: light.a\n- condition: door.is_open\n  options:\n    behavior: all\n  target:\n    entity_id: light.a\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false,
+     true
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "door.is_open",
+    "options": {
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "light.a"
+     ]
+    }
+   },
+   {
+    "condition": "door.is_open",
+    "options": {
+     "behavior": "all"
+    },
+    "target": {
+     "entity_id": [
+      "light.a"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "option selected",
+  "kind": "condition",
+  "yaml": "condition: select.is_option_selected\noptions:\n  option: b\ntarget:\n  entity_id: [select.s, input_select.i]\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "input_select.i": [
+       "b",
+       {
+        "options": [
+         "a",
+         "b"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "select.is_option_selected",
+    "options": {
+     "option": [
+      "b"
+     ],
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "select.s",
+      "input_select.i"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "option missing",
+  "kind": "condition",
+  "yaml": "condition: select.is_option_selected\ntarget:\n  entity_id: select.s\n",
+  "steps": [],
+  "error": "required key not provided at '[0].options'",
+  "issues": []
+ },
+ {
+  "name": "text equal",
+  "kind": "condition",
+  "yaml": "condition: text.is_equal_to\noptions:\n  value: hi\n  behavior: all\ntarget:\n  entity_id: text.t\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "text.t": [
+       "ho",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "text.is_equal_to",
+    "options": {
+     "value": "hi",
+     "behavior": "all"
+    },
+    "target": {
+     "entity_id": [
+      "text.t"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "alarm armed away",
+  "kind": "condition",
+  "yaml": "condition: alarm_control_panel.is_armed_away\noptions:\n  behavior: all\ntarget:\n  entity_id: [alarm_control_panel.a, alarm_control_panel.b]\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "alarm_control_panel.a": [
+       "armed_away",
+       {
+        "supported_features": 2
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "alarm_control_panel.is_armed_away",
+    "options": {
+     "behavior": "all"
+    },
+    "target": {
+     "entity_id": [
+      "alarm_control_panel.a",
+      "alarm_control_panel.b"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "water heater on",
+  "kind": "condition",
+  "yaml": "condition: water_heater.is_on\ntarget:\n  entity_id: water_heater.w\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "water_heater.w": [
+       "eco",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "water_heater.is_on",
+    "options": {
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "water_heater.w"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "valve and switch",
+  "kind": "condition",
+  "yaml": "- condition: valve.is_open\n  target:\n    entity_id: valve.v\n- condition: switch.is_off\n  target:\n    entity_id: input_boolean.ib\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false,
+     true
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "valve.v": [
+       "open",
+       {
+        "is_closed": false
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true,
+     true
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "valve.is_open",
+    "options": {
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "valve.v"
+     ]
+    }
+   },
+   {
+    "condition": "switch.is_off",
+    "options": {
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "input_boolean.ib"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "humidifier mode",
+  "kind": "condition",
+  "yaml": "condition: humidifier.is_mode\noptions:\n  mode: normal\n  for: 5\ntarget:\n  entity_id: [humidifier.h, humidifier.nomodes]\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   },
+   {
+    "step": {
+     "advance": 6
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "humidifier.is_mode",
+    "options": {
+     "mode": [
+      "normal"
+     ],
+     "for": {
+      "!timedelta": 5.0
+     },
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "humidifier.h",
+      "humidifier.nomodes"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "condition bad behavior",
+  "kind": "condition",
+  "yaml": "condition: door.is_open\noptions:\n  behavior: each\ntarget:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n",
+  "steps": [],
+  "error": "value must be one of ['all', 'any'] at '[0].options.behavior'",
+  "issues": []
+ },
+ {
+  "name": "condition no target",
+  "kind": "condition",
+  "yaml": "condition: door.is_open\n",
+  "steps": [],
+  "error": "required key not provided at '[0].target'",
+  "issues": []
+ },
+ {
+  "name": "condition unknown key",
+  "kind": "condition",
+  "yaml": "condition: door.is_ajar\ntarget:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n",
+  "steps": [],
+  "error": "Invalid condition 'door.is_ajar' specified at '[0]'",
+  "issues": []
+ }
+]
