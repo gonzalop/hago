@@ -76,3 +76,4 @@ template
 file_upload
 mqtt
 web_rtc
+script

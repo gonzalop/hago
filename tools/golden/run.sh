@@ -276,6 +276,13 @@ run_script() {
 		echo "script_cases failed; see $TMP/script.log" >&2
 		exit 1
 	}
+	echo ">> recording script_component_cases" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/script_component_cases.py" "$out/component.json") \
+		>"$TMP/script_component.log" 2>&1 || {
+		tail -n 30 "$TMP/script_component.log" >&2
+		echo "script_component_cases failed; see $TMP/script_component.log" >&2
+		exit 1
+	}
 	echo ">> wrote $out" >&2
 }
 

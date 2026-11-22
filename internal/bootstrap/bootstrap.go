@@ -49,6 +49,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/platforms"
 	"github.com/gonzalop/hago/internal/components/repairs"
 	"github.com/gonzalop/hago/internal/components/schedule"
+	scriptcomp "github.com/gonzalop/hago/internal/components/script"
 	"github.com/gonzalop/hago/internal/components/systemhealth"
 	"github.com/gonzalop/hago/internal/components/systemlog"
 	"github.com/gonzalop/hago/internal/components/tag"
@@ -352,6 +353,14 @@ func Start(o Options) (*Instance, error) {
 				in.Stop(context.Background())
 				return nil, err
 			}
+		}
+		if scriptcomp.HasConfig(yamlCfg) {
+			if _, err := scriptcomp.Setup(context.Background(), scriptcomp.Options{Entities: m, Issues: reg.Issues, WS: in.WS,
+				Config: yamlCfg, Load: loadYAML}); err != nil {
+				in.Stop(context.Background())
+				return nil, err
+			}
+			extra = append(extra, scriptcomp.Domain)
 		}
 		if !o.Offline {
 			uploads, err := fileupload.Setup(h, srv)

@@ -376,6 +376,10 @@ func ServiceDescriptions(h *core.Hass) *pyval.Dict {
 		domainYAML := servicesYAML(ds.Domain)
 		d := pyval.NewDict()
 		for i, name := range ds.Names {
+			if set := h.Services.Description(ds.Domain, name); set != nil {
+				_ = d.Set(name, set)
+				continue
+			}
 			var y *pyval.Dict
 			if domainYAML != nil {
 				v, _ := domainYAML.GetStr(name)

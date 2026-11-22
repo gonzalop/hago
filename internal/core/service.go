@@ -56,6 +56,9 @@ type ServiceRegistry struct {
 	// ("light.turn_on"), as HA's dicts do.
 	order map[string]uint64
 	seq   uint64
+	// descriptions are SERVICE_DESCRIPTION_CACHE's set entries, by
+	// "domain.service".
+	descriptions map[string]*pyval.Dict
 }
 
 // NewServiceRegistry returns an empty registry firing on bus.
@@ -104,6 +107,42 @@ func (r *ServiceRegistry) Remove(domain, service string) {
 	}
 	r.mu.Unlock()
 	_ = r.bus.Fire(EventServiceRemoved, pyval.DictOf("domain", domain, "service", service), OriginLocal, nil)
+}
+
+// SetDescription is async_set_service_schema: desc (name, description,
+// fields) replaces the services.yaml description of the service. The
+// response key comes from the registered service.
+func (r *ServiceRegistry) SetDescription(domain, service string, desc *pyval.Dict) {
+	domain, service = strings.ToLower(domain), strings.ToLower(service)
+	out := pyval.NewDict()
+	for _, k := range []string{"name", "description"} {
+		v, ok := desc.GetStr(k)
+		if !ok {
+			v = ""
+		}
+		_ = out.Set(k, v)
+	}
+	fields, ok := desc.GetStr("fields")
+	if !ok {
+		fields = pyval.NewDict()
+	}
+	_ = out.Set("fields", fields)
+	if resp := r.SupportsResponseOf(domain, service); resp != ResponseNone {
+		_ = out.Set("response", pyval.DictOf("optional", resp == ResponseOptional))
+	}
+	r.mu.Lock()
+	if r.descriptions == nil {
+		r.descriptions = map[string]*pyval.Dict{}
+	}
+	r.descriptions[domain+"."+service] = out
+	r.mu.Unlock()
+}
+
+// Description returns the description SetDescription set, nil if none.
+func (r *ServiceRegistry) Description(domain, service string) *pyval.Dict {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	return r.descriptions[domain+"."+service]
 }
 
 // Has reports whether a service exists.

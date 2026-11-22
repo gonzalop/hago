@@ -1,0 +1,299 @@
+package script
+
+import (
+	"context"
+	"crypto/rand"
+	"encoding/hex"
+	"sync"
+	"time"
+
+	acv "github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/automation/script"
+	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/dtutil"
+	"github.com/gonzalop/hago/internal/entity"
+	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/registry"
+)
+
+// baseEntity is BaseScriptEntity.
+type baseEntity interface {
+	entity.Entity
+	key() string
+	rawConfig() *pyval.Dict
+}
+
+// unrecorded is _entity_component_unrecorded_attributes.
+var unrecorded = []string{"last_triggered", "mode", "current", "max", "last_action"}
+
+// Entity is ScriptEntity: a script and its runs.
+type Entity struct {
+	entity.Toggle
+	entity.Restore
+	s           *Scripts
+	id          string
+	raw         *pyval.Dict
+	script      *script.Script
+	description string
+	fields      any
+
+	mu      sync.Mutex
+	changed *core.Future // _changed: set by the change listener
+}
+
+func (s *Scripts) newEntity(ic *itemConfig) *Entity {
+	c := ic.conf
+	e := &Entity{s: s, id: ic.key, raw: ic.raw, changed: core.NewFuture()}
+	e.description = pyval.Str(get(c, "description"))
+	e.fields = get(c, "fields")
+	name := ic.key
+	if alias, ok := c.GetStr("alias"); ok {
+		name = pyval.Str(alias)
+	}
+	var vars *acv.ScriptVariables
+	if v, ok := c.GetStr("variables"); ok {
+		vars = v.(*acv.ScriptVariables)
+	}
+	maxRuns, _ := pyval.AsIndex(get(c, "max"))
+	e.script = s.engine.New(get(c, "sequence").(*pyval.List), name, Domain, script.Options{
+		Logger: logger + "." + ic.key, RunningDescription: "script sequence", ChangeListener: e.changeListener,
+		Mode: pyval.Str(get(c, "mode")), Max: maxRuns, MaxExceeded: pyval.Str(get(c, "max_exceeded")), Variables: vars,
+	})
+	uid := ic.key
+	e.Attr.UniqueID = &uid
+	e.Attr.Name = entity.Set(&name)
+	if icon, ok := c.GetStr("icon"); ok {
+		s := pyval.Str(icon)
+		e.Attr.Icon = entity.Set(&s)
+	}
+	e.SetEntityID(Domain + "." + ic.key)
+	return e
+}
+
+func get(d *pyval.Dict, k string) any {
+	v, _ := d.GetStr(k)
+	return v
+}
+
+// ShouldPoll is false (_attr_should_poll).
+func (*Entity) ShouldPoll() bool { return false }
+
+func (e *Entity) key() string            { return e.id }
+func (e *Entity) rawConfig() *pyval.Dict { return e.raw }
+
+// UnrecordedAttributes implements entity.UnrecordedAttributes.
+func (*Entity) UnrecordedAttributes() []string { return unrecorded }
+
+// IsOn is is_on: the script is running.
+func (e *Entity) IsOn() *bool {
+	on := e.script.IsRunning()
+	return &on
+}
+
+// ExtraStateAttributes is extra_state_attributes.
+func (e *Entity) ExtraStateAttributes() *pyval.Dict {
+	s := e.script
+	var last any
+	if t := s.LastTriggered(); !t.IsZero() {
+		last = pyval.FromInstant(t, dtutil.Zone(time.UTC))
+	}
+	attrs := pyval.DictOf("last_triggered", last, "mode", s.Mode(), "current", int64(s.Runs()))
+	if s.SupportsMax() {
+		_ = attrs.Set("max", int64(s.Max()))
+	}
+	if a := s.LastAction(); a != nil {
+		_ = attrs.Set("last_action", *a)
+	}
+	return attrs
+}
+
+// changeListener is async_change_listener.
+func (e *Entity) changeListener() {
+	entity.WriteState(e)
+
+	e.mu.Lock()
+	e.changed.Set()
+	e.mu.Unlock()
+}
+
+// turnOn is async_turn_on(variables, context, wait=False).
+func (e *Entity) turnOn(ctx context.Context, variables *pyval.Dict, hctx *core.Context) {
+	_, _ = e.startRun(ctx, variables, hctx, false)
+}
+
+// startRun is _async_start_run. When wait is false the run goes on in
+// the background with an empty script stack, and startRun returns at the
+// first state change.
+func (e *Entity) startRun(ctx context.Context, variables *pyval.Dict, hctx *core.Context, wait bool) (any, error) {
+	e.SetContext(hctx)
+	if wait {
+		res, err := e.run(ctx, variables, hctx)
+		if err != nil || res == nil {
+			return nil, err
+		}
+		return res.ServiceResponse, nil
+	}
+	e.mu.Lock()
+	changed := core.NewFuture()
+	e.changed = changed
+	e.mu.Unlock()
+	h := e.Hass()
+	h.GoEager(context.Background(), func(ctx context.Context) { _, _ = e.run(ctx, variables, hctx) })
+	h.Wait(ctx, changed)
+	return nil, nil
+}
+
+// run is _async_run.
+//
+// shortcut: no traces (5g); run_id is a fresh random id.
+func (e *Entity) run(ctx context.Context, variables *pyval.Dict, hctx *core.Context) (*script.Result, error) {
+	h := e.Hass()
+	var runID [16]byte
+	_, _ = rand.Read(runID[:])
+	_ = h.Bus.Fire(EventScriptStarted, pyval.DictOf("name", e.script.Name, "entity_id", e.EntityID(),
+		"item_id", e.id, "run_id", hex.EncodeToString(runID[:])), core.OriginLocal, hctx)
+	var this any
+	if st := h.States.Get(e.EntityID()); st != nil {
+		this = st.AsDict()
+	}
+	vars := pyval.DictOf("this", this)
+	if variables != nil {
+		for i := range variables.Len() {
+			k, v := variables.At(i)
+			_ = vars.Set(k, v)
+		}
+	}
+	return e.script.Run(ctx, vars, hctx, nil)
+}
+
+// serviceHandler is _service_handler: script.<key>.
+func (e *Entity) serviceHandler(ctx context.Context, call *core.ServiceCall) (*pyval.Dict, error) {
+	data := call.Data
+	if data == nil {
+		data = pyval.NewDict()
+	}
+	resp, err := e.startRun(ctx, data, call.Context, true)
+	if err != nil || !call.ReturnResponse {
+		return nil, err
+	}
+	if d, ok := resp.(*pyval.Dict); ok && d.Len() > 0 {
+		return d, nil
+	}
+	return pyval.NewDict(), nil
+}
+
+// AddedToHass registers the script's service and its description and
+// restores last_triggered.
+func (e *Entity) AddedToHass(context.Context) error {
+	h := e.Hass()
+	h.Services.Register(Domain, e.id, &core.Service{Handler: e.serviceHandler, SupportsResponse: core.ResponseOptional,
+		Schema: func(d *pyval.Dict) (*pyval.Dict, error) { return d, nil }})
+	name := e.script.Name
+	if re := e.RegistryEntry(); re != nil && re.Name != nil {
+		name = *re.Name
+	}
+	h.Services.SetDescription(Domain, e.id, pyval.DictOf("name", name, "description", e.description, "fields", e.fields))
+	if st := e.LastState(); st != nil {
+		if v, ok := st.Attributes.GetStr("last_triggered"); ok {
+			if s, ok := v.(string); ok {
+				if dt, ok := dtutil.ParseDatetime(s); ok {
+					e.script.SetLastTriggered(dt.Instant())
+				}
+			}
+		}
+	}
+	return nil
+}
+
+// WillRemoveFromHass removes the service and unloads the script.
+func (e *Entity) WillRemoveFromHass(ctx context.Context) {
+	e.Hass().Services.Remove(Domain, e.id)
+	e.script.Unload(ctx)
+}
+
+// unavailableEntity is UnavailableScriptEntity: a script that failed to
+// validate, with a repair issue.
+type unavailableEntity struct {
+	entity.Base
+	s         *Scripts
+	id        string
+	raw       *pyval.Dict
+	name      string
+	errorText string
+	status    string
+	issueID   string // the issue's id, made from the entity id when added; guarded by s.mu
+}
+
+func (s *Scripts) newUnavailable(ic *itemConfig) *unavailableEntity {
+	name := ic.key
+	if ic.raw != nil {
+		if alias, ok := ic.raw.GetStr("alias"); ok {
+			name = pyval.Str(alias)
+		}
+	}
+	e := &unavailableEntity{s: s, id: ic.key, raw: ic.raw, name: name, errorText: ic.errorText, status: ic.status}
+	uid := ic.key
+	e.Attr.UniqueID = &uid
+	e.Attr.Name = entity.Set(&name)
+	e.Attr.Available = entity.Set(false)
+	return e
+}
+
+// ShouldPoll is false (_attr_should_poll).
+func (*unavailableEntity) ShouldPoll() bool { return false }
+
+func (e *unavailableEntity) key() string            { return e.id }
+func (e *unavailableEntity) rawConfig() *pyval.Dict { return e.raw }
+
+func (e *unavailableEntity) issueIDFor(entityID string) string {
+	return entityID + "_validation_" + e.status
+}
+
+// createIssue is _async_create_issue.
+func (e *unavailableEntity) createIssue() {
+	if e.s.issues == nil {
+		return
+	}
+	entityID := e.EntityID()
+	name := e.name
+	if name == "" {
+		name = entityID
+	}
+	id := e.issueIDFor(entityID)
+	e.s.mu.Lock()
+	e.issueID = id
+	e.s.mu.Unlock()
+	_, _ = e.s.issues.GetOrCreate(Domain, id, registry.IssueCreate{
+		Severity: "error", TranslationKey: "validation_" + e.status,
+		TranslationPlaceholders: pyval.DictOf("edit", "/config/script/edit/"+e.id, "entity_id", entityID,
+			"error", e.errorText, "name", name),
+	})
+}
+
+// AddedToHass creates the repair issue.
+func (e *unavailableEntity) AddedToHass(context.Context) error {
+	e.createIssue()
+	return nil
+}
+
+// EntityIDChanged moves the repair issue.
+func (e *unavailableEntity) EntityIDChanged(old string) {
+	if e.s.issues != nil {
+		e.s.issues.Delete(Domain, e.issueIDFor(old))
+	}
+	e.createIssue()
+}
+
+// WillRemoveFromHass deletes the repair issue.
+//
+// shortcut: HA defers the delete to the end of a reload so an issue the
+// new entity re-creates keeps its ignored flag; here the issue is
+// deleted and made again.
+func (e *unavailableEntity) WillRemoveFromHass(context.Context) {
+	e.s.mu.Lock()
+	id := e.issueID
+	e.s.mu.Unlock()
+	if e.s.issues != nil && id != "" {
+		e.s.issues.Delete(Domain, id)
+	}
+}

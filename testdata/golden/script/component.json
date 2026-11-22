@@ -1,0 +1,4160 @@
+[
+ {
+  "name": "basic",
+  "yaml": "script:\n  hello:\n    alias: Say hello\n    icon: mdi:hand-wave\n    description: Says hello\n    fields:\n      who:\n        name: Who\n        description: Whom to greet\n        example: world\n        required: true\n        selector:\n          text:\n      times:\n        default: 1\n        advanced: true\n        selector:\n          number: {min: 1, max: 5}\n    sequence:\n      - event: test_event\n        event_data:\n          msg: \"hello {{ who | default('nobody') }}\"\n          this_id: \"{{ this.entity_id }}\"\n          this_state: \"{{ this.state }}\"\n          times: \"{{ times | default('unset') }}\"\n  slow:\n    mode: queued\n    max: 3\n    sequence:\n      - event: test_event\n        event_data: {msg: start}\n      - delay: 5\n        alias: Wait a bit\n      - event: test_event\n        event_data: {msg: done}\n  restarter:\n    mode: restart\n    sequence:\n      - event: test_event\n        event_data: {msg: restarter}\n      - delay: 10\n  par:\n    mode: parallel\n    max: 2\n    max_exceeded: silent\n    sequence:\n      - delay: 10\n  answer:\n    variables:\n      greeting: \"hi {{ who | default('you') }}\"\n    sequence:\n      - variables:\n          resp:\n            answer: \"{{ greeting }}\"\n      - stop: done\n        response_variable: resp\n  empty:\n    sequence: []\n",
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "events": [],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "queued",
+       "current": 0,
+       "max": 3,
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": [],
+    "descriptions": {
+     "hello": {
+      "name": "Say hello",
+      "description": "Says hello",
+      "fields": {
+       "who": {
+        "name": "Who",
+        "description": "Whom to greet",
+        "example": "world",
+        "required": true,
+        "selector": {
+         "text": {
+          "multiline": false,
+          "multiple": false
+         }
+        },
+        "advanced": false
+       },
+       "times": {
+        "default": 1,
+        "advanced": true,
+        "selector": {
+         "number": {
+          "min": 1.0,
+          "max": 5.0,
+          "step": 1.0,
+          "mode": "slider"
+         }
+        },
+        "required": false
+       }
+      },
+      "response": {
+       "optional": true
+      }
+     },
+     "slow": {
+      "name": "slow",
+      "description": "",
+      "fields": {},
+      "response": {
+       "optional": true
+      }
+     },
+     "restarter": {
+      "name": "restarter",
+      "description": "",
+      "fields": {},
+      "response": {
+       "optional": true
+      }
+     },
+     "par": {
+      "name": "par",
+      "description": "",
+      "fields": {},
+      "response": {
+       "optional": true
+      }
+     },
+     "answer": {
+      "name": "answer",
+      "description": "",
+      "fields": {},
+      "response": {
+       "optional": true
+      }
+     },
+     "empty": {
+      "name": "empty",
+      "description": "",
+      "fields": {},
+      "response": {
+       "optional": true
+      }
+     },
+     "reload": {
+      "fields": {}
+     },
+     "turn_on": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     },
+     "turn_off": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     },
+     "toggle": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "configs": {
+     "script.answer": {
+      "variables": {
+       "greeting": "hi {{ who | default('you') }}"
+      },
+      "sequence": [
+       {
+        "variables": {
+         "resp": {
+          "answer": "{{ greeting }}"
+         }
+        }
+       },
+       {
+        "stop": "done",
+        "response_variable": "resp"
+       }
+      ]
+     },
+     "script.empty": {
+      "sequence": []
+     },
+     "script.hello": {
+      "alias": "Say hello",
+      "icon": "mdi:hand-wave",
+      "description": "Says hello",
+      "fields": {
+       "who": {
+        "name": "Who",
+        "description": "Whom to greet",
+        "example": "world",
+        "required": true,
+        "selector": {
+         "text": null
+        }
+       },
+       "times": {
+        "default": 1,
+        "advanced": true,
+        "selector": {
+         "number": {
+          "min": 1,
+          "max": 5
+         }
+        }
+       }
+      },
+      "sequence": [
+       {
+        "event": "test_event",
+        "event_data": {
+         "msg": "hello {{ who | default('nobody') }}",
+         "this_id": "{{ this.entity_id }}",
+         "this_state": "{{ this.state }}",
+         "times": "{{ times | default('unset') }}"
+        }
+       }
+      ]
+     },
+     "script.par": {
+      "mode": "parallel",
+      "max": 2,
+      "max_exceeded": "silent",
+      "sequence": [
+       {
+        "delay": 10
+       }
+      ]
+     },
+     "script.restarter": {
+      "mode": "restart",
+      "sequence": [
+       {
+        "event": "test_event",
+        "event_data": {
+         "msg": "restarter"
+        }
+       },
+       {
+        "delay": 10
+       }
+      ]
+     },
+     "script.slow": {
+      "mode": "queued",
+      "max": 3,
+      "sequence": [
+       {
+        "event": "test_event",
+        "event_data": {
+         "msg": "start"
+        }
+       },
+       {
+        "delay": 5,
+        "alias": "Wait a bit"
+       },
+       {
+        "event": "test_event",
+        "event_data": {
+         "msg": "done"
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "hello",
+      {
+       "who": "world"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "script_started",
+      "data": {
+       "name": "Say hello",
+       "entity_id": "script.hello",
+       "item_id": "hello",
+       "run_id": true
+      },
+      "ctx": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "hello world",
+       "this_id": "script.hello",
+       "this_state": "off",
+       "times": "unset"
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "queued",
+       "current": 0,
+       "max": 3,
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "hello",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "script_started",
+      "data": {
+       "name": "Say hello",
+       "entity_id": "script.hello",
+       "item_id": "hello",
+       "run_id": true
+      },
+      "ctx": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "hello nobody",
+       "this_id": "script.hello",
+       "this_state": "off",
+       "times": "unset"
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "queued",
+       "current": 0,
+       "max": 3,
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "turn_on",
+      {
+       "entity_id": "script.hello",
+       "variables": {
+        "who": "there",
+        "times": 3
+       }
+      }
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "script_started",
+      "data": {
+       "name": "Say hello",
+       "entity_id": "script.hello",
+       "item_id": "hello",
+       "run_id": true
+      },
+      "ctx": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "hello there",
+       "this_id": "script.hello",
+       "this_state": "off",
+       "times": 3
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "queued",
+       "current": 0,
+       "max": 3,
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "turn_on",
+      {
+       "entity_id": "script.slow"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "script_started",
+      "data": {
+       "name": "slow",
+       "entity_id": "script.slow",
+       "item_id": "slow",
+       "run_id": true
+      },
+      "ctx": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "start"
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "queued",
+       "current": 1,
+       "max": 3,
+       "last_action": "Wait a bit",
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "turn_on",
+      {
+       "entity_id": "script.slow"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "script_started",
+      "data": {
+       "name": "slow",
+       "entity_id": "script.slow",
+       "item_id": "slow",
+       "run_id": true
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "queued",
+       "current": 2,
+       "max": 3,
+       "last_action": "Wait a bit",
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "turn_on",
+      {
+       "entity_id": "script.slow"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "script_started",
+      "data": {
+       "name": "slow",
+       "entity_id": "script.slow",
+       "item_id": "slow",
+       "run_id": true
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "queued",
+       "current": 3,
+       "max": 3,
+       "last_action": "Wait a bit",
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "spawn": [
+      "script",
+      "turn_on",
+      {
+       "entity_id": "script.slow"
+      }
+     ]
+    },
+    "logs": [
+     "WARNING homeassistant.components.script.slow: slow: Maximum number of runs exceeded"
+    ],
+    "events": [
+     {
+      "type": "script_started",
+      "data": {
+       "name": "slow",
+       "entity_id": "script.slow",
+       "item_id": "slow",
+       "run_id": true
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "queued",
+       "current": 3,
+       "max": 3,
+       "last_action": "Wait a bit",
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "advance": 5
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "done"
+      },
+      "ctx": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "start"
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "queued",
+       "current": 2,
+       "max": 3,
+       "last_action": "Wait a bit",
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "advance": 5
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "done"
+      },
+      "ctx": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "start"
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "queued",
+       "current": 1,
+       "max": 3,
+       "last_action": "Wait a bit",
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "advance": 5
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "done"
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 3,
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "toggle",
+      {
+       "entity_id": "script.restarter"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "script_started",
+      "data": {
+       "name": "restarter",
+       "entity_id": "script.restarter",
+       "item_id": "restarter",
+       "run_id": true
+      },
+      "ctx": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "restarter"
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "restart",
+       "current": 1,
+       "last_action": "delay 0:00:10",
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 3,
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "turn_on",
+      {
+       "entity_id": "script.restarter"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "script_started",
+      "data": {
+       "name": "restarter",
+       "entity_id": "script.restarter",
+       "item_id": "restarter",
+       "run_id": true
+      },
+      "ctx": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "restarter"
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "restart",
+       "current": 1,
+       "last_action": "delay 0:00:10",
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 3,
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "toggle",
+      {
+       "entity_id": "script.restarter"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 3,
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "turn_on",
+      {
+       "entity_id": [
+        "script.par",
+        "script.slow"
+       ]
+      }
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "script_started",
+      "data": {
+       "name": "slow",
+       "entity_id": "script.slow",
+       "item_id": "slow",
+       "run_id": true
+      },
+      "ctx": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "start"
+      },
+      "ctx": true
+     },
+     {
+      "type": "script_started",
+      "data": {
+       "name": "par",
+       "entity_id": "script.par",
+       "item_id": "par",
+       "run_id": true
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "parallel",
+       "current": 1,
+       "max": 2,
+       "last_action": "delay 0:00:10",
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "queued",
+       "current": 1,
+       "max": 3,
+       "last_action": "Wait a bit",
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "turn_on",
+      {
+       "entity_id": "script.par"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "script_started",
+      "data": {
+       "name": "par",
+       "entity_id": "script.par",
+       "item_id": "par",
+       "run_id": true
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "parallel",
+       "current": 2,
+       "max": 2,
+       "last_action": "delay 0:00:10",
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "queued",
+       "current": 1,
+       "max": 3,
+       "last_action": "Wait a bit",
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "spawn": [
+      "script",
+      "turn_on",
+      {
+       "entity_id": "script.par"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "script_started",
+      "data": {
+       "name": "par",
+       "entity_id": "script.par",
+       "item_id": "par",
+       "run_id": true
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "parallel",
+       "current": 2,
+       "max": 2,
+       "last_action": "delay 0:00:10",
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "queued",
+       "current": 1,
+       "max": 3,
+       "last_action": "Wait a bit",
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "turn_off",
+      {
+       "entity_id": "all"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 3,
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "answer",
+      {
+       "who": "world"
+      }
+     ],
+     "response": true
+    },
+    "response": {
+     "answer": "hi world"
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "script_started",
+      "data": {
+       "name": "answer",
+       "entity_id": "script.answer",
+       "item_id": "answer",
+       "run_id": true
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 3,
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "answer",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "script_started",
+      "data": {
+       "name": "answer",
+       "entity_id": "script.answer",
+       "item_id": "answer",
+       "run_id": true
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 3,
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "empty",
+      {}
+     ],
+     "response": true
+    },
+    "response": {},
+    "logs": [],
+    "events": [
+     {
+      "type": "script_started",
+      "data": {
+       "name": "empty",
+       "entity_id": "script.empty",
+       "item_id": "empty",
+       "run_id": true
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 3,
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "turn_on",
+      {
+       "entity_id": "script.answer"
+      }
+     ],
+     "response": true
+    },
+    "error": "ServiceValidationError: service_does_not_support_response",
+    "logs": [],
+    "events": [],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 3,
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "turn_on",
+      {
+       "entity_id": "script.missing"
+      }
+     ]
+    },
+    "logs": [
+     "WARNING homeassistant.helpers.service: Referenced entities script.missing are missing or not currently available"
+    ],
+    "events": [],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 3,
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "turn_on",
+      {
+       "entity_id": "script.hello",
+       "variables": "nope"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: expected a mapping at 'variables'",
+    "logs": [],
+    "events": [],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 3,
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "spawn": [
+      "script",
+      "slow",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "script_started",
+      "data": {
+       "name": "slow",
+       "entity_id": "script.slow",
+       "item_id": "slow",
+       "run_id": true
+      },
+      "ctx": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "start"
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "queued",
+       "current": 1,
+       "max": 3,
+       "last_action": "Wait a bit",
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "turn_off",
+      {
+       "entity_id": "script.slow"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "script.answer": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "answer"
+      }
+     },
+     "script.empty": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "empty"
+      }
+     },
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "icon": "mdi:hand-wave",
+       "friendly_name": "Say hello"
+      }
+     },
+     "script.par": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "parallel",
+       "current": 0,
+       "max": 2,
+       "friendly_name": "par"
+      }
+     },
+     "script.restarter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "restart",
+       "current": 0,
+       "friendly_name": "restarter"
+      }
+     },
+     "script.slow": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:15+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 3,
+       "friendly_name": "slow"
+      }
+     }
+    },
+    "issues": []
+   }
+  ]
+ },
+ {
+  "name": "validation",
+  "yaml": "script:\n  turn_on:\n    sequence: []\n  Bad Key:\n    alias: Bad key\n    sequence: []\n  bad_schema:\n    alias: Broken schema\n    description: Has an unknown key\n    sequence: []\n    unknown_key: 1\n  bad_mode:\n    mode: sometimes\n    max: 1\n    sequence:\n      - delay: 1\n  bad_sequence:\n    sequence:\n      - wait_for_trigger:\n          - trigger: http\n  no_alias_bad:\n    sequence: 5\n  dup:\n    alias: First dup\n    sequence: []\n  bad_fields:\n    fields:\n      f:\n        selector:\n          nope:\n    sequence: []\nscript 2:\n  dup:\n    alias: Second dup\n    sequence: []\n  other:\n    sequence: []\n",
+  "steps": [
+   {
+    "step": null,
+    "logs": [
+     "ERROR homeassistant.components.script: Script with object id 'turn_on' has invalid object id and has been disabled: A script's object_id must not be one of reload, toggle, turn_off, turn_on. Got 'turn_on'",
+     "ERROR homeassistant.components.script: Script with alias 'Bad key' has invalid object id and has been disabled: invalid slug Bad Key (try bad_key). Got 'Bad Key'",
+     "ERROR homeassistant.components.script: Script with alias 'Broken schema' could not be validated and has been disabled: not a valid option at 'unknown_key'. Got 1",
+     "ERROR homeassistant.components.script: Script with object id 'bad_mode' could not be validated and has been disabled: value must be at least 2 at 'max'. Got 1\nvalue must be one of ['parallel', 'queued', 'restart', 'single'] at 'mode'. Got 'sometimes'",
+     "ERROR homeassistant.components.script: Script with object id 'bad_sequence' failed to setup sequence and has been disabled: Integration 'http' does not provide trigger support at 'sequence[0].wait_for_trigger[0]'. Got {'platform': 'http'}",
+     "ERROR homeassistant.components.script: Script with object id 'no_alias_bad' could not be validated and has been disabled: expected dictionary at 'sequence'. Got 5",
+     "ERROR homeassistant.components.script: Script with object id 'bad_fields' could not be validated and has been disabled: Unknown selector type nope found at 'fields.f.selector'. Got {'nope': None}",
+     "WARNING homeassistant.components.script: Duplicate script detected with name: 'dup'"
+    ],
+    "events": [],
+    "states": {
+     "script.bad_fields": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "bad_fields"
+      }
+     },
+     "script.bad_mode": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "bad_mode"
+      }
+     },
+     "script.bad_sequence": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "bad_sequence"
+      }
+     },
+     "script.broken_schema": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Broken schema"
+      }
+     },
+     "script.dup": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "First dup"
+      }
+     },
+     "script.no_alias_bad": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "no_alias_bad"
+      }
+     },
+     "script.other": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "other"
+      }
+     }
+    },
+    "issues": [
+     {
+      "issue_id": "script.bad_fields_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/script/edit/bad_fields",
+       "entity_id": "script.bad_fields",
+       "error": "Unknown selector type nope found at 'fields.f.selector'. Got {'nope': None}",
+       "name": "bad_fields"
+      }
+     },
+     {
+      "issue_id": "script.bad_mode_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/script/edit/bad_mode",
+       "entity_id": "script.bad_mode",
+       "error": "value must be at least 2 at 'max'. Got 1\nvalue must be one of ['parallel', 'queued', 'restart', 'single'] at 'mode'. Got 'sometimes'",
+       "name": "bad_mode"
+      }
+     },
+     {
+      "issue_id": "script.bad_sequence_validation_failed_sequence",
+      "translation_key": "validation_failed_sequence",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/script/edit/bad_sequence",
+       "entity_id": "script.bad_sequence",
+       "error": "Integration 'http' does not provide trigger support at 'sequence[0].wait_for_trigger[0]'. Got {'platform': 'http'}",
+       "name": "bad_sequence"
+      }
+     },
+     {
+      "issue_id": "script.broken_schema_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/script/edit/bad_schema",
+       "entity_id": "script.broken_schema",
+       "error": "not a valid option at 'unknown_key'. Got 1",
+       "name": "Broken schema"
+      }
+     },
+     {
+      "issue_id": "script.no_alias_bad_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/script/edit/no_alias_bad",
+       "entity_id": "script.no_alias_bad",
+       "error": "expected dictionary at 'sequence'. Got 5",
+       "name": "no_alias_bad"
+      }
+     }
+    ],
+    "descriptions": {
+     "dup": {
+      "name": "First dup",
+      "description": "",
+      "fields": {},
+      "response": {
+       "optional": true
+      }
+     },
+     "other": {
+      "name": "other",
+      "description": "",
+      "fields": {},
+      "response": {
+       "optional": true
+      }
+     },
+     "reload": {
+      "fields": {}
+     },
+     "turn_on": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     },
+     "turn_off": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     },
+     "toggle": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "configs": {
+     "script.bad_fields": {
+      "fields": {
+       "f": {
+        "selector": {
+         "nope": null
+        }
+       }
+      },
+      "sequence": []
+     },
+     "script.bad_mode": {
+      "mode": "sometimes",
+      "max": 1,
+      "sequence": [
+       {
+        "delay": 1
+       }
+      ]
+     },
+     "script.bad_sequence": {
+      "sequence": [
+       {
+        "wait_for_trigger": [
+         {
+          "trigger": "http"
+         }
+        ]
+       }
+      ]
+     },
+     "script.broken_schema": {
+      "alias": "Broken schema",
+      "description": "Has an unknown key",
+      "sequence": [],
+      "unknown_key": 1
+     },
+     "script.dup": {
+      "alias": "First dup",
+      "sequence": []
+     },
+     "script.no_alias_bad": {
+      "sequence": 5
+     },
+     "script.other": {
+      "sequence": []
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "bad_schema",
+      {}
+     ]
+    },
+    "error": "ServiceNotFound: service_not_found",
+    "logs": [],
+    "events": [],
+    "states": {
+     "script.bad_fields": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "bad_fields"
+      }
+     },
+     "script.bad_mode": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "bad_mode"
+      }
+     },
+     "script.bad_sequence": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "bad_sequence"
+      }
+     },
+     "script.broken_schema": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Broken schema"
+      }
+     },
+     "script.dup": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "First dup"
+      }
+     },
+     "script.no_alias_bad": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "no_alias_bad"
+      }
+     },
+     "script.other": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "other"
+      }
+     }
+    },
+    "issues": [
+     {
+      "issue_id": "script.bad_fields_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/script/edit/bad_fields",
+       "entity_id": "script.bad_fields",
+       "error": "Unknown selector type nope found at 'fields.f.selector'. Got {'nope': None}",
+       "name": "bad_fields"
+      }
+     },
+     {
+      "issue_id": "script.bad_mode_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/script/edit/bad_mode",
+       "entity_id": "script.bad_mode",
+       "error": "value must be at least 2 at 'max'. Got 1\nvalue must be one of ['parallel', 'queued', 'restart', 'single'] at 'mode'. Got 'sometimes'",
+       "name": "bad_mode"
+      }
+     },
+     {
+      "issue_id": "script.bad_sequence_validation_failed_sequence",
+      "translation_key": "validation_failed_sequence",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/script/edit/bad_sequence",
+       "entity_id": "script.bad_sequence",
+       "error": "Integration 'http' does not provide trigger support at 'sequence[0].wait_for_trigger[0]'. Got {'platform': 'http'}",
+       "name": "bad_sequence"
+      }
+     },
+     {
+      "issue_id": "script.broken_schema_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/script/edit/bad_schema",
+       "entity_id": "script.broken_schema",
+       "error": "not a valid option at 'unknown_key'. Got 1",
+       "name": "Broken schema"
+      }
+     },
+     {
+      "issue_id": "script.no_alias_bad_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/script/edit/no_alias_bad",
+       "entity_id": "script.no_alias_bad",
+       "error": "expected dictionary at 'sequence'. Got 5",
+       "name": "no_alias_bad"
+      }
+     }
+    ]
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "turn_on",
+      {
+       "entity_id": "script.bad_sequence"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "script.bad_fields": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "bad_fields"
+      }
+     },
+     "script.bad_mode": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "bad_mode"
+      }
+     },
+     "script.bad_sequence": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "bad_sequence"
+      }
+     },
+     "script.broken_schema": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Broken schema"
+      }
+     },
+     "script.dup": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "First dup"
+      }
+     },
+     "script.no_alias_bad": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "no_alias_bad"
+      }
+     },
+     "script.other": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "other"
+      }
+     }
+    },
+    "issues": [
+     {
+      "issue_id": "script.bad_fields_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/script/edit/bad_fields",
+       "entity_id": "script.bad_fields",
+       "error": "Unknown selector type nope found at 'fields.f.selector'. Got {'nope': None}",
+       "name": "bad_fields"
+      }
+     },
+     {
+      "issue_id": "script.bad_mode_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/script/edit/bad_mode",
+       "entity_id": "script.bad_mode",
+       "error": "value must be at least 2 at 'max'. Got 1\nvalue must be one of ['parallel', 'queued', 'restart', 'single'] at 'mode'. Got 'sometimes'",
+       "name": "bad_mode"
+      }
+     },
+     {
+      "issue_id": "script.bad_sequence_validation_failed_sequence",
+      "translation_key": "validation_failed_sequence",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/script/edit/bad_sequence",
+       "entity_id": "script.bad_sequence",
+       "error": "Integration 'http' does not provide trigger support at 'sequence[0].wait_for_trigger[0]'. Got {'platform': 'http'}",
+       "name": "bad_sequence"
+      }
+     },
+     {
+      "issue_id": "script.broken_schema_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/script/edit/bad_schema",
+       "entity_id": "script.broken_schema",
+       "error": "not a valid option at 'unknown_key'. Got 1",
+       "name": "Broken schema"
+      }
+     },
+     {
+      "issue_id": "script.no_alias_bad_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/script/edit/no_alias_bad",
+       "entity_id": "script.no_alias_bad",
+       "error": "expected dictionary at 'sequence'. Got 5",
+       "name": "no_alias_bad"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "reload",
+  "yaml": "script:\n  keep:\n    sequence:\n      - event: test_event\n        event_data: {msg: keep}\n      - delay: 10\n  change:\n    alias: Before\n    sequence:\n      - delay: 10\n  gone:\n    sequence: []\n  broken:\n    sequence: 5\n",
+  "steps": [
+   {
+    "step": null,
+    "logs": [
+     "ERROR homeassistant.components.script: Script with object id 'broken' could not be validated and has been disabled: expected dictionary at 'sequence'. Got 5"
+    ],
+    "events": [],
+    "states": {
+     "script.broken": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "broken"
+      }
+     },
+     "script.change": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "Before"
+      }
+     },
+     "script.gone": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "gone"
+      }
+     },
+     "script.keep": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "keep"
+      }
+     }
+    },
+    "issues": [
+     {
+      "issue_id": "script.broken_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/script/edit/broken",
+       "entity_id": "script.broken",
+       "error": "expected dictionary at 'sequence'. Got 5",
+       "name": "broken"
+      }
+     }
+    ],
+    "descriptions": {
+     "keep": {
+      "name": "keep",
+      "description": "",
+      "fields": {},
+      "response": {
+       "optional": true
+      }
+     },
+     "change": {
+      "name": "Before",
+      "description": "",
+      "fields": {},
+      "response": {
+       "optional": true
+      }
+     },
+     "gone": {
+      "name": "gone",
+      "description": "",
+      "fields": {},
+      "response": {
+       "optional": true
+      }
+     },
+     "reload": {
+      "fields": {}
+     },
+     "turn_on": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     },
+     "turn_off": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     },
+     "toggle": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "configs": {
+     "script.broken": {
+      "sequence": 5
+     },
+     "script.change": {
+      "alias": "Before",
+      "sequence": [
+       {
+        "delay": 10
+       }
+      ]
+     },
+     "script.gone": {
+      "sequence": []
+     },
+     "script.keep": {
+      "sequence": [
+       {
+        "event": "test_event",
+        "event_data": {
+         "msg": "keep"
+        }
+       },
+       {
+        "delay": 10
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "turn_on",
+      {
+       "entity_id": [
+        "script.keep",
+        "script.change"
+       ]
+      }
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "script_started",
+      "data": {
+       "name": "keep",
+       "entity_id": "script.keep",
+       "item_id": "keep",
+       "run_id": true
+      },
+      "ctx": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "keep"
+      },
+      "ctx": true
+     },
+     {
+      "type": "script_started",
+      "data": {
+       "name": "Before",
+       "entity_id": "script.change",
+       "item_id": "change",
+       "run_id": true
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.broken": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "broken"
+      }
+     },
+     "script.change": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 1,
+       "last_action": "delay 0:00:10",
+       "friendly_name": "Before"
+      }
+     },
+     "script.gone": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "gone"
+      }
+     },
+     "script.keep": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 1,
+       "last_action": "delay 0:00:10",
+       "friendly_name": "keep"
+      }
+     }
+    },
+    "issues": [
+     {
+      "issue_id": "script.broken_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/script/edit/broken",
+       "entity_id": "script.broken",
+       "error": "expected dictionary at 'sequence'. Got 5",
+       "name": "broken"
+      }
+     }
+    ]
+   },
+   {
+    "step": {
+     "reload": "\nscript:\n  keep:\n    sequence:\n      - event: test_event\n        event_data: {msg: keep}\n      - delay: 10\n  change:\n    alias: After\n    sequence:\n      - delay: 10\n  added:\n    sequence: []\n  broken:\n    sequence: 6\n"
+    },
+    "logs": [
+     "ERROR homeassistant.components.script: Script with object id 'broken' could not be validated and has been disabled: expected dictionary at 'sequence'. Got 6"
+    ],
+    "events": [],
+    "states": {
+     "script.added": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "added"
+      }
+     },
+     "script.broken": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "broken"
+      }
+     },
+     "script.change": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "After"
+      }
+     },
+     "script.gone": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "gone",
+       "supported_features": 0
+      }
+     },
+     "script.keep": {
+      "state": "on",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 1,
+       "last_action": "delay 0:00:10",
+       "friendly_name": "keep"
+      }
+     }
+    },
+    "issues": [
+     {
+      "issue_id": "script.broken_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/script/edit/broken",
+       "entity_id": "script.broken",
+       "error": "expected dictionary at 'sequence'. Got 6",
+       "name": "broken"
+      }
+     }
+    ],
+    "descriptions": {
+     "keep": {
+      "name": "keep",
+      "description": "",
+      "fields": {},
+      "response": {
+       "optional": true
+      }
+     },
+     "reload": {
+      "fields": {}
+     },
+     "turn_on": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     },
+     "turn_off": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     },
+     "toggle": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     },
+     "change": {
+      "name": "After",
+      "description": "",
+      "fields": {},
+      "response": {
+       "optional": true
+      }
+     },
+     "added": {
+      "name": "added",
+      "description": "",
+      "fields": {},
+      "response": {
+       "optional": true
+      }
+     }
+    },
+    "configs": {
+     "script.added": {
+      "sequence": []
+     },
+     "script.broken": {
+      "sequence": 6
+     },
+     "script.change": {
+      "alias": "After",
+      "sequence": [
+       {
+        "delay": 10
+       }
+      ]
+     },
+     "script.keep": {
+      "sequence": [
+       {
+        "event": "test_event",
+        "event_data": {
+         "msg": "keep"
+        }
+       },
+       {
+        "delay": 10
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "advance": 10
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "script.added": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "added"
+      }
+     },
+     "script.broken": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "broken"
+      }
+     },
+     "script.change": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "After"
+      }
+     },
+     "script.gone": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "gone",
+       "supported_features": 0
+      }
+     },
+     "script.keep": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "keep"
+      }
+     }
+    },
+    "issues": [
+     {
+      "issue_id": "script.broken_validation_failed_schema",
+      "translation_key": "validation_failed_schema",
+      "severity": "error",
+      "is_fixable": false,
+      "placeholders": {
+       "edit": "/config/script/edit/broken",
+       "entity_id": "script.broken",
+       "error": "expected dictionary at 'sequence'. Got 6",
+       "name": "broken"
+      }
+     }
+    ]
+   },
+   {
+    "step": {
+     "reload": "\nscript:\n  keep:\n    sequence: []\n  broken:\n    sequence: []\n"
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "script.added": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "added",
+       "supported_features": 0
+      }
+     },
+     "script.broken": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "broken"
+      }
+     },
+     "script.change": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "After",
+       "supported_features": 0
+      }
+     },
+     "script.gone": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "gone",
+       "supported_features": 0
+      }
+     },
+     "script.keep": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "keep"
+      }
+     }
+    },
+    "issues": [],
+    "descriptions": {
+     "reload": {
+      "fields": {}
+     },
+     "turn_on": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     },
+     "turn_off": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     },
+     "toggle": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     },
+     "keep": {
+      "name": "keep",
+      "description": "",
+      "fields": {},
+      "response": {
+       "optional": true
+      }
+     },
+     "broken": {
+      "name": "broken",
+      "description": "",
+      "fields": {},
+      "response": {
+       "optional": true
+      }
+     }
+    },
+    "configs": {
+     "script.broken": {
+      "sequence": []
+     },
+     "script.keep": {
+      "sequence": []
+     }
+    }
+   },
+   {
+    "step": {
+     "reload": "script: []\n"
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "script.added": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "added",
+       "supported_features": 0
+      }
+     },
+     "script.broken": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "broken",
+       "supported_features": 0
+      }
+     },
+     "script.change": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "After",
+       "supported_features": 0
+      }
+     },
+     "script.gone": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "gone",
+       "supported_features": 0
+      }
+     },
+     "script.keep": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "keep",
+       "supported_features": 0
+      }
+     }
+    },
+    "issues": [],
+    "descriptions": {
+     "reload": {
+      "fields": {}
+     },
+     "turn_on": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     },
+     "turn_off": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     },
+     "toggle": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "configs": {}
+   },
+   {
+    "step": {
+     "reload": "default_config_off: true\n"
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "script.added": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "added",
+       "supported_features": 0
+      }
+     },
+     "script.broken": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "broken",
+       "supported_features": 0
+      }
+     },
+     "script.change": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "After",
+       "supported_features": 0
+      }
+     },
+     "script.gone": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "gone",
+       "supported_features": 0
+      }
+     },
+     "script.keep": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "keep",
+       "supported_features": 0
+      }
+     }
+    },
+    "issues": [],
+    "descriptions": {
+     "reload": {
+      "fields": {}
+     },
+     "turn_on": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     },
+     "turn_off": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     },
+     "toggle": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "configs": {}
+   }
+  ]
+ },
+ {
+  "name": "restore",
+  "yaml": "script:\n  hello:\n    sequence: []\n  other:\n    sequence: []\n  third:\n    sequence: []\n",
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "events": [],
+    "states": {
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-14T10:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "hello"
+      }
+     },
+     "script.other": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "other"
+      }
+     },
+     "script.third": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "third"
+      }
+     }
+    },
+    "issues": [],
+    "descriptions": {
+     "hello": {
+      "name": "hello",
+      "description": "",
+      "fields": {},
+      "response": {
+       "optional": true
+      }
+     },
+     "other": {
+      "name": "other",
+      "description": "",
+      "fields": {},
+      "response": {
+       "optional": true
+      }
+     },
+     "third": {
+      "name": "third",
+      "description": "",
+      "fields": {},
+      "response": {
+       "optional": true
+      }
+     },
+     "reload": {
+      "fields": {}
+     },
+     "turn_on": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     },
+     "turn_off": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     },
+     "toggle": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "configs": {
+     "script.hello": {
+      "sequence": []
+     },
+     "script.other": {
+      "sequence": []
+     },
+     "script.third": {
+      "sequence": []
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "hello",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "script_started",
+      "data": {
+       "name": "hello",
+       "entity_id": "script.hello",
+       "item_id": "hello",
+       "run_id": true
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.hello": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "hello"
+      }
+     },
+     "script.other": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "other"
+      }
+     },
+     "script.third": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "single",
+       "current": 0,
+       "friendly_name": "third"
+      }
+     }
+    },
+    "issues": []
+   }
+  ],
+  "restore": [
+   [
+    "script.hello",
+    "off",
+    {
+     "last_triggered": "2026-06-14T10:00:00+00:00",
+     "mode": "single",
+     "current": 0
+    }
+   ],
+   [
+    "script.other",
+    "on",
+    {
+     "last_triggered": null
+    }
+   ],
+   [
+    "script.third",
+    "off",
+    {
+     "last_triggered": "bogus"
+    }
+   ]
+  ]
+ },
+ {
+  "name": "recursion",
+  "yaml": "script:\n  me:\n    mode: parallel\n    sequence:\n      - event: test_event\n        event_data: {n: \"{{ n | default(0) }}\"}\n      - if: \"{{ n | default(0) | int < 2 }}\"\n        then:\n          - action: script.turn_on\n            target: {entity_id: script.me}\n            data:\n              variables: {n: \"{{ n | default(0) | int + 1 }}\"}\n  waiter:\n    mode: queued\n    sequence:\n      - event: test_event\n        event_data: {msg: waiter}\n      - action: script.waiter\n",
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "events": [],
+    "states": {
+     "script.me": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "me"
+      }
+     },
+     "script.waiter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "queued",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "waiter"
+      }
+     }
+    },
+    "issues": [],
+    "descriptions": {
+     "me": {
+      "name": "me",
+      "description": "",
+      "fields": {},
+      "response": {
+       "optional": true
+      }
+     },
+     "waiter": {
+      "name": "waiter",
+      "description": "",
+      "fields": {},
+      "response": {
+       "optional": true
+      }
+     },
+     "reload": {
+      "fields": {}
+     },
+     "turn_on": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     },
+     "turn_off": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     },
+     "toggle": {
+      "fields": {},
+      "target": {
+       "entity": [
+        {
+         "domain": [
+          "script"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "configs": {
+     "script.me": {
+      "mode": "parallel",
+      "sequence": [
+       {
+        "event": "test_event",
+        "event_data": {
+         "n": "{{ n | default(0) }}"
+        }
+       },
+       {
+        "if": "{{ n | default(0) | int < 2 }}",
+        "then": [
+         {
+          "action": "script.turn_on",
+          "target": {
+           "entity_id": "script.me"
+          },
+          "data": {
+           "variables": {
+            "n": "{{ n | default(0) | int + 1 }}"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "script.waiter": {
+      "mode": "queued",
+      "sequence": [
+       {
+        "event": "test_event",
+        "event_data": {
+         "msg": "waiter"
+        }
+       },
+       {
+        "action": "script.waiter"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "me",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "script_started",
+      "data": {
+       "name": "me",
+       "entity_id": "script.me",
+       "item_id": "me",
+       "run_id": true
+      },
+      "ctx": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "n": 0
+      },
+      "ctx": true
+     },
+     {
+      "type": "script_started",
+      "data": {
+       "name": "me",
+       "entity_id": "script.me",
+       "item_id": "me",
+       "run_id": true
+      },
+      "ctx": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "n": 1
+      },
+      "ctx": true
+     },
+     {
+      "type": "script_started",
+      "data": {
+       "name": "me",
+       "entity_id": "script.me",
+       "item_id": "me",
+       "run_id": true
+      },
+      "ctx": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "n": 2
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.me": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "me"
+      }
+     },
+     "script.waiter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": null,
+       "mode": "queued",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "waiter"
+      }
+     }
+    },
+    "issues": []
+   },
+   {
+    "step": {
+     "call": [
+      "script",
+      "waiter",
+      {}
+     ]
+    },
+    "logs": [
+     "WARNING homeassistant.components.script.waiter: waiter: Disallowed recursion detected, script.waiter tried to start script.waiter which is already running in the current execution path; Traceback (most recent call last):\n- script.waiter"
+    ],
+    "events": [
+     {
+      "type": "script_started",
+      "data": {
+       "name": "waiter",
+       "entity_id": "script.waiter",
+       "item_id": "waiter",
+       "run_id": true
+      },
+      "ctx": true
+     },
+     {
+      "type": "test_event",
+      "data": {
+       "msg": "waiter"
+      },
+      "ctx": true
+     },
+     {
+      "type": "script_started",
+      "data": {
+       "name": "waiter",
+       "entity_id": "script.waiter",
+       "item_id": "waiter",
+       "run_id": true
+      },
+      "ctx": true
+     }
+    ],
+    "states": {
+     "script.me": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "parallel",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "me"
+      }
+     },
+     "script.waiter": {
+      "state": "off",
+      "attributes": {
+       "last_triggered": "2026-06-15T12:00:00+00:00",
+       "mode": "queued",
+       "current": 0,
+       "max": 10,
+       "friendly_name": "waiter"
+      }
+     }
+    },
+    "issues": []
+   }
+  ]
+ }
+]
