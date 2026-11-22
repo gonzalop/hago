@@ -52,6 +52,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/tag"
 	templatecomp "github.com/gonzalop/hago/internal/components/template"
 	"github.com/gonzalop/hago/internal/components/timer"
+	"github.com/gonzalop/hago/internal/components/vacuum"
 	"github.com/gonzalop/hago/internal/components/webhook"
 	"github.com/gonzalop/hago/internal/components/zone"
 	"github.com/gonzalop/hago/internal/config"
@@ -252,6 +253,7 @@ func Start(o Options) (*Instance, error) {
 		}
 		camera.RegisterAPI(m, srv, in.WS, o.Log)
 		image.RegisterAPI(m, srv, o.Log)
+		vacuum.RegisterAPI(m, in.WS)
 		ob, err := onboarding.Load(h, am)
 		if err != nil {
 			in.Stop(context.Background())

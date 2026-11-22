@@ -40,6 +40,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/text"
 	timecomp "github.com/gonzalop/hago/internal/components/time"
 	"github.com/gonzalop/hago/internal/components/update"
+	"github.com/gonzalop/hago/internal/components/vacuum"
 	"github.com/gonzalop/hago/internal/components/valve"
 	"github.com/gonzalop/hago/internal/components/waterheater"
 	"github.com/gonzalop/hago/internal/config"
@@ -78,6 +79,7 @@ var Domains = map[string]func(*entity.Manager) *entity.Component{
 	text.Domain:              text.Setup,
 	timecomp.Domain:          timecomp.Setup,
 	update.Domain:            update.Setup,
+	vacuum.Domain:            vacuum.Setup,
 	valve.Domain:             valve.Setup,
 	waterheater.Domain:       waterheater.Setup,
 }
@@ -95,7 +97,7 @@ const templateDomain = "template"
 // template integration (of those in Domains).
 var templatePlatforms = map[string]bool{
 	alarmcontrolpanel.Domain: true, binarysensor.Domain: true, button.Domain: true, cover.Domain: true, image.Domain: true, light.Domain: true, number.Domain: true,
-	selectcomp.Domain: true, sensor.Domain: true, switchcomp.Domain: true, waterheater.Domain: true,
+	selectcomp.Domain: true, sensor.Domain: true, switchcomp.Domain: true, vacuum.Domain: true, waterheater.Domain: true,
 }
 
 // Result kinds of an entry.

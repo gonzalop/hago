@@ -1,0 +1,1672 @@
+[
+ {
+  "name": "states and attributes",
+  "entities": [
+   {
+    "name": "Unknown"
+   },
+   {
+    "name": "Full",
+    "attrs": {
+     "activity": "docked",
+     "supported_features": 32572,
+     "fan_speed_list": [
+      "low",
+      "medium",
+      "high"
+     ],
+     "fan_speed": "medium"
+    }
+   },
+   {
+    "name": "NoFanList",
+    "attrs": {
+     "activity": "idle",
+     "supported_features": 4128,
+     "fan_speed_list": null,
+     "fan_speed": null
+    }
+   },
+   {
+    "name": "Desc",
+    "attrs": {
+     "activity": "cleaning"
+    },
+    "description": {
+     "key": "d",
+     "icon": "mdi:robot-vacuum"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "vacuum.desc": {
+      "state": "cleaning",
+      "attributes": {
+       "icon": "mdi:robot-vacuum",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "vacuum.full": {
+      "state": "docked",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "medium",
+        "high"
+       ],
+       "fan_speed": "medium",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.nofanlist": {
+      "state": "idle",
+      "attributes": {
+       "fan_speed_list": null,
+       "fan_speed": null,
+       "friendly_name": "NoFanList",
+       "supported_features": 4128
+      }
+     },
+     "vacuum.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "activity": "cleaning",
+       "fan_speed": "high"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "vacuum.desc": {
+      "state": "cleaning",
+      "attributes": {
+       "icon": "mdi:robot-vacuum",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "vacuum.full": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "medium",
+        "high"
+       ],
+       "fan_speed": "high",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.nofanlist": {
+      "state": "idle",
+      "attributes": {
+       "fan_speed_list": null,
+       "fan_speed": null,
+       "friendly_name": "NoFanList",
+       "supported_features": 4128
+      }
+     },
+     "vacuum.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "activity": "paused"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "vacuum.desc": {
+      "state": "cleaning",
+      "attributes": {
+       "icon": "mdi:robot-vacuum",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "vacuum.full": {
+      "state": "paused",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "medium",
+        "high"
+       ],
+       "fan_speed": "high",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.nofanlist": {
+      "state": "idle",
+      "attributes": {
+       "fan_speed_list": null,
+       "fan_speed": null,
+       "friendly_name": "NoFanList",
+       "supported_features": 4128
+      }
+     },
+     "vacuum.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "activity": "returning"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "vacuum.desc": {
+      "state": "cleaning",
+      "attributes": {
+       "icon": "mdi:robot-vacuum",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "vacuum.full": {
+      "state": "returning",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "medium",
+        "high"
+       ],
+       "fan_speed": "high",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.nofanlist": {
+      "state": "idle",
+      "attributes": {
+       "fan_speed_list": null,
+       "fan_speed": null,
+       "friendly_name": "NoFanList",
+       "supported_features": 4128
+      }
+     },
+     "vacuum.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "activity": "idle"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "vacuum.desc": {
+      "state": "cleaning",
+      "attributes": {
+       "icon": "mdi:robot-vacuum",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "vacuum.full": {
+      "state": "idle",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "medium",
+        "high"
+       ],
+       "fan_speed": "high",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.nofanlist": {
+      "state": "idle",
+      "attributes": {
+       "fan_speed_list": null,
+       "fan_speed": null,
+       "friendly_name": "NoFanList",
+       "supported_features": 4128
+      }
+     },
+     "vacuum.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "activity": "error"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "vacuum.desc": {
+      "state": "cleaning",
+      "attributes": {
+       "icon": "mdi:robot-vacuum",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "vacuum.full": {
+      "state": "error",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "medium",
+        "high"
+       ],
+       "fan_speed": "high",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.nofanlist": {
+      "state": "idle",
+      "attributes": {
+       "fan_speed_list": null,
+       "fan_speed": null,
+       "friendly_name": "NoFanList",
+       "supported_features": 4128
+      }
+     },
+     "vacuum.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "activity": "docked",
+       "supported_features": 4096
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "vacuum.desc": {
+      "state": "cleaning",
+      "attributes": {
+       "icon": "mdi:robot-vacuum",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "vacuum.full": {
+      "state": "docked",
+      "attributes": {
+       "friendly_name": "Full",
+       "supported_features": 4096
+      }
+     },
+     "vacuum.nofanlist": {
+      "state": "idle",
+      "attributes": {
+       "fan_speed_list": null,
+       "fan_speed": null,
+       "friendly_name": "NoFanList",
+       "supported_features": 4128
+      }
+     },
+     "vacuum.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "activity": null
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "vacuum.desc": {
+      "state": "cleaning",
+      "attributes": {
+       "icon": "mdi:robot-vacuum",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "vacuum.full": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Full",
+       "supported_features": 4096
+      }
+     },
+     "vacuum.nofanlist": {
+      "state": "idle",
+      "attributes": {
+       "fan_speed_list": null,
+       "fan_speed": null,
+       "friendly_name": "NoFanList",
+       "supported_features": 4128
+      }
+     },
+     "vacuum.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "vacuum.desc": {
+      "state": "cleaning",
+      "attributes": {
+       "icon": "mdi:robot-vacuum",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "vacuum.full": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Full",
+       "supported_features": 4096
+      }
+     },
+     "vacuum.nofanlist": {
+      "state": "idle",
+      "attributes": {
+       "fan_speed_list": null,
+       "fan_speed": null,
+       "friendly_name": "NoFanList",
+       "supported_features": 4128
+      }
+     },
+     "vacuum.unknown": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "services",
+  "entities": [
+   {
+    "name": "Full",
+    "unique_id": "v1",
+    "attrs": {
+     "activity": "docked",
+     "supported_features": 32572,
+     "fan_speed_list": [
+      "low",
+      "high"
+     ],
+     "fan_speed": "low"
+    },
+    "methods": {
+     "async_start": {
+      "activity": "cleaning"
+     },
+     "async_pause": {
+      "activity": "paused"
+     },
+     "async_stop": {
+      "activity": "idle"
+     },
+     "async_return_to_base": {
+      "activity": "returning"
+     },
+     "async_clean_spot": {
+      "activity": "cleaning"
+     },
+     "async_locate": {},
+     "async_set_fan_speed": {},
+     "async_send_command": {},
+     "async_clean_segments": {
+      "activity": "cleaning"
+     }
+    }
+   },
+   {
+    "name": "Subset",
+    "unique_id": "v2",
+    "attrs": {
+     "activity": "idle",
+     "supported_features": 24592
+    },
+    "methods": {
+     "async_start": {
+      "activity": "cleaning"
+     },
+     "async_pause": {
+      "activity": "paused"
+     },
+     "async_stop": {
+      "activity": "idle"
+     },
+     "async_return_to_base": {
+      "activity": "returning"
+     },
+     "async_clean_spot": {
+      "activity": "cleaning"
+     },
+     "async_locate": {},
+     "async_set_fan_speed": {},
+     "async_send_command": {},
+     "async_clean_segments": {
+      "activity": "cleaning"
+     }
+    }
+   },
+   {
+    "name": "Bare",
+    "attrs": {
+     "activity": "docked",
+     "supported_features": 32572,
+     "fan_speed_list": [
+      "low"
+     ]
+    }
+   },
+   {
+    "name": "Broken",
+    "attrs": {
+     "activity": "cleaning",
+     "supported_features": 32572,
+     "fan_speed_list": [
+      "low"
+     ]
+    },
+    "raise": {
+     "async_stop": "boom"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "vacuum.bare": {
+      "state": "docked",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Bare",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.broken": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Broken",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.full": {
+      "state": "docked",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "high"
+       ],
+       "fan_speed": "low",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 24592
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "vacuum",
+      "start",
+      {
+       "entity_id": "vacuum.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_start",
+      {}
+     ]
+    ],
+    "states": {
+     "vacuum.bare": {
+      "state": "docked",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Bare",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.broken": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Broken",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.full": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "high"
+       ],
+       "fan_speed": "low",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 24592
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "vacuum",
+      "pause",
+      {
+       "entity_id": "vacuum.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_pause",
+      {}
+     ]
+    ],
+    "states": {
+     "vacuum.bare": {
+      "state": "docked",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Bare",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.broken": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Broken",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.full": {
+      "state": "paused",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "high"
+       ],
+       "fan_speed": "low",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 24592
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "vacuum",
+      "return_to_base",
+      {
+       "entity_id": "vacuum.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_return_to_base",
+      {}
+     ]
+    ],
+    "states": {
+     "vacuum.bare": {
+      "state": "docked",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Bare",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.broken": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Broken",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.full": {
+      "state": "returning",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "high"
+       ],
+       "fan_speed": "low",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 24592
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "vacuum",
+      "clean_spot",
+      {
+       "entity_id": "vacuum.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_clean_spot",
+      {}
+     ]
+    ],
+    "states": {
+     "vacuum.bare": {
+      "state": "docked",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Bare",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.broken": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Broken",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.full": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "high"
+       ],
+       "fan_speed": "low",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 24592
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "vacuum",
+      "locate",
+      {
+       "entity_id": "vacuum.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_locate",
+      {}
+     ]
+    ],
+    "states": {
+     "vacuum.bare": {
+      "state": "docked",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Bare",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.broken": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Broken",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.full": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "high"
+       ],
+       "fan_speed": "low",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 24592
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "vacuum",
+      "stop",
+      {
+       "entity_id": "vacuum.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_stop",
+      {}
+     ]
+    ],
+    "states": {
+     "vacuum.bare": {
+      "state": "docked",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Bare",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.broken": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Broken",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.full": {
+      "state": "idle",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "high"
+       ],
+       "fan_speed": "low",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 24592
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "vacuum",
+      "set_fan_speed",
+      {
+       "entity_id": "vacuum.full",
+       "fan_speed": "high"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_fan_speed",
+      {
+       "fan_speed": "high"
+      }
+     ]
+    ],
+    "states": {
+     "vacuum.bare": {
+      "state": "docked",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Bare",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.broken": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Broken",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.full": {
+      "state": "idle",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "high"
+       ],
+       "fan_speed": "low",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 24592
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "vacuum",
+      "send_command",
+      {
+       "entity_id": "vacuum.full",
+       "command": "zone",
+       "params": {
+        "x": 1
+       }
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_send_command",
+      {
+       "command": "zone",
+       "params": {
+        "x": 1
+       }
+      }
+     ]
+    ],
+    "states": {
+     "vacuum.bare": {
+      "state": "docked",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Bare",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.broken": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Broken",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.full": {
+      "state": "idle",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "high"
+       ],
+       "fan_speed": "low",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 24592
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "vacuum",
+      "send_command",
+      {
+       "entity_id": "vacuum.full",
+       "command": "reset"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_send_command",
+      {
+       "command": "reset"
+      }
+     ]
+    ],
+    "states": {
+     "vacuum.bare": {
+      "state": "docked",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Bare",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.broken": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Broken",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.full": {
+      "state": "idle",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "high"
+       ],
+       "fan_speed": "low",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 24592
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "vacuum",
+      "clean_area",
+      {
+       "entity_id": "vacuum.full",
+       "cleaning_area_id": [
+        "living"
+       ]
+      }
+     ]
+    },
+    "error": "ServiceValidationError: area_mapping_not_configured",
+    "calls": [],
+    "states": {
+     "vacuum.bare": {
+      "state": "docked",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Bare",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.broken": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Broken",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.full": {
+      "state": "idle",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "high"
+       ],
+       "fan_speed": "low",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 24592
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "options": [
+      0,
+      "vacuum",
+      {
+       "area_mapping": {
+        "living": [
+         "1",
+         "2"
+        ],
+        "kitchen": [
+         "3"
+        ]
+       }
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "vacuum.bare": {
+      "state": "docked",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Bare",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.broken": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Broken",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.full": {
+      "state": "idle",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "high"
+       ],
+       "fan_speed": "low",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 24592
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "vacuum",
+      "clean_area",
+      {
+       "entity_id": "vacuum.full",
+       "cleaning_area_id": [
+        "living",
+        "kitchen"
+       ]
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_clean_segments",
+      {
+       "segment_ids": [
+        "1",
+        "2",
+        "3"
+       ]
+      }
+     ]
+    ],
+    "states": {
+     "vacuum.bare": {
+      "state": "docked",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Bare",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.broken": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Broken",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.full": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "high"
+       ],
+       "fan_speed": "low",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 24592
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "vacuum",
+      "clean_area",
+      {
+       "entity_id": "vacuum.full",
+       "cleaning_area_id": [
+        "missing"
+       ]
+      }
+     ]
+    },
+    "error": "ServiceValidationError: areas_not_mapped",
+    "calls": [],
+    "states": {
+     "vacuum.bare": {
+      "state": "docked",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Bare",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.broken": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Broken",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.full": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "high"
+       ],
+       "fan_speed": "low",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 24592
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "vacuum",
+      "pause",
+      {
+       "entity_id": "vacuum.subset"
+      }
+     ]
+    },
+    "error": "ServiceNotSupported: service_not_supported",
+    "calls": [],
+    "states": {
+     "vacuum.bare": {
+      "state": "docked",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Bare",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.broken": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Broken",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.full": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "high"
+       ],
+       "fan_speed": "low",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 24592
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "vacuum",
+      "start",
+      {
+       "entity_id": "vacuum.bare"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "vacuum.bare": {
+      "state": "docked",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Bare",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.broken": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Broken",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.full": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "high"
+       ],
+       "fan_speed": "low",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 24592
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "vacuum",
+      "stop",
+      {
+       "entity_id": "vacuum.broken"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      3,
+      "async_stop",
+      {}
+     ]
+    ],
+    "states": {
+     "vacuum.bare": {
+      "state": "docked",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Bare",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.broken": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Broken",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.full": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "high"
+       ],
+       "fan_speed": "low",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 24592
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "vacuum",
+      "start",
+      {
+       "entity_id": "all"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [
+     [
+      0,
+      "async_start",
+      {}
+     ],
+     [
+      1,
+      "async_start",
+      {}
+     ]
+    ],
+    "states": {
+     "vacuum.bare": {
+      "state": "docked",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Bare",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.broken": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low"
+       ],
+       "fan_speed": null,
+       "friendly_name": "Broken",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.full": {
+      "state": "cleaning",
+      "attributes": {
+       "fan_speed_list": [
+        "low",
+        "high"
+       ],
+       "fan_speed": "low",
+       "friendly_name": "Full",
+       "supported_features": 32572
+      }
+     },
+     "vacuum.subset": {
+      "state": "cleaning",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 24592
+      }
+     }
+    }
+   }
+  ]
+ }
+]

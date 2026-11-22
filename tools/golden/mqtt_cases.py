@@ -51,7 +51,7 @@ from onboarding_transcript import english_translations  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(HERE, "..", "..", "testdata", "golden", "mqtt")
 PUBLISHED: list[list[Any]] = []
-PLATFORMS = ("alarm_control_panel", "binary_sensor", "button", "camera", "climate", "cover", "date", "datetime", "device_tracker", "event", "fan", "humidifier", "image", "lawn_mower", "light", "lock", "notify", "number", "scene", "select", "sensor", "siren", "switch", "text", "time", "update", "valve", "water_heater")
+PLATFORMS = ("alarm_control_panel", "binary_sensor", "button", "camera", "climate", "cover", "date", "datetime", "device_tracker", "event", "fan", "humidifier", "image", "lawn_mower", "light", "lock", "notify", "number", "scene", "select", "sensor", "siren", "switch", "text", "time", "update", "vacuum", "valve", "water_heater")
 
 
 async def fake_connect(self, client_available):
@@ -1257,6 +1257,43 @@ STEPS = [
     disc("image", "bi2", {"image_topic": "bi2/i", "url_topic": "bi2/u"}),
     disc("image", "bi3", {"url_topic": "bi3/u", "content_type": "image/png"}),
     disc("image", "bi4", {"image_topic": "bi4/i", "image_encoding": "b32"}),
+    # Vacuum: activity states, fan_speed persistence/default, segments, commands, invalid configs.
+    disc("vacuum", "vac1", {"name": "Robo", "uniq_id": "vac1",
+                            "state_topic": "vac1/state", "command_topic": "vac1/cmd",
+                            "set_fan_speed_topic": "vac1/fan", "fan_speed_list": ["low", "medium", "high"],
+                            "send_command_topic": "vac1/send",
+                            "clean_segments_command_topic": "vac1/seg",
+                            "clean_segments_command_template": '{"segs":{{ value | tojson }}}',
+                            "supported_features": ["start", "pause", "stop", "return_home", "fan_speed", "send_command", "locate", "clean_spot"]}),
+    fire("vac1/state", '{"state": "docked"}'),
+    fire("vac1/state", '{"state": "cleaning", "fan_speed": "high", "segments": {"1": "Kitchen", "2": "Hall"}}'),
+    fire("vac1/state", '{"state": "paused"}'),
+    fire("vac1/state", '{"state": "returning"}'),
+    fire("vac1/state", '{"state": "idle"}'),
+    fire("vac1/state", '{"state": "error"}'),
+    fire("vac1/state", '{"state": "bogus"}'),
+    fire("vac1/state", '{"state": null, "fan_speed": "low"}'),
+    fire("vac1/state", "not-json"),
+    fire("vac1/state", "[1, 2]"),
+    call("vacuum", "start", "vacuum.robo"),
+    call("vacuum", "pause", "vacuum.robo"),
+    call("vacuum", "stop", "vacuum.robo"),
+    call("vacuum", "return_to_base", "vacuum.robo"),
+    call("vacuum", "clean_spot", "vacuum.robo"),
+    call("vacuum", "locate", "vacuum.robo"),
+    call("vacuum", "set_fan_speed", "vacuum.robo", fan_speed="medium"),
+    call("vacuum", "set_fan_speed", "vacuum.robo", fan_speed="turbo"),
+    call("vacuum", "send_command", "vacuum.robo", command="go"),
+    call("vacuum", "send_command", "vacuum.robo", command="spot", params={"x": 10, "y": 20}),
+    disc("vacuum", "vac2", {"state_topic": "vac2/state", "command_topic": "vac2/cmd",
+                            "payload_start": "GO", "payload_stop": "HALT", "retain": True}),
+    fire("vac2/state", '{"state": "cleaning"}'),
+    call("vacuum", "start", "vacuum.mqtt_state_vacuum"),
+    call("vacuum", "stop", "vacuum.mqtt_state_vacuum"),
+    call("vacuum", "pause", "vacuum.mqtt_state_vacuum"),
+    disc("vacuum", "bvac1", {"clean_segments_command_topic": "vac/seg"}),
+    disc("vacuum", "bvac2", {"command_topic": "#"}),
+    disc("vacuum", "bvac3", {"supported_features": ["bogus"]}),
 ]
 
 

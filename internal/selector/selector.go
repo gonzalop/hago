@@ -117,6 +117,16 @@ var enums = map[string]map[string]any{
 		"TONES": siren.FeatureTones, "VOLUME_SET": siren.FeatureVolumeSet, "DURATION": siren.FeatureDuration},
 	"update.UpdateEntityFeature": {"INSTALL": update.FeatureInstall, "SPECIFIC_VERSION": update.FeatureSpecificVersion,
 		"PROGRESS": update.FeatureProgress, "BACKUP": update.FeatureBackup, "RELEASE_NOTES": update.FeatureReleaseNotes},
+	// vacuum features (vacuum imports wsapi, which imports this package).
+	"vacuum.VacuumEntityFeature": {
+		"TURN_ON": int64(1), "TURN_OFF": int64(2),
+		"PAUSE": int64(4), "STOP": int64(8),
+		"RETURN_HOME": int64(16), "FAN_SPEED": int64(32),
+		"STATUS": int64(128), "SEND_COMMAND": int64(256),
+		"LOCATE": int64(512), "CLEAN_SPOT": int64(1024),
+		"MAP": int64(2048), "STATE": int64(4096),
+		"START": int64(8192), "CLEAN_AREA": int64(16384),
+	},
 	"valve.ValveEntityFeature": {"OPEN": valve.FeatureOpen, "CLOSE": valve.FeatureClose,
 		"SET_POSITION": valve.FeatureSetPosition, "STOP": valve.FeatureStop},
 	"water_heater.WaterHeaterEntityFeature": {
@@ -240,7 +250,30 @@ func init() {
 	selectOption := schema.NewDict(schema.PreventExtra,
 		f(schema.Required("value"), schema.Str), f(schema.Required("label"), schema.Str)).Validate
 
+	entityFilterSchema := schema.NewDict(schema.PreventExtra, entityFilter...).Validate
+	withReorderCheck := func(s schema.Validator) schema.Validator {
+		return func(v any) (any, error) {
+			out, err := s(v)
+			if err != nil {
+				return nil, err
+			}
+			d := out.(*pyval.Dict)
+			if r, _ := d.GetStr("reorder"); r == true {
+				if m, _ := d.GetStr("multiple"); m != true {
+					return nil, schema.Errorf("reorder can only be used when multiple is true")
+				}
+			}
+			return d, nil
+		}
+	}
+	area := configSchema(
+		f(opt("entity"), schema.All(schema.EnsureList, schema.ListOf(entityFilterSchema))),
+		f(opt("device"), schema.All(schema.EnsureList, schema.ListOf(deviceFilter))),
+		f(def("multiple", false), schema.Boolean),
+		f(def("reorder", false), schema.Boolean))
+
 	selectors = map[string]schema.Validator{
+		"area":      withReorderCheck(area),
 		"boolean":   configSchema(),
 		"color_rgb": configSchema(),
 		"color_temp": configSchema(
@@ -268,19 +301,7 @@ func init() {
 				}
 				return d, nil
 			}),
-		"entity": func(v any) (any, error) {
-			out, err := entity(v)
-			if err != nil {
-				return nil, err
-			}
-			d := out.(*pyval.Dict)
-			if r, _ := d.GetStr("reorder"); r == true {
-				if m, _ := d.GetStr("multiple"); m != true {
-					return nil, schema.Errorf("reorder can only be used when multiple is true")
-				}
-			}
-			return d, nil
-		},
+		"entity": withReorderCheck(entity),
 		"number": func(v any) (any, error) { // validate_slider
 			out, err := number(v)
 			if err != nil {

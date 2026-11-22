@@ -56,6 +56,7 @@ lawn_mower
 notify
 water_heater
 image
+vacuum
 
 # Stage 3 helpers
 input_boolean
