@@ -28,6 +28,7 @@ websocket_api
 zone
 
 # Stage 1 base platforms
+alarm_control_panel
 binary_sensor
 cover
 fan

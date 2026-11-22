@@ -14,6 +14,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/gonzalop/hago/internal/components/alarmcontrolpanel"
 	"github.com/gonzalop/hago/internal/components/binarysensor"
 	"github.com/gonzalop/hago/internal/components/button"
 	"github.com/gonzalop/hago/internal/components/camera"
@@ -46,28 +47,29 @@ import (
 
 // Domains are the entity domains hago has, with their component setup.
 var Domains = map[string]func(*entity.Manager) *entity.Component{
-	binarysensor.Domain:  binarysensor.Setup,
-	button.Domain:        button.Setup,
-	camera.Domain:        camera.Setup,
-	climate.Domain:       climate.Setup,
-	cover.Domain:         cover.Setup,
-	date.Domain:          date.Setup,
-	datetime.Domain:      datetime.Setup,
-	devicetracker.Domain: devicetracker.Setup,
-	event.Domain:         event.Setup,
-	fan.Domain:           fan.Setup,
-	light.Domain:         light.Setup,
-	lock.Domain:          lock.Setup,
-	number.Domain:        number.Setup,
-	scene.Domain:         scene.Setup,
-	siren.Domain:         siren.Setup,
-	selectcomp.Domain:    selectcomp.Setup,
-	sensor.Domain:        sensor.Setup,
-	switchcomp.Domain:    switchcomp.Setup,
-	text.Domain:          text.Setup,
-	timecomp.Domain:      timecomp.Setup,
-	update.Domain:        update.Setup,
-	valve.Domain:         valve.Setup,
+	alarmcontrolpanel.Domain: alarmcontrolpanel.Setup,
+	binarysensor.Domain:      binarysensor.Setup,
+	button.Domain:            button.Setup,
+	camera.Domain:            camera.Setup,
+	climate.Domain:           climate.Setup,
+	cover.Domain:             cover.Setup,
+	date.Domain:              date.Setup,
+	datetime.Domain:          datetime.Setup,
+	devicetracker.Domain:     devicetracker.Setup,
+	event.Domain:             event.Setup,
+	fan.Domain:               fan.Setup,
+	light.Domain:             light.Setup,
+	lock.Domain:              lock.Setup,
+	number.Domain:            number.Setup,
+	scene.Domain:             scene.Setup,
+	siren.Domain:             siren.Setup,
+	selectcomp.Domain:        selectcomp.Setup,
+	sensor.Domain:            sensor.Setup,
+	switchcomp.Domain:        switchcomp.Setup,
+	text.Domain:              text.Setup,
+	timecomp.Domain:          timecomp.Setup,
+	update.Domain:            update.Setup,
+	valve.Domain:             valve.Setup,
 }
 
 // Dependencies are the integrations a domain in Domains sets up first
@@ -79,7 +81,7 @@ const templateDomain = "template"
 // templatePlatforms are the entity domains with a platform module in the
 // template integration (of those in Domains).
 var templatePlatforms = map[string]bool{
-	binarysensor.Domain: true, button.Domain: true, cover.Domain: true, light.Domain: true, number.Domain: true,
+	alarmcontrolpanel.Domain: true, binarysensor.Domain: true, button.Domain: true, cover.Domain: true, light.Domain: true, number.Domain: true,
 	selectcomp.Domain: true, sensor.Domain: true, switchcomp.Domain: true,
 }
 

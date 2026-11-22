@@ -51,7 +51,7 @@ from onboarding_transcript import english_translations  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(HERE, "..", "..", "testdata", "golden", "mqtt")
 PUBLISHED: list[list[Any]] = []
-PLATFORMS = ("binary_sensor", "button", "camera", "climate", "cover", "date", "datetime", "device_tracker", "event", "fan", "light", "lock", "number", "scene", "select", "sensor", "siren", "switch", "text", "time", "update", "valve")
+PLATFORMS = ("alarm_control_panel", "binary_sensor", "button", "camera", "climate", "cover", "date", "datetime", "device_tracker", "event", "fan", "light", "lock", "number", "scene", "select", "sensor", "siren", "switch", "text", "time", "update", "valve")
 
 
 async def fake_connect(self, client_available):
@@ -1028,6 +1028,56 @@ STEPS = [
     disc("datetime", "bdtt1", {"name": "Bad", "command_topic": "x", "timezone": 5}),
     disc("event", "be1", {"state_topic": "be1"}),
     disc("event", "be2", {"state_topic": "be2", "event_types": ["a"], "device_class": "nope"}),
+    # Alarm control panels: states, code formats, code validation, command templates and supported features.
+    disc("alarm_control_panel", "al1", {"name": "Panel", "uniq_id": "al1", "cmd_t": "al1/set", "stat_t": "al1",
+                                        "code": "1234", "cod_arm_req": True}),
+    fire("al1", "disarmed"),
+    fire("al1", "armed_home"),
+    fire("al1", "armed_away"),
+    fire("al1", "armed_night"),
+    fire("al1", "armed_vacation"),
+    fire("al1", "armed_custom_bypass"),
+    fire("al1", "pending"),
+    fire("al1", "arming"),
+    fire("al1", "disarming"),
+    fire("al1", "triggered"),
+    fire("al1", "   "),
+    fire("al1", "bogus"),
+    fire("al1", "None"),
+    call("alarm_control_panel", "alarm_arm_home", "alarm_control_panel.panel", code="9999"),
+    call("alarm_control_panel", "alarm_arm_home", "alarm_control_panel.panel", code="1234"),
+    call("alarm_control_panel", "alarm_arm_away", "alarm_control_panel.panel", code="1234"),
+    call("alarm_control_panel", "alarm_arm_night", "alarm_control_panel.panel", code="1234"),
+    call("alarm_control_panel", "alarm_arm_vacation", "alarm_control_panel.panel", code="1234"),
+    call("alarm_control_panel", "alarm_arm_custom_bypass", "alarm_control_panel.panel", code="1234"),
+    call("alarm_control_panel", "alarm_disarm", "alarm_control_panel.panel"),
+    call("alarm_control_panel", "alarm_disarm", "alarm_control_panel.panel", code="1234"),
+    call("alarm_control_panel", "alarm_trigger", "alarm_control_panel.panel"),
+    call("alarm_control_panel", "alarm_trigger", "alarm_control_panel.panel", code="1234"),
+    disc("alarm_control_panel", "al2", {"cmd_t": "al2/set", "stat_t": "al2", "code": "REMOTE_CODE",
+                                        "cod_arm_req": False, "code_disarm_required": False,
+                                        "code_trigger_required": False,
+                                        "supported_features": ["arm_home", "trigger"],
+                                        "cmd_tpl": "{{action}}:{{code}}", "val_tpl": "{{value_json.s}}",
+                                        "pl_arm_home": "HOME", "pl_disarm": "OFF", "pl_trigger": "PANIC",
+                                        "ret": True}),
+    fire("al2", '{"s": "armed_home"}'),
+    fire("al2", '{"s": ""}'),
+    call("alarm_control_panel", "alarm_arm_home", "alarm_control_panel.mqtt_alarm"),
+    call("alarm_control_panel", "alarm_arm_home", "alarm_control_panel.mqtt_alarm", code="55"),
+    call("alarm_control_panel", "alarm_disarm", "alarm_control_panel.mqtt_alarm"),
+    call("alarm_control_panel", "alarm_trigger", "alarm_control_panel.mqtt_alarm"),
+    call("alarm_control_panel", "alarm_arm_away", "alarm_control_panel.mqtt_alarm"),
+    disc("alarm_control_panel", "al3", {"name": "RemoteText", "cmd_t": "al3/set", "stat_t": "al3",
+                                        "code": "REMOTE_CODE_TEXT"}),
+    call("alarm_control_panel", "alarm_arm_home", "alarm_control_panel.remotetext", code="secret"),
+    call("alarm_control_panel", "alarm_disarm", "alarm_control_panel.remotetext", code=""),
+    disc("alarm_control_panel", "al4", {"name": "NoCode", "cmd_t": "al4/set", "stat_t": "al4",
+                                        "cod_arm_req": False}),
+    call("alarm_control_panel", "alarm_arm_away", "alarm_control_panel.nocode"),
+    disc("alarm_control_panel", "al1", {"name": "Panel", "uniq_id": "al1", "cmd_t": "al1/set", "stat_t": "al1",
+                                        "supported_features": ["arm_home"]}),
+    disc("alarm_control_panel", "bal1", {"cmd_t": "x"}),
 ]
 
 

@@ -12,6 +12,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/gonzalop/hago/internal/components/alarmcontrolpanel"
 	"github.com/gonzalop/hago/internal/components/climate"
 	"github.com/gonzalop/hago/internal/components/cover"
 	"github.com/gonzalop/hago/internal/components/fan"
@@ -74,6 +75,14 @@ func configSchema(fields ...schema.Field) schema.Validator {
 // enums are the base component enums filters name as
 // <domain>.<enum>.<member>: member name to value.
 var enums = map[string]map[string]any{
+	"alarm_control_panel.AlarmControlPanelEntityFeature": {
+		"ARM_HOME":          alarmcontrolpanel.FeatureArmHome,
+		"ARM_AWAY":          alarmcontrolpanel.FeatureArmAway,
+		"ARM_NIGHT":         alarmcontrolpanel.FeatureArmNight,
+		"TRIGGER":           alarmcontrolpanel.FeatureTrigger,
+		"ARM_CUSTOM_BYPASS": alarmcontrolpanel.FeatureArmCustomBypass,
+		"ARM_VACATION":      alarmcontrolpanel.FeatureArmVacation,
+	},
 	// camera.FeatureOnOff and FeatureStream (camera imports wsapi, which
 	// imports this package).
 	"camera.CameraEntityFeature": {"ON_OFF": int64(1), "STREAM": int64(2)},

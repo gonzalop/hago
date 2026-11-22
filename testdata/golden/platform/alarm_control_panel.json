@@ -1,0 +1,2939 @@
+[
+ {
+  "name": "states and attributes",
+  "entities": [
+   {
+    "name": "Unknown"
+   },
+   {
+    "name": "Main",
+    "attrs": {
+     "alarm_state": "disarmed",
+     "code_format": "number",
+     "changed_by": "keypad",
+     "code_arm_required": false,
+     "supported_features": 63
+    }
+   },
+   {
+    "name": "Desc",
+    "attrs": {
+     "alarm_state": "armed_home"
+    },
+    "description": {
+     "key": "d",
+     "icon": "mdi:shield"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "alarm_control_panel.desc": {
+      "state": "armed_home",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "icon": "mdi:shield",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "alarm_control_panel.main": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": "number",
+       "changed_by": "keypad",
+       "code_arm_required": false,
+       "friendly_name": "Main",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "alarm_state": "arming"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "alarm_control_panel.desc": {
+      "state": "armed_home",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "icon": "mdi:shield",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "alarm_control_panel.main": {
+      "state": "arming",
+      "attributes": {
+       "code_format": "number",
+       "changed_by": "keypad",
+       "code_arm_required": false,
+       "friendly_name": "Main",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "alarm_state": "armed_away"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "alarm_control_panel.desc": {
+      "state": "armed_home",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "icon": "mdi:shield",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "alarm_control_panel.main": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": "number",
+       "changed_by": "keypad",
+       "code_arm_required": false,
+       "friendly_name": "Main",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "alarm_state": "pending"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "alarm_control_panel.desc": {
+      "state": "armed_home",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "icon": "mdi:shield",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "alarm_control_panel.main": {
+      "state": "pending",
+      "attributes": {
+       "code_format": "number",
+       "changed_by": "keypad",
+       "code_arm_required": false,
+       "friendly_name": "Main",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "alarm_state": "triggered"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "alarm_control_panel.desc": {
+      "state": "armed_home",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "icon": "mdi:shield",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "alarm_control_panel.main": {
+      "state": "triggered",
+      "attributes": {
+       "code_format": "number",
+       "changed_by": "keypad",
+       "code_arm_required": false,
+       "friendly_name": "Main",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "alarm_state": "disarming"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "alarm_control_panel.desc": {
+      "state": "armed_home",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "icon": "mdi:shield",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "alarm_control_panel.main": {
+      "state": "disarming",
+      "attributes": {
+       "code_format": "number",
+       "changed_by": "keypad",
+       "code_arm_required": false,
+       "friendly_name": "Main",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "alarm_state": "armed_night",
+       "code_format": "text"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "alarm_control_panel.desc": {
+      "state": "armed_home",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "icon": "mdi:shield",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "alarm_control_panel.main": {
+      "state": "armed_night",
+      "attributes": {
+       "code_format": "text",
+       "changed_by": "keypad",
+       "code_arm_required": false,
+       "friendly_name": "Main",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "alarm_state": "armed_vacation",
+       "code_arm_required": true
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "alarm_control_panel.desc": {
+      "state": "armed_home",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "icon": "mdi:shield",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "alarm_control_panel.main": {
+      "state": "armed_vacation",
+      "attributes": {
+       "code_format": "text",
+       "changed_by": "keypad",
+       "code_arm_required": true,
+       "friendly_name": "Main",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "alarm_state": "armed_custom_bypass",
+       "changed_by": null,
+       "code_format": null
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "alarm_control_panel.desc": {
+      "state": "armed_home",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "icon": "mdi:shield",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "alarm_control_panel.main": {
+      "state": "armed_custom_bypass",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Main",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "alarm_state": null
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "alarm_control_panel.desc": {
+      "state": "armed_home",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "icon": "mdi:shield",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "alarm_control_panel.main": {
+      "state": "unknown",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Main",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "alarm_control_panel.desc": {
+      "state": "armed_home",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "icon": "mdi:shield",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "alarm_control_panel.main": {
+      "state": "unknown",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Main",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.unknown": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "services",
+  "entities": [
+   {
+    "name": "Full",
+    "unique_id": "full",
+    "attrs": {
+     "alarm_state": "disarmed",
+     "supported_features": 63,
+     "code_arm_required": true
+    },
+    "methods": {
+     "async_alarm_disarm": {
+      "alarm_state": "disarmed"
+     },
+     "async_alarm_arm_home": {
+      "alarm_state": "armed_home"
+     },
+     "async_alarm_arm_away": {
+      "alarm_state": "armed_away"
+     },
+     "async_alarm_arm_night": {
+      "alarm_state": "armed_night"
+     },
+     "async_alarm_arm_vacation": {
+      "alarm_state": "armed_vacation"
+     },
+     "async_alarm_arm_custom_bypass": {
+      "alarm_state": "armed_custom_bypass"
+     },
+     "async_alarm_trigger": {
+      "alarm_state": "triggered"
+     }
+    }
+   },
+   {
+    "name": "NoCode",
+    "unique_id": "nocode",
+    "attrs": {
+     "alarm_state": "disarmed",
+     "supported_features": 63,
+     "code_arm_required": false
+    },
+    "methods": {
+     "async_alarm_disarm": {
+      "alarm_state": "disarmed"
+     },
+     "async_alarm_arm_home": {
+      "alarm_state": "armed_home"
+     },
+     "async_alarm_arm_away": {
+      "alarm_state": "armed_away"
+     },
+     "async_alarm_arm_night": {
+      "alarm_state": "armed_night"
+     },
+     "async_alarm_arm_vacation": {
+      "alarm_state": "armed_vacation"
+     },
+     "async_alarm_arm_custom_bypass": {
+      "alarm_state": "armed_custom_bypass"
+     },
+     "async_alarm_trigger": {
+      "alarm_state": "triggered"
+     }
+    }
+   },
+   {
+    "name": "HomeOnly",
+    "attrs": {
+     "alarm_state": "disarmed",
+     "supported_features": 1,
+     "code_arm_required": false
+    },
+    "methods": {
+     "async_alarm_disarm": {
+      "alarm_state": "disarmed"
+     },
+     "async_alarm_arm_home": {
+      "alarm_state": "armed_home"
+     },
+     "async_alarm_arm_away": {
+      "alarm_state": "armed_away"
+     },
+     "async_alarm_arm_night": {
+      "alarm_state": "armed_night"
+     },
+     "async_alarm_arm_vacation": {
+      "alarm_state": "armed_vacation"
+     },
+     "async_alarm_arm_custom_bypass": {
+      "alarm_state": "armed_custom_bypass"
+     },
+     "async_alarm_trigger": {
+      "alarm_state": "triggered"
+     }
+    }
+   },
+   {
+    "name": "Bare",
+    "attrs": {
+     "alarm_state": "disarmed",
+     "supported_features": 63,
+     "code_arm_required": false
+    }
+   },
+   {
+    "name": "BareReq",
+    "attrs": {
+     "alarm_state": "disarmed",
+     "supported_features": 63,
+     "code_arm_required": true
+    }
+   },
+   {
+    "name": "Broken",
+    "attrs": {
+     "alarm_state": "armed_away",
+     "supported_features": 63,
+     "code_arm_required": false
+    },
+    "raise": {
+     "async_alarm_disarm": "boom"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_arm_home",
+      {
+       "entity_id": "alarm_control_panel.full"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: code_arm_required",
+    "calls": [],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_arm_home",
+      {
+       "entity_id": "alarm_control_panel.full",
+       "code": ""
+      }
+     ]
+    },
+    "error": "ServiceValidationError: code_arm_required",
+    "calls": [],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_arm_home",
+      {
+       "entity_id": "alarm_control_panel.full",
+       "code": "1234"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_alarm_arm_home",
+      {
+       "code": "1234"
+      }
+     ]
+    ],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "armed_home",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_arm_away",
+      {
+       "entity_id": "alarm_control_panel.full",
+       "code": 5678
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_alarm_arm_away",
+      {
+       "code": "5678"
+      }
+     ]
+    ],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_arm_away",
+      {
+       "entity_id": "alarm_control_panel.full",
+       "code": null
+      }
+     ]
+    },
+    "error": "MultipleInvalid: string value is None at 'code'",
+    "calls": [],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_disarm",
+      {
+       "entity_id": "alarm_control_panel.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_alarm_disarm",
+      {
+       "code": null
+      }
+     ]
+    ],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_disarm",
+      {
+       "entity_id": "alarm_control_panel.full",
+       "code": ""
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_alarm_disarm",
+      {
+       "code": null
+      }
+     ]
+    ],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "options": [
+      0,
+      "alarm_control_panel",
+      {
+       "default_code": "9999"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_arm_night",
+      {
+       "entity_id": "alarm_control_panel.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_alarm_arm_night",
+      {
+       "code": "9999"
+      }
+     ]
+    ],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "armed_night",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_arm_vacation",
+      {
+       "entity_id": "alarm_control_panel.full",
+       "code": ""
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_alarm_arm_vacation",
+      {
+       "code": "9999"
+      }
+     ]
+    ],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "armed_vacation",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_arm_custom_bypass",
+      {
+       "entity_id": "alarm_control_panel.full",
+       "code": "1111"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_alarm_arm_custom_bypass",
+      {
+       "code": "1111"
+      }
+     ]
+    ],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "armed_custom_bypass",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_disarm",
+      {
+       "entity_id": "alarm_control_panel.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_alarm_disarm",
+      {
+       "code": "9999"
+      }
+     ]
+    ],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_trigger",
+      {
+       "entity_id": "alarm_control_panel.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_alarm_trigger",
+      {}
+     ]
+    ],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "triggered",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_trigger",
+      {
+       "entity_id": "alarm_control_panel.full",
+       "code": ""
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_alarm_trigger",
+      {
+       "code": ""
+      }
+     ]
+    ],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "triggered",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_trigger",
+      {
+       "entity_id": "alarm_control_panel.full",
+       "code": "2222"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_alarm_trigger",
+      {
+       "code": "2222"
+      }
+     ]
+    ],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "triggered",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "options": [
+      0,
+      "alarm_control_panel",
+      {
+       "default_code": ""
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "triggered",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_arm_home",
+      {
+       "entity_id": "alarm_control_panel.full"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: code_arm_required",
+    "calls": [],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "triggered",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_arm_home",
+      {
+       "entity_id": "alarm_control_panel.nocode"
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_alarm_arm_home",
+      {
+       "code": null
+      }
+     ]
+    ],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "triggered",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "armed_home",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_arm_away",
+      {
+       "entity_id": "alarm_control_panel.nocode",
+       "code": ""
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_alarm_arm_away",
+      {
+       "code": null
+      }
+     ]
+    ],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "triggered",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "options": [
+      1,
+      "alarm_control_panel",
+      {
+       "default_code": "8888"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "triggered",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_arm_night",
+      {
+       "entity_id": "alarm_control_panel.nocode"
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_alarm_arm_night",
+      {
+       "code": "8888"
+      }
+     ]
+    ],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "triggered",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "armed_night",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_arm_home",
+      {
+       "entity_id": "alarm_control_panel.homeonly"
+      }
+     ]
+    },
+    "calls": [
+     [
+      2,
+      "async_alarm_arm_home",
+      {
+       "code": null
+      }
+     ]
+    ],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "triggered",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "armed_home",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "armed_night",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_arm_away",
+      {
+       "entity_id": "alarm_control_panel.homeonly"
+      }
+     ]
+    },
+    "error": "ServiceNotSupported: service_not_supported",
+    "calls": [],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "triggered",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "armed_home",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "armed_night",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_trigger",
+      {
+       "entity_id": "alarm_control_panel.homeonly"
+      }
+     ]
+    },
+    "error": "ServiceNotSupported: service_not_supported",
+    "calls": [],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "triggered",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "armed_home",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "armed_night",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_disarm",
+      {
+       "entity_id": "alarm_control_panel.bare"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "triggered",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "armed_home",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "armed_night",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_arm_home",
+      {
+       "entity_id": "alarm_control_panel.barereq"
+      }
+     ]
+    },
+    "error": "ServiceValidationError: code_arm_required",
+    "calls": [],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "triggered",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "armed_home",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "armed_night",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_disarm",
+      {
+       "entity_id": "alarm_control_panel.broken"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      5,
+      "async_alarm_disarm",
+      {
+       "code": null
+      }
+     ]
+    ],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "triggered",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "armed_home",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "armed_night",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "alarm_control_panel",
+      "alarm_trigger",
+      {
+       "entity_id": "all",
+       "code": "0000"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [
+     [
+      0,
+      "async_alarm_trigger",
+      {
+       "code": "0000"
+      }
+     ],
+     [
+      1,
+      "async_alarm_trigger",
+      {
+       "code": "0000"
+      }
+     ]
+    ],
+    "states": {
+     "alarm_control_panel.bare": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Bare",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.barereq": {
+      "state": "disarmed",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "BareReq",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.broken": {
+      "state": "armed_away",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "Broken",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.full": {
+      "state": "triggered",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": true,
+       "friendly_name": "Full",
+       "supported_features": 63
+      }
+     },
+     "alarm_control_panel.homeonly": {
+      "state": "armed_home",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "HomeOnly",
+       "supported_features": 1
+      }
+     },
+     "alarm_control_panel.nocode": {
+      "state": "triggered",
+      "attributes": {
+       "code_format": null,
+       "changed_by": null,
+       "code_arm_required": false,
+       "friendly_name": "NoCode",
+       "supported_features": 63
+      }
+     }
+    }
+   }
+  ]
+ }
+]
