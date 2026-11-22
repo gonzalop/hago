@@ -1,10 +1,9 @@
 // Package scene is the scene domain (homeassistant/components/scene):
-// stateless entities that can be activated. The state is the time of the
-// last activation, restored across restarts.
+// stateless entities that can be activated, plus the homeassistant scene
+// platform (YAML/UI scenes, reload/apply/create/delete). The state is
+// the time of the last activation, restored across restarts.
 //
-// shortcut: no homeassistant scene platform (YAML scenes, scenes.yaml, the
-// apply/create/delete/reload services and reproduce_state wait for stage
-// 5), no BaseScene without the activation record, and no scene triggers.
+// shortcut: no BaseScene without the activation record.
 package scene
 
 import (

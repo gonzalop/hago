@@ -51,6 +51,7 @@ golden:
 | `form_cases.py` | config flow forms: schemas with the constructs the group, template and MQTT flows build, serialized as the flow views send them (`to_field_list` + `cv.custom_serializer`), with suggested values, and user inputs → output or `schema_errors`; `run.sh schema`, replayed by `internal/form` TestGolden |
 | `awesomeversion_cases.py` | AwesomeVersion results for `internal/awesomeversion` (`scratch/venv/bin/python -I tools/golden/awesomeversion_cases.py testdata/golden/awesomeversion/cases.json`; needs the venv's awesomeversion) |
 | `device_automation_cases.py` | `run.sh device_automation`: `testdata/golden/device_automation/cases.json`, `device_automation/*` WS commands (`list` and `capabilities` for triggers/conditions/actions), trigger/condition/action validation, trigger fires over state/clock steps, condition checks and device action service calls over the 18 entity-based domains plus missing/unknown errors; replayed by `internal/components/deviceautomation` TestDeviceAutomationGolden over `wsapi.LocalConn` |
+| `scene_cases.py` | `run.sh scene`: `testdata/golden/scene/cases.json`, the real `scene` integration (`homeassistant` platform YAML scenes, restore, `scene.turn_on`/`reload`/`apply`/`create`/`delete`, `EditSceneConfigView` on `scenes.yaml`, `reproduce_state` across 22 domains with mock target services), recording scene states, service calls, `scene_reloaded`/`test_event` events, WARNING+ logs and editor responses/files; replayed by `internal/components/scene` TestIntegrationGolden |
 
 ## Template goldens
 

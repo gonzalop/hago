@@ -52,6 +52,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/person"
 	"github.com/gonzalop/hago/internal/components/platforms"
 	"github.com/gonzalop/hago/internal/components/repairs"
+	scenecomp "github.com/gonzalop/hago/internal/components/scene"
 	"github.com/gonzalop/hago/internal/components/schedule"
 	scriptcomp "github.com/gonzalop/hago/internal/components/script"
 	"github.com/gonzalop/hago/internal/components/systemhealth"
@@ -182,10 +183,25 @@ func Start(o Options) (*Instance, error) {
 		return nil, err
 	}
 	script.Shared(h).SetManager(m)
+	loadYAML := func() (*config.Config, error) { return config.Load(o.ConfigDir, o.Log) }
+	var notifySetupError func(component, link string)
+	var in *Instance
 	entries.Attach(configentries.Env{Registries: reg, Entities: m, AddComponent: cfg.Components().Add,
 		Component: func(domain string) *entity.Component {
 			if c := m.Component(domain); c != nil {
 				return c
+			}
+			if domain == scenecomp.Domain {
+				var am *auth.Manager
+				if in != nil {
+					am = in.Auth
+				}
+				scenecomp.SetupIntegration(scenecomp.IntegrationOptions{
+					Entities: m, Auth: am, Load: loadYAML, NotifySetupError: notifySetupError,
+				})
+				cfg.Components().Add(scenecomp.HassDomain + "." + scenecomp.Domain)
+				cfg.Components().Add(scenecomp.Domain)
+				return m.Component(domain)
 			}
 			setup := platforms.Domains[domain]
 			if setup == nil {
@@ -202,7 +218,7 @@ func Start(o Options) (*Instance, error) {
 	if err := upgradeVersionFile(h); err != nil {
 		return nil, err
 	}
-	in := &Instance{Hass: h, Config: cfg, Registries: reg, Entities: m, ConfigEntries: entries, InstanceID: id,
+	in = &Instance{Hass: h, Config: cfg, Registries: reg, Entities: m, ConfigEntries: entries, InstanceID: id,
 		stopReq: make(chan bool, 1)}
 	// shortcut: auth_providers and auth_mfa_modules from
 	// configuration.yaml are validated but not used: always the
@@ -223,6 +239,7 @@ func Start(o Options) (*Instance, error) {
 	})
 	if o.HTTP {
 		notifications := persistentnotification.New(h)
+		notifySetupError = notifications.NotifySetupError
 		yamlCfg.NotifySetupError = notifications.NotifySetupError
 		httpYAML, httpOK := yamlCfg.Process(o.Log, httpapi.Domain, httpapi.ConfigSchema(func(m string) { o.Log.Warn(m) }, yamlCfg.Near))
 		httpSection, _ := httpYAML.(*pyval.Dict)
@@ -315,7 +332,6 @@ func Start(o Options) (*Instance, error) {
 		deviceautomation.Setup(daEnv, in.WS)
 		script.Shared(h).Validators.Device = daEnv.ValidateAction
 		script.Shared(h).Validators.RunDevice = daEnv.CallAction
-		loadYAML := func() (*config.Config, error) { return config.Load(o.ConfigDir, o.Log) }
 		logErr := func(m string) { o.Log.Error(m) }
 		if _, err := zone.Setup(zone.Options{Entities: m, Auth: am, Core: cfg, WS: in.WS, YAML: yamlCfg, Load: loadYAML}); err != nil {
 			in.Stop(context.Background())
@@ -438,11 +454,17 @@ func Start(o Options) (*Instance, error) {
 		}
 		// The entity domains with a section, and their platform entries
 		// (a platform's integration, such as template, is set up first).
-		comps, err := platforms.Setup(platforms.Options{Entities: m, Config: yamlCfg, Issues: reg.Issues, Log: o.Log,
-			NotifySetupError: notifications.NotifySetupError, Template: setupTemplate})
+		comps, err := platforms.Setup(platforms.Options{Entities: m, Auth: am, Config: yamlCfg, Load: loadYAML,
+			Issues: reg.Issues, Log: o.Log, NotifySetupError: notifications.NotifySetupError, Template: setupTemplate})
 		if err != nil {
 			in.Stop(context.Background())
 			return nil, err
+		}
+		if sc := scenecomp.Get(h); sc != nil {
+			if err := sc.RegisterEditor(srv, reg.Entities); err != nil {
+				in.Stop(context.Background())
+				return nil, err
+			}
 		}
 		extra = append(extra, comps...)
 		if err := tag.Setup(m, in.WS); err != nil {

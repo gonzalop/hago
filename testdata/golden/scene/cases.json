@@ -1,0 +1,2278 @@
+[
+ {
+  "name": "basic_yaml_and_turn_on",
+  "yaml": "scene:\n  - id: movie\n    name: Movie\n    icon: mdi:movie\n    entities:\n      light.tv:\n        state: \"on\"\n        brightness: 150\n        color_mode: brightness\n      switch.amp: true\n  - platform: homeassistant\n    states:\n      - name: Night\n        entities:\n          light.tv: false\n          switch.amp: \"off\"\n",
+  "restore": [
+   [
+    "scene.movie",
+    "2026-06-14T10:00:00+00:00",
+    {}
+   ],
+   [
+    "scene.night",
+    "unavailable",
+    {}
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.movie": {
+      "state": "2026-06-14T10:00:00+00:00",
+      "attributes": {
+       "entity_id": [
+        "light.tv",
+        "switch.amp"
+       ],
+       "id": "movie",
+       "icon": "mdi:movie",
+       "friendly_name": "Movie"
+      }
+     },
+     "scene.night": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "light.tv",
+        "switch.amp"
+       ],
+       "friendly_name": "Night"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "light.tv",
+      "off",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.movie": {
+      "state": "2026-06-14T10:00:00+00:00",
+      "attributes": {
+       "entity_id": [
+        "light.tv",
+        "switch.amp"
+       ],
+       "id": "movie",
+       "icon": "mdi:movie",
+       "friendly_name": "Movie"
+      }
+     },
+     "scene.night": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "light.tv",
+        "switch.amp"
+       ],
+       "friendly_name": "Night"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "switch.amp",
+      "off",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.movie": {
+      "state": "2026-06-14T10:00:00+00:00",
+      "attributes": {
+       "entity_id": [
+        "light.tv",
+        "switch.amp"
+       ],
+       "id": "movie",
+       "icon": "mdi:movie",
+       "friendly_name": "Movie"
+      }
+     },
+     "scene.night": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "light.tv",
+        "switch.amp"
+       ],
+       "friendly_name": "Night"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "turn_on",
+      {
+       "entity_id": "scene.movie",
+       "transition": 2.5
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.movie": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "entity_id": [
+        "light.tv",
+        "switch.amp"
+       ],
+       "id": "movie",
+       "icon": "mdi:movie",
+       "friendly_name": "Movie"
+      }
+     },
+     "scene.night": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "light.tv",
+        "switch.amp"
+       ],
+       "friendly_name": "Night"
+      }
+     }
+    },
+    "calls": [
+     [
+      "light",
+      "turn_on",
+      {
+       "entity_id": "light.tv",
+       "transition": 2.5,
+       "brightness": 150
+      }
+     ],
+     [
+      "switch",
+      "turn_on",
+      {
+       "entity_id": "switch.amp"
+      }
+     ]
+    ]
+   },
+   {
+    "step": {
+     "advance": 5
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.movie": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "entity_id": [
+        "light.tv",
+        "switch.amp"
+       ],
+       "id": "movie",
+       "icon": "mdi:movie",
+       "friendly_name": "Movie"
+      }
+     },
+     "scene.night": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "light.tv",
+        "switch.amp"
+       ],
+       "friendly_name": "Night"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "light.tv",
+      "on",
+      {
+       "brightness": 150,
+       "color_mode": "brightness"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.movie": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "entity_id": [
+        "light.tv",
+        "switch.amp"
+       ],
+       "id": "movie",
+       "icon": "mdi:movie",
+       "friendly_name": "Movie"
+      }
+     },
+     "scene.night": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "light.tv",
+        "switch.amp"
+       ],
+       "friendly_name": "Night"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "switch.amp",
+      "on",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.movie": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "entity_id": [
+        "light.tv",
+        "switch.amp"
+       ],
+       "id": "movie",
+       "icon": "mdi:movie",
+       "friendly_name": "Movie"
+      }
+     },
+     "scene.night": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "light.tv",
+        "switch.amp"
+       ],
+       "friendly_name": "Night"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "turn_on",
+      {
+       "entity_id": "scene.movie"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.movie": {
+      "state": "2026-06-15T12:00:05+00:00",
+      "attributes": {
+       "entity_id": [
+        "light.tv",
+        "switch.amp"
+       ],
+       "id": "movie",
+       "icon": "mdi:movie",
+       "friendly_name": "Movie"
+      }
+     },
+     "scene.night": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "light.tv",
+        "switch.amp"
+       ],
+       "friendly_name": "Night"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "turn_on",
+      {
+       "entity_id": "scene.night"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.movie": {
+      "state": "2026-06-15T12:00:05+00:00",
+      "attributes": {
+       "entity_id": [
+        "light.tv",
+        "switch.amp"
+       ],
+       "id": "movie",
+       "icon": "mdi:movie",
+       "friendly_name": "Movie"
+      }
+     },
+     "scene.night": {
+      "state": "2026-06-15T12:00:05+00:00",
+      "attributes": {
+       "entity_id": [
+        "light.tv",
+        "switch.amp"
+       ],
+       "friendly_name": "Night"
+      }
+     }
+    },
+    "calls": [
+     [
+      "light",
+      "turn_off",
+      {
+       "entity_id": "light.tv"
+      }
+     ],
+     [
+      "switch",
+      "turn_off",
+      {
+       "entity_id": "switch.amp"
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "create_apply_delete",
+  "yaml": "scene:\n  - id: fixed\n    name: Fixed\n    entities:\n      switch.a: \"on\"\n",
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.fixed": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "fixed",
+       "friendly_name": "Fixed"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "light.snap",
+      "on",
+      {
+       "brightness": 200,
+       "color_mode": "hs",
+       "hs_color": [
+        120,
+        80
+       ]
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.fixed": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "fixed",
+       "friendly_name": "Fixed"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "switch.a",
+      "off",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.fixed": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "fixed",
+       "friendly_name": "Fixed"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "create",
+      {
+       "scene_id": "empty_err"
+      }
+     ]
+    },
+    "error": "at least one of [<SceneServiceArgument.ENTITIES: 'entities'>, <SceneServiceArgument.SNAPSHOT_ENTITIES: 'snapshot_entities'>] is required",
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.fixed": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "fixed",
+       "friendly_name": "Fixed"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "create",
+      {
+       "scene_id": "overlap",
+       "entities": {
+        "light.snap": "off"
+       },
+       "snapshot_entities": [
+        "light.snap"
+       ]
+      }
+     ]
+    },
+    "error": "entities and snapshot_entities must not overlap",
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.fixed": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "fixed",
+       "friendly_name": "Fixed"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "create",
+      {
+       "scene_id": "missing_only",
+       "snapshot_entities": [
+        "light.nope"
+       ]
+      }
+     ]
+    },
+    "logs": [
+     "WARNING homeassistant.components.homeassistant.scene: Entity light.nope does not exist and therefore cannot be snapshotted",
+     "WARNING homeassistant.components.homeassistant.scene: Empty scenes are not allowed"
+    ],
+    "events": [],
+    "states": {
+     "scene.fixed": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "fixed",
+       "friendly_name": "Fixed"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "create",
+      {
+       "scene_id": "dyn",
+       "entities": {
+        "switch.a": "on"
+       },
+       "snapshot_entities": [
+        "light.snap",
+        "light.nope"
+       ]
+      }
+     ]
+    },
+    "logs": [
+     "WARNING homeassistant.components.homeassistant.scene: Entity light.nope does not exist and therefore cannot be snapshotted"
+    ],
+    "events": [],
+    "states": {
+     "scene.dyn": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a",
+        "light.snap"
+       ],
+       "friendly_name": "dyn"
+      }
+     },
+     "scene.fixed": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "fixed",
+       "friendly_name": "Fixed"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "create",
+      {
+       "scene_id": "dyn",
+       "entities": {
+        "switch.a": "off"
+       }
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.dyn": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "friendly_name": "dyn"
+      }
+     },
+     "scene.fixed": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "fixed",
+       "friendly_name": "Fixed"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "create",
+      {
+       "scene_id": "fixed",
+       "entities": {
+        "switch.a": "off"
+       }
+      }
+     ]
+    },
+    "logs": [
+     "WARNING homeassistant.components.homeassistant.scene: The scene scene.fixed already exists"
+    ],
+    "events": [],
+    "states": {
+     "scene.dyn": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "friendly_name": "dyn"
+      }
+     },
+     "scene.fixed": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "fixed",
+       "friendly_name": "Fixed"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "turn_on",
+      {
+       "entity_id": "scene.dyn"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.dyn": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "friendly_name": "dyn"
+      }
+     },
+     "scene.fixed": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "fixed",
+       "friendly_name": "Fixed"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "delete",
+      {
+       "entity_id": "scene.missing"
+      }
+     ]
+    },
+    "error": "scene.missing is not a valid entity ID of a scene",
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.dyn": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "friendly_name": "dyn"
+      }
+     },
+     "scene.fixed": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "fixed",
+       "friendly_name": "Fixed"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "delete",
+      {
+       "entity_id": "scene.fixed"
+      }
+     ]
+    },
+    "error": "The scene scene.fixed is not created with action `scene.create`",
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.dyn": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "friendly_name": "dyn"
+      }
+     },
+     "scene.fixed": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "fixed",
+       "friendly_name": "Fixed"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "delete",
+      {
+       "entity_id": "scene.dyn"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.fixed": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "fixed",
+       "friendly_name": "Fixed"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "light.snap",
+      "off",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.fixed": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "fixed",
+       "friendly_name": "Fixed"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "apply",
+      {
+       "transition": 1.5,
+       "entities": {
+        "light.snap": {
+         "state": "on",
+         "brightness": 120,
+         "hs_color": [
+          30,
+          50
+         ]
+        },
+        "switch.a": "on"
+       }
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.fixed": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "fixed",
+       "friendly_name": "Fixed"
+      }
+     }
+    },
+    "calls": [
+     [
+      "switch",
+      "turn_on",
+      {
+       "entity_id": "switch.a"
+      }
+     ],
+     [
+      "light",
+      "turn_on",
+      {
+       "entity_id": "light.snap",
+       "transition": 1.5,
+       "brightness": 120,
+       "hs_color": [
+        30,
+        50
+       ]
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "reload_and_invalid_configs",
+  "yaml": "scene:\n  - id: s1\n    name: One\n    entities:\n      switch.a: \"on\"\n  - name: Bad state\n    entities:\n      switch.a: 123\n",
+  "steps": [
+   {
+    "step": null,
+    "logs": [
+     "ERROR homeassistant.config: Invalid config for 'scene' at configuration.yaml, line 6: State for switch.a should be a string for dictionary value 'states->0->entities', got None, please check the docs at https://www.home-assistant.io/integrations/scene"
+    ],
+    "events": [],
+    "states": {
+     "scene.one": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "s1",
+       "friendly_name": "One"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "reload": "scene:\n  - id: s2\n    name: Two\n    entities:\n      switch.a: \"off\"\n"
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "scene_reloaded",
+      "data": {},
+      "descends": true
+     }
+    ],
+    "states": {
+     "scene.one": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "One",
+       "supported_features": 0
+      }
+     },
+     "scene.two": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "s2",
+       "friendly_name": "Two"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "reload": "scene:\n  - broken\n"
+    },
+    "logs": [
+     "ERROR homeassistant.config: Invalid config for 'scene' at configuration.yaml, line 2: expected a mapping 'states->0', got None, please check the docs at https://www.home-assistant.io/integrations/scene"
+    ],
+    "events": [
+     {
+      "type": "scene_reloaded",
+      "data": {},
+      "descends": true
+     }
+    ],
+    "states": {
+     "scene.one": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "One",
+       "supported_features": 0
+      }
+     },
+     "scene.two": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "Two",
+       "supported_features": 0
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "reload": "scene: [\n"
+    },
+    "error": "Failed to reload the Home Assistant scene platform configuration - while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"/tmp/tmpzt_p31ys/configuration.yaml\", line 2, column 1",
+    "logs": [
+     "ERROR annotatedyaml.loader: while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<config>/configuration.yaml\", line 2, column 1"
+    ],
+    "events": [],
+    "states": {
+     "scene.one": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "One",
+       "supported_features": 0
+      }
+     },
+     "scene.two": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "Two",
+       "supported_features": 0
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "reload": "group:\n"
+    },
+    "logs": [],
+    "events": [
+     {
+      "type": "scene_reloaded",
+      "data": {},
+      "descends": true
+     }
+    ],
+    "states": {
+     "scene.one": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "One",
+       "supported_features": 0
+      }
+     },
+     "scene.two": {
+      "state": "unavailable",
+      "attributes": {
+       "restored": true,
+       "friendly_name": "Two",
+       "supported_features": 0
+      }
+     }
+    },
+    "calls": []
+   }
+  ]
+ },
+ {
+  "name": "editor_views",
+  "yaml": "scene: !include scenes.yaml\n",
+  "files": {
+   "scenes.yaml": "- id: existing\n  name: Existing\n  entities:\n    switch.a: 'on'\n"
+  },
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.existing": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "existing",
+       "friendly_name": "Existing"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "edit": [
+      "GET",
+      "existing",
+      null
+     ]
+    },
+    "status": 200,
+    "body": {
+     "id": "existing",
+     "name": "Existing",
+     "entities": {
+      "switch.a": "on"
+     }
+    },
+    "file": "- id: existing\n  name: Existing\n  entities:\n    switch.a: 'on'\n",
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.existing": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "existing",
+       "friendly_name": "Existing"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "edit": [
+      "GET",
+      "missing",
+      null
+     ]
+    },
+    "status": 404,
+    "body": {
+     "message": "Resource not found"
+    },
+    "file": "- id: existing\n  name: Existing\n  entities:\n    switch.a: 'on'\n",
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.existing": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "existing",
+       "friendly_name": "Existing"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "edit": [
+      "POST",
+      "new_one",
+      "{\"name\": \"New One\", \"icon\": \"mdi:lamp\", \"entities\": {\"switch.a\": \"off\"}}"
+     ]
+    },
+    "status": 200,
+    "body": {
+     "result": "ok"
+    },
+    "file": "- id: existing\n  name: Existing\n  entities:\n    switch.a: 'on'\n- id: new_one\n  name: New One\n  entities:\n    switch.a: 'off'\n  icon: mdi:lamp\n",
+    "logs": [],
+    "events": [
+     {
+      "type": "scene_reloaded",
+      "data": {},
+      "descends": false
+     }
+    ],
+    "states": {
+     "scene.existing": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "existing",
+       "friendly_name": "Existing"
+      }
+     },
+     "scene.new_one": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "new_one",
+       "icon": "mdi:lamp",
+       "friendly_name": "New One"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "edit": [
+      "POST",
+      "existing",
+      "{\"name\": \"Broken\"}"
+     ]
+    },
+    "status": 400,
+    "body": {
+     "message": "Message malformed: required key not provided at 'states[0].entities'"
+    },
+    "file": "- id: existing\n  name: Existing\n  entities:\n    switch.a: 'on'\n- id: new_one\n  name: New One\n  entities:\n    switch.a: 'off'\n  icon: mdi:lamp\n",
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.existing": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "existing",
+       "friendly_name": "Existing"
+      }
+     },
+     "scene.new_one": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "new_one",
+       "icon": "mdi:lamp",
+       "friendly_name": "New One"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "edit": [
+      "POST",
+      "existing",
+      "not json"
+     ]
+    },
+    "status": 400,
+    "body": {
+     "message": "Invalid JSON specified"
+    },
+    "file": "- id: existing\n  name: Existing\n  entities:\n    switch.a: 'on'\n- id: new_one\n  name: New One\n  entities:\n    switch.a: 'off'\n  icon: mdi:lamp\n",
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.existing": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "existing",
+       "friendly_name": "Existing"
+      }
+     },
+     "scene.new_one": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "new_one",
+       "icon": "mdi:lamp",
+       "friendly_name": "New One"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "edit": [
+      "POST",
+      "existing",
+      "{\"name\": \"Existing Renamed\", \"entities\": {\"switch.a\": \"on\"}}"
+     ]
+    },
+    "status": 200,
+    "body": {
+     "result": "ok"
+    },
+    "file": "- id: existing\n  name: Existing Renamed\n  entities:\n    switch.a: 'on'\n- id: new_one\n  name: New One\n  entities:\n    switch.a: 'off'\n  icon: mdi:lamp\n",
+    "logs": [],
+    "events": [
+     {
+      "type": "scene_reloaded",
+      "data": {},
+      "descends": false
+     }
+    ],
+    "states": {
+     "scene.existing": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "existing",
+       "friendly_name": "Existing Renamed"
+      }
+     },
+     "scene.new_one": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "new_one",
+       "icon": "mdi:lamp",
+       "friendly_name": "New One"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "edit": [
+      "DELETE",
+      "new_one",
+      null
+     ]
+    },
+    "status": 200,
+    "body": {
+     "result": "ok"
+    },
+    "file": "- id: existing\n  name: Existing Renamed\n  entities:\n    switch.a: 'on'\n",
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.existing": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "existing",
+       "friendly_name": "Existing Renamed"
+      }
+     }
+    },
+    "calls": []
+   },
+   {
+    "step": {
+     "edit": [
+      "DELETE",
+      "new_one",
+      null
+     ]
+    },
+    "status": 400,
+    "body": {
+     "message": "Resource not found"
+    },
+    "file": "- id: existing\n  name: Existing Renamed\n  entities:\n    switch.a: 'on'\n",
+    "logs": [],
+    "events": [],
+    "states": {
+     "scene.existing": {
+      "state": "unknown",
+      "attributes": {
+       "entity_id": [
+        "switch.a"
+       ],
+       "id": "existing",
+       "friendly_name": "Existing Renamed"
+      }
+     }
+    },
+    "calls": []
+   }
+  ]
+ },
+ {
+  "name": "reproduce_all_domains",
+  "yaml": "scene:\n",
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "alarm_control_panel.a",
+      "disarmed",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "automation.a",
+      "off",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "climate.a",
+      "off",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "counter.a",
+      "1",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "cover.a",
+      "closed",
+      {
+       "supported_features": 183,
+       "current_position": 0,
+       "current_tilt_position": 0
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "cover.no_feat",
+      "open",
+      {
+       "current_position": 100
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "fan.a",
+      "off",
+      {
+       "direction": "forward",
+       "oscillating": false
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "fan.on",
+      "on",
+      {
+       "percentage": 25,
+       "direction": "forward",
+       "oscillating": false
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "group.g",
+      "off",
+      {
+       "entity_id": [
+        "switch.g1",
+        "group.nested"
+       ]
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "group.nested",
+      "off",
+      {
+       "entity_id": [
+        "switch.g2"
+       ]
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "switch.g1",
+      "off",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "switch.g2",
+      "on",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "humidifier.a",
+      "off",
+      {
+       "mode": "normal",
+       "humidity": 40
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "input_boolean.a",
+      "off",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "input_datetime.dt",
+      "2026-01-01 00:00:00",
+      {
+       "has_date": true,
+       "has_time": true
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "input_datetime.d",
+      "2026-01-01",
+      {
+       "has_date": true,
+       "has_time": false
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "input_datetime.t",
+      "08:00:00",
+      {
+       "has_date": false,
+       "has_time": true
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "input_number.a",
+      "10.0",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "input_select.a",
+      "one",
+      {
+       "options": [
+        "one",
+        "two"
+       ]
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "input_text.a",
+      "hello",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "light.rgb",
+      "on",
+      {
+       "color_mode": "rgb",
+       "rgb_color": [
+        1,
+        2,
+        3
+       ],
+       "brightness": 100
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "light.white",
+      "off",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "light.missing_cm",
+      "off",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "lock.a",
+      "locked",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "number.a",
+      "1",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "select.a",
+      "x",
+      {
+       "options": [
+        "x",
+        "y"
+       ]
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "text.a",
+      "a",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "timer.a",
+      "idle",
+      {
+       "duration": "0:01:00"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "vacuum.a",
+      "docked",
+      {
+       "fan_speed": "low"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "water_heater.a",
+      "off",
+      {
+       "temperature": 50,
+       "away_mode": "off"
+      }
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "set": [
+      "sensor.s",
+      "1",
+      {}
+     ]
+    },
+    "logs": [],
+    "events": [],
+    "states": {},
+    "calls": []
+   },
+   {
+    "step": {
+     "call": [
+      "scene",
+      "apply",
+      {
+       "entities": {
+        "alarm_control_panel.a": "armed_away",
+        "alarm_control_panel.bad": "disarmed",
+        "automation.a": "on",
+        "climate.a": {
+         "state": "heat",
+         "temperature": 21,
+         "preset_mode": "eco",
+         "fan_mode": "low",
+         "swing_mode": "on",
+         "swing_horizontal_mode": "auto",
+         "humidity": 55
+        },
+        "counter.a": "5",
+        "cover.a": {
+         "state": "open",
+         "current_position": 60,
+         "current_tilt_position": 40
+        },
+        "cover.no_feat": {
+         "state": "closed",
+         "current_position": 0
+        },
+        "fan.a": {
+         "state": "on",
+         "percentage": 50,
+         "direction": "reverse",
+         "oscillating": true
+        },
+        "fan.on": {
+         "state": "on",
+         "percentage": 75,
+         "direction": "forward",
+         "oscillating": false
+        },
+        "group.g": "on",
+        "humidifier.a": {
+         "state": "on",
+         "mode": "boost",
+         "humidity": 65
+        },
+        "input_boolean.a": "on",
+        "input_datetime.dt": "2026-06-15 12:30:00",
+        "input_datetime.d": "2026-06-15",
+        "input_datetime.t": "18:45:00",
+        "input_number.a": "42",
+        "input_select.a": {
+         "state": "three",
+         "options": [
+          "two",
+          "three"
+         ]
+        },
+        "input_text.a": "world",
+        "light.rgb": {
+         "state": "on",
+         "color_mode": "hs",
+         "hs_color": [
+          10,
+          20
+         ],
+         "brightness": 100
+        },
+        "light.white": {
+         "state": "on",
+         "color_mode": "white",
+         "brightness": 180
+        },
+        "light.missing_cm": {
+         "state": "on",
+         "color_mode": "rgb"
+        },
+        "lock.a": "unlocked",
+        "number.a": "9",
+        "select.a": "y",
+        "select.bad": "z",
+        "text.a": "b",
+        "timer.a": {
+         "state": "active",
+         "duration": "0:05:00"
+        },
+        "vacuum.a": {
+         "state": "cleaning",
+         "fan_speed": "turbo"
+        },
+        "water_heater.a": {
+         "state": "performance",
+         "temperature": 60,
+         "away_mode": "on"
+        },
+        "sensor.s": "2",
+        "no_such_domain.x": "on"
+       }
+      }
+     ]
+    },
+    "logs": [
+     "WARNING homeassistant.helpers.state: Trying to reproduce state for unknown integration: no_such_domain",
+     "WARNING homeassistant.components.light.reproduce_state: Color mode rgb specified but attribute rgb_color missing for: light.missing_cm",
+     "WARNING homeassistant.components.alarm_control_panel.reproduce_state: Unable to find entity alarm_control_panel.bad",
+     "WARNING homeassistant.components.cover.reproduce_state: Supported features is not set for cover.no_feat",
+     "WARNING homeassistant.helpers.state: Integration sensor does not support reproduce state",
+     "WARNING homeassistant.components.select.reproduce_state: Unable to find entity select.bad"
+    ],
+    "events": [],
+    "states": {},
+    "calls": [
+     [
+      "light",
+      "turn_on",
+      {
+       "entity_id": "light.rgb",
+       "brightness": 100,
+       "hs_color": [
+        10,
+        20
+       ]
+      }
+     ],
+     [
+      "light",
+      "turn_on",
+      {
+       "entity_id": "light.white",
+       "brightness": 180,
+       "white": 180
+      }
+     ],
+     [
+      "automation",
+      "turn_on",
+      {
+       "entity_id": "automation.a"
+      }
+     ],
+     [
+      "alarm_control_panel",
+      "alarm_arm_away",
+      {
+       "entity_id": "alarm_control_panel.a"
+      }
+     ],
+     [
+      "counter",
+      "set_value",
+      {
+       "entity_id": "counter.a",
+       "value": "5"
+      }
+     ],
+     [
+      "climate",
+      "set_hvac_mode",
+      {
+       "hvac_mode": "heat",
+       "entity_id": "climate.a"
+      }
+     ],
+     [
+      "climate",
+      "set_temperature",
+      {
+       "entity_id": "climate.a",
+       "temperature": 21
+      }
+     ],
+     [
+      "climate",
+      "set_preset_mode",
+      {
+       "entity_id": "climate.a",
+       "preset_mode": "eco"
+      }
+     ],
+     [
+      "climate",
+      "set_swing_mode",
+      {
+       "entity_id": "climate.a",
+       "swing_mode": "on"
+      }
+     ],
+     [
+      "climate",
+      "set_swing_horizontal_mode",
+      {
+       "entity_id": "climate.a",
+       "swing_horizontal_mode": "auto"
+      }
+     ],
+     [
+      "climate",
+      "set_fan_mode",
+      {
+       "entity_id": "climate.a",
+       "fan_mode": "low"
+      }
+     ],
+     [
+      "climate",
+      "set_humidity",
+      {
+       "entity_id": "climate.a",
+       "humidity": 55
+      }
+     ],
+     [
+      "fan",
+      "turn_on",
+      {
+       "entity_id": "fan.a",
+       "percentage": 50
+      }
+     ],
+     [
+      "fan",
+      "set_direction",
+      {
+       "entity_id": "fan.a",
+       "direction": "reverse"
+      }
+     ],
+     [
+      "fan",
+      "oscillate",
+      {
+       "entity_id": "fan.a",
+       "oscillating": true
+      }
+     ],
+     [
+      "fan",
+      "set_percentage",
+      {
+       "entity_id": "fan.on",
+       "percentage": 75
+      }
+     ],
+     [
+      "humidifier",
+      "turn_on",
+      {
+       "entity_id": "humidifier.a"
+      }
+     ],
+     [
+      "humidifier",
+      "set_mode",
+      {
+       "entity_id": "humidifier.a",
+       "mode": "boost"
+      }
+     ],
+     [
+      "humidifier",
+      "set_humidity",
+      {
+       "entity_id": "humidifier.a",
+       "humidity": 65
+      }
+     ],
+     [
+      "input_number",
+      "set_value",
+      {
+       "entity_id": "input_number.a",
+       "value": "42"
+      }
+     ],
+     [
+      "input_boolean",
+      "turn_on",
+      {
+       "entity_id": "input_boolean.a"
+      }
+     ],
+     [
+      "input_datetime",
+      "set_datetime",
+      {
+       "entity_id": "input_datetime.dt",
+       "datetime": "2026-06-15 12:30:00"
+      }
+     ],
+     [
+      "input_datetime",
+      "set_datetime",
+      {
+       "entity_id": "input_datetime.d",
+       "date": "2026-06-15"
+      }
+     ],
+     [
+      "input_datetime",
+      "set_datetime",
+      {
+       "entity_id": "input_datetime.t",
+       "time": "18:45:00"
+      }
+     ],
+     [
+      "input_select",
+      "set_options",
+      {
+       "entity_id": "input_select.a",
+       "options": [
+        "two",
+        "three"
+       ]
+      }
+     ],
+     [
+      "input_select",
+      "select_option",
+      {
+       "entity_id": "input_select.a",
+       "option": "three"
+      }
+     ],
+     [
+      "input_text",
+      "set_value",
+      {
+       "entity_id": "input_text.a",
+       "value": "world"
+      }
+     ],
+     [
+      "lock",
+      "unlock",
+      {
+       "entity_id": "lock.a"
+      }
+     ],
+     [
+      "cover",
+      "set_cover_position",
+      {
+       "entity_id": "cover.a",
+       "position": 60
+      }
+     ],
+     [
+      "cover",
+      "set_cover_tilt_position",
+      {
+       "entity_id": "cover.a",
+       "tilt_position": 40
+      }
+     ],
+     [
+      "cover",
+      "set_cover_position",
+      {
+       "entity_id": "cover.no_feat",
+       "position": 0
+      }
+     ],
+     [
+      "number",
+      "set_value",
+      {
+       "entity_id": "number.a",
+       "value": "9"
+      }
+     ],
+     [
+      "water_heater",
+      "set_operation_mode",
+      {
+       "entity_id": "water_heater.a",
+       "operation_mode": "performance"
+      }
+     ],
+     [
+      "water_heater",
+      "set_temperature",
+      {
+       "entity_id": "water_heater.a",
+       "temperature": 60
+      }
+     ],
+     [
+      "water_heater",
+      "set_away_mode",
+      {
+       "entity_id": "water_heater.a",
+       "away_mode": "on"
+      }
+     ],
+     [
+      "timer",
+      "start",
+      {
+       "entity_id": "timer.a",
+       "duration": "0:05:00"
+      }
+     ],
+     [
+      "text",
+      "set_value",
+      {
+       "entity_id": "text.a",
+       "value": "b"
+      }
+     ],
+     [
+      "switch",
+      "turn_on",
+      {
+       "entity_id": "switch.g1"
+      }
+     ],
+     [
+      "vacuum",
+      "start",
+      {
+       "entity_id": "vacuum.a"
+      }
+     ],
+     [
+      "vacuum",
+      "set_fan_speed",
+      {
+       "entity_id": "vacuum.a",
+       "fan_speed": "turbo"
+      }
+     ],
+     [
+      "select",
+      "select_option",
+      {
+       "entity_id": "select.a",
+       "option": "y"
+      }
+     ]
+    ]
+   }
+  ]
+ }
+]

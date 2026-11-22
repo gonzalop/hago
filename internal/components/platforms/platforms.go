@@ -10,10 +10,12 @@
 package platforms
 
 import (
+	"context"
 	"log/slog"
 	"slices"
 	"strings"
 
+	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/components/alarmcontrolpanel"
 	"github.com/gonzalop/hago/internal/components/binarysensor"
 	"github.com/gonzalop/hago/internal/components/button"
@@ -128,7 +130,7 @@ func Check(c *config.Config, domain string) []Entry {
 	var out []Entry
 	for _, it := range c.PerPlatform(domain) {
 		if domain == scene.Domain {
-			it.Config = hassDomain(it.Config)
+			it.Config = scene.HassDomainValidator(it.Config)
 		}
 		e := Entry{Item: it}
 		v, err := schema.PlatformSchemaBase.Validate(it.Config)
@@ -143,6 +145,14 @@ func Check(c *config.Config, domain string) []Entry {
 		switch {
 		case !metadata.Integration(e.Platform):
 			e.Kind = NotFound
+		case domain == scene.Domain && e.Platform == scene.HassDomain:
+			pv, err := scene.ValidatePlatform(e.Config)
+			if err != nil {
+				e.Kind, e.Err = Invalid, err
+			} else {
+				e.Kind = Valid
+				e.Config = pv.(*pyval.Dict)
+			}
 		case e.Platform != templateDomain:
 			e.Kind = Unsupported
 		case !templatePlatforms[domain]:
@@ -151,17 +161,6 @@ func Check(c *config.Config, domain string) []Entry {
 		out = append(out, e)
 	}
 	return out
-}
-
-// hassDomain is scene's _hass_domain_validator: an entry without a
-// platform is a scene of the homeassistant platform.
-func hassDomain(v any) any {
-	if d, ok := v.(*pyval.Dict); ok {
-		if _, ok := d.GetStr("platform"); ok {
-			return d
-		}
-	}
-	return pyval.DictOf("platform", "homeassistant", "states", v)
 }
 
 // NotFoundMsg is IntegrationNotFound's message.
@@ -180,7 +179,9 @@ func UnsupportedMsg(p, domain string) string {
 // Options configure Setup.
 type Options struct {
 	Entities *entity.Manager
+	Auth     *auth.Manager
 	Config   *config.Config
+	Load     func() (*config.Config, error)
 	Issues   *registry.IssueRegistry
 	// NotifySetupError is async_notify_setup_error.
 	NotifySetupError func(component, link string)
@@ -230,6 +231,15 @@ func Setup(o Options) ([]string, error) {
 // setupDomain is the platform part of async_process_component_config and
 // async_handle_component_errors, then EntityComponent.async_setup.
 func setupDomain(o Options, domain string) ([]string, error) {
+	var sc *scene.Integration
+	if domain == scene.Domain {
+		sc = scene.SetupIntegration(scene.IntegrationOptions{
+			Entities:         o.Entities,
+			Auth:             o.Auth,
+			Load:             o.Load,
+			NotifySetupError: o.NotifySetupError,
+		})
+	}
 	docs := metadata.Documentation(domain)
 	entries := Check(o.Config, domain)
 	for _, e := range entries {
@@ -249,6 +259,15 @@ func setupDomain(o Options, domain string) ([]string, error) {
 	for _, e := range entries {
 		switch e.Kind {
 		case Valid:
+			if domain == scene.Domain && e.Platform == scene.HassDomain {
+				if err := sc.AddConfig(context.Background(), e.Config); err != nil {
+					return nil, err
+				}
+				if full := scene.HassDomain + "." + scene.Domain; !slices.Contains(comps, full) {
+					comps = append(comps, full)
+				}
+				continue
+			}
 			if err := o.Template(); err != nil {
 				return nil, err
 			}
@@ -258,6 +277,11 @@ func setupDomain(o Options, domain string) ([]string, error) {
 			}
 		case Unsupported:
 			o.Log.Warn(UnsupportedMsg(e.Platform, domain))
+		}
+	}
+	if domain == scene.Domain {
+		if full := scene.HassDomain + "." + scene.Domain; !slices.Contains(comps, full) {
+			comps = append(comps, full)
 		}
 	}
 	return comps, nil
