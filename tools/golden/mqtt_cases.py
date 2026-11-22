@@ -51,7 +51,7 @@ from onboarding_transcript import english_translations  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(HERE, "..", "..", "testdata", "golden", "mqtt")
 PUBLISHED: list[list[Any]] = []
-PLATFORMS = ("alarm_control_panel", "binary_sensor", "button", "camera", "climate", "cover", "date", "datetime", "device_tracker", "event", "fan", "humidifier", "light", "lock", "number", "scene", "select", "sensor", "siren", "switch", "text", "time", "update", "valve")
+PLATFORMS = ("alarm_control_panel", "binary_sensor", "button", "camera", "climate", "cover", "date", "datetime", "device_tracker", "event", "fan", "humidifier", "lawn_mower", "light", "lock", "number", "scene", "select", "sensor", "siren", "switch", "text", "time", "update", "valve")
 
 
 async def fake_connect(self, client_available):
@@ -1147,6 +1147,38 @@ STEPS = [
                                 "modes": ["normal", "None"], "mode_command_topic": "m"}),
     disc("humidifier", "bhm4", {"command_topic": "x", "target_humidity_command_topic": "y", "modes": ["normal"]}),
     disc("humidifier", "bhm5", {"command_topic": "x", "target_humidity_command_topic": "y", "device_class": "fan"}),
+    # Lawn mowers: activity state/templates, None/empty/invalid payloads, commands, optimistic mode.
+    disc("lawn_mower", "lm1", {"name": "Mower", "uniq_id": "lm1", "act_stat_t": "lm1/act",
+                               "strt_mw_cmd_t": "lm1/start", "pause_cmd_t": "lm1/pause",
+                               "dock_cmd_t": "lm1/dock", "stop_cmd_t": "lm1/stop"}),
+    fire("lm1/act", "mowing"),
+    fire("lm1/act", "paused"),
+    fire("lm1/act", "returning"),
+    fire("lm1/act", "docked"),
+    fire("lm1/act", "idle"),
+    fire("lm1/act", "error"),
+    fire("lm1/act", "None"),
+    fire("lm1/act", ""),
+    fire("lm1/act", "bogus"),
+    call("lawn_mower", "start_mowing", "lawn_mower.mower"),
+    call("lawn_mower", "pause", "lawn_mower.mower"),
+    call("lawn_mower", "dock", "lawn_mower.mower"),
+    call("lawn_mower", "stop", "lawn_mower.mower"),
+    disc("lawn_mower", "lm2", {"name": "OptMower", "act_stat_t": "lm2/act", "act_val_tpl": "{{ value_json.a }}",
+                               "strt_mw_cmd_t": "lm2/start", "strt_mw_cmd_tpl": "do={{value}}",
+                               "pause_cmd_t": "lm2/pause", "pause_mw_cmd_tpl": "{{value|upper}}",
+                               "dock_cmd_t": "lm2/dock", "dock_cmd_tpl": "{{value|upper}}",
+                               "stop_cmd_t": "lm2/stop", "stop_cmd_tpl": "{{value|upper}}",
+                               "opt": True}),
+    fire("lm2/act", '{"a": "docked"}'),
+    call("lawn_mower", "start_mowing", "lawn_mower.optmower"),
+    call("lawn_mower", "pause", "lawn_mower.optmower"),
+    call("lawn_mower", "dock", "lawn_mower.optmower"),
+    call("lawn_mower", "stop", "lawn_mower.optmower"),
+    disc("lawn_mower", "lm3", {"strt_mw_cmd_t": "lm3/start", "dock_cmd_t": "lm3/dock"}),
+    call("lawn_mower", "start_mowing", "lawn_mower.mqtt_lawn_mower"),
+    call("lawn_mower", "dock", "lawn_mower.mqtt_lawn_mower"),
+    disc("lawn_mower", "blm1", {"dock_command_topic": "#"}),
 ]
 
 

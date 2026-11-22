@@ -1,0 +1,923 @@
+[
+ {
+  "name": "states and attributes",
+  "entities": [
+   {
+    "name": "Unknown"
+   },
+   {
+    "name": "Mower",
+    "attrs": {
+     "activity": "mowing",
+     "supported_features": 15
+    }
+   },
+   {
+    "name": "Desc",
+    "attrs": {
+     "activity": "docked"
+    },
+    "description": {
+     "key": "d",
+     "icon": "mdi:robot-mower"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "lawn_mower.desc": {
+      "state": "docked",
+      "attributes": {
+       "icon": "mdi:robot-mower",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "lawn_mower.mower": {
+      "state": "mowing",
+      "attributes": {
+       "friendly_name": "Mower",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "activity": "paused"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "lawn_mower.desc": {
+      "state": "docked",
+      "attributes": {
+       "icon": "mdi:robot-mower",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "lawn_mower.mower": {
+      "state": "paused",
+      "attributes": {
+       "friendly_name": "Mower",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "activity": "returning"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "lawn_mower.desc": {
+      "state": "docked",
+      "attributes": {
+       "icon": "mdi:robot-mower",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "lawn_mower.mower": {
+      "state": "returning",
+      "attributes": {
+       "friendly_name": "Mower",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "activity": "docked"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "lawn_mower.desc": {
+      "state": "docked",
+      "attributes": {
+       "icon": "mdi:robot-mower",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "lawn_mower.mower": {
+      "state": "docked",
+      "attributes": {
+       "friendly_name": "Mower",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "activity": "idle"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "lawn_mower.desc": {
+      "state": "docked",
+      "attributes": {
+       "icon": "mdi:robot-mower",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "lawn_mower.mower": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Mower",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "activity": "error",
+       "supported_features": 5
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "lawn_mower.desc": {
+      "state": "docked",
+      "attributes": {
+       "icon": "mdi:robot-mower",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "lawn_mower.mower": {
+      "state": "error",
+      "attributes": {
+       "friendly_name": "Mower",
+       "supported_features": 5
+      }
+     },
+     "lawn_mower.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "activity": null
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "lawn_mower.desc": {
+      "state": "docked",
+      "attributes": {
+       "icon": "mdi:robot-mower",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "lawn_mower.mower": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Mower",
+       "supported_features": 5
+      }
+     },
+     "lawn_mower.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "lawn_mower.desc": {
+      "state": "docked",
+      "attributes": {
+       "icon": "mdi:robot-mower",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "lawn_mower.mower": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Mower",
+       "supported_features": 5
+      }
+     },
+     "lawn_mower.unknown": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Unknown",
+       "supported_features": 0
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "services",
+  "entities": [
+   {
+    "name": "Full",
+    "attrs": {
+     "activity": "docked",
+     "supported_features": 15
+    },
+    "methods": {
+     "async_start_mowing": {
+      "activity": "mowing"
+     },
+     "async_pause": {
+      "activity": "paused"
+     },
+     "async_dock": {
+      "activity": "docked"
+     },
+     "async_stop": {
+      "activity": "idle"
+     }
+    }
+   },
+   {
+    "name": "Subset",
+    "attrs": {
+     "activity": "idle",
+     "supported_features": 5
+    },
+    "methods": {
+     "async_start_mowing": {
+      "activity": "mowing"
+     },
+     "async_pause": {
+      "activity": "paused"
+     },
+     "async_dock": {
+      "activity": "docked"
+     },
+     "async_stop": {
+      "activity": "idle"
+     }
+    }
+   },
+   {
+    "name": "Bare",
+    "attrs": {
+     "activity": "docked",
+     "supported_features": 15
+    }
+   },
+   {
+    "name": "Broken",
+    "attrs": {
+     "activity": "mowing",
+     "supported_features": 15
+    },
+    "raise": {
+     "async_dock": "boom"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "lawn_mower.bare": {
+      "state": "docked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.broken": {
+      "state": "mowing",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.full": {
+      "state": "docked",
+      "attributes": {
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lawn_mower",
+      "start_mowing",
+      {
+       "entity_id": "lawn_mower.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_start_mowing",
+      {}
+     ]
+    ],
+    "states": {
+     "lawn_mower.bare": {
+      "state": "docked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.broken": {
+      "state": "mowing",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.full": {
+      "state": "mowing",
+      "attributes": {
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lawn_mower",
+      "pause",
+      {
+       "entity_id": "lawn_mower.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_pause",
+      {}
+     ]
+    ],
+    "states": {
+     "lawn_mower.bare": {
+      "state": "docked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.broken": {
+      "state": "mowing",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.full": {
+      "state": "paused",
+      "attributes": {
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lawn_mower",
+      "dock",
+      {
+       "entity_id": "lawn_mower.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_dock",
+      {}
+     ]
+    ],
+    "states": {
+     "lawn_mower.bare": {
+      "state": "docked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.broken": {
+      "state": "mowing",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.full": {
+      "state": "docked",
+      "attributes": {
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lawn_mower",
+      "stop",
+      {
+       "entity_id": "lawn_mower.full"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_stop",
+      {}
+     ]
+    ],
+    "states": {
+     "lawn_mower.bare": {
+      "state": "docked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.broken": {
+      "state": "mowing",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.full": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.subset": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lawn_mower",
+      "start_mowing",
+      {
+       "entity_id": "lawn_mower.subset"
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_start_mowing",
+      {}
+     ]
+    ],
+    "states": {
+     "lawn_mower.bare": {
+      "state": "docked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.broken": {
+      "state": "mowing",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.full": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.subset": {
+      "state": "mowing",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lawn_mower",
+      "pause",
+      {
+       "entity_id": "lawn_mower.subset"
+      }
+     ]
+    },
+    "error": "ServiceNotSupported: service_not_supported",
+    "calls": [],
+    "states": {
+     "lawn_mower.bare": {
+      "state": "docked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.broken": {
+      "state": "mowing",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.full": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.subset": {
+      "state": "mowing",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lawn_mower",
+      "dock",
+      {
+       "entity_id": "lawn_mower.subset"
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_dock",
+      {}
+     ]
+    ],
+    "states": {
+     "lawn_mower.bare": {
+      "state": "docked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.broken": {
+      "state": "mowing",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.full": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.subset": {
+      "state": "docked",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lawn_mower",
+      "stop",
+      {
+       "entity_id": "lawn_mower.subset"
+      }
+     ]
+    },
+    "error": "ServiceNotSupported: service_not_supported",
+    "calls": [],
+    "states": {
+     "lawn_mower.bare": {
+      "state": "docked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.broken": {
+      "state": "mowing",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.full": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.subset": {
+      "state": "docked",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lawn_mower",
+      "start_mowing",
+      {
+       "entity_id": "lawn_mower.bare"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "lawn_mower.bare": {
+      "state": "docked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.broken": {
+      "state": "mowing",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.full": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.subset": {
+      "state": "docked",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lawn_mower",
+      "dock",
+      {
+       "entity_id": "lawn_mower.broken"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      3,
+      "async_dock",
+      {}
+     ]
+    ],
+    "states": {
+     "lawn_mower.bare": {
+      "state": "docked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.broken": {
+      "state": "mowing",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.full": {
+      "state": "idle",
+      "attributes": {
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.subset": {
+      "state": "docked",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 5
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "lawn_mower",
+      "start_mowing",
+      {
+       "entity_id": "all"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [
+     [
+      0,
+      "async_start_mowing",
+      {}
+     ],
+     [
+      1,
+      "async_start_mowing",
+      {}
+     ]
+    ],
+    "states": {
+     "lawn_mower.bare": {
+      "state": "docked",
+      "attributes": {
+       "friendly_name": "Bare",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.broken": {
+      "state": "mowing",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.full": {
+      "state": "mowing",
+      "attributes": {
+       "friendly_name": "Full",
+       "supported_features": 15
+      }
+     },
+     "lawn_mower.subset": {
+      "state": "mowing",
+      "attributes": {
+       "friendly_name": "Subset",
+       "supported_features": 5
+      }
+     }
+    }
+   }
+  ]
+ }
+]
