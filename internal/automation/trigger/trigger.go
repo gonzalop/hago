@@ -124,8 +124,8 @@ func (e *Env) lookup(key string) (*platform, error) {
 			return nil, schema.Errorf("Invalid trigger '" + key + "' specified")
 		}
 		if c == nil {
-			// shortcut: the numerical and integration-specific
-			// entity triggers are not ported yet.
+			// shortcut: the integration-specific entity triggers
+			// (button, counter, media_player, …) are not ported yet.
 			return nil, &core.HomeAssistantError{Msg: "hago does not support the " + key + " trigger yet"}
 		}
 		return c.platform(), nil

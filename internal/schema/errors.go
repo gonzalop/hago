@@ -133,6 +133,11 @@ func RenderPath(path []any) string {
 // suggest appends probatio's ", did you mean ...?" to msg when value is a
 // string close to members of pool.
 func suggest(e *Invalid, value any, pool []string) *Invalid {
+	return suggestAs(e, value, pool, func(s string) string { return pyval.Repr(s) })
+}
+
+// suggestAs is suggest with the candidates rendered by repr.
+func suggestAs(e *Invalid, value any, pool []string, repr func(string) string) *Invalid {
 	s, ok := value.(string)
 	if !ok || len(pool) == 0 {
 		return e
@@ -143,7 +148,7 @@ func suggest(e *Invalid, value any, pool []string) *Invalid {
 	}
 	quoted := make([]string, len(c))
 	for i, x := range c {
-		quoted[i] = pyval.Repr(x)
+		quoted[i] = repr(x)
 	}
 	text := quoted[0]
 	if len(quoted) > 1 {

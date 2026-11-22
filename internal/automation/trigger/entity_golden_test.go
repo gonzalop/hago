@@ -141,6 +141,22 @@ func entityFixture(t *testing.T, h *core.Hass, reg *registry.Registries) {
 		{"water_heater.w", "off", nil},
 		{"climate.c", "off", pyval.DictOf("hvac_action", "off")},
 		{"update.u", "off", nil},
+		{"sensor.t1", "20", pyval.DictOf("device_class", "temperature", "unit_of_measurement", "°C")},
+		{"sensor.t2", "60", pyval.DictOf("device_class", "temperature", "unit_of_measurement", "°F")},
+		{"sensor.lim", "21", pyval.DictOf("unit_of_measurement", "°C")},
+		{"sensor.pct", "50", pyval.DictOf("unit_of_measurement", "%")},
+		{"sensor.bat", "50", pyval.DictOf("device_class", "battery", "unit_of_measurement", "%")},
+		{"sensor.lux", "100", pyval.DictOf("device_class", "illuminance", "unit_of_measurement", "lx")},
+		{"sensor.pw", "500", pyval.DictOf("device_class", "power", "unit_of_measurement", "W")},
+		{"sensor.hum", "40", pyval.DictOf("device_class", "humidity", "unit_of_measurement", "%")},
+		{"sensor.moist", "30", pyval.DictOf("device_class", "moisture", "unit_of_measurement", "%")},
+		{"light.b", "on", pyval.DictOf("brightness", int64(128))},
+		{"climate.t", "heat", pyval.DictOf("current_temperature", int64(20), "temperature", int64(21), "temperature_unit", "°C",
+			"humidity", int64(45), "current_humidity", int64(40))},
+		{"counter.c", "3", nil},
+		{"water_heater.h", "eco", pyval.DictOf("temperature", int64(50), "temperature_unit", "°C", "current_temperature", int64(45))},
+		{"weather.w", "sunny", pyval.DictOf("temperature", int64(68), "temperature_unit", "°F", "humidity", int64(50))},
+		{"humidifier.t", "on", pyval.DictOf("humidity", int64(50))},
 	} {
 		attrs, _ := kv[2].(*pyval.Dict)
 		if err := h.States.Set(kv[0].(string), kv[1].(string), attrs, core.SetOptions{}); err != nil {

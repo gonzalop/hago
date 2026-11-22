@@ -87,7 +87,7 @@ func listOption(specs map[string]DomainSpec, key string, features int64, base fu
 	c := &entityCondition{specs: specs, required: true, features: features,
 		fields: []schema.Field{schema.F(schema.Required(key), schema.All(schema.EnsureList, schema.NonEmpty,
 			schema.ListOf(schema.Str)))}}
-	c.configure = func(o *pyval.Dict) *entityCondition {
+	c.configure = func(_ *core.Hass, o *pyval.Dict) *entityCondition {
 		l, _ := o.GetStr(key)
 		n := base(l.(*pyval.List).Items)
 		n.features = features
@@ -126,18 +126,19 @@ func entityPlatforms() map[string]map[string]*platformCondition {
 			"is_not_low":      notAll(stateCondition(deviceClassSpec("binary_sensor", "battery"), off)),
 			"is_charging":     notAll(stateCondition(deviceClassSpec("binary_sensor", "battery_charging"), on)),
 			"is_not_charging": notAll(stateCondition(deviceClassSpec("binary_sensor", "battery_charging"), off)),
-			"is_level":        nil,
+			"is_level":        numericCondition(&Numeric{Specs: deviceClassSpec("sensor", "battery"), ValidUnit: "%"}, true),
 		},
 		"climate": {
-			"is_hvac_mode":       nil,
-			"is_off":             state(specsOf("climate"), "off"),
-			"is_on":              state(specsOf("climate"), "auto", "cool", "dry", "fan_only", "heat", "heat_cool"),
-			"is_cooling":         state(hvac, "cooling"),
-			"is_drying":          state(hvac, "drying"),
-			"is_heating":         state(hvac, "heating"),
-			"is_target_humidity": nil, "is_target_temperature": nil,
+			"is_hvac_mode":          nil,
+			"is_off":                state(specsOf("climate"), "off"),
+			"is_on":                 state(specsOf("climate"), "auto", "cool", "dry", "fan_only", "heat", "heat_cool"),
+			"is_cooling":            state(hvac, "cooling"),
+			"is_drying":             state(hvac, "drying"),
+			"is_heating":            state(hvac, "heating"),
+			"is_target_humidity":    numericCondition(&Numeric{Specs: attrSpec("climate", "humidity"), ValidUnit: "%", RequireAttr: true}, false),
+			"is_target_temperature": numericCondition(TemperatureNumeric(attrSpec("climate", "temperature")), false),
 		},
-		"counter": {"is_value": nil},
+		"counter": {"is_value": numericCondition(&Numeric{Specs: specsOf("counter")}, false)},
 		"cover": merge(coverPair("awning_", map[string]string{"cover": "awning"}),
 			coverPair("blind_", map[string]string{"cover": "blind"}),
 			coverPair("curtain_", map[string]string{"cover": "curtain"}),
@@ -153,9 +154,10 @@ func entityPlatforms() map[string]map[string]*platformCondition {
 			"is_mode": listOption(attrSpec("humidifier", "mode"), "mode", 1, func(m []any) *entityCondition {
 				return stateCondition(attrSpec("humidifier", "mode"), m...)
 			}),
-			"is_target_humidity": nil,
+			"is_target_humidity": numericCondition(&Numeric{Specs: attrSpec("humidifier", "humidity"), ValidUnit: "%", RequireAttr: true}, false),
 		}),
-		"illuminance": merge(detected("light"), map[string]*platformCondition{"is_value": nil}),
+		"illuminance": merge(detected("light"), map[string]*platformCondition{
+			"is_value": numericCondition(&Numeric{Specs: deviceClassSpec("sensor", "illuminance"), ValidUnit: "lx"}, false)}),
 		"lawn_mower": {
 			"is_docked":                state(specsOf("lawn_mower"), "docked"),
 			"is_encountering_an_error": state(specsOf("lawn_mower"), "error"),
@@ -164,14 +166,16 @@ func entityPlatforms() map[string]map[string]*platformCondition {
 			"is_paused":                state(specsOf("lawn_mower"), "paused"),
 			"is_returning":             state(specsOf("lawn_mower"), "returning"),
 		},
-		"light": merge(onOff(specsOf("light")), map[string]*platformCondition{"is_brightness": nil}),
+		"light": merge(onOff(specsOf("light")), map[string]*platformCondition{
+			"is_brightness": numericCondition(&Numeric{Specs: attrSpec("light", "brightness"), ValidUnit: "%", Scale: BrightnessPercent}, false)}),
 		"lock": {
 			"is_jammed":   state(specsOf("lock"), "jammed"),
 			"is_locked":   state(specsOf("lock"), "locked"),
 			"is_open":     state(specsOf("lock"), "open"),
 			"is_unlocked": state(specsOf("lock"), "unlocked"),
 		},
-		"moisture":  merge(detected("moisture"), map[string]*platformCondition{"is_value": nil}),
+		"moisture": merge(detected("moisture"), map[string]*platformCondition{
+			"is_value": numericCondition(&Numeric{Specs: deviceClassSpec("sensor", "moisture"), ValidUnit: "%"}, false)}),
 		"motion":    detected("motion"),
 		"occupancy": detected("occupancy"),
 		"schedule":  onOff(specsOf("schedule")),
@@ -207,12 +211,12 @@ func entityPlatforms() map[string]map[string]*platformCondition {
 				return &entityCondition{specs: specsOf("water_heater"),
 					validState: func(st *core.State) bool { return inValues(st.State, m) }}
 			}),
-			"is_target_temperature": nil,
+			"is_target_temperature": numericCondition(TemperatureNumeric(attrSpec("water_heater", "temperature")), false),
 		},
 		"window":      coverPair("", map[string]string{"binary_sensor": "window", "cover": "window"}),
-		"humidity":    {"is_value": nil},
-		"temperature": {"is_value": nil},
-		"power":       {"is_value": nil},
+		"humidity":    {"is_value": numericCondition(&Numeric{Specs: HumiditySpecs(), ValidUnit: "%", RequireAttr: true}, false)},
+		"temperature": {"is_value": numericCondition(TemperatureNumeric(TemperatureSpecs()), false)},
+		"power":       {"is_value": numericCondition(PowerNumeric(), false)},
 	}
 }
 
@@ -221,7 +225,7 @@ func textIsEqualTo() *platformCondition {
 	specs := specsOf("text", "input_text")
 	c := &entityCondition{specs: specs, required: true,
 		fields: []schema.Field{schema.F(schema.Required("value"), schema.String)}}
-	c.configure = func(o *pyval.Dict) *entityCondition {
+	c.configure = func(_ *core.Hass, o *pyval.Dict) *entityCondition {
 		v, _ := o.GetStr("value")
 		return &entityCondition{specs: specs, lastChanged: true,
 			validState: func(st *core.State) bool { return st.State == v }}

@@ -3462,6 +3462,3091 @@
   ]
  },
  {
+  "name": "temperature changed",
+  "kind": "trigger",
+  "yaml": "trigger: temperature.changed\noptions:\n  threshold:\n    type: any\ntarget:\n  entity_id: [sensor.t1, sensor.t2, sensor.lim, climate.t, weather.w]\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "21",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "temperature.changed",
+        "description": "state of sensor.t1",
+        "entity_id": "sensor.t1",
+        "from_state": {
+         "!state": [
+          "sensor.t1",
+          "20",
+          {
+           "device_class": "temperature",
+           "unit_of_measurement": "°C"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t1",
+          "21",
+          {
+           "device_class": "temperature",
+           "unit_of_measurement": "°C"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "21",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C",
+        "x": 1
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t2": [
+       "72",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°F"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "temperature.changed",
+        "description": "state of sensor.t2",
+        "entity_id": "sensor.t2",
+        "from_state": {
+         "!state": [
+          "sensor.t2",
+          "60",
+          {
+           "device_class": "temperature",
+           "unit_of_measurement": "°F"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t2",
+          "72",
+          {
+           "device_class": "temperature",
+           "unit_of_measurement": "°F"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "abc",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "22",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "temperature.changed",
+        "description": "state of sensor.t1",
+        "entity_id": "sensor.t1",
+        "from_state": {
+         "!state": [
+          "sensor.t1",
+          "abc",
+          {
+           "device_class": "temperature",
+           "unit_of_measurement": "°C"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t1",
+          "22",
+          {
+           "device_class": "temperature",
+           "unit_of_measurement": "°C"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "climate.t": [
+       "heat",
+       {
+        "current_temperature": 22,
+        "temperature": 21,
+        "temperature_unit": "°C",
+        "humidity": 45,
+        "current_humidity": 40
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "temperature.changed",
+        "description": "state of climate.t",
+        "entity_id": "climate.t",
+        "from_state": {
+         "!state": [
+          "climate.t",
+          "heat",
+          {
+           "current_temperature": 20,
+           "temperature": 21,
+           "temperature_unit": "°C",
+           "humidity": 45,
+           "current_humidity": 40
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "climate.t",
+          "heat",
+          {
+           "current_temperature": 22,
+           "temperature": 21,
+           "temperature_unit": "°C",
+           "humidity": 45,
+           "current_humidity": 40
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "weather.w": [
+       "sunny",
+       {
+        "temperature": 70,
+        "temperature_unit": "°F",
+        "humidity": 50
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "temperature.changed",
+        "description": "state of weather.w",
+        "entity_id": "weather.w",
+        "from_state": {
+         "!state": [
+          "weather.w",
+          "sunny",
+          {
+           "temperature": 68,
+           "temperature_unit": "°F",
+           "humidity": 50
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "weather.w",
+          "sunny",
+          {
+           "temperature": 70,
+           "temperature_unit": "°F",
+           "humidity": 50
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.lim": [
+       "30",
+       {
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "unavailable",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "23",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "24",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "lx"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "24",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "temperature.changed",
+        "description": "state of sensor.t1",
+        "entity_id": "sensor.t1",
+        "from_state": {
+         "!state": [
+          "sensor.t1",
+          "24",
+          {
+           "device_class": "temperature",
+           "unit_of_measurement": "lx"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t1",
+          "24",
+          {
+           "device_class": "temperature",
+           "unit_of_measurement": "°C"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "temperature.changed",
+    "options": {
+     "threshold": {
+      "type": "any"
+     }
+    },
+    "target": {
+     "entity_id": [
+      "sensor.t1",
+      "sensor.t2",
+      "sensor.lim",
+      "climate.t",
+      "weather.w"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "temperature changed above",
+  "kind": "trigger",
+  "yaml": "trigger: temperature.changed\noptions:\n  threshold:\n    type: above\n    value:\n      number: 70\n      unit_of_measurement: °F\ntarget:\n  entity_id: sensor.t1\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "21",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "22",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "temperature.changed",
+        "description": "state of sensor.t1",
+        "entity_id": "sensor.t1",
+        "from_state": {
+         "!state": [
+          "sensor.t1",
+          "21",
+          {
+           "device_class": "temperature",
+           "unit_of_measurement": "°C"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t1",
+          "22",
+          {
+           "device_class": "temperature",
+           "unit_of_measurement": "°C"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "20",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "temperature.changed",
+    "options": {
+     "threshold": {
+      "type": "above",
+      "value": {
+       "number": 70.0,
+       "unit_of_measurement": "°F"
+      }
+     }
+    },
+    "target": {
+     "entity_id": [
+      "sensor.t1"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "temperature crossed",
+  "kind": "trigger",
+  "yaml": "trigger: temperature.crossed_threshold\noptions:\n  threshold:\n    type: above\n    value:\n      number: 21\n      unit_of_measurement: °C\ntarget:\n  entity_id: [sensor.t1, sensor.t2]\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "22",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "temperature.crossed_threshold",
+        "description": "state of sensor.t1",
+        "entity_id": "sensor.t1",
+        "from_state": {
+         "!state": [
+          "sensor.t1",
+          "20",
+          {
+           "device_class": "temperature",
+           "unit_of_measurement": "°C"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t1",
+          "22",
+          {
+           "device_class": "temperature",
+           "unit_of_measurement": "°C"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "23",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "20",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t2": [
+       "75",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°F"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "temperature.crossed_threshold",
+        "description": "state of sensor.t2",
+        "entity_id": "sensor.t2",
+        "from_state": {
+         "!state": [
+          "sensor.t2",
+          "60",
+          {
+           "device_class": "temperature",
+           "unit_of_measurement": "°F"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t2",
+          "75",
+          {
+           "device_class": "temperature",
+           "unit_of_measurement": "°F"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t2": [
+       "60",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°F"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "300",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "K"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "temperature.crossed_threshold",
+        "description": "state of sensor.t1",
+        "entity_id": "sensor.t1",
+        "from_state": {
+         "!state": [
+          "sensor.t1",
+          "20",
+          {
+           "device_class": "temperature",
+           "unit_of_measurement": "°C"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t1",
+          "300",
+          {
+           "device_class": "temperature",
+           "unit_of_measurement": "K"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "temperature.crossed_threshold",
+    "options": {
+     "threshold": {
+      "type": "above",
+      "value": {
+       "number": 21.0,
+       "unit_of_measurement": "°C"
+      }
+     },
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "sensor.t1",
+      "sensor.t2"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "temperature crossed between entity",
+  "kind": "trigger",
+  "yaml": "trigger: temperature.crossed_threshold\noptions:\n  threshold:\n    type: between\n    value_min:\n      entity: sensor.lim\n    value_max:\n      number: 25\n      unit_of_measurement: °C\ntarget:\n  entity_id: sensor.t1\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "22",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "temperature.crossed_threshold",
+        "description": "state of sensor.t1",
+        "entity_id": "sensor.t1",
+        "from_state": {
+         "!state": [
+          "sensor.t1",
+          "20",
+          {
+           "device_class": "temperature",
+           "unit_of_measurement": "°C"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t1",
+          "22",
+          {
+           "device_class": "temperature",
+           "unit_of_measurement": "°C"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "26",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.lim": [
+       "abc",
+       {
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "23",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "30",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.lim": [
+       "70",
+       {
+        "unit_of_measurement": "°F"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "22",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "temperature.crossed_threshold",
+        "description": "state of sensor.t1",
+        "entity_id": "sensor.t1",
+        "from_state": {
+         "!state": [
+          "sensor.t1",
+          "30",
+          {
+           "device_class": "temperature",
+           "unit_of_measurement": "°C"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.t1",
+          "22",
+          {
+           "device_class": "temperature",
+           "unit_of_measurement": "°C"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "30",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.lim": [
+       "5",
+       {
+        "unit_of_measurement": "lx"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "22",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "temperature.crossed_threshold",
+    "options": {
+     "threshold": {
+      "type": "between",
+      "value_min": {
+       "entity": "sensor.lim"
+      },
+      "value_max": {
+       "number": 25.0,
+       "unit_of_measurement": "°C"
+      }
+     },
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "sensor.t1"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "temperature crossed all for",
+  "kind": "trigger",
+  "yaml": "trigger: temperature.crossed_threshold\noptions:\n  behavior: all\n  for: 5\n  threshold:\n    type: below\n    value:\n      number: 15\n      unit_of_measurement: °C\ntarget:\n  entity_id: [sensor.t1, climate.t]\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "10",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "climate.t": [
+       "heat",
+       {
+        "current_temperature": 12,
+        "temperature": 21,
+        "temperature_unit": "°C",
+        "humidity": 45,
+        "current_humidity": 40
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "climate.t": [
+       "heat",
+       {
+        "current_temperature": null,
+        "temperature": 21,
+        "temperature_unit": "°C",
+        "humidity": 45,
+        "current_humidity": 40
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "temperature.crossed_threshold",
+        "description": "state of climate.t",
+        "entity_id": "climate.t",
+        "from_state": {
+         "!state": [
+          "climate.t",
+          "heat",
+          {
+           "current_temperature": 20,
+           "temperature": 21,
+           "temperature_unit": "°C",
+           "humidity": 45,
+           "current_humidity": 40
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "climate.t",
+          "heat",
+          {
+           "current_temperature": 12,
+           "temperature": 21,
+           "temperature_unit": "°C",
+           "humidity": 45,
+           "current_humidity": 40
+          }
+         ]
+        },
+        "for": {
+         "!timedelta": 5.0
+        }
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "climate.t": [
+       "heat",
+       {
+        "current_temperature": 20,
+        "temperature": 21,
+        "temperature_unit": "°C",
+        "humidity": 45,
+        "current_humidity": 40
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "climate.t": [
+       "heat",
+       {
+        "current_temperature": 11,
+        "temperature": 21,
+        "temperature_unit": "°C",
+        "humidity": 45,
+        "current_humidity": 40
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 6
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "temperature.crossed_threshold",
+        "description": "state of climate.t",
+        "entity_id": "climate.t",
+        "from_state": {
+         "!state": [
+          "climate.t",
+          "heat",
+          {
+           "current_temperature": 20,
+           "temperature": 21,
+           "temperature_unit": "°C",
+           "humidity": 45,
+           "current_humidity": 40
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "climate.t",
+          "heat",
+          {
+           "current_temperature": 11,
+           "temperature": 21,
+           "temperature_unit": "°C",
+           "humidity": 45,
+           "current_humidity": 40
+          }
+         ]
+        },
+        "for": {
+         "!timedelta": 5.0
+        }
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "temperature.crossed_threshold",
+    "options": {
+     "behavior": "all",
+     "for": {
+      "!timedelta": 5.0
+     },
+     "threshold": {
+      "type": "below",
+      "value": {
+       "number": 15.0,
+       "unit_of_measurement": "°C"
+      }
+     }
+    },
+    "target": {
+     "entity_id": [
+      "sensor.t1",
+      "climate.t"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "power crossed",
+  "kind": "trigger",
+  "yaml": "trigger: power.crossed_threshold\noptions:\n  threshold:\n    type: above\n    value:\n      number: 1\n      unit_of_measurement: kW\ntarget:\n  entity_id: sensor.pw\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sensor.pw": [
+       "1500",
+       {
+        "device_class": "power",
+        "unit_of_measurement": "W"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "power.crossed_threshold",
+        "description": "state of sensor.pw",
+        "entity_id": "sensor.pw",
+        "from_state": {
+         "!state": [
+          "sensor.pw",
+          "500",
+          {
+           "device_class": "power",
+           "unit_of_measurement": "W"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.pw",
+          "1500",
+          {
+           "device_class": "power",
+           "unit_of_measurement": "W"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.pw": [
+       "2",
+       {
+        "device_class": "power",
+        "unit_of_measurement": "kW"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.pw": [
+       "0.5",
+       {
+        "device_class": "power",
+        "unit_of_measurement": "kW"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.pw": [
+       "1.2",
+       {
+        "device_class": "power",
+        "unit_of_measurement": "kW"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "power.crossed_threshold",
+        "description": "state of sensor.pw",
+        "entity_id": "sensor.pw",
+        "from_state": {
+         "!state": [
+          "sensor.pw",
+          "0.5",
+          {
+           "device_class": "power",
+           "unit_of_measurement": "kW"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.pw",
+          "1.2",
+          {
+           "device_class": "power",
+           "unit_of_measurement": "kW"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.pw": [
+       "5",
+       {
+        "device_class": "power",
+        "unit_of_measurement": "lx"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.pw": [
+       "1500",
+       {
+        "device_class": "power",
+        "unit_of_measurement": "W"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "power.crossed_threshold",
+        "description": "state of sensor.pw",
+        "entity_id": "sensor.pw",
+        "from_state": {
+         "!state": [
+          "sensor.pw",
+          "5",
+          {
+           "device_class": "power",
+           "unit_of_measurement": "lx"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.pw",
+          "1500",
+          {
+           "device_class": "power",
+           "unit_of_measurement": "W"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "power.crossed_threshold",
+    "options": {
+     "threshold": {
+      "type": "above",
+      "value": {
+       "number": 1.0,
+       "unit_of_measurement": "kW"
+      }
+     },
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "sensor.pw"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "brightness crossed",
+  "kind": "trigger",
+  "yaml": "- trigger: light.brightness_crossed_threshold\n  options:\n    threshold:\n      type: above\n      value:\n        number: 60\n  target:\n    entity_id: [light.b, light.a]\n- trigger: light.brightness_changed\n  id: changed\n  options:\n    threshold:\n      type: below\n      value:\n        entity: sensor.pct\n  target:\n    entity_id: light.b\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "light.b": [
+       "on",
+       {
+        "brightness": 200
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "light.brightness_crossed_threshold",
+        "description": "state of light.b",
+        "entity_id": "light.b",
+        "from_state": {
+         "!state": [
+          "light.b",
+          "on",
+          {
+           "brightness": 128
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.b",
+          "on",
+          {
+           "brightness": 200
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.b": [
+       "on",
+       {
+        "brightness": 100
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "changed",
+        "idx": "1",
+        "alias": null,
+        "platform": "light.brightness_changed",
+        "description": "state of light.b",
+        "entity_id": "light.b",
+        "from_state": {
+         "!state": [
+          "light.b",
+          "on",
+          {
+           "brightness": 200
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.b",
+          "on",
+          {
+           "brightness": 100
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.b": [
+       "on",
+       {
+        "brightness": 90
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "changed",
+        "idx": "1",
+        "alias": null,
+        "platform": "light.brightness_changed",
+        "description": "state of light.b",
+        "entity_id": "light.b",
+        "from_state": {
+         "!state": [
+          "light.b",
+          "on",
+          {
+           "brightness": 100
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.b",
+          "on",
+          {
+           "brightness": 90
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.pct": [
+       "30",
+       {
+        "unit_of_measurement": "%"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.b": [
+       "on",
+       {
+        "brightness": 60
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "changed",
+        "idx": "1",
+        "alias": null,
+        "platform": "light.brightness_changed",
+        "description": "state of light.b",
+        "entity_id": "light.b",
+        "from_state": {
+         "!state": [
+          "light.b",
+          "on",
+          {
+           "brightness": 90
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.b",
+          "on",
+          {
+           "brightness": 60
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.pct": [
+       "30",
+       {
+        "unit_of_measurement": "lx"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.b": [
+       "on",
+       {
+        "brightness": 50
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.b": [
+       "off",
+       {
+        "brightness": null
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "light.b": [
+       "on",
+       {
+        "brightness": 255
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "light.brightness_crossed_threshold",
+        "description": "state of light.b",
+        "entity_id": "light.b",
+        "from_state": {
+         "!state": [
+          "light.b",
+          "off",
+          {
+           "brightness": null
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "light.b",
+          "on",
+          {
+           "brightness": 255
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "light.brightness_crossed_threshold",
+    "options": {
+     "threshold": {
+      "type": "above",
+      "value": {
+       "number": 60.0
+      }
+     },
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "light.b",
+      "light.a"
+     ]
+    }
+   },
+   {
+    "id": "changed",
+    "platform": "light.brightness_changed",
+    "options": {
+     "threshold": {
+      "type": "below",
+      "value": {
+       "entity": "sensor.pct"
+      }
+     }
+    },
+    "target": {
+     "entity_id": [
+      "light.b"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "battery level",
+  "kind": "trigger",
+  "yaml": "trigger: battery.level_changed\noptions:\n  threshold:\n    type: below\n    value:\n      number: 20\ntarget:\n  entity_id: sensor.bat\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sensor.bat": [
+       "15",
+       {
+        "device_class": "battery",
+        "unit_of_measurement": "%"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "battery.level_changed",
+        "description": "state of sensor.bat",
+        "entity_id": "sensor.bat",
+        "from_state": {
+         "!state": [
+          "sensor.bat",
+          "50",
+          {
+           "device_class": "battery",
+           "unit_of_measurement": "%"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.bat",
+          "15",
+          {
+           "device_class": "battery",
+           "unit_of_measurement": "%"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.bat": [
+       "10",
+       {
+        "device_class": "battery",
+        "unit_of_measurement": "%"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "battery.level_changed",
+        "description": "state of sensor.bat",
+        "entity_id": "sensor.bat",
+        "from_state": {
+         "!state": [
+          "sensor.bat",
+          "15",
+          {
+           "device_class": "battery",
+           "unit_of_measurement": "%"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.bat",
+          "10",
+          {
+           "device_class": "battery",
+           "unit_of_measurement": "%"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.bat": [
+       "30",
+       {
+        "device_class": "battery",
+        "unit_of_measurement": "%"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.bat": [
+       "5",
+       {
+        "device_class": "battery",
+        "unit_of_measurement": "V"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "battery.level_changed",
+    "options": {
+     "threshold": {
+      "type": "below",
+      "value": {
+       "number": 20.0
+      }
+     }
+    },
+    "target": {
+     "entity_id": [
+      "sensor.bat"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "illuminance outside",
+  "kind": "trigger",
+  "yaml": "trigger: illuminance.crossed_threshold\noptions:\n  threshold:\n    type: outside\n    value_min:\n      number: 50\n    value_max:\n      number: 200\ntarget:\n  entity_id: sensor.lux\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sensor.lux": [
+       "250",
+       {
+        "device_class": "illuminance",
+        "unit_of_measurement": "lx"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "illuminance.crossed_threshold",
+        "description": "state of sensor.lux",
+        "entity_id": "sensor.lux",
+        "from_state": {
+         "!state": [
+          "sensor.lux",
+          "100",
+          {
+           "device_class": "illuminance",
+           "unit_of_measurement": "lx"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.lux",
+          "250",
+          {
+           "device_class": "illuminance",
+           "unit_of_measurement": "lx"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.lux": [
+       "20",
+       {
+        "device_class": "illuminance",
+        "unit_of_measurement": "lx"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.lux": [
+       "60",
+       {
+        "device_class": "illuminance",
+        "unit_of_measurement": "lx"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.lux": [
+       "10",
+       {
+        "device_class": "illuminance",
+        "unit_of_measurement": "lx"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "illuminance.crossed_threshold",
+        "description": "state of sensor.lux",
+        "entity_id": "sensor.lux",
+        "from_state": {
+         "!state": [
+          "sensor.lux",
+          "60",
+          {
+           "device_class": "illuminance",
+           "unit_of_measurement": "lx"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.lux",
+          "10",
+          {
+           "device_class": "illuminance",
+           "unit_of_measurement": "lx"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "illuminance.crossed_threshold",
+    "options": {
+     "threshold": {
+      "type": "outside",
+      "value_min": {
+       "number": 50.0
+      },
+      "value_max": {
+       "number": 200.0
+      }
+     },
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "sensor.lux"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "climate targets",
+  "kind": "trigger",
+  "yaml": "- trigger: climate.target_temperature_changed\n  options:\n    threshold:\n      type: any\n  target:\n    entity_id: climate.t\n- trigger: climate.target_humidity_crossed_threshold\n  id: hum\n  options:\n    threshold:\n      type: above\n      value:\n        number: 50\n  target:\n    entity_id: climate.t\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "climate.t": [
+       "heat",
+       {
+        "current_temperature": 20,
+        "temperature": 22,
+        "temperature_unit": "°C",
+        "humidity": 45,
+        "current_humidity": 40
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "climate.target_temperature_changed",
+        "description": "state of climate.t",
+        "entity_id": "climate.t",
+        "from_state": {
+         "!state": [
+          "climate.t",
+          "heat",
+          {
+           "current_temperature": 20,
+           "temperature": 21,
+           "temperature_unit": "°C",
+           "humidity": 45,
+           "current_humidity": 40
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "climate.t",
+          "heat",
+          {
+           "current_temperature": 20,
+           "temperature": 22,
+           "temperature_unit": "°C",
+           "humidity": 45,
+           "current_humidity": 40
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "climate.t": [
+       "heat",
+       {
+        "current_temperature": 20,
+        "temperature": 72,
+        "temperature_unit": "°F",
+        "humidity": 45,
+        "current_humidity": 40
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "climate.target_temperature_changed",
+        "description": "state of climate.t",
+        "entity_id": "climate.t",
+        "from_state": {
+         "!state": [
+          "climate.t",
+          "heat",
+          {
+           "current_temperature": 20,
+           "temperature": 22,
+           "temperature_unit": "°C",
+           "humidity": 45,
+           "current_humidity": 40
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "climate.t",
+          "heat",
+          {
+           "current_temperature": 20,
+           "temperature": 72,
+           "temperature_unit": "°F",
+           "humidity": 45,
+           "current_humidity": 40
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "climate.t": [
+       "heat",
+       {
+        "current_temperature": 20,
+        "temperature": 21,
+        "temperature_unit": "°C",
+        "humidity": 55,
+        "current_humidity": 40
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "climate.target_temperature_changed",
+        "description": "state of climate.t",
+        "entity_id": "climate.t",
+        "from_state": {
+         "!state": [
+          "climate.t",
+          "heat",
+          {
+           "current_temperature": 20,
+           "temperature": 72,
+           "temperature_unit": "°F",
+           "humidity": 45,
+           "current_humidity": 40
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "climate.t",
+          "heat",
+          {
+           "current_temperature": 20,
+           "temperature": 21,
+           "temperature_unit": "°C",
+           "humidity": 55,
+           "current_humidity": 40
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     },
+     {
+      "vars": {
+       "trigger": {
+        "id": "hum",
+        "idx": "1",
+        "alias": null,
+        "platform": "climate.target_humidity_crossed_threshold",
+        "description": "state of climate.t",
+        "entity_id": "climate.t",
+        "from_state": {
+         "!state": [
+          "climate.t",
+          "heat",
+          {
+           "current_temperature": 20,
+           "temperature": 72,
+           "temperature_unit": "°F",
+           "humidity": 45,
+           "current_humidity": 40
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "climate.t",
+          "heat",
+          {
+           "current_temperature": 20,
+           "temperature": 21,
+           "temperature_unit": "°C",
+           "humidity": 55,
+           "current_humidity": 40
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "climate.t": [
+       "heat",
+       {
+        "current_temperature": 20,
+        "temperature": 21,
+        "temperature_unit": "°C",
+        "humidity": null,
+        "current_humidity": 40
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "climate.t": [
+       "heat",
+       {
+        "current_temperature": 20,
+        "temperature": 21,
+        "temperature_unit": "°C",
+        "humidity": 60,
+        "current_humidity": 40
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "hum",
+        "idx": "1",
+        "alias": null,
+        "platform": "climate.target_humidity_crossed_threshold",
+        "description": "state of climate.t",
+        "entity_id": "climate.t",
+        "from_state": {
+         "!state": [
+          "climate.t",
+          "heat",
+          {
+           "current_temperature": 20,
+           "temperature": 21,
+           "temperature_unit": "°C",
+           "humidity": null,
+           "current_humidity": 40
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "climate.t",
+          "heat",
+          {
+           "current_temperature": 20,
+           "temperature": 21,
+           "temperature_unit": "°C",
+           "humidity": 60,
+           "current_humidity": 40
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "climate.target_temperature_changed",
+    "options": {
+     "threshold": {
+      "type": "any"
+     }
+    },
+    "target": {
+     "entity_id": [
+      "climate.t"
+     ]
+    }
+   },
+   {
+    "id": "hum",
+    "platform": "climate.target_humidity_crossed_threshold",
+    "options": {
+     "threshold": {
+      "type": "above",
+      "value": {
+       "number": 50.0
+      }
+     },
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "climate.t"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "water heater target",
+  "kind": "trigger",
+  "yaml": "trigger: water_heater.target_temperature_crossed_threshold\noptions:\n  threshold:\n    type: below\n    value:\n      number: 45\n      unit_of_measurement: °C\ntarget:\n  entity_id: water_heater.h\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "water_heater.h": [
+       "eco",
+       {
+        "temperature": 40,
+        "temperature_unit": "°C",
+        "current_temperature": 45
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "water_heater.target_temperature_crossed_threshold",
+        "description": "state of water_heater.h",
+        "entity_id": "water_heater.h",
+        "from_state": {
+         "!state": [
+          "water_heater.h",
+          "eco",
+          {
+           "temperature": 50,
+           "temperature_unit": "°C",
+           "current_temperature": 45
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "water_heater.h",
+          "eco",
+          {
+           "temperature": 40,
+           "temperature_unit": "°C",
+           "current_temperature": 45
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "water_heater.h": [
+       "eco",
+       {
+        "temperature": 50,
+        "temperature_unit": "°C",
+        "current_temperature": 45
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "water_heater.h": [
+       "eco",
+       {
+        "temperature": 100,
+        "temperature_unit": "°F",
+        "current_temperature": 45
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "water_heater.target_temperature_crossed_threshold",
+        "description": "state of water_heater.h",
+        "entity_id": "water_heater.h",
+        "from_state": {
+         "!state": [
+          "water_heater.h",
+          "eco",
+          {
+           "temperature": 50,
+           "temperature_unit": "°C",
+           "current_temperature": 45
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "water_heater.h",
+          "eco",
+          {
+           "temperature": 100,
+           "temperature_unit": "°F",
+           "current_temperature": 45
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "water_heater.target_temperature_crossed_threshold",
+    "options": {
+     "threshold": {
+      "type": "below",
+      "value": {
+       "number": 45.0,
+       "unit_of_measurement": "°C"
+      }
+     },
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "water_heater.h"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "humidity moisture",
+  "kind": "trigger",
+  "yaml": "- trigger: humidity.changed\n  options:\n    threshold:\n      type: any\n  target:\n    entity_id: [sensor.hum, climate.t, humidifier.t, weather.w]\n- trigger: moisture.crossed_threshold\n  id: moist\n  options:\n    threshold:\n      type: above\n      value:\n        number: 50\n  target:\n    entity_id: sensor.moist\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sensor.hum": [
+       "41",
+       {
+        "device_class": "humidity",
+        "unit_of_measurement": "%"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "humidity.changed",
+        "description": "state of sensor.hum",
+        "entity_id": "sensor.hum",
+        "from_state": {
+         "!state": [
+          "sensor.hum",
+          "40",
+          {
+           "device_class": "humidity",
+           "unit_of_measurement": "%"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.hum",
+          "41",
+          {
+           "device_class": "humidity",
+           "unit_of_measurement": "%"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "climate.t": [
+       "heat",
+       {
+        "current_temperature": 20,
+        "temperature": 21,
+        "temperature_unit": "°C",
+        "humidity": 45,
+        "current_humidity": 42
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "humidity.changed",
+        "description": "state of climate.t",
+        "entity_id": "climate.t",
+        "from_state": {
+         "!state": [
+          "climate.t",
+          "heat",
+          {
+           "current_temperature": 20,
+           "temperature": 21,
+           "temperature_unit": "°C",
+           "humidity": 45,
+           "current_humidity": 40
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "climate.t",
+          "heat",
+          {
+           "current_temperature": 20,
+           "temperature": 21,
+           "temperature_unit": "°C",
+           "humidity": 45,
+           "current_humidity": 42
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "humidifier.t": [
+       "on",
+       {
+        "humidity": 60
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "weather.w": [
+       "sunny",
+       {
+        "temperature": 68,
+        "temperature_unit": "°F",
+        "humidity": 55
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "humidity.changed",
+        "description": "state of weather.w",
+        "entity_id": "weather.w",
+        "from_state": {
+         "!state": [
+          "weather.w",
+          "sunny",
+          {
+           "temperature": 68,
+           "temperature_unit": "°F",
+           "humidity": 50
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "weather.w",
+          "sunny",
+          {
+           "temperature": 68,
+           "temperature_unit": "°F",
+           "humidity": 55
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.moist": [
+       "60",
+       {
+        "device_class": "moisture",
+        "unit_of_measurement": "%"
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "moist",
+        "idx": "1",
+        "alias": null,
+        "platform": "moisture.crossed_threshold",
+        "description": "state of sensor.moist",
+        "entity_id": "sensor.moist",
+        "from_state": {
+         "!state": [
+          "sensor.moist",
+          "30",
+          {
+           "device_class": "moisture",
+           "unit_of_measurement": "%"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sensor.moist",
+          "60",
+          {
+           "device_class": "moisture",
+           "unit_of_measurement": "%"
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "humidity.changed",
+    "options": {
+     "threshold": {
+      "type": "any"
+     }
+    },
+    "target": {
+     "entity_id": [
+      "sensor.hum",
+      "climate.t",
+      "humidifier.t",
+      "weather.w"
+     ]
+    }
+   },
+   {
+    "id": "moist",
+    "platform": "moisture.crossed_threshold",
+    "options": {
+     "threshold": {
+      "type": "above",
+      "value": {
+       "number": 50.0
+      }
+     },
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "sensor.moist"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "crossed no options",
+  "kind": "trigger",
+  "yaml": "trigger: illuminance.crossed_threshold\ntarget:\n  entity_id: sensor.lux\n",
+  "steps": [],
+  "error": "required key not provided at '[0].options'",
+  "issues": []
+ },
+ {
+  "name": "unit crossed no options",
+  "kind": "trigger",
+  "yaml": "trigger: temperature.crossed_threshold\ntarget:\n  entity_id: sensor.t1\n",
+  "steps": [],
+  "error": "required key not provided at '[0].options.threshold'",
+  "issues": []
+ },
+ {
+  "name": "changed no options",
+  "kind": "trigger",
+  "yaml": "trigger: power.changed\ntarget:\n  entity_id: sensor.pw\n",
+  "steps": [],
+  "error": "required key not provided at '[0].options.threshold'",
+  "issues": []
+ },
+ {
+  "name": "crossed any",
+  "kind": "trigger",
+  "yaml": "trigger: illuminance.crossed_threshold\noptions:\n  threshold:\n    type: any\ntarget:\n  entity_id: sensor.lux\n",
+  "steps": [],
+  "error": "Threshold type 'any' is only allowed when mode is 'changed' at '[0].options.threshold'",
+  "issues": []
+ },
+ {
+  "name": "missing unit",
+  "kind": "trigger",
+  "yaml": "trigger: temperature.changed\noptions:\n  threshold:\n    type: above\n    value:\n      number: 5\ntarget:\n  entity_id: sensor.t1\n",
+  "steps": [],
+  "error": "Missing unit_of_measurement, expected one of [<UnitOfTemperature.CELSIUS: '°C'>, <UnitOfTemperature.KELVIN: 'K'>, <UnitOfTemperature.FAHRENHEIT: '°F'>] at '[0].options.threshold'",
+  "issues": []
+ },
+ {
+  "name": "bad unit",
+  "kind": "trigger",
+  "yaml": "trigger: power.crossed_threshold\noptions:\n  threshold:\n    type: between\n    value_min:\n      entity: sensor.pw\n    value_max:\n      number: 5\n      unit_of_measurement: lx\ntarget:\n  entity_id: sensor.pw\n",
+  "steps": [],
+  "error": "Invalid unit_of_measurement 'lx', expected one of [<UnitOfPower.BTU_PER_HOUR: 'BTU/h'>, <UnitOfPower.KILO_WATT: 'kW'>, <UnitOfPower.GIGA_WATT: 'GW'>, <UnitOfPower.TERA_WATT: 'TW'>, <UnitOfPower.MILLIWATT: 'mW'>, <UnitOfPower.WATT: 'W'>, <UnitOfPower.MEGA_WATT: 'MW'>] at '[0].options.threshold'",
+  "issues": []
+ },
+ {
+  "name": "min above max",
+  "kind": "trigger",
+  "yaml": "trigger: illuminance.changed\noptions:\n  threshold:\n    type: between\n    value_min:\n      number: 5\n    value_max:\n      number: 1\ntarget:\n  entity_id: sensor.lux\n",
+  "steps": [],
+  "error": "value_min (5.0) must not be greater than value_max (1.0) at '[0].options.threshold'",
+  "issues": []
+ },
+ {
+  "name": "number and entity",
+  "kind": "trigger",
+  "yaml": "trigger: illuminance.changed\noptions:\n  threshold:\n    type: above\n    value:\n      number: 5\n      entity: sensor.lux\ntarget:\n  entity_id: sensor.lux\n",
+  "steps": [],
+  "error": "Value entry contains both 'number' and 'entity'; set 'active_choice' to disambiguate at '[0].options.threshold.value'",
+  "issues": []
+ },
+ {
+  "name": "active choice",
+  "kind": "trigger",
+  "yaml": "trigger: illuminance.changed\noptions:\n  threshold:\n    type: above\n    value:\n      active_choice: entity\n      number: 5\n      entity: Sensor.Lux\n      unit_of_measurement: lx\ntarget:\n  entity_id: sensor.lux\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sensor.lux": [
+       "150",
+       {
+        "device_class": "illuminance",
+        "unit_of_measurement": "lx"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "illuminance.changed",
+    "options": {
+     "threshold": {
+      "type": "above",
+      "value": {
+       "entity": "sensor.lux"
+      }
+     }
+    },
+    "target": {
+     "entity_id": [
+      "sensor.lux"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "active choice missing",
+  "kind": "trigger",
+  "yaml": "trigger: illuminance.changed\noptions:\n  threshold:\n    type: above\n    value:\n      active_choice: entity\n      number: 5\ntarget:\n  entity_id: sensor.lux\n",
+  "steps": [],
+  "error": "active_choice is 'entity' but 'entity' key is missing at '[0].options.threshold.value'",
+  "issues": []
+ },
+ {
+  "name": "bad active choice",
+  "kind": "trigger",
+  "yaml": "trigger: illuminance.changed\noptions:\n  threshold:\n    type: above\n    value:\n      active_choice: both\n      number: 5\ntarget:\n  entity_id: sensor.lux\n",
+  "steps": [],
+  "error": "expected NumericThresholdActiveChoice or one of 'number', 'entity' at '[0].options.threshold.value.active_choice'",
+  "issues": []
+ },
+ {
+  "name": "empty entry",
+  "kind": "trigger",
+  "yaml": "trigger: illuminance.changed\noptions:\n  threshold:\n    type: above\n    value: {}\ntarget:\n  entity_id: sensor.lux\n",
+  "steps": [],
+  "error": "Value entry must contain at least one of 'number' or 'entity' at '[0].options.threshold.value'",
+  "issues": []
+ },
+ {
+  "name": "bad type",
+  "kind": "trigger",
+  "yaml": "trigger: illuminance.changed\noptions:\n  threshold:\n    type: abov\ntarget:\n  entity_id: sensor.lux\n",
+  "steps": [],
+  "error": "value must be one of [<NumericThresholdType.ABOVE: 'above'>, <NumericThresholdType.BELOW: 'below'>], did you mean <NumericThresholdType.ABOVE: 'above'>? at '[0].options.threshold.type'",
+  "issues": []
+ },
+ {
+  "name": "bad number",
+  "kind": "trigger",
+  "yaml": "trigger: illuminance.changed\noptions:\n  threshold:\n    type: below\n    value:\n      number: abc\ntarget:\n  entity_id: sensor.lux\n",
+  "steps": [],
+  "error": "expected float at '[0].options.threshold.value.number'",
+  "issues": []
+ },
+ {
+  "name": "missing max",
+  "kind": "trigger",
+  "yaml": "trigger: illuminance.changed\noptions:\n  threshold:\n    type: outside\n    value_min:\n      number: 1\ntarget:\n  entity_id: sensor.lux\n",
+  "steps": [],
+  "error": "value must be one of [<NumericThresholdType.ABOVE: 'above'>, <NumericThresholdType.BELOW: 'below'>] at '[0].options.threshold.type'",
+  "issues": []
+ },
+ {
+  "name": "changed behavior",
+  "kind": "trigger",
+  "yaml": "trigger: illuminance.changed\noptions:\n  behavior: all\n  threshold:\n    type: any\ntarget:\n  entity_id: sensor.lux\n",
+  "steps": [],
+  "error": "not a valid option at '[0].options.behavior'",
+  "issues": []
+ },
+ {
+  "name": "bad unit type",
+  "kind": "trigger",
+  "yaml": "trigger: illuminance.changed\noptions:\n  threshold:\n    type: above\n    value:\n      number: 1\n      unit_of_measurement: [lx]\ntarget:\n  entity_id: sensor.lux\n",
+  "steps": [],
+  "error": "expected str or None at '[0].options.threshold.value.unit_of_measurement'",
+  "issues": []
+ },
+ {
   "name": "door is open",
   "kind": "condition",
   "yaml": "condition: door.is_open\ntarget:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n",
@@ -4313,6 +7398,730 @@
     }
    }
   ],
+  "issues": []
+ },
+ {
+  "name": "temperature is value",
+  "kind": "condition",
+  "yaml": "- condition: temperature.is_value\n  options:\n    threshold:\n      type: above\n      value:\n        number: 21\n        unit_of_measurement: °C\n  target:\n    entity_id: [sensor.t1, sensor.t2, weather.w, sensor.lim]\n- condition: temperature.is_value\n  options:\n    behavior: all\n    threshold:\n      type: above\n      value:\n        number: 21\n        unit_of_measurement: °C\n  target:\n    entity_id: [sensor.t1, sensor.t2, weather.w]\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false,
+     false
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t1": [
+       "22",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°C"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true,
+     false
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t2": [
+       "75",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°F"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "set": {
+      "weather.w": [
+       "sunny",
+       {
+        "temperature": 72,
+        "temperature_unit": "°F",
+        "humidity": 50
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true,
+     true
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "weather.w": [
+       "sunny",
+       {
+        "temperature": null,
+        "temperature_unit": "°F",
+        "humidity": 50
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true,
+     true
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t2": [
+       "abc",
+       {
+        "device_class": "temperature",
+        "unit_of_measurement": "°F"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true,
+     false
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "temperature.is_value",
+    "options": {
+     "threshold": {
+      "type": "above",
+      "value": {
+       "number": 21.0,
+       "unit_of_measurement": "°C"
+      }
+     },
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "sensor.t1",
+      "sensor.t2",
+      "weather.w",
+      "sensor.lim"
+     ]
+    }
+   },
+   {
+    "condition": "temperature.is_value",
+    "options": {
+     "behavior": "all",
+     "threshold": {
+      "type": "above",
+      "value": {
+       "number": 21.0,
+       "unit_of_measurement": "°C"
+      }
+     }
+    },
+    "target": {
+     "entity_id": [
+      "sensor.t1",
+      "sensor.t2",
+      "weather.w"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "brightness counter",
+  "kind": "condition",
+  "yaml": "- condition: light.is_brightness\n  options:\n    threshold:\n      type: between\n      value_min:\n        number: 40\n      value_max:\n        entity: sensor.pct\n  target:\n    entity_id: light.b\n- condition: counter.is_value\n  options:\n    threshold:\n      type: below\n      value:\n        number: 5\n  target:\n    entity_id: counter.c\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false,
+     true
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "light.b": [
+       "on",
+       {
+        "brightness": 140
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false,
+     true
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.pct": [
+       "60",
+       {
+        "unit_of_measurement": "%"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "set": {
+      "counter.c": [
+       "7",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true,
+     false
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.pct": [
+       "60",
+       {
+        "unit_of_measurement": "lx"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false,
+     false
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "light.is_brightness",
+    "options": {
+     "threshold": {
+      "type": "between",
+      "value_min": {
+       "number": 40.0
+      },
+      "value_max": {
+       "entity": "sensor.pct"
+      }
+     },
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "light.b"
+     ]
+    }
+   },
+   {
+    "condition": "counter.is_value",
+    "options": {
+     "threshold": {
+      "type": "below",
+      "value": {
+       "number": 5.0
+      }
+     },
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "counter.c"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "power for",
+  "kind": "condition",
+  "yaml": "condition: power.is_value\noptions:\n  for: 5\n  threshold:\n    type: above\n    value:\n      number: 1\n      unit_of_measurement: kW\ntarget:\n  entity_id: sensor.pw\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.pw": [
+       "1500",
+       {
+        "device_class": "power",
+        "unit_of_measurement": "W"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   },
+   {
+    "step": {
+     "advance": 3
+    }
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.pw": [
+       "1.6",
+       {
+        "device_class": "power",
+        "unit_of_measurement": "kW"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "advance": 3
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.pw": [
+       "0.5",
+       {
+        "device_class": "power",
+        "unit_of_measurement": "kW"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.pw": [
+       "2000",
+       {
+        "device_class": "power",
+        "unit_of_measurement": "W"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "advance": 6
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "power.is_value",
+    "options": {
+     "for": {
+      "!timedelta": 5.0
+     },
+     "threshold": {
+      "type": "above",
+      "value": {
+       "number": 1.0,
+       "unit_of_measurement": "kW"
+      }
+     },
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "sensor.pw"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "targets",
+  "kind": "condition",
+  "yaml": "- condition: climate.is_target_temperature\n  options:\n    threshold:\n      type: above\n      value:\n        number: 70\n        unit_of_measurement: °F\n  target:\n    entity_id: climate.t\n- condition: climate.is_target_humidity\n  options:\n    threshold:\n      type: below\n      value:\n        number: 50\n  target:\n    entity_id: climate.t\n- condition: humidifier.is_target_humidity\n  options:\n    threshold:\n      type: above\n      value:\n        number: 40\n  target:\n    entity_id: [humidifier.t, humidifier.h]\n- condition: water_heater.is_target_temperature\n  options:\n    threshold:\n      type: outside\n      value_min:\n        number: 40\n        unit_of_measurement: °C\n      value_max:\n        number: 60\n        unit_of_measurement: °C\n  target:\n    entity_id: water_heater.h\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false,
+     true,
+     true,
+     false
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "climate.t": [
+       "heat",
+       {
+        "current_temperature": 20,
+        "temperature": 22,
+        "temperature_unit": "°C",
+        "humidity": 55,
+        "current_humidity": 40
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "set": {
+      "water_heater.h": [
+       "eco",
+       {
+        "temperature": 70,
+        "temperature_unit": "°C",
+        "current_temperature": 45
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true,
+     false,
+     true,
+     true
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "climate.is_target_temperature",
+    "options": {
+     "threshold": {
+      "type": "above",
+      "value": {
+       "number": 70.0,
+       "unit_of_measurement": "°F"
+      }
+     },
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "climate.t"
+     ]
+    }
+   },
+   {
+    "condition": "climate.is_target_humidity",
+    "options": {
+     "threshold": {
+      "type": "below",
+      "value": {
+       "number": 50.0
+      }
+     },
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "climate.t"
+     ]
+    }
+   },
+   {
+    "condition": "humidifier.is_target_humidity",
+    "options": {
+     "threshold": {
+      "type": "above",
+      "value": {
+       "number": 40.0
+      }
+     },
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "humidifier.t",
+      "humidifier.h"
+     ]
+    }
+   },
+   {
+    "condition": "water_heater.is_target_temperature",
+    "options": {
+     "threshold": {
+      "type": "outside",
+      "value_min": {
+       "number": 40.0,
+       "unit_of_measurement": "°C"
+      },
+      "value_max": {
+       "number": 60.0,
+       "unit_of_measurement": "°C"
+      }
+     },
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "water_heater.h"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "sensor values",
+  "kind": "condition",
+  "yaml": "- condition: battery.is_level\n  options:\n    threshold:\n      type: below\n      value:\n        entity: sensor.pct\n  target:\n    entity_id: sensor.bat\n- condition: humidity.is_value\n  options:\n    behavior: all\n    threshold:\n      type: above\n      value:\n        number: 30\n  target:\n    entity_id: [sensor.hum, climate.t, humidifier.t]\n- condition: illuminance.is_value\n  options:\n    threshold:\n      type: above\n      value:\n        number: 50\n  target:\n    entity_id: sensor.lux\n- condition: moisture.is_value\n  options:\n    threshold:\n      type: above\n      value:\n        number: 50\n  target:\n    entity_id: sensor.moist\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false,
+     true,
+     true,
+     false
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.bat": [
+       "40",
+       {
+        "device_class": "battery",
+        "unit_of_measurement": "%"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.lux": [
+       "10",
+       {
+        "device_class": "illuminance",
+        "unit_of_measurement": "lx"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.moist": [
+       "80",
+       {
+        "device_class": "moisture",
+        "unit_of_measurement": "%"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true,
+     true,
+     false,
+     true
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "battery.is_level",
+    "options": {
+     "threshold": {
+      "type": "below",
+      "value": {
+       "entity": "sensor.pct"
+      }
+     },
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "sensor.bat"
+     ]
+    }
+   },
+   {
+    "condition": "humidity.is_value",
+    "options": {
+     "behavior": "all",
+     "threshold": {
+      "type": "above",
+      "value": {
+       "number": 30.0
+      }
+     }
+    },
+    "target": {
+     "entity_id": [
+      "sensor.hum",
+      "climate.t",
+      "humidifier.t"
+     ]
+    }
+   },
+   {
+    "condition": "illuminance.is_value",
+    "options": {
+     "threshold": {
+      "type": "above",
+      "value": {
+       "number": 50.0
+      }
+     },
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "sensor.lux"
+     ]
+    }
+   },
+   {
+    "condition": "moisture.is_value",
+    "options": {
+     "threshold": {
+      "type": "above",
+      "value": {
+       "number": 50.0
+      }
+     },
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "sensor.moist"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "numeric no options",
+  "kind": "condition",
+  "yaml": "condition: counter.is_value\ntarget:\n  entity_id: counter.c\n",
+  "steps": [],
+  "error": "required key not provided at '[0].options'",
+  "issues": []
+ },
+ {
+  "name": "numeric any",
+  "kind": "condition",
+  "yaml": "condition: counter.is_value\noptions:\n  threshold:\n    type: any\ntarget:\n  entity_id: counter.c\n",
+  "steps": [],
+  "error": "Threshold type 'any' is only allowed when mode is 'changed' at '[0].options.threshold'",
+  "issues": []
+ },
+ {
+  "name": "numeric missing unit",
+  "kind": "condition",
+  "yaml": "condition: power.is_value\noptions:\n  threshold:\n    type: below\n    value:\n      number: 1\ntarget:\n  entity_id: sensor.pw\n",
+  "steps": [],
+  "error": "Missing unit_of_measurement, expected one of [<UnitOfPower.BTU_PER_HOUR: 'BTU/h'>, <UnitOfPower.KILO_WATT: 'kW'>, <UnitOfPower.GIGA_WATT: 'GW'>, <UnitOfPower.TERA_WATT: 'TW'>, <UnitOfPower.MILLIWATT: 'mW'>, <UnitOfPower.WATT: 'W'>, <UnitOfPower.MEGA_WATT: 'MW'>] at '[0].options.threshold'",
   "issues": []
  },
  {

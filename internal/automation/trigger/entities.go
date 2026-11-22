@@ -5,6 +5,7 @@ package trigger
 import (
 	"maps"
 
+	"github.com/gonzalop/hago/internal/automation/condition"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
@@ -76,7 +77,7 @@ func modeChanged(specs map[string]DomainSpec, key string, features int64) *entit
 	t.options = func(e *Env) schema.Validator {
 		return e.entityOptions(false, f(req(key), schema.All(schema.EnsureList, schema.NonEmpty, schema.ListOf(schema.Str))))
 	}
-	t.configure = func(o *pyval.Dict) *entityTrigger {
+	t.configure = func(_ *Env, o *pyval.Dict) *entityTrigger {
 		l, _ := o.GetStr(key)
 		modes := l.(*pyval.List).Items
 		c := targetState(specs, modes...)
@@ -117,7 +118,7 @@ func requiredFeatures(domain, state string, features int64) *class {
 // lacks.
 func entityClasses() map[string]map[string]*class {
 	door := map[string]string{"binary_sensor": "door", "cover": "door"}
-	return map[string]map[string]*class{
+	t := map[string]map[string]*class{
 		"alarm_control_panel": {
 			"armed": transition(specsOf("alarm_control_panel"),
 				[]any{"arming", "disarmed", "disarming", "pending", "triggered"},
@@ -134,17 +135,14 @@ func entityClasses() map[string]map[string]*class {
 			"no_longer_low":    withNotAll(targetState(deviceClassSpec("binary_sensor", "battery"), off)).class(),
 			"started_charging": withNotAll(targetState(deviceClassSpec("binary_sensor", "battery_charging"), on)).class(),
 			"stopped_charging": withNotAll(targetState(deviceClassSpec("binary_sensor", "battery_charging"), off)).class(),
-			"level_changed":    nil, "level_crossed_threshold": nil,
 		},
 		"button": {"pressed": nil, "held": nil, "hold_ended": nil},
 		"climate": {
-			"hvac_mode_changed":       nil,
-			"started_cooling":         targetState(attrSpec("climate", "hvac_action"), "cooling").class(),
-			"started_drying":          targetState(attrSpec("climate", "hvac_action"), "drying").class(),
-			"started_heating":         targetState(attrSpec("climate", "hvac_action"), "heating").class(),
-			"target_humidity_changed": nil, "target_humidity_crossed_threshold": nil,
-			"target_temperature_changed": nil, "target_temperature_crossed_threshold": nil,
-			"turned_off": targetState(specsOf("climate"), "off").class(),
+			"hvac_mode_changed": nil,
+			"started_cooling":   targetState(attrSpec("climate", "hvac_action"), "cooling").class(),
+			"started_drying":    targetState(attrSpec("climate", "hvac_action"), "drying").class(),
+			"started_heating":   targetState(attrSpec("climate", "hvac_action"), "heating").class(),
+			"turned_off":        targetState(specsOf("climate"), "off").class(),
 			"turned_on": transition(specsOf("climate"), []any{"off"},
 				[]any{"auto", "cool", "dry", "fan_only", "heat", "heat_cool"}).class(),
 		},
@@ -164,7 +162,7 @@ func entityClasses() map[string]map[string]*class {
 			"started_drying":      targetState(attrSpec("humidifier", "action"), "drying").class(),
 			"started_humidifying": targetState(attrSpec("humidifier", "action"), "humidifying").class(),
 		}),
-		"illuminance": merge(detectedCleared("light"), map[string]*class{"changed": nil, "crossed_threshold": nil}),
+		"illuminance": merge(detectedCleared("light"), numericPair("", &condition.Numeric{Specs: deviceClassSpec("sensor", "illuminance"), ValidUnit: "lx"}, false)),
 		"lawn_mower": {
 			"returned_to_dock":  targetState(specsOf("lawn_mower"), "docked").class(),
 			"errored":           targetState(specsOf("lawn_mower"), "error").class(),
@@ -173,14 +171,15 @@ func entityClasses() map[string]map[string]*class {
 			"started_returning": targetState(specsOf("lawn_mower"), "returning").class(),
 			"became_idle":       targetState(specsOf("lawn_mower"), "idle").class(),
 		},
-		"light": merge(onOff(specsOf("light")), map[string]*class{"brightness_changed": nil, "brightness_crossed_threshold": nil}),
+		"light": merge(onOff(specsOf("light")), numericPair("brightness_", &condition.Numeric{Specs: attrSpec("light", "brightness"),
+			ValidUnit: "%", Scale: condition.BrightnessPercent}, false)),
 		"lock": {
 			"jammed":   targetState(specsOf("lock"), "jammed").class(),
 			"locked":   targetState(specsOf("lock"), "locked").class(),
 			"opened":   targetState(specsOf("lock"), "open").class(),
 			"unlocked": targetState(specsOf("lock"), "unlocked").class(),
 		},
-		"moisture":  merge(detectedCleared("moisture"), map[string]*class{"changed": nil, "crossed_threshold": nil}),
+		"moisture":  merge(detectedCleared("moisture"), numericPair("", &condition.Numeric{Specs: deviceClassSpec("sensor", "moisture"), ValidUnit: "%"}, false)),
 		"motion":    detectedCleared("motion"),
 		"occupancy": detectedCleared("occupancy"),
 		"scene":     {"activated": stateless(specsOf("scene")).class()},
@@ -214,17 +213,21 @@ func entityClasses() map[string]map[string]*class {
 		},
 		"vibration": detectedCleared("vibration"),
 		"water_heater": {
-			"operation_mode_changed":               modeChanged(specsOf("water_heater"), "operation_mode", 0).class(),
-			"target_temperature_changed":           nil,
-			"target_temperature_crossed_threshold": nil,
-			"turned_off":                           targetState(specsOf("water_heater"), off).class(),
-			"turned_on":                            origin(specsOf("water_heater"), off).class(),
+			"operation_mode_changed": modeChanged(specsOf("water_heater"), "operation_mode", 0).class(),
+			"turned_off":             targetState(specsOf("water_heater"), off).class(),
+			"turned_on":              origin(specsOf("water_heater"), off).class(),
 		},
 		"window":      coverPair("", binaryAndCover("window")),
-		"humidity":    {"changed": nil, "crossed_threshold": nil},
-		"temperature": {"changed": nil, "crossed_threshold": nil},
-		"power":       {"changed": nil, "crossed_threshold": nil},
+		"humidity":    numericPair("", &condition.Numeric{Specs: condition.HumiditySpecs(), ValidUnit: "%", RequireAttr: true}, false),
+		"temperature": numericPair("", condition.TemperatureNumeric(condition.TemperatureSpecs()), false),
+		"power":       numericPair("", condition.PowerNumeric(), false),
 	}
+	maps.Copy(t["battery"], numericPair("level_", &condition.Numeric{Specs: deviceClassSpec("sensor", "battery"), ValidUnit: "%"}, true))
+	maps.Copy(t["climate"], numericPair("target_humidity_", &condition.Numeric{Specs: attrSpec("climate", "humidity"),
+		ValidUnit: "%", RequireAttr: true}, false))
+	maps.Copy(t["climate"], numericPair("target_temperature_", condition.TemperatureNumeric(attrSpec("climate", "temperature")), false))
+	maps.Copy(t["water_heater"], numericPair("target_temperature_", condition.TemperatureNumeric(attrSpec("water_heater", "temperature")), false))
+	return t
 }
 
 // eventReceived is EventReceivedTrigger.
@@ -234,7 +237,7 @@ func eventReceived() *class {
 	t.options = func(e *Env) schema.Validator {
 		return e.entityOptions(true, f(req("event_type"), schema.All(schema.EnsureList, schema.NonEmpty, schema.ListOf(schema.String))))
 	}
-	t.configure = func(o *pyval.Dict) *entityTrigger {
+	t.configure = func(_ *Env, o *pyval.Dict) *entityTrigger {
 		l, _ := o.GetStr("event_type")
 		types := l.(*pyval.List).Items
 		c := stateless(specsOf("event"))

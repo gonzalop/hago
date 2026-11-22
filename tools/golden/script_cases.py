@@ -1387,6 +1387,22 @@ ENTITY_STATES = {
     "water_heater.w": ["off", {}],
     "climate.c": ["off", {"hvac_action": "off"}],
     "update.u": ["off", {}],
+    "sensor.t1": ["20", {"device_class": "temperature", "unit_of_measurement": "°C"}],
+    "sensor.t2": ["60", {"device_class": "temperature", "unit_of_measurement": "°F"}],
+    "sensor.lim": ["21", {"unit_of_measurement": "°C"}],
+    "sensor.pct": ["50", {"unit_of_measurement": "%"}],
+    "sensor.bat": ["50", {"device_class": "battery", "unit_of_measurement": "%"}],
+    "sensor.lux": ["100", {"device_class": "illuminance", "unit_of_measurement": "lx"}],
+    "sensor.pw": ["500", {"device_class": "power", "unit_of_measurement": "W"}],
+    "sensor.hum": ["40", {"device_class": "humidity", "unit_of_measurement": "%"}],
+    "sensor.moist": ["30", {"device_class": "moisture", "unit_of_measurement": "%"}],
+    "light.b": ["on", {"brightness": 128}],
+    "climate.t": ["heat", {"current_temperature": 20, "temperature": 21, "temperature_unit": "°C", "humidity": 45,
+                           "current_humidity": 40}],
+    "counter.c": ["3", {}],
+    "water_heater.h": ["eco", {"temperature": 50, "temperature_unit": "°C", "current_temperature": 45}],
+    "weather.w": ["sunny", {"temperature": 68, "temperature_unit": "°F", "humidity": 50}],
+    "humidifier.t": ["on", {"humidity": 50}],
 }
 
 DOORS = "target:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n"
@@ -1485,6 +1501,94 @@ ENTITY_CASES = [
      "steps": [_st("climate.c", "heat"), _st("climate.c", "cool"), _st("climate.c", "off"), _st("climate.c", "dry")]},
     {"kind": "trigger", "name": "trigger variables", "yaml": "trigger: update.became_available\nvariables:\n  e: '{{ trigger.entity_id }}'\ntarget:\n  entity_id: update.u\n",
      "steps": [_st("update.u", "on")]},
+    {"kind": "trigger", "name": "temperature changed", "yaml": "trigger: temperature.changed\noptions:\n  threshold:\n    type: any\n"
+     "target:\n  entity_id: [sensor.t1, sensor.t2, sensor.lim, climate.t, weather.w]\n",
+     "steps": [_st("sensor.t1", "21"), _st("sensor.t1", "21", {"x": 1}), _st("sensor.t2", "72"), _st("sensor.t1", "abc"),
+               _st("sensor.t1", "22"), _st("climate.t", "heat", {"current_temperature": 22}), _st("weather.w", "sunny", {"temperature": 70}),
+               _st("sensor.lim", "30"), _st("sensor.t1", "unavailable"), _st("sensor.t1", "23"),
+               _st("sensor.t1", "24", {"unit_of_measurement": "lx"}), _st("sensor.t1", "24")]},
+    {"kind": "trigger", "name": "temperature changed above", "yaml": "trigger: temperature.changed\noptions:\n  threshold:\n    type: above\n"
+     "    value:\n      number: 70\n      unit_of_measurement: °F\ntarget:\n  entity_id: sensor.t1\n",
+     "steps": [_st("sensor.t1", "21"), _st("sensor.t1", "22"), _st("sensor.t1", "20")]},
+    {"kind": "trigger", "name": "temperature crossed", "yaml": "trigger: temperature.crossed_threshold\noptions:\n  threshold:\n    type: above\n"
+     "    value:\n      number: 21\n      unit_of_measurement: °C\ntarget:\n  entity_id: [sensor.t1, sensor.t2]\n",
+     "steps": [_st("sensor.t1", "22"), _st("sensor.t1", "23"), _st("sensor.t1", "20"), _st("sensor.t2", "75"), _st("sensor.t2", "60"),
+               _st("sensor.t1", "300", {"unit_of_measurement": "K"})]},
+    {"kind": "trigger", "name": "temperature crossed between entity", "yaml": "trigger: temperature.crossed_threshold\noptions:\n  threshold:\n"
+     "    type: between\n    value_min:\n      entity: sensor.lim\n    value_max:\n      number: 25\n      unit_of_measurement: °C\n"
+     "target:\n  entity_id: sensor.t1\n",
+     "steps": [_st("sensor.t1", "22"), _st("sensor.t1", "26"), _st("sensor.lim", "abc"), _st("sensor.t1", "23"), _st("sensor.t1", "30"),
+               _st("sensor.lim", "70", {"unit_of_measurement": "°F"}), _st("sensor.t1", "22"), _st("sensor.t1", "30"),
+               _st("sensor.lim", "5", {"unit_of_measurement": "lx"}), _st("sensor.t1", "22")]},
+    {"kind": "trigger", "name": "temperature crossed all for", "yaml": "trigger: temperature.crossed_threshold\noptions:\n  behavior: all\n  for: 5\n"
+     "  threshold:\n    type: below\n    value:\n      number: 15\n      unit_of_measurement: °C\ntarget:\n  entity_id: [sensor.t1, climate.t]\n",
+     "steps": [_st("sensor.t1", "10"), _st("climate.t", "heat", {"current_temperature": 12}), {"advance": 3},
+               _st("climate.t", "heat", {"current_temperature": None}), {"advance": 3}, _st("climate.t", "heat", {"current_temperature": 20}),
+               _st("climate.t", "heat", {"current_temperature": 11}), {"advance": 6}]},
+    {"kind": "trigger", "name": "power crossed", "yaml": "trigger: power.crossed_threshold\noptions:\n  threshold:\n    type: above\n"
+     "    value:\n      number: 1\n      unit_of_measurement: kW\ntarget:\n  entity_id: sensor.pw\n",
+     "steps": [_st("sensor.pw", "1500"), _st("sensor.pw", "2", {"unit_of_measurement": "kW"}), _st("sensor.pw", "0.5", {"unit_of_measurement": "kW"}),
+               _st("sensor.pw", "1.2", {"unit_of_measurement": "kW"}), _st("sensor.pw", "5", {"unit_of_measurement": "lx"}),
+               _st("sensor.pw", "1500", {"unit_of_measurement": "W"})]},
+    {"kind": "trigger", "name": "brightness crossed", "yaml": "- trigger: light.brightness_crossed_threshold\n  options:\n    threshold:\n"
+     "      type: above\n      value:\n        number: 60\n  target:\n    entity_id: [light.b, light.a]\n"
+     "- trigger: light.brightness_changed\n  id: changed\n  options:\n    threshold:\n      type: below\n      value:\n        entity: sensor.pct\n"
+     "  target:\n    entity_id: light.b\n",
+     "steps": [_st("light.b", "on", {"brightness": 200}), _st("light.b", "on", {"brightness": 100}), _st("light.b", "on", {"brightness": 90}),
+               _st("sensor.pct", "30"), _st("light.b", "on", {"brightness": 60}), _st("sensor.pct", "30", {"unit_of_measurement": "lx"}),
+               _st("light.b", "on", {"brightness": 50}), _st("light.b", "off", {"brightness": None}), _st("light.b", "on", {"brightness": 255})]},
+    {"kind": "trigger", "name": "battery level", "yaml": "trigger: battery.level_changed\noptions:\n  threshold:\n    type: below\n"
+     "    value:\n      number: 20\ntarget:\n  entity_id: sensor.bat\n",
+     "steps": [_st("sensor.bat", "15"), _st("sensor.bat", "10"), _st("sensor.bat", "30"), _st("sensor.bat", "5", {"unit_of_measurement": "V"})]},
+    {"kind": "trigger", "name": "illuminance outside", "yaml": "trigger: illuminance.crossed_threshold\noptions:\n  threshold:\n    type: outside\n"
+     "    value_min:\n      number: 50\n    value_max:\n      number: 200\ntarget:\n  entity_id: sensor.lux\n",
+     "steps": [_st("sensor.lux", "250"), _st("sensor.lux", "20"), _st("sensor.lux", "60"), _st("sensor.lux", "10")]},
+    {"kind": "trigger", "name": "climate targets", "yaml": "- trigger: climate.target_temperature_changed\n  options:\n    threshold:\n      type: any\n"
+     "  target:\n    entity_id: climate.t\n"
+     "- trigger: climate.target_humidity_crossed_threshold\n  id: hum\n  options:\n    threshold:\n      type: above\n      value:\n        number: 50\n"
+     "  target:\n    entity_id: climate.t\n",
+     "steps": [_st("climate.t", "heat", {"temperature": 22}), _st("climate.t", "heat", {"temperature": 72, "temperature_unit": "°F"}),
+               _st("climate.t", "heat", {"humidity": 55}), _st("climate.t", "heat", {"humidity": None}), _st("climate.t", "heat", {"humidity": 60})]},
+    {"kind": "trigger", "name": "water heater target", "yaml": "trigger: water_heater.target_temperature_crossed_threshold\noptions:\n  threshold:\n"
+     "    type: below\n    value:\n      number: 45\n      unit_of_measurement: °C\ntarget:\n  entity_id: water_heater.h\n",
+     "steps": [_st("water_heater.h", "eco", {"temperature": 40}), _st("water_heater.h", "eco", {"temperature": 50}),
+               _st("water_heater.h", "eco", {"temperature": 100, "temperature_unit": "°F"})]},
+    {"kind": "trigger", "name": "humidity moisture", "yaml": "- trigger: humidity.changed\n  options:\n    threshold:\n      type: any\n"
+     "  target:\n    entity_id: [sensor.hum, climate.t, humidifier.t, weather.w]\n"
+     "- trigger: moisture.crossed_threshold\n  id: moist\n  options:\n    threshold:\n      type: above\n      value:\n        number: 50\n"
+     "  target:\n    entity_id: sensor.moist\n",
+     "steps": [_st("sensor.hum", "41"), _st("climate.t", "heat", {"current_humidity": 42}), _st("humidifier.t", "on", {"humidity": 60}),
+               _st("weather.w", "sunny", {"humidity": 55}), _st("sensor.moist", "60")]},
+    {"kind": "trigger", "name": "crossed no options", "yaml": "trigger: illuminance.crossed_threshold\ntarget:\n  entity_id: sensor.lux\n", "steps": []},
+    {"kind": "trigger", "name": "unit crossed no options", "yaml": "trigger: temperature.crossed_threshold\ntarget:\n  entity_id: sensor.t1\n", "steps": []},
+    {"kind": "trigger", "name": "changed no options", "yaml": "trigger: power.changed\ntarget:\n  entity_id: sensor.pw\n", "steps": []},
+    {"kind": "trigger", "name": "crossed any", "yaml": "trigger: illuminance.crossed_threshold\noptions:\n  threshold:\n    type: any\ntarget:\n  entity_id: sensor.lux\n", "steps": []},
+    {"kind": "trigger", "name": "missing unit", "yaml": "trigger: temperature.changed\noptions:\n  threshold:\n    type: above\n    value:\n      number: 5\n"
+     "target:\n  entity_id: sensor.t1\n", "steps": []},
+    {"kind": "trigger", "name": "bad unit", "yaml": "trigger: power.crossed_threshold\noptions:\n  threshold:\n    type: between\n    value_min:\n"
+     "      entity: sensor.pw\n    value_max:\n      number: 5\n      unit_of_measurement: lx\ntarget:\n  entity_id: sensor.pw\n", "steps": []},
+    {"kind": "trigger", "name": "min above max", "yaml": "trigger: illuminance.changed\noptions:\n  threshold:\n    type: between\n    value_min:\n"
+     "      number: 5\n    value_max:\n      number: 1\ntarget:\n  entity_id: sensor.lux\n", "steps": []},
+    {"kind": "trigger", "name": "number and entity", "yaml": "trigger: illuminance.changed\noptions:\n  threshold:\n    type: above\n    value:\n"
+     "      number: 5\n      entity: sensor.lux\ntarget:\n  entity_id: sensor.lux\n", "steps": []},
+    {"kind": "trigger", "name": "active choice", "yaml": "trigger: illuminance.changed\noptions:\n  threshold:\n    type: above\n    value:\n"
+     "      active_choice: entity\n      number: 5\n      entity: Sensor.Lux\n      unit_of_measurement: lx\ntarget:\n  entity_id: sensor.lux\n",
+     "steps": [_st("sensor.lux", "150")]},
+    {"kind": "trigger", "name": "active choice missing", "yaml": "trigger: illuminance.changed\noptions:\n  threshold:\n    type: above\n    value:\n"
+     "      active_choice: entity\n      number: 5\ntarget:\n  entity_id: sensor.lux\n", "steps": []},
+    {"kind": "trigger", "name": "bad active choice", "yaml": "trigger: illuminance.changed\noptions:\n  threshold:\n    type: above\n    value:\n"
+     "      active_choice: both\n      number: 5\ntarget:\n  entity_id: sensor.lux\n", "steps": []},
+    {"kind": "trigger", "name": "empty entry", "yaml": "trigger: illuminance.changed\noptions:\n  threshold:\n    type: above\n    value: {}\n"
+     "target:\n  entity_id: sensor.lux\n", "steps": []},
+    {"kind": "trigger", "name": "bad type", "yaml": "trigger: illuminance.changed\noptions:\n  threshold:\n    type: abov\ntarget:\n  entity_id: sensor.lux\n", "steps": []},
+    {"kind": "trigger", "name": "bad number", "yaml": "trigger: illuminance.changed\noptions:\n  threshold:\n    type: below\n    value:\n      number: abc\n"
+     "target:\n  entity_id: sensor.lux\n", "steps": []},
+    {"kind": "trigger", "name": "missing max", "yaml": "trigger: illuminance.changed\noptions:\n  threshold:\n    type: outside\n    value_min:\n      number: 1\n"
+     "target:\n  entity_id: sensor.lux\n", "steps": []},
+    {"kind": "trigger", "name": "changed behavior", "yaml": "trigger: illuminance.changed\noptions:\n  behavior: all\n  threshold:\n    type: any\n"
+     "target:\n  entity_id: sensor.lux\n", "steps": []},
+    {"kind": "trigger", "name": "bad unit type", "yaml": "trigger: illuminance.changed\noptions:\n  threshold:\n    type: above\n    value:\n"
+     "      number: 1\n      unit_of_measurement: [lx]\ntarget:\n  entity_id: sensor.lux\n", "steps": []},
     {"kind": "condition", "name": "door is open", "yaml": "condition: door.is_open\n" + DOORS,
      "steps": [CHK, FRONT_ON, CHK, _st("binary_sensor.front_door", "unavailable"), CHK, _st("cover.front", "open", {"is_closed": False}), CHK]},
     {"kind": "condition", "name": "door is closed all", "yaml": "condition: door.is_closed\noptions:\n  behavior: all\n" + DOORS,
@@ -1515,6 +1619,39 @@ ENTITY_CASES = [
      "steps": [CHK, _st("valve.v", "open", {"is_closed": False}), CHK]},
     {"kind": "condition", "name": "humidifier mode", "yaml": "condition: humidifier.is_mode\noptions:\n  mode: normal\n  for: 5\ntarget:\n  entity_id: [humidifier.h, humidifier.nomodes]\n",
      "steps": [CHK, {"advance": 6}, CHK]},
+    {"kind": "condition", "name": "temperature is value", "yaml": "- condition: temperature.is_value\n  options:\n    threshold:\n      type: above\n"
+     "      value:\n        number: 21\n        unit_of_measurement: °C\n  target:\n    entity_id: [sensor.t1, sensor.t2, weather.w, sensor.lim]\n"
+     "- condition: temperature.is_value\n  options:\n    behavior: all\n    threshold:\n      type: above\n"
+     "      value:\n        number: 21\n        unit_of_measurement: °C\n  target:\n    entity_id: [sensor.t1, sensor.t2, weather.w]\n",
+     "steps": [CHK, _st("sensor.t1", "22"), CHK, _st("sensor.t2", "75"), _st("weather.w", "sunny", {"temperature": 72}), CHK,
+               _st("weather.w", "sunny", {"temperature": None}), CHK, _st("sensor.t2", "abc"), CHK]},
+    {"kind": "condition", "name": "brightness counter", "yaml": "- condition: light.is_brightness\n  options:\n    threshold:\n      type: between\n"
+     "      value_min:\n        number: 40\n      value_max:\n        entity: sensor.pct\n  target:\n    entity_id: light.b\n"
+     "- condition: counter.is_value\n  options:\n    threshold:\n      type: below\n      value:\n        number: 5\n  target:\n    entity_id: counter.c\n",
+     "steps": [CHK, _st("light.b", "on", {"brightness": 140}), CHK, _st("sensor.pct", "60"), _st("counter.c", "7"), CHK,
+               _st("sensor.pct", "60", {"unit_of_measurement": "lx"}), CHK]},
+    {"kind": "condition", "name": "power for", "yaml": "condition: power.is_value\noptions:\n  for: 5\n  threshold:\n    type: above\n    value:\n"
+     "      number: 1\n      unit_of_measurement: kW\ntarget:\n  entity_id: sensor.pw\n",
+     "steps": [CHK, _st("sensor.pw", "1500"), CHK, {"advance": 3}, _st("sensor.pw", "1.6", {"unit_of_measurement": "kW"}), {"advance": 3}, CHK,
+               _st("sensor.pw", "0.5", {"unit_of_measurement": "kW"}), _st("sensor.pw", "2000"), {"advance": 6}, CHK]},
+    {"kind": "condition", "name": "targets", "yaml": "- condition: climate.is_target_temperature\n  options:\n    threshold:\n      type: above\n"
+     "      value:\n        number: 70\n        unit_of_measurement: °F\n  target:\n    entity_id: climate.t\n"
+     "- condition: climate.is_target_humidity\n  options:\n    threshold:\n      type: below\n      value:\n        number: 50\n  target:\n    entity_id: climate.t\n"
+     "- condition: humidifier.is_target_humidity\n  options:\n    threshold:\n      type: above\n      value:\n        number: 40\n  target:\n    entity_id: [humidifier.t, humidifier.h]\n"
+     "- condition: water_heater.is_target_temperature\n  options:\n    threshold:\n      type: outside\n      value_min:\n        number: 40\n"
+     "        unit_of_measurement: °C\n      value_max:\n        number: 60\n        unit_of_measurement: °C\n  target:\n    entity_id: water_heater.h\n",
+     "steps": [CHK, _st("climate.t", "heat", {"temperature": 22, "humidity": 55}), _st("water_heater.h", "eco", {"temperature": 70}), CHK]},
+    {"kind": "condition", "name": "sensor values", "yaml": "- condition: battery.is_level\n  options:\n    threshold:\n      type: below\n      value:\n        entity: sensor.pct\n"
+     "  target:\n    entity_id: sensor.bat\n"
+     "- condition: humidity.is_value\n  options:\n    behavior: all\n    threshold:\n      type: above\n      value:\n        number: 30\n"
+     "  target:\n    entity_id: [sensor.hum, climate.t, humidifier.t]\n"
+     "- condition: illuminance.is_value\n  options:\n    threshold:\n      type: above\n      value:\n        number: 50\n  target:\n    entity_id: sensor.lux\n"
+     "- condition: moisture.is_value\n  options:\n    threshold:\n      type: above\n      value:\n        number: 50\n  target:\n    entity_id: sensor.moist\n",
+     "steps": [CHK, _st("sensor.bat", "40"), _st("sensor.lux", "10"), _st("sensor.moist", "80"), CHK]},
+    {"kind": "condition", "name": "numeric no options", "yaml": "condition: counter.is_value\ntarget:\n  entity_id: counter.c\n", "steps": []},
+    {"kind": "condition", "name": "numeric any", "yaml": "condition: counter.is_value\noptions:\n  threshold:\n    type: any\ntarget:\n  entity_id: counter.c\n", "steps": []},
+    {"kind": "condition", "name": "numeric missing unit", "yaml": "condition: power.is_value\noptions:\n  threshold:\n    type: below\n    value:\n"
+     "      number: 1\ntarget:\n  entity_id: sensor.pw\n", "steps": []},
     {"kind": "condition", "name": "condition bad behavior", "yaml": "condition: door.is_open\noptions:\n  behavior: each\n" + DOORS, "steps": []},
     {"kind": "condition", "name": "condition no target", "yaml": "condition: door.is_open\n", "steps": []},
     {"kind": "condition", "name": "condition unknown key", "yaml": "condition: door.is_ajar\n" + DOORS, "steps": []},

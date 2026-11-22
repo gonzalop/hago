@@ -80,8 +80,10 @@ type entityTrigger struct {
 	// features are the supported features entity_filter requires (any
 	// of them); 0 is none.
 	features int64
+	// include is a _should_include override, on top of the base check.
+	include func(st *core.State) bool
 	// configure makes the trigger of an instance from its options.
-	configure func(options *pyval.Dict) *entityTrigger
+	configure func(e *Env, options *pyval.Dict) *entityTrigger
 }
 
 var excludedStates = []string{entity.StateUnavailable, entity.StateUnknown}
@@ -166,7 +168,7 @@ func (t *entityTrigger) isValidTransition(from, to *core.State) bool {
 
 // shouldInclude is _should_include.
 func (t *entityTrigger) shouldInclude(st *core.State) bool {
-	return !excluded(st.State, excludedStates)
+	return !excluded(st.State, excludedStates) && (t.include == nil || t.include(st))
 }
 
 // countMatches is count_matches over the event's states.
@@ -203,7 +205,7 @@ func (t *entityTrigger) attach(e *Env, options, target *pyval.Dict, run Runner, 
 		return nil, err
 	}
 	if t.configure != nil {
-		t = t.configure(options)
+		t = t.configure(e, options)
 	}
 	behavior := behaviorEach
 	if b, ok := options.GetStr("behavior"); ok {
@@ -394,4 +396,52 @@ func origin(specs map[string]DomainSpec, from any) *entityTrigger {
 // than unavailable, unknown included.
 func stateless(specs map[string]DomainSpec) *entityTrigger {
 	return &entityTrigger{specs: specs, noBehavior: true, excludedFrom: []string{entity.StateUnavailable}}
+}
+
+// numericChanged is EntityNumericalStateChangedTriggerBase (and its
+// WithUnit variant) over n.
+func numericChanged(n *condition.Numeric, allEntities bool) *entityTrigger {
+	t := &entityTrigger{specs: n.Specs, noBehavior: true, allEntities: allEntities, include: n.Include}
+	t.options = func(e *Env) schema.Validator {
+		return e.entityOptions(true, f(req("threshold"), n.Selector("changed")))
+	}
+	t.configure = func(e *Env, o *pyval.Dict) *entityTrigger {
+		th := condition.ThresholdsOf(o)
+		out := *t
+		out.configure = nil
+		out.validState = func(st *core.State) bool { return n.Valid(e.Hass, th, st) }
+		out.validTransition = func(from, to *core.State) bool {
+			a, okA := n.Tracked(from)
+			b, okB := n.Tracked(to)
+			return okA != okB || (okA && a != b)
+		}
+		return &out
+	}
+	return t
+}
+
+// numericCrossed is EntityNumericalStateCrossedThresholdTriggerBase (and
+// its WithUnit variant, whose options default to {}) over n.
+func numericCrossed(n *condition.Numeric, allEntities bool) *entityTrigger {
+	t := &entityTrigger{specs: n.Specs, allEntities: allEntities, include: n.Include, optionsRequired: n.Converter == nil}
+	t.options = func(e *Env) schema.Validator {
+		return e.entityOptions(false, f(req("threshold"), n.Selector("crossed")))
+	}
+	t.configure = func(e *Env, o *pyval.Dict) *entityTrigger {
+		th := condition.ThresholdsOf(o)
+		out := *t
+		out.configure = nil
+		out.validState = func(st *core.State) bool { return n.Valid(e.Hass, th, st) }
+		out.validTransition = func(from, _ *core.State) bool { return !n.Valid(e.Hass, th, from) }
+		return &out
+	}
+	return t
+}
+
+// numericPair are a platform's changed and crossed_threshold triggers.
+func numericPair(prefix string, n *condition.Numeric, allEntities bool) map[string]*class {
+	return map[string]*class{
+		prefix + "changed":           numericChanged(n, allEntities).class(),
+		prefix + "crossed_threshold": numericCrossed(n, allEntities).class(),
+	}
 }

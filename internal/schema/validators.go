@@ -409,9 +409,15 @@ func In(members ...any) Validator {
 	sorted := sortedForMessage(members)
 	msg := "value must be one of " + listed(sorted)
 	var pool []string
+	reprs := map[string]string{}
 	for _, m := range members {
-		if s, ok := m.(string); ok {
-			pool = append(pool, s)
+		switch m := m.(type) {
+		case string:
+			pool = append(pool, m)
+			reprs[m] = pyval.Repr(m)
+		case pyval.StrEnum:
+			pool = append(pool, m.Value)
+			reprs[m.Value] = pyval.Repr(m)
 		}
 	}
 	return func(v any) (any, error) {
@@ -420,7 +426,7 @@ func In(members ...any) Validator {
 				return v, nil
 			}
 		}
-		return nil, suggest(Errorf(msg), v, pool)
+		return nil, suggestAs(Errorf(msg), v, pool, func(s string) string { return reprs[s] })
 	}
 }
 

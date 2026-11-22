@@ -113,8 +113,10 @@ type entityCondition struct {
 	// features are the supported features entity_filter requires (any
 	// of them); 0 is none.
 	features int64
+	// include is a _should_include override, on top of the base check.
+	include func(st *core.State) bool
 	// configure makes the condition of an instance from its options.
-	configure func(options *pyval.Dict) *entityCondition
+	configure func(h *core.Hass, options *pyval.Dict) *entityCondition
 }
 
 // platform is the condition as a platformCondition.
@@ -155,7 +157,7 @@ func (c *entityCondition) make(e *Env, options, target *pyval.Dict) (Checker, er
 		return nil, err
 	}
 	if c.configure != nil {
-		c = c.configure(options)
+		c = c.configure(m.Hass(), options)
 	}
 	ch := &entityChecker{c: c, m: m, sel: entity.NewTargetSelection(target), validSince: map[string]time.Time{}}
 	b, _ := options.GetStr("behavior")
@@ -221,7 +223,8 @@ func (ch *entityChecker) filter(ids entity.IDSet) entity.IDSet {
 }
 
 func (ch *entityChecker) shouldInclude(st *core.State) bool {
-	return st.State != entity.StateUnavailable && st.State != entity.StateUnknown
+	return st.State != entity.StateUnavailable && st.State != entity.StateUnknown &&
+		(ch.c.include == nil || ch.c.include(st))
 }
 
 // stateValidSince is _state_valid_since.
