@@ -778,6 +778,9 @@ func (e *mqttEntity) addedToHass() {
 			e.unsubUpdated = e.m.disc.listen(h, e.discoveryCallback)
 		})
 	}
+	if f, ok := e.pe.(interface{ finishUpdateConfig() }); ok {
+		f.finishUpdateConfig()
+	}
 	e.subscribeAll()
 	e.pe.EntityBase().Mutate(func() { e.added = true })
 }

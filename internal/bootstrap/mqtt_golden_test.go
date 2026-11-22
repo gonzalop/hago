@@ -72,7 +72,7 @@ func (l *mqttLogs) take() *pyval.List {
 }
 
 // mqttGoldenPlatforms is mqtt_cases.PLATFORMS.
-var mqttGoldenPlatforms = []string{"binary_sensor", "button", "camera", "climate", "cover", "device_tracker", "event", "fan", "light", "lock", "number", "scene", "select", "sensor", "siren", "switch", "text", "update", "valve"}
+var mqttGoldenPlatforms = []string{"binary_sensor", "button", "camera", "climate", "cover", "date", "datetime", "device_tracker", "event", "fan", "light", "lock", "number", "scene", "select", "sensor", "siren", "switch", "text", "time", "update", "valve"}
 
 var mqttGoldenID = regexp.MustCompile(`[0-9A-HJKMNP-TV-Z]{26}|[0-9a-f]{32}`)
 

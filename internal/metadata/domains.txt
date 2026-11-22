@@ -47,6 +47,9 @@ climate
 device_tracker
 siren
 scene
+date
+time
+datetime
 
 # Stage 3 helpers
 input_boolean

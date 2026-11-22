@@ -1,0 +1,840 @@
+[
+ {
+  "name": "states",
+  "entities": [
+   {
+    "name": "Plain",
+    "attrs": {
+     "native_value": "2026-01-02"
+    }
+   },
+   {
+    "name": "Unknown",
+    "attrs": {
+     "native_value": null
+    }
+   },
+   {
+    "name": "Icon",
+    "attrs": {
+     "native_value": "1999-12-31",
+     "icon": "mdi:calendar",
+     "device_class": "x"
+    }
+   },
+   {
+    "name": "Missing"
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "date.icon": {
+      "state": "1999-12-31",
+      "attributes": {
+       "icon": "mdi:calendar",
+       "friendly_name": "Icon"
+      }
+     },
+     "date.plain": {
+      "state": "2026-01-02",
+      "attributes": {
+       "friendly_name": "Plain"
+      }
+     },
+     "date.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "native_value": "2026-12-31"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "date.icon": {
+      "state": "1999-12-31",
+      "attributes": {
+       "icon": "mdi:calendar",
+       "friendly_name": "Icon"
+      }
+     },
+     "date.plain": {
+      "state": "2026-12-31",
+      "attributes": {
+       "friendly_name": "Plain"
+      }
+     },
+     "date.unknown": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "native_value": "0001-01-01"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "date.icon": {
+      "state": "1999-12-31",
+      "attributes": {
+       "icon": "mdi:calendar",
+       "friendly_name": "Icon"
+      }
+     },
+     "date.plain": {
+      "state": "2026-12-31",
+      "attributes": {
+       "friendly_name": "Plain"
+      }
+     },
+     "date.unknown": {
+      "state": "0001-01-01",
+      "attributes": {
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "native_value": null
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "date.icon": {
+      "state": "1999-12-31",
+      "attributes": {
+       "icon": "mdi:calendar",
+       "friendly_name": "Icon"
+      }
+     },
+     "date.plain": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Plain"
+      }
+     },
+     "date.unknown": {
+      "state": "0001-01-01",
+      "attributes": {
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      2,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "date.icon": {
+      "state": "unavailable",
+      "attributes": {
+       "icon": "mdi:calendar",
+       "friendly_name": "Icon"
+      }
+     },
+     "date.plain": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Plain"
+      }
+     },
+     "date.unknown": {
+      "state": "0001-01-01",
+      "attributes": {
+       "friendly_name": "Unknown"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "set_value",
+  "entities": [
+   {
+    "name": "A",
+    "attrs": {
+     "native_value": null
+    },
+    "methods": {
+     "async_set_value": {
+      "native_value": "2026-03-04"
+     }
+    }
+   },
+   {
+    "name": "B",
+    "attrs": {
+     "native_value": "2026-01-01"
+    },
+    "methods": {
+     "async_set_value": {
+      "native_value": "2026-03-04"
+     }
+    }
+   },
+   {
+    "name": "Broken",
+    "attrs": {
+     "native_value": null
+    },
+    "raise": {
+     "async_set_value": "boom"
+    }
+   },
+   {
+    "name": "Bare",
+    "attrs": {
+     "native_value": null
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "date.a": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "date.b": {
+      "state": "2026-01-01",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "date.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "date.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "date",
+      "set_value",
+      {
+       "entity_id": "date.a",
+       "date": "2026-03-04"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_value",
+      [
+       "2026-03-04"
+      ]
+     ]
+    ],
+    "states": {
+     "date.a": {
+      "state": "2026-03-04",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "date.b": {
+      "state": "2026-01-01",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "date.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "date.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "date",
+      "set_value",
+      {
+       "entity_id": "date.a",
+       "date": "2026-3-4"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_value",
+      [
+       "2026-03-04"
+      ]
+     ]
+    ],
+    "states": {
+     "date.a": {
+      "state": "2026-03-04",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "date.b": {
+      "state": "2026-01-01",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "date.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "date.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "date",
+      "set_value",
+      {
+       "entity_id": "date.a",
+       "date": "2026-02-30"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: Could not parse date at 'date'",
+    "calls": [],
+    "states": {
+     "date.a": {
+      "state": "2026-03-04",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "date.b": {
+      "state": "2026-01-01",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "date.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "date.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "date",
+      "set_value",
+      {
+       "entity_id": "date.a",
+       "date": "2026-03-04T10:00:00"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: Could not parse date at 'date'",
+    "calls": [],
+    "states": {
+     "date.a": {
+      "state": "2026-03-04",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "date.b": {
+      "state": "2026-01-01",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "date.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "date.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "date",
+      "set_value",
+      {
+       "entity_id": "date.a",
+       "date": "bad"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: Could not parse date at 'date'",
+    "calls": [],
+    "states": {
+     "date.a": {
+      "state": "2026-03-04",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "date.b": {
+      "state": "2026-01-01",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "date.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "date.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "date",
+      "set_value",
+      {
+       "entity_id": "date.a",
+       "date": 20260304
+      }
+     ]
+    },
+    "error": "MultipleInvalid: Not a parseable type at 'date'",
+    "calls": [],
+    "states": {
+     "date.a": {
+      "state": "2026-03-04",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "date.b": {
+      "state": "2026-01-01",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "date.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "date.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "date",
+      "set_value",
+      {
+       "entity_id": "date.a",
+       "date": null
+      }
+     ]
+    },
+    "error": "MultipleInvalid: Not a parseable type at 'date'",
+    "calls": [],
+    "states": {
+     "date.a": {
+      "state": "2026-03-04",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "date.b": {
+      "state": "2026-01-01",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "date.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "date.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "date",
+      "set_value",
+      {
+       "entity_id": "date.a"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: required key not provided at 'date'",
+    "calls": [],
+    "states": {
+     "date.a": {
+      "state": "2026-03-04",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "date.b": {
+      "state": "2026-01-01",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "date.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "date.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "date",
+      "set_value",
+      {
+       "entity_id": "date.a",
+       "date": "2026-03-04",
+       "extra": 1
+      }
+     ]
+    },
+    "error": "MultipleInvalid: not a valid option at 'extra'",
+    "calls": [],
+    "states": {
+     "date.a": {
+      "state": "2026-03-04",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "date.b": {
+      "state": "2026-01-01",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "date.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "date.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "date",
+      "set_value",
+      {
+       "entity_id": [
+        "date.a",
+        "date.b"
+       ],
+       "date": "2027-01-01"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_value",
+      [
+       "2027-01-01"
+      ]
+     ],
+     [
+      1,
+      "async_set_value",
+      [
+       "2027-01-01"
+      ]
+     ]
+    ],
+    "states": {
+     "date.a": {
+      "state": "2026-03-04",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "date.b": {
+      "state": "2026-03-04",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "date.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "date.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "date",
+      "set_value",
+      {
+       "entity_id": "date.broken",
+       "date": "2026-03-04"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      2,
+      "async_set_value",
+      [
+       "2026-03-04"
+      ]
+     ]
+    ],
+    "states": {
+     "date.a": {
+      "state": "2026-03-04",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "date.b": {
+      "state": "2026-03-04",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "date.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "date.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "date",
+      "set_value",
+      {
+       "entity_id": "date.bare",
+       "date": "2026-03-04"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "date.a": {
+      "state": "2026-03-04",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "date.b": {
+      "state": "2026-03-04",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "date.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "date.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "date",
+      "set_value",
+      {
+       "entity_id": "all",
+       "date": "2026-05-06"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      0,
+      "async_set_value",
+      [
+       "2026-05-06"
+      ]
+     ],
+     [
+      1,
+      "async_set_value",
+      [
+       "2026-05-06"
+      ]
+     ],
+     [
+      2,
+      "async_set_value",
+      [
+       "2026-05-06"
+      ]
+     ]
+    ],
+    "states": {
+     "date.a": {
+      "state": "2026-03-04",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "date.b": {
+      "state": "2026-03-04",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "date.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "date.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   }
+  ]
+ }
+]

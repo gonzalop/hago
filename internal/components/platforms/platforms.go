@@ -19,6 +19,8 @@ import (
 	"github.com/gonzalop/hago/internal/components/camera"
 	"github.com/gonzalop/hago/internal/components/climate"
 	"github.com/gonzalop/hago/internal/components/cover"
+	"github.com/gonzalop/hago/internal/components/date"
+	"github.com/gonzalop/hago/internal/components/datetime"
 	"github.com/gonzalop/hago/internal/components/devicetracker"
 	"github.com/gonzalop/hago/internal/components/event"
 	"github.com/gonzalop/hago/internal/components/fan"
@@ -31,6 +33,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/siren"
 	switchcomp "github.com/gonzalop/hago/internal/components/switch"
 	"github.com/gonzalop/hago/internal/components/text"
+	timecomp "github.com/gonzalop/hago/internal/components/time"
 	"github.com/gonzalop/hago/internal/components/update"
 	"github.com/gonzalop/hago/internal/components/valve"
 	"github.com/gonzalop/hago/internal/config"
@@ -48,6 +51,8 @@ var Domains = map[string]func(*entity.Manager) *entity.Component{
 	camera.Domain:        camera.Setup,
 	climate.Domain:       climate.Setup,
 	cover.Domain:         cover.Setup,
+	date.Domain:          date.Setup,
+	datetime.Domain:      datetime.Setup,
 	devicetracker.Domain: devicetracker.Setup,
 	event.Domain:         event.Setup,
 	fan.Domain:           fan.Setup,
@@ -60,6 +65,7 @@ var Domains = map[string]func(*entity.Manager) *entity.Component{
 	sensor.Domain:        sensor.Setup,
 	switchcomp.Domain:    switchcomp.Setup,
 	text.Domain:          text.Setup,
+	timecomp.Domain:      timecomp.Setup,
 	update.Domain:        update.Setup,
 	valve.Domain:         valve.Setup,
 }

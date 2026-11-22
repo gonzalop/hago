@@ -35,6 +35,7 @@ hago's per-domain golden test replays the same scenarios.
 """
 
 import asyncio
+from datetime import date, time
 import inspect
 import json
 import sys
@@ -52,7 +53,10 @@ from homeassistant.setup import async_setup_component  # noqa: E402
 
 
 def jsonable(v: Any) -> Any:
-    """Make a value JSON-able: enums to values, tuples to lists."""
+    """Make a value JSON-able: enums to values, tuples to lists, dates and
+    times to ISO strings."""
+    if isinstance(v, (date, time)):
+        return v.isoformat()
     if isinstance(v, dict):
         return {str(k): jsonable(x) for k, x in v.items()}
     if isinstance(v, (list, tuple, set, frozenset)):

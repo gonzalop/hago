@@ -18,19 +18,27 @@ var isoBareDateRe = regexp.MustCompile(`^(\d{4})-?(\d{2})-?(\d{2})$`)
 // ParseDatetime is dt_util.parse_datetime: an ISO 8601 date and time,
 // naive when it has no offset.
 func ParseDatetime(s string) (pyval.DateTime, bool) {
+	dt, ok, err := ParseDatetimeErr(s)
+	return dt, ok && err == nil
+}
+
+// ParseDatetimeErr is ParseDatetime with the ValueError HA's
+// parse_datetime raises when the string matches but a field is out of
+// range (datetime()'s message).
+func ParseDatetimeErr(s string) (pyval.DateTime, bool, error) {
 	// ciso8601 also accepts a bare date (midnight, naive).
 	if m := isoBareDateRe.FindStringSubmatch(s); m != nil {
 		y, _ := strconv.Atoi(m[1])
 		mo, _ := strconv.Atoi(m[2])
 		d, _ := strconv.Atoi(m[3])
 		if mo < 1 || mo > 12 || d < 1 || d > daysIn(y, mo) {
-			return pyval.DateTime{}, false
+			return pyval.DateTime{}, false, nil
 		}
-		return pyval.NewDateTime(time.Date(y, time.Month(mo), d, 0, 0, 0, 0, time.UTC), nil), true
+		return pyval.NewDateTime(time.Date(y, time.Month(mo), d, 0, 0, 0, 0, time.UTC), nil), true, nil
 	}
 	m := isoDateTimeRe.FindStringSubmatch(s)
 	if m == nil {
-		return pyval.DateTime{}, false
+		return pyval.DateTime{}, false, nil
 	}
 	n := func(i int) int { v, _ := strconv.Atoi(m[i]); return v }
 	us := 0
@@ -38,8 +46,8 @@ func ParseDatetime(s string) (pyval.DateTime, bool) {
 		us, _ = strconv.Atoi((m[7] + "00000")[:6])
 	}
 	y, mo, d := n(1), n(2), n(3)
-	if mo < 1 || mo > 12 || d < 1 || d > daysIn(y, mo) || n(4) > 23 || n(5) > 59 || n(6) > 59 {
-		return pyval.DateTime{}, false
+	if err := checkFields(y, mo, d, n(4), n(5), n(6)); err != nil {
+		return pyval.DateTime{}, false, err
 	}
 	wall := time.Date(y, time.Month(mo), d, n(4), n(5), n(6), us*1000, time.UTC)
 	var tz *pyval.TZInfo
@@ -56,9 +64,33 @@ func ParseDatetime(s string) (pyval.DateTime, bool) {
 		if z[0] == '-' {
 			off = -off
 		}
+		if off <= -86400 || off >= 86400 {
+			return pyval.DateTime{}, false, pyval.Errorf("ValueError", "offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24), not %s",
+				pyval.Repr(pyval.NewTimeDelta(0, int64(off), 0)))
+		}
 		tz = pyval.FixedTZ(off)
 	}
-	return pyval.NewDateTime(wall, tz), true
+	return pyval.NewDateTime(wall, tz), true, nil
+}
+
+// checkFields is datetime()'s range checks, in its order.
+func checkFields(y, mo, d, h, mi, sec int) error {
+	bad := func(format string, args ...any) error { return pyval.Errorf("ValueError", format, args...) }
+	switch {
+	case y < 1:
+		return bad("year %d is out of range", y)
+	case mo < 1 || mo > 12:
+		return bad("month must be in 1..12, not %d", mo)
+	case d < 1 || d > daysIn(y, mo):
+		return bad("day %d must be in range 1..%d for month %d in year %d", d, daysIn(y, mo), mo, y)
+	case h > 23:
+		return bad("hour must be in 0..23, not %d", h)
+	case mi > 59:
+		return bad("minute must be in 0..59, not %d", mi)
+	case sec > 59:
+		return bad("second must be in 0..59, not %d", sec)
+	}
+	return nil
 }
 
 func daysIn(y, m int) int {

@@ -1,0 +1,991 @@
+[
+ {
+  "name": "states",
+  "entities": [
+   {
+    "name": "Plain",
+    "attrs": {
+     "native_value": "07:05:00"
+    }
+   },
+   {
+    "name": "Micro",
+    "attrs": {
+     "native_value": "23:59:59.250000"
+    }
+   },
+   {
+    "name": "Offset",
+    "attrs": {
+     "native_value": "10:00:00+02:00"
+    }
+   },
+   {
+    "name": "Default"
+   },
+   {
+    "name": "Icon",
+    "attrs": {
+     "native_value": "00:00:00",
+     "icon": "mdi:clock",
+     "device_class": "x"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "time.default": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Default"
+      }
+     },
+     "time.icon": {
+      "state": "00:00:00",
+      "attributes": {
+       "icon": "mdi:clock",
+       "friendly_name": "Icon"
+      }
+     },
+     "time.micro": {
+      "state": "23:59:59.250000",
+      "attributes": {
+       "friendly_name": "Micro"
+      }
+     },
+     "time.offset": {
+      "state": "10:00:00+02:00",
+      "attributes": {
+       "friendly_name": "Offset"
+      }
+     },
+     "time.plain": {
+      "state": "07:05:00",
+      "attributes": {
+       "friendly_name": "Plain"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "native_value": "12:34:56"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "time.default": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Default"
+      }
+     },
+     "time.icon": {
+      "state": "00:00:00",
+      "attributes": {
+       "icon": "mdi:clock",
+       "friendly_name": "Icon"
+      }
+     },
+     "time.micro": {
+      "state": "23:59:59.250000",
+      "attributes": {
+       "friendly_name": "Micro"
+      }
+     },
+     "time.offset": {
+      "state": "10:00:00+02:00",
+      "attributes": {
+       "friendly_name": "Offset"
+      }
+     },
+     "time.plain": {
+      "state": "12:34:56",
+      "attributes": {
+       "friendly_name": "Plain"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      3,
+      {
+       "native_value": "01:02:03.000004"
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "time.default": {
+      "state": "01:02:03.000004",
+      "attributes": {
+       "friendly_name": "Default"
+      }
+     },
+     "time.icon": {
+      "state": "00:00:00",
+      "attributes": {
+       "icon": "mdi:clock",
+       "friendly_name": "Icon"
+      }
+     },
+     "time.micro": {
+      "state": "23:59:59.250000",
+      "attributes": {
+       "friendly_name": "Micro"
+      }
+     },
+     "time.offset": {
+      "state": "10:00:00+02:00",
+      "attributes": {
+       "friendly_name": "Offset"
+      }
+     },
+     "time.plain": {
+      "state": "12:34:56",
+      "attributes": {
+       "friendly_name": "Plain"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      0,
+      {
+       "native_value": null
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "time.default": {
+      "state": "01:02:03.000004",
+      "attributes": {
+       "friendly_name": "Default"
+      }
+     },
+     "time.icon": {
+      "state": "00:00:00",
+      "attributes": {
+       "icon": "mdi:clock",
+       "friendly_name": "Icon"
+      }
+     },
+     "time.micro": {
+      "state": "23:59:59.250000",
+      "attributes": {
+       "friendly_name": "Micro"
+      }
+     },
+     "time.offset": {
+      "state": "10:00:00+02:00",
+      "attributes": {
+       "friendly_name": "Offset"
+      }
+     },
+     "time.plain": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Plain"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      4,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "time.default": {
+      "state": "01:02:03.000004",
+      "attributes": {
+       "friendly_name": "Default"
+      }
+     },
+     "time.icon": {
+      "state": "unavailable",
+      "attributes": {
+       "icon": "mdi:clock",
+       "friendly_name": "Icon"
+      }
+     },
+     "time.micro": {
+      "state": "23:59:59.250000",
+      "attributes": {
+       "friendly_name": "Micro"
+      }
+     },
+     "time.offset": {
+      "state": "10:00:00+02:00",
+      "attributes": {
+       "friendly_name": "Offset"
+      }
+     },
+     "time.plain": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Plain"
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "set_value",
+  "entities": [
+   {
+    "name": "A",
+    "methods": {
+     "async_set_value": {
+      "native_value": "10:30:00"
+     }
+    }
+   },
+   {
+    "name": "B",
+    "attrs": {
+     "native_value": "01:00:00"
+    },
+    "methods": {
+     "async_set_value": {
+      "native_value": "10:30:00"
+     }
+    }
+   },
+   {
+    "name": "Broken",
+    "raise": {
+     "async_set_value": "boom"
+    }
+   },
+   {
+    "name": "Bare"
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "time.a": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "time.b": {
+      "state": "01:00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "time.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "time.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "time",
+      "set_value",
+      {
+       "entity_id": "time.a",
+       "time": "10:30"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_value",
+      [
+       "10:30:00"
+      ]
+     ]
+    ],
+    "states": {
+     "time.a": {
+      "state": "10:30:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "time.b": {
+      "state": "01:00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "time.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "time.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "time",
+      "set_value",
+      {
+       "entity_id": "time.a",
+       "time": "10:30:15"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_value",
+      [
+       "10:30:15"
+      ]
+     ]
+    ],
+    "states": {
+     "time.a": {
+      "state": "10:30:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "time.b": {
+      "state": "01:00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "time.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "time.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "time",
+      "set_value",
+      {
+       "entity_id": "time.a",
+       "time": " 7: 5 "
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_value",
+      [
+       "07:05:00"
+      ]
+     ]
+    ],
+    "states": {
+     "time.a": {
+      "state": "10:30:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "time.b": {
+      "state": "01:00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "time.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "time.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "time",
+      "set_value",
+      {
+       "entity_id": "time.a",
+       "time": "10:30:15.5"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: Invalid time specified: 10:30:15.5 at 'time'",
+    "calls": [],
+    "states": {
+     "time.a": {
+      "state": "10:30:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "time.b": {
+      "state": "01:00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "time.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "time.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "time",
+      "set_value",
+      {
+       "entity_id": "time.a",
+       "time": "1:2:3:4"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_set_value",
+      [
+       "01:02:03"
+      ]
+     ]
+    ],
+    "states": {
+     "time.a": {
+      "state": "10:30:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "time.b": {
+      "state": "01:00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "time.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "time.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "time",
+      "set_value",
+      {
+       "entity_id": "time.a",
+       "time": "24:00"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: Invalid time specified: 24:00 at 'time'",
+    "calls": [],
+    "states": {
+     "time.a": {
+      "state": "10:30:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "time.b": {
+      "state": "01:00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "time.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "time.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "time",
+      "set_value",
+      {
+       "entity_id": "time.a",
+       "time": "10"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: Invalid time specified: 10 at 'time'",
+    "calls": [],
+    "states": {
+     "time.a": {
+      "state": "10:30:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "time.b": {
+      "state": "01:00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "time.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "time.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "time",
+      "set_value",
+      {
+       "entity_id": "time.a",
+       "time": 1030
+      }
+     ]
+    },
+    "error": "MultipleInvalid: Invalid time specified: 1030 at 'time'",
+    "calls": [],
+    "states": {
+     "time.a": {
+      "state": "10:30:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "time.b": {
+      "state": "01:00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "time.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "time.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "time",
+      "set_value",
+      {
+       "entity_id": "time.a",
+       "time": null
+      }
+     ]
+    },
+    "error": "MultipleInvalid: Invalid time specified: None at 'time'",
+    "calls": [],
+    "states": {
+     "time.a": {
+      "state": "10:30:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "time.b": {
+      "state": "01:00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "time.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "time.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "time",
+      "set_value",
+      {
+       "entity_id": "time.a"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: required key not provided at 'time'",
+    "calls": [],
+    "states": {
+     "time.a": {
+      "state": "10:30:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "time.b": {
+      "state": "01:00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "time.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "time.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "time",
+      "set_value",
+      {
+       "entity_id": "time.a",
+       "time": "10:30",
+       "extra": 1
+      }
+     ]
+    },
+    "error": "MultipleInvalid: not a valid option at 'extra'",
+    "calls": [],
+    "states": {
+     "time.a": {
+      "state": "10:30:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "time.b": {
+      "state": "01:00:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "time.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "time.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "time",
+      "set_value",
+      {
+       "entity_id": [
+        "time.a",
+        "time.b"
+       ],
+       "time": "11:00"
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_set_value",
+      [
+       "11:00:00"
+      ]
+     ],
+     [
+      0,
+      "async_set_value",
+      [
+       "11:00:00"
+      ]
+     ]
+    ],
+    "states": {
+     "time.a": {
+      "state": "10:30:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "time.b": {
+      "state": "10:30:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "time.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "time.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "time",
+      "set_value",
+      {
+       "entity_id": "time.broken",
+       "time": "10:30"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      2,
+      "async_set_value",
+      [
+       "10:30:00"
+      ]
+     ]
+    ],
+    "states": {
+     "time.a": {
+      "state": "10:30:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "time.b": {
+      "state": "10:30:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "time.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "time.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "time",
+      "set_value",
+      {
+       "entity_id": "time.bare",
+       "time": "10:30"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "time.a": {
+      "state": "10:30:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "time.b": {
+      "state": "10:30:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "time.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "time.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "time",
+      "set_value",
+      {
+       "entity_id": "all",
+       "time": "12:00"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      0,
+      "async_set_value",
+      [
+       "12:00:00"
+      ]
+     ],
+     [
+      1,
+      "async_set_value",
+      [
+       "12:00:00"
+      ]
+     ],
+     [
+      2,
+      "async_set_value",
+      [
+       "12:00:00"
+      ]
+     ]
+    ],
+    "states": {
+     "time.a": {
+      "state": "10:30:00",
+      "attributes": {
+       "friendly_name": "A"
+      }
+     },
+     "time.b": {
+      "state": "10:30:00",
+      "attributes": {
+       "friendly_name": "B"
+      }
+     },
+     "time.bare": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bare"
+      }
+     },
+     "time.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken"
+      }
+     }
+    }
+   }
+  ]
+ }
+]

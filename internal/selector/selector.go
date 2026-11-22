@@ -221,6 +221,8 @@ func init() {
 			f(opt("min"), schema.CoerceInt), f(opt("max"), schema.CoerceInt),
 			f(opt("max_mireds"), schema.CoerceInt), f(opt("min_mireds"), schema.CoerceInt)),
 		"config_entry": configSchema(f(opt("integration"), schema.Str)),
+		"date":         configSchema(),
+		"datetime":     configSchema(),
 		"constant": configSchema(
 			f(opt("label"), schema.Str), f(opt("translation_key"), schema.String),
 			f(schema.Required("value"), schema.Msg(schema.Any(schema.Str, schema.Int, schema.Bool), "expected str or int or bool"))),

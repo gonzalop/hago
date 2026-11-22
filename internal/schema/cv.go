@@ -158,7 +158,12 @@ func Datetime(v any) (any, error) {
 		return dt, nil
 	}
 	if s, ok := v.(string); ok {
-		if dt, ok := dtutil.ParseDatetime(s); ok {
+		dt, ok, err := dtutil.ParseDatetimeErr(s)
+		if err != nil {
+			// parse_datetime's ValueError escapes the validator.
+			return nil, Errorf("not a valid value: " + strings.TrimPrefix(err.Error(), "ValueError: "))
+		}
+		if ok {
 			return dt, nil
 		}
 	}

@@ -51,7 +51,7 @@ from onboarding_transcript import english_translations  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(HERE, "..", "..", "testdata", "golden", "mqtt")
 PUBLISHED: list[list[Any]] = []
-PLATFORMS = ("binary_sensor", "button", "camera", "climate", "cover", "device_tracker", "event", "fan", "light", "lock", "number", "scene", "select", "sensor", "siren", "switch", "text", "update", "valve")
+PLATFORMS = ("binary_sensor", "button", "camera", "climate", "cover", "date", "datetime", "device_tracker", "event", "fan", "light", "lock", "number", "scene", "select", "sensor", "siren", "switch", "text", "time", "update", "valve")
 
 
 async def fake_connect(self, client_available):
@@ -983,6 +983,49 @@ STEPS = [
     disc("scene", "sc2", {"cmd_t": "sc2/set"}),
     call("scene", "turn_on", "scene.mqtt_scene"),
     disc("scene", "bsc1", {"name": "Bad"}),
+    # Dates, times and date/times: payloads parsed by dateutil, "None"
+    # clears, an empty payload is ignored; set_value publishes the ISO value
+    # or the command template with value as a variable.
+    disc("date", "dt1", {"name": "Day", "uniq_id": "dt1", "cmd_t": "dt1/set", "stat_t": "dt1"}),
+    fire("dt1", "2026-01-02"),
+    fire("dt1", "2026-03-04T23:30:00-05:00"),
+    fire("dt1", "not a date"),
+    fire("dt1", "2026-13-01"),
+    fire("dt1", ""),
+    fire("dt1", "None"),
+    call("date", "set_value", "date.day", date="2026-05-06"),
+    disc("date", "dt2", {"cmd_t": "dt2/set", "cmd_tpl": "{{ value.year }}/{{ value.month }}", "ret": True}),
+    call("date", "set_value", "date.mqtt_date", date="2026-07-08"),
+    disc("date", "dt3", {"cmd_t": "dt3/set", "stat_t": "dt3", "val_tpl": "{{ value_json.d }}", "name": None}),
+    fire("dt3", '{"d": "2027-02-03"}'),
+    fire("dt3", '{"x": 1}'),
+    disc("date", "bdt1", {"name": "Bad"}),
+    disc("time", "tm1", {"name": "Alarm", "uniq_id": "tm1", "cmd_t": "tm1/set", "stat_t": "tm1"}),
+    fire("tm1", "10:30"),
+    fire("tm1", "10:30:15.25"),
+    fire("tm1", "2026-01-02T07:08:09+02:00"),
+    fire("tm1", "25:00"),
+    fire("tm1", "None"),
+    call("time", "set_value", "time.alarm", time="06:45"),
+    disc("time", "tm2", {"cmd_t": "tm2/set", "cmd_tpl": "{{ value.hour * 60 + value.minute }}", "opt": True,
+                         "stat_t": "tm2"}),
+    call("time", "set_value", "time.mqtt_time", time="01:02:03"),
+    disc("datetime", "dtt1", {"name": "When", "uniq_id": "dtt1", "cmd_t": "dtt1/set", "stat_t": "dtt1"}),
+    fire("dtt1", "2026-01-02T10:00:00+02:00"),
+    fire("dtt1", "2026-01-02T10:00:00.5Z"),
+    fire("dtt1", "2026-01-02T10:00:00"),
+    fire("dtt1", "garbage"),
+    fire("dtt1", "None"),
+    call("datetime", "set_value", "datetime.when", datetime="2026-05-06T07:08:09"),
+    call("datetime", "set_value", "datetime.when", datetime="2026-05-06T07:08:09+03:00"),
+    disc("datetime", "dtt2", {"name": "Local", "cmd_t": "dtt2/set", "stat_t": "dtt2", "tz": "Europe/Madrid",
+                              "cmd_tpl": "{{ value.isoformat() }} {{ value.tzinfo }}"}),
+    fire("dtt2", "2026-07-01T12:00:00"),
+    fire("dtt2", "2026-07-01T12:00:00+00:00"),
+    call("datetime", "set_value", "datetime.local", datetime="2026-01-01T00:00:00"),
+    disc("datetime", "dtt3", {"name": "Nowhere", "cmd_t": "dtt3/set", "stat_t": "dtt3", "tz": "Mars/Base"}),
+    fire("dtt3", "2026-07-01T12:00:00"),
+    disc("datetime", "bdtt1", {"name": "Bad", "command_topic": "x", "timezone": 5}),
     disc("event", "be1", {"state_topic": "be1"}),
     disc("event", "be2", {"state_topic": "be2", "event_types": ["a"], "device_class": "nope"}),
 ]
