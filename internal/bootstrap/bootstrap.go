@@ -535,9 +535,11 @@ func (in *Instance) Stop(ctx context.Context) { in.Hass.Stop(ctx) }
 func upgradeVersionFile(h *core.Hass) error {
 	path := filepath.Join(h.ConfigDir, VersionFile)
 	prev := "0.7.7"
+	hadFile := false
 	b, err := os.ReadFile(path)
 	switch {
 	case err == nil:
+		hadFile = true
 		prev, _, _ = strings.Cut(string(b), "\n")
 		prev = strings.TrimSpace(prev)
 	case !errors.Is(err, os.ErrNotExist):
@@ -545,6 +547,9 @@ func upgradeVersionFile(h *core.Hass) error {
 	}
 	if prev == compat.HAVersion {
 		return nil
+	}
+	if hadFile {
+		h.PreviousVersion = prev
 	}
 	h.Log.Info(fmt.Sprintf("Upgrading configuration directory from %s to %s", prev, compat.HAVersion))
 	return os.WriteFile(path, []byte(compat.HAVersion), 0o644)

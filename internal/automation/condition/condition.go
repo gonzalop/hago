@@ -207,8 +207,8 @@ func lookup(key string) (*platformCondition, error) {
 		return nil, schema.Errorf("Invalid condition '" + key + "' specified")
 	}
 	if c == nil {
-		// shortcut: the integration-specific entity conditions (climate
-		// is_hvac_mode, media_player, …) are not ported yet.
+		// shortcut: the entity condition platforms of integrations hago
+		// lacks (media_player, calendar, todo, air_quality, ...).
 		return nil, &core.HomeAssistantError{Msg: "hago does not support the " + key + " condition yet"}
 	}
 	return c, nil

@@ -157,6 +157,21 @@ func entityFixture(t *testing.T, h *core.Hass, reg *registry.Registries) {
 		{"water_heater.h", "eco", pyval.DictOf("temperature", int64(50), "temperature_unit", "°C", "current_temperature", int64(45))},
 		{"weather.w", "sunny", pyval.DictOf("temperature", int64(68), "temperature_unit", "°F", "humidity", int64(50))},
 		{"humidifier.t", "on", pyval.DictOf("humidity", int64(50))},
+		{"button.b", "unknown", nil},
+		{"input_button.ib", "unknown", nil},
+		{"event.btn", "unknown", pyval.DictOf("device_class", "button", "event_type", nil,
+			"event_types", pyval.NewList("single_press", "press_end", "long_press_start", "long_press_end"))},
+		{"event.btn_start", "unknown", pyval.DictOf("device_class", "button", "event_type", nil,
+			"event_types", pyval.NewList("press_start", "long_press_end"))},
+		{"event.bell", "unknown", pyval.DictOf("device_class", "doorbell", "event_type", nil,
+			"event_types", pyval.NewList("ring"))},
+		{"counter.c2", "3", pyval.DictOf("initial", int64(1), "minimum", int64(0), "maximum", int64(5))},
+		{"person.p", "home", pyval.DictOf("in_zones", pyval.NewList("zone.home"))},
+		{"device_tracker.dt", "not_home", pyval.DictOf("in_zones", pyval.NewList())},
+		{"zone.home", "1", pyval.DictOf("latitude", 32.87336, "longitude", -117.22743, "radius", int64(100))},
+		{"zone.work", "0", pyval.DictOf("latitude", 33.0, "longitude", -117.0, "radius", int64(100))},
+		{"sun.sun", "above_horizon", pyval.DictOf("elevation", 10.0)},
+		{"sensor.deg", "15", pyval.DictOf("unit_of_measurement", "°")},
 	} {
 		attrs, _ := kv[2].(*pyval.Dict)
 		if err := h.States.Set(kv[0].(string), kv[1].(string), attrs, core.SetOptions{}); err != nil {
@@ -318,6 +333,13 @@ func replayEntity(t *testing.T, c entityCase) {
 			if _, err := reg.Entities.UpdateEntity(a[0].(string), registry.EntityUpdate{AreaID: registry.Set(ap)}); err != nil {
 				t.Fatal(err)
 			}
+		case has(step, "location"):
+			loc := get(step, "location").(*pyval.List).Items
+			lat, _ := pyval.AsFloat(loc[0])
+			lon, _ := pyval.AsFloat(loc[1])
+			config.mu.Lock()
+			config.lat, config.lon = lat, lon
+			config.mu.Unlock()
 		case has(step, "check"):
 			vars := cv.VarsMap(get(step, "check").(*pyval.Dict))
 			for _, ch := range checkers {

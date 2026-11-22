@@ -33,6 +33,7 @@ var classes map[string]map[string]*class
 
 func init() {
 	classes = entityClasses()
+	classes["homeassistant"] = homeassistantClasses()
 	classes["sun"] = sunClasses()
 	classes["zone"] = zoneClasses()
 }

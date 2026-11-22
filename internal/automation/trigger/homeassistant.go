@@ -7,6 +7,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/automation/condition"
 	"github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/compat"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
@@ -116,6 +117,63 @@ func attachHomeAssistant(e *Env, config *pyval.Dict, action Action, info *Info) 
 	return h.Bus.ListenOnce(core.EventHomeAssistantStarted, func(*core.Event) {
 		action(info.payload("platform", "homeassistant", "event", event, "description", "Home Assistant starting"), nil)
 	}), nil
+}
+
+func homeassistantClasses() map[string]*class {
+	sysOpts := optionsSchema(true, schema.NewDict(schema.PreventExtra).Validate)
+	sysState := func(desc string, isSet func(core.SystemState) bool, payload func(core.SystemState) *pyval.Dict) *class {
+		return &class{
+			validate: sysOpts,
+			attach: func(e *Env, _ *pyval.Dict, run Runner, _ *Info) (func(), error) {
+				var mu sync.Mutex
+				wasSet := isSet(e.Hass.SystemState())
+				return e.Hass.SubscribeSystemState(func(st core.SystemState) {
+					nowSet := isSet(st)
+					mu.Lock()
+					fire := nowSet && !wasSet
+					wasSet = nowSet
+					mu.Unlock()
+					if fire {
+						run(payload(st), desc, nil)
+					}
+				}), nil
+			},
+		}
+	}
+	noOpts := schema.NewDict(schema.PreventExtra).Validate
+	return map[string]*class{
+		"host_reboot_required": sysState("host reboot required",
+			func(s core.SystemState) bool { return s.HostRebootRequired },
+			func(core.SystemState) *pyval.Dict { return pyval.NewDict() }),
+		"restart_required": sysState("Home Assistant restart required",
+			func(s core.SystemState) bool { return s.RestartRequired() },
+			func(s core.SystemState) *pyval.Dict {
+				items := make([]any, len(s.RestartSources))
+				for i, src := range s.RestartSources {
+					items[i] = src
+				}
+				return pyval.DictOf("sources", pyval.NewList(items...))
+			}),
+		"updated": {
+			validate: func(_ *Env, config *pyval.Dict) (*pyval.Dict, error) {
+				out, err := noOpts(config)
+				if err != nil {
+					return nil, err
+				}
+				return out.(*pyval.Dict), nil
+			},
+			attach: func(e *Env, _ *pyval.Dict, run Runner, _ *Info) (func(), error) {
+				prev := e.Hass.PreviousVersion
+				if prev == "" {
+					return func() {}, nil
+				}
+				return e.Hass.Bus.ListenOnce(core.EventHomeAssistantStarted, func(*core.Event) {
+					run(pyval.DictOf("from_version", prev, "to_version", compat.HAVersion),
+						"Home Assistant updated", nil)
+				}), nil
+			},
+		},
+	}
 }
 
 // attachEvent is the event platform's async_attach_trigger.

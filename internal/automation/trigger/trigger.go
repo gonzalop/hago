@@ -9,7 +9,6 @@ package trigger
 
 import (
 	"log/slog"
-	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -83,12 +82,6 @@ var platformAliases = map[string]string{
 	"state": "homeassistant", "time_pattern": "homeassistant", "time": "homeassistant",
 }
 
-// newStyle are the async_get_triggers keys of the ported platforms with
-// legacy triggers.
-var newStyle = map[string][]string{
-	"homeassistant": {"host_reboot_required", "restart_required", "updated"},
-}
-
 // lookup is _async_get_trigger_platform plus _async_is_legacy_trigger.
 func (e *Env) lookup(key string) (*platform, error) {
 	parts := strings.Split(key, ".")
@@ -104,17 +97,12 @@ func (e *Env) lookup(key string) (*platform, error) {
 	if !metadata.HasTriggers(domain) {
 		return nil, schema.Errorf("Integration '" + domain + "' does not provide trigger support")
 	}
-	if domain == "homeassistant" || domain == "template" {
+	if domain == "homeassistant" && !strings.Contains(key, ".") {
+		return homeassistantPlatforms[parts[0]], nil
+	}
+	if domain == "template" {
 		if !strings.Contains(key, ".") {
-			if domain == "template" {
-				return templatePlatform, nil
-			}
-			return homeassistantPlatforms[parts[0]], nil
-		}
-		rel := relativeKey(domain, key)
-		if slices.Contains(newStyle[domain], rel) {
-			// shortcut: homeassistant's new-style triggers are not ported.
-			return nil, &core.HomeAssistantError{Msg: "hago does not support the " + key + " trigger yet"}
+			return templatePlatform, nil
 		}
 		return nil, schema.Errorf("Invalid trigger '" + key + "' specified")
 	}
@@ -124,8 +112,8 @@ func (e *Env) lookup(key string) (*platform, error) {
 			return nil, schema.Errorf("Invalid trigger '" + key + "' specified")
 		}
 		if c == nil {
-			// shortcut: the integration-specific entity triggers
-			// (button, counter, media_player, …) are not ported yet.
+			// shortcut: the entity trigger platforms of integrations hago
+			// lacks (media_player, calendar, todo, air_quality, ...).
 			return nil, &core.HomeAssistantError{Msg: "hago does not support the " + key + " trigger yet"}
 		}
 		return c.platform(), nil

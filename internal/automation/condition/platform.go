@@ -2,6 +2,8 @@ package condition
 
 import (
 	"context"
+	"math/big"
+	"strings"
 	"time"
 
 	"github.com/gonzalop/hago/internal/automation/cv"
@@ -31,14 +33,31 @@ type platformCondition struct {
 // platforms are the ported condition platforms: a nil condition is one
 // hago lacks.
 var platforms = map[string]map[string]*platformCondition{
+	"homeassistant": {
+		"host_reboot_required": sysStateCond(func(s core.SystemState) bool { return s.HostRebootRequired }),
+		"restart_required":     sysStateCond(func(s core.SystemState) bool { return s.RestartRequired() }),
+	},
 	"sun": {
-		"_": sunCondition, "is_up": nil, "is_set": nil, "is_ascending": nil, "is_descending": nil,
-		"elevation": nil, "is_night": nil, "is_morning_twilight": nil, "is_evening_twilight": nil,
-		"is_golden_hour": nil, "is_blue_hour": nil, "is_midnight_sun": nil, "is_polar_night": nil,
+		"_":                   sunCondition,
+		"is_up":               sunStateCondErr(sunIsUp),
+		"is_set":              sunStateCondErr(func(e *Env) (bool, error) { up, err := sunIsUp(e); return !up, err }),
+		"is_ascending":        sunStateCond(func(e *Env) bool { _, rising := solarPosition(e); return rising }),
+		"is_descending":       sunStateCond(func(e *Env) bool { _, rising := solarPosition(e); return !rising }),
+		"elevation":           sunElevationCondition(),
+		"is_night":            sunStateCond(func(e *Env) bool { el, _ := solarPosition(e); return el <= elevationAstronomical }),
+		"is_morning_twilight": sunTwilightCondition(true),
+		"is_evening_twilight": sunTwilightCondition(false),
+		"is_golden_hour":      sunHourCondition(elevationGoldenHourLow, elevationGoldenHourHigh),
+		"is_blue_hour":        sunHourCondition(elevationBlueHourLow, elevationBlueHourHigh),
+		"is_midnight_sun":     sunStateCond(func(e *Env) bool { return lastSolarExtremeElevation(e, sun.EventMidnight) > elevationHorizon }),
+		"is_polar_night":      sunStateCond(func(e *Env) bool { return lastSolarExtremeElevation(e, sun.EventNoon) < elevationHorizon }),
 	},
 	"zone": {
-		"_": zoneCondition, "in_zone": nil, "not_in_zone": nil, "occupancy_is_detected": nil,
-		"occupancy_is_not_detected": nil,
+		"_":                         zoneCondition,
+		"in_zone":                   zoneTargetCond(true),
+		"not_in_zone":               zoneTargetCond(false),
+		"occupancy_is_detected":     zoneOccupancyCond(true),
+		"occupancy_is_not_detected": zoneOccupancyCond(false),
 	},
 }
 
@@ -295,4 +314,249 @@ func inZone(z *core.State, lat, lon, radius float64) bool {
 	}
 	r, _ := pyval.AsFloat(zr)
 	return km*1000-radius < r
+}
+
+const (
+	elevationHorizon        = -0.833
+	elevationCivil          = -6.0
+	elevationNautical       = -12.0
+	elevationAstronomical   = -18.0
+	elevationGoldenHourLow  = -4.0
+	elevationGoldenHourHigh = 6.0
+	elevationBlueHourLow    = -6.0
+	elevationBlueHourHigh   = -4.0
+)
+
+var noOptionsSchema = schema.NewDict(schema.PreventExtra,
+	schema.F(schema.RequiredDefault("options", pyval.NewDict()), schema.NewDict(schema.PreventExtra).Validate),
+).Validate
+
+func sysStateCond(check func(core.SystemState) bool) *platformCondition {
+	return &platformCondition{
+		options: noOptionsSchema,
+		make: func(e *Env, _ *pyval.Dict) Checker {
+			return CheckerFunc(func(context.Context, map[string]any) (Result, error) {
+				return boolResult(check(e.Hass.SystemState())), nil
+			})
+		},
+	}
+}
+
+func sunStateCond(check func(*Env) bool) *platformCondition {
+	return sunStateCondErr(func(e *Env) (bool, error) { return check(e), nil })
+}
+
+func sunStateCondErr(check func(*Env) (bool, error)) *platformCondition {
+	return &platformCondition{
+		options: noOptionsSchema,
+		make: func(e *Env, _ *pyval.Dict) Checker {
+			return CheckerFunc(func(context.Context, map[string]any) (Result, error) {
+				ok, err := check(e)
+				if err != nil {
+					return False, err
+				}
+				return boolResult(ok), nil
+			})
+		},
+	}
+}
+
+func sunIsUp(e *Env) (bool, error) {
+	o, now, loc := e.observer(), e.now(), e.location()
+	rise, err := sun.Next(o, sun.EventSunrise, now, loc, 0)
+	if err != nil {
+		return false, err
+	}
+	set, err := sun.Next(o, sun.EventSunset, now, loc, 0)
+	if err != nil {
+		return false, err
+	}
+	return rise.After(set), nil
+}
+
+func solarPosition(e *Env) (float64, bool) {
+	o, now := e.observer(), e.now()
+	el := sun.Elevation(o, now)
+	return el, sun.Elevation(o, now.Add(time.Minute)) > el
+}
+
+var twilightBands = map[string][2]float64{
+	"any":          {elevationAstronomical, elevationHorizon},
+	"civil":        {elevationCivil, elevationHorizon},
+	"nautical":     {elevationNautical, elevationCivil},
+	"astronomical": {elevationAstronomical, elevationNautical},
+}
+
+func sunTwilightCondition(wantRising bool) *platformCondition {
+	opts := schema.NewDict(schema.PreventExtra,
+		schema.F(schema.RequiredDefault("options", pyval.NewDict()), schema.NewDict(schema.PreventExtra,
+			schema.F(schema.Default("type", "any"), schema.In("any", "civil", "nautical", "astronomical")),
+		).Validate),
+	).Validate
+	return &platformCondition{
+		options: opts,
+		make: func(e *Env, o *pyval.Dict) Checker {
+			typ, _ := o.GetStr("type")
+			band := twilightBands[pyval.Str(typ)]
+			return CheckerFunc(func(context.Context, map[string]any) (Result, error) {
+				el, rising := solarPosition(e)
+				return boolResult(rising == wantRising && band[0] <= el && el <= band[1]), nil
+			})
+		},
+	}
+}
+
+func sunHourCondition(low, high float64) *platformCondition {
+	opts := schema.NewDict(schema.PreventExtra,
+		schema.F(schema.RequiredDefault("options", pyval.NewDict()), schema.NewDict(schema.PreventExtra,
+			schema.F(schema.Default("period", "any"), schema.In("any", "morning", "evening")),
+		).Validate),
+	).Validate
+	return &platformCondition{
+		options: opts,
+		make: func(e *Env, o *pyval.Dict) Checker {
+			p, _ := o.GetStr("period")
+			period := pyval.Str(p)
+			return CheckerFunc(func(context.Context, map[string]any) (Result, error) {
+				el, rising := solarPosition(e)
+				if el < low || el > high {
+					return False, nil
+				}
+				switch period {
+				case "morning":
+					return boolResult(rising), nil
+				case "evening":
+					return boolResult(!rising), nil
+				}
+				return True, nil
+			})
+		},
+	}
+}
+
+func lastSolarExtremeElevation(e *Env, event string) float64 {
+	o, now, loc := e.observer(), e.now(), e.location()
+	y, m, d := now.In(loc).Date()
+	date := time.Date(y, m, d-2, 0, 0, 0, 0, time.UTC)
+	fn := sun.Noon
+	if event == sun.EventMidnight {
+		fn = sun.Midnight
+	}
+	latest := fn(o, date)
+	for range 4 {
+		date = date.AddDate(0, 0, 1)
+		cand := fn(o, date)
+		if !cand.After(now) {
+			latest = cand
+		} else {
+			break
+		}
+	}
+	return sun.Elevation(o, latest)
+}
+
+func sunElevationCondition() *platformCondition {
+	n := &Numeric{Specs: attrSpec("sun", "elevation"), ValidUnit: "°"}
+	opts := schema.NewDict(schema.PreventExtra,
+		schema.F(schema.RequiredDefault("options", pyval.NewDict()), schema.NewDict(schema.PreventExtra,
+			schema.F(schema.Required("threshold"), n.Selector("is")),
+		).Validate),
+	).Validate
+	base := numericCondition(n, false)
+	return &platformCondition{
+		options: func(v any) (any, error) {
+			out, err := opts(v)
+			if err != nil {
+				return nil, err
+			}
+			sd := out.(*pyval.Dict)
+			od, _ := sd.GetStr("options")
+			_ = od.(*pyval.Dict).Set("behavior", behaviorAny)
+			_ = sd.Set("target", pyval.DictOf("entity_id", pyval.NewList("sun.sun")))
+			return sd, nil
+		},
+		makeTarget: base.makeTarget,
+	}
+}
+
+func inTargetZone(st *core.State, zoneID string) bool {
+	if st.Domain != "person" && st.Domain != "device_tracker" {
+		return false
+	}
+	inZones, ok := st.Attributes.GetStr("in_zones")
+	if !ok || inZones == nil || !pyval.Truthy(inZones) {
+		return false
+	}
+	found, _ := pyval.Contains(inZones, zoneID)
+	return found
+}
+
+func zoneTargetCond(in bool) *platformCondition {
+	specs := map[string]DomainSpec{
+		"person":         {ValueSource: "in_zones"},
+		"device_tracker": {ValueSource: "in_zones"},
+	}
+	c := &entityCondition{
+		specs:    specs,
+		required: true,
+		fields:   []schema.Field{schema.F(schema.Required("zone"), cv.EntityDomain("zone"))},
+		configure: func(_ *core.Hass, o *pyval.Dict) *entityCondition {
+			z, _ := o.GetStr("zone")
+			zoneID := pyval.Str(z)
+			return &entityCondition{
+				specs: specs,
+				validState: func(st *core.State) bool {
+					matched := inTargetZone(st, zoneID)
+					if in {
+						return matched
+					}
+					return !matched
+				},
+			}
+		},
+	}
+	return c.platform()
+}
+
+// ParseIntState parses a state string as a Python int() literal.
+func ParseIntState(s string) (*big.Int, bool) {
+	n, ok := new(big.Int).SetString(strings.TrimSpace(s), 10)
+	return n, ok
+}
+
+func zoneOccupancyCond(detected bool) *platformCondition {
+	base := &entityCondition{
+		specs: specsOf("zone"),
+		validState: func(st *core.State) bool {
+			n, ok := ParseIntState(st.State)
+			if !ok {
+				return false
+			}
+			if detected {
+				return n.Sign() > 0
+			}
+			return n.Sign() == 0
+		},
+	}
+	opts := schema.NewDict(schema.PreventExtra,
+		schema.F(schema.RequiredDefault("options", pyval.NewDict()), schema.NewDict(schema.PreventExtra,
+			schema.F(schema.Required("zone"), cv.EntityDomain("zone")),
+			schema.F(schema.Optional("for"), cv.PositiveTimePeriod),
+		).Validate),
+	).Validate
+	return &platformCondition{
+		options: func(v any) (any, error) {
+			out, err := opts(v)
+			if err != nil {
+				return nil, err
+			}
+			sd := out.(*pyval.Dict)
+			od, _ := sd.GetStr("options")
+			z, _ := od.(*pyval.Dict).GetStr("zone")
+			_ = od.(*pyval.Dict).Set("behavior", behaviorAny)
+			_ = sd.Set("target", pyval.DictOf("entity_id", pyval.NewList(z)))
+			return sd, nil
+		},
+		makeTarget: base.make,
+	}
 }

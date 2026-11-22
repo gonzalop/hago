@@ -33,12 +33,16 @@ type Hass struct {
 	Services  *ServiceRegistry
 	// Timers schedules callbacks (SystemTimers when nil).
 	Timers Timers
+	// PreviousVersion is DATA_PREVIOUS_VERSION when .HA_VERSION changed at startup.
+	PreviousVersion string
 
-	mu      sync.Mutex
-	tz      *time.Location
-	trackMu sync.Mutex
-	keyed   map[*keyedKind]*keyedTracker
-	state   RunState
+	mu       sync.Mutex
+	tz       *time.Location
+	trackMu  sync.Mutex
+	keyed    map[*keyedKind]*keyedTracker
+	state    RunState
+	sysState SystemState
+	sysSubs  []*func(SystemState)
 	// stopHooks run (in registration order) after homeassistant_stop and
 	// before final_write; storage flushes register here.
 	finalWriteHooks []func(context.Context)

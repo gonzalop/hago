@@ -5,6 +5,7 @@ package condition
 import (
 	"maps"
 
+	"github.com/gonzalop/hago/internal/components/climate"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
@@ -84,9 +85,13 @@ func requiredFeatures(domain, st string, features int64) *platformCondition {
 
 // listOption is a condition on the states its options' key lists.
 func listOption(specs map[string]DomainSpec, key string, features int64, base func([]any) *entityCondition) *platformCondition {
+	return listOptionSchema(specs, key, features, schema.Str, base)
+}
+
+func listOptionSchema(specs map[string]DomainSpec, key string, features int64, elem schema.Validator, base func([]any) *entityCondition) *platformCondition {
 	c := &entityCondition{specs: specs, required: true, features: features,
 		fields: []schema.Field{schema.F(schema.Required(key), schema.All(schema.EnsureList, schema.NonEmpty,
-			schema.ListOf(schema.Str)))}}
+			schema.ListOf(elem)))}}
 	c.configure = func(_ *core.Hass, o *pyval.Dict) *entityCondition {
 		l, _ := o.GetStr(key)
 		n := base(l.(*pyval.List).Items)
@@ -129,7 +134,12 @@ func entityPlatforms() map[string]map[string]*platformCondition {
 			"is_level":        numericCondition(&Numeric{Specs: deviceClassSpec("sensor", "battery"), ValidUnit: "%"}, true),
 		},
 		"climate": {
-			"is_hvac_mode":          nil,
+			"is_hvac_mode": listOptionSchema(specsOf("climate"), "hvac_mode", 0,
+				schema.CoerceStrEnum("HVACMode", nil, climate.HVACModes...),
+				func(m []any) *entityCondition {
+					return &entityCondition{specs: specsOf("climate"),
+						validState: func(st *core.State) bool { return inValues(st.State, m) }}
+				}),
 			"is_off":                state(specsOf("climate"), "off"),
 			"is_on":                 state(specsOf("climate"), "auto", "cool", "dry", "fan_only", "heat", "heat_cool"),
 			"is_cooling":            state(hvac, "cooling"),

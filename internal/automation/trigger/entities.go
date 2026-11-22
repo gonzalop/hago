@@ -4,9 +4,16 @@ package trigger
 
 import (
 	"maps"
+	"slices"
+	"sync"
+	"time"
 
 	"github.com/gonzalop/hago/internal/automation/condition"
+	acv "github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/components/climate"
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/dtutil"
+	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
 )
@@ -136,9 +143,9 @@ func entityClasses() map[string]map[string]*class {
 			"started_charging": withNotAll(targetState(deviceClassSpec("binary_sensor", "battery_charging"), on)).class(),
 			"stopped_charging": withNotAll(targetState(deviceClassSpec("binary_sensor", "battery_charging"), off)).class(),
 		},
-		"button": {"pressed": nil, "held": nil, "hold_ended": nil},
+		"button": {"pressed": buttonPressed(), "held": buttonHeld(), "hold_ended": buttonHoldEnded()},
 		"climate": {
-			"hvac_mode_changed": nil,
+			"hvac_mode_changed": climateHVACModeChanged(),
 			"started_cooling":   targetState(attrSpec("climate", "hvac_action"), "cooling").class(),
 			"started_drying":    targetState(attrSpec("climate", "hvac_action"), "drying").class(),
 			"started_heating":   targetState(attrSpec("climate", "hvac_action"), "heating").class(),
@@ -146,13 +153,20 @@ func entityClasses() map[string]map[string]*class {
 			"turned_on": transition(specsOf("climate"), []any{"off"},
 				[]any{"auto", "cool", "dry", "fan_only", "heat", "heat_cool"}).class(),
 		},
-		"counter": {"decremented": nil, "incremented": nil, "maximum_reached": nil, "minimum_reached": nil, "reset": nil},
+		"counter": {
+			"decremented":     counterStep(false),
+			"incremented":     counterStep(true),
+			"maximum_reached": counterAttr("maximum"),
+			"minimum_reached": counterAttr("minimum"),
+			"reset":           counterAttr("initial"),
+		},
 		"cover": merge(coverPair("awning_", map[string]string{"cover": "awning"}),
 			coverPair("blind_", map[string]string{"cover": "blind"}),
 			coverPair("curtain_", map[string]string{"cover": "curtain"}),
 			coverPair("shade_", map[string]string{"cover": "shade"}),
 			coverPair("shutter_", map[string]string{"cover": "shutter"})),
 		"door":        coverPair("", door),
+		"doorbell":    {"rang": doorbellRang()},
 		"event":       {"received": eventReceived()},
 		"fan":         onOff(specsOf("fan")),
 		"garage_door": coverPair("", map[string]string{"binary_sensor": "garage_door", "cover": "garage"}),
@@ -197,7 +211,7 @@ func entityClasses() map[string]map[string]*class {
 			"paused":                 targetState(attrSpec("timer", "last_transition"), "paused").class(),
 			"restarted":              targetState(attrSpec("timer", "last_transition"), "restarted").class(),
 			"started":                targetState(attrSpec("timer", "last_transition"), "started").class(),
-			"remaining_time_reached": nil,
+			"remaining_time_reached": timerRemainingTimeReached(),
 		},
 		"update": {"became_available": targetState(specsOf("update"), on).class()},
 		"vacuum": {
@@ -259,6 +273,375 @@ func scheduleBlockStarted() *entityTrigger {
 			a, _ := from.Attributes.GetStr("next_event")
 			b, _ := to.Attributes.GetStr("next_event")
 			return (from.State == off || from.State == on) && !pyval.Equal(a, b)
+		},
+	}
+}
+
+const buttonHoldTimeout = 30 * time.Second
+
+var (
+	buttonPressedEventTypes = []string{"single_press", "press_end", "press_start"}
+	buttonHeldEventTypes    = []string{"long_press_start", "long_press_end"}
+)
+
+func eventTypesList(st *core.State) []string {
+	v, ok := st.Attributes.GetStr("event_types")
+	if !ok || v == nil {
+		return nil
+	}
+	var items []any
+	switch x := v.(type) {
+	case *pyval.List:
+		items = x.Items
+	case pyval.Tuple:
+		items = x
+	default:
+		return nil
+	}
+	out := make([]string, 0, len(items))
+	for _, it := range items {
+		if s, ok := pyval.AsStr(it); ok {
+			out = append(out, s)
+		}
+	}
+	return out
+}
+
+func firstDeclaredEventType(declared, candidates []string) (string, bool) {
+	for _, c := range candidates {
+		if slices.Contains(declared, c) {
+			return c, true
+		}
+	}
+	return "", false
+}
+
+func buttonPressed() *class {
+	t := stateless(map[string]DomainSpec{
+		"button":       {},
+		"input_button": {},
+		"event":        {DeviceClass: "button"},
+	})
+	t.validState = func(st *core.State) bool {
+		if st.Domain != "event" {
+			return true
+		}
+		pressed, ok := firstDeclaredEventType(eventTypesList(st), buttonPressedEventTypes)
+		if !ok {
+			return false
+		}
+		v, _ := st.Attributes.GetStr("event_type")
+		return pyval.Equal(v, pressed)
+	}
+	return t.class()
+}
+
+func buttonHoldEnded() *class {
+	t := stateless(map[string]DomainSpec{"event": {DeviceClass: "button"}})
+	t.validState = func(st *core.State) bool {
+		declared := eventTypesList(st)
+		if !slices.Contains(declared, "long_press_start") || !slices.Contains(declared, "long_press_end") {
+			return false
+		}
+		v, _ := st.Attributes.GetStr("event_type")
+		return pyval.Equal(v, "long_press_end")
+	}
+	return t.class()
+}
+
+func buttonHeld() *class {
+	specs := map[string]DomainSpec{"event": {DeviceClass: "button"}}
+	intervalRange := schema.All(schema.TimePeriod, schema.Range(schema.RangeOpts{
+		Min: pyval.TimeDelta{}, MinExcluded: true,
+		Max: pyval.NewTimeDelta(0, 30, 0), MaxExcluded: true,
+	}))
+	return &class{
+		validate: func(e *Env, config *pyval.Dict) (*pyval.Dict, error) {
+			return entitySchema(e.entityOptions(true, f(opt("interval"), intervalRange)), false)(e, config)
+		},
+		attachTarget: func(e *Env, options, target *pyval.Dict, run Runner, _ *Info) (func(), error) {
+			m, err := e.manager()
+			if err != nil {
+				return nil, err
+			}
+			var interval time.Duration
+			if v, ok := options.GetStr("interval"); ok && v != nil {
+				if td, ok := v.(pyval.TimeDelta); ok {
+					interval = td.Duration()
+				}
+			}
+			var mu sync.Mutex
+			var closed bool
+			pending := map[string]*pendingTimer{}
+			cancelRepeat := func(id string) {
+				if p, ok := pending[id]; ok {
+					delete(pending, id)
+					p.cancel()
+				}
+			}
+			var update entity.TargetUpdateFunc
+			if interval > 0 {
+				update = func(_, removed entity.IDSet, _ map[string]*core.State) {
+					mu.Lock()
+					defer mu.Unlock()
+					for id := range removed {
+						cancelRepeat(id)
+					}
+				}
+			}
+			listener := func(data *entity.TargetStateChanged) {
+				ev := data.Event
+				id := data.EntityID
+				from, to := stateOf(ev.Data, "old_state"), stateOf(ev.Data, "new_state")
+				if from != nil && to != nil && from.State == to.State {
+					return
+				}
+				mu.Lock()
+				cancelRepeat(id)
+				mu.Unlock()
+				if from == nil || to == nil || excluded(to.State, excludedStates) {
+					return
+				}
+				declared := eventTypesList(to)
+				heldType, ok := firstDeclaredEventType(declared, buttonHeldEventTypes)
+				if !ok {
+					return
+				}
+				evType, _ := to.Attributes.GetStr("event_type")
+				if !pyval.Equal(evType, heldType) || from.State == entity.StateUnavailable {
+					return
+				}
+				callAction := func(repeatCount int) {
+					desc := "state of " + id
+					if repeatCount > 0 {
+						desc = "hold of " + id
+					}
+					run(pyval.DictOf("entity_id", id, "from_state", from, "to_state", to,
+						"repeat_count", int64(repeatCount)), desc, ev.Context)
+				}
+				heldSince := e.Hass.Clock.Now()
+				heldFor := func() time.Duration { return e.Hass.Clock.Now().Sub(heldSince) }
+				var scheduleRepeat func(int)
+				scheduleRepeat = func(repeatCount int) {
+					if heldFor()+interval >= buttonHoldTimeout {
+						return
+					}
+					p := &pendingTimer{}
+					pending[id] = p
+					p.cancel = e.Hass.CallLater(interval, func(time.Time) {
+						mu.Lock()
+						if closed || pending[id] != p {
+							mu.Unlock()
+							return
+						}
+						delete(pending, id)
+						if heldFor() >= buttonHoldTimeout {
+							mu.Unlock()
+							return
+						}
+						scheduleRepeat(repeatCount + 1)
+						mu.Unlock()
+						callAction(repeatCount)
+					})
+				}
+				canRepeat := interval > 0 && slices.Contains(declared, "long_press_start") && slices.Contains(declared, "long_press_end")
+				if canRepeat {
+					mu.Lock()
+					if !closed {
+						scheduleRepeat(1)
+					}
+					mu.Unlock()
+				}
+				callAction(0)
+			}
+			filter := func(ids entity.IDSet) entity.IDSet {
+				return condition.FilterByDomainSpecs(m, specs, ids)
+			}
+			unsub, err := m.TrackTarget(target, listener, filter, update, true)
+			if err != nil {
+				return nil, err
+			}
+			return func() {
+				unsub()
+				mu.Lock()
+				closed = true
+				for k := range pending {
+					cancelRepeat(k)
+				}
+				mu.Unlock()
+			}, nil
+		},
+	}
+}
+
+func doorbellRang() *class {
+	t := stateless(map[string]DomainSpec{"event": {DeviceClass: "doorbell"}})
+	t.validState = func(st *core.State) bool {
+		v, _ := st.Attributes.GetStr("event_type")
+		return pyval.Equal(v, "ring")
+	}
+	return t.class()
+}
+
+func climateHVACModeChanged() *class {
+	specs := specsOf("climate")
+	t := &entityTrigger{
+		specs:           specs,
+		optionsRequired: true,
+		options: func(e *Env) schema.Validator {
+			return e.entityOptions(false, f(req("hvac_mode"), schema.All(schema.EnsureList, schema.NonEmpty,
+				schema.ListOf(schema.CoerceStrEnum("HVACMode", nil, climate.HVACModes...)))))
+		},
+		configure: func(_ *Env, o *pyval.Dict) *entityTrigger {
+			l, _ := o.GetStr("hvac_mode")
+			modes := l.(*pyval.List).Items
+			return &entityTrigger{
+				specs:      specs,
+				validState: func(st *core.State) bool { return inValues(st.State, modes) },
+			}
+		},
+	}
+	return t.class()
+}
+
+func counterStep(inc bool) *class {
+	return (&entityTrigger{
+		specs:      specsOf("counter"),
+		noBehavior: true,
+		validState: func(st *core.State) bool {
+			_, ok := condition.ParseIntState(st.State)
+			return ok
+		},
+		validTransition: func(from, to *core.State) bool {
+			a, okA := condition.ParseIntState(from.State)
+			b, okB := condition.ParseIntState(to.State)
+			if !okA || !okB {
+				return false
+			}
+			if inc {
+				return a.Cmp(b) < 0
+			}
+			return a.Cmp(b) > 0
+		},
+	}).class()
+}
+
+func counterAttr(attr string) *class {
+	return (&entityTrigger{
+		specs: specsOf("counter"),
+		validState: func(st *core.State) bool {
+			v, ok := st.Attributes.GetStr(attr)
+			if !ok || v == nil {
+				return false
+			}
+			return st.State == pyval.Str(v)
+		},
+	}).class()
+}
+
+func timerRemainingTimeReached() *class {
+	specs := specsOf("timer")
+	return &class{
+		validate: func(e *Env, config *pyval.Dict) (*pyval.Dict, error) {
+			return entitySchema(e.entityOptions(true, f(req("remaining"), acv.PositiveTimePeriodDict)), true)(e, config)
+		},
+		attachTarget: func(e *Env, options, target *pyval.Dict, run Runner, _ *Info) (func(), error) {
+			m, err := e.manager()
+			if err != nil {
+				return nil, err
+			}
+			rem, _ := options.GetStr("remaining")
+			remTD := rem.(pyval.TimeDelta)
+			remaining := remTD.Duration()
+			var mu sync.Mutex
+			var closed bool
+			scheduled := map[string]*pendingTimer{}
+			cancelTimer := func(id string) {
+				if p, ok := scheduled[id]; ok {
+					delete(scheduled, id)
+					p.cancel()
+				}
+			}
+			scheduleForState := func(id string, to *core.State, hctx *core.Context) {
+				if to == nil || to.State != "active" {
+					return
+				}
+				raw, ok := to.Attributes.GetStr("finishes_at")
+				if !ok || raw == nil {
+					return
+				}
+				s, ok := pyval.AsStr(raw)
+				if !ok {
+					return
+				}
+				finishesAt, ok := dtutil.ParseDatetime(s)
+				if !ok {
+					return
+				}
+				fireAt := finishesAt.Instant().Add(-remaining)
+				if !fireAt.After(e.Hass.Clock.Now()) {
+					return
+				}
+				mu.Lock()
+				if closed {
+					mu.Unlock()
+					return
+				}
+				cancelTimer(id)
+				p := &pendingTimer{}
+				scheduled[id] = p
+				p.cancel = e.Hass.TrackPointInUTCTime(fireAt, func(time.Time) {
+					mu.Lock()
+					if closed || scheduled[id] != p {
+						mu.Unlock()
+						return
+					}
+					delete(scheduled, id)
+					mu.Unlock()
+					run(pyval.DictOf("entity_id", id, "to_state", to, "remaining", remTD),
+						"time remaining of "+id, hctx)
+				})
+				mu.Unlock()
+			}
+			listener := func(data *entity.TargetStateChanged) {
+				id := data.EntityID
+				to := stateOf(data.Event.Data, "new_state")
+				mu.Lock()
+				cancelTimer(id)
+				mu.Unlock()
+				scheduleForState(id, to, data.Event.Context)
+			}
+			update := func(added, removed entity.IDSet, states map[string]*core.State) {
+				mu.Lock()
+				for id := range removed {
+					cancelTimer(id)
+				}
+				mu.Unlock()
+				for id := range added {
+					st := states[id]
+					var hctx *core.Context
+					if st != nil {
+						hctx = st.Context
+					}
+					scheduleForState(id, st, hctx)
+				}
+			}
+			filter := func(ids entity.IDSet) entity.IDSet {
+				return condition.FilterByDomainSpecs(m, specs, ids)
+			}
+			unsub, err := m.TrackTarget(target, listener, filter, update, true)
+			if err != nil {
+				return nil, err
+			}
+			return func() {
+				unsub()
+				mu.Lock()
+				closed = true
+				for id := range scheduled {
+					cancelTimer(id)
+				}
+				mu.Unlock()
+			}, nil
 		},
 	}
 }

@@ -553,24 +553,18 @@ func (a *API) handleSubscribeBootstrapProgress(c *Conn, m *Msg) error {
 
 // systemState is SystemState().as_dict(): nothing in hago asks for a
 // restart or reboot yet.
-func systemState() *pyval.Dict {
-	return pyval.DictOf(
-		"home_assistant_restart_dismissed", false,
-		"home_assistant_restart_required", false,
-		"home_assistant_restart_sources", pyval.NewList(),
-		"host_reboot_dismissed", false,
-		"host_reboot_required", false,
-	)
-}
-
 func handleSubscribeSystemState(c *Conn, m *Msg) error {
-	c.Subscribe(m.ID, func() {})
+	unsub := c.Hass.SubscribeSystemState(func(st core.SystemState) {
+		c.SendEvent(m.ID, st.AsDict())
+	})
+	c.Subscribe(m.ID, unsub)
 	c.SendResult(m.ID, nil)
-	c.SendEvent(m.ID, systemState())
+	c.SendEvent(m.ID, c.Hass.SystemState().AsDict())
 	return nil
 }
 
 func handleDismissSystemState(c *Conn, m *Msg) error {
+	c.Hass.DismissSystemState()
 	c.SendResult(m.ID, nil)
 	return nil
 }

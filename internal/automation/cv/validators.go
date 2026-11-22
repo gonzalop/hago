@@ -22,6 +22,9 @@ func positiveTimedelta(v any) (any, error) {
 // PositiveTimePeriod is cv.positive_time_period.
 var PositiveTimePeriod = schema.All(schema.TimePeriod, positiveTimedelta)
 
+// PositiveTimePeriodDict matches cv.positive_time_period_dict.
+var PositiveTimePeriodDict = schema.All(schema.TimePeriodDict, positiveTimedelta)
+
 // Service is cv.service: "<domain>.<name>", lower-cased.
 func Service(v any) (any, error) {
 	s, err := schema.String(v)

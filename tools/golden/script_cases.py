@@ -1403,6 +1403,20 @@ ENTITY_STATES = {
     "water_heater.h": ["eco", {"temperature": 50, "temperature_unit": "°C", "current_temperature": 45}],
     "weather.w": ["sunny", {"temperature": 68, "temperature_unit": "°F", "humidity": 50}],
     "humidifier.t": ["on", {"humidity": 50}],
+    "button.b": ["unknown", {}],
+    "input_button.ib": ["unknown", {}],
+    "event.btn": ["unknown", {"device_class": "button", "event_type": None,
+                               "event_types": ["single_press", "press_end", "long_press_start", "long_press_end"]}],
+    "event.btn_start": ["unknown", {"device_class": "button", "event_type": None,
+                                     "event_types": ["press_start", "long_press_end"]}],
+    "event.bell": ["unknown", {"device_class": "doorbell", "event_type": None, "event_types": ["ring"]}],
+    "counter.c2": ["3", {"initial": 1, "minimum": 0, "maximum": 5}],
+    "person.p": ["home", {"in_zones": ["zone.home"]}],
+    "device_tracker.dt": ["not_home", {"in_zones": []}],
+    "zone.home": ["1", {"latitude": 32.87336, "longitude": -117.22743, "radius": 100}],
+    "zone.work": ["0", {"latitude": 33.0, "longitude": -117.0, "radius": 100}],
+    "sun.sun": ["above_horizon", {"elevation": 10.0}],
+    "sensor.deg": ["15", {"unit_of_measurement": "°"}],
 }
 
 DOORS = "target:\n  entity_id: [binary_sensor.front_door, binary_sensor.back_door, cover.front, binary_sensor.hall_motion]\n"
@@ -1655,6 +1669,197 @@ ENTITY_CASES = [
     {"kind": "condition", "name": "condition bad behavior", "yaml": "condition: door.is_open\noptions:\n  behavior: each\n" + DOORS, "steps": []},
     {"kind": "condition", "name": "condition no target", "yaml": "condition: door.is_open\n", "steps": []},
     {"kind": "condition", "name": "condition unknown key", "yaml": "condition: door.is_ajar\n" + DOORS, "steps": []},
+
+    # Part 3: integration-specific triggers and conditions
+    {"kind": "trigger", "name": "button pressed",
+     "yaml": "trigger: button.pressed\ntarget:\n  entity_id: [button.b, input_button.ib, event.btn, event.btn_start, event.e]\n",
+     "steps": [
+         _st("button.b", "2026-06-15T12:00:01+00:00"),
+         _st("input_button.ib", "2026-06-15T12:00:02+00:00"),
+         _st("event.btn", "2026-06-15T12:00:03+00:00", {"event_type": "single_press"}),
+         _st("event.btn", "2026-06-15T12:00:04+00:00", {"event_type": "press_end"}),
+         _st("event.btn", "unavailable"),
+         _st("event.btn", "2026-06-15T12:00:05+00:00", {"event_type": "single_press"}),
+         _st("event.btn_start", "2026-06-15T12:00:06+00:00", {"event_type": "press_start"}),
+         _st("event.e", "2026-06-15T12:00:07+00:00", {"event_type": "press"}),
+     ]},
+    {"kind": "trigger", "name": "button held and hold_ended",
+     "yaml": "- trigger: button.held\n  options:\n    interval: 2\n  target:\n    entity_id: [event.btn, event.btn_start]\n"
+             "- trigger: button.hold_ended\n  target:\n    entity_id: [event.btn, event.btn_start]\n",
+     "steps": [
+         _st("event.btn", "2026-06-15T12:00:01+00:00", {"event_type": "long_press_start"}),
+         {"advance": 2},
+         _st("event.btn", "2026-06-15T12:00:01+00:00", {"event_type": "long_press_start", "extra": 1}),
+         {"advance": 2},
+         _st("event.btn", "2026-06-15T12:00:06+00:00", {"event_type": "long_press_end"}),
+         {"advance": 3},
+         _st("event.btn_start", "2026-06-15T12:00:10+00:00", {"event_type": "long_press_end"}),
+         {"advance": 3},
+     ]},
+    {"kind": "trigger", "name": "button held zero interval",
+     "yaml": "trigger: button.held\noptions:\n  interval: 0\ntarget:\n  entity_id: event.btn\n", "steps": []},
+    {"kind": "trigger", "name": "button held max interval",
+     "yaml": "trigger: button.held\noptions:\n  interval: 30\ntarget:\n  entity_id: event.btn\n", "steps": []},
+    {"kind": "trigger", "name": "doorbell rang",
+     "yaml": "trigger: doorbell.rang\ntarget:\n  entity_id: [event.bell, event.btn]\n",
+     "steps": [
+         _st("event.bell", "2026-06-15T12:00:01+00:00", {"event_type": "ring"}),
+         _st("event.bell", "2026-06-15T12:00:02+00:00", {"event_type": "other"}),
+         _st("event.btn", "2026-06-15T12:00:03+00:00", {"event_type": "ring"}),
+     ]},
+    {"kind": "trigger", "name": "climate hvac mode changed",
+     "yaml": "trigger: climate.hvac_mode_changed\noptions:\n  hvac_mode: [heat, cool]\n  behavior: first\n  for: 2\n"
+             "target:\n  entity_id: [climate.c, climate.t]\n",
+     "steps": [
+         _st("climate.t", "off"),
+         _st("climate.c", "heat"),
+         {"advance": 3},
+         _st("climate.t", "cool"),
+         _st("climate.c", "off"),
+         _st("climate.c", "cool"),
+         {"advance": 3},
+     ]},
+    {"kind": "trigger", "name": "climate hvac mode bad",
+     "yaml": "trigger: climate.hvac_mode_changed\noptions:\n  hvac_mode: bogus\ntarget:\n  entity_id: climate.c\n", "steps": []},
+    {"kind": "trigger", "name": "counter triggers",
+     "yaml": "- trigger: counter.incremented\n  target:\n    entity_id: counter.c2\n"
+             "- trigger: counter.decremented\n  target:\n    entity_id: counter.c2\n"
+             "- trigger: counter.maximum_reached\n  target:\n    entity_id: counter.c2\n"
+             "- trigger: counter.minimum_reached\n  target:\n    entity_id: counter.c2\n"
+             "- trigger: counter.reset\n  target:\n    entity_id: counter.c2\n",
+     "steps": [
+         _st("counter.c2", "4"),
+         _st("counter.c2", "5"),
+         _st("counter.c2", "2"),
+         _st("counter.c2", "1"),
+         _st("counter.c2", "0"),
+         _st("counter.c2", "unavailable"),
+         _st("counter.c2", "2"),
+     ]},
+    {"kind": "trigger", "name": "timer remaining time reached",
+     "yaml": "trigger: timer.remaining_time_reached\noptions:\n  remaining:\n    seconds: 10\ntarget:\n  entity_id: timer.t\n",
+     "steps": [
+         _st("timer.t", "active", {"finishes_at": "2026-06-15T12:00:30+00:00"}),
+         {"advance": 15},
+         {"advance": 6},
+         _st("timer.t", "active", {"finishes_at": "2026-06-15T12:00:40+00:00"}),
+         _st("timer.t", "paused", {"finishes_at": None}),
+         {"advance": 25},
+         _st("timer.t", "active", {"finishes_at": "2026-06-15T12:00:50+00:00"}),
+         {"advance": 10},
+     ]},
+    {"kind": "trigger", "name": "timer remaining bad str",
+     "yaml": "trigger: timer.remaining_time_reached\noptions:\n  remaining: '00:00:10'\ntarget:\n  entity_id: timer.t\n", "steps": []},
+    {"kind": "trigger", "name": "sun elevation triggers",
+     "yaml": "- trigger: sun.elevation_changed\n  options:\n    threshold:\n      type: above\n      value:\n        entity: sensor.deg\n"
+             "- trigger: sun.elevation_crossed_threshold\n  options:\n    for: 3\n    threshold:\n      type: above\n      value:\n        number: 15\n",
+     "steps": [
+         _st("sun.sun", "above_horizon", {"elevation": 16.0}),
+         {"advance": 4},
+         _st("sun.sun", "above_horizon", {"elevation": 18.0}),
+         _st("sun.sun", "above_horizon", {"elevation": 12.0}),
+         _st("sun.sun", "above_horizon", {"elevation": 17.0}),
+         {"advance": 4},
+     ]},
+    {"kind": "trigger", "name": "sun elevation target rejected",
+     "yaml": "trigger: sun.elevation_changed\noptions:\n  threshold:\n    type: any\ntarget:\n  entity_id: sun.sun\n", "steps": []},
+    {"kind": "trigger", "name": "zone entered and left",
+     "yaml": "- trigger: zone.entered\n  options:\n    zone: zone.work\n    behavior: all\n  target:\n    entity_id: [person.p, device_tracker.dt]\n"
+             "- trigger: zone.left\n  options:\n    zone: zone.home\n  target:\n    entity_id: [person.p, device_tracker.dt]\n",
+     "steps": [
+         _st("person.p", "not_home", {"in_zones": ["zone.work"]}),
+         _st("device_tracker.dt", "not_home", {"in_zones": ["zone.work"]}),
+         _st("person.p", "not_home", {"in_zones": ["zone.work", "zone.home"]}),
+         _st("person.p", "not_home", {"in_zones": []}),
+     ]},
+    {"kind": "trigger", "name": "zone occupancy triggers",
+     "yaml": "- trigger: zone.occupancy_detected\n  options:\n    zone: zone.work\n    for: 2\n"
+             "- trigger: zone.occupancy_cleared\n  options:\n    zone: zone.work\n",
+     "steps": [
+         _st("zone.work", "1"),
+         {"advance": 3},
+         _st("zone.work", "2"),
+         _st("zone.work", "0"),
+     ]},
+    {"kind": "trigger", "name": "zone bad zone",
+     "yaml": "trigger: zone.entered\noptions:\n  zone: light.a\ntarget:\n  entity_id: person.p\n", "steps": []},
+    {"kind": "trigger", "name": "zone occupancy target rejected",
+     "yaml": "trigger: zone.occupancy_detected\noptions:\n  zone: zone.work\ntarget:\n  entity_id: zone.work\n", "steps": []},
+    {"kind": "trigger", "name": "homeassistant new style triggers",
+     "yaml": "- trigger: homeassistant.restart_required\n"
+             "- trigger: homeassistant.host_reboot_required\n"
+             "- trigger: homeassistant.updated\n",
+     "steps": []},
+    {"kind": "trigger", "name": "homeassistant updated options rejected",
+     "yaml": "trigger: homeassistant.updated\noptions: {}\n", "steps": []},
+    {"kind": "trigger", "name": "homeassistant restart target rejected",
+     "yaml": "trigger: homeassistant.restart_required\ntarget:\n  entity_id: sun.sun\n", "steps": []},
+
+    {"kind": "condition", "name": "climate is hvac mode",
+     "yaml": "condition: climate.is_hvac_mode\noptions:\n  hvac_mode: [heat, cool]\n  behavior: all\n  for: 2\n"
+             "target:\n  entity_id: [climate.c, climate.t]\n",
+     "steps": [CHK, _st("climate.c", "heat"), CHK, {"advance": 3}, CHK]},
+    {"kind": "condition", "name": "climate is hvac mode bad",
+     "yaml": "condition: climate.is_hvac_mode\noptions:\n  hvac_mode: bogus\ntarget:\n  entity_id: climate.c\n", "steps": []},
+    {"kind": "condition", "name": "sun conditions",
+     "yaml": "- condition: sun.is_up\n"
+             "- condition: sun.is_set\n"
+             "- condition: sun.is_ascending\n"
+             "- condition: sun.is_descending\n"
+             "- condition: sun.is_night\n"
+             "- condition: sun.is_morning_twilight\n"
+             "- condition: sun.is_morning_twilight\n  options:\n    type: civil\n"
+             "- condition: sun.is_evening_twilight\n  options:\n    type: astronomical\n"
+             "- condition: sun.is_golden_hour\n  options:\n    period: morning\n"
+             "- condition: sun.is_blue_hour\n  options:\n    period: evening\n"
+             "- condition: sun.is_midnight_sun\n"
+             "- condition: sun.is_polar_night\n"
+             "- condition: sun.elevation\n  options:\n    threshold:\n      type: above\n      value:\n        number: 5\n",
+     "steps": [
+         CHK,
+         {"advance": 2100},
+         CHK,
+         {"advance": 21600},
+         CHK,
+         {"advance": 28800},
+         CHK,
+         {"advance": 2400},
+         _st("sun.sun", "below_horizon", {"elevation": 3.0}),
+         CHK,
+         {"advance": 900},
+         CHK,
+         {"advance": 2100},
+         CHK,
+         {"location": [70, 20]},
+         CHK,
+         {"advance": 15552000},
+         CHK,
+     ]},
+    {"kind": "condition", "name": "sun twilight bad type",
+     "yaml": "condition: sun.is_morning_twilight\noptions:\n  type: bogus\n", "steps": []},
+    {"kind": "condition", "name": "sun golden hour bad period",
+     "yaml": "condition: sun.is_golden_hour\noptions:\n  period: noon\n", "steps": []},
+    {"kind": "condition", "name": "zone conditions",
+     "yaml": "- condition: zone.in_zone\n  options:\n    zone: zone.home\n    behavior: all\n  target:\n    entity_id: [person.p, device_tracker.dt]\n"
+             "- condition: zone.not_in_zone\n  options:\n    zone: zone.work\n  target:\n    entity_id: [person.p, device_tracker.dt]\n"
+             "- condition: zone.occupancy_is_detected\n  options:\n    zone: zone.work\n    for: 2\n"
+             "- condition: zone.occupancy_is_not_detected\n  options:\n    zone: zone.work\n",
+     "steps": [
+         CHK,
+         _st("device_tracker.dt", "home", {"in_zones": ["zone.home"]}),
+         _st("zone.work", "2"),
+         CHK,
+         {"advance": 3},
+         CHK,
+     ]},
+    {"kind": "condition", "name": "zone condition bad zone",
+     "yaml": "condition: zone.in_zone\noptions:\n  zone: light.a\ntarget:\n  entity_id: person.p\n", "steps": []},
+    {"kind": "condition", "name": "homeassistant conditions",
+     "yaml": "- condition: homeassistant.restart_required\n"
+             "- condition: homeassistant.host_reboot_required\n",
+     "steps": [CHK]},
+    {"kind": "condition", "name": "homeassistant condition extra option",
+     "yaml": "condition: homeassistant.restart_required\noptions:\n  extra: 1\n", "steps": []},
 ]
 
 
@@ -1747,6 +1952,9 @@ async def record_entity(cap):
                         remove = None
                     elif "area" in step:
                         er.async_get(hass).async_update_entity(step["area"][0], area_id=step["area"][1])
+                    elif "location" in step:
+                        lat, lon = step["location"]
+                        await hass.config.async_update(latitude=lat, longitude=lon)
                     elif "check" in step:
                         results = []
                         for c in checkers:

@@ -8147,5 +8147,2941 @@
   "steps": [],
   "error": "Invalid condition 'door.is_ajar' specified at '[0]'",
   "issues": []
+ },
+ {
+  "name": "button pressed",
+  "kind": "trigger",
+  "yaml": "trigger: button.pressed\ntarget:\n  entity_id: [button.b, input_button.ib, event.btn, event.btn_start, event.e]\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "button.b": [
+       "2026-06-15T12:00:01+00:00",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "button.pressed",
+        "description": "state of button.b",
+        "entity_id": "button.b",
+        "from_state": {
+         "!state": [
+          "button.b",
+          "unknown",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "button.b",
+          "2026-06-15T12:00:01+00:00",
+          {}
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "input_button.ib": [
+       "2026-06-15T12:00:02+00:00",
+       {}
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "button.pressed",
+        "description": "state of input_button.ib",
+        "entity_id": "input_button.ib",
+        "from_state": {
+         "!state": [
+          "input_button.ib",
+          "unknown",
+          {}
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "input_button.ib",
+          "2026-06-15T12:00:02+00:00",
+          {}
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "event.btn": [
+       "2026-06-15T12:00:03+00:00",
+       {
+        "device_class": "button",
+        "event_type": "single_press",
+        "event_types": [
+         "single_press",
+         "press_end",
+         "long_press_start",
+         "long_press_end"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "button.pressed",
+        "description": "state of event.btn",
+        "entity_id": "event.btn",
+        "from_state": {
+         "!state": [
+          "event.btn",
+          "unknown",
+          {
+           "device_class": "button",
+           "event_type": null,
+           "event_types": [
+            "single_press",
+            "press_end",
+            "long_press_start",
+            "long_press_end"
+           ]
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "event.btn",
+          "2026-06-15T12:00:03+00:00",
+          {
+           "device_class": "button",
+           "event_type": "single_press",
+           "event_types": [
+            "single_press",
+            "press_end",
+            "long_press_start",
+            "long_press_end"
+           ]
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "event.btn": [
+       "2026-06-15T12:00:04+00:00",
+       {
+        "device_class": "button",
+        "event_type": "press_end",
+        "event_types": [
+         "single_press",
+         "press_end",
+         "long_press_start",
+         "long_press_end"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "event.btn": [
+       "unavailable",
+       {
+        "device_class": "button",
+        "event_type": null,
+        "event_types": [
+         "single_press",
+         "press_end",
+         "long_press_start",
+         "long_press_end"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "event.btn": [
+       "2026-06-15T12:00:05+00:00",
+       {
+        "device_class": "button",
+        "event_type": "single_press",
+        "event_types": [
+         "single_press",
+         "press_end",
+         "long_press_start",
+         "long_press_end"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "event.btn_start": [
+       "2026-06-15T12:00:06+00:00",
+       {
+        "device_class": "button",
+        "event_type": "press_start",
+        "event_types": [
+         "press_start",
+         "long_press_end"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "button.pressed",
+        "description": "state of event.btn_start",
+        "entity_id": "event.btn_start",
+        "from_state": {
+         "!state": [
+          "event.btn_start",
+          "unknown",
+          {
+           "device_class": "button",
+           "event_type": null,
+           "event_types": [
+            "press_start",
+            "long_press_end"
+           ]
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "event.btn_start",
+          "2026-06-15T12:00:06+00:00",
+          {
+           "device_class": "button",
+           "event_type": "press_start",
+           "event_types": [
+            "press_start",
+            "long_press_end"
+           ]
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "event.e": [
+       "2026-06-15T12:00:07+00:00",
+       {
+        "event_type": "press",
+        "event_types": [
+         "press",
+         "hold"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "button.pressed",
+    "options": {},
+    "target": {
+     "entity_id": [
+      "button.b",
+      "input_button.ib",
+      "event.btn",
+      "event.btn_start",
+      "event.e"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "button held and hold_ended",
+  "kind": "trigger",
+  "yaml": "- trigger: button.held\n  options:\n    interval: 2\n  target:\n    entity_id: [event.btn, event.btn_start]\n- trigger: button.hold_ended\n  target:\n    entity_id: [event.btn, event.btn_start]\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "event.btn": [
+       "2026-06-15T12:00:01+00:00",
+       {
+        "device_class": "button",
+        "event_type": "long_press_start",
+        "event_types": [
+         "single_press",
+         "press_end",
+         "long_press_start",
+         "long_press_end"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "button.held",
+        "description": "state of event.btn",
+        "entity_id": "event.btn",
+        "from_state": {
+         "!state": [
+          "event.btn",
+          "unknown",
+          {
+           "device_class": "button",
+           "event_type": null,
+           "event_types": [
+            "single_press",
+            "press_end",
+            "long_press_start",
+            "long_press_end"
+           ]
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "event.btn",
+          "2026-06-15T12:00:01+00:00",
+          {
+           "device_class": "button",
+           "event_type": "long_press_start",
+           "event_types": [
+            "single_press",
+            "press_end",
+            "long_press_start",
+            "long_press_end"
+           ]
+          }
+         ]
+        },
+        "repeat_count": 0
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 2
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "button.held",
+        "description": "hold of event.btn",
+        "entity_id": "event.btn",
+        "from_state": {
+         "!state": [
+          "event.btn",
+          "unknown",
+          {
+           "device_class": "button",
+           "event_type": null,
+           "event_types": [
+            "single_press",
+            "press_end",
+            "long_press_start",
+            "long_press_end"
+           ]
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "event.btn",
+          "2026-06-15T12:00:01+00:00",
+          {
+           "device_class": "button",
+           "event_type": "long_press_start",
+           "event_types": [
+            "single_press",
+            "press_end",
+            "long_press_start",
+            "long_press_end"
+           ]
+          }
+         ]
+        },
+        "repeat_count": 1
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "event.btn": [
+       "2026-06-15T12:00:01+00:00",
+       {
+        "device_class": "button",
+        "event_type": "long_press_start",
+        "event_types": [
+         "single_press",
+         "press_end",
+         "long_press_start",
+         "long_press_end"
+        ],
+        "extra": 1
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 2
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "button.held",
+        "description": "hold of event.btn",
+        "entity_id": "event.btn",
+        "from_state": {
+         "!state": [
+          "event.btn",
+          "unknown",
+          {
+           "device_class": "button",
+           "event_type": null,
+           "event_types": [
+            "single_press",
+            "press_end",
+            "long_press_start",
+            "long_press_end"
+           ]
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "event.btn",
+          "2026-06-15T12:00:01+00:00",
+          {
+           "device_class": "button",
+           "event_type": "long_press_start",
+           "event_types": [
+            "single_press",
+            "press_end",
+            "long_press_start",
+            "long_press_end"
+           ]
+          }
+         ]
+        },
+        "repeat_count": 2
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "event.btn": [
+       "2026-06-15T12:00:06+00:00",
+       {
+        "device_class": "button",
+        "event_type": "long_press_end",
+        "event_types": [
+         "single_press",
+         "press_end",
+         "long_press_start",
+         "long_press_end"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "1",
+        "idx": "1",
+        "alias": null,
+        "platform": "button.hold_ended",
+        "description": "state of event.btn",
+        "entity_id": "event.btn",
+        "from_state": {
+         "!state": [
+          "event.btn",
+          "2026-06-15T12:00:01+00:00",
+          {
+           "device_class": "button",
+           "event_type": "long_press_start",
+           "event_types": [
+            "single_press",
+            "press_end",
+            "long_press_start",
+            "long_press_end"
+           ],
+           "extra": 1
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "event.btn",
+          "2026-06-15T12:00:06+00:00",
+          {
+           "device_class": "button",
+           "event_type": "long_press_end",
+           "event_types": [
+            "single_press",
+            "press_end",
+            "long_press_start",
+            "long_press_end"
+           ]
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "event.btn_start": [
+       "2026-06-15T12:00:10+00:00",
+       {
+        "device_class": "button",
+        "event_type": "long_press_end",
+        "event_types": [
+         "press_start",
+         "long_press_end"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "button.held",
+        "description": "state of event.btn_start",
+        "entity_id": "event.btn_start",
+        "from_state": {
+         "!state": [
+          "event.btn_start",
+          "unknown",
+          {
+           "device_class": "button",
+           "event_type": null,
+           "event_types": [
+            "press_start",
+            "long_press_end"
+           ]
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "event.btn_start",
+          "2026-06-15T12:00:10+00:00",
+          {
+           "device_class": "button",
+           "event_type": "long_press_end",
+           "event_types": [
+            "press_start",
+            "long_press_end"
+           ]
+          }
+         ]
+        },
+        "repeat_count": 0
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "button.held",
+    "options": {
+     "interval": {
+      "!timedelta": 2.0
+     }
+    },
+    "target": {
+     "entity_id": [
+      "event.btn",
+      "event.btn_start"
+     ]
+    }
+   },
+   {
+    "platform": "button.hold_ended",
+    "options": {},
+    "target": {
+     "entity_id": [
+      "event.btn",
+      "event.btn_start"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "button held zero interval",
+  "kind": "trigger",
+  "yaml": "trigger: button.held\noptions:\n  interval: 0\ntarget:\n  entity_id: event.btn\n",
+  "steps": [],
+  "error": "value must be higher than 0:00:00 at '[0].options.interval'",
+  "issues": []
+ },
+ {
+  "name": "button held max interval",
+  "kind": "trigger",
+  "yaml": "trigger: button.held\noptions:\n  interval: 30\ntarget:\n  entity_id: event.btn\n",
+  "steps": [],
+  "error": "value must be lower than 0:00:30 at '[0].options.interval'",
+  "issues": []
+ },
+ {
+  "name": "doorbell rang",
+  "kind": "trigger",
+  "yaml": "trigger: doorbell.rang\ntarget:\n  entity_id: [event.bell, event.btn]\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "event.bell": [
+       "2026-06-15T12:00:01+00:00",
+       {
+        "device_class": "doorbell",
+        "event_type": "ring",
+        "event_types": [
+         "ring"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "doorbell.rang",
+        "description": "state of event.bell",
+        "entity_id": "event.bell",
+        "from_state": {
+         "!state": [
+          "event.bell",
+          "unknown",
+          {
+           "device_class": "doorbell",
+           "event_type": null,
+           "event_types": [
+            "ring"
+           ]
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "event.bell",
+          "2026-06-15T12:00:01+00:00",
+          {
+           "device_class": "doorbell",
+           "event_type": "ring",
+           "event_types": [
+            "ring"
+           ]
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "event.bell": [
+       "2026-06-15T12:00:02+00:00",
+       {
+        "device_class": "doorbell",
+        "event_type": "other",
+        "event_types": [
+         "ring"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "event.btn": [
+       "2026-06-15T12:00:03+00:00",
+       {
+        "device_class": "button",
+        "event_type": "ring",
+        "event_types": [
+         "single_press",
+         "press_end",
+         "long_press_start",
+         "long_press_end"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "doorbell.rang",
+    "options": {},
+    "target": {
+     "entity_id": [
+      "event.bell",
+      "event.btn"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "climate hvac mode changed",
+  "kind": "trigger",
+  "yaml": "trigger: climate.hvac_mode_changed\noptions:\n  hvac_mode: [heat, cool]\n  behavior: first\n  for: 2\ntarget:\n  entity_id: [climate.c, climate.t]\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "climate.t": [
+       "off",
+       {
+        "current_temperature": 20,
+        "temperature": 21,
+        "temperature_unit": "°C",
+        "humidity": 45,
+        "current_humidity": 40
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "climate.c": [
+       "heat",
+       {
+        "hvac_action": "off"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "climate.hvac_mode_changed",
+        "description": "state of climate.c",
+        "entity_id": "climate.c",
+        "from_state": {
+         "!state": [
+          "climate.c",
+          "off",
+          {
+           "hvac_action": "off"
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "climate.c",
+          "heat",
+          {
+           "hvac_action": "off"
+          }
+         ]
+        },
+        "for": {
+         "!timedelta": 2.0
+        }
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "climate.t": [
+       "cool",
+       {
+        "current_temperature": 20,
+        "temperature": 21,
+        "temperature_unit": "°C",
+        "humidity": 45,
+        "current_humidity": 40
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "climate.c": [
+       "off",
+       {
+        "hvac_action": "off"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "climate.c": [
+       "cool",
+       {
+        "hvac_action": "off"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "climate.hvac_mode_changed",
+    "options": {
+     "hvac_mode": [
+      "heat",
+      "cool"
+     ],
+     "behavior": "first",
+     "for": {
+      "!timedelta": 2.0
+     }
+    },
+    "target": {
+     "entity_id": [
+      "climate.c",
+      "climate.t"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "climate hvac mode bad",
+  "kind": "trigger",
+  "yaml": "trigger: climate.hvac_mode_changed\noptions:\n  hvac_mode: bogus\ntarget:\n  entity_id: climate.c\n",
+  "steps": [],
+  "error": "expected HVACMode or one of 'off', 'heat', 'cool', 'heat_cool', 'auto', 'dry', 'fan_only' at '[0].options.hvac_mode[0]'",
+  "issues": []
+ },
+ {
+  "name": "counter triggers",
+  "kind": "trigger",
+  "yaml": "- trigger: counter.incremented\n  target:\n    entity_id: counter.c2\n- trigger: counter.decremented\n  target:\n    entity_id: counter.c2\n- trigger: counter.maximum_reached\n  target:\n    entity_id: counter.c2\n- trigger: counter.minimum_reached\n  target:\n    entity_id: counter.c2\n- trigger: counter.reset\n  target:\n    entity_id: counter.c2\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "counter.c2": [
+       "4",
+       {
+        "initial": 1,
+        "minimum": 0,
+        "maximum": 5
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "counter.incremented",
+        "description": "state of counter.c2",
+        "entity_id": "counter.c2",
+        "from_state": {
+         "!state": [
+          "counter.c2",
+          "3",
+          {
+           "initial": 1,
+           "minimum": 0,
+           "maximum": 5
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "counter.c2",
+          "4",
+          {
+           "initial": 1,
+           "minimum": 0,
+           "maximum": 5
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "counter.c2": [
+       "5",
+       {
+        "initial": 1,
+        "minimum": 0,
+        "maximum": 5
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "counter.incremented",
+        "description": "state of counter.c2",
+        "entity_id": "counter.c2",
+        "from_state": {
+         "!state": [
+          "counter.c2",
+          "4",
+          {
+           "initial": 1,
+           "minimum": 0,
+           "maximum": 5
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "counter.c2",
+          "5",
+          {
+           "initial": 1,
+           "minimum": 0,
+           "maximum": 5
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     },
+     {
+      "vars": {
+       "trigger": {
+        "id": "2",
+        "idx": "2",
+        "alias": null,
+        "platform": "counter.maximum_reached",
+        "description": "state of counter.c2",
+        "entity_id": "counter.c2",
+        "from_state": {
+         "!state": [
+          "counter.c2",
+          "4",
+          {
+           "initial": 1,
+           "minimum": 0,
+           "maximum": 5
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "counter.c2",
+          "5",
+          {
+           "initial": 1,
+           "minimum": 0,
+           "maximum": 5
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "counter.c2": [
+       "2",
+       {
+        "initial": 1,
+        "minimum": 0,
+        "maximum": 5
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "1",
+        "idx": "1",
+        "alias": null,
+        "platform": "counter.decremented",
+        "description": "state of counter.c2",
+        "entity_id": "counter.c2",
+        "from_state": {
+         "!state": [
+          "counter.c2",
+          "5",
+          {
+           "initial": 1,
+           "minimum": 0,
+           "maximum": 5
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "counter.c2",
+          "2",
+          {
+           "initial": 1,
+           "minimum": 0,
+           "maximum": 5
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "counter.c2": [
+       "1",
+       {
+        "initial": 1,
+        "minimum": 0,
+        "maximum": 5
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "1",
+        "idx": "1",
+        "alias": null,
+        "platform": "counter.decremented",
+        "description": "state of counter.c2",
+        "entity_id": "counter.c2",
+        "from_state": {
+         "!state": [
+          "counter.c2",
+          "2",
+          {
+           "initial": 1,
+           "minimum": 0,
+           "maximum": 5
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "counter.c2",
+          "1",
+          {
+           "initial": 1,
+           "minimum": 0,
+           "maximum": 5
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     },
+     {
+      "vars": {
+       "trigger": {
+        "id": "4",
+        "idx": "4",
+        "alias": null,
+        "platform": "counter.reset",
+        "description": "state of counter.c2",
+        "entity_id": "counter.c2",
+        "from_state": {
+         "!state": [
+          "counter.c2",
+          "2",
+          {
+           "initial": 1,
+           "minimum": 0,
+           "maximum": 5
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "counter.c2",
+          "1",
+          {
+           "initial": 1,
+           "minimum": 0,
+           "maximum": 5
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "counter.c2": [
+       "0",
+       {
+        "initial": 1,
+        "minimum": 0,
+        "maximum": 5
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "1",
+        "idx": "1",
+        "alias": null,
+        "platform": "counter.decremented",
+        "description": "state of counter.c2",
+        "entity_id": "counter.c2",
+        "from_state": {
+         "!state": [
+          "counter.c2",
+          "1",
+          {
+           "initial": 1,
+           "minimum": 0,
+           "maximum": 5
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "counter.c2",
+          "0",
+          {
+           "initial": 1,
+           "minimum": 0,
+           "maximum": 5
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     },
+     {
+      "vars": {
+       "trigger": {
+        "id": "3",
+        "idx": "3",
+        "alias": null,
+        "platform": "counter.minimum_reached",
+        "description": "state of counter.c2",
+        "entity_id": "counter.c2",
+        "from_state": {
+         "!state": [
+          "counter.c2",
+          "1",
+          {
+           "initial": 1,
+           "minimum": 0,
+           "maximum": 5
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "counter.c2",
+          "0",
+          {
+           "initial": 1,
+           "minimum": 0,
+           "maximum": 5
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "counter.c2": [
+       "unavailable",
+       {
+        "initial": 1,
+        "minimum": 0,
+        "maximum": 5
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "counter.c2": [
+       "2",
+       {
+        "initial": 1,
+        "minimum": 0,
+        "maximum": 5
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "counter.incremented",
+    "options": {},
+    "target": {
+     "entity_id": [
+      "counter.c2"
+     ]
+    }
+   },
+   {
+    "platform": "counter.decremented",
+    "options": {},
+    "target": {
+     "entity_id": [
+      "counter.c2"
+     ]
+    }
+   },
+   {
+    "platform": "counter.maximum_reached",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "counter.c2"
+     ]
+    }
+   },
+   {
+    "platform": "counter.minimum_reached",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "counter.c2"
+     ]
+    }
+   },
+   {
+    "platform": "counter.reset",
+    "options": {
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "counter.c2"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "timer remaining time reached",
+  "kind": "trigger",
+  "yaml": "trigger: timer.remaining_time_reached\noptions:\n  remaining:\n    seconds: 10\ntarget:\n  entity_id: timer.t\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "timer.t": [
+       "active",
+       {
+        "last_transition": null,
+        "finishes_at": "2026-06-15T12:00:30+00:00"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 15
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 6
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "timer.remaining_time_reached",
+        "description": "time remaining of timer.t",
+        "entity_id": "timer.t",
+        "to_state": {
+         "!state": [
+          "timer.t",
+          "active",
+          {
+           "last_transition": null,
+           "finishes_at": "2026-06-15T12:00:30+00:00"
+          }
+         ]
+        },
+        "remaining": {
+         "!timedelta": 10.0
+        }
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "timer.t": [
+       "active",
+       {
+        "last_transition": null,
+        "finishes_at": "2026-06-15T12:00:40+00:00"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "timer.t": [
+       "paused",
+       {
+        "last_transition": null,
+        "finishes_at": null
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 25
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "timer.t": [
+       "active",
+       {
+        "last_transition": null,
+        "finishes_at": "2026-06-15T12:00:50+00:00"
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 10
+    },
+    "calls": [],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "timer.remaining_time_reached",
+    "options": {
+     "remaining": {
+      "!timedelta": 10.0
+     }
+    },
+    "target": {
+     "entity_id": [
+      "timer.t"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "timer remaining bad str",
+  "kind": "trigger",
+  "yaml": "trigger: timer.remaining_time_reached\noptions:\n  remaining: '00:00:10'\ntarget:\n  entity_id: timer.t\n",
+  "steps": [],
+  "error": "expected dict at '[0].options.remaining'",
+  "issues": []
+ },
+ {
+  "name": "sun elevation triggers",
+  "kind": "trigger",
+  "yaml": "- trigger: sun.elevation_changed\n  options:\n    threshold:\n      type: above\n      value:\n        entity: sensor.deg\n- trigger: sun.elevation_crossed_threshold\n  options:\n    for: 3\n    threshold:\n      type: above\n      value:\n        number: 15\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "sun.sun": [
+       "above_horizon",
+       {
+        "elevation": 16.0
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "sun.elevation_changed",
+        "description": "state of sun.sun",
+        "entity_id": "sun.sun",
+        "from_state": {
+         "!state": [
+          "sun.sun",
+          "above_horizon",
+          {
+           "elevation": 10.0
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sun.sun",
+          "above_horizon",
+          {
+           "elevation": 16.0
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 4
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "1",
+        "idx": "1",
+        "alias": null,
+        "platform": "sun.elevation_crossed_threshold",
+        "description": "state of sun.sun",
+        "entity_id": "sun.sun",
+        "from_state": {
+         "!state": [
+          "sun.sun",
+          "above_horizon",
+          {
+           "elevation": 10.0
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sun.sun",
+          "above_horizon",
+          {
+           "elevation": 16.0
+          }
+         ]
+        },
+        "for": {
+         "!timedelta": 3.0
+        }
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sun.sun": [
+       "above_horizon",
+       {
+        "elevation": 18.0
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "sun.elevation_changed",
+        "description": "state of sun.sun",
+        "entity_id": "sun.sun",
+        "from_state": {
+         "!state": [
+          "sun.sun",
+          "above_horizon",
+          {
+           "elevation": 16.0
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sun.sun",
+          "above_horizon",
+          {
+           "elevation": 18.0
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sun.sun": [
+       "above_horizon",
+       {
+        "elevation": 12.0
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "sun.sun": [
+       "above_horizon",
+       {
+        "elevation": 17.0
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "sun.elevation_changed",
+        "description": "state of sun.sun",
+        "entity_id": "sun.sun",
+        "from_state": {
+         "!state": [
+          "sun.sun",
+          "above_horizon",
+          {
+           "elevation": 12.0
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sun.sun",
+          "above_horizon",
+          {
+           "elevation": 17.0
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 4
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "1",
+        "idx": "1",
+        "alias": null,
+        "platform": "sun.elevation_crossed_threshold",
+        "description": "state of sun.sun",
+        "entity_id": "sun.sun",
+        "from_state": {
+         "!state": [
+          "sun.sun",
+          "above_horizon",
+          {
+           "elevation": 12.0
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "sun.sun",
+          "above_horizon",
+          {
+           "elevation": 17.0
+          }
+         ]
+        },
+        "for": {
+         "!timedelta": 3.0
+        }
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "sun.elevation_changed",
+    "options": {
+     "threshold": {
+      "type": "above",
+      "value": {
+       "entity": "sensor.deg"
+      }
+     }
+    }
+   },
+   {
+    "platform": "sun.elevation_crossed_threshold",
+    "options": {
+     "for": {
+      "!timedelta": 3.0
+     },
+     "threshold": {
+      "type": "above",
+      "value": {
+       "number": 15.0
+      }
+     }
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "sun elevation target rejected",
+  "kind": "trigger",
+  "yaml": "trigger: sun.elevation_changed\noptions:\n  threshold:\n    type: any\ntarget:\n  entity_id: sun.sun\n",
+  "steps": [],
+  "error": "not a valid option at '[0].target'",
+  "issues": []
+ },
+ {
+  "name": "zone entered and left",
+  "kind": "trigger",
+  "yaml": "- trigger: zone.entered\n  options:\n    zone: zone.work\n    behavior: all\n  target:\n    entity_id: [person.p, device_tracker.dt]\n- trigger: zone.left\n  options:\n    zone: zone.home\n  target:\n    entity_id: [person.p, device_tracker.dt]\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "person.p": [
+       "not_home",
+       {
+        "in_zones": [
+         "zone.work"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "1",
+        "idx": "1",
+        "alias": null,
+        "platform": "zone.left",
+        "description": "state of person.p",
+        "entity_id": "person.p",
+        "from_state": {
+         "!state": [
+          "person.p",
+          "home",
+          {
+           "in_zones": [
+            "zone.home"
+           ]
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "person.p",
+          "not_home",
+          {
+           "in_zones": [
+            "zone.work"
+           ]
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "device_tracker.dt": [
+       "not_home",
+       {
+        "in_zones": [
+         "zone.work"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "zone.entered",
+        "description": "state of device_tracker.dt",
+        "entity_id": "device_tracker.dt",
+        "from_state": {
+         "!state": [
+          "device_tracker.dt",
+          "not_home",
+          {
+           "in_zones": []
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "device_tracker.dt",
+          "not_home",
+          {
+           "in_zones": [
+            "zone.work"
+           ]
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "person.p": [
+       "not_home",
+       {
+        "in_zones": [
+         "zone.work",
+         "zone.home"
+        ]
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "person.p": [
+       "not_home",
+       {
+        "in_zones": []
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "1",
+        "idx": "1",
+        "alias": null,
+        "platform": "zone.left",
+        "description": "state of person.p",
+        "entity_id": "person.p",
+        "from_state": {
+         "!state": [
+          "person.p",
+          "not_home",
+          {
+           "in_zones": [
+            "zone.work",
+            "zone.home"
+           ]
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "person.p",
+          "not_home",
+          {
+           "in_zones": []
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "zone.entered",
+    "options": {
+     "zone": "zone.work",
+     "behavior": "all"
+    },
+    "target": {
+     "entity_id": [
+      "person.p",
+      "device_tracker.dt"
+     ]
+    }
+   },
+   {
+    "platform": "zone.left",
+    "options": {
+     "zone": "zone.home",
+     "behavior": "each"
+    },
+    "target": {
+     "entity_id": [
+      "person.p",
+      "device_tracker.dt"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "zone occupancy triggers",
+  "kind": "trigger",
+  "yaml": "- trigger: zone.occupancy_detected\n  options:\n    zone: zone.work\n    for: 2\n- trigger: zone.occupancy_cleared\n  options:\n    zone: zone.work\n",
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "zone.work": [
+       "1",
+       {
+        "latitude": 33.0,
+        "longitude": -117.0,
+        "radius": 100
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "0",
+        "idx": "0",
+        "alias": null,
+        "platform": "zone.occupancy_detected",
+        "description": "state of zone.work",
+        "entity_id": "zone.work",
+        "from_state": {
+         "!state": [
+          "zone.work",
+          "0",
+          {
+           "latitude": 33.0,
+           "longitude": -117.0,
+           "radius": 100
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "zone.work",
+          "1",
+          {
+           "latitude": 33.0,
+           "longitude": -117.0,
+           "radius": 100
+          }
+         ]
+        },
+        "for": {
+         "!timedelta": 2.0
+        }
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "zone.work": [
+       "2",
+       {
+        "latitude": 33.0,
+        "longitude": -117.0,
+        "radius": 100
+       }
+      ]
+     }
+    },
+    "calls": [],
+    "logs": []
+   },
+   {
+    "step": {
+     "set": {
+      "zone.work": [
+       "0",
+       {
+        "latitude": 33.0,
+        "longitude": -117.0,
+        "radius": 100
+       }
+      ]
+     }
+    },
+    "calls": [
+     {
+      "vars": {
+       "trigger": {
+        "id": "1",
+        "idx": "1",
+        "alias": null,
+        "platform": "zone.occupancy_cleared",
+        "description": "state of zone.work",
+        "entity_id": "zone.work",
+        "from_state": {
+         "!state": [
+          "zone.work",
+          "2",
+          {
+           "latitude": 33.0,
+           "longitude": -117.0,
+           "radius": 100
+          }
+         ]
+        },
+        "to_state": {
+         "!state": [
+          "zone.work",
+          "0",
+          {
+           "latitude": 33.0,
+           "longitude": -117.0,
+           "radius": 100
+          }
+         ]
+        },
+        "for": null
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": []
+   }
+  ],
+  "validated": [
+   {
+    "platform": "zone.occupancy_detected",
+    "options": {
+     "zone": "zone.work",
+     "for": {
+      "!timedelta": 2.0
+     }
+    },
+    "target": {
+     "entity_id": [
+      "zone.work"
+     ]
+    }
+   },
+   {
+    "platform": "zone.occupancy_cleared",
+    "options": {
+     "zone": "zone.work"
+    },
+    "target": {
+     "entity_id": [
+      "zone.work"
+     ]
+    }
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "zone bad zone",
+  "kind": "trigger",
+  "yaml": "trigger: zone.entered\noptions:\n  zone: light.a\ntarget:\n  entity_id: person.p\n",
+  "steps": [],
+  "error": "Entity ID 'light.a' does not belong to domain 'zone' at '[0].options.zone'",
+  "issues": []
+ },
+ {
+  "name": "zone occupancy target rejected",
+  "kind": "trigger",
+  "yaml": "trigger: zone.occupancy_detected\noptions:\n  zone: zone.work\ntarget:\n  entity_id: zone.work\n",
+  "steps": [],
+  "error": "not a valid option at '[0].target'",
+  "issues": []
+ },
+ {
+  "name": "homeassistant new style triggers",
+  "kind": "trigger",
+  "yaml": "- trigger: homeassistant.restart_required\n- trigger: homeassistant.host_reboot_required\n- trigger: homeassistant.updated\n",
+  "steps": [],
+  "validated": [
+   {
+    "platform": "homeassistant.restart_required",
+    "options": {}
+   },
+   {
+    "platform": "homeassistant.host_reboot_required",
+    "options": {}
+   },
+   {
+    "platform": "homeassistant.updated"
+   }
+  ],
+  "issues": [],
+  "attached": true,
+  "init_logs": [
+   "INFO Initialized trigger"
+  ]
+ },
+ {
+  "name": "homeassistant updated options rejected",
+  "kind": "trigger",
+  "yaml": "trigger: homeassistant.updated\noptions: {}\n",
+  "steps": [],
+  "error": "not a valid option at '[0].options'",
+  "issues": []
+ },
+ {
+  "name": "homeassistant restart target rejected",
+  "kind": "trigger",
+  "yaml": "trigger: homeassistant.restart_required\ntarget:\n  entity_id: sun.sun\n",
+  "steps": [],
+  "error": "not a valid option at '[0].target'",
+  "issues": []
+ },
+ {
+  "name": "climate is hvac mode",
+  "kind": "condition",
+  "yaml": "condition: climate.is_hvac_mode\noptions:\n  hvac_mode: [heat, cool]\n  behavior: all\n  for: 2\ntarget:\n  entity_id: [climate.c, climate.t]\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "climate.c": [
+       "heat",
+       {
+        "hvac_action": "off"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false
+    ]
+   },
+   {
+    "step": {
+     "advance": 3
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "climate.is_hvac_mode",
+    "options": {
+     "hvac_mode": [
+      "heat",
+      "cool"
+     ],
+     "behavior": "all",
+     "for": {
+      "!timedelta": 2.0
+     }
+    },
+    "target": {
+     "entity_id": [
+      "climate.c",
+      "climate.t"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "climate is hvac mode bad",
+  "kind": "condition",
+  "yaml": "condition: climate.is_hvac_mode\noptions:\n  hvac_mode: bogus\ntarget:\n  entity_id: climate.c\n",
+  "steps": [],
+  "error": "expected HVACMode or one of 'off', 'heat', 'cool', 'heat_cool', 'auto', 'dry', 'fan_only' at '[0].options.hvac_mode[0]'",
+  "issues": []
+ },
+ {
+  "name": "sun conditions",
+  "kind": "condition",
+  "yaml": "- condition: sun.is_up\n- condition: sun.is_set\n- condition: sun.is_ascending\n- condition: sun.is_descending\n- condition: sun.is_night\n- condition: sun.is_morning_twilight\n- condition: sun.is_morning_twilight\n  options:\n    type: civil\n- condition: sun.is_evening_twilight\n  options:\n    type: astronomical\n- condition: sun.is_golden_hour\n  options:\n    period: morning\n- condition: sun.is_blue_hour\n  options:\n    period: evening\n- condition: sun.is_midnight_sun\n- condition: sun.is_polar_night\n- condition: sun.elevation\n  options:\n    threshold:\n      type: above\n      value:\n        number: 5\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false,
+     true,
+     true,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ]
+   },
+   {
+    "step": {
+     "advance": 2100
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false,
+     true,
+     true,
+     false,
+     false,
+     true,
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     true
+    ]
+   },
+   {
+    "step": {
+     "advance": 21600
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ]
+   },
+   {
+    "step": {
+     "advance": 28800
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ]
+   },
+   {
+    "step": {
+     "advance": 2400
+    }
+   },
+   {
+    "step": {
+     "set": {
+      "sun.sun": [
+       "below_horizon",
+       {
+        "elevation": 3.0
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false,
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "step": {
+     "advance": 900
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false,
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "step": {
+     "advance": 2100
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false,
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "step": {
+     "location": [
+      70,
+      20
+     ]
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "step": {
+     "advance": 15552000
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false,
+     true,
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "sun.is_up",
+    "options": {}
+   },
+   {
+    "condition": "sun.is_set",
+    "options": {}
+   },
+   {
+    "condition": "sun.is_ascending",
+    "options": {}
+   },
+   {
+    "condition": "sun.is_descending",
+    "options": {}
+   },
+   {
+    "condition": "sun.is_night",
+    "options": {}
+   },
+   {
+    "condition": "sun.is_morning_twilight",
+    "options": {
+     "type": "any"
+    }
+   },
+   {
+    "condition": "sun.is_morning_twilight",
+    "options": {
+     "type": "civil"
+    }
+   },
+   {
+    "condition": "sun.is_evening_twilight",
+    "options": {
+     "type": "astronomical"
+    }
+   },
+   {
+    "condition": "sun.is_golden_hour",
+    "options": {
+     "period": "morning"
+    }
+   },
+   {
+    "condition": "sun.is_blue_hour",
+    "options": {
+     "period": "evening"
+    }
+   },
+   {
+    "condition": "sun.is_midnight_sun",
+    "options": {}
+   },
+   {
+    "condition": "sun.is_polar_night",
+    "options": {}
+   },
+   {
+    "condition": "sun.elevation",
+    "options": {
+     "threshold": {
+      "type": "above",
+      "value": {
+       "number": 5.0
+      }
+     },
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "sun.sun"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "sun twilight bad type",
+  "kind": "condition",
+  "yaml": "condition: sun.is_morning_twilight\noptions:\n  type: bogus\n",
+  "steps": [],
+  "error": "value must be one of ['any', 'astronomical', 'civil', 'nautical'] at '[0].options.type'",
+  "issues": []
+ },
+ {
+  "name": "sun golden hour bad period",
+  "kind": "condition",
+  "yaml": "condition: sun.is_golden_hour\noptions:\n  period: noon\n",
+  "steps": [],
+  "error": "value must be one of ['any', 'evening', 'morning'] at '[0].options.period'",
+  "issues": []
+ },
+ {
+  "name": "zone conditions",
+  "kind": "condition",
+  "yaml": "- condition: zone.in_zone\n  options:\n    zone: zone.home\n    behavior: all\n  target:\n    entity_id: [person.p, device_tracker.dt]\n- condition: zone.not_in_zone\n  options:\n    zone: zone.work\n  target:\n    entity_id: [person.p, device_tracker.dt]\n- condition: zone.occupancy_is_detected\n  options:\n    zone: zone.work\n    for: 2\n- condition: zone.occupancy_is_not_detected\n  options:\n    zone: zone.work\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false,
+     true,
+     false,
+     true
+    ]
+   },
+   {
+    "step": {
+     "set": {
+      "device_tracker.dt": [
+       "home",
+       {
+        "in_zones": [
+         "zone.home"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "set": {
+      "zone.work": [
+       "2",
+       {
+        "latitude": 33.0,
+        "longitude": -117.0,
+        "radius": 100
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true,
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "step": {
+     "advance": 3
+    }
+   },
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     true,
+     true,
+     true,
+     false
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "zone.in_zone",
+    "options": {
+     "zone": "zone.home",
+     "behavior": "all"
+    },
+    "target": {
+     "entity_id": [
+      "person.p",
+      "device_tracker.dt"
+     ]
+    }
+   },
+   {
+    "condition": "zone.not_in_zone",
+    "options": {
+     "zone": "zone.work",
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "person.p",
+      "device_tracker.dt"
+     ]
+    }
+   },
+   {
+    "condition": "zone.occupancy_is_detected",
+    "options": {
+     "zone": "zone.work",
+     "for": {
+      "!timedelta": 2.0
+     },
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "zone.work"
+     ]
+    }
+   },
+   {
+    "condition": "zone.occupancy_is_not_detected",
+    "options": {
+     "zone": "zone.work",
+     "behavior": "any"
+    },
+    "target": {
+     "entity_id": [
+      "zone.work"
+     ]
+    }
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "zone condition bad zone",
+  "kind": "condition",
+  "yaml": "condition: zone.in_zone\noptions:\n  zone: light.a\ntarget:\n  entity_id: person.p\n",
+  "steps": [],
+  "error": "Entity ID 'light.a' does not belong to domain 'zone' at '[0].options.zone'",
+  "issues": []
+ },
+ {
+  "name": "homeassistant conditions",
+  "kind": "condition",
+  "yaml": "- condition: homeassistant.restart_required\n- condition: homeassistant.host_reboot_required\n",
+  "steps": [
+   {
+    "step": {
+     "check": {}
+    },
+    "results": [
+     false,
+     false
+    ]
+   }
+  ],
+  "validated": [
+   {
+    "condition": "homeassistant.restart_required",
+    "options": {}
+   },
+   {
+    "condition": "homeassistant.host_reboot_required",
+    "options": {}
+   }
+  ],
+  "issues": []
+ },
+ {
+  "name": "homeassistant condition extra option",
+  "kind": "condition",
+  "yaml": "condition: homeassistant.restart_required\noptions:\n  extra: 1\n",
+  "steps": [],
+  "error": "not a valid option at '[0].options.extra'",
+  "issues": []
  }
 ]

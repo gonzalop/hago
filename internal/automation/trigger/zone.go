@@ -80,8 +80,95 @@ func zoneClasses() map[string]*class {
 		},
 		attach: attachLegacyZone,
 	}
-	return map[string]*class{"_": legacy, "entered_zone": nil, "left_zone": nil, "occupancy_detected": nil,
-		"occupancy_cleared": nil}
+	return map[string]*class{
+		"_":                  legacy,
+		"entered":            zoneEnteredLeft(true),
+		"left":               zoneEnteredLeft(false),
+		"occupancy_detected": zoneOccupancy(true),
+		"occupancy_cleared":  zoneOccupancy(false),
+	}
+}
+
+func zoneEnteredLeft(entered bool) *class {
+	specs := specsOf("person", "device_tracker")
+	t := &entityTrigger{
+		specs:           specs,
+		optionsRequired: true,
+		options: func(e *Env) schema.Validator {
+			return e.entityOptions(false, f(req("zone"), cv.EntityDomain("zone")))
+		},
+		configure: func(_ *Env, o *pyval.Dict) *entityTrigger {
+			z, _ := o.GetStr("zone")
+			zoneID := pyval.Str(z)
+			inZone := func(st *core.State) bool {
+				inZones, ok := st.Attributes.GetStr("in_zones")
+				if !ok || inZones == nil || !pyval.Truthy(inZones) {
+					return false
+				}
+				found, _ := pyval.Contains(inZones, zoneID)
+				return found
+			}
+			return &entityTrigger{
+				specs: specs,
+				validState: func(st *core.State) bool {
+					m := inZone(st)
+					if entered {
+						return m
+					}
+					return !m
+				},
+				validTransition: func(from, _ *core.State) bool {
+					m := inZone(from)
+					if entered {
+						return !m
+					}
+					return m
+				},
+			}
+		},
+	}
+	return t.class()
+}
+
+func zoneOccupancy(detected bool) *class {
+	t := &entityTrigger{
+		specs: specsOf("zone"),
+		validState: func(st *core.State) bool {
+			n, ok := condition.ParseIntState(st.State)
+			if !ok {
+				return false
+			}
+			if detected {
+				return n.Sign() > 0
+			}
+			return n.Sign() == 0
+		},
+		validTransition: func(from, _ *core.State) bool {
+			n, ok := condition.ParseIntState(from.State)
+			occupied := ok && n.Sign() > 0
+			if detected {
+				return !occupied
+			}
+			return occupied
+		},
+	}
+	opts := optionsSchema(true, schema.NewDict(schema.PreventExtra,
+		f(req("zone"), cv.EntityDomain("zone")),
+		f(opt("for"), cv.PositiveTimePeriod),
+	).Validate)
+	return &class{
+		validate: func(e *Env, config *pyval.Dict) (*pyval.Dict, error) {
+			out, err := opts(e, config)
+			if err != nil {
+				return nil, err
+			}
+			od, _ := out.GetStr("options")
+			z, _ := od.(*pyval.Dict).GetStr("zone")
+			_ = out.Set("target", pyval.DictOf("entity_id", pyval.NewList(z)))
+			return out, nil
+		},
+		attachTarget: t.attach,
+	}
 }
 
 // attachLegacyZone is LegacyZoneTrigger.async_attach_runner.

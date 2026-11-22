@@ -5,6 +5,8 @@ import (
 	"sync"
 	"time"
 
+	"github.com/gonzalop/hago/internal/automation/condition"
+	acv "github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
@@ -260,7 +262,35 @@ func legacySunClass() *class {
 	}
 }
 
+func sunElevationChanged(n *condition.Numeric) *class {
+	opts := optionsSchema(true, schema.NewDict(schema.PreventExtra,
+		f(req("threshold"), n.Selector("changed")),
+	).Validate)
+	t := numericChanged(n, false)
+	return &class{
+		validate: opts,
+		attach: func(e *Env, o *pyval.Dict, run Runner, info *Info) (func(), error) {
+			return t.attach(e, o, pyval.DictOf("entity_id", pyval.NewList("sun.sun")), run, info)
+		},
+	}
+}
+
+func sunElevationCrossed(n *condition.Numeric) *class {
+	opts := optionsSchema(true, schema.NewDict(schema.PreventExtra,
+		f(req("threshold"), n.Selector("crossed")),
+		f(opt("for"), acv.PositiveTimePeriod),
+	).Validate)
+	t := numericCrossed(n, false)
+	return &class{
+		validate: opts,
+		attach: func(e *Env, o *pyval.Dict, run Runner, info *Info) (func(), error) {
+			return t.attach(e, o, pyval.DictOf("entity_id", pyval.NewList("sun.sun")), run, info)
+		},
+	}
+}
+
 func sunClasses() map[string]*class {
+	el := &condition.Numeric{Specs: attrSpec("sun", "elevation"), ValidUnit: "°"}
 	return map[string]*class{
 		"_":                           legacySunClass(),
 		"sunrise":                     astralClass(sun.EventSunrise),
@@ -277,7 +307,7 @@ func sunClasses() map[string]*class {
 		"midnight_sun_ended":          polarClass("midnight_sun_ended", sun.EventMidnight, false),
 		"polar_night_started":         polarClass("polar_night_started", sun.EventNoon, false),
 		"polar_night_ended":           polarClass("polar_night_ended", sun.EventNoon, true),
-		"elevation_changed":           nil,
-		"elevation_crossed_threshold": nil,
+		"elevation_changed":           sunElevationChanged(el),
+		"elevation_crossed_threshold": sunElevationCrossed(el),
 	}
 }
