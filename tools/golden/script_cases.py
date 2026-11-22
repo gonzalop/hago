@@ -460,6 +460,217 @@ RUN_CASES = [
      "steps": [{"run": {"trigger": {"id": "b"}}}, {"run": {"trigger": {"id": "c"}}}, {"run": None}]},
     {"name": "condition in sequence", "sequence": "- sequence:\n    - condition: \"{{ false }}\"\n    - event: inner\n- event: outer\n",
      "steps": [{"run": None}]},
+    {"name": "choose", "sequence": """
+- choose:
+    - alias: Is one
+      conditions: "{{ x == 1 }}"
+      sequence:
+        - event: one
+    - conditions:
+        - condition: template
+          value_template: "{{ x == 2 }}"
+        - condition: state
+          entity_id: light.a
+          state: "on"
+      sequence:
+        - event: two
+          event_data: {x: "{{ x }}"}
+  default:
+    - event: other
+- event: after
+""", "steps": [{"run": {"x": 1}}, {"run": {"x": 2}}, {"set": ["light.a", "on"]}, {"run": {"x": 2}}, {"run": {"x": 3}}]},
+    {"name": "choose alias no default", "sequence": "- alias: Pick\n  choose:\n    - conditions: \"{{ false }}\"\n      sequence: [{event: a}]\n- event: after\n",
+     "steps": [{"run": None}]},
+    {"name": "choose condition error", "sequence": """
+- choose:
+    - conditions:
+        - condition: state
+          entity_id: light.missing
+          state: "on"
+      sequence: [{event: a}]
+    - conditions: "{{ true }}"
+      sequence: [{event: b}]
+""", "steps": [{"run": None}]},
+    {"name": "choose stop inside", "sequence": "- choose:\n    - conditions: \"{{ true }}\"\n      sequence:\n        - stop: inner\n- event: after\n",
+     "steps": [{"run": None}]},
+    {"name": "choose condition fail inside", "sequence": "- choose:\n    - conditions: \"{{ true }}\"\n      sequence:\n        - condition: \"{{ false }}\"\n        - event: a\n- event: after\n",
+     "steps": [{"run": None}]},
+    {"name": "choose delay", "sequence": "- choose:\n    - conditions: \"{{ true }}\"\n      sequence:\n        - event: a\n        - delay: 3\n        - event: b\n- event: after\n",
+     "steps": [{"run": None}, {"advance": 3}]},
+    {"name": "if then else", "sequence": """
+- if:
+    - "{{ x > 0 }}"
+    - condition: state
+      entity_id: light.a
+      state: "on"
+  then:
+    - event: then
+  else:
+    - event: else
+- event: after
+""", "steps": [{"run": {"x": 1}}, {"set": ["light.a", "on"]}, {"run": {"x": 1}}, {"run": {"x": 0}}]},
+    {"name": "if no else", "sequence": "- if: \"{{ x }}\"\n  then:\n    - event: then\n- event: after\n",
+     "steps": [{"run": {"x": True}}, {"run": {"x": False}}]},
+    {"name": "if condition error", "sequence": "- if:\n    - condition: numeric_state\n      entity_id: sensor.none\n      above: 1\n  then: [{event: then}]\n  else: [{event: else}]\n",
+     "steps": [{"run": None}]},
+    {"name": "if variables", "sequence": """
+- variables: {n: 1}
+- if: "{{ true }}"
+  then:
+    - variables: {n: 2, inner: 3}
+- event: after
+  event_data: {n: "{{ n }}", inner: "{{ inner | default('none') }}"}
+""", "steps": [{"run": None}]},
+    {"name": "repeat count", "sequence": """
+- repeat:
+    count: 3
+    sequence:
+      - event: iter
+        event_data: {i: "{{ repeat.index }}", first: "{{ repeat.first }}", last: "{{ repeat.last }}"}
+- event: after
+  event_data: {repeat: "{{ repeat is defined }}"}
+""", "steps": [{"run": None}]},
+    {"name": "repeat count template", "sequence": "- alias: Loop\n  repeat:\n    count: \"{{ n }}\"\n    sequence:\n      - event: iter\n        event_data: {i: \"{{ repeat.index }}\"}\n",
+     "steps": [{"run": {"n": 2}}, {"run": {"n": "2"}}, {"run": {"n": 0}}, {"run": {"n": "x"}}, {"run": {"n": 2.7}}]},
+    {"name": "repeat count template error", "sequence": "- repeat:\n    count: \"{{ 1 / 0 }}\"\n    sequence: [{event: iter}]\n- event: after\n",
+     "steps": [{"run": None}]},
+    {"name": "repeat for each", "sequence": """
+- repeat:
+    for_each:
+      - a
+      - "{{ b }}"
+      - {k: 1}
+    sequence:
+      - event: iter
+        event_data: {item: "{{ repeat.item }}", i: "{{ repeat.index }}", last: "{{ repeat.last }}"}
+""", "steps": [{"run": {"b": "bee"}}]},
+    {"name": "repeat for each template", "sequence": "- repeat:\n    for_each: \"{{ items }}\"\n    sequence:\n      - event: iter\n        event_data: {item: \"{{ repeat.item }}\"}\n- event: after\n",
+     "steps": [{"run": {"items": [1, None, "z"]}}, {"run": {"items": []}}, {"run": {"items": "abc"}}, {"run": {"items": {"a": 1}}}]},
+    {"name": "repeat for each error", "sequence": "- repeat:\n    for_each: \"{{ 1 / 0 }}\"\n    sequence: [{event: iter}]\n", "steps": [{"run": None}]},
+    {"name": "repeat while", "sequence": """
+- variables: {n: 0}
+- repeat:
+    while:
+      - "{{ repeat.index <= 3 }}"
+      - condition: state
+        entity_id: light.a
+        state: "off"
+    sequence:
+      - event: iter
+        event_data: {i: "{{ repeat.index }}", first: "{{ repeat.first }}", last: "{{ repeat.last is defined }}"}
+      - variables: {n: "{{ n + 1 }}"}
+- event: after
+  event_data: {n: "{{ n }}"}
+""", "steps": [{"set": ["light.a", "off"]}, {"run": None}, {"set": ["light.a", "on"]}, {"run": None}]},
+    {"name": "repeat while error", "sequence": "- repeat:\n    while:\n      - condition: state\n        entity_id: light.none\n        state: \"on\"\n    sequence: [{event: iter}]\n- event: after\n",
+     "steps": [{"run": None}]},
+    {"name": "repeat until", "sequence": """
+- repeat:
+    until: "{{ repeat.index >= 2 }}"
+    sequence:
+      - event: iter
+        event_data: {i: "{{ repeat.index }}"}
+- repeat:
+    until:
+      - condition: state
+        entity_id: light.none
+        state: "on"
+    sequence:
+      - event: once
+""", "steps": [{"run": None}]},
+    {"name": "repeat nested", "sequence": """
+- repeat:
+    count: 2
+    sequence:
+      - repeat:
+          for_each: [x, y]
+          sequence:
+            - event: iter
+              event_data: {item: "{{ repeat.item }}", i: "{{ repeat.index }}"}
+      - event: outer
+        event_data: {i: "{{ repeat.index }}"}
+""", "steps": [{"run": None}]},
+    {"name": "repeat stop", "sequence": "- repeat:\n    count: 5\n    sequence:\n      - event: iter\n        event_data: {i: \"{{ repeat.index }}\"}\n      - delay: 2\n- event: after\n",
+     "steps": [{"run": None}, {"advance": 2}, {"stop": True}, {"advance": 10}]},
+    {"name": "repeat stop inside", "sequence": "- repeat:\n    count: 3\n    sequence:\n      - event: iter\n      - stop: out\n- event: after\n",
+     "steps": [{"run": None}]},
+    {"name": "parallel", "sequence": """
+- parallel:
+    - sequence:
+        - event: a1
+        - delay: 2
+        - event: a2
+      alias: First
+    - - event: b1
+      - delay: 1
+      - event: b2
+    - event: c
+- event: after
+""", "steps": [{"run": None}, {"advance": 1}, {"advance": 1}]},
+    {"name": "parallel variables", "sequence": """
+- variables: {shared: 0}
+- parallel:
+    - - variables: {shared: 1, mine: a}
+      - event: a
+        event_data: {shared: "{{ shared }}", mine: "{{ mine }}"}
+    - - delay: 1
+      - event: b
+        event_data: {shared: "{{ shared }}", mine: "{{ mine | default('none') }}"}
+- event: after
+  event_data: {shared: "{{ shared }}", mine: "{{ mine | default('none') }}"}
+""", "steps": [{"run": None}, {"advance": 1}]},
+    {"name": "parallel error", "sequence": """
+- parallel:
+    - - event: a
+      - stop: broken
+        error: true
+    - - delay: 1
+      - event: b
+- event: after
+""", "steps": [{"run": None}, {"advance": 1}]},
+    {"name": "parallel stop", "sequence": "- parallel:\n    - - delay: 5\n      - event: a\n    - - delay: 3\n      - event: b\n- event: after\n",
+     "steps": [{"run": None}, {"advance": 1}, {"stop": True}, {"advance": 10}]},
+    {"name": "parallel disabled branch", "sequence": "- parallel:\n    - sequence: [{event: a}]\n      enabled: false\n    - sequence: [{event: b}]\n",
+     "steps": [{"run": None}]},
+    {"name": "parallel response", "sequence": "- parallel:\n    - - set_conversation_response: from a\n    - - delay: 1\n      - set_conversation_response: from b\n",
+     "steps": [{"run": None}, {"advance": 1}]},
+    {"name": "wait template true", "sequence": "- wait_template: \"{{ true }}\"\n- event: after\n  event_data: {wait: \"{{ wait }}\"}\n",
+     "steps": [{"run": None}]},
+    {"name": "wait template", "sequence": """
+- wait_template: "{{ is_state('light.a', 'on') }}"
+  alias: Wait for light
+- event: after
+  event_data: {completed: "{{ wait.completed }}", remaining: "{{ wait.remaining }}"}
+""", "steps": [{"run": None}, {"advance": 3}, {"set": ["light.a", "dim"]}, {"set": ["light.a", "on"]}]},
+    {"name": "wait template timeout", "sequence": """
+- wait_template: "{{ is_state('light.a', 'on') }}"
+  timeout: 5
+- event: after
+  event_data: {completed: "{{ wait.completed }}", remaining: "{{ wait.remaining }}"}
+""", "steps": [{"run": None}, {"advance": 2}, {"set": ["light.a", "on"]}, {"set": ["light.a", "off"]}, {"run": None}, {"advance": 5}]},
+    {"name": "wait template timeout abort", "sequence": """
+- wait_template: "{{ is_state('light.a', 'on') }}"
+  timeout: "{{ t }}"
+  continue_on_timeout: false
+- event: after
+""", "steps": [{"run": {"t": 2}}, {"advance": 2}, {"run": {"t": 0}}, {"run": {"t": "x"}}]},
+    {"name": "wait template zero timeout", "sequence": "- wait_template: \"{{ false }}\"\n  timeout: 0\n- event: after\n  event_data: {wait: \"{{ wait }}\"}\n",
+     "steps": [{"run": None}]},
+    {"name": "wait template error", "sequence": "- wait_template: \"{{ 1 / 0 }}\"\n- event: after\n", "steps": [{"run": None}]},
+    {"name": "wait template stop", "sequence": "- wait_template: \"{{ is_state('light.a', 'on') }}\"\n- event: after\n",
+     "steps": [{"run": None}, {"stop": True}, {"set": ["light.a", "on"]}]},
+    {"name": "wait template parallel", "sequence": """
+- parallel:
+    - - wait_template: "{{ is_state('light.a', 'on') }}"
+        timeout: 4
+      - event: a
+        event_data: {wait: "{{ wait }}"}
+    - - wait_template: "{{ is_state('light.b', 'on') }}"
+      - event: b
+        event_data: {wait: "{{ wait }}"}
+- event: after
+  event_data: {wait: "{{ wait | default('none') }}"}
+""", "steps": [{"run": None}, {"advance": 1}, {"set": ["light.a", "on"]}, {"set": ["light.b", "on"]}]},
     {"name": "condition state for", "sequence": "- condition: state\n  entity_id: light.a\n  state: \"on\"\n  for: \"{{ secs }}\"\n- event: after\n",
      "steps": [{"set": ["light.a", "on"]}, {"advance": 5}, {"run": {"secs": 10}}, {"run": {"secs": 4}}, {"run": {"secs": "x"}}]},
 ]

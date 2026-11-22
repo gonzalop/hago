@@ -2,6 +2,8 @@ package core
 
 import (
 	"context"
+	"strings"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -47,5 +49,46 @@ func TestWaitDone(t *testing.T) {
 	}
 	if i := h.Wait(context.Background(), NewFuture(), f); i != 1 {
 		t.Errorf("Wait = %d, want 1", i)
+	}
+}
+
+func TestGoEager(t *testing.T) {
+	h := New(Options{})
+	var order []string
+	var mu sync.Mutex
+	add := func(s string) {
+		mu.Lock()
+		order = append(order, s)
+		mu.Unlock()
+	}
+	release := NewFuture()
+	h.Go(context.Background(), func(ctx context.Context) {
+		for _, name := range []string{"a", "b"} {
+			h.GoEager(ctx, func(ctx context.Context) {
+				// A nested goroutine counts: the branch is idle only
+				// once it parks too.
+				inner := NewFuture()
+				h.Go(ctx, func(ctx context.Context) {
+					add(name + "1")
+					h.Wait(ctx, release)
+					add(name + "2")
+					inner.Set()
+				})
+				h.Wait(ctx, inner)
+			})
+			add(name + " started")
+		}
+	})
+	h.BlockTillDone()
+	mu.Lock()
+	got := strings.Join(order, ",")
+	mu.Unlock()
+	if want := "a1,a started,b1,b started"; got != want {
+		t.Fatalf("order %s, want %s", got, want)
+	}
+	release.Set()
+	h.BlockTillDone()
+	if len(order) != 6 {
+		t.Fatalf("order %v", order)
 	}
 }

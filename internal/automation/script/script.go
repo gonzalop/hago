@@ -173,7 +173,7 @@ type Script struct {
 	lastTriggered  time.Time
 	unloaded       bool
 	queue          queueLock
-	sequences      map[int]*Script
+	steps          map[int]*stepData                 // the prepared nested scripts of steps
 	conditions     map[*pyval.Dict]condition.Checker // _condition_cache
 }
 
@@ -194,7 +194,7 @@ func (e *Engine) New(sequence *pyval.List, name, domain string, o Options) *Scri
 		runningDescription: o.RunningDescription, logger: o.Logger, logExceptions: !o.NoLogExceptions,
 		mode: o.Mode, maxRuns: o.Max, maxExceeded: o.MaxExceeded, topLevel: !o.notTopLevel,
 		enabled: !o.disabled, variables: o.Variables, changeListener: o.ChangeListener,
-		sequences: map[int]*Script{},
+		steps: map[int]*stepData{},
 	}
 	if sequence != nil {
 		for _, a := range sequence.Items {
@@ -449,16 +449,20 @@ func (s *Script) Unload(ctx context.Context) {
 func (s *Script) unload() {
 	s.mu.Lock()
 	s.unloaded = true
-	subs := s.sequences
-	s.sequences = map[int]*Script{}
+	steps := s.steps
+	s.steps = map[int]*stepData{}
 	s.mu.Unlock()
 	if s.topLevel {
 		s.e.mu.Lock()
 		delete(s.e.scripts, s)
 		s.e.mu.Unlock()
 	}
-	for _, sub := range subs {
-		sub.unload()
+	for _, d := range steps {
+		for _, sub := range d.scripts {
+			if sub != nil {
+				sub.unload()
+			}
+		}
 	}
 }
 
@@ -475,28 +479,6 @@ func (s *Script) subScript(seq any, name string, enabled bool) *Script {
 			s.changed()
 		}
 	}
-	return sub
-}
-
-// sequenceScript is _async_get_sequence_script.
-func (s *Script) sequenceScript(step int) *Script {
-	s.mu.Lock()
-	sub := s.sequences[step]
-	s.mu.Unlock()
-	if sub != nil {
-		return sub
-	}
-	action := s.Sequence[step]
-	name := aliasOr(action, fmt.Sprintf("Sequence action at step %d", step+1))
-	seq, _ := action.GetStr("sequence")
-	sub = s.subScript(seq, s.Name+": "+name, true)
-	s.mu.Lock()
-	if cur := s.sequences[step]; cur != nil {
-		sub = cur
-	} else {
-		s.sequences[step] = sub
-	}
-	s.mu.Unlock()
 	return sub
 }
 
@@ -527,7 +509,14 @@ func (q *queueLock) acquire(ctx context.Context, h *core.Hass, stop *core.Future
 	q.waiters = append(q.waiters, f)
 	q.mu.Unlock()
 	if h.Wait(ctx, f, stop) == 0 {
-		return true
+		if !stop.Done() {
+			return true
+		}
+		// Script.stop sets the runs' stops one by one: the lock can
+		// arrive between them. In HA the stop wins (the interrupt
+		// cancels the acquire), so pass the lock on.
+		q.release()
+		return false
 	}
 	q.mu.Lock()
 	if i := slices.Index(q.waiters, f); i >= 0 {

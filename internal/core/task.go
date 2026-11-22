@@ -97,19 +97,61 @@ func (t *tasks) add(n int) {
 	t.mu.Unlock()
 }
 
+// group is a set of tracked goroutines started by GoEager, nested in
+// the group of the goroutine that started it (nil: none).
+type group struct {
+	parent *group
+	tasks
+}
+
+// rootGroup marks goroutines started by Go outside any group.
+var rootGroup = &group{}
+
 type taskKey struct{}
 
-// tracked reports whether ctx belongs to a goroutine started by Go.
-func tracked(ctx context.Context) bool { return ctx.Value(taskKey{}) != nil }
+// groupOf is the group of ctx's goroutine; nil when it is not tracked.
+func groupOf(ctx context.Context) *group {
+	g, _ := ctx.Value(taskKey{}).(*group)
+	return g
+}
+
+// addBusy adds n busy goroutines to the instance and to g and its parents.
+func (h *Hass) addBusy(g *group, n int) {
+	h.tasks.add(n)
+	for ; g != nil && g != rootGroup; g = g.parent {
+		g.add(n)
+	}
+}
 
 // Go runs fn on a tracked goroutine (hass.async_create_task): BlockTillDone
 // waits for it to finish or park in Wait. fn's ctx marks the goroutine as
 // tracked; pass it (or contexts derived from it) to Wait.
 func (h *Hass) Go(ctx context.Context, fn func(ctx context.Context)) {
-	h.tasks.add(1)
-	ctx = context.WithValue(ctx, taskKey{}, true)
+	g := groupOf(ctx)
+	if g == nil {
+		g = rootGroup
+	}
+	h.start(ctx, g, fn)
+}
+
+// GoEager is Go with eager_start: it returns once fn, and the goroutines
+// it started, have finished or are parked in Wait.
+func (h *Hass) GoEager(ctx context.Context, fn func(ctx context.Context)) {
+	g := &group{parent: groupOf(ctx)}
+	g.init()
+	h.start(ctx, g, fn)
+	g.mu.Lock()
+	for g.busy > 0 {
+		g.cond.Wait()
+	}
+	g.mu.Unlock()
+}
+
+func (h *Hass) start(ctx context.Context, g *group, fn func(ctx context.Context)) {
+	h.addBusy(g, 1)
+	ctx = context.WithValue(ctx, taskKey{}, g)
 	go func() {
-		defer h.tasks.add(-1)
+		defer h.addBusy(g, -1)
 		fn(ctx)
 	}()
 }
@@ -124,22 +166,22 @@ func (h *Hass) Wait(ctx context.Context, fs ...*Future) int {
 			return i
 		}
 	}
-	isTracked := tracked(ctx)
+	g := groupOf(ctx)
 	ch := make(chan int, 1)
 	var once sync.Once
 	removes := make([]func(), 0, len(fs))
 	for i, f := range fs {
 		removes = append(removes, f.onDone(func() {
 			once.Do(func() {
-				if isTracked {
-					h.tasks.add(1)
+				if g != nil {
+					h.addBusy(g, 1)
 				}
 				ch <- i
 			})
 		}))
 	}
-	if isTracked {
-		h.tasks.add(-1)
+	if g != nil {
+		h.addBusy(g, -1)
 	}
 	i := <-ch
 	for _, r := range removes {

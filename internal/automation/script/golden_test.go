@@ -14,6 +14,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/gonzalop/hago/internal/automation/condition"
 	"github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/hayaml"
@@ -234,7 +235,7 @@ func (valueError) Error() string { return "bad" }
 // pyErr is f"{type(err).__name__}: {err}".
 func pyErr(err error) string {
 	name := "Exception"
-	switch err.(type) {
+	switch e := err.(type) {
 	case *core.HomeAssistantError, *core.TranslatedError:
 		name = "HomeAssistantError"
 	case *core.ServiceNotFound:
@@ -247,6 +248,8 @@ func pyErr(err error) string {
 		name = "Invalid"
 	case valueError:
 		name = "ValueError"
+	case condition.Error:
+		name = condition.ClassName(e)
 	}
 	if errors.Is(err, ErrCancelled) {
 		return "CancelledError"

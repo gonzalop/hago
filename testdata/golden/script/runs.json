@@ -3417,6 +3417,2768 @@
   ]
  },
  {
+  "name": "choose",
+  "sequence": "\n- choose:\n    - alias: Is one\n      conditions: \"{{ x == 1 }}\"\n      sequence:\n        - event: one\n    - conditions:\n        - condition: template\n          value_template: \"{{ x == 2 }}\"\n        - condition: state\n          entity_id: light.a\n          state: \"on\"\n      sequence:\n        - event: two\n          event_data: {x: \"{{ x }}\"}\n  default:\n    - event: other\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "x": 1
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "one",
+      "data": {},
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Choose at step 1: Is one: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Choose at step 1: Is one: Executing step one",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "x": 1
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "x": 2
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "other",
+      "data": {},
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "WARNING homeassistant.helpers.script.test_name: Test Name: Error in 'choose[1]' evaluation: In 'state':\n  In 'state' condition: unknown entity light.a",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Choose at step 1: default: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Choose at step 1: default: Executing step other",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "x": 2
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "set": [
+      "light.a",
+      "on"
+     ]
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "x": 2
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "two",
+      "data": {
+       "x": 2
+      },
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Choose at step 1: choice 2: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Choose at step 1: choice 2: Executing step two",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 3,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "x": 2
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "x": 3
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "other",
+      "data": {},
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Choose at step 1: default: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Choose at step 1: default: Executing step other",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 4,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "x": 3
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "choose alias no default",
+  "sequence": "- alias: Pick\n  choose:\n    - conditions: \"{{ false }}\"\n      sequence: [{event: a}]\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "choose condition error",
+  "sequence": "\n- choose:\n    - conditions:\n        - condition: state\n          entity_id: light.missing\n          state: \"on\"\n      sequence: [{event: a}]\n    - conditions: \"{{ true }}\"\n      sequence: [{event: b}]\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "b",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "WARNING homeassistant.helpers.script.test_name: Test Name: Error in 'choose[0]' evaluation: In 'state':\n  In 'state' condition: unknown entity light.missing",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Choose at step 1: choice 2: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Choose at step 1: choice 2: Executing step b"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "choose stop inside",
+  "sequence": "- choose:\n    - conditions: \"{{ true }}\"\n      sequence:\n        - stop: inner\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Choose at step 1: choice 1: Running test script",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Choose at step 1: choice 1: Stop script sequence: inner"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "choose condition fail inside",
+  "sequence": "- choose:\n    - conditions: \"{{ true }}\"\n      sequence:\n        - condition: \"{{ false }}\"\n        - event: a\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Choose at step 1: choice 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Choose at step 1: choice 1: Test condition template: False",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "choose delay",
+  "sequence": "- choose:\n    - conditions: \"{{ true }}\"\n      sequence:\n        - event: a\n        - delay: 3\n        - event: b\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "a",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Choose at step 1: choice 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Choose at step 1: choice 1: Executing step a",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Choose at step 1: choice 1: Executing step delay 0:00:03"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:03"
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "b",
+      "data": {},
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Choose at step 1: choice 1: Executing step b",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "if then else",
+  "sequence": "\n- if:\n    - \"{{ x > 0 }}\"\n    - condition: state\n      entity_id: light.a\n      state: \"on\"\n  then:\n    - event: then\n  else:\n    - event: else\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "x": 1
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "else",
+      "data": {},
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "WARNING homeassistant.helpers.script.test_name: Test Name: Error in 'if[1]' evaluation: In 'state':\n  In 'state' condition: unknown entity light.a",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: If at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: If at step 1: Executing step else",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "x": 1
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "set": [
+      "light.a",
+      "on"
+     ]
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "x": 1
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "then",
+      "data": {},
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: If at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: If at step 1: Executing step then",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "x": 1
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "x": 0
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "else",
+      "data": {},
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: If at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: If at step 1: Executing step else",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 3,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "x": 0
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "if no else",
+  "sequence": "- if: \"{{ x }}\"\n  then:\n    - event: then\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "x": true
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "then",
+      "data": {},
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: If at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: If at step 1: Executing step then",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "x": true
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "x": false
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "x": false
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "if condition error",
+  "sequence": "- if:\n    - condition: numeric_state\n      entity_id: sensor.none\n      above: 1\n  then: [{event: then}]\n  else: [{event: else}]\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "else",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "WARNING homeassistant.helpers.script.test_name: Test Name: Error in 'if[0]' evaluation: In 'numeric_state':\n  In 'numeric_state' condition: unknown entity sensor.none",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: If at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: If at step 1: Executing step else"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "if variables",
+  "sequence": "\n- variables: {n: 1}\n- if: \"{{ true }}\"\n  then:\n    - variables: {n: 2, inner: 3}\n- event: after\n  event_data: {n: \"{{ n }}\", inner: \"{{ inner | default('none') }}\"}\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {
+       "n": 2,
+       "inner": 3
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step assigning variables",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: If at step 2: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: If at step 2: Executing step assigning variables",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "n": 2,
+        "inner": 3
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "repeat count",
+  "sequence": "\n- repeat:\n    count: 3\n    sequence:\n      - event: iter\n        event_data: {i: \"{{ repeat.index }}\", first: \"{{ repeat.first }}\", last: \"{{ repeat.last }}\"}\n- event: after\n  event_data: {repeat: \"{{ repeat is defined }}\"}\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "iter",
+      "data": {
+       "i": 1,
+       "first": true,
+       "last": false
+      },
+      "context": true
+     },
+     {
+      "type": "iter",
+      "data": {
+       "i": 2,
+       "first": false,
+       "last": false
+      },
+      "context": true
+     },
+     {
+      "type": "iter",
+      "data": {
+       "i": 3,
+       "first": false,
+       "last": true
+      },
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {
+       "repeat": false
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating sequence: Iteration 1 of 3",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating sequence: Iteration 2 of 3",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating sequence: Iteration 3 of 3",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "repeat count template",
+  "sequence": "- alias: Loop\n  repeat:\n    count: \"{{ n }}\"\n    sequence:\n      - event: iter\n        event_data: {i: \"{{ repeat.index }}\"}\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "n": 2
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "iter",
+      "data": {
+       "i": 1
+      },
+      "context": true
+     },
+     {
+      "type": "iter",
+      "data": {
+       "i": 2
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating Loop: Iteration 1 of 2",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Loop: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Loop: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating Loop: Iteration 2 of 2",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Loop: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Loop: Executing step iter"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "n": 2
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "n": "2"
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "iter",
+      "data": {
+       "i": 1
+      },
+      "context": true
+     },
+     {
+      "type": "iter",
+      "data": {
+       "i": 2
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating Loop: Iteration 1 of 2",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Loop: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Loop: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating Loop: Iteration 2 of 2",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Loop: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Loop: Executing step iter"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "n": "2"
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "n": 0
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script"
+    ],
+    "results": [
+     {
+      "run": 3,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "n": 0
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "n": "x"
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error rendering Test Name repeat count template: invalid literal for int() with base 10: 'x'"
+    ],
+    "results": [
+     {
+      "run": 4,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "n": "x"
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "n": 2.7
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "iter",
+      "data": {
+       "i": 1
+      },
+      "context": true
+     },
+     {
+      "type": "iter",
+      "data": {
+       "i": 2
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating Loop: Iteration 1 of 2",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Loop: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Loop: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating Loop: Iteration 2 of 2",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Loop: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Loop: Executing step iter"
+    ],
+    "results": [
+     {
+      "run": 5,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "n": 2.7
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "repeat count template error",
+  "sequence": "- repeat:\n    count: \"{{ 1 / 0 }}\"\n    sequence: [{event: iter}]\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error rendering Test Name repeat count template: ZeroDivisionError: division by zero"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "repeat for each",
+  "sequence": "\n- repeat:\n    for_each:\n      - a\n      - \"{{ b }}\"\n      - {k: 1}\n    sequence:\n      - event: iter\n        event_data: {item: \"{{ repeat.item }}\", i: \"{{ repeat.index }}\", last: \"{{ repeat.last }}\"}\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "b": "bee"
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "iter",
+      "data": {
+       "item": "a",
+       "i": 1,
+       "last": false
+      },
+      "context": true
+     },
+     {
+      "type": "iter",
+      "data": {
+       "item": "bee",
+       "i": 2,
+       "last": false
+      },
+      "context": true
+     },
+     {
+      "type": "iter",
+      "data": {
+       "item": {
+        "k": 1
+       },
+       "i": 3,
+       "last": true
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating sequence: Iteration 1 of 3 with item: 'a'",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating sequence: Iteration 2 of 3 with item: 'bee'",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating sequence: Iteration 3 of 3 with item: {'k': 1}",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Executing step iter"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "b": "bee"
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "repeat for each template",
+  "sequence": "- repeat:\n    for_each: \"{{ items }}\"\n    sequence:\n      - event: iter\n        event_data: {item: \"{{ repeat.item }}\"}\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "items": [
+       1,
+       null,
+       "z"
+      ]
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "iter",
+      "data": {
+       "item": 1
+      },
+      "context": true
+     },
+     {
+      "type": "iter",
+      "data": {
+       "item": ""
+      },
+      "context": true
+     },
+     {
+      "type": "iter",
+      "data": {
+       "item": "z"
+      },
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating sequence: Iteration 1 of 3 with item: 1",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating sequence: Iteration 2 of 3 with item: None",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating sequence: Iteration 3 of 3 with item: 'z'",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "items": [
+         1,
+         null,
+         "z"
+        ]
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "items": []
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "items": []
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "items": "abc"
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Repeat 'for_each' must be a list of items in Test Name, got: abc"
+    ],
+    "results": [
+     {
+      "run": 3,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "items": "abc"
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "items": {
+       "a": 1
+      }
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Repeat 'for_each' must be a list of items in Test Name, got: {'a': 1}"
+    ],
+    "results": [
+     {
+      "run": 4,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "items": {
+         "a": 1
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "repeat for each error",
+  "sequence": "- repeat:\n    for_each: \"{{ 1 / 0 }}\"\n    sequence: [{event: iter}]\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error rendering Test Name repeat for each items template: ZeroDivisionError: division by zero"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "repeat while",
+  "sequence": "\n- variables: {n: 0}\n- repeat:\n    while:\n      - \"{{ repeat.index <= 3 }}\"\n      - condition: state\n        entity_id: light.a\n        state: \"off\"\n    sequence:\n      - event: iter\n        event_data: {i: \"{{ repeat.index }}\", first: \"{{ repeat.first }}\", last: \"{{ repeat.last is defined }}\"}\n      - variables: {n: \"{{ n + 1 }}\"}\n- event: after\n  event_data: {n: \"{{ n }}\"}\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "set": [
+      "light.a",
+      "off"
+     ]
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "iter",
+      "data": {
+       "i": 1,
+       "first": true,
+       "last": false
+      },
+      "context": true
+     },
+     {
+      "type": "iter",
+      "data": {
+       "i": 2,
+       "first": false,
+       "last": false
+      },
+      "context": true
+     },
+     {
+      "type": "iter",
+      "data": {
+       "i": 3,
+       "first": false,
+       "last": false
+      },
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {
+       "n": 3
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step assigning variables",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating sequence: Iteration 1",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 2: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 2: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 2: Executing step assigning variables",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating sequence: Iteration 2",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 2: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 2: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 2: Executing step assigning variables",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating sequence: Iteration 3",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 2: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 2: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 2: Executing step assigning variables",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "n": 3
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "set": [
+      "light.a",
+      "on"
+     ]
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {
+       "n": 0
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step assigning variables",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "n": 0
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "repeat while error",
+  "sequence": "- repeat:\n    while:\n      - condition: state\n        entity_id: light.none\n        state: \"on\"\n    sequence: [{event: iter}]\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "WARNING homeassistant.helpers.script.test_name: Test Name: Error in 'while[0]' evaluation: In 'state':\n  In 'state' condition: unknown entity light.none",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "repeat until",
+  "sequence": "\n- repeat:\n    until: \"{{ repeat.index >= 2 }}\"\n    sequence:\n      - event: iter\n        event_data: {i: \"{{ repeat.index }}\"}\n- repeat:\n    until:\n      - condition: state\n        entity_id: light.none\n        state: \"on\"\n    sequence:\n      - event: once\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "iter",
+      "data": {
+       "i": 1
+      },
+      "context": true
+     },
+     {
+      "type": "iter",
+      "data": {
+       "i": 2
+      },
+      "context": true
+     },
+     {
+      "type": "once",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating sequence: Iteration 1",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating sequence: Iteration 2",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating sequence: Iteration 1",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 2: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 2: Executing step once",
+     "WARNING homeassistant.helpers.script.test_name: Test Name: Error in 'until[0]' evaluation: In 'state':\n  In 'state' condition: unknown entity light.none"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "repeat nested",
+  "sequence": "\n- repeat:\n    count: 2\n    sequence:\n      - repeat:\n          for_each: [x, y]\n          sequence:\n            - event: iter\n              event_data: {item: \"{{ repeat.item }}\", i: \"{{ repeat.index }}\"}\n      - event: outer\n        event_data: {i: \"{{ repeat.index }}\"}\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "iter",
+      "data": {
+       "item": "x",
+       "i": 1
+      },
+      "context": true
+     },
+     {
+      "type": "iter",
+      "data": {
+       "item": "y",
+       "i": 2
+      },
+      "context": true
+     },
+     {
+      "type": "outer",
+      "data": {
+       "i": 1
+      },
+      "context": true
+     },
+     {
+      "type": "iter",
+      "data": {
+       "item": "x",
+       "i": 1
+      },
+      "context": true
+     },
+     {
+      "type": "iter",
+      "data": {
+       "item": "y",
+       "i": 2
+      },
+      "context": true
+     },
+     {
+      "type": "outer",
+      "data": {
+       "i": 2
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating sequence: Iteration 1 of 2",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Repeating sequence: Iteration 1 of 2 with item: 'x'",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Repeat at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Repeat at step 1: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Repeating sequence: Iteration 2 of 2 with item: 'y'",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Repeat at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Repeat at step 1: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Executing step outer",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating sequence: Iteration 2 of 2",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Repeating sequence: Iteration 1 of 2 with item: 'x'",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Repeat at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Repeat at step 1: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Repeating sequence: Iteration 2 of 2 with item: 'y'",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Repeat at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Repeat at step 1: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Executing step outer"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "repeat stop",
+  "sequence": "- repeat:\n    count: 5\n    sequence:\n      - event: iter\n        event_data: {i: \"{{ repeat.index }}\"}\n      - delay: 2\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "iter",
+      "data": {
+       "i": 1
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating sequence: Iteration 1 of 5",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Executing step delay 0:00:02"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:02"
+   },
+   {
+    "step": {
+     "advance": 2
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "iter",
+      "data": {
+       "i": 2
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating sequence: Iteration 2 of 5",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Executing step iter",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Executing step delay 0:00:02"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:02"
+   },
+   {
+    "step": {
+     "stop": true
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [
+     {
+      "run": 1,
+      "error": "CancelledError"
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "advance": 10
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "repeat stop inside",
+  "sequence": "- repeat:\n    count: 3\n    sequence:\n      - event: iter\n      - stop: out\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "iter",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeating sequence: Iteration 1 of 3",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Executing step iter",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Repeat at step 1: Stop script sequence: out"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "parallel",
+  "sequence": "\n- parallel:\n    - sequence:\n        - event: a1\n        - delay: 2\n        - event: a2\n      alias: First\n    - - event: b1\n      - delay: 1\n      - event: b2\n    - event: c\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "a1",
+      "data": {},
+      "context": true
+     },
+     {
+      "type": "b1",
+      "data": {},
+      "context": true
+     },
+     {
+      "type": "c",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: First: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: First: Executing step a1",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: First: Executing step delay 0:00:02",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Executing step b1",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Executing step delay 0:00:01",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 3: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 3: Executing step c"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": null
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "b2",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Executing step b2"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": null
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "a2",
+      "data": {},
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: First: Executing step a2",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "parallel variables",
+  "sequence": "\n- variables: {shared: 0}\n- parallel:\n    - - variables: {shared: 1, mine: a}\n      - event: a\n        event_data: {shared: \"{{ shared }}\", mine: \"{{ mine }}\"}\n    - - delay: 1\n      - event: b\n        event_data: {shared: \"{{ shared }}\", mine: \"{{ mine | default('none') }}\"}\n- event: after\n  event_data: {shared: \"{{ shared }}\", mine: \"{{ mine | default('none') }}\"}\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "a",
+      "data": {
+       "shared": 1,
+       "mine": "a"
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step assigning variables",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 2: parallel 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 2: parallel 1: Executing step assigning variables",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 2: parallel 1: Executing step a",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 2: parallel 2: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 2: parallel 2: Executing step delay 0:00:01"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:01"
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "b",
+      "data": {
+       "shared": 1,
+       "mine": "a"
+      },
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {
+       "shared": 1,
+       "mine": "a"
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 2: parallel 2: Executing step b",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "shared": 1,
+        "mine": "a"
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "parallel error",
+  "sequence": "\n- parallel:\n    - - event: a\n      - stop: broken\n        error: true\n    - - delay: 1\n      - event: b\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "a",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 1: Executing step a",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 1: Error script sequence: broken",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Executing step delay 0:00:01"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:01"
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "b",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Executing step b"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "parallel stop",
+  "sequence": "- parallel:\n    - - delay: 5\n      - event: a\n    - - delay: 3\n      - event: b\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 1: Executing step delay 0:00:05",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Executing step delay 0:00:03"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:03"
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:03"
+   },
+   {
+    "step": {
+     "stop": true
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "advance": 10
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "parallel disabled branch",
+  "sequence": "- parallel:\n    - sequence: [{event: a}]\n      enabled: false\n    - sequence: [{event: b}]\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "b",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Skipping disabled script: Test Name: Parallel action at step 1: parallel 1",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Executing step b"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "parallel response",
+  "sequence": "- parallel:\n    - - set_conversation_response: from a\n    - - delay: 1\n      - set_conversation_response: from b\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 1: Executing step setting conversation response",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Executing step delay 0:00:01"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:01"
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Executing step setting conversation response"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "from b",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "wait template true",
+  "sequence": "- wait_template: \"{{ true }}\"\n- event: after\n  event_data: {wait: \"{{ wait }}\"}\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {
+       "wait": {
+        "remaining": null,
+        "completed": true
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step wait template",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "wait": {
+         "remaining": null,
+         "completed": true
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "wait template",
+  "sequence": "\n- wait_template: \"{{ is_state('light.a', 'on') }}\"\n  alias: Wait for light\n- event: after\n  event_data: {completed: \"{{ wait.completed }}\", remaining: \"{{ wait.remaining }}\"}\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step Wait for light"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "Wait for light"
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 1,
+    "last_action": "Wait for light"
+   },
+   {
+    "step": {
+     "set": [
+      "light.a",
+      "dim"
+     ]
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 1,
+    "last_action": "Wait for light"
+   },
+   {
+    "step": {
+     "set": [
+      "light.a",
+      "on"
+     ]
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {
+       "completed": true,
+       "remaining": null
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "wait": {
+         "remaining": null,
+         "completed": true
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "wait template timeout",
+  "sequence": "\n- wait_template: \"{{ is_state('light.a', 'on') }}\"\n  timeout: 5\n- event: after\n  event_data: {completed: \"{{ wait.completed }}\", remaining: \"{{ wait.remaining }}\"}\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step wait template (timeout: 0:00:05)"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "wait template"
+   },
+   {
+    "step": {
+     "advance": 2
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 1,
+    "last_action": "wait template"
+   },
+   {
+    "step": {
+     "set": [
+      "light.a",
+      "on"
+     ]
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {
+       "completed": true,
+       "remaining": 3.0
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "wait": {
+         "remaining": 3.0,
+         "completed": true
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "set": [
+      "light.a",
+      "off"
+     ]
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step wait template (timeout: 0:00:05)"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "wait template"
+   },
+   {
+    "step": {
+     "advance": 5
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {
+       "completed": false,
+       "remaining": 0.0
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "wait": {
+         "remaining": 0.0,
+         "completed": false
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "wait template timeout abort",
+  "sequence": "\n- wait_template: \"{{ is_state('light.a', 'on') }}\"\n  timeout: \"{{ t }}\"\n  continue_on_timeout: false\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "t": 2
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step wait template (timeout: 0:00:02)"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "wait template"
+   },
+   {
+    "step": {
+     "advance": 2
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Timeout reached, abort script."
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "t": 2,
+        "wait": {
+         "remaining": 0.0,
+         "completed": false
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "t": 0
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step wait template (timeout: 0:00:00)",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Timeout reached, abort script."
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "t": 0,
+        "wait": {
+         "remaining": 0.0,
+         "completed": false
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "t": "x"
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error rendering Test Name timeout template: offset x should be format 'HH:MM', 'HH:MM:SS' or 'HH:MM:SS.F'"
+    ],
+    "results": [
+     {
+      "run": 3,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "t": "x"
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "wait template zero timeout",
+  "sequence": "- wait_template: \"{{ false }}\"\n  timeout: 0\n- event: after\n  event_data: {wait: \"{{ wait }}\"}\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {
+       "wait": {
+        "remaining": 0.0,
+        "completed": false
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step wait template (timeout: 0:00:00)",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "wait": {
+         "remaining": 0.0,
+         "completed": false
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "wait template error",
+  "sequence": "- wait_template: \"{{ 1 / 0 }}\"\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step wait template",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error executing script. Error for wait_template at pos 1: In 'template' condition: ZeroDivisionError: division by zero"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "error": "ConditionErrorMessage: In 'template' condition: ZeroDivisionError: division by zero"
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "wait template stop",
+  "sequence": "- wait_template: \"{{ is_state('light.a', 'on') }}\"\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step wait template"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "wait template"
+   },
+   {
+    "step": {
+     "stop": true
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "wait": {
+         "remaining": null,
+         "completed": false
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "set": [
+      "light.a",
+      "on"
+     ]
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "wait template parallel",
+  "sequence": "\n- parallel:\n    - - wait_template: \"{{ is_state('light.a', 'on') }}\"\n        timeout: 4\n      - event: a\n        event_data: {wait: \"{{ wait }}\"}\n    - - wait_template: \"{{ is_state('light.b', 'on') }}\"\n      - event: b\n        event_data: {wait: \"{{ wait }}\"}\n- event: after\n  event_data: {wait: \"{{ wait | default('none') }}\"}\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 1: Executing step wait template (timeout: 0:00:04)",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Executing step wait template"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "wait template"
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 1,
+    "last_action": "wait template"
+   },
+   {
+    "step": {
+     "set": [
+      "light.a",
+      "on"
+     ]
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "a",
+      "data": {
+       "wait": {
+        "remaining": 3.0,
+        "completed": true
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 1: Executing step a"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "wait template"
+   },
+   {
+    "step": {
+     "set": [
+      "light.b",
+      "on"
+     ]
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "b",
+      "data": {
+       "wait": {
+        "remaining": null,
+        "completed": true
+       }
+      },
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {
+       "wait": "none"
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Parallel action at step 1: parallel 2: Executing step b",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
   "name": "condition state for",
   "sequence": "- condition: state\n  entity_id: light.a\n  state: \"on\"\n  for: \"{{ secs }}\"\n- event: after\n",
   "options": {},

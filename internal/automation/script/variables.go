@@ -1,8 +1,11 @@
 package script
 
-import "slices"
+import (
+	"slices"
+	"sync"
 
-import "github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/pyval"
+)
 
 // chain is a collections.ChainMap: lookups go through the maps in order.
 type chain []*pyval.Dict
@@ -48,7 +51,10 @@ type parallelData struct {
 // Variables is ScriptRunVariables: the scopes of a run. Each scope may
 // define locals; assignment goes to the nearest scope defining the
 // variable, else to the top level. Parallel sequences protect "wait".
+// The scopes of a run share a lock: parallel branches run on their own
+// goroutines.
 type Variables struct {
+	mu               *sync.Mutex
 	previous, parent *Variables
 	local            *pyval.Dict
 	parallel         *parallelData
@@ -59,7 +65,7 @@ type Variables struct {
 // NewVariables is ScriptRunVariables.create_top_level.
 func NewVariables(initial *pyval.Dict) *Variables {
 	local := pyval.NewDict()
-	v := &Variables{local: local, nonParallel: chain{local}, full: chain{local}}
+	v := &Variables{mu: &sync.Mutex{}, local: local, nonParallel: chain{local}, full: chain{local}}
 	if initial != nil {
 		for i := range initial.Len() {
 			k, x := initial.At(i)
@@ -71,11 +77,13 @@ func NewVariables(initial *pyval.Dict) *Variables {
 
 // EnterScope is enter_scope.
 func (v *Variables) EnterScope(parallel bool) *Variables {
+	v.mu.Lock()
+	defer v.mu.Unlock()
 	parent := v
 	if v.local == nil && v.parallel == nil {
 		parent = v.parent
 	}
-	n := &Variables{previous: v, parent: parent, nonParallel: v.nonParallel, full: v.full}
+	n := &Variables{mu: v.mu, previous: v, parent: parent, nonParallel: v.nonParallel, full: v.full}
 	if parallel {
 		pd := &parallelData{protected: pyval.NewDict(), outerScopeWrites: pyval.NewDict()}
 		n.parallel = pd
@@ -94,13 +102,32 @@ func (v *Variables) ExitScope() *Variables {
 }
 
 // Get looks a variable up in the full scope.
-func (v *Variables) Get(key string) (any, bool) { return v.full.get(key) }
+func (v *Variables) Get(key string) (any, bool) {
+	v.mu.Lock()
+	defer v.mu.Unlock()
+	return v.full.get(key)
+}
 
 // Set assigns a variable (__setitem__).
-func (v *Variables) Set(key string, value any) { v.assign(key, value, false) }
+func (v *Variables) Set(key string, value any) {
+	v.mu.Lock()
+	defer v.mu.Unlock()
+	v.assign(key, value, false)
+}
 
 // AssignParallelProtected is assign_parallel_protected.
-func (v *Variables) AssignParallelProtected(key string, value any) { v.assign(key, value, true) }
+func (v *Variables) AssignParallelProtected(key string, value any) {
+	v.mu.Lock()
+	defer v.mu.Unlock()
+	v.assign(key, value, true)
+}
+
+// SetIn sets d[key], d being a value held in the variables.
+func (v *Variables) SetIn(d *pyval.Dict, key string, value any) {
+	v.mu.Lock()
+	defer v.mu.Unlock()
+	_ = d.Set(key, value)
+}
 
 func (v *Variables) assign(key string, value any, protected bool) {
 	if v.local != nil {
@@ -126,6 +153,8 @@ func (v *Variables) assign(key string, value any, protected bool) {
 
 // DefineLocal is define_local.
 func (v *Variables) DefineLocal(key string, value any) {
+	v.mu.Lock()
+	defer v.mu.Unlock()
 	if v.local == nil {
 		v.local = pyval.NewDict()
 		v.nonParallel = v.nonParallel.newChild(v.local)
@@ -136,20 +165,27 @@ func (v *Variables) DefineLocal(key string, value any) {
 
 // Update sets each variable of d.
 func (v *Variables) Update(d *pyval.Dict) {
+	v.mu.Lock()
+	defer v.mu.Unlock()
 	for i := range d.Len() {
 		k, x := d.At(i)
-		v.Set(k.(string), x)
+		v.assign(k.(string), x, false)
 	}
 }
 
 // Full returns the full scope (the run's variables, data).
-func (v *Variables) Full() *pyval.Dict { return v.full.dict() }
+func (v *Variables) Full() *pyval.Dict {
+	v.mu.Lock()
+	defer v.mu.Unlock()
+	return v.full.dict()
+}
 
 // Map returns the full scope as template variables.
 func (v *Variables) Map() map[string]any {
+	v.mu.Lock()
+	defer v.mu.Unlock()
 	m := map[string]any{}
 	for _, d := range slices.Backward(v.full) {
-
 		for j := range d.Len() {
 			k, x := d.At(j)
 			m[k.(string)] = x
@@ -159,10 +195,16 @@ func (v *Variables) Map() map[string]any {
 }
 
 // NonParallel returns non_parallel_scope.
-func (v *Variables) NonParallel() *pyval.Dict { return v.nonParallel.dict() }
+func (v *Variables) NonParallel() *pyval.Dict {
+	v.mu.Lock()
+	defer v.mu.Unlock()
+	return v.nonParallel.dict()
+}
 
 // Local returns local_scope.
 func (v *Variables) Local() *pyval.Dict {
+	v.mu.Lock()
+	defer v.mu.Unlock()
 	if v.local == nil {
 		return pyval.NewDict()
 	}

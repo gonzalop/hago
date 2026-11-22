@@ -179,6 +179,16 @@ func (r *run) dispatch(ctx context.Context, action string) error {
 		return r.callService(ctx)
 	case cv.ActionCondition:
 		return r.condition()
+	case cv.ActionChoose:
+		return r.choose(ctx)
+	case cv.ActionIf:
+		return r.ifStep(ctx)
+	case cv.ActionParallel:
+		return r.parallel(ctx)
+	case cv.ActionRepeat:
+		return r.repeat(ctx)
+	case cv.ActionWaitTemplate:
+		return r.waitTemplate(ctx)
 	case cv.ActionDelay:
 		return r.delay(ctx)
 	case cv.ActionEvent:
@@ -194,7 +204,7 @@ func (r *run) dispatch(ctx context.Context, action string) error {
 	case cv.ActionVariables:
 		return r.variables()
 	}
-	// shortcut: choose/if/repeat/parallel/waits (5c) and
+	// shortcut: wait_for_trigger (5d) and
 	// device actions (5j) do not run yet.
 	return &core.HomeAssistantError{Msg: "hago does not run " + action + " actions yet"}
 }
@@ -276,10 +286,6 @@ func (r *run) runScript(ctx context.Context, sub *Script, parallel bool) error {
 		r.conversationResponse = res.ConversationResponse
 	}
 	return nil
-}
-
-func (r *run) sequence(ctx context.Context) error {
-	return r.runScript(ctx, r.s.sequenceScript(r.step), false)
 }
 
 func (r *run) stopAction() error {

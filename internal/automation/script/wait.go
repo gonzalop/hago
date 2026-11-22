@@ -1,0 +1,112 @@
+package script
+
+import (
+	"context"
+	"errors"
+	"log/slog"
+	"time"
+
+	"github.com/gonzalop/hago/internal/automation/condition"
+	"github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/template"
+)
+
+// timeoutMsg is _TIMEOUT_MSG.
+const timeoutMsg = "Timeout reached, abort script."
+
+var errTimeout = errors.New("TimeoutError")
+
+// timeoutSeconds is _get_timeout_seconds_from_action; nil without one.
+func (r *run) timeoutSeconds() (*float64, error) {
+	if _, ok := r.action.GetStr("timeout"); !ok {
+		return nil, nil
+	}
+	d, err := r.posTimePeriod("timeout")
+	if err != nil {
+		return nil, err
+	}
+	s := d.TotalSeconds()
+	return &s, nil
+}
+
+// handleTimeout is _async_handle_timeout.
+func (r *run) handleTimeout(wait *pyval.Dict) error {
+	r.vars.SetIn(wait, "remaining", 0.0)
+	if c, ok := r.action.GetStr("continue_on_timeout"); ok && !pyval.Truthy(c) {
+		r.log(slog.LevelInfo, timeoutMsg)
+		return &abortScript{cause: errTimeout}
+	}
+	return nil
+}
+
+// waitTemplate is _async_step_wait_template.
+func (r *run) waitTemplate(ctx context.Context) error {
+	timeout, err := r.timeoutSeconds()
+	if err != nil {
+		return err
+	}
+	r.stepLog("wait template", timeout)
+	var remaining any
+	if timeout != nil {
+		remaining = *timeout
+	}
+	wait := pyval.DictOf("remaining", remaining, "completed", false)
+	r.vars.AssignParallelProtected("wait", wait)
+	v, _ := r.action.GetStr("wait_template")
+	tpl := v.(*cv.Template)
+	ok, err := condition.Template(tpl, r.vars.Map())
+	if err != nil {
+		return err
+	}
+	if ok {
+		r.vars.SetIn(wait, "completed", true)
+		r.changed()
+		return nil
+	}
+	if timeout != nil && *timeout == 0 {
+		r.changed()
+		return r.handleTimeout(wait)
+	}
+	h := r.s.e.Hass
+	futures := []*core.Future{r.stop}
+	var timedOut *core.Future
+	var deadline time.Time
+	if timeout != nil {
+		timedOut = core.NewFuture()
+		dur := time.Duration(*timeout * float64(time.Second))
+		deadline = h.Now().Add(dur)
+		cancel := h.CallLater(dur, func(time.Time) { timedOut.Set() })
+		defer cancel()
+		futures = append(futures, timedOut)
+	}
+	done := core.NewFuture()
+	futures = append(futures, done)
+	// async_track_template: the action runs when the result turns true.
+	// shortcut: the template re-renders with the variables as they were
+	// when the wait started (HA passes the live run variables).
+	tracker := tpl.Env().Track(h, tpl.Src, r.vars.Map(), template.RenderOptions{}, func(_ *core.Event, res template.TrackResult) {
+		if _, isErr := res.Result.(*template.Error); isErr {
+			h.Log.Error("Error while processing template: "+tpl.Src, "err", res.Result, "logger", "homeassistant.helpers.event")
+			return
+		}
+		if _, lastErr := res.Last.(*template.Error); (!lastErr && template.ResultAsBoolean(res.Last)) || !template.ResultAsBoolean(res.Result) {
+			return
+		}
+		var rem any
+		if timedOut != nil {
+			rem = deadline.Sub(h.Now()).Seconds()
+		}
+		r.vars.SetIn(wait, "remaining", rem)
+		r.vars.SetIn(wait, "completed", true)
+		done.Set()
+	})
+	defer tracker.Remove()
+	r.changed()
+	h.Wait(ctx, futures...)
+	if timedOut != nil && timedOut.Done() {
+		return r.handleTimeout(wait)
+	}
+	return nil
+}

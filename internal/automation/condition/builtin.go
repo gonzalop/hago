@@ -1,6 +1,7 @@
 package condition
 
 import (
+	"maps"
 	"strconv"
 	"strings"
 	"time"
@@ -157,9 +158,7 @@ func (e *Env) NumericState(entityID string, below, above any, tpl *cv.Template, 
 	switch {
 	case tpl != nil:
 		v := make(map[string]any, len(vars)+1)
-		for k, x := range vars {
-			v[k] = x
-		}
+		maps.Copy(v, vars)
 		v["state"] = tpl.Env().StateFromEntityID(entityID)
 		out, err := tpl.Render(v)
 		if err != nil {
