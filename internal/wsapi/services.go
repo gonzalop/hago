@@ -49,3 +49,46 @@ func loadServices(yml *pyval.Dict) (*pyval.Dict, error) {
 	}
 	return out, nil
 }
+
+var platformDescSchema = func() schema.Validator {
+	opt, f := schema.Optional, schema.F
+	field := schema.NewDict(schema.AllowExtra, f(opt("selector"), selector.Validate)).Validate
+	return schema.NewDict(schema.AllowExtra,
+		f(opt("target"), selector.Target),
+		f(opt("fields"), schema.StrKeyed(field)),
+	).Validate
+}()
+
+func isUnderscoreSlug(s string) bool {
+	if s == "" {
+		return false
+	}
+	if rest, ok := strings.CutPrefix(s, "_"); ok {
+		return rest == "" || slug.Slugify(rest, "_") == rest
+	}
+	return slug.Slugify(s, "_") == s
+}
+
+// loadDescriptions is _TRIGGERS_DESCRIPTION_SCHEMA / _CONDITIONS_DESCRIPTION_SCHEMA:
+// keys starting with a dot are dropped; the others are underscore slugs.
+func loadDescriptions(yml *pyval.Dict) (*pyval.Dict, error) {
+	out := pyval.NewDict()
+	for i := range yml.Len() {
+		k, v := yml.At(i)
+		name, _ := k.(string)
+		if strings.HasPrefix(name, ".") {
+			continue
+		}
+		if !isUnderscoreSlug(name) {
+			return nil, schema.Errorf("invalid slug " + pyval.Str(k))
+		}
+		if v != nil {
+			var err error
+			if v, err = platformDescSchema(v); err != nil {
+				return nil, err
+			}
+		}
+		_ = out.Set(name, v)
+	}
+	return out, nil
+}

@@ -62,7 +62,7 @@ requirements.RequirementsManager.async_process_requirements = _no_pip
 
 DOMAINS = [
     "zone", "person", "input_boolean", "input_button", "input_number", "input_text", "input_select",
-    "input_datetime", "counter", "timer", "schedule", "tag", "group", "template", "script", "automation",
+    "input_datetime", "counter", "timer", "schedule", "tag", "group", "template", "scene", "script", "automation",
 ]
 TEMPLATE = re.compile(r"\{\{|\{%|\{#")
 

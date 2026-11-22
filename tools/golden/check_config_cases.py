@@ -159,6 +159,13 @@ CASES = {
     + "sensor 3:\n",
     "platform_cover": "cover:\n  - platform: template\n    covers: {}\n  - name: x\n",
     "platform_no_module": "text:\n  - platform: template\nlight:\n  - platform: template\n    lights: {}\n",
+    "scene_ok": "scene:\n  - name: Evening\n    entities:\n      light.kitchen: 'on'\n      switch.fan:\n        state: 'off'\n",
+    "scene_bad": "scene:\n  - entities:\n      light.kitchen: 'on'\n",
+    "automation_ok": "automation:\n  - id: a1\n    alias: Ping\n    triggers:\n      - trigger: state\n        entity_id: input_boolean.a\n        to: 'on'\n    conditions:\n      - condition: state\n        entity_id: input_boolean.a\n        state: 'on'\n    actions:\n      - action: input_boolean.turn_off\n        target:\n          entity_id: input_boolean.a\n",
+    "automation_bad": "automation:\n  - id: bad1\n    alias: Bad\n    triggers: []\n    actions:\n      - condition: state\n",
+    "script_ok": "script:\n  hello:\n    alias: Hello\n    fields:\n      who:\n        selector:\n          text: {}\n    sequence:\n      - delay: 1\n",
+    "script_bad": "script:\n  reload:\n    sequence: []\n  bad:\n    alias: Bad Script\n    sequence:\n      - condition: state\n",
+    "stage5_empty": "device_automation:\ntrace:\n  bad: 1\n",
 }
 
 

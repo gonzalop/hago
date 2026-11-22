@@ -1,0 +1,30 @@
+exit_announce:
+  alias: Exit announce
+  fields:
+    msg:
+      description: Message text
+      selector:
+        text: {}
+  variables:
+    upper_msg: "{{ msg | default('hi') | upper }}"
+  sequence:
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.greeting
+      data:
+        value: "{{ upper_msg }}"
+    - stop: done
+      response_variable: reply
+
+exit_bp_script:
+  alias: Exit blueprint script
+  use_blueprint:
+    path: exit_greet.yaml
+    input:
+      target_entity: input_text.greeting
+      message: synced
+
+exit_broken:
+  alias: Exit broken script
+  sequence:
+    - condition: state

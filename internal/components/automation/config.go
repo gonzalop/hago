@@ -291,3 +291,27 @@ func ValidateItem(e *script.Engine, bp *blueprint.DomainBlueprints, conf any) er
 	_, err := (&validator{e: e, bp: bp, log: slog.New(slog.DiscardHandler)}).item(conf, true, false)
 	return err
 }
+
+// Check validates the automation sections of cfg for check_config,
+// returning the validated list and logging invalid items to log.
+func Check(e *script.Engine, cfg *config.Config, log *slog.Logger) *pyval.List {
+	var bp *blueprint.DomainBlueprints
+	if cfg != nil && cfg.Dir != "" {
+		bp = blueprint.NewDomainBlueprints(blueprint.DomainBlueprintsOptions{
+			ConfigDir: cfg.Dir,
+			Domain:    Domain,
+			Logger:    log,
+			Schema:    automationBlueprintSchema,
+		})
+	}
+	var near func(any) string
+	if cfg != nil {
+		near = cfg.Near
+	}
+	items := (&validator{e: e, bp: bp, log: log, near: near}).validateConfig(cfg)
+	out := pyval.NewList()
+	for _, ic := range items {
+		out.Items = append(out.Items, ic.conf)
+	}
+	return out
+}

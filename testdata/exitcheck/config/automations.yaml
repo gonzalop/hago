@@ -1,0 +1,62 @@
+- id: exit_guest_sync
+  alias: Exit guest sync
+  trace:
+    stored_traces: 3
+  triggers:
+    - trigger: state
+      entity_id: input_boolean.guest_mode
+      to: "off"
+  conditions:
+    - condition: state
+      entity_id: input_select.house_mode
+      state: home
+  actions:
+    - action: script.exit_announce
+      data:
+        msg: guests off
+
+- id: exit_startup_ping
+  alias: Exit startup ping
+  triggers:
+    - trigger: homeassistant
+      event: start
+  actions:
+    - event: exit_started
+      event_data:
+        source: startup
+
+- id: exit_counter_watch
+  alias: Exit counter watch
+  triggers:
+    - trigger: counter.incremented
+      target:
+        entity_id: counter.visitors
+  conditions:
+    - condition: numeric_state
+      entity_id: counter.visitors
+      above: 2
+  actions:
+    - action: counter.increment
+      target:
+        entity_id: counter.visitors
+
+- id: exit_blueprint_sync
+  alias: Exit blueprint sync
+  use_blueprint:
+    path: exit_sync.yaml
+    input:
+      source_entity: input_boolean.holiday_lights
+      target_entity: input_boolean.guest_mode
+
+- id: exit_disabled
+  alias: Exit disabled
+  initial_state: false
+  triggers:
+    - trigger: state
+      entity_id: input_boolean.guest_mode
+  actions:
+    - delay: 1
+
+- id: exit_broken
+  alias: Exit broken
+  triggers: []

@@ -1,0 +1,31 @@
+- triggers:
+    - trigger: homeassistant
+      event: start
+    - trigger: event
+      event_type: exit_started
+  trigger_variables:
+    prefix: trig
+  variables:
+    ev_source: "{{ trigger.event.data.source | default(trigger.platform) }}"
+  actions:
+    - variables:
+        computed_tag: "{{ prefix }}-{{ ev_source }}"
+  sensor:
+    - name: Exit trigger summary
+      unique_id: exit_trigger_summary
+      state: "{{ computed_tag }}"
+      attributes:
+        last_source: "{{ ev_source }}"
+  binary_sensor:
+    - name: Exit trigger active
+      unique_id: exit_trigger_active
+      state: "{{ ev_source == 'startup' }}"
+      auto_off: "00:01:00"
+
+- use_blueprint:
+    path: exit_sensor.yaml
+    input:
+      source_entity: input_number.target_temp
+      scale: 3
+  name: Exit blueprint sensor
+  unique_id: exit_blueprint_sensor

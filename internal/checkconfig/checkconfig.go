@@ -3,6 +3,7 @@
 package checkconfig
 
 import (
+	"context"
 	"fmt"
 	"log/slog"
 	"os"
@@ -10,7 +11,11 @@ import (
 	"slices"
 	"strings"
 
+	acv "github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/automation/script"
+	automationcomp "github.com/gonzalop/hago/internal/components/automation"
 	"github.com/gonzalop/hago/internal/components/counter"
+	"github.com/gonzalop/hago/internal/components/deviceautomation"
 	"github.com/gonzalop/hago/internal/components/group"
 	"github.com/gonzalop/hago/internal/components/inputboolean"
 	"github.com/gonzalop/hago/internal/components/inputbutton"
@@ -23,16 +28,20 @@ import (
 	"github.com/gonzalop/hago/internal/components/person"
 	"github.com/gonzalop/hago/internal/components/platforms"
 	"github.com/gonzalop/hago/internal/components/schedule"
+	scriptcomp "github.com/gonzalop/hago/internal/components/script"
 	"github.com/gonzalop/hago/internal/components/systemlog"
 	templatecomp "github.com/gonzalop/hago/internal/components/template"
 	"github.com/gonzalop/hago/internal/components/timer"
 	"github.com/gonzalop/hago/internal/components/zone"
 	"github.com/gonzalop/hago/internal/config"
+	"github.com/gonzalop/hago/internal/configentries"
+	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/frontend"
 	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/metadata"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/template"
 )
@@ -129,8 +138,9 @@ func noLog(f func(*config.Config) (any, error)) func(*config.Config, *slog.Logge
 // cv.empty_config_schema: they take no options.
 var emptySchema = map[string]bool{
 	"api": true, "auth": true, "blueprint": true, "brands": true, "config": true, "default_config": true,
-	"map_tiles": true, "network": true, "onboarding": true, "persistent_notification": true, "repairs": true,
-	"system_health": true, "tag": true, "webhook": true, "websocket_api": true,
+	"device_automation": true, "map_tiles": true, "network": true, "onboarding": true,
+	"persistent_notification": true, "repairs": true, "system_health": true, "tag": true,
+	"trace": true, "webhook": true, "websocket_api": true,
 }
 
 // frontendSchemas are the CONFIG_SCHEMAs of the frontend and of its
@@ -153,12 +163,12 @@ var frontendSchemas = map[string]func(c *config.Config, logErr func(string)) sch
 // HA logs while loading.
 //
 // shortcut: of the integrations HA knows, hago validates group, person,
-// template, zone, frontend, lovelace, http, logger, system_log, the
-// helpers (input_*, counter, timer, schedule), the platform entries of the
-// entity domains hago has (against PLATFORM_SCHEMA_BASE only, see
-// platforms.Check) and the ones without options; every other section is
-// reported as not supported (hago ignores it). Domains are checked in
-// config order (HA uses a set).
+// template, automation, script, scene, zone, frontend, lovelace, http,
+// logger, system_log, the helpers (input_*, counter, timer, schedule),
+// the platform entries of the entity domains hago has (against
+// PLATFORM_SCHEMA_BASE only, see platforms.Check) and the ones without
+// options; every other section is reported as not supported (hago
+// ignores it). Domains are checked in config order (HA uses a set).
 func Check(dir string, log *slog.Logger) *Result {
 	r := &Result{Components: pyval.NewDict()}
 	path := filepath.Join(dir, config.YAMLFile)
@@ -191,6 +201,13 @@ func Check(dir string, log *slog.Logger) *Result {
 		}
 	}
 	env := template.NewHAEnv()
+	var eng *script.Engine
+	getEngine := func() *script.Engine {
+		if eng == nil {
+			eng = newCheckEngine(dir, env, log)
+		}
+		return eng
+	}
 	frontendDeps := slices.Contains(domains, frontend.Domain) || slices.Contains(domains, "default_config")
 	for _, d := range domains {
 		switch {
@@ -225,6 +242,12 @@ func Check(dir string, log *slog.Logger) *Result {
 				l.Items = append(l.Items, s)
 			}
 			_ = r.Components.Set(d, l)
+		case d == automationcomp.Domain:
+			dlog := errCaptureLogger(log, func(m string) { r.addWarning(m, d, nil) })
+			_ = r.Components.Set(d, automationcomp.Check(getEngine(), c, dlog))
+		case d == scriptcomp.Domain:
+			dlog := errCaptureLogger(log, func(m string) { r.addWarning(m, d, nil) })
+			_ = r.Components.Set(d, scriptcomp.Check(getEngine(), c, dlog))
 		case platforms.Domains[d] != nil:
 			l := pyval.NewList()
 			for _, e := range platforms.Check(c, d) {
@@ -320,4 +343,57 @@ func describeKeys(v any) string {
 	}
 	slices.Sort(keys)
 	return strings.Join(keys, ", ")
+}
+
+func newCheckEngine(dir string, env *template.Env, log *slog.Logger) *script.Engine {
+	discard := slog.New(slog.DiscardHandler)
+	h := core.New(core.Options{ConfigDir: dir, Log: log})
+	entries := configentries.New(h, configentries.Options{Log: discard})
+	_ = entries.Load()
+	reg := registry.New(h, registry.Options{ReadOnly: true, ConfigEntries: entries})
+	_ = reg.Load()
+	eng := script.NewEngine(h, acv.New(env), reg.Entities)
+	eng.SetConfig(coreconfig.New(h, coreconfig.Options{}))
+	daEnv := &deviceautomation.Env{
+		Hass:          h,
+		Registries:    func() *registry.Registries { return reg },
+		ConfigEntries: entries,
+		Cond:          eng.Cond,
+		Trig:          eng.Trig,
+		CV:            func() *acv.V { return eng.CV },
+	}
+	deviceautomation.Setup(daEnv, nil)
+	eng.Validators.Device = daEnv.ValidateAction
+	return eng
+}
+
+func errCaptureLogger(next *slog.Logger, onErr func(string)) *slog.Logger {
+	return slog.New(&errCaptureHandler{next: next.Handler(), onErr: onErr})
+}
+
+type errCaptureHandler struct {
+	next  slog.Handler
+	onErr func(string)
+}
+
+func (h *errCaptureHandler) Enabled(ctx context.Context, lv slog.Level) bool {
+	return lv >= slog.LevelError || h.next.Enabled(ctx, lv)
+}
+
+func (h *errCaptureHandler) Handle(ctx context.Context, r slog.Record) error {
+	if r.Level >= slog.LevelError && h.onErr != nil {
+		h.onErr(r.Message)
+	}
+	if h.next.Enabled(ctx, r.Level) {
+		return h.next.Handle(ctx, r)
+	}
+	return nil
+}
+
+func (h *errCaptureHandler) WithAttrs(attrs []slog.Attr) slog.Handler {
+	return &errCaptureHandler{next: h.next.WithAttrs(attrs), onErr: h.onErr}
+}
+
+func (h *errCaptureHandler) WithGroup(name string) slog.Handler {
+	return &errCaptureHandler{next: h.next.WithGroup(name), onErr: h.onErr}
 }

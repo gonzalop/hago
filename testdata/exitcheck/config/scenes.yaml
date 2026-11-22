@@ -1,0 +1,7 @@
+- id: exit_evening
+  name: Exit evening
+  entities:
+    input_boolean.guest_mode: "on"
+    input_select.house_mode: night
+    switch.pump:
+      state: "on"

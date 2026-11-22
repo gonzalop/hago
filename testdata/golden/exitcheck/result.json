@@ -34,10 +34,69 @@
    ]
   },
   "logs": [
-   "Invalid config for 'template' at templates/devices.yaml, line 37: required key 'state' not provided\nInvalid config for 'template' at templates/devices.yaml, line 38: 'stat' is an invalid option for 'template' (did you mean 'state'?), check: sensor->0->stat"
+   "Automation with alias 'Exit broken' could not be validated and has been disabled: required key not provided at 'actions'. Got None",
+   "Invalid config for 'template' at templates/devices.yaml, line 37: required key 'state' not provided\nInvalid config for 'template' at templates/devices.yaml, line 38: 'stat' is an invalid option for 'template' (did you mean 'state'?), check: sensor->0->stat",
+   "Script with alias 'Exit broken script' could not be validated and has been disabled: required key not provided at 'sequence[0].entity_id'. Got None\nrequired key not provided at 'sequence[0].state'. Got None"
   ]
  },
  "states": {
+  "automation.exit_blueprint_sync": {
+   "state": "on",
+   "attributes": {
+    "id": "exit_blueprint_sync",
+    "last_triggered": null,
+    "mode": "single",
+    "current": 0,
+    "friendly_name": "Exit blueprint sync"
+   }
+  },
+  "automation.exit_broken": {
+   "state": "unavailable",
+   "attributes": {
+    "id": "exit_broken",
+    "friendly_name": "Exit broken"
+   }
+  },
+  "automation.exit_counter_watch": {
+   "state": "on",
+   "attributes": {
+    "id": "exit_counter_watch",
+    "last_triggered": null,
+    "mode": "single",
+    "current": 0,
+    "friendly_name": "Exit counter watch"
+   }
+  },
+  "automation.exit_disabled": {
+   "state": "off",
+   "attributes": {
+    "id": "exit_disabled",
+    "last_triggered": null,
+    "mode": "single",
+    "current": 0,
+    "friendly_name": "Exit disabled"
+   }
+  },
+  "automation.exit_guest_sync": {
+   "state": "on",
+   "attributes": {
+    "id": "exit_guest_sync",
+    "last_triggered": null,
+    "mode": "single",
+    "current": 0,
+    "friendly_name": "Exit guest sync"
+   }
+  },
+  "automation.exit_startup_ping": {
+   "state": "on",
+   "attributes": {
+    "id": "exit_startup_ping",
+    "last_triggered": "2026-11-18T12:00:00+00:00",
+    "mode": "single",
+    "current": 0,
+    "friendly_name": "Exit startup ping"
+   }
+  },
   "binary_sensor.anything_on": {
    "state": "on",
    "attributes": {
@@ -53,6 +112,12 @@
    "state": "unknown",
    "attributes": {
     "friendly_name": "Busy"
+   }
+  },
+  "binary_sensor.exit_trigger_active": {
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Exit trigger active"
    }
   },
   "binary_sensor.heating_on": {
@@ -322,12 +387,48 @@
     "friendly_name": "Ana"
    }
   },
+  "scene.exit_evening": {
+   "state": "unknown",
+   "attributes": {
+    "entity_id": [
+     "input_boolean.guest_mode",
+     "input_select.house_mode",
+     "switch.pump"
+    ],
+    "id": "exit_evening",
+    "friendly_name": "Exit evening"
+   }
+  },
   "schedule.heating": {
    "state": "on",
    "attributes": {
     "editable": false,
     "next_event": "2026-11-18T14:00:00+01:00",
     "friendly_name": "Heating"
+   }
+  },
+  "script.exit_announce": {
+   "state": "off",
+   "attributes": {
+    "last_triggered": null,
+    "mode": "single",
+    "current": 0,
+    "friendly_name": "Exit announce"
+   }
+  },
+  "script.exit_bp_script": {
+   "state": "off",
+   "attributes": {
+    "last_triggered": null,
+    "mode": "single",
+    "current": 0,
+    "friendly_name": "Exit blueprint script"
+   }
+  },
+  "script.exit_broken_script": {
+   "state": "unavailable",
+   "attributes": {
+    "friendly_name": "Exit broken script"
    }
   },
   "select.mode_select": {
@@ -355,6 +456,19 @@
    "state": "unavailable",
    "attributes": {
     "friendly_name": "Broken"
+   }
+  },
+  "sensor.exit_blueprint_sensor": {
+   "state": "0.0",
+   "attributes": {
+    "friendly_name": "Exit blueprint sensor"
+   }
+  },
+  "sensor.exit_trigger_summary": {
+   "state": "trig-startup",
+   "attributes": {
+    "last_source": "startup",
+    "friendly_name": "Exit trigger summary"
    }
   },
   "sensor.group_count": {
@@ -507,6 +621,11 @@
    "zlib_ng and isal are not available, falling back to zlib, performance will be degraded."
   ],
   [
+   "WARNING",
+   "homeassistant.components.network",
+   "Because the system does not have any enabled IPv4 addresses, source address detection may be inaccurate"
+  ],
+  [
    "ERROR",
    "homeassistant.config",
    "Invalid config for 'input_number' at configuration.yaml, line 67: Maximum (10.0) is not greater than minimum (5.0) for dictionary value 'input_number->broken', got {'min': 10, 'max': 5}, please check the docs at https://www.home-assistant.io/integrations/input_number"
@@ -532,6 +651,16 @@
    "Configuring the template integration under the sensor platform key is not supported, it must be configured under its own template key instead"
   ],
   [
+   "ERROR",
+   "homeassistant.components.script",
+   "Script with alias 'Exit broken script' could not be validated and has been disabled: required key not provided at 'sequence[0].entity_id'. Got None\nrequired key not provided at 'sequence[0].state'. Got None"
+  ],
+  [
+   "ERROR",
+   "homeassistant.components.automation",
+   "Automation with alias 'Exit broken' could not be validated and has been disabled: required key not provided at 'actions'. Got None"
+  ],
+  [
    "WARNING",
    "homeassistant.components.group.sensor",
    "Unable to use state. Only numerical states are supported, entity sensor.house_power with value unknown excluded from calculation in sensor.power_sum"
@@ -555,6 +684,46 @@
    "ERROR",
    "homeassistant.components.template.template_entity",
    "TemplateError('ValueError: Template error: float got invalid input 'unknown' when rendering template '{{ states('sensor.nothing') | float }}' but no default was specified') while processing template 'Template<template=({{ states('sensor.nothing') | float }}) renders=4>' for attribute '_attr_native_value' in entity 'sensor.broken'"
+  ],
+  [
+   "ERROR",
+   "homeassistant.helpers.template",
+   "Template variable error: 'str object' has no attribute 'data' when rendering '{{ trigger.event.data.source | default(trigger.platform) }}'"
+  ],
+  [
+   "ERROR",
+   "homeassistant.components.template.coordinator",
+   "Error rendering variables for binary_sensor.exit_trigger_active, sensor.exit_trigger_summary: UndefinedError: 'str object' has no attribute 'data'"
+  ],
+  [
+   "ERROR",
+   "homeassistant.helpers.template",
+   "Template variable error: 'trigger' is undefined when rendering '{{ trigger.event.data.source | default(trigger.platform) }}'"
+  ],
+  [
+   "WARNING",
+   "homeassistant.helpers.template",
+   "Template variable warning: 'prefix' is undefined when rendering '{{ prefix }}-{{ ev_source }}'"
+  ],
+  [
+   "WARNING",
+   "homeassistant.helpers.template",
+   "Template variable warning: 'ev_source' is undefined when rendering '{{ prefix }}-{{ ev_source }}'"
+  ],
+  [
+   "WARNING",
+   "homeassistant.helpers.template",
+   "Template variable warning: 'computed_tag' is undefined when rendering '{{ computed_tag }}'"
+  ],
+  [
+   "WARNING",
+   "homeassistant.helpers.template",
+   "Template variable warning: 'ev_source' is undefined when rendering '{{ ev_source }}'"
+  ],
+  [
+   "WARNING",
+   "homeassistant.helpers.template",
+   "Template variable warning: 'upper_msg' is undefined when rendering '{{ upper_msg }}'"
   ]
  ],
  "templates": [
@@ -645,6 +814,34 @@
   {
    "template": "{{ states('counter.visitors') | int > 2 }}",
    "result": true
+  },
+  {
+   "template": "{{ trigger.event.data.source | default(trigger.platform) }}",
+   "error": "TemplateError: UndefinedError: 'trigger' is undefined"
+  },
+  {
+   "template": "{{ prefix }}-{{ ev_source }}",
+   "result": "-"
+  },
+  {
+   "template": "{{ computed_tag }}",
+   "result": ""
+  },
+  {
+   "template": "{{ ev_source }}",
+   "result": ""
+  },
+  {
+   "template": "{{ ev_source == 'startup' }}",
+   "result": false
+  },
+  {
+   "template": "{{ msg | default('hi') | upper }}",
+   "result": "HI"
+  },
+  {
+   "template": "{{ upper_msg }}",
+   "result": ""
   }
  ]
 }

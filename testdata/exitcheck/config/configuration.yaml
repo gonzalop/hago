@@ -115,3 +115,7 @@ sensor:
     sensors:
       old_style:
         value_template: "{{ 1 }}"
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml

@@ -1822,5 +1822,141 @@
    "text": []
   },
   "logs": []
+ },
+ {
+  "name": "scene_ok",
+  "yaml": "scene:\n  - name: Evening\n    entities:\n      light.kitchen: 'on'\n      switch.fan:\n        state: 'off'\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "scene"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "scene_bad",
+  "yaml": "scene:\n  - entities:\n      light.kitchen: 'on'\n",
+  "errors": {},
+  "warnings": {
+   "scene": [
+    "Invalid config for 'scene' at configuration.yaml, line 2: required key 'name' not provided",
+    {
+     "entities": {
+      "light.kitchen": "on"
+     }
+    }
+   ]
+  },
+  "components": [
+   "homeassistant",
+   "scene"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "automation_ok",
+  "yaml": "automation:\n  - id: a1\n    alias: Ping\n    triggers:\n      - trigger: state\n        entity_id: input_boolean.a\n        to: 'on'\n    conditions:\n      - condition: state\n        entity_id: input_boolean.a\n        state: 'on'\n    actions:\n      - action: input_boolean.turn_off\n        target:\n          entity_id: input_boolean.a\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "automation"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "automation_bad",
+  "yaml": "automation:\n  - id: bad1\n    alias: Bad\n    triggers: []\n    actions:\n      - condition: state\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "automation"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": [
+   "Automation with alias 'Bad' could not be validated and has been disabled: required key not provided at 'actions[0].entity_id'. Got None\nrequired key not provided at 'actions[0].state'. Got None"
+  ]
+ },
+ {
+  "name": "script_ok",
+  "yaml": "script:\n  hello:\n    alias: Hello\n    fields:\n      who:\n        selector:\n          text: {}\n    sequence:\n      - delay: 1\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "script"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "script_bad",
+  "yaml": "script:\n  reload:\n    sequence: []\n  bad:\n    alias: Bad Script\n    sequence:\n      - condition: state\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "script"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": [
+   "Script with object id 'reload' has invalid object id and has been disabled: A script's object_id must not be one of reload, toggle, turn_off, turn_on. Got 'reload'",
+   "Script with alias 'Bad Script' could not be validated and has been disabled: required key not provided at 'sequence[0].entity_id'. Got None\nrequired key not provided at 'sequence[0].state'. Got None"
+  ]
+ },
+ {
+  "name": "stage5_empty",
+  "yaml": "device_automation:\ntrace:\n  bad: 1\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "trace",
+   "device_automation"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": [
+   "The trace integration does not support any configuration parameters, got bad. Please remove the configuration parameters from your configuration."
+  ]
  }
 ]

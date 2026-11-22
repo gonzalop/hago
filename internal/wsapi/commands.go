@@ -73,6 +73,8 @@ func (a *API) registerCore() {
 		{Type: "subscribe_bootstrap_progress", Handler: a.handleSubscribeBootstrapProgress},
 		{Type: "subscribe_system_state", Admin: true, Handler: handleSubscribeSystemState},
 		{Type: "dismiss_system_state", Admin: true, Handler: handleDismissSystemState},
+		{Type: "trigger_platforms/subscribe", Async: true, Handler: a.handleSubscribeTriggerPlatforms},
+		{Type: "condition_platforms/subscribe", Async: true, Handler: a.handleSubscribeConditionPlatforms},
 	} {
 		a.Register(c)
 	}
@@ -566,5 +568,86 @@ func handleSubscribeSystemState(c *Conn, m *Msg) error {
 func handleDismissSystemState(c *Conn, m *Msg) error {
 	c.Hass.DismissSystemState()
 	c.SendResult(m.ID, nil)
+	return nil
+}
+
+var (
+	triggerYAMLCache   sync.Map // domain -> *pyval.Dict
+	conditionYAMLCache sync.Map // domain -> *pyval.Dict
+)
+
+func platformDescriptionsYAML(cache *sync.Map, domain, file string) *pyval.Dict {
+	if v, ok := cache.Load(domain); ok {
+		return v.(*pyval.Dict)
+	}
+	yml, _, _ := metadata.YAML(domain, file)
+	d, _ := yml.(*pyval.Dict)
+	if d != nil {
+		d, _ = loadDescriptions(d)
+	}
+	cache.Store(domain, d)
+	return d
+}
+
+// TriggerDescriptions returns trigger descriptions from embedded triggers.yaml
+// for all loaded components (helpers/trigger/descriptions.py).
+func (a *API) TriggerDescriptions() *pyval.Dict {
+	return a.collectDescriptions(&triggerYAMLCache, "triggers.yaml")
+}
+
+// ConditionDescriptions returns condition descriptions from embedded
+// conditions.yaml for all loaded components (helpers/condition/descriptions.py).
+func (a *API) ConditionDescriptions() *pyval.Dict {
+	return a.collectDescriptions(&conditionYAMLCache, "conditions.yaml")
+}
+
+func (a *API) collectDescriptions(cache *sync.Map, file string) *pyval.Dict {
+	out := pyval.NewDict()
+	if a.config == nil {
+		return out
+	}
+	domains := a.config.Components().All()
+	sort.Strings(domains)
+	for _, dom := range domains {
+		d := platformDescriptionsYAML(cache, dom, file)
+		if d == nil {
+			continue
+		}
+		for i := range d.Len() {
+			k, v := d.At(i)
+			entry, ok := v.(*pyval.Dict)
+			if !ok || entry == nil {
+				continue
+			}
+			fields := any(pyval.NewDict())
+			if f, ok := entry.GetStr("fields"); ok && f != nil {
+				fields = f
+			}
+			desc := pyval.NewDict()
+			_ = desc.Set("fields", fields)
+			if target, ok := entry.GetStr("target"); ok && target != nil {
+				_ = desc.Set("target", target)
+			}
+			absKey := dom + "." + pyval.Str(k)
+			if pyval.Str(k) == "_" {
+				absKey = dom
+			}
+			_ = out.Set(absKey, desc)
+		}
+	}
+	return out
+}
+
+func (a *API) handleSubscribeTriggerPlatforms(c *Conn, m *Msg) error {
+	c.Subscribe(m.ID, func() {})
+	c.SendResult(m.ID, nil)
+	c.SendEvent(m.ID, a.TriggerDescriptions())
+	return nil
+}
+
+func (a *API) handleSubscribeConditionPlatforms(c *Conn, m *Msg) error {
+	c.Subscribe(m.ID, func() {})
+	c.SendResult(m.ID, nil)
+	c.SendEvent(m.ID, a.ConditionDescriptions())
 	return nil
 }

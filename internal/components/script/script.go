@@ -130,9 +130,9 @@ func (s *Scripts) withBlueprint(path string) []string {
 
 func (s *Scripts) validator() *validator { return &validator{e: s.engine, bp: s.bp, log: s.log} }
 
-// Check is async_validate_config for check_config: the logged errors of
-// the script sections.
-func Check(c *config.Config, log *slog.Logger, e *script.Engine) {
+// Check is async_validate_config for check_config: returns the validated
+// scripts dict keyed by object id and logs invalid items to log.
+func Check(e *script.Engine, c *config.Config, log *slog.Logger) *pyval.Dict {
 	var bp *blueprint.DomainBlueprints
 	if c != nil && c.Dir != "" {
 		bp = blueprint.NewDomainBlueprints(blueprint.DomainBlueprintsOptions{
@@ -142,7 +142,12 @@ func Check(c *config.Config, log *slog.Logger, e *script.Engine) {
 			Schema:    blueprint.BlueprintSchema,
 		})
 	}
-	(&validator{e: e, bp: bp, log: log}).validateConfig(c)
+	items := (&validator{e: e, bp: bp, log: log}).validateConfig(c)
+	out := pyval.NewDict()
+	for _, ic := range items {
+		_ = out.Set(ic.key, ic.conf)
+	}
+	return out
 }
 
 // processConfig is async_process_config: scripts whose key and raw

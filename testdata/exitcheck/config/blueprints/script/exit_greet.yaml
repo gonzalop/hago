@@ -1,0 +1,21 @@
+blueprint:
+  name: Exit Greet
+  domain: script
+  input:
+    target_entity:
+      selector:
+        entity: {}
+    message:
+      default: hello
+      selector:
+        text: {}
+
+variables:
+  greeting_text: !input message
+
+sequence:
+  - action: input_text.set_value
+    target:
+      entity_id: !input target_entity
+    data:
+      value: "{{ greeting_text }}"

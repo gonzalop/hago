@@ -129,11 +129,12 @@ type Entry struct {
 func Check(c *config.Config, domain string) []Entry {
 	var out []Entry
 	for _, it := range c.PerPlatform(domain) {
-		if domain == scene.Domain {
-			it.Config = scene.HassDomainValidator(it.Config)
-		}
 		e := Entry{Item: it}
-		v, err := schema.PlatformSchemaBase.Validate(it.Config)
+		raw := it.Config
+		if domain == scene.Domain {
+			raw = scene.HassDomainValidator(raw)
+		}
+		v, err := schema.PlatformSchemaBase.Validate(raw)
 		if err != nil {
 			e.Kind, e.Err = Invalid, err
 			out = append(out, e)

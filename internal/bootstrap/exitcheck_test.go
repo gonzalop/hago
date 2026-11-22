@@ -43,7 +43,7 @@ type exitResult struct {
 }
 
 // exitNoise are log lines of HA's environment, whatever the config.
-var exitNoise = regexp.MustCompile(`zlib_ng and isal are not available`)
+var exitNoise = regexp.MustCompile(`zlib_ng and isal are not available|does not have any enabled IPv4 addresses`)
 
 // exitCopySkip are the config dir entries the recorder does not copy.
 var exitCopySkip = regexp.MustCompile(`^(\.ssh|\.cache|deps|tts|www)$|\.bin$|\.log`)

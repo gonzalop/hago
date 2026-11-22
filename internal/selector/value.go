@@ -199,6 +199,13 @@ func intersect(a, b []any) []any {
 // values are the selection validators (Selector.__call__) by type.
 var values = map[string]func(cfg *pyval.Dict) schema.Validator{
 	"action": func(*pyval.Dict) schema.Validator { return func(v any) (any, error) { return v, nil } },
+	"automation_behavior": func(cfg *pyval.Dict) schema.Validator {
+		allowed := []any{"all", "any"}
+		if mode, _ := get(cfg, "mode").(string); mode == "trigger" {
+			allowed = []any{"first", "all", "each"}
+		}
+		return schema.All(schema.Str, schema.In(allowed...))
+	},
 	"boolean": func(*pyval.Dict) schema.Validator {
 		return func(v any) (any, error) { return pyval.Truthy(v), nil }
 	},
@@ -308,6 +315,7 @@ var values = map[string]func(cfg *pyval.Dict) schema.Validator{
 			return x, nil
 		}
 	},
+	"numeric_threshold": NumericThreshold,
 	"select": func(cfg *pyval.Dict) schema.Validator {
 		var options []any
 		for _, o := range listStrings(get(cfg, "options")) {

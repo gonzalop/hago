@@ -1,0 +1,20 @@
+blueprint:
+  name: Exit Scaled Sensor
+  domain: template
+  input:
+    source_entity:
+      selector:
+        entity: {}
+    scale:
+      default: 2
+      selector:
+        number:
+          min: 1
+          max: 100
+
+variables:
+  scale_factor: !input scale
+  src: !input source_entity
+
+sensor:
+  state: "{{ (states(src) | float(0) * scale_factor) | round(1) }}"

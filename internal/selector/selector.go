@@ -273,7 +273,10 @@ func init() {
 		f(def("reorder", false), schema.Boolean))
 
 	selectors = map[string]schema.Validator{
-		"area":      withReorderCheck(area),
+		"area": withReorderCheck(area),
+		"automation_behavior": configSchema(
+			f(schema.Required("mode"), enum("AutomationBehaviorSelectorMode", "trigger", "condition")),
+			f(opt("translation_key"), schema.String)),
 		"boolean":   configSchema(),
 		"color_rgb": configSchema(),
 		"color_temp": configSchema(
@@ -323,6 +326,11 @@ func init() {
 			}
 			return d, nil
 		},
+		"numeric_threshold": configSchema(
+			f(schema.Required("mode"), enum("NumericThresholdMode", "crossed", "changed", "is")),
+			f(opt("unit_of_measurement"), schema.ListOf(strOrNone)),
+			f(opt("number"), number),
+			f(opt("entity"), schema.All(schema.EnsureList, schema.ListOf(entityFilterSchema)))),
 		"select": configSchema(
 			f(schema.Required("options"), schema.Any(schema.ListOf(schema.Str), schema.ListOf(selectOption))),
 			f(def("multiple", false), schema.Boolean),
