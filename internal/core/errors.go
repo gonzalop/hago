@@ -108,3 +108,12 @@ func (e *MaxLengthExceeded) Translation() *Translation {
 		"value": e.Value, "property_name": e.Property, "max_length": strconv.Itoa(e.Max)},
 		Order: []string{"value", "property_name", "max_length"}}
 }
+
+// InvalidDeviceAutomationConfig is device_automation.exceptions.InvalidDeviceAutomationConfig,
+// a HomeAssistantError raised when a device automation config is invalid.
+type InvalidDeviceAutomationConfig struct {
+	Msg string
+}
+
+func (e *InvalidDeviceAutomationConfig) Error() string { return e.Msg }
+func (e *InvalidDeviceAutomationConfig) Unwrap() error { return &HomeAssistantError{Msg: e.Msg} }

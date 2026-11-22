@@ -1,18 +1,23 @@
 package script
 
 import (
+	"context"
+
 	"github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
 )
 
 // Validators override the second validation pass of the trigger blocks
 // and device actions (trigger.async_validate_trigger_config and
-// device_action.async_validate_action_config). A nil Triggers uses
-// Engine.Trig; a nil Device returns the action unchanged.
+// device_action.async_validate_action_config) and device action
+// execution (device_action.async_call_action_from_config). A nil
+// Triggers uses Engine.Trig; a nil Device returns the action unchanged.
 type Validators struct {
-	Triggers func(*pyval.List) (*pyval.List, error)
-	Device   func(*pyval.Dict) (*pyval.Dict, error)
+	Triggers  func(*pyval.List) (*pyval.List, error)
+	Device    func(*pyval.Dict) (*pyval.Dict, error)
+	RunDevice func(context.Context, *pyval.Dict, map[string]any, *core.Context) error
 }
 
 // shortcut: until device automations (5j) are ported, device actions

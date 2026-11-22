@@ -114,8 +114,11 @@ func fromJSON(t *testing.T, raw json.RawMessage) any {
 }
 
 func errString(err error) string {
-	if e, ok := err.(*core.HomeAssistantError); ok {
+	switch e := err.(type) {
+	case *core.HomeAssistantError:
 		return "HomeAssistantError: " + e.Msg
+	case *core.InvalidDeviceAutomationConfig:
+		return "InvalidDeviceAutomationConfig: " + e.Msg
 	}
 	return err.Error()
 }

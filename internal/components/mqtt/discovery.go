@@ -594,6 +594,10 @@ func (d *discovery) componentSetup(comp string, p *discoveryPayload, e *configen
 func (d *discovery) addComponent(p *discoveryPayload, e *configentries.Entry) {
 	d.m.log.Debug(fmt.Sprintf("Found new component: %s %s%s", p.hash.component, p.hash.id, originLog(p.d, true)))
 	d.setHash(p.hash)
+	if p.hash.component == "device_automation" {
+		d.m.handleDeviceAutomationDiscovery(p, e)
+		return
+	}
 	if pl := d.m.platformHelper(p.hash.component); pl != nil {
 		pl.discovered(p)
 		return

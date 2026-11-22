@@ -256,6 +256,8 @@ func (r *run) dispatch(ctx context.Context, action string) error {
 		return r.waitForTrigger(ctx)
 	case cv.ActionDelay:
 		return r.delay(ctx)
+	case cv.ActionDevice:
+		return r.deviceAction(ctx)
 	case cv.ActionEvent:
 		return r.event(ctx)
 	case cv.ActionScene:
@@ -269,8 +271,18 @@ func (r *run) dispatch(ctx context.Context, action string) error {
 	case cv.ActionVariables:
 		return r.variables()
 	}
-	// shortcut: device actions (5j) do not run yet.
 	return &core.HomeAssistantError{Msg: "hago does not run " + action + " actions yet"}
+}
+
+func (r *run) deviceAction(ctx context.Context) error {
+	r.stepLog("device automation", nil)
+	fn := r.s.e.Validators.RunDevice
+	if fn == nil {
+		return &core.HomeAssistantError{Msg: "hago does not run device actions yet"}
+	}
+	return r.long(ctx, func(ctx context.Context) error {
+		return fn(ctx, r.action, r.vars.Map(), r.hctx)
+	})
 }
 
 // handleException is _handle_exception: nil when the run continues, the

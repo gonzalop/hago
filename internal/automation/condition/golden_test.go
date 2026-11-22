@@ -84,6 +84,8 @@ func errString(err error) string {
 		return ClassName(e) + ": " + e.Error()
 	case *core.HomeAssistantError:
 		return "HomeAssistantError: " + e.Msg
+	case *core.InvalidDeviceAutomationConfig:
+		return "InvalidDeviceAutomationConfig: " + e.Msg
 	}
 	return err.Error()
 }

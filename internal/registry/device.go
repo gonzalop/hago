@@ -405,6 +405,68 @@ func (dr *DeviceRegistry) Resolve(id string) *DeviceEntry {
 	return c
 }
 
+// ResolveDomain is device_automation.helpers._resolve_device_id: when
+// deviceID is a pre-migration composite device id, resolve it to a
+// split device owned by domain, else return deviceID.
+func (dr *DeviceRegistry) ResolveDomain(deviceID, domain string) string {
+	if dr.Get(deviceID) != nil {
+		return deviceID
+	}
+	dr.mu.RLock()
+	defer dr.mu.RUnlock()
+	for _, did := range dr.order {
+		if d := dr.devices[did]; d.CompositeDeviceID != nil && *d.CompositeDeviceID == deviceID {
+			if ce := dr.r.configEntry(d.ConfigEntryID); ce != nil && ce.Domain == domain {
+				return d.ID
+			}
+		}
+	}
+	return deviceID
+}
+
+// SplitIDs returns the split device IDs for a pre-migration composite
+// device ID, or nil when id is not a composite device ID.
+func (dr *DeviceRegistry) SplitIDs(deviceID string) []string {
+	if dr.Get(deviceID) != nil {
+		return nil
+	}
+	dr.mu.RLock()
+	defer dr.mu.RUnlock()
+	var ids []string
+	for _, did := range dr.order {
+		if d := dr.devices[did]; d.CompositeDeviceID != nil && *d.CompositeDeviceID == deviceID {
+			ids = append(ids, did)
+		}
+	}
+	return ids
+}
+
+// ForDomain is async_get_device_and_config_entry_for_domain: returns
+// the device (resolving a composite device id to a split owned by
+// domain when possible) and the owning config entry of domain.
+func (dr *DeviceRegistry) ForDomain(deviceID, domain string) (*DeviceEntry, *ConfigEntry) {
+	if d := dr.Get(deviceID); d != nil {
+		if ce := dr.r.configEntry(d.ConfigEntryID); ce != nil && ce.Domain == domain {
+			return d, ce
+		}
+		return d, nil
+	}
+	dr.mu.RLock()
+	var splits []*DeviceEntry
+	for _, did := range dr.order {
+		if d := dr.devices[did]; d.CompositeDeviceID != nil && *d.CompositeDeviceID == deviceID {
+			splits = append(splits, cp(d))
+		}
+	}
+	dr.mu.RUnlock()
+	for _, s := range splits {
+		if ce := dr.r.configEntry(s.ConfigEntryID); ce != nil && ce.Domain == domain {
+			return s, ce
+		}
+	}
+	return dr.Resolve(deviceID), nil
+}
+
 // addPairs is set union for identifier and connection lists.
 func addPairs(dst, src [][2]string) [][2]string {
 	for _, p := range src {

@@ -1,0 +1,3385 @@
+{
+ "devices": {
+  "main": "85320cb192c2c669e759f3a39957ebe3",
+  "secondary": "8866b81a9ce06bc98d60cb2c1389cca5",
+  "sensors": "50f8c4159609e8d1095a7dca008f93e4"
+ },
+ "entities": {
+  "switch.s1": "44607411372077684b634493f27ae28a",
+  "light.l1": "1537b7facaca61a0c4028b0d71c0146b",
+  "light.l_onoff": "140a559db25eec4d4005ae0f9d87b002",
+  "fan.f1": "fb648952b54bac127eb435ca0828ea58",
+  "button.b1": "eee1b4789d432475452c9f34587e5d38",
+  "update.u1": "4ff090cfbef6cb5c068adf83abd90307",
+  "number.n1": "bb8f167cf3ee9e6c5b8b344ec684cb1c",
+  "text.t1": "8eaebb5655337eff0f645d14a3bb4b44",
+  "water_heater.wh1": "4a7a81abf729c8b1c20e4848b5833e16",
+  "lock.lk1": "c4b3f9807278fa1b8e7e712f0c4459d2",
+  "vacuum.vac1": "5f1b8e690fb6182063f9f046edeca295",
+  "select.sel1": "0167a3bcbeef9f967fb470d69807f662",
+  "alarm_control_panel.acp1": "6583180819035c96dbe7b3117f06d0c4",
+  "climate.cl1": "c8b271dc6ee78481fd7aa4abc4666731",
+  "cover.cov1": "2897ec56607ecc926c956e4dbe43655c",
+  "humidifier.hum1": "f3d11748a7c11d9b7d688945ba8fcbae",
+  "device_tracker.dt1": "d5a01442c34bf430498e9362dc891390",
+  "binary_sensor.bs_door": "2e90d42781d464e97fb3ac1c54a875f4",
+  "binary_sensor.bs_lock": "7343c277ea9151d2e5f5de1e8b776291",
+  "binary_sensor.bs_none": "666539d53763fd8633cccf7ce1174b08",
+  "sensor.temp": "64b74dc15b013aece7a66b83d267f514",
+  "sensor.bat": "c3569efa7a089c372d24400d3d025fd3",
+  "sensor.no_unit": "ee11bab1efbcddb9873b6585a24186b5",
+  "sensor.plain_text": "c32334abd203bc6cac33a412306a03ad",
+  "switch.disabled_sw": "c639dc624f0f38e8e05761ce6a6be492"
+ },
+ "ws_lists": {
+  "main": {
+   "trigger": {
+    "id": 1,
+    "type": "result",
+    "success": true,
+    "result": [
+     {
+      "platform": "device",
+      "type": "changed_states",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "1537b7facaca61a0c4028b0d71c0146b",
+      "domain": "light",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "type": "turned_off",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "1537b7facaca61a0c4028b0d71c0146b",
+      "domain": "light",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "type": "turned_on",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "1537b7facaca61a0c4028b0d71c0146b",
+      "domain": "light",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "vacuum",
+      "entity_id": "5f1b8e690fb6182063f9f046edeca295",
+      "type": "cleaning",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "vacuum",
+      "entity_id": "5f1b8e690fb6182063f9f046edeca295",
+      "type": "docked",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "type": "changed_states",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "f3d11748a7c11d9b7d688945ba8fcbae",
+      "domain": "humidifier",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "type": "turned_off",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "f3d11748a7c11d9b7d688945ba8fcbae",
+      "domain": "humidifier",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "type": "turned_on",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "f3d11748a7c11d9b7d688945ba8fcbae",
+      "domain": "humidifier",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "humidifier",
+      "entity_id": "f3d11748a7c11d9b7d688945ba8fcbae",
+      "type": "target_humidity_changed",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "humidifier",
+      "entity_id": "f3d11748a7c11d9b7d688945ba8fcbae",
+      "type": "current_humidity_changed",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "type": "changed_states",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "4ff090cfbef6cb5c068adf83abd90307",
+      "domain": "update",
+      "metadata": {
+       "secondary": true
+      }
+     },
+     {
+      "platform": "device",
+      "type": "turned_off",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "4ff090cfbef6cb5c068adf83abd90307",
+      "domain": "update",
+      "metadata": {
+       "secondary": true
+      }
+     },
+     {
+      "platform": "device",
+      "type": "turned_on",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "4ff090cfbef6cb5c068adf83abd90307",
+      "domain": "update",
+      "metadata": {
+       "secondary": true
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "lock",
+      "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+      "type": "locked",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "lock",
+      "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+      "type": "open",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "lock",
+      "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+      "type": "locking",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "lock",
+      "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+      "type": "opening",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "lock",
+      "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+      "type": "jammed",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "lock",
+      "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+      "type": "unlocking",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "lock",
+      "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+      "type": "unlocked",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "cover",
+      "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+      "type": "opening",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "cover",
+      "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+      "type": "closing",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "cover",
+      "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+      "type": "closed",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "cover",
+      "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+      "type": "opened",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "cover",
+      "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+      "type": "position",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "cover",
+      "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+      "type": "tilt_position",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "alarm_control_panel",
+      "entity_id": "6583180819035c96dbe7b3117f06d0c4",
+      "type": "disarmed",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "alarm_control_panel",
+      "entity_id": "6583180819035c96dbe7b3117f06d0c4",
+      "type": "triggered",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "alarm_control_panel",
+      "entity_id": "6583180819035c96dbe7b3117f06d0c4",
+      "type": "arming",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "alarm_control_panel",
+      "entity_id": "6583180819035c96dbe7b3117f06d0c4",
+      "type": "armed_home",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "alarm_control_panel",
+      "entity_id": "6583180819035c96dbe7b3117f06d0c4",
+      "type": "armed_away",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "alarm_control_panel",
+      "entity_id": "6583180819035c96dbe7b3117f06d0c4",
+      "type": "armed_night",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "device_tracker",
+      "entity_id": "d5a01442c34bf430498e9362dc891390",
+      "type": "enters",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "device_tracker",
+      "entity_id": "d5a01442c34bf430498e9362dc891390",
+      "type": "leaves",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "type": "changed_states",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "fb648952b54bac127eb435ca0828ea58",
+      "domain": "fan",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "type": "turned_off",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "fb648952b54bac127eb435ca0828ea58",
+      "domain": "fan",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "type": "turned_on",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "fb648952b54bac127eb435ca0828ea58",
+      "domain": "fan",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "button",
+      "entity_id": "eee1b4789d432475452c9f34587e5d38",
+      "type": "pressed",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "climate",
+      "entity_id": "c8b271dc6ee78481fd7aa4abc4666731",
+      "type": "hvac_mode_changed",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "climate",
+      "entity_id": "c8b271dc6ee78481fd7aa4abc4666731",
+      "type": "current_temperature_changed",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "climate",
+      "entity_id": "c8b271dc6ee78481fd7aa4abc4666731",
+      "type": "current_humidity_changed",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "select",
+      "entity_id": "0167a3bcbeef9f967fb470d69807f662",
+      "type": "current_option_changed",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "type": "changed_states",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "44607411372077684b634493f27ae28a",
+      "domain": "switch",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "type": "turned_off",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "44607411372077684b634493f27ae28a",
+      "domain": "switch",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "platform": "device",
+      "type": "turned_on",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "44607411372077684b634493f27ae28a",
+      "domain": "switch",
+      "metadata": {
+       "secondary": false
+      }
+     }
+    ]
+   },
+   "condition": {
+    "id": 2,
+    "type": "result",
+    "success": true,
+    "result": [
+     {
+      "condition": "device",
+      "type": "is_off",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "1537b7facaca61a0c4028b0d71c0146b",
+      "domain": "light",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "type": "is_on",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "1537b7facaca61a0c4028b0d71c0146b",
+      "domain": "light",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "vacuum",
+      "entity_id": "5f1b8e690fb6182063f9f046edeca295",
+      "type": "is_cleaning",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "vacuum",
+      "entity_id": "5f1b8e690fb6182063f9f046edeca295",
+      "type": "is_docked",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "type": "is_off",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "f3d11748a7c11d9b7d688945ba8fcbae",
+      "domain": "humidifier",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "type": "is_on",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "f3d11748a7c11d9b7d688945ba8fcbae",
+      "domain": "humidifier",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "humidifier",
+      "entity_id": "f3d11748a7c11d9b7d688945ba8fcbae",
+      "type": "is_mode",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "lock",
+      "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+      "type": "is_opening",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "lock",
+      "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+      "type": "is_locked",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "lock",
+      "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+      "type": "is_locking",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "lock",
+      "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+      "type": "is_jammed",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "lock",
+      "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+      "type": "is_unlocking",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "lock",
+      "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+      "type": "is_unlocked",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "lock",
+      "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+      "type": "is_open",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "cover",
+      "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+      "type": "is_open",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "cover",
+      "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+      "type": "is_closing",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "cover",
+      "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+      "type": "is_closed",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "cover",
+      "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+      "type": "is_opening",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "cover",
+      "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+      "type": "is_position",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "cover",
+      "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+      "type": "is_tilt_position",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "alarm_control_panel",
+      "entity_id": "6583180819035c96dbe7b3117f06d0c4",
+      "type": "is_disarmed",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "alarm_control_panel",
+      "entity_id": "6583180819035c96dbe7b3117f06d0c4",
+      "type": "is_triggered",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "alarm_control_panel",
+      "entity_id": "6583180819035c96dbe7b3117f06d0c4",
+      "type": "is_armed_home",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "alarm_control_panel",
+      "entity_id": "6583180819035c96dbe7b3117f06d0c4",
+      "type": "is_armed_away",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "alarm_control_panel",
+      "entity_id": "6583180819035c96dbe7b3117f06d0c4",
+      "type": "is_armed_night",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "device_tracker",
+      "entity_id": "d5a01442c34bf430498e9362dc891390",
+      "type": "is_home",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "device_tracker",
+      "entity_id": "d5a01442c34bf430498e9362dc891390",
+      "type": "is_not_home",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "fan",
+      "entity_id": "fb648952b54bac127eb435ca0828ea58",
+      "type": "is_on",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "fan",
+      "entity_id": "fb648952b54bac127eb435ca0828ea58",
+      "type": "is_off",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "climate",
+      "entity_id": "c8b271dc6ee78481fd7aa4abc4666731",
+      "type": "is_hvac_mode",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "climate",
+      "entity_id": "c8b271dc6ee78481fd7aa4abc4666731",
+      "type": "is_preset_mode",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "select",
+      "entity_id": "0167a3bcbeef9f967fb470d69807f662",
+      "type": "selected_option",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "type": "is_off",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "44607411372077684b634493f27ae28a",
+      "domain": "switch",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "condition": "device",
+      "type": "is_on",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "44607411372077684b634493f27ae28a",
+      "domain": "switch",
+      "metadata": {
+       "secondary": false
+      }
+     }
+    ]
+   },
+   "action": {
+    "id": 3,
+    "type": "result",
+    "success": true,
+    "result": [
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "water_heater",
+      "entity_id": "4a7a81abf729c8b1c20e4848b5833e16",
+      "type": "turn_on",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "water_heater",
+      "entity_id": "4a7a81abf729c8b1c20e4848b5833e16",
+      "type": "turn_off",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "turn_off",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "1537b7facaca61a0c4028b0d71c0146b",
+      "domain": "light",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "turn_on",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "1537b7facaca61a0c4028b0d71c0146b",
+      "domain": "light",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "toggle",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "1537b7facaca61a0c4028b0d71c0146b",
+      "domain": "light",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "light",
+      "entity_id": "1537b7facaca61a0c4028b0d71c0146b",
+      "type": "brightness_increase",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "light",
+      "entity_id": "1537b7facaca61a0c4028b0d71c0146b",
+      "type": "brightness_decrease",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "light",
+      "entity_id": "1537b7facaca61a0c4028b0d71c0146b",
+      "type": "flash",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "vacuum",
+      "entity_id": "5f1b8e690fb6182063f9f046edeca295",
+      "type": "clean",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "vacuum",
+      "entity_id": "5f1b8e690fb6182063f9f046edeca295",
+      "type": "dock",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "turn_off",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "f3d11748a7c11d9b7d688945ba8fcbae",
+      "domain": "humidifier",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "turn_on",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "f3d11748a7c11d9b7d688945ba8fcbae",
+      "domain": "humidifier",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "toggle",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "f3d11748a7c11d9b7d688945ba8fcbae",
+      "domain": "humidifier",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "humidifier",
+      "entity_id": "f3d11748a7c11d9b7d688945ba8fcbae",
+      "type": "set_humidity",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "humidifier",
+      "entity_id": "f3d11748a7c11d9b7d688945ba8fcbae",
+      "type": "set_mode",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "text",
+      "entity_id": "8eaebb5655337eff0f645d14a3bb4b44",
+      "type": "set_value",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "lock",
+      "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+      "type": "lock",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "lock",
+      "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+      "type": "unlock",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "lock",
+      "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+      "type": "open",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "cover",
+      "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+      "type": "set_position",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "cover",
+      "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+      "type": "open",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "cover",
+      "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+      "type": "close",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "cover",
+      "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+      "type": "stop",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "cover",
+      "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+      "type": "set_tilt_position",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "alarm_control_panel",
+      "entity_id": "6583180819035c96dbe7b3117f06d0c4",
+      "type": "arm_away",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "alarm_control_panel",
+      "entity_id": "6583180819035c96dbe7b3117f06d0c4",
+      "type": "arm_home",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "alarm_control_panel",
+      "entity_id": "6583180819035c96dbe7b3117f06d0c4",
+      "type": "arm_night",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "alarm_control_panel",
+      "entity_id": "6583180819035c96dbe7b3117f06d0c4",
+      "type": "disarm",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "alarm_control_panel",
+      "entity_id": "6583180819035c96dbe7b3117f06d0c4",
+      "type": "trigger",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "turn_off",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "fb648952b54bac127eb435ca0828ea58",
+      "domain": "fan",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "turn_on",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "fb648952b54bac127eb435ca0828ea58",
+      "domain": "fan",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "toggle",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "fb648952b54bac127eb435ca0828ea58",
+      "domain": "fan",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "button",
+      "entity_id": "eee1b4789d432475452c9f34587e5d38",
+      "type": "press",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "climate",
+      "entity_id": "c8b271dc6ee78481fd7aa4abc4666731",
+      "type": "set_hvac_mode",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "climate",
+      "entity_id": "c8b271dc6ee78481fd7aa4abc4666731",
+      "type": "set_preset_mode",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "select",
+      "entity_id": "0167a3bcbeef9f967fb470d69807f662",
+      "type": "select_first",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "select",
+      "entity_id": "0167a3bcbeef9f967fb470d69807f662",
+      "type": "select_last",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "select",
+      "entity_id": "0167a3bcbeef9f967fb470d69807f662",
+      "type": "select_next",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "select",
+      "entity_id": "0167a3bcbeef9f967fb470d69807f662",
+      "type": "select_option",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "select",
+      "entity_id": "0167a3bcbeef9f967fb470d69807f662",
+      "type": "select_previous",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "turn_off",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "44607411372077684b634493f27ae28a",
+      "domain": "switch",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "turn_on",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "44607411372077684b634493f27ae28a",
+      "domain": "switch",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "toggle",
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "entity_id": "44607411372077684b634493f27ae28a",
+      "domain": "switch",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "device_id": "85320cb192c2c669e759f3a39957ebe3",
+      "domain": "number",
+      "entity_id": "bb8f167cf3ee9e6c5b8b344ec684cb1c",
+      "type": "set_value",
+      "metadata": {
+       "secondary": false
+      }
+     }
+    ]
+   }
+  },
+  "secondary": {
+   "trigger": {
+    "id": 4,
+    "type": "result",
+    "success": true,
+    "result": [
+     {
+      "platform": "device",
+      "type": "changed_states",
+      "device_id": "8866b81a9ce06bc98d60cb2c1389cca5",
+      "entity_id": "140a559db25eec4d4005ae0f9d87b002",
+      "domain": "light",
+      "metadata": {
+       "secondary": true
+      }
+     },
+     {
+      "platform": "device",
+      "type": "turned_off",
+      "device_id": "8866b81a9ce06bc98d60cb2c1389cca5",
+      "entity_id": "140a559db25eec4d4005ae0f9d87b002",
+      "domain": "light",
+      "metadata": {
+       "secondary": true
+      }
+     },
+     {
+      "platform": "device",
+      "type": "turned_on",
+      "device_id": "8866b81a9ce06bc98d60cb2c1389cca5",
+      "entity_id": "140a559db25eec4d4005ae0f9d87b002",
+      "domain": "light",
+      "metadata": {
+       "secondary": true
+      }
+     }
+    ]
+   },
+   "condition": {
+    "id": 5,
+    "type": "result",
+    "success": true,
+    "result": [
+     {
+      "condition": "device",
+      "type": "is_off",
+      "device_id": "8866b81a9ce06bc98d60cb2c1389cca5",
+      "entity_id": "140a559db25eec4d4005ae0f9d87b002",
+      "domain": "light",
+      "metadata": {
+       "secondary": true
+      }
+     },
+     {
+      "condition": "device",
+      "type": "is_on",
+      "device_id": "8866b81a9ce06bc98d60cb2c1389cca5",
+      "entity_id": "140a559db25eec4d4005ae0f9d87b002",
+      "domain": "light",
+      "metadata": {
+       "secondary": true
+      }
+     }
+    ]
+   },
+   "action": {
+    "id": 6,
+    "type": "result",
+    "success": true,
+    "result": [
+     {
+      "type": "turn_off",
+      "device_id": "8866b81a9ce06bc98d60cb2c1389cca5",
+      "entity_id": "140a559db25eec4d4005ae0f9d87b002",
+      "domain": "light",
+      "metadata": {
+       "secondary": true
+      }
+     },
+     {
+      "type": "turn_on",
+      "device_id": "8866b81a9ce06bc98d60cb2c1389cca5",
+      "entity_id": "140a559db25eec4d4005ae0f9d87b002",
+      "domain": "light",
+      "metadata": {
+       "secondary": true
+      }
+     },
+     {
+      "type": "toggle",
+      "device_id": "8866b81a9ce06bc98d60cb2c1389cca5",
+      "entity_id": "140a559db25eec4d4005ae0f9d87b002",
+      "domain": "light",
+      "metadata": {
+       "secondary": true
+      }
+     }
+    ]
+   }
+  },
+  "sensors": {
+   "trigger": {
+    "id": 7,
+    "type": "result",
+    "success": true,
+    "result": [
+     {
+      "type": "temperature",
+      "platform": "device",
+      "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+      "entity_id": "64b74dc15b013aece7a66b83d267f514",
+      "domain": "sensor",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "battery_level",
+      "platform": "device",
+      "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+      "entity_id": "c3569efa7a089c372d24400d3d025fd3",
+      "domain": "sensor",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "value",
+      "platform": "device",
+      "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+      "entity_id": "ee11bab1efbcddb9873b6585a24186b5",
+      "domain": "sensor",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "opened",
+      "platform": "device",
+      "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+      "entity_id": "2e90d42781d464e97fb3ac1c54a875f4",
+      "domain": "binary_sensor",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "not_opened",
+      "platform": "device",
+      "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+      "entity_id": "2e90d42781d464e97fb3ac1c54a875f4",
+      "domain": "binary_sensor",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "not_locked",
+      "platform": "device",
+      "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+      "entity_id": "7343c277ea9151d2e5f5de1e8b776291",
+      "domain": "binary_sensor",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "locked",
+      "platform": "device",
+      "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+      "entity_id": "7343c277ea9151d2e5f5de1e8b776291",
+      "domain": "binary_sensor",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "turned_on",
+      "platform": "device",
+      "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+      "entity_id": "666539d53763fd8633cccf7ce1174b08",
+      "domain": "binary_sensor",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "turned_off",
+      "platform": "device",
+      "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+      "entity_id": "666539d53763fd8633cccf7ce1174b08",
+      "domain": "binary_sensor",
+      "metadata": {
+       "secondary": false
+      }
+     }
+    ]
+   },
+   "condition": {
+    "id": 8,
+    "type": "result",
+    "success": true,
+    "result": [
+     {
+      "type": "is_temperature",
+      "condition": "device",
+      "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+      "entity_id": "64b74dc15b013aece7a66b83d267f514",
+      "domain": "sensor",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "is_battery_level",
+      "condition": "device",
+      "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+      "entity_id": "c3569efa7a089c372d24400d3d025fd3",
+      "domain": "sensor",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "is_value",
+      "condition": "device",
+      "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+      "entity_id": "ee11bab1efbcddb9873b6585a24186b5",
+      "domain": "sensor",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "is_open",
+      "condition": "device",
+      "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+      "entity_id": "2e90d42781d464e97fb3ac1c54a875f4",
+      "domain": "binary_sensor",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "is_not_open",
+      "condition": "device",
+      "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+      "entity_id": "2e90d42781d464e97fb3ac1c54a875f4",
+      "domain": "binary_sensor",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "is_locked",
+      "condition": "device",
+      "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+      "entity_id": "7343c277ea9151d2e5f5de1e8b776291",
+      "domain": "binary_sensor",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "is_not_locked",
+      "condition": "device",
+      "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+      "entity_id": "7343c277ea9151d2e5f5de1e8b776291",
+      "domain": "binary_sensor",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "is_on",
+      "condition": "device",
+      "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+      "entity_id": "666539d53763fd8633cccf7ce1174b08",
+      "domain": "binary_sensor",
+      "metadata": {
+       "secondary": false
+      }
+     },
+     {
+      "type": "is_off",
+      "condition": "device",
+      "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+      "entity_id": "666539d53763fd8633cccf7ce1174b08",
+      "domain": "binary_sensor",
+      "metadata": {
+       "secondary": false
+      }
+     }
+    ]
+   },
+   "action": {
+    "id": 9,
+    "type": "result",
+    "success": true,
+    "result": []
+   }
+  },
+  "missing": {
+   "trigger": {
+    "id": 10,
+    "type": "result",
+    "success": false,
+    "error": {
+     "code": "not_found",
+     "message": "Device not found"
+    }
+   },
+   "condition": {
+    "id": 11,
+    "type": "result",
+    "success": false,
+    "error": {
+     "code": "not_found",
+     "message": "Device not found"
+    }
+   },
+   "action": {
+    "id": 12,
+    "type": "result",
+    "success": false,
+    "error": {
+     "code": "not_found",
+     "message": "Device not found"
+    }
+   }
+  }
+ },
+ "ws_caps": [
+  {
+   "name": "switch_trig",
+   "kind": "trigger",
+   "payload": {
+    "platform": "device",
+    "domain": "switch",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "44607411372077684b634493f27ae28a",
+    "type": "turned_on"
+   },
+   "response": {
+    "id": 13,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "positive_time_period_dict",
+       "name": "for",
+       "required": false,
+       "optional": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "button_trig_no_caps",
+   "kind": "trigger",
+   "payload": {
+    "trigger": "device",
+    "domain": "button",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "eee1b4789d432475452c9f34587e5d38",
+    "type": "pressed"
+   },
+   "response": {
+    "id": 14,
+    "type": "result",
+    "success": true,
+    "result": {}
+   }
+  },
+  {
+   "name": "sensor_trig_temp",
+   "kind": "trigger",
+   "payload": {
+    "platform": "device",
+    "domain": "sensor",
+    "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+    "entity_id": "64b74dc15b013aece7a66b83d267f514",
+    "type": "temperature"
+   },
+   "response": {
+    "id": 15,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "float",
+       "name": "above",
+       "description": {
+        "suffix": "°C"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "type": "float",
+       "name": "below",
+       "description": {
+        "suffix": "°C"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "type": "positive_time_period_dict",
+       "name": "for",
+       "required": false,
+       "optional": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "sensor_trig_no_unit",
+   "kind": "trigger",
+   "payload": {
+    "platform": "device",
+    "domain": "sensor",
+    "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+    "entity_id": "ee11bab1efbcddb9873b6585a24186b5",
+    "type": "value"
+   },
+   "response": {
+    "id": 16,
+    "type": "result",
+    "success": true,
+    "result": {}
+   }
+  },
+  {
+   "name": "climate_trig_hvac",
+   "kind": "trigger",
+   "payload": {
+    "platform": "device",
+    "domain": "climate",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "c8b271dc6ee78481fd7aa4abc4666731",
+    "type": "hvac_mode_changed"
+   },
+   "response": {
+    "id": 17,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "select",
+       "options": [
+        [
+         "off",
+         "off"
+        ],
+        [
+         "heat",
+         "heat"
+        ],
+        [
+         "cool",
+         "cool"
+        ],
+        [
+         "heat_cool",
+         "heat_cool"
+        ],
+        [
+         "auto",
+         "auto"
+        ],
+        [
+         "dry",
+         "dry"
+        ],
+        [
+         "fan_only",
+         "fan_only"
+        ]
+       ],
+       "name": "to",
+       "required": true
+      },
+      {
+       "type": "positive_time_period_dict",
+       "name": "for",
+       "required": false,
+       "optional": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "climate_trig_temp",
+   "kind": "trigger",
+   "payload": {
+    "platform": "device",
+    "domain": "climate",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "c8b271dc6ee78481fd7aa4abc4666731",
+    "type": "current_temperature_changed"
+   },
+   "response": {
+    "id": 18,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "float",
+       "name": "above",
+       "description": {
+        "suffix": "°C"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "type": "float",
+       "name": "below",
+       "description": {
+        "suffix": "°C"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "type": "positive_time_period_dict",
+       "name": "for",
+       "required": false,
+       "optional": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "climate_trig_hum",
+   "kind": "trigger",
+   "payload": {
+    "platform": "device",
+    "domain": "climate",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "c8b271dc6ee78481fd7aa4abc4666731",
+    "type": "current_humidity_changed"
+   },
+   "response": {
+    "id": 19,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "float",
+       "name": "above",
+       "description": {
+        "suffix": "%"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "type": "float",
+       "name": "below",
+       "description": {
+        "suffix": "%"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "type": "positive_time_period_dict",
+       "name": "for",
+       "required": false,
+       "optional": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "cover_trig_pos",
+   "kind": "trigger",
+   "payload": {
+    "platform": "device",
+    "domain": "cover",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+    "type": "position"
+   },
+   "response": {
+    "id": 20,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "integer",
+       "valueMin": 0,
+       "valueMax": 100,
+       "name": "above",
+       "required": false,
+       "optional": true,
+       "default": 0
+      },
+      {
+       "type": "integer",
+       "valueMin": 0,
+       "valueMax": 100,
+       "name": "below",
+       "required": false,
+       "optional": true,
+       "default": 100
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "cover_trig_open",
+   "kind": "trigger",
+   "payload": {
+    "platform": "device",
+    "domain": "cover",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+    "type": "opened"
+   },
+   "response": {
+    "id": 21,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "positive_time_period_dict",
+       "name": "for",
+       "required": false,
+       "optional": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "humidifier_trig",
+   "kind": "trigger",
+   "payload": {
+    "platform": "device",
+    "domain": "humidifier",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "f3d11748a7c11d9b7d688945ba8fcbae",
+    "type": "target_humidity_changed"
+   },
+   "response": {
+    "id": 22,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "integer",
+       "name": "above",
+       "description": {
+        "suffix": "%"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "type": "integer",
+       "name": "below",
+       "description": {
+        "suffix": "%"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "type": "positive_time_period_dict",
+       "name": "for",
+       "required": false,
+       "optional": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "select_trig",
+   "kind": "trigger",
+   "payload": {
+    "platform": "device",
+    "domain": "select",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "0167a3bcbeef9f967fb470d69807f662",
+    "type": "current_option_changed"
+   },
+   "response": {
+    "id": 23,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "select",
+       "options": [
+        [
+         "a",
+         "a"
+        ],
+        [
+         "b",
+         "b"
+        ],
+        [
+         "c",
+         "c"
+        ]
+       ],
+       "name": "from",
+       "required": false,
+       "optional": true
+      },
+      {
+       "type": "select",
+       "options": [
+        [
+         "a",
+         "a"
+        ],
+        [
+         "b",
+         "b"
+        ],
+        [
+         "c",
+         "c"
+        ]
+       ],
+       "name": "to",
+       "required": false,
+       "optional": true
+      },
+      {
+       "type": "positive_time_period_dict",
+       "name": "for",
+       "required": false,
+       "optional": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "dt_trig",
+   "kind": "trigger",
+   "payload": {
+    "platform": "device",
+    "domain": "device_tracker",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "d5a01442c34bf430498e9362dc891390",
+    "type": "enters"
+   },
+   "response": {
+    "id": 24,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "select",
+       "options": [
+        [
+         "zone.home",
+         "Home"
+        ],
+        [
+         "zone.work",
+         "Work"
+        ]
+       ],
+       "name": "zone",
+       "required": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "sensor_cond_temp",
+   "kind": "condition",
+   "payload": {
+    "condition": "device",
+    "domain": "sensor",
+    "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+    "entity_id": "64b74dc15b013aece7a66b83d267f514",
+    "type": "is_temperature"
+   },
+   "response": {
+    "id": 25,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "float",
+       "name": "above",
+       "description": {
+        "suffix": "°C"
+       },
+       "required": false,
+       "optional": true
+      },
+      {
+       "type": "float",
+       "name": "below",
+       "description": {
+        "suffix": "°C"
+       },
+       "required": false,
+       "optional": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "climate_cond_preset",
+   "kind": "condition",
+   "payload": {
+    "condition": "device",
+    "domain": "climate",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "c8b271dc6ee78481fd7aa4abc4666731",
+    "type": "is_preset_mode"
+   },
+   "response": {
+    "id": 26,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "select",
+       "options": [
+        [
+         "none",
+         "none"
+        ],
+        [
+         "eco",
+         "eco"
+        ]
+       ],
+       "name": "preset_mode",
+       "required": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "cover_cond_pos",
+   "kind": "condition",
+   "payload": {
+    "condition": "device",
+    "domain": "cover",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+    "type": "is_position"
+   },
+   "response": {
+    "id": 27,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "integer",
+       "valueMin": 0,
+       "valueMax": 100,
+       "name": "above",
+       "required": false,
+       "optional": true,
+       "default": 0
+      },
+      {
+       "type": "integer",
+       "valueMin": 0,
+       "valueMax": 100,
+       "name": "below",
+       "required": false,
+       "optional": true,
+       "default": 100
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "cover_cond_open",
+   "kind": "condition",
+   "payload": {
+    "condition": "device",
+    "domain": "cover",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+    "type": "is_open"
+   },
+   "response": {
+    "id": 28,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": []
+    }
+   }
+  },
+  {
+   "name": "humidifier_cond_mode",
+   "kind": "condition",
+   "payload": {
+    "condition": "device",
+    "domain": "humidifier",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "f3d11748a7c11d9b7d688945ba8fcbae",
+    "type": "is_mode"
+   },
+   "response": {
+    "id": 29,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "select",
+       "options": [
+        [
+         "normal",
+         "normal"
+        ],
+        [
+         "boost",
+         "boost"
+        ]
+       ],
+       "name": "mode",
+       "required": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "select_cond",
+   "kind": "condition",
+   "payload": {
+    "condition": "device",
+    "domain": "select",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "0167a3bcbeef9f967fb470d69807f662",
+    "type": "selected_option"
+   },
+   "response": {
+    "id": 30,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "select",
+       "options": [
+        [
+         "a",
+         "a"
+        ],
+        [
+         "b",
+         "b"
+        ],
+        [
+         "c",
+         "c"
+        ]
+       ],
+       "name": "option",
+       "required": true
+      },
+      {
+       "type": "positive_time_period_dict",
+       "name": "for",
+       "required": false,
+       "optional": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "light_act_on",
+   "kind": "action",
+   "payload": {
+    "domain": "light",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "1537b7facaca61a0c4028b0d71c0146b",
+    "type": "turn_on"
+   },
+   "response": {
+    "id": 31,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "float",
+       "valueMin": 0,
+       "valueMax": 100,
+       "name": "brightness_pct",
+       "required": false,
+       "optional": true
+      },
+      {
+       "type": "select",
+       "options": [
+        [
+         "short",
+         "short"
+        ],
+        [
+         "long",
+         "long"
+        ]
+       ],
+       "name": "flash",
+       "required": false,
+       "optional": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "light_act_off",
+   "kind": "action",
+   "payload": {
+    "domain": "light",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "1537b7facaca61a0c4028b0d71c0146b",
+    "type": "turn_off"
+   },
+   "response": {
+    "id": 32,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": []
+    }
+   }
+  },
+  {
+   "name": "acp_act_arm",
+   "kind": "action",
+   "payload": {
+    "domain": "alarm_control_panel",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "6583180819035c96dbe7b3117f06d0c4",
+    "type": "arm_away"
+   },
+   "response": {
+    "id": 33,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "string",
+       "name": "code",
+       "required": false,
+       "optional": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "acp_act_trig",
+   "kind": "action",
+   "payload": {
+    "domain": "alarm_control_panel",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "6583180819035c96dbe7b3117f06d0c4",
+    "type": "trigger"
+   },
+   "response": {
+    "id": 34,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": []
+    }
+   }
+  },
+  {
+   "name": "number_act",
+   "kind": "action",
+   "payload": {
+    "domain": "number",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "bb8f167cf3ee9e6c5b8b344ec684cb1c",
+    "type": "set_value"
+   },
+   "response": {
+    "id": 35,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "float",
+       "name": "value",
+       "required": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "text_act",
+   "kind": "action",
+   "payload": {
+    "domain": "text",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "8eaebb5655337eff0f645d14a3bb4b44",
+    "type": "set_value"
+   },
+   "response": {
+    "id": 36,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "string",
+       "name": "value",
+       "required": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "select_act_next",
+   "kind": "action",
+   "payload": {
+    "domain": "select",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "0167a3bcbeef9f967fb470d69807f662",
+    "type": "select_next"
+   },
+   "response": {
+    "id": 37,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "boolean",
+       "name": "cycle",
+       "required": false,
+       "optional": true,
+       "default": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "select_act_opt",
+   "kind": "action",
+   "payload": {
+    "domain": "select",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "0167a3bcbeef9f967fb470d69807f662",
+    "type": "select_option"
+   },
+   "response": {
+    "id": 38,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "select",
+       "options": [
+        [
+         "a",
+         "a"
+        ],
+        [
+         "b",
+         "b"
+        ],
+        [
+         "c",
+         "c"
+        ]
+       ],
+       "name": "option",
+       "required": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "cover_act_pos",
+   "kind": "action",
+   "payload": {
+    "domain": "cover",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+    "type": "set_position"
+   },
+   "response": {
+    "id": 39,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": [
+      {
+       "type": "integer",
+       "valueMin": 0,
+       "valueMax": 100,
+       "name": "position",
+       "required": false,
+       "optional": true,
+       "default": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "cover_act_open",
+   "kind": "action",
+   "payload": {
+    "domain": "cover",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+    "type": "open"
+   },
+   "response": {
+    "id": 40,
+    "type": "result",
+    "success": true,
+    "result": {
+     "extra_fields": []
+    }
+   }
+  },
+  {
+   "name": "unknown_domain",
+   "kind": "action",
+   "payload": {
+    "domain": "nope",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "44607411372077684b634493f27ae28a",
+    "type": "turn_on"
+   },
+   "response": {
+    "id": 41,
+    "type": "result",
+    "success": true,
+    "result": {}
+   }
+  }
+ ],
+ "validation": [
+  {
+   "name": "trig_valid_uuid_meta",
+   "kind": "trigger",
+   "config": {
+    "platform": "device",
+    "domain": "switch",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "44607411372077684b634493f27ae28a",
+    "type": "turned_on",
+    "metadata": {
+     "secondary": false
+    }
+   },
+   "value": {
+    "platform": "device",
+    "domain": "switch",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "44607411372077684b634493f27ae28a",
+    "type": "turned_on"
+   }
+  },
+  {
+   "name": "trig_unknown_domain",
+   "kind": "trigger",
+   "config": {
+    "platform": "device",
+    "domain": "nope",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3"
+   },
+   "error": "InvalidDeviceAutomationConfig: Integration 'nope' not found"
+  },
+  {
+   "name": "trig_unsupported_domain",
+   "kind": "trigger",
+   "config": {
+    "platform": "device",
+    "domain": "zone",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3"
+   },
+   "error": "InvalidDeviceAutomationConfig: Integration 'zone' does not support device automation triggers"
+  },
+  {
+   "name": "trig_unknown_device",
+   "kind": "trigger",
+   "config": {
+    "platform": "device",
+    "domain": "switch",
+    "device_id": "bad_dev"
+   },
+   "error": "InvalidDeviceAutomationConfig: Unknown device 'bad_dev'"
+  },
+  {
+   "name": "trig_unknown_entity",
+   "kind": "trigger",
+   "config": {
+    "platform": "device",
+    "domain": "switch",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "bad_ent",
+    "type": "turned_on"
+   },
+   "error": "InvalidDeviceAutomationConfig: Unknown entity 'bad_ent'"
+  },
+  {
+   "name": "trig_empty_device",
+   "kind": "trigger",
+   "config": {
+    "platform": "device",
+    "domain": "switch",
+    "device_id": ""
+   },
+   "error": "required value is empty at 'device_id'"
+  },
+  {
+   "name": "trig_sensor_missing_bounds",
+   "kind": "trigger",
+   "config": {
+    "platform": "device",
+    "domain": "sensor",
+    "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+    "entity_id": "64b74dc15b013aece7a66b83d267f514",
+    "type": "temperature"
+   },
+   "error": "at least one of ['below', 'above'] is required"
+  },
+  {
+   "name": "cond_valid",
+   "kind": "condition",
+   "config": {
+    "condition": "device",
+    "domain": "lock",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+    "type": "is_locked"
+   },
+   "value": {
+    "condition": "device",
+    "domain": "lock",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+    "type": "is_locked",
+    "options": {
+     "condition": "device",
+     "domain": "lock",
+     "device_id": "85320cb192c2c669e759f3a39957ebe3",
+     "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+     "type": "is_locked"
+    }
+   }
+  },
+  {
+   "name": "cond_unknown_device",
+   "kind": "condition",
+   "config": {
+    "condition": "device",
+    "domain": "switch",
+    "device_id": "bad_dev",
+    "entity_id": "44607411372077684b634493f27ae28a",
+    "type": "is_on"
+   },
+   "error": "InvalidDeviceAutomationConfig: Unknown device 'bad_dev'"
+  },
+  {
+   "name": "act_uuid_and_default",
+   "kind": "action",
+   "config": {
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "domain": "cover",
+    "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+    "type": "set_position"
+   },
+   "value": {
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "domain": "cover",
+    "entity_id": "cover.cov1",
+    "type": "set_position",
+    "position": 0
+   }
+  },
+  {
+   "name": "act_select_next_default",
+   "kind": "action",
+   "config": {
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "domain": "select",
+    "entity_id": "0167a3bcbeef9f967fb470d69807f662",
+    "type": "select_next"
+   },
+   "value": {
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "domain": "select",
+    "entity_id": "select.sel1",
+    "type": "select_next",
+    "cycle": true
+   }
+  },
+  {
+   "name": "act_unknown_entity",
+   "kind": "action",
+   "config": {
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "domain": "switch",
+    "entity_id": "bad_ent",
+    "type": "turn_on"
+   },
+   "error": "InvalidDeviceAutomationConfig: Unknown entity 'bad_ent'"
+  }
+ ],
+ "triggers": [
+  [
+   "sw_on",
+   {
+    "platform": "device",
+    "domain": "switch",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "44607411372077684b634493f27ae28a",
+    "type": "turned_on"
+   }
+  ],
+  [
+   "sw_for",
+   {
+    "platform": "device",
+    "domain": "switch",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "44607411372077684b634493f27ae28a",
+    "type": "turned_on",
+    "for": {
+     "seconds": 5
+    }
+   }
+  ],
+  [
+   "bs_door",
+   {
+    "platform": "device",
+    "domain": "binary_sensor",
+    "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+    "entity_id": "2e90d42781d464e97fb3ac1c54a875f4",
+    "type": "opened"
+   }
+  ],
+  [
+   "sensor_above",
+   {
+    "platform": "device",
+    "domain": "sensor",
+    "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+    "entity_id": "64b74dc15b013aece7a66b83d267f514",
+    "type": "temperature",
+    "above": 25
+   }
+  ],
+  [
+   "button_press",
+   {
+    "platform": "device",
+    "domain": "button",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "eee1b4789d432475452c9f34587e5d38",
+    "type": "pressed"
+   }
+  ],
+  [
+   "climate_hvac",
+   {
+    "platform": "device",
+    "domain": "climate",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "c8b271dc6ee78481fd7aa4abc4666731",
+    "type": "hvac_mode_changed",
+    "to": "heat"
+   }
+  ],
+  [
+   "climate_temp",
+   {
+    "platform": "device",
+    "domain": "climate",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "c8b271dc6ee78481fd7aa4abc4666731",
+    "type": "current_temperature_changed",
+    "above": 22
+   }
+  ],
+  [
+   "cover_pos",
+   {
+    "platform": "device",
+    "domain": "cover",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+    "type": "position",
+    "above": 50
+   }
+  ],
+  [
+   "dt_enter",
+   {
+    "platform": "device",
+    "domain": "device_tracker",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "d5a01442c34bf430498e9362dc891390",
+    "type": "enters",
+    "zone": "zone.home"
+   }
+  ],
+  [
+   "select_opt",
+   {
+    "platform": "device",
+    "domain": "select",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "0167a3bcbeef9f967fb470d69807f662",
+    "type": "current_option_changed",
+    "from": "a",
+    "to": "b"
+   }
+  ]
+ ],
+ "trigger_steps": [
+  {
+   "step": [
+    "set",
+    "switch.s1",
+    "on",
+    {}
+   ],
+   "fired": [
+    {
+     "id": "sw_on",
+     "platform": "device",
+     "entity_id": "switch.s1",
+     "event": null
+    }
+   ]
+  },
+  {
+   "step": [
+    "advance",
+    6
+   ],
+   "fired": [
+    {
+     "id": "sw_for",
+     "platform": "device",
+     "entity_id": "switch.s1",
+     "event": null
+    }
+   ]
+  },
+  {
+   "step": [
+    "set",
+    "binary_sensor.bs_door",
+    "on",
+    {
+     "device_class": "door"
+    }
+   ],
+   "fired": [
+    {
+     "id": "bs_door",
+     "platform": "device",
+     "entity_id": "binary_sensor.bs_door",
+     "event": null
+    }
+   ]
+  },
+  {
+   "step": [
+    "set",
+    "sensor.temp",
+    "26.0",
+    {
+     "device_class": "temperature",
+     "unit_of_measurement": "°C",
+     "state_class": "measurement"
+    }
+   ],
+   "fired": [
+    {
+     "id": "sensor_above",
+     "platform": "device",
+     "entity_id": "sensor.temp",
+     "event": null
+    }
+   ]
+  },
+  {
+   "step": [
+    "set",
+    "button.b1",
+    "2026-06-15T12:00:06+00:00",
+    {}
+   ],
+   "fired": [
+    {
+     "id": "button_press",
+     "platform": "device",
+     "entity_id": "button.b1",
+     "event": null
+    }
+   ]
+  },
+  {
+   "step": [
+    "set",
+    "climate.cl1",
+    "heat",
+    {
+     "hvac_modes": [
+      "off",
+      "heat",
+      "cool"
+     ],
+     "current_temperature": 23.0
+    }
+   ],
+   "fired": [
+    {
+     "id": "climate_hvac",
+     "platform": "device",
+     "entity_id": "climate.cl1",
+     "event": null
+    },
+    {
+     "id": "climate_temp",
+     "platform": "device",
+     "entity_id": "climate.cl1",
+     "event": null
+    }
+   ]
+  },
+  {
+   "step": [
+    "set",
+    "cover.cov1",
+    "open",
+    {
+     "current_position": 80,
+     "current_tilt_position": 50,
+     "supported_features": 143
+    }
+   ],
+   "fired": [
+    {
+     "id": "cover_pos",
+     "platform": "device",
+     "entity_id": "cover.cov1",
+     "event": null
+    }
+   ]
+  },
+  {
+   "step": [
+    "set",
+    "device_tracker.dt1",
+    "home",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743
+    }
+   ],
+   "fired": [
+    {
+     "id": "dt_enter",
+     "platform": "device",
+     "entity_id": "device_tracker.dt1",
+     "event": "enter"
+    }
+   ]
+  },
+  {
+   "step": [
+    "set",
+    "select.sel1",
+    "b",
+    {
+     "options": [
+      "a",
+      "b",
+      "c"
+     ]
+    }
+   ],
+   "fired": [
+    {
+     "id": "select_opt",
+     "platform": "device",
+     "entity_id": "select.sel1",
+     "event": null
+    }
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "name": "sw_on_for",
+   "config": {
+    "condition": "device",
+    "domain": "switch",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "44607411372077684b634493f27ae28a",
+    "type": "is_on",
+    "for": {
+     "seconds": 3
+    }
+   },
+   "result": true
+  },
+  {
+   "name": "fan_off",
+   "config": {
+    "condition": "device",
+    "domain": "fan",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "fb648952b54bac127eb435ca0828ea58",
+    "type": "is_off"
+   },
+   "result": true
+  },
+  {
+   "name": "lock_unlocked",
+   "config": {
+    "condition": "device",
+    "domain": "lock",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+    "type": "is_unlocked"
+   },
+   "result": true
+  },
+  {
+   "name": "vac_docked",
+   "config": {
+    "condition": "device",
+    "domain": "vacuum",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "5f1b8e690fb6182063f9f046edeca295",
+    "type": "is_docked"
+   },
+   "result": true
+  },
+  {
+   "name": "acp_disarmed",
+   "config": {
+    "condition": "device",
+    "domain": "alarm_control_panel",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "6583180819035c96dbe7b3117f06d0c4",
+    "type": "is_disarmed"
+   },
+   "result": true
+  },
+  {
+   "name": "bs_door_open",
+   "config": {
+    "condition": "device",
+    "domain": "binary_sensor",
+    "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+    "entity_id": "2e90d42781d464e97fb3ac1c54a875f4",
+    "type": "is_open"
+   },
+   "result": true
+  },
+  {
+   "name": "sensor_above",
+   "config": {
+    "condition": "device",
+    "domain": "sensor",
+    "device_id": "50f8c4159609e8d1095a7dca008f93e4",
+    "entity_id": "64b74dc15b013aece7a66b83d267f514",
+    "type": "is_temperature",
+    "above": 25
+   },
+   "result": true
+  },
+  {
+   "name": "climate_hvac",
+   "config": {
+    "condition": "device",
+    "domain": "climate",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "c8b271dc6ee78481fd7aa4abc4666731",
+    "type": "is_hvac_mode",
+    "hvac_mode": "heat"
+   },
+   "result": true
+  },
+  {
+   "name": "cover_pos",
+   "config": {
+    "condition": "device",
+    "domain": "cover",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+    "type": "is_position",
+    "above": 70
+   },
+   "result": true
+  },
+  {
+   "name": "humidifier_mode",
+   "config": {
+    "condition": "device",
+    "domain": "humidifier",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "f3d11748a7c11d9b7d688945ba8fcbae",
+    "type": "is_mode",
+    "mode": "normal"
+   },
+   "result": true
+  },
+  {
+   "name": "select_b",
+   "config": {
+    "condition": "device",
+    "domain": "select",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "0167a3bcbeef9f967fb470d69807f662",
+    "type": "selected_option",
+    "option": "b"
+   },
+   "result": true
+  },
+  {
+   "name": "dt_home",
+   "config": {
+    "condition": "device",
+    "domain": "device_tracker",
+    "device_id": "85320cb192c2c669e759f3a39957ebe3",
+    "entity_id": "d5a01442c34bf430498e9362dc891390",
+    "type": "is_home"
+   },
+   "result": true
+  }
+ ],
+ "actions": [
+  {
+   "device_id": "85320cb192c2c669e759f3a39957ebe3",
+   "domain": "switch",
+   "entity_id": "44607411372077684b634493f27ae28a",
+   "type": "turn_on"
+  },
+  {
+   "device_id": "85320cb192c2c669e759f3a39957ebe3",
+   "domain": "light",
+   "entity_id": "1537b7facaca61a0c4028b0d71c0146b",
+   "type": "turn_on",
+   "brightness_pct": 50
+  },
+  {
+   "device_id": "85320cb192c2c669e759f3a39957ebe3",
+   "domain": "light",
+   "entity_id": "1537b7facaca61a0c4028b0d71c0146b",
+   "type": "brightness_increase"
+  },
+  {
+   "device_id": "85320cb192c2c669e759f3a39957ebe3",
+   "domain": "light",
+   "entity_id": "1537b7facaca61a0c4028b0d71c0146b",
+   "type": "flash"
+  },
+  {
+   "device_id": "85320cb192c2c669e759f3a39957ebe3",
+   "domain": "fan",
+   "entity_id": "fb648952b54bac127eb435ca0828ea58",
+   "type": "toggle"
+  },
+  {
+   "device_id": "85320cb192c2c669e759f3a39957ebe3",
+   "domain": "button",
+   "entity_id": "eee1b4789d432475452c9f34587e5d38",
+   "type": "press"
+  },
+  {
+   "device_id": "85320cb192c2c669e759f3a39957ebe3",
+   "domain": "number",
+   "entity_id": "bb8f167cf3ee9e6c5b8b344ec684cb1c",
+   "type": "set_value",
+   "value": 42
+  },
+  {
+   "device_id": "85320cb192c2c669e759f3a39957ebe3",
+   "domain": "text",
+   "entity_id": "8eaebb5655337eff0f645d14a3bb4b44",
+   "type": "set_value",
+   "value": "world"
+  },
+  {
+   "device_id": "85320cb192c2c669e759f3a39957ebe3",
+   "domain": "water_heater",
+   "entity_id": "4a7a81abf729c8b1c20e4848b5833e16",
+   "type": "turn_on"
+  },
+  {
+   "device_id": "85320cb192c2c669e759f3a39957ebe3",
+   "domain": "lock",
+   "entity_id": "c4b3f9807278fa1b8e7e712f0c4459d2",
+   "type": "open"
+  },
+  {
+   "device_id": "85320cb192c2c669e759f3a39957ebe3",
+   "domain": "vacuum",
+   "entity_id": "5f1b8e690fb6182063f9f046edeca295",
+   "type": "clean"
+  },
+  {
+   "device_id": "85320cb192c2c669e759f3a39957ebe3",
+   "domain": "select",
+   "entity_id": "0167a3bcbeef9f967fb470d69807f662",
+   "type": "select_next"
+  },
+  {
+   "device_id": "85320cb192c2c669e759f3a39957ebe3",
+   "domain": "select",
+   "entity_id": "0167a3bcbeef9f967fb470d69807f662",
+   "type": "select_option",
+   "option": "c"
+  },
+  {
+   "device_id": "85320cb192c2c669e759f3a39957ebe3",
+   "domain": "alarm_control_panel",
+   "entity_id": "6583180819035c96dbe7b3117f06d0c4",
+   "type": "arm_away",
+   "code": "1234"
+  },
+  {
+   "device_id": "85320cb192c2c669e759f3a39957ebe3",
+   "domain": "climate",
+   "entity_id": "c8b271dc6ee78481fd7aa4abc4666731",
+   "type": "set_hvac_mode",
+   "hvac_mode": "cool"
+  },
+  {
+   "device_id": "85320cb192c2c669e759f3a39957ebe3",
+   "domain": "cover",
+   "entity_id": "2897ec56607ecc926c956e4dbe43655c",
+   "type": "set_position"
+  },
+  {
+   "device_id": "85320cb192c2c669e759f3a39957ebe3",
+   "domain": "humidifier",
+   "entity_id": "f3d11748a7c11d9b7d688945ba8fcbae",
+   "type": "set_humidity",
+   "humidity": 55
+  },
+  {
+   "device_id": "85320cb192c2c669e759f3a39957ebe3",
+   "domain": "humidifier",
+   "entity_id": "f3d11748a7c11d9b7d688945ba8fcbae",
+   "type": "set_mode",
+   "mode": "boost"
+  }
+ ],
+ "action_calls": [
+  {
+   "domain": "switch",
+   "service": "turn_on",
+   "data": {
+    "entity_id": "switch.s1"
+   }
+  },
+  {
+   "domain": "light",
+   "service": "turn_on",
+   "data": {
+    "entity_id": "light.l1",
+    "brightness_pct": 50.0
+   }
+  },
+  {
+   "domain": "light",
+   "service": "turn_on",
+   "data": {
+    "entity_id": "light.l1",
+    "brightness_step_pct": 10
+   }
+  },
+  {
+   "domain": "light",
+   "service": "turn_on",
+   "data": {
+    "entity_id": "light.l1",
+    "flash": "short"
+   }
+  },
+  {
+   "domain": "fan",
+   "service": "toggle",
+   "data": {
+    "entity_id": "fan.f1"
+   }
+  },
+  {
+   "domain": "button",
+   "service": "press",
+   "data": {
+    "entity_id": "button.b1"
+   }
+  },
+  {
+   "domain": "number",
+   "service": "set_value",
+   "data": {
+    "entity_id": "number.n1",
+    "value": 42.0
+   }
+  },
+  {
+   "domain": "text",
+   "service": "set_value",
+   "data": {
+    "entity_id": "text.t1",
+    "value": "world"
+   }
+  },
+  {
+   "domain": "water_heater",
+   "service": "turn_on",
+   "data": {
+    "entity_id": "water_heater.wh1"
+   }
+  },
+  {
+   "domain": "lock",
+   "service": "open",
+   "data": {
+    "entity_id": "lock.lk1"
+   }
+  },
+  {
+   "domain": "vacuum",
+   "service": "start",
+   "data": {
+    "entity_id": "vacuum.vac1"
+   }
+  },
+  {
+   "domain": "select",
+   "service": "select_next",
+   "data": {
+    "entity_id": "select.sel1",
+    "cycle": true
+   }
+  },
+  {
+   "domain": "select",
+   "service": "select_option",
+   "data": {
+    "entity_id": "select.sel1",
+    "option": "c"
+   }
+  },
+  {
+   "domain": "alarm_control_panel",
+   "service": "alarm_arm_away",
+   "data": {
+    "entity_id": "alarm_control_panel.acp1",
+    "code": "1234"
+   }
+  },
+  {
+   "domain": "climate",
+   "service": "set_hvac_mode",
+   "data": {
+    "entity_id": "climate.cl1",
+    "hvac_mode": "cool"
+   }
+  },
+  {
+   "domain": "cover",
+   "service": "set_cover_position",
+   "data": {
+    "entity_id": "cover.cov1",
+    "position": 0
+   }
+  },
+  {
+   "domain": "humidifier",
+   "service": "set_humidity",
+   "data": {
+    "entity_id": "humidifier.hum1",
+    "humidity": 55
+   }
+  },
+  {
+   "domain": "humidifier",
+   "service": "set_mode",
+   "data": {
+    "entity_id": "humidifier.hum1",
+    "mode": "boost"
+   }
+  }
+ ]
+}

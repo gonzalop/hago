@@ -401,7 +401,7 @@ func attachState(e *Env, config *pyval.Dict, action Action, info *Info) (func(),
 				forValue = period[entity]
 				mu.Unlock()
 			}
-			action(info.payload("platform", "state", "entity_id", entity, "from_state", stateValue(from),
+			action(info.payload("platform", info.platformType("state"), "entity_id", entity, "from_state", stateValue(from),
 				"to_state", stateValue(to), "for", forValue, "attribute", attribute,
 				"description", "state of "+entity), ev.Context)
 		}
@@ -409,7 +409,7 @@ func attachState(e *Env, config *pyval.Dict, action Action, info *Info) (func(),
 			callAction()
 			return
 		}
-		vars := withTrigger(info.variables(), pyval.DictOf("platform", "state", "entity_id", entity,
+		vars := withTrigger(info.variables(), pyval.DictOf("platform", info.platformType("state"), "entity_id", entity,
 			"from_state", stateValue(from), "to_state", stateValue(to)))
 		p, err := renderPeriod(timeDelta, vars)
 		if err != nil {
@@ -470,7 +470,7 @@ func attachNumericState(e *Env, config *pyval.Dict, action Action, info *Info) (
 	armed := map[string]bool{}
 	period := map[string]pyval.TimeDelta{}
 	variables := func(entity string) map[string]any {
-		return withTrigger(info.variables(), pyval.DictOf("platform", "numeric_state", "entity_id", entity,
+		return withTrigger(info.variables(), pyval.DictOf("platform", info.platformType("numeric_state"), "entity_id", entity,
 			"below", below, "above", above, "attribute", attribute))
 	}
 	check := func(entity string, st *core.State) (bool, error) {
@@ -499,7 +499,7 @@ func attachNumericState(e *Env, config *pyval.Dict, action Action, info *Info) (
 				forValue = period[entity]
 				mu.Unlock()
 			}
-			action(info.payload("platform", "numeric_state", "entity_id", entity, "below", below, "above", above,
+			action(info.payload("platform", info.platformType("numeric_state"), "entity_id", entity, "below", below, "above", above,
 				"from_state", stateValue(from), "to_state", to, "for", forValue,
 				"description", "numeric state of "+entity), to.Context)
 		}

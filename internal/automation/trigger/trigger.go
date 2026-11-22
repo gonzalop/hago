@@ -51,6 +51,16 @@ type Info struct {
 	Variables map[string]any
 	// Data is trigger_data: id, idx and alias.
 	Data *pyval.Dict
+	// PlatformType overrides the trigger payload's "platform" key when
+	// non-empty (device triggers delegating to state/numeric_state/zone).
+	PlatformType string
+}
+
+func (i *Info) platformType(def string) string {
+	if i != nil && i.PlatformType != "" {
+		return i.PlatformType
+	}
+	return def
 }
 
 // payload is {"trigger": {**trigger_data, kv...}}.
@@ -187,6 +197,20 @@ func (e *Env) Validate(x any) (*pyval.Dict, error) {
 	return p.validate(e, s, config)
 }
 
+// AttachConfig validates config and attaches it to action using info.
+func (e *Env) AttachConfig(config *pyval.Dict, action Action, info *Info) (func(), error) {
+	v, err := e.Validate(config)
+	if err != nil {
+		return nil, err
+	}
+	key, _ := v.GetStr("platform")
+	p, err := e.lookup(key.(string))
+	if err != nil {
+		return nil, err
+	}
+	return p.attach(e, v, action, info)
+}
+
 // Initialize is async_initialize_triggers: nil when no trigger attached.
 func (e *Env) Initialize(configs *pyval.List, action Action, domain, name string, log LogFunc, variables map[string]any) (func(), error) {
 	var removes []func()
@@ -241,7 +265,7 @@ func (e *Env) Initialize(configs *pyval.List, action Action, domain, name string
 
 func isHomeAssistantError(err error) bool {
 	switch err.(type) {
-	case *core.HomeAssistantError, *core.ServiceNotFound, *core.Unauthorized, *template.Error:
+	case *core.HomeAssistantError, *core.InvalidDeviceAutomationConfig, *core.ServiceNotFound, *core.Unauthorized, *template.Error:
 		return true
 	}
 	return false

@@ -99,3 +99,24 @@ func HasTriggers(domain string) bool {
 	_, ok := slices.BinarySearch(TriggerPlatforms, domain)
 	return ok
 }
+
+// HasDeviceTriggers reports whether an integration of the pinned release has a
+// device_trigger platform.
+func HasDeviceTriggers(domain string) bool {
+	_, ok := slices.BinarySearch(DeviceTriggerPlatforms, domain)
+	return ok
+}
+
+// HasDeviceConditions reports whether an integration of the pinned release has a
+// device_condition platform.
+func HasDeviceConditions(domain string) bool {
+	_, ok := slices.BinarySearch(DeviceConditionPlatforms, domain)
+	return ok
+}
+
+// HasDeviceActions reports whether an integration of the pinned release has a
+// device_action platform.
+func HasDeviceActions(domain string) bool {
+	_, ok := slices.BinarySearch(DeviceActionPlatforms, domain)
+	return ok
+}

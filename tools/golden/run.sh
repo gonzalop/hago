@@ -319,6 +319,20 @@ run_trace() {
 	echo ">> wrote $out" >&2
 }
 
+run_device_automation() {
+	local out="$REPO/testdata/golden/device_automation"
+	common_env
+	mkdir -p "$out"
+	echo ">> recording device_automation_cases" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/device_automation_cases.py" "$out/cases.json") \
+		>"$TMP/device_automation.log" 2>&1 || {
+		tail -n 30 "$TMP/device_automation.log" >&2
+		echo "device_automation_cases failed; see $TMP/device_automation.log" >&2
+		exit 1
+	}
+	echo ">> wrote $out" >&2
+}
+
 # run_exitcheck [<config dir>]: the stage 3 exit check (exitcheck.py) on
 # the fixture config dir, or on <config dir> into $TMP/exitcheck (with the
 # upgraded copy hago starts from; see exitcheck.sh).
@@ -551,6 +565,7 @@ templates) ensure_venv && run_templates ;;
 script) ensure_venv && run_script ;;
 automation) ensure_venv && run_automation ;;
 trace) ensure_venv && run_trace ;;
+device_automation) ensure_venv && run_device_automation ;;
 http) ensure_venv && run_http ;;
 auth) ensure_venv && run_auth ;;
 ws) ensure_venv && run_ws ;;
@@ -563,9 +578,9 @@ mqtt-exitcheck) ensure_venv && run_mqtt_exitcheck "${2:-}" "${3:-}" "${4:-}" ;;
 configentries) ensure_venv && run_configentries ;;
 flow) ensure_venv && run_flow ;;
 mqtt) ensure_venv && run_mqtt ;;
-all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser && run_exitcheck && run_configentries && run_flow && run_mqtt && run_script && run_automation && run_trace ;;
+all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser && run_exitcheck && run_configentries && run_flow && run_mqtt && run_script && run_automation && run_trace && run_device_automation ;;
 *)
-	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|exitcheck [dir]|mqtt-exitcheck [dir snap broker]|configentries|flow|mqtt|script|automation|trace|all}" >&2
+	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|exitcheck [dir]|mqtt-exitcheck [dir snap broker]|configentries|flow|mqtt|script|automation|trace|device_automation|all}" >&2
 	exit 2
 	;;
 esac

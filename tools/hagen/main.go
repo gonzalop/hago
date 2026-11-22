@@ -164,14 +164,20 @@ func writeIntegrations(src, dst string) error {
 		}
 	}
 	buf.WriteString("}\n")
-	for _, p := range []struct{ file, name string }{{"condition.py", "Condition"}, {"trigger.py", "Trigger"}} {
+	for _, p := range []struct{ file, varName, doc string }{
+		{"condition.py", "ConditionPlatforms", "integrations with a condition platform"},
+		{"trigger.py", "TriggerPlatforms", "integrations with a trigger platform"},
+		{"device_trigger.py", "DeviceTriggerPlatforms", "integrations with a device_trigger platform"},
+		{"device_condition.py", "DeviceConditionPlatforms", "integrations with a device_condition platform"},
+		{"device_action.py", "DeviceActionPlatforms", "integrations with a device_action platform"},
+	} {
 		files, err := filepath.Glob(filepath.Join(src, "*", p.file))
 		if err != nil {
 			return err
 		}
 		sort.Strings(files)
-		fmt.Fprintf(&buf, "\n// %sPlatforms lists the integrations with a %s platform, sorted.\n", p.name, strings.ToLower(p.name))
-		fmt.Fprintf(&buf, "var %sPlatforms = []string{\n", p.name)
+		fmt.Fprintf(&buf, "\n// %s lists the %s, sorted.\n", p.varName, p.doc)
+		fmt.Fprintf(&buf, "var %s = []string{\n", p.varName)
 		for _, c := range files {
 			fmt.Fprintf(&buf, "\t%q,\n", filepath.Base(filepath.Dir(c)))
 		}

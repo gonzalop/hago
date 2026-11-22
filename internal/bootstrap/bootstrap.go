@@ -30,6 +30,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/camera"
 	configcomp "github.com/gonzalop/hago/internal/components/config"
 	"github.com/gonzalop/hago/internal/components/counter"
+	"github.com/gonzalop/hago/internal/components/deviceautomation"
 	"github.com/gonzalop/hago/internal/components/fileupload"
 	"github.com/gonzalop/hago/internal/components/group"
 	"github.com/gonzalop/hago/internal/components/homeassistant"
@@ -303,6 +304,17 @@ func Start(o Options) (*Instance, error) {
 		logger.Setup(h, cfg, logger.Options{Auth: am, WS: in.WS, Level: o.LogLevel, Issues: reg.Issues,
 			YAML: section(yamlCfg, o.Log, logger.Domain, logger.ConfigSchema), SetFilters: logStore.SetFilters})
 		blueprint.Setup(in.WS)
+		daEnv := &deviceautomation.Env{
+			Hass:          h,
+			Registries:    func() *registry.Registries { return reg },
+			ConfigEntries: entries,
+			Cond:          script.Shared(h).Cond,
+			Trig:          triggers,
+			CV:            func() *cv.V { return script.Shared(h).CV },
+		}
+		deviceautomation.Setup(daEnv, in.WS)
+		script.Shared(h).Validators.Device = daEnv.ValidateAction
+		script.Shared(h).Validators.RunDevice = daEnv.CallAction
 		loadYAML := func() (*config.Config, error) { return config.Load(o.ConfigDir, o.Log) }
 		logErr := func(m string) { o.Log.Error(m) }
 		if _, err := zone.Setup(zone.Options{Entities: m, Auth: am, Core: cfg, WS: in.WS, YAML: yamlCfg, Load: loadYAML}); err != nil {
@@ -414,6 +426,10 @@ func Start(o Options) (*Instance, error) {
 				}})
 			in.MQTT = mq
 			script.Shared(h).Trig.Register(mqtt.Domain, mq.TriggerPlatform())
+			daEnv.SetMQTTHooks(&deviceautomation.MQTTTriggerHooks{
+				Attach: mq.AttachDeviceTrigger,
+				List:   mq.ListDeviceTriggers,
+			})
 			if mqtt.HasConfig(yamlCfg) || len(entries.Entries(mqtt.Domain, false, false)) > 0 {
 				if !mq.Setup() {
 					entries.SkipDomain(mqtt.Domain)
@@ -487,7 +503,7 @@ func Start(o Options) (*Instance, error) {
 			return nil, err
 		}
 		for _, c := range []string{"homeassistant", "http", "auth", "websocket_api", "api", "webhook", "persistent_notification", "system_log",
-			"system_health", "network", "map_tiles", "logger", "blueprint", "zone", "person", "input_boolean", "input_button", "input_number", "input_text", "input_select", "input_datetime", "counter", "tag", "timer", "schedule", "group", "analytics", "onboarding", "repairs", "brands", "labs", "config", "lovelace",
+			"system_health", "network", "map_tiles", "logger", "blueprint", "device_automation", "zone", "person", "input_boolean", "input_button", "input_number", "input_text", "input_select", "input_datetime", "counter", "tag", "timer", "schedule", "group", "analytics", "onboarding", "repairs", "brands", "labs", "config", "lovelace",
 			"frontend"} {
 			cfg.Components().Add(c)
 		}

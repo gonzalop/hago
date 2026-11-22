@@ -99,7 +99,7 @@ func (c *class) attachAction(e *Env, config *pyval.Dict, action Action, info *In
 		od = pyval.NewDict()
 	}
 	run := func(extra *pyval.Dict, description string, ctx *core.Context) {
-		kv := []any{"platform", key, "description", description}
+		kv := []any{"platform", info.platformType(pyval.Str(key)), "description", description}
 		if extra != nil {
 			for i := range extra.Len() {
 				k, x := extra.At(i)
@@ -142,6 +142,9 @@ type Platform struct {
 	// Schema is TRIGGER_SCHEMA for the validators (built once per set);
 	// Extend gives TRIGGER_BASE_SCHEMA.extend.
 	Schema func(v *cv.V) schema.Validator
+	// Validate overrides Schema when set (for platforms whose validation
+	// needs the Env, like device_automation).
+	Validate func(e *Env, config *pyval.Dict) (*pyval.Dict, error)
 	// Attach is async_attach_trigger. The action already renders the
 	// trigger's variables.
 	Attach func(e *Env, config *pyval.Dict, action Action, info *Info) (func(), error)
@@ -156,7 +159,10 @@ func (e *Env) Register(domain string, p *Platform) {
 		e.extra = map[string]*platform{}
 	}
 	e.extra[domain] = &platform{
-		validate: func(_ *Env, s *schemas, config *pyval.Dict) (*pyval.Dict, error) {
+		validate: func(env *Env, s *schemas, config *pyval.Dict) (*pyval.Dict, error) {
+			if p.Validate != nil {
+				return p.Validate(env, config)
+			}
 			v, err := s.extraSchema(domain, p.Schema)(config)
 			if err != nil {
 				return nil, err

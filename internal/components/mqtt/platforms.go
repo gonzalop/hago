@@ -110,6 +110,9 @@ func (m *MQTT) platformHelper(domain string) *platformHelper {
 }
 
 func (m *MQTT) platformLoaded(domain string) bool {
+	if domain == "device_automation" {
+		return m.currentEntry() != nil
+	}
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	return m.loaded[domain]

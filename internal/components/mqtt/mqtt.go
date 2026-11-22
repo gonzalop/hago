@@ -114,6 +114,9 @@ type MQTT struct {
 	tasksDone  chan struct{}
 	// yamlCfg is the configuration the YAML items were read from.
 	yamlCfg *config.Config
+
+	dtMu           sync.Mutex
+	deviceTriggers map[string]*mqttDeviceTrigger
 }
 
 // tracked is a subscriber and its subscription on the current client.
@@ -137,7 +140,8 @@ func Register(o Options) *MQTT {
 	h := o.Entities.Hass()
 	m := &MQTT{o: o, hass: h, log: h.Log.With("logger", "homeassistant.components."+Domain),
 		started: make(chan struct{}), subs: map[*tracked]struct{}{},
-		helpers: map[string]*platformHelper{}, loaded: map[string]bool{}, connHooks: map[int]func(bool){}}
+		helpers: map[string]*platformHelper{}, loaded: map[string]bool{}, connHooks: map[int]func(bool){},
+		deviceTriggers: map[string]*mqttDeviceTrigger{}}
 	m.schemas = newSchemas(o.Template, m.log)
 	m.disc = newDiscovery(m)
 	o.ConfigEntries.Register(&configentries.Integration{Domain: Domain,
@@ -150,13 +154,14 @@ func Register(o Options) *MQTT {
 			// has no steps.
 			SubentryTypes: []configentries.SubentryType{{Type: "device", SupportsReconfigure: true,
 				New: func(*configentries.SubentryFlow) flow.Handler { return flow.Steps{} }}}},
-		// async_remove_config_entry_device: nothing to clean up without
-		// device automations.
-		RemoveDevice: func(context.Context, *configentries.Entry, string) (bool, error) { return true, nil },
-		Platforms:    m.platformSetups(),
-		Setup:        m.setupEntry,
-		Unload:       m.unloadEntry,
-		Migrate:      m.migrateEntry,
+		RemoveDevice: func(_ context.Context, _ *configentries.Entry, deviceID string) (bool, error) {
+			m.removeDeviceTriggers(deviceID)
+			return true, nil
+		},
+		Platforms: m.platformSetups(),
+		Setup:     m.setupEntry,
+		Unload:    m.unloadEntry,
+		Migrate:   m.migrateEntry,
 	})
 	return m
 }

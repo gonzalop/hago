@@ -16,9 +16,11 @@ import (
 
 	"github.com/gonzalop/hago/internal/automation/condition"
 	"github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/components/deviceautomation"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/hayaml"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/template"
 	"github.com/gonzalop/hago/internal/units"
@@ -100,15 +102,14 @@ func (testConfig) Elevation() float64           { return 0 }
 func (testConfig) Units() *units.System         { return units.Metric }
 func (testConfig) TimeZone() string             { return "US/Pacific" }
 
-// fullPending are schema cases whose second pass needs the device
-// automation validators (5j).
-var fullPending = map[string]bool{"device": true}
-
 // errString is the recorder's str() of an error: an Invalid's message,
 // else "<class>: <message>".
 func errString(err error) string {
-	if e, ok := err.(*core.HomeAssistantError); ok {
+	switch e := err.(type) {
+	case *core.HomeAssistantError:
 		return "HomeAssistantError: " + e.Msg
+	case *core.InvalidDeviceAutomationConfig:
+		return "InvalidDeviceAutomationConfig: " + e.Msg
 	}
 	return err.Error()
 }
@@ -118,6 +119,17 @@ func TestValidateActionsGolden(t *testing.T) {
 	v := cv.New(template.NewProductionEnv(h, testConfig{}, nil))
 	e := NewEngine(h, v, nil)
 	e.SetConfig(testConfig{})
+	reg := registry.New(h, registry.Options{})
+	da := &deviceautomation.Env{
+		Hass:       h,
+		Registries: func() *registry.Registries { return reg },
+		Cond:       e.Cond,
+		Trig:       e.Trig,
+		CV:         func() *cv.V { return e.CV },
+	}
+	deviceautomation.Setup(da, nil)
+	e.Validators.Device = da.ValidateAction
+	e.Validators.RunDevice = da.CallAction
 	var cases []struct {
 		Name, YAML   string
 		Static, Full *struct {
@@ -150,10 +162,7 @@ func TestValidateActionsGolden(t *testing.T) {
 			if match && err == nil {
 				match = pyval.Repr(enc(got)) == jsonRepr(t, c.Full.Value)
 			}
-			switch {
-			case fullPending[c.Name] && match:
-				t.Errorf("pending case now matches; remove it from fullPending")
-			case !fullPending[c.Name] && !match:
+			if !match {
 				var gotV any
 				if got != nil {
 					gotV = enc(got)

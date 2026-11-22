@@ -11,6 +11,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/gonzalop/hago/internal/automation/cv"
@@ -42,6 +43,38 @@ type Env struct {
 	// Manager returns the entity manager targets resolve with (nil for
 	// none).
 	Manager func() *entity.Manager
+
+	mu    sync.Mutex
+	extra map[string]*CustomPlatform
+}
+
+// CustomPlatform is an external condition platform registered on Env.
+type CustomPlatform struct {
+	Validate func(e *Env, config *pyval.Dict) (*pyval.Dict, error)
+	From     func(e *Env, config *pyval.Dict) (Checker, error)
+}
+
+// Register registers an external condition platform (e.g. device_automation).
+func (e *Env) Register(domain string, p *CustomPlatform) {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	if e.extra == nil {
+		e.extra = map[string]*CustomPlatform{}
+	}
+	e.extra[domain] = p
+}
+
+func (e *Env) lookupExtra(k string) *CustomPlatform {
+	domain, _, _ := strings.Cut(k, ".")
+	if alias, ok := platformAliases[domain]; ok {
+		if alias == "" {
+			return nil
+		}
+		domain = alias
+	}
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	return e.extra[domain]
 }
 
 func (e *Env) config() Config {
@@ -265,6 +298,9 @@ func (e *Env) Validate(config *pyval.Dict) (*pyval.Dict, error) {
 		_ = out.Set("conditions", v)
 		return out, nil
 	}
+	if cp := e.lookupExtra(k); cp != nil {
+		return cp.Validate(e, config)
+	}
 	p, err := lookup(k)
 	if err != nil {
 		return nil, err
@@ -365,6 +401,9 @@ func (e *Env) fromConfig(config *pyval.Dict) (Checker, error) {
 	}
 	key, _ := config.GetStr("condition")
 	k, _ := key.(string)
+	if cp := e.lookupExtra(k); cp != nil {
+		return cp.From(e, config)
+	}
 	p, err := lookup(k)
 	if err != nil {
 		return nil, err
