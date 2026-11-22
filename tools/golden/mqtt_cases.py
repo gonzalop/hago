@@ -51,7 +51,7 @@ from onboarding_transcript import english_translations  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(HERE, "..", "..", "testdata", "golden", "mqtt")
 PUBLISHED: list[list[Any]] = []
-PLATFORMS = ("alarm_control_panel", "binary_sensor", "button", "camera", "climate", "cover", "date", "datetime", "device_tracker", "event", "fan", "humidifier", "lawn_mower", "light", "lock", "notify", "number", "scene", "select", "sensor", "siren", "switch", "text", "time", "update", "valve")
+PLATFORMS = ("alarm_control_panel", "binary_sensor", "button", "camera", "climate", "cover", "date", "datetime", "device_tracker", "event", "fan", "humidifier", "lawn_mower", "light", "lock", "notify", "number", "scene", "select", "sensor", "siren", "switch", "text", "time", "update", "valve", "water_heater")
 
 
 async def fake_connect(self, client_available):
@@ -1190,6 +1190,48 @@ STEPS = [
     disc("notify", "ntf_oops", {"cmd_t": "ntf/oops", "cmd_tpl": "{{ 1 / 0 }}", "name": "BadNotify"}),
     call("notify", "send_message", "notify.badnotify", message="boom"),
     disc("notify", "bntf1", {"command_topic": "#"}),
+    # Water heaters: state/temp/mode topics, templates, commands, optimistic mode, Fahrenheit.
+    disc("water_heater", "wh1", {"name": "Boiler", "uniq_id": "wh1",
+                                 "modes": ["off", "eco", "electric", "performance"],
+                                 "mode_state_topic": "wh1/mode", "mode_command_topic": "wh1/mode/set",
+                                 "current_temperature_topic": "wh1/cur",
+                                 "current_temperature_template": "{{ value_json.t }}",
+                                 "temperature_state_topic": "wh1/temp", "temperature_command_topic": "wh1/temp/set",
+                                 "power_command_topic": "wh1/pow",
+                                 "precision": 0.5, "min_temp": 30, "max_temp": 70}),
+    fire("wh1/mode", "eco"),
+    fire("wh1/mode", "   "),
+    fire("wh1/mode", "gas"),
+    fire("wh1/mode", "None"),
+    fire("wh1/mode", "electric"),
+    fire("wh1/cur", '{"t": 48.37}'),
+    fire("wh1/cur", '{"t": ""}'),
+    fire("wh1/cur", '{"t": "hot"}'),
+    fire("wh1/temp", "55"),
+    fire("wh1/temp", "None"),
+    fire("wh1/temp", "58.5"),
+    call("water_heater", "set_temperature", "water_heater.boiler", temperature=60),
+    call("water_heater", "set_temperature", "water_heater.boiler", temperature=62, operation_mode="performance"),
+    call("water_heater", "set_operation_mode", "water_heater.boiler", operation_mode="eco"),
+    call("water_heater", "set_operation_mode", "water_heater.boiler", operation_mode="gas"),
+    call("water_heater", "turn_on", "water_heater.boiler"),
+    call("water_heater", "turn_off", "water_heater.boiler"),
+    disc("water_heater", "wh2", {"name": "OptTank", "temperature_unit": "F", "initial": 120,
+                                 "mode_command_topic": "wh2/mode", "mode_command_template": "{{ value | upper }}",
+                                 "temperature_command_topic": "wh2/temp",
+                                 "temperature_command_template": "{{ value | int }}",
+                                 "power_command_topic": "wh2/pow", "payload_on": "1", "payload_off": "0",
+                                 "power_command_template": "pwr={{ value }}", "optimistic": True, "retain": True}),
+    call("water_heater", "set_temperature", "water_heater.opttank", temperature=50, operation_mode="eco"),
+    call("water_heater", "set_operation_mode", "water_heater.opttank", operation_mode="gas"),
+    call("water_heater", "turn_on", "water_heater.opttank"),
+    call("water_heater", "turn_off", "water_heater.opttank"),
+    disc("water_heater", "wh3", {"mode_command_topic": "wh3/mode", "temperature_command_topic": "wh3/temp"}),
+    call("water_heater", "set_operation_mode", "water_heater.mqtt_water_heater", operation_mode="eco"),
+    call("water_heater", "set_temperature", "water_heater.mqtt_water_heater", temperature=55),
+    disc("water_heater", "bwh1", {"mode_command_topic": "#"}),
+    disc("water_heater", "bwh2", {"temperature_unit": "K"}),
+    disc("water_heater", "bwh3", {"precision": 0.2}),
 ]
 
 

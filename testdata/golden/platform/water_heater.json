@@ -1,0 +1,4244 @@
+{
+ "scenarios": [
+  {
+   "name": "states and attributes",
+   "units": null,
+   "registry": [],
+   "entities": [
+    {
+     "name": "Full",
+     "attrs": {
+      "supported_features": 15,
+      "native_temperature_unit": "°C",
+      "operation_list": [
+       "eco",
+       "electric",
+       "performance",
+       "high_demand",
+       "heat_pump",
+       "gas",
+       "off"
+      ],
+      "current_operation": "eco",
+      "native_current_temperature": 45.46,
+      "native_target_temperature": 55.25,
+      "native_target_temperature_high": 60.0,
+      "native_target_temperature_low": 40.0,
+      "target_temperature_step": 0.5,
+      "is_away_mode_on": false
+     }
+    },
+    {
+     "name": "Bare",
+     "attrs": {
+      "native_temperature_unit": "°C",
+      "current_operation": null
+     }
+    },
+    {
+     "name": "Fahrenheit",
+     "attrs": {
+      "supported_features": 7,
+      "native_temperature_unit": "°F",
+      "operation_list": [
+       "off",
+       "eco",
+       "electric"
+      ],
+      "current_operation": "electric",
+      "native_current_temperature": 115.7,
+      "native_target_temperature": 120.0,
+      "is_away_mode_on": true
+     }
+    },
+    {
+     "name": "Halves",
+     "attrs": {
+      "supported_features": 7,
+      "native_temperature_unit": "°F",
+      "operation_list": [
+       "off",
+       "eco",
+       "electric"
+      ],
+      "current_operation": "off",
+      "native_current_temperature": 115.7,
+      "native_target_temperature": 120.0,
+      "is_away_mode_on": null,
+      "precision": 0.5
+     }
+    },
+    {
+     "name": "Whole",
+     "attrs": {
+      "supported_features": 15,
+      "native_temperature_unit": "°C",
+      "operation_list": [
+       "eco",
+       "electric",
+       "performance",
+       "high_demand",
+       "heat_pump",
+       "gas",
+       "off"
+      ],
+      "current_operation": "eco",
+      "native_current_temperature": 45.46,
+      "native_target_temperature": 55.25,
+      "native_target_temperature_high": 60.0,
+      "native_target_temperature_low": 40.0,
+      "target_temperature_step": null,
+      "is_away_mode_on": true,
+      "precision": 1.0,
+      "min_temp": 30.0,
+      "max_temp": 70.5
+     }
+    },
+    {
+     "name": "Kelvin",
+     "attrs": {
+      "supported_features": 1,
+      "native_temperature_unit": "K",
+      "current_operation": "eco",
+      "native_current_temperature": 318.15,
+      "native_target_temperature": null
+     }
+    },
+    {
+     "name": "NoOps",
+     "attrs": {
+      "supported_features": 2,
+      "native_temperature_unit": "°C",
+      "operation_list": null
+     }
+    },
+    {
+     "name": "Desc",
+     "attrs": {
+      "native_temperature_unit": "°C",
+      "current_operation": null
+     },
+     "description": {
+      "key": "d",
+      "icon": "mdi:water-boiler"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "step": null,
+     "calls": [],
+     "states": {
+      "water_heater.bare": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "friendly_name": "Bare",
+        "supported_features": 0
+       }
+      },
+      "water_heater.desc": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "icon": "mdi:water-boiler",
+        "friendly_name": "Desc",
+        "supported_features": 0
+       }
+      },
+      "water_heater.fahrenheit": {
+       "state": "electric",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "off",
+         "eco",
+         "electric"
+        ],
+        "current_temperature": 46.5,
+        "temperature": 48.9,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": "electric",
+        "away_mode": "on",
+        "friendly_name": "Fahrenheit",
+        "supported_features": 7
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.halves": {
+       "state": "off",
+       "attributes": {
+        "min_temp": 43.5,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "off",
+         "eco",
+         "electric"
+        ],
+        "current_temperature": 46.5,
+        "temperature": 49.0,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": "off",
+        "away_mode": "off",
+        "friendly_name": "Halves",
+        "supported_features": 7
+       }
+      },
+      "water_heater.kelvin": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "current_temperature": 45.0,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "friendly_name": "Kelvin",
+        "supported_features": 1
+       }
+      },
+      "water_heater.noops": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoOps",
+        "supported_features": 2
+       }
+      },
+      "water_heater.whole": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 30,
+        "max_temp": 70,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45,
+        "temperature": 55,
+        "target_temp_high": 60,
+        "target_temp_low": 40,
+        "operation_mode": "eco",
+        "away_mode": "on",
+        "friendly_name": "Whole",
+        "supported_features": 15
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "set": [
+       0,
+       {
+        "current_operation": "performance",
+        "native_current_temperature": null,
+        "is_away_mode_on": true
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "water_heater.bare": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "friendly_name": "Bare",
+        "supported_features": 0
+       }
+      },
+      "water_heater.desc": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "icon": "mdi:water-boiler",
+        "friendly_name": "Desc",
+        "supported_features": 0
+       }
+      },
+      "water_heater.fahrenheit": {
+       "state": "electric",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "off",
+         "eco",
+         "electric"
+        ],
+        "current_temperature": 46.5,
+        "temperature": 48.9,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": "electric",
+        "away_mode": "on",
+        "friendly_name": "Fahrenheit",
+        "supported_features": 7
+       }
+      },
+      "water_heater.full": {
+       "state": "performance",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "performance",
+        "away_mode": "on",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.halves": {
+       "state": "off",
+       "attributes": {
+        "min_temp": 43.5,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "off",
+         "eco",
+         "electric"
+        ],
+        "current_temperature": 46.5,
+        "temperature": 49.0,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": "off",
+        "away_mode": "off",
+        "friendly_name": "Halves",
+        "supported_features": 7
+       }
+      },
+      "water_heater.kelvin": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "current_temperature": 45.0,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "friendly_name": "Kelvin",
+        "supported_features": 1
+       }
+      },
+      "water_heater.noops": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoOps",
+        "supported_features": 2
+       }
+      },
+      "water_heater.whole": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 30,
+        "max_temp": 70,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45,
+        "temperature": 55,
+        "target_temp_high": 60,
+        "target_temp_low": 40,
+        "operation_mode": "eco",
+        "away_mode": "on",
+        "friendly_name": "Whole",
+        "supported_features": 15
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "set": [
+       0,
+       {
+        "supported_features": 0
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "water_heater.bare": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "friendly_name": "Bare",
+        "supported_features": 0
+       }
+      },
+      "water_heater.desc": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "icon": "mdi:water-boiler",
+        "friendly_name": "Desc",
+        "supported_features": 0
+       }
+      },
+      "water_heater.fahrenheit": {
+       "state": "electric",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "off",
+         "eco",
+         "electric"
+        ],
+        "current_temperature": 46.5,
+        "temperature": 48.9,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": "electric",
+        "away_mode": "on",
+        "friendly_name": "Fahrenheit",
+        "supported_features": 7
+       }
+      },
+      "water_heater.full": {
+       "state": "performance",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "current_temperature": null,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "friendly_name": "Full",
+        "supported_features": 0
+       }
+      },
+      "water_heater.halves": {
+       "state": "off",
+       "attributes": {
+        "min_temp": 43.5,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "off",
+         "eco",
+         "electric"
+        ],
+        "current_temperature": 46.5,
+        "temperature": 49.0,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": "off",
+        "away_mode": "off",
+        "friendly_name": "Halves",
+        "supported_features": 7
+       }
+      },
+      "water_heater.kelvin": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "current_temperature": 45.0,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "friendly_name": "Kelvin",
+        "supported_features": 1
+       }
+      },
+      "water_heater.noops": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoOps",
+        "supported_features": 2
+       }
+      },
+      "water_heater.whole": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 30,
+        "max_temp": 70,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45,
+        "temperature": 55,
+        "target_temp_high": 60,
+        "target_temp_low": 40,
+        "operation_mode": "eco",
+        "away_mode": "on",
+        "friendly_name": "Whole",
+        "supported_features": 15
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "set": [
+       2,
+       {
+        "native_current_temperature": 122.0,
+        "is_away_mode_on": false
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "water_heater.bare": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "friendly_name": "Bare",
+        "supported_features": 0
+       }
+      },
+      "water_heater.desc": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "icon": "mdi:water-boiler",
+        "friendly_name": "Desc",
+        "supported_features": 0
+       }
+      },
+      "water_heater.fahrenheit": {
+       "state": "electric",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "off",
+         "eco",
+         "electric"
+        ],
+        "current_temperature": 50.0,
+        "temperature": 48.9,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": "electric",
+        "away_mode": "off",
+        "friendly_name": "Fahrenheit",
+        "supported_features": 7
+       }
+      },
+      "water_heater.full": {
+       "state": "performance",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "current_temperature": null,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "friendly_name": "Full",
+        "supported_features": 0
+       }
+      },
+      "water_heater.halves": {
+       "state": "off",
+       "attributes": {
+        "min_temp": 43.5,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "off",
+         "eco",
+         "electric"
+        ],
+        "current_temperature": 46.5,
+        "temperature": 49.0,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": "off",
+        "away_mode": "off",
+        "friendly_name": "Halves",
+        "supported_features": 7
+       }
+      },
+      "water_heater.kelvin": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "current_temperature": 45.0,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "friendly_name": "Kelvin",
+        "supported_features": 1
+       }
+      },
+      "water_heater.noops": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoOps",
+        "supported_features": 2
+       }
+      },
+      "water_heater.whole": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 30,
+        "max_temp": 70,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45,
+        "temperature": 55,
+        "target_temp_high": 60,
+        "target_temp_low": 40,
+        "operation_mode": "eco",
+        "away_mode": "on",
+        "friendly_name": "Whole",
+        "supported_features": 15
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "set": [
+       0,
+       {
+        "available": false
+       }
+      ]
+     },
+     "calls": [],
+     "states": {
+      "water_heater.bare": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "friendly_name": "Bare",
+        "supported_features": 0
+       }
+      },
+      "water_heater.desc": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "icon": "mdi:water-boiler",
+        "friendly_name": "Desc",
+        "supported_features": 0
+       }
+      },
+      "water_heater.fahrenheit": {
+       "state": "electric",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "off",
+         "eco",
+         "electric"
+        ],
+        "current_temperature": 50.0,
+        "temperature": 48.9,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": "electric",
+        "away_mode": "off",
+        "friendly_name": "Fahrenheit",
+        "supported_features": 7
+       }
+      },
+      "water_heater.full": {
+       "state": "unavailable",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "friendly_name": "Full",
+        "supported_features": 0
+       }
+      },
+      "water_heater.halves": {
+       "state": "off",
+       "attributes": {
+        "min_temp": 43.5,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "off",
+         "eco",
+         "electric"
+        ],
+        "current_temperature": 46.5,
+        "temperature": 49.0,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": "off",
+        "away_mode": "off",
+        "friendly_name": "Halves",
+        "supported_features": 7
+       }
+      },
+      "water_heater.kelvin": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "current_temperature": 45.0,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "friendly_name": "Kelvin",
+        "supported_features": 1
+       }
+      },
+      "water_heater.noops": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoOps",
+        "supported_features": 2
+       }
+      },
+      "water_heater.whole": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 30,
+        "max_temp": 70,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45,
+        "temperature": 55,
+        "target_temp_high": 60,
+        "target_temp_low": 40,
+        "operation_mode": "eco",
+        "away_mode": "on",
+        "friendly_name": "Whole",
+        "supported_features": 15
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    }
+   ]
+  },
+  {
+   "name": "us customary",
+   "units": "us_customary",
+   "registry": [],
+   "entities": [
+    {
+     "name": "Full",
+     "attrs": {
+      "supported_features": 15,
+      "native_temperature_unit": "°C",
+      "operation_list": [
+       "eco",
+       "electric",
+       "performance",
+       "high_demand",
+       "heat_pump",
+       "gas",
+       "off"
+      ],
+      "current_operation": "eco",
+      "native_current_temperature": 45.46,
+      "native_target_temperature": 55.25,
+      "native_target_temperature_high": 60.0,
+      "native_target_temperature_low": 40.0,
+      "target_temperature_step": 0.5,
+      "is_away_mode_on": false
+     }
+    },
+    {
+     "name": "Fahrenheit",
+     "attrs": {
+      "supported_features": 7,
+      "native_temperature_unit": "°F",
+      "operation_list": [
+       "off",
+       "eco",
+       "electric"
+      ],
+      "current_operation": "electric",
+      "native_current_temperature": 115.7,
+      "native_target_temperature": 120.0,
+      "is_away_mode_on": true
+     }
+    },
+    {
+     "name": "Halves",
+     "attrs": {
+      "supported_features": 15,
+      "native_temperature_unit": "°C",
+      "operation_list": [
+       "eco",
+       "electric",
+       "performance",
+       "high_demand",
+       "heat_pump",
+       "gas",
+       "off"
+      ],
+      "current_operation": "eco",
+      "native_current_temperature": 45.46,
+      "native_target_temperature": 55.25,
+      "native_target_temperature_high": 60.0,
+      "native_target_temperature_low": 40.0,
+      "target_temperature_step": 0.5,
+      "is_away_mode_on": false,
+      "precision": 0.5
+     }
+    }
+   ],
+   "steps": [
+    {
+     "step": null,
+     "calls": [],
+     "states": {
+      "water_heater.fahrenheit": {
+       "state": "electric",
+       "attributes": {
+        "min_temp": 110,
+        "max_temp": 140,
+        "temperature_unit": "°F",
+        "operation_list": [
+         "off",
+         "eco",
+         "electric"
+        ],
+        "current_temperature": 116,
+        "temperature": 120,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": "electric",
+        "away_mode": "on",
+        "friendly_name": "Fahrenheit",
+        "supported_features": 7
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 110,
+        "max_temp": 140,
+        "temperature_unit": "°F",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 114,
+        "temperature": 131,
+        "target_temp_high": 140,
+        "target_temp_low": 104,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.halves": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 110.0,
+        "max_temp": 140.0,
+        "temperature_unit": "°F",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 114.0,
+        "temperature": 131.5,
+        "target_temp_high": 140.0,
+        "target_temp_low": 104.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Halves",
+        "supported_features": 15
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    }
+   ]
+  },
+  {
+   "name": "services",
+   "units": null,
+   "registry": [],
+   "entities": [
+    {
+     "name": "Full",
+     "attrs": {
+      "supported_features": 15,
+      "native_temperature_unit": "°C",
+      "operation_list": [
+       "eco",
+       "electric",
+       "performance",
+       "high_demand",
+       "heat_pump",
+       "gas",
+       "off"
+      ],
+      "current_operation": "eco",
+      "native_current_temperature": 45.46,
+      "native_target_temperature": 55.25,
+      "native_target_temperature_high": 60.0,
+      "native_target_temperature_low": 40.0,
+      "target_temperature_step": 0.5,
+      "is_away_mode_on": false
+     },
+     "methods": {
+      "async_set_temperature": {},
+      "async_set_operation_mode": {},
+      "async_turn_on": {},
+      "async_turn_off": {},
+      "async_turn_away_mode_on": {},
+      "async_turn_away_mode_off": {}
+     }
+    },
+    {
+     "name": "Bare",
+     "attrs": {
+      "supported_features": 15,
+      "native_temperature_unit": "°C",
+      "operation_list": [
+       "eco",
+       "electric",
+       "performance",
+       "high_demand",
+       "heat_pump",
+       "gas",
+       "off"
+      ],
+      "current_operation": "eco",
+      "native_current_temperature": 45.46,
+      "native_target_temperature": 55.25,
+      "native_target_temperature_high": 60.0,
+      "native_target_temperature_low": 40.0,
+      "target_temperature_step": 0.5,
+      "is_away_mode_on": false
+     }
+    },
+    {
+     "name": "NoList",
+     "attrs": {
+      "supported_features": 2,
+      "native_temperature_unit": "°C",
+      "operation_list": null
+     },
+     "methods": {
+      "async_set_temperature": {},
+      "async_set_operation_mode": {},
+      "async_turn_on": {},
+      "async_turn_off": {},
+      "async_turn_away_mode_on": {},
+      "async_turn_away_mode_off": {}
+     }
+    },
+    {
+     "name": "Limited",
+     "attrs": {
+      "supported_features": 3,
+      "native_temperature_unit": "°C",
+      "operation_list": [
+       "eco",
+       "off"
+      ]
+     },
+     "methods": {
+      "async_set_temperature": {},
+      "async_set_operation_mode": {},
+      "async_turn_on": {},
+      "async_turn_off": {},
+      "async_turn_away_mode_on": {},
+      "async_turn_away_mode_off": {}
+     }
+    },
+    {
+     "name": "Broken",
+     "attrs": {
+      "supported_features": 15,
+      "native_temperature_unit": "°C",
+      "operation_list": [
+       "eco",
+       "off"
+      ]
+     },
+     "raise": {
+      "async_set_operation_mode": "boom",
+      "async_turn_on": "boom"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "step": null,
+     "calls": [],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "set_temperature",
+       {
+        "entity_id": "water_heater.full",
+        "temperature": 50
+       }
+      ]
+     },
+     "calls": [
+      [
+       0,
+       "async_set_temperature",
+       {
+        "entity_id": [
+         "water_heater.full"
+        ],
+        "temperature": 50.0
+       }
+      ]
+     ],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "set_temperature",
+       {
+        "entity_id": "water_heater.full",
+        "temperature": "52.5",
+        "operation_mode": "gas"
+       }
+      ]
+     },
+     "calls": [
+      [
+       0,
+       "async_set_temperature",
+       {
+        "entity_id": [
+         "water_heater.full"
+        ],
+        "temperature": 52.5,
+        "operation_mode": "gas"
+       }
+      ]
+     ],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "set_temperature",
+       {
+        "entity_id": "water_heater.full",
+        "temperature": "warm"
+       }
+      ]
+     },
+     "error": "MultipleInvalid: expected float at 'temperature'",
+     "calls": [],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "set_temperature",
+       {
+        "entity_id": "water_heater.bare",
+        "temperature": 50
+       }
+      ]
+     },
+     "error": "NotImplementedError: ",
+     "calls": [],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "set_operation_mode",
+       {
+        "entity_id": "water_heater.full",
+        "operation_mode": "heat_pump"
+       }
+      ]
+     },
+     "calls": [
+      [
+       0,
+       "async_set_operation_mode",
+       [
+        "heat_pump"
+       ]
+      ]
+     ],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "set_operation_mode",
+       {
+        "entity_id": "water_heater.full",
+        "operation_mode": "turbo"
+       }
+      ]
+     },
+     "error": "ServiceValidationError: not_valid_operation_mode",
+     "translation": [
+      "water_heater",
+      "not_valid_operation_mode",
+      {
+       "entity_id": "water_heater.full",
+       "operation_mode": "turbo",
+       "operation_list": "eco, electric, performance, high_demand, heat_pump, gas, off"
+      }
+     ],
+     "calls": [],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "set_operation_mode",
+       {
+        "entity_id": "water_heater.nolist",
+        "operation_mode": "eco"
+       }
+      ]
+     },
+     "error": "ServiceValidationError: operation_list_not_defined",
+     "translation": [
+      "water_heater",
+      "operation_list_not_defined",
+      {
+       "entity_id": "water_heater.nolist",
+       "operation_mode": "eco"
+      }
+     ],
+     "calls": [],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "set_operation_mode",
+       {
+        "entity_id": "water_heater.bare",
+        "operation_mode": "eco"
+       }
+      ]
+     },
+     "error": "NotImplementedError: ",
+     "calls": [],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "set_operation_mode",
+       {
+        "entity_id": "water_heater.broken",
+        "operation_mode": "eco"
+       }
+      ]
+     },
+     "error": "HomeAssistantError: boom",
+     "calls": [
+      [
+       4,
+       "async_set_operation_mode",
+       [
+        "eco"
+       ]
+      ]
+     ],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "set_away_mode",
+       {
+        "entity_id": "water_heater.full",
+        "away_mode": true
+       }
+      ]
+     },
+     "calls": [
+      [
+       0,
+       "async_turn_away_mode_on",
+       {}
+      ]
+     ],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "set_away_mode",
+       {
+        "entity_id": "water_heater.full",
+        "away_mode": "off"
+       }
+      ]
+     },
+     "calls": [
+      [
+       0,
+       "async_turn_away_mode_off",
+       {}
+      ]
+     ],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "set_away_mode",
+       {
+        "entity_id": "water_heater.bare",
+        "away_mode": true
+       }
+      ]
+     },
+     "error": "NotImplementedError: ",
+     "calls": [],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "set_away_mode",
+       {
+        "entity_id": "water_heater.bare",
+        "away_mode": false
+       }
+      ]
+     },
+     "error": "NotImplementedError: ",
+     "calls": [],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "set_away_mode",
+       {
+        "entity_id": "water_heater.limited",
+        "away_mode": true
+       }
+      ]
+     },
+     "error": "ServiceNotSupported: service_not_supported",
+     "translation": [
+      "homeassistant",
+      "service_not_supported",
+      {
+       "domain": "water_heater",
+       "service": "set_away_mode",
+       "entity_id": "water_heater.limited"
+      }
+     ],
+     "calls": [],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "turn_on",
+       {
+        "entity_id": "water_heater.full"
+       }
+      ]
+     },
+     "calls": [
+      [
+       0,
+       "async_turn_on",
+       {}
+      ]
+     ],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "turn_off",
+       {
+        "entity_id": "water_heater.full"
+       }
+      ]
+     },
+     "calls": [
+      [
+       0,
+       "async_turn_off",
+       {}
+      ]
+     ],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "turn_on",
+       {
+        "entity_id": "water_heater.bare"
+       }
+      ]
+     },
+     "error": "NotImplementedError: ",
+     "calls": [],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "turn_off",
+       {
+        "entity_id": "water_heater.bare"
+       }
+      ]
+     },
+     "error": "NotImplementedError: ",
+     "calls": [],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "turn_on",
+       {
+        "entity_id": "water_heater.limited"
+       }
+      ]
+     },
+     "error": "ServiceNotSupported: service_not_supported",
+     "translation": [
+      "homeassistant",
+      "service_not_supported",
+      {
+       "domain": "water_heater",
+       "service": "turn_on",
+       "entity_id": "water_heater.limited"
+      }
+     ],
+     "calls": [],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "turn_on",
+       {
+        "entity_id": "water_heater.broken"
+       }
+      ]
+     },
+     "error": "HomeAssistantError: boom",
+     "calls": [
+      [
+       4,
+       "async_turn_on",
+       {}
+      ]
+     ],
+     "states": {
+      "water_heater.bare": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Bare",
+        "supported_features": 15
+       }
+      },
+      "water_heater.broken": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "away_mode": "off",
+        "friendly_name": "Broken",
+        "supported_features": 15
+       }
+      },
+      "water_heater.full": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 45.5,
+        "temperature": 55.2,
+        "target_temp_high": 60.0,
+        "target_temp_low": 40.0,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "Full",
+        "supported_features": 15
+       }
+      },
+      "water_heater.limited": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": [
+         "eco",
+         "off"
+        ],
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "Limited",
+        "supported_features": 3
+       }
+      },
+      "water_heater.nolist": {
+       "state": "unknown",
+       "attributes": {
+        "min_temp": 43.3,
+        "max_temp": 60.0,
+        "temperature_unit": "°C",
+        "operation_list": null,
+        "current_temperature": null,
+        "temperature": null,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": null,
+        "friendly_name": "NoList",
+        "supported_features": 2
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    }
+   ]
+  },
+  {
+   "name": "services us customary",
+   "units": "us_customary",
+   "registry": [],
+   "entities": [
+    {
+     "name": "C",
+     "attrs": {
+      "supported_features": 15,
+      "native_temperature_unit": "°C",
+      "operation_list": [
+       "eco",
+       "electric",
+       "performance",
+       "high_demand",
+       "heat_pump",
+       "gas",
+       "off"
+      ],
+      "current_operation": "eco",
+      "native_current_temperature": 45.46,
+      "native_target_temperature": 55.25,
+      "native_target_temperature_high": 60.0,
+      "native_target_temperature_low": 40.0,
+      "target_temperature_step": 0.5,
+      "is_away_mode_on": false
+     },
+     "methods": {
+      "async_set_temperature": {},
+      "async_set_operation_mode": {},
+      "async_turn_on": {},
+      "async_turn_off": {},
+      "async_turn_away_mode_on": {},
+      "async_turn_away_mode_off": {}
+     }
+    },
+    {
+     "name": "F",
+     "attrs": {
+      "supported_features": 7,
+      "native_temperature_unit": "°F",
+      "operation_list": [
+       "off",
+       "eco",
+       "electric"
+      ],
+      "current_operation": "electric",
+      "native_current_temperature": 115.7,
+      "native_target_temperature": 120.0,
+      "is_away_mode_on": true
+     },
+     "methods": {
+      "async_set_temperature": {},
+      "async_set_operation_mode": {},
+      "async_turn_on": {},
+      "async_turn_off": {},
+      "async_turn_away_mode_on": {},
+      "async_turn_away_mode_off": {}
+     }
+    }
+   ],
+   "steps": [
+    {
+     "step": null,
+     "calls": [],
+     "states": {
+      "water_heater.c": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 110,
+        "max_temp": 140,
+        "temperature_unit": "°F",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 114,
+        "temperature": 131,
+        "target_temp_high": 140,
+        "target_temp_low": 104,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "C",
+        "supported_features": 15
+       }
+      },
+      "water_heater.f": {
+       "state": "electric",
+       "attributes": {
+        "min_temp": 110,
+        "max_temp": 140,
+        "temperature_unit": "°F",
+        "operation_list": [
+         "off",
+         "eco",
+         "electric"
+        ],
+        "current_temperature": 116,
+        "temperature": 120,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": "electric",
+        "away_mode": "on",
+        "friendly_name": "F",
+        "supported_features": 7
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "set_temperature",
+       {
+        "entity_id": "water_heater.c",
+        "temperature": 122
+       }
+      ]
+     },
+     "calls": [
+      [
+       0,
+       "async_set_temperature",
+       {
+        "entity_id": [
+         "water_heater.c"
+        ],
+        "temperature": 50.0
+       }
+      ]
+     ],
+     "states": {
+      "water_heater.c": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 110,
+        "max_temp": 140,
+        "temperature_unit": "°F",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 114,
+        "temperature": 131,
+        "target_temp_high": 140,
+        "target_temp_low": 104,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "C",
+        "supported_features": 15
+       }
+      },
+      "water_heater.f": {
+       "state": "electric",
+       "attributes": {
+        "min_temp": 110,
+        "max_temp": 140,
+        "temperature_unit": "°F",
+        "operation_list": [
+         "off",
+         "eco",
+         "electric"
+        ],
+        "current_temperature": 116,
+        "temperature": 120,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": "electric",
+        "away_mode": "on",
+        "friendly_name": "F",
+        "supported_features": 7
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "set_temperature",
+       {
+        "entity_id": "water_heater.c",
+        "temperature": 131,
+        "operation_mode": "eco"
+       }
+      ]
+     },
+     "calls": [
+      [
+       0,
+       "async_set_temperature",
+       {
+        "entity_id": [
+         "water_heater.c"
+        ],
+        "temperature": 55.0,
+        "operation_mode": "eco"
+       }
+      ]
+     ],
+     "states": {
+      "water_heater.c": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 110,
+        "max_temp": 140,
+        "temperature_unit": "°F",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 114,
+        "temperature": 131,
+        "target_temp_high": 140,
+        "target_temp_low": 104,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "C",
+        "supported_features": 15
+       }
+      },
+      "water_heater.f": {
+       "state": "electric",
+       "attributes": {
+        "min_temp": 110,
+        "max_temp": 140,
+        "temperature_unit": "°F",
+        "operation_list": [
+         "off",
+         "eco",
+         "electric"
+        ],
+        "current_temperature": 116,
+        "temperature": 120,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": "electric",
+        "away_mode": "on",
+        "friendly_name": "F",
+        "supported_features": 7
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    },
+    {
+     "step": {
+      "call": [
+       "water_heater",
+       "set_temperature",
+       {
+        "entity_id": "water_heater.f",
+        "temperature": 125
+       }
+      ]
+     },
+     "calls": [
+      [
+       1,
+       "async_set_temperature",
+       {
+        "entity_id": [
+         "water_heater.f"
+        ],
+        "temperature": 125.0
+       }
+      ]
+     ],
+     "states": {
+      "water_heater.c": {
+       "state": "eco",
+       "attributes": {
+        "min_temp": 110,
+        "max_temp": 140,
+        "temperature_unit": "°F",
+        "target_temp_step": 0.5,
+        "operation_list": [
+         "eco",
+         "electric",
+         "performance",
+         "high_demand",
+         "heat_pump",
+         "gas",
+         "off"
+        ],
+        "current_temperature": 114,
+        "temperature": 131,
+        "target_temp_high": 140,
+        "target_temp_low": 104,
+        "operation_mode": "eco",
+        "away_mode": "off",
+        "friendly_name": "C",
+        "supported_features": 15
+       }
+      },
+      "water_heater.f": {
+       "state": "electric",
+       "attributes": {
+        "min_temp": 110,
+        "max_temp": 140,
+        "temperature_unit": "°F",
+        "operation_list": [
+         "off",
+         "eco",
+         "electric"
+        ],
+        "current_temperature": 116,
+        "temperature": 120,
+        "target_temp_high": null,
+        "target_temp_low": null,
+        "operation_mode": "electric",
+        "away_mode": "on",
+        "friendly_name": "F",
+        "supported_features": 7
+       }
+      }
+     },
+     "registry": {},
+     "logs": []
+    }
+   ]
+  }
+ ]
+}

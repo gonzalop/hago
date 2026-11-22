@@ -332,15 +332,15 @@ func (c *mqttClimate) setupFromConfig(conf *pyval.Dict) {
 // noUpdate is Undefined: the payload is ignored.
 var noUpdate = new(float64)
 
-// parseFloat is _parse_float_payload: nil for None, noUpdate to ignore
-// the payload.
-func (c *mqttClimate) parseFloat(msg receiveMessage, tplName, name string) (*float64, error) {
-	p, err := c.valueTpl[tplName].render(msg.Payload, sentinelNone)
+// parseFloatPayload is _parse_float_payload: nil for None, noUpdate to
+// ignore the payload.
+func parseFloatPayload(m *MQTT, vt *valueTemplate, msg receiveMessage, tplName, name string) (*float64, error) {
+	p, err := vt.render(msg.Payload, sentinelNone)
 	if err != nil {
 		return nil, err
 	}
 	if !pyval.Truthy(p) {
-		c.m.log.Debug(fmt.Sprintf("Invalid empty payload for %s, ignoring update", name))
+		m.log.Debug(fmt.Sprintf("Invalid empty payload for %s, ignoring update", name))
 		return noUpdate, nil
 	}
 	if pyval.Equal(p, payloadNone) {
@@ -350,7 +350,7 @@ func (c *mqttClimate) parseFloat(msg receiveMessage, tplName, name string) (*flo
 	switch x := p.(type) {
 	case string:
 		if v, err = pyval.ParseFloat(x); err != nil {
-			c.m.log.Error(fmt.Sprintf("Could not parse %s from %s", tplName, x))
+			m.log.Error(fmt.Sprintf("Could not parse %s from %s", tplName, x))
 			return noUpdate, nil
 		}
 	case float64:
@@ -358,10 +358,14 @@ func (c *mqttClimate) parseFloat(msg receiveMessage, tplName, name string) (*flo
 	case int64:
 		v = float64(x)
 	default:
-		c.m.log.Error(fmt.Sprintf("Could not parse %s from %s", tplName, pyval.Str(p)))
+		m.log.Error(fmt.Sprintf("Could not parse %s from %s", tplName, pyval.Str(p)))
 		return noUpdate, nil
 	}
 	return &v, nil
+}
+
+func (c *mqttClimate) parseFloat(msg receiveMessage, tplName, name string) (*float64, error) {
+	return parseFloatPayload(c.m, c.valueTpl[tplName], msg, tplName, name)
 }
 
 // floatReceived handles a numeric topic: set receives the value (nil for

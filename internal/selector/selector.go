@@ -25,6 +25,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/siren"
 	"github.com/gonzalop/hago/internal/components/update"
 	"github.com/gonzalop/hago/internal/components/valve"
+	"github.com/gonzalop/hago/internal/components/waterheater"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
@@ -118,6 +119,12 @@ var enums = map[string]map[string]any{
 		"PROGRESS": update.FeatureProgress, "BACKUP": update.FeatureBackup, "RELEASE_NOTES": update.FeatureReleaseNotes},
 	"valve.ValveEntityFeature": {"OPEN": valve.FeatureOpen, "CLOSE": valve.FeatureClose,
 		"SET_POSITION": valve.FeatureSetPosition, "STOP": valve.FeatureStop},
+	"water_heater.WaterHeaterEntityFeature": {
+		"TARGET_TEMPERATURE": waterheater.FeatureTargetTemperature,
+		"OPERATION_MODE":     waterheater.FeatureOperationMode,
+		"AWAY_MODE":          waterheater.FeatureAwayMode,
+		"ON_OFF":             waterheater.FeatureOnOff,
+	},
 	"light.ColorMode": func() map[string]any {
 		m := map[string]any{}
 		for v, name := range light.ColorModeNames {

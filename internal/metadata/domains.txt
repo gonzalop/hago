@@ -54,6 +54,7 @@ datetime
 humidifier
 lawn_mower
 notify
+water_heater
 
 # Stage 3 helpers
 input_boolean
