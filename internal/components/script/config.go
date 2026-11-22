@@ -6,6 +6,7 @@ import (
 
 	acv "github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/automation/script"
+	"github.com/gonzalop/hago/internal/components/blueprint"
 	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -16,19 +17,21 @@ import (
 
 // Validation statuses (ValidationStatus).
 const (
-	statusFailedSchema   = "failed_schema"
-	statusFailedSequence = "failed_sequence"
-	statusOK             = "ok"
+	statusFailedBlueprint = "failed_blueprint"
+	statusFailedSchema    = "failed_schema"
+	statusFailedSequence  = "failed_sequence"
+	statusOK              = "ok"
 )
 
 // itemConfig is ScriptConfig: a validated script and how its validation
 // went.
 type itemConfig struct {
-	key       string
-	conf      *pyval.Dict // validated (minimal when the validation failed)
-	raw       *pyval.Dict // raw_config
-	status    string
-	errorText string // validation_error
+	key             string
+	conf            *pyval.Dict // validated (minimal when the validation failed)
+	raw             *pyval.Dict // raw_config
+	blueprintInputs *pyval.Dict // raw_blueprint_inputs
+	status          string
+	errorText       string // validation_error
 }
 
 var (
@@ -84,6 +87,7 @@ func humanize(err error, data any) string {
 // validator is the per-instance state of async_validate_config_item.
 type validator struct {
 	e   *script.Engine
+	bp  *blueprint.DomainBlueprints
 	log *slog.Logger
 	// raise returns the first error (raise_on_errors, the config editor)
 	// without logging it (warn_on_errors=False).
@@ -96,13 +100,58 @@ var errDropped = errors.New("dropped")
 
 // item is _async_validate_config_item: raise_on_errors=False and
 // warn_on_errors=True, or the reverse with v.raise.
-//
-// shortcut: no blueprints (use_blueprint configs validate as plain
-// scripts) until 5l.
 func (v *validator) item(objectID string, conf any) (*itemConfig, error) {
-	raw, _ := conf.(*pyval.Dict)
+	var raw, rawBPInputs *pyval.Dict
+	if d, ok := conf.(*pyval.Dict); ok {
+		raw = d.Copy()
+	}
+	usesBP := false
+	var bpInputs *blueprint.Inputs
+	if blueprint.IsBlueprintInstanceConfig(conf) && v.bp != nil {
+		usesBP = true
+		var err error
+		bpInputs, err = v.bp.InputsFromConfig(conf.(*pyval.Dict))
+		if err != nil {
+			if !v.raise {
+				v.log.Error("Failed to generate script from blueprint: "+err.Error(), "logger", logger)
+			}
+			if v.raise {
+				return nil, err
+			}
+			m, merr := minimalSchema(conf)
+			if merr != nil {
+				return nil, errDropped
+			}
+			return &itemConfig{key: objectID, conf: m.(*pyval.Dict), raw: raw, status: statusFailedBlueprint,
+				errorText: blueprint.HumanizeError(conf, err)}, nil
+		}
+		rawBPInputs = bpInputs.ConfigWithInputs
+		sub, err := bpInputs.Substitute()
+		if err != nil {
+			if !v.raise {
+				v.log.Error("Blueprint '"+bpInputs.Blueprint.Name()+"' failed to generate script with inputs "+
+					pyval.Repr(bpInputs.Inputs())+": "+err.Error(), "logger", logger)
+			}
+			if v.raise {
+				return nil, &core.HomeAssistantError{Msg: err.Error()}
+			}
+			m, merr := minimalSchema(conf)
+			if merr != nil {
+				return nil, errDropped
+			}
+			return &itemConfig{key: objectID, conf: m.(*pyval.Dict), raw: raw, blueprintInputs: rawBPInputs,
+				status: statusFailedBlueprint, errorText: err.Error()}, nil
+		}
+		conf = sub
+		raw = sub.Copy()
+	}
 	logInvalid := func(err error, name, problem string, data any) {
 		if v.raise {
+			return
+		}
+		if usesBP {
+			v.log.Error("Blueprint '"+bpInputs.Blueprint.Name()+"' generated invalid script with inputs "+
+				pyval.Repr(bpInputs.Inputs())+": "+humanize(err, data), "logger", logger)
 			return
 		}
 		v.log.Error(name+" "+problem+" and has been disabled: "+humanize(err, data), "logger", logger)
@@ -112,11 +161,15 @@ func (v *validator) item(objectID string, conf any) (*itemConfig, error) {
 		if merr != nil {
 			return nil, errDropped
 		}
-		return &itemConfig{key: objectID, conf: m.(*pyval.Dict), raw: raw, status: status, errorText: humanize(err, conf)}, nil
+		if usesBP {
+			status = statusFailedBlueprint
+		}
+		return &itemConfig{key: objectID, conf: m.(*pyval.Dict), raw: raw, blueprintInputs: rawBPInputs,
+			status: status, errorText: humanize(err, conf)}, nil
 	}
 	name := "Script with object id '" + objectID + "'"
-	if raw != nil {
-		if alias, ok := raw.GetStr("alias"); ok {
+	if d, ok := conf.(*pyval.Dict); ok {
+		if alias, ok := d.GetStr("alias"); ok {
 			name = "Script with alias '" + pyval.Str(alias) + "'"
 		}
 	}
@@ -136,7 +189,7 @@ func (v *validator) item(objectID string, conf any) (*itemConfig, error) {
 		return minimal(statusFailedSchema, err)
 	}
 	vd := validated.(*pyval.Dict)
-	out := &itemConfig{key: objectID, conf: vd, raw: raw, status: statusOK}
+	out := &itemConfig{key: objectID, conf: vd, raw: raw, blueprintInputs: rawBPInputs, status: statusOK}
 	seq, _ := vd.GetStr("sequence")
 	checked, err := v.e.ValidateActions(seq.(*pyval.List))
 	if err != nil {
@@ -149,7 +202,11 @@ func (v *validator) item(objectID string, conf any) (*itemConfig, error) {
 		if v.raise {
 			return nil, err
 		}
-		out.status, out.errorText = statusFailedSequence, humanize(err, vd)
+		status := statusFailedSequence
+		if usesBP {
+			status = statusFailedBlueprint
+		}
+		out.status, out.errorText = status, humanize(err, vd)
 		return out, nil
 	}
 	_ = vd.Set("sequence", checked)
@@ -188,7 +245,7 @@ func (v *validator) validateConfig(c *config.Config) []*itemConfig {
 
 // ValidateItem is async_validate_config_item, for the config editor: the
 // first error of the script, unlogged.
-func ValidateItem(e *script.Engine, key string, conf any) error {
-	_, err := (&validator{e: e, log: slog.New(slog.DiscardHandler), raise: true}).item(key, conf)
+func ValidateItem(e *script.Engine, bp *blueprint.DomainBlueprints, key string, conf any) error {
+	_, err := (&validator{e: e, bp: bp, log: slog.New(slog.DiscardHandler), raise: true}).item(key, conf)
 	return err
 }

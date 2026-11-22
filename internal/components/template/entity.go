@@ -74,6 +74,7 @@ type common struct {
 	stateOption   string
 	scripts       map[string]*script.Script // _action_scripts
 	assumed       map[string]func(any)      // _assumed_attributes: option -> setattr
+	blueprintPath string
 
 	// Guarded by the attribute lock.
 	available bool
@@ -879,3 +880,11 @@ func (c *common) WillRemoveFromHass(ctx context.Context) {
 		}
 	})
 }
+
+type withBlueprint interface {
+	setBlueprintPath(string)
+	referencedBlueprint() string
+}
+
+func (c *common) setBlueprintPath(p string)   { c.blueprintPath = p }
+func (c *common) referencedBlueprint() string { return c.blueprintPath }

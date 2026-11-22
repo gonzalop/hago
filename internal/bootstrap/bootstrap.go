@@ -320,7 +320,7 @@ func Start(o Options) (*Instance, error) {
 		}
 		logger.Setup(h, cfg, logger.Options{Auth: am, WS: in.WS, Level: o.LogLevel, Issues: reg.Issues,
 			YAML: section(yamlCfg, o.Log, logger.Domain, logger.ConfigSchema), SetFilters: logStore.SetFilters})
-		blueprint.Setup(in.WS)
+		blueprint.Setup(h, in.WS)
 		daEnv := &deviceautomation.Env{
 			Hass:          h,
 			Registries:    func() *registry.Registries { return reg },

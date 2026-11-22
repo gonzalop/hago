@@ -5,7 +5,9 @@ import (
 	"log/slog"
 
 	"github.com/gonzalop/hago/internal/automation/script"
+	"github.com/gonzalop/hago/internal/components/blueprint"
 	"github.com/gonzalop/hago/internal/config"
+	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/wsapi"
@@ -14,6 +16,7 @@ import (
 // Validation statuses (ValidationStatus).
 const (
 	statusFailedActions    = "failed_actions"
+	statusFailedBlueprint  = "failed_blueprint"
 	statusFailedConditions = "failed_conditions"
 	statusFailedSchema     = "failed_schema"
 	statusFailedTriggers   = "failed_triggers"
@@ -23,10 +26,11 @@ const (
 // itemConfig is AutomationConfig: a validated automation and how its
 // validation went.
 type itemConfig struct {
-	conf      *pyval.Dict // validated (minimal when the schema failed)
-	raw       *pyval.Dict // raw_config
-	status    string
-	errorText string // validation_error
+	conf            *pyval.Dict // validated (minimal when the schema failed)
+	raw             *pyval.Dict // raw_config
+	blueprintInputs *pyval.Dict // raw_blueprint_inputs
+	status          string
+	errorText       string // validation_error
 }
 
 // id is config_block.get(CONF_ID): nil when absent.
@@ -76,9 +80,13 @@ func renamed(oldKey, newKey string) schema.Validator {
 // backwardCompat is _backward_compat_schema.
 var backwardCompat = schema.All(renamed("trigger", "triggers"), renamed("action", "actions"), renamed("condition", "conditions"))
 
+// automationBlueprintSchema is AUTOMATION_BLUEPRINT_SCHEMA.
+var automationBlueprintSchema = schema.All(backwardCompat, blueprint.BlueprintSchema)
+
 // validator is the per-instance state of _async_validate_config_item.
 type validator struct {
 	e   *script.Engine
+	bp  *blueprint.DomainBlueprints
 	log *slog.Logger
 	// near is the "near <file>:<line> " of a loaded dict ("" for none).
 	near func(any) string
@@ -133,18 +141,63 @@ var errDropped = errors.New("dropped")
 
 // item is _async_validate_config_item: with raise set (the config editor)
 // the first error is returned, with warn set errors are logged.
-//
-// shortcut: no blueprints (use_blueprint configs validate as plain
-// automations) until 5l.
 func (v *validator) item(conf any, raise, warn bool) (*itemConfig, error) {
-	var raw *pyval.Dict
+	var raw, rawBPInputs *pyval.Dict
 	if d, ok := conf.(*pyval.Dict); ok {
 		raw = d.Copy()
 	}
-	logInvalid := func(err error, name, problem string, data any) {
-		if warn {
-			v.log.Error(name+" "+problem+" and has been disabled: "+humanize(err, data), "logger", logger)
+	usesBP := false
+	var bpInputs *blueprint.Inputs
+	if blueprint.IsBlueprintInstanceConfig(conf) && v.bp != nil {
+		usesBP = true
+		compatConf := conf.(*pyval.Dict).Copy()
+		compatVal, _ := backwardCompat(compatConf)
+		compatDict, _ := compatVal.(*pyval.Dict)
+		var err error
+		bpInputs, err = v.bp.InputsFromConfig(compatDict)
+		if err != nil {
+			if warn {
+				v.log.Error("Failed to generate automation from blueprint: "+err.Error(), "logger", logger)
+			}
+			if raise {
+				return nil, err
+			}
+			m, merr := minimalSchema(conf)
+			if merr != nil {
+				return nil, errDropped
+			}
+			return &itemConfig{conf: m.(*pyval.Dict), raw: raw, status: statusFailedBlueprint, errorText: blueprint.HumanizeError(conf, err)}, nil
 		}
+		rawBPInputs = bpInputs.ConfigWithInputs
+		sub, err := bpInputs.Substitute()
+		if err != nil {
+			if warn {
+				v.log.Error("Blueprint '"+bpInputs.Blueprint.Name()+"' failed to generate automation with inputs "+
+					pyval.Repr(bpInputs.Inputs())+": "+err.Error(), "logger", logger)
+			}
+			if raise {
+				return nil, &core.HomeAssistantError{Msg: err.Error()}
+			}
+			m, merr := minimalSchema(conf)
+			if merr != nil {
+				return nil, errDropped
+			}
+			return &itemConfig{conf: m.(*pyval.Dict), raw: raw, blueprintInputs: rawBPInputs,
+				status: statusFailedBlueprint, errorText: err.Error()}, nil
+		}
+		conf = sub
+		raw = sub.Copy()
+	}
+	logInvalid := func(err error, name, problem string, data any) {
+		if !warn {
+			return
+		}
+		if usesBP {
+			v.log.Error("Blueprint '"+bpInputs.Blueprint.Name()+"' generated invalid automation with inputs "+
+				pyval.Repr(bpInputs.Inputs())+": "+humanize(err, data), "logger", logger)
+			return
+		}
+		v.log.Error(name+" "+problem+" and has been disabled: "+humanize(err, data), "logger", logger)
 	}
 	name := "Unnamed automation"
 	if d, ok := conf.(*pyval.Dict); ok {
@@ -164,10 +217,15 @@ func (v *validator) item(conf any, raise, warn bool) (*itemConfig, error) {
 		if merr != nil {
 			return nil, errDropped
 		}
-		return &itemConfig{conf: m.(*pyval.Dict), raw: raw, status: statusFailedSchema, errorText: humanize(err, conf)}, nil
+		status := statusFailedSchema
+		if usesBP {
+			status = statusFailedBlueprint
+		}
+		return &itemConfig{conf: m.(*pyval.Dict), raw: raw, blueprintInputs: rawBPInputs,
+			status: status, errorText: humanize(err, conf)}, nil
 	}
 	vd := validated.(*pyval.Dict)
-	out := &itemConfig{conf: vd, raw: raw, status: statusOK}
+	out := &itemConfig{conf: vd, raw: raw, blueprintInputs: rawBPInputs, status: statusOK}
 	// fail handles an error of a later stage: Invalid gets the key
 	// prepended, other HomeAssistantErrors are kept; anything else drops
 	// the automation.
@@ -180,6 +238,9 @@ func (v *validator) item(conf any, raise, warn bool) (*itemConfig, error) {
 		logInvalid(err, name, problem, vd)
 		if raise {
 			return nil, err
+		}
+		if usesBP {
+			status = statusFailedBlueprint
 		}
 		out.status, out.errorText = status, humanize(err, vd)
 		return out, nil
@@ -226,7 +287,7 @@ func (v *validator) validateConfig(c *config.Config) []*itemConfig {
 
 // ValidateItem is async_validate_config_item, for the config editor: the
 // first error of conf, unlogged.
-func ValidateItem(e *script.Engine, conf any) error {
-	_, err := (&validator{e: e, log: slog.New(slog.DiscardHandler)}).item(conf, true, false)
+func ValidateItem(e *script.Engine, bp *blueprint.DomainBlueprints, conf any) error {
+	_, err := (&validator{e: e, bp: bp, log: slog.New(slog.DiscardHandler)}).item(conf, true, false)
 	return err
 }

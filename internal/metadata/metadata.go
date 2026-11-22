@@ -29,6 +29,26 @@ func File(domain, name string) (b []byte, ok bool) {
 	return b, err == nil
 }
 
+// Blueprints returns the built-in blueprint files (name -> YAML bytes)
+// embedded for domain, or nil when the domain has none.
+func Blueprints(domain string) map[string][]byte {
+	dir := "data/" + domain + "/blueprints"
+	entries, err := fs.ReadDir(data, dir)
+	if err != nil {
+		return nil
+	}
+	out := make(map[string][]byte, len(entries))
+	for _, e := range entries {
+		if e.IsDir() {
+			continue
+		}
+		if b, err := data.ReadFile(dir + "/" + e.Name()); err == nil {
+			out[e.Name()] = b
+		}
+	}
+	return out
+}
+
 // Domains returns the embedded integration domains in sorted order.
 func Domains() []string {
 	entries, err := fs.ReadDir(data, "data")

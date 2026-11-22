@@ -83,6 +83,24 @@ func run(core, out string) error {
 				return err
 			}
 		}
+		if entries, err := os.ReadDir(filepath.Join(src, "blueprints")); err == nil {
+			bpDst := filepath.Join(dst, "blueprints")
+			for _, e := range entries {
+				if e.IsDir() || !strings.HasSuffix(e.Name(), ".yaml") {
+					continue
+				}
+				b, err := os.ReadFile(filepath.Join(src, "blueprints", e.Name()))
+				if err != nil {
+					return err
+				}
+				if err := os.MkdirAll(bpDst, 0o755); err != nil {
+					return err
+				}
+				if err := os.WriteFile(filepath.Join(bpDst, e.Name()), b, 0o644); err != nil {
+					return err
+				}
+			}
+		}
 		if tree, ok := res.components[d]; ok {
 			resolved, err := res.resolve(tree, "component::"+d)
 			if err != nil {

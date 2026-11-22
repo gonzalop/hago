@@ -165,11 +165,10 @@ func (v *View) Delete(h *core.Hass, key string) (int, any, error) {
 }
 
 func isHomeAssistantError(err error) bool {
-	switch err.(type) {
-	case *core.HomeAssistantError, *core.ServiceNotFound, *core.ServiceValidationError:
-		return true
-	}
-	return false
+	var hae *core.HomeAssistantError
+	var snf *core.ServiceNotFound
+	var sv *core.ServiceValidationError
+	return errors.As(err, &hae) || errors.As(err, &snf) || errors.As(err, &sv)
 }
 
 // read is read_config: the file's data, or the empty config when the

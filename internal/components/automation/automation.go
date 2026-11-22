@@ -3,7 +3,7 @@
 // automations.yaml), their triggers, conditions and actions, and the
 // trigger, turn_on, turn_off, toggle and reload actions.
 //
-// shortcut: no blueprints (5l), no logbook descriptions, no referenced
+// shortcut: no logbook descriptions, no referenced
 // entities/devices/areas/floors/labels (search), no reproduce_state and
 // no did_not_trigger reporting (not-triggered traces) yet.
 package automation
@@ -15,6 +15,7 @@ import (
 
 	acv "github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/automation/script"
+	"github.com/gonzalop/hago/internal/components/blueprint"
 	tracecomp "github.com/gonzalop/hago/internal/components/trace"
 	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
@@ -54,6 +55,7 @@ type Automations struct {
 	m      *entity.Manager
 	comp   *entity.Component
 	engine *script.Engine
+	bp     *blueprint.DomainBlueprints
 	issues *registry.IssueRegistry
 	traces *tracecomp.Traces // nil without the trace integration
 	load   func() (*config.Config, error)
@@ -76,8 +78,24 @@ func Setup(ctx context.Context, o Options) (*Automations, error) {
 	h := o.Entities.Hass()
 	a := &Automations{m: o.Entities, comp: o.Entities.NewComponent(Domain, 0), engine: script.Shared(h),
 		issues: o.Issues, traces: tracecomp.Get(h), load: o.Load, log: h.Log}
+	a.bp = blueprint.NewDomainBlueprints(blueprint.DomainBlueprintsOptions{
+		Hass:     h,
+		Domain:   Domain,
+		Logger:   h.Log,
+		Schema:   automationBlueprintSchema,
+		Register: true,
+		InUse: func(path string) bool {
+			return len(a.withBlueprint(path)) > 0
+		},
+		ReloadConsumers: func(ctx context.Context, _ string) error {
+			return a.Reload(ctx, "")
+		},
+	})
 	if err := a.processConfig(ctx, a.validator(o.Config).validateConfig(o.Config)); err != nil {
 		return nil, err
+	}
+	if err := a.bp.Populate(); err != nil {
+		h.Log.Warn("Failed to populate default blueprints", "domain", Domain, "error", err)
 	}
 	a.registerServices()
 	if o.WS != nil {
@@ -104,8 +122,21 @@ func Setup(ctx context.Context, o Options) (*Automations, error) {
 // Engine is the script engine the automations validate and run with.
 func (a *Automations) Engine() *script.Engine { return a.engine }
 
+// Blueprints returns the DomainBlueprints manager for automation.
+func (a *Automations) Blueprints() *blueprint.DomainBlueprints { return a.bp }
+
+func (a *Automations) withBlueprint(path string) []string {
+	var out []string
+	for _, e := range a.entities() {
+		if e.referencedBlueprint() == path {
+			out = append(out, e.EntityBase().EntityID())
+		}
+	}
+	return out
+}
+
 func (a *Automations) validator(c *config.Config) *validator {
-	return &validator{e: a.engine, log: a.log, near: c.Near}
+	return &validator{e: a.engine, bp: a.bp, log: a.log, near: c.Near}
 }
 
 // automationName is _automation_name.
@@ -272,7 +303,7 @@ func get(d *pyval.Dict, k string) any {
 // made (_async_process_if).
 func (a *Automations) newEntity(ic *itemConfig, name string) *Entity {
 	c := ic.conf
-	e := &Entity{a: a, id: ic.id(), nm: name, raw: ic.raw, logger: logger}
+	e := &Entity{a: a, id: ic.id(), nm: name, raw: ic.raw, blueprintInputs: ic.blueprintInputs, logger: logger}
 	maxRuns, _ := pyval.AsIndex(get(c, "max"))
 	e.script = a.engine.New(get(c, "actions").(*pyval.List), name, Domain, script.Options{
 		Logger: logger, RunningDescription: "automation actions", ChangeListener: func() { entity.WriteState(e) },
@@ -335,6 +366,9 @@ func (a *Automations) reload(ctx context.Context, id string, hctx *core.Context)
 func (a *Automations) reloadConfig(ctx context.Context, id string) error {
 	a.reloadMu.Lock()
 	defer a.reloadMu.Unlock()
+	if a.bp != nil {
+		a.bp.ResetCache()
+	}
 	c, err := a.load()
 	if err != nil {
 		return config.LoadError(err)

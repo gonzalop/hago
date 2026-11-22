@@ -7,11 +7,11 @@
 // Template helpers (config entries, their flows and
 // template/start_preview) are in helpers.go.
 //
-// shortcut: no trigger-based sections, blueprints, actions or
-// conditions (they need the automation engine, stage 5); no platforms
-// beyond sensor, binary_sensor, switch, button, cover, light, number and
-// select; invalid sections are logged without the persistent "Invalid
-// config" notification.
+// shortcut: no trigger-based sections, actions or conditions (they need
+// the automation engine, stage 5); no platforms beyond sensor,
+// binary_sensor, switch, button, cover, light, number and select;
+// invalid sections are logged without the persistent "Invalid config"
+// notification.
 package templatecomp
 
 import (
@@ -22,6 +22,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/components/binarysensor"
+	"github.com/gonzalop/hago/internal/components/blueprint"
 	"github.com/gonzalop/hago/internal/components/button"
 	"github.com/gonzalop/hago/internal/components/cover"
 	"github.com/gonzalop/hago/internal/components/light"
@@ -56,12 +57,20 @@ var componentSetup = map[string]func(*entity.Manager) *entity.Component{
 type Integration struct {
 	m       *entity.Manager
 	env     *template.Env
+	bp      *blueprint.DomainBlueprints
 	load    func() (*config.Config, error)
 	schemas *schemas
 	log     *slog.Logger
 	// Components are the components set up so far (the entity domains
 	// and their template platforms), for hass.config.components.
 	Components []string
+}
+
+var templateBlueprintSchema = schema.All(backwardCompat, blueprint.BlueprintSchema)
+
+type resolvedSection struct {
+	conf          *pyval.Dict
+	blueprintPath string
 }
 
 // HasConfig reports whether cfg has a template section, which is when HA
@@ -88,21 +97,65 @@ type Options struct {
 
 // Setup is async_setup.
 func Setup(ctx context.Context, o Options) (*Integration, error) {
-	t := &Integration{m: o.Entities, env: o.Templates, load: o.Load, schemas: newSchemas(o.Templates), log: o.Entities.Hass().Log}
-	sections := validateConfig(t.schemas, o.Config, func(msg string) { t.log.Error(msg) })
+	h := o.Entities.Hass()
+	t := &Integration{m: o.Entities, env: o.Templates, load: o.Load, schemas: newSchemas(o.Templates), log: h.Log}
+	t.bp = blueprint.NewDomainBlueprints(blueprint.DomainBlueprintsOptions{
+		Hass:     h,
+		Domain:   Domain,
+		Logger:   h.Log,
+		Schema:   templateBlueprintSchema,
+		Register: true,
+		InUse: func(path string) bool {
+			return len(t.withBlueprint(path)) > 0
+		},
+		ReloadConsumers: func(ctx context.Context, _ string) error {
+			_, err := h.Services.Call(ctx, Domain, "reload", pyval.NewDict(), core.CallOptions{Blocking: true})
+			return err
+		},
+	})
+	sections := validateConfig(t.schemas, t.bp, o.Config, func(msg string) { t.log.Error(msg) })
 	if err := t.processConfig(ctx, sections); err != nil {
 		return nil, err
 	}
+	if err := t.bp.Populate(); err != nil {
+		h.Log.Warn("Failed to populate default blueprints", "domain", Domain, "error", err)
+	}
 	t.registerServices(o.Auth)
 	return t, nil
+}
+
+// Blueprints returns the DomainBlueprints manager for template.
+func (t *Integration) Blueprints() *blueprint.DomainBlueprints { return t.bp }
+
+func (t *Integration) withBlueprint(path string) []string {
+	var out []string
+	for _, p := range t.m.Platforms(Domain) {
+		for _, e := range p.Entities() {
+			if wb, ok := e.(withBlueprint); ok && wb.referencedBlueprint() == path {
+				out = append(out, e.EntityBase().EntityID())
+			}
+		}
+	}
+	return out
 }
 
 // Check is the template part of check_config: the valid sections, and
 // the errors async_validate_config logs followed by what hago skips.
 func Check(env *template.Env, cfg *config.Config) ([]*pyval.Dict, []string) {
 	var msgs []string
-	sections := validateConfig(newSchemas(env), cfg, func(msg string) { msgs = append(msgs, msg) })
-	for _, s := range sections {
+	var bp *blueprint.DomainBlueprints
+	if cfg != nil && cfg.Dir != "" {
+		bp = blueprint.NewDomainBlueprints(blueprint.DomainBlueprintsOptions{
+			ConfigDir: cfg.Dir,
+			Domain:    Domain,
+			Schema:    templateBlueprintSchema,
+		})
+	}
+	resolved := validateConfig(newSchemas(env), bp, cfg, func(msg string) { msgs = append(msgs, msg) })
+	sections := make([]*pyval.Dict, len(resolved))
+	for i, r := range resolved {
+		s := r.conf
+		sections[i] = s
 		if _, ok := s.GetStr("triggers"); ok {
 			msgs = append(msgs, msgTriggers)
 			continue
@@ -122,8 +175,8 @@ func msgPlatform(p string) string { return "hago does not support template " + p
 
 // validateConfig is async_validate_config: the valid sections of every
 // template key; invalid ones go to logErr and are dropped.
-func validateConfig(schemas *schemas, cfg *config.Config, logErr func(string)) []*pyval.Dict {
-	var out []*pyval.Dict
+func validateConfig(schemas *schemas, bp *blueprint.DomainBlueprints, cfg *config.Config, logErr func(string)) []resolvedSection {
+	var out []resolvedSection
 	for i := range cfg.Data.Len() {
 		k, v := cfg.Data.At(i)
 		key, ok := k.(string)
@@ -144,12 +197,12 @@ func validateConfig(schemas *schemas, cfg *config.Config, logErr func(string)) [
 			items, bases = nil, nil
 		}
 		for j, item := range items {
-			conf, err := resolve(schemas, item)
+			res, err := resolve(schemas, bp, item)
 			if err != nil {
 				logErr(cfg.SchemaErrorAt(err, bases[j], Domain, ""))
 				continue
 			}
-			out = append(out, conf)
+			out = append(out, res)
 		}
 	}
 	return out
@@ -157,30 +210,94 @@ func validateConfig(schemas *schemas, cfg *config.Config, logErr func(string)) [
 
 // resolve is _async_resolve_template_config. Like HA it changes the raw
 // section in place (renamed keys, merged variables).
-func resolve(schemas *schemas, raw any) (*pyval.Dict, error) {
+func resolve(schemas *schemas, bp *blueprint.DomainBlueprints, raw any) (resolvedSection, error) {
 	v, err := backwardCompat(raw)
 	if err != nil {
-		return nil, err
+		return resolvedSection{}, err
 	}
+	var bpPath string
 	if d, ok := v.(*pyval.Dict); ok {
-		if _, ok := d.GetStr("use_blueprint"); ok {
-			return nil, schema.Errorf("hago does not support template blueprints yet")
-		}
-		_, hasTriggers := d.GetStr("triggers")
-		if sectionVars, ok := d.GetStr("variables"); ok && !hasTriggers {
-			d.Delete("variables")
+		if blueprint.IsBlueprintInstanceConfig(d) && bp != nil {
+			bpInputs, err := bp.InputsFromConfig(d)
+			if err != nil {
+				return resolvedSection{}, err
+			}
+			if ub, ok := bpInputs.ConfigWithInputs.GetStr(blueprint.ConfUseBlueprint); ok {
+				if ubd, ok := ub.(*pyval.Dict); ok {
+					p, _ := ubd.GetStr("path")
+					bpPath, _ = p.(string)
+				}
+			}
+			sub, err := bpInputs.Substitute()
+			if err != nil {
+				return resolvedSection{}, err
+			}
+			d = sub
+			v = sub
+
+			var foundPlatforms []string
 			for _, p := range Platforms {
-				pc, ok := d.GetStr(p)
-				if !ok {
-					continue
+				if _, ok := d.GetStr(p); ok {
+					foundPlatforms = append(foundPlatforms, p)
 				}
-				entities := []any{pc}
-				if l, ok := pc.(*pyval.List); ok {
-					entities = l.Items
+			}
+			if len(foundPlatforms) > 1 {
+				return resolvedSection{}, schema.Errorf("more than one platform defined per blueprint")
+			}
+			if len(foundPlatforms) == 1 {
+				platform := foundPlatforms[0]
+				for _, prop := range []string{"name", "unique_id"} {
+					if propVal, ok := d.GetStr(prop); ok {
+						d.Delete(prop)
+						pc, _ := d.GetStr(platform)
+						switch x := pc.(type) {
+						case *pyval.Dict:
+							_ = x.Set(prop, propVal)
+						case *pyval.List:
+							if len(x.Items) > 1 {
+								return resolvedSection{}, schema.Errorf("more than one " + platform + " entity defined in blueprint")
+							}
+							if len(x.Items) == 1 {
+								if ec, ok := x.Items[0].(*pyval.Dict); ok {
+									_ = ec.Set(prop, propVal)
+								}
+							}
+						}
+					}
 				}
-				for _, e := range entities {
-					if ec, ok := e.(*pyval.Dict); ok {
-						mergeSectionVariables(ec, sectionVars)
+				if _, hasTriggers := d.GetStr("triggers"); !hasTriggers {
+					if sectionVars, ok := d.GetStr("variables"); ok {
+						d.Delete("variables")
+						pc, _ := d.GetStr(platform)
+						entities := []any{pc}
+						if l, ok := pc.(*pyval.List); ok {
+							entities = l.Items
+						}
+						for _, e := range entities {
+							if ec, ok := e.(*pyval.Dict); ok {
+								mergeSectionVariables(ec, sectionVars)
+							}
+						}
+					}
+				}
+			}
+		} else {
+			_, hasTriggers := d.GetStr("triggers")
+			if sectionVars, ok := d.GetStr("variables"); ok && !hasTriggers {
+				d.Delete("variables")
+				for _, p := range Platforms {
+					pc, ok := d.GetStr(p)
+					if !ok {
+						continue
+					}
+					entities := []any{pc}
+					if l, ok := pc.(*pyval.List); ok {
+						entities = l.Items
+					}
+					for _, e := range entities {
+						if ec, ok := e.(*pyval.Dict); ok {
+							mergeSectionVariables(ec, sectionVars)
+						}
 					}
 				}
 			}
@@ -188,9 +305,9 @@ func resolve(schemas *schemas, raw any) (*pyval.Dict, error) {
 	}
 	out, err := schemas.section(v)
 	if err != nil {
-		return nil, err
+		return resolvedSection{}, err
 	}
-	return out.(*pyval.Dict), nil
+	return resolvedSection{conf: out.(*pyval.Dict), blueprintPath: bpPath}, nil
 }
 
 // mergeSectionVariables is _merge_section_variables.
@@ -216,9 +333,10 @@ func mergeSectionVariables(conf *pyval.Dict, sectionVars any) {
 }
 
 // processConfig is process_config.
-func (t *Integration) processConfig(ctx context.Context, sections []*pyval.Dict) error {
+func (t *Integration) processConfig(ctx context.Context, sections []resolvedSection) error {
 	h := t.m.Hass()
-	for _, s := range sections {
+	for _, res := range sections {
+		s := res.conf
 		if _, ok := s.GetStr("triggers"); ok {
 			t.log.Error(msgTriggers)
 			continue
@@ -241,7 +359,13 @@ func (t *Integration) processConfig(ctx context.Context, sections []*pyval.Dict)
 			for _, item := range l.Items {
 				conf := item.(*pyval.Dict)
 				uid := uniqueID(conf, prefix)
-				ents = append(ents, newEntity(t.env, h, p, conf, uid))
+				e := newEntity(t.env, h, p, conf, uid)
+				if res.blueprintPath != "" {
+					if wb, ok := e.(withBlueprint); ok {
+						wb.setBlueprintPath(res.blueprintPath)
+					}
+				}
+				ents = append(ents, e)
 			}
 			if err := t.platform(p).AddEntities(ctx, ents, false, nil); err != nil {
 				return err
@@ -277,11 +401,14 @@ func (e *reloadFailed) Translation() *core.Translation {
 
 // reload is _async_reload_config.
 func (t *Integration) reload(ctx context.Context, call *core.ServiceCall) error {
+	if t.bp != nil {
+		t.bp.ResetCache()
+	}
 	cfg, err := t.load()
 	if err != nil {
 		return &reloadFailed{err}
 	}
-	sections := validateConfig(t.schemas, cfg, func(msg string) { t.log.Error(msg) })
+	sections := validateConfig(t.schemas, t.bp, cfg, func(msg string) { t.log.Error(msg) })
 	for _, p := range t.m.Platforms(Domain) {
 		p.Reset(ctx)
 	}

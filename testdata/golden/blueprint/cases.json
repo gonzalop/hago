@@ -1,0 +1,2442 @@
+{
+ "imports": {
+  "https://community.home-assistant.io/t/motion-light-test/123.json": {
+   "status": 200,
+   "body": "{\"slug\": \"motion-light-test\", \"title\": \"Motion Light Test\", \"post_stream\": {\"posts\": [{\"username\": \"frenck\", \"updated_at\": \"2026-06-01T00:00:00.000Z\", \"cooked\": \"<p>Try this:</p><pre><code class=\\\"lang-yaml\\\">blueprint:\\n  name: Forum Motion Light\\n  domain: automation\\n  input:\\n    sensor:\\ntrigger:\\n  - trigger: state\\n    entity_id: !input sensor\\naction:\\n  - event: test_event\\n</code></pre>\"}]}}"
+  },
+  "https://raw.githubusercontent.com/balloob/repo/main/blueprints/motion.yaml": {
+   "status": 200,
+   "body": "blueprint:\n  name: GitHub Motion\n  description: Turns on light\n  domain: automation\n  input:\n    target_entity:\n      selector:\n        entity: {}\ntrigger:\n  - trigger: state\n    entity_id: !input target_entity\naction:\n  - event: test_event\n"
+  },
+  "https://api.github.com/gists/abc123def": {
+   "status": 200,
+   "body": "{\"owner\": {\"login\": \"octocat\"}, \"files\": {\"README.md\": {\"content\": \"Ignore me\"}, \"gist_bp.yaml\": {\"content\": \"blueprint:\\n  name: Gist Script\\n  domain: script\\n  input:\\n    msg:\\n      default: hello\\nsequence:\\n  - event: test_event\\n    event_data:\\n      msg: !input msg\\n\"}}}"
+  },
+  "https://my.home-assistant.io/bp/site_sensor.yaml": {
+   "status": 200,
+   "body": "blueprint:\n  name: Website Template\n  domain: template\n  homeassistant:\n    min_version: 2099.1.0\n  input:\n    src:\nsensor:\n  state: !input src\n"
+  },
+  "https://example.org/files/generic_bp.yaml": {
+   "status": 200,
+   "body": "blueprint:\n  name: Generic Automation\n  domain: automation\n  input:\n    ev:\ntrigger:\n  - trigger: event\n    event_type: !input ev\naction:\n  - event: test_event\n"
+  },
+  "https://example.org/files/bad_yaml.yaml": {
+   "status": 200,
+   "body": "foo: [unterminated"
+  },
+  "https://example.org/files/unsupported_domain.yaml": {
+   "status": 200,
+   "body": "blueprint:\n  name: Unknown Domain\n  domain: nonexistent_domain\naction: []\n"
+  }
+ },
+ "model_cases": [
+  {
+   "name": "valid_sections_visibility_defaults_and_yaml",
+   "yaml": "blueprint:\n  name: Visibility & Sections\n  domain: automation\n  author: Hago\n  homeassistant:\n    min_version: 2024.1.0\n  input:\n    mode_toggle:\n      name: Enable Extra\n      default: false\n      selector:\n        boolean: {}\n    section_a:\n      name: Extra Section\n      collapsed: true\n      visible:\n        field: mode_toggle\n        value: true\n      input:\n        nested_opt:\n          default: fallback_val\n        cascading_opt:\n          visible:\n            field: nested_opt\n            operator: exists\ntrigger:\n  - trigger: event\n    event_type: test_event\naction:\n  - variables:\n      a: !input mode_toggle\n      b: !input nested_opt\n      c: !input cascading_opt\n",
+   "expected_domain": "automation",
+   "domain": "automation",
+   "bp_name": "Visibility & Sections",
+   "inputs": {
+    "mode_toggle": {
+     "name": "Enable Extra",
+     "default": false,
+     "selector": {
+      "boolean": {}
+     }
+    },
+    "nested_opt": {
+     "default": "fallback_val"
+    },
+    "cascading_opt": {
+     "visible": {
+      "field": "nested_opt",
+      "operator": "exists"
+     }
+    }
+   },
+   "input_visibility": {
+    "mode_toggle": [],
+    "nested_opt": [
+     {
+      "field": "mode_toggle",
+      "value": true
+     }
+    ],
+    "cascading_opt": [
+     {
+      "field": "mode_toggle",
+      "value": true
+     },
+     {
+      "field": "nested_opt",
+      "operator": "exists"
+     }
+    ]
+   },
+   "validation_errors": null,
+   "yaml_dump": "blueprint:\n  name: Visibility & Sections\n  domain: automation\n  author: Hago\n  homeassistant:\n    min_version: 2024.1.0\n  input:\n    mode_toggle:\n      name: Enable Extra\n      default: false\n      selector:\n        boolean: {}\n    section_a:\n      name: Extra Section\n      collapsed: true\n      visible:\n        field: mode_toggle\n        value: true\n      input:\n        nested_opt:\n          default: fallback_val\n        cascading_opt:\n          visible:\n            field: nested_opt\n            operator: exists\n  source_url: https://example.org/bp.yaml\ntrigger:\n- trigger: event\n  event_type: test_event\naction:\n- variables:\n    a: !input mode_toggle\n    b: !input nested_opt\n    c: !input cascading_opt\n",
+   "substitutions": [
+    {
+     "name": "default_hidden",
+     "input": {
+      "nested_opt": "user_val",
+      "cascading_opt": "should_hide"
+     },
+     "inputs_with_default": {
+      "nested_opt": "fallback_val",
+      "cascading_opt": null,
+      "mode_toggle": false
+     },
+     "substituted": {
+      "trigger": [
+       {
+        "trigger": "event",
+        "event_type": "test_event"
+       }
+      ],
+      "action": [
+       {
+        "variables": {
+         "a": false,
+         "b": "fallback_val",
+         "c": null
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "visible_true",
+     "input": {
+      "mode_toggle": true,
+      "cascading_opt": "kept"
+     },
+     "inputs_with_default": {
+      "mode_toggle": true,
+      "cascading_opt": "kept",
+      "nested_opt": "fallback_val"
+     },
+     "substituted": {
+      "trigger": [
+       {
+        "trigger": "event",
+        "event_type": "test_event"
+       }
+      ],
+      "action": [
+       {
+        "variables": {
+         "a": true,
+         "b": "fallback_val",
+         "c": "kept"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "missing_required_input",
+   "yaml": "blueprint:\n  name: Req BP\n  domain: automation\n  input:\n    req_one:\n    with_def:\n      default: ok\ntrigger:\n  - trigger: event\n    event_type: !input req_one\naction: []\n",
+   "expected_domain": "automation",
+   "domain": "automation",
+   "bp_name": "Req BP",
+   "inputs": {
+    "req_one": null,
+    "with_def": {
+     "default": "ok"
+    }
+   },
+   "input_visibility": {
+    "req_one": [],
+    "with_def": []
+   },
+   "validation_errors": null,
+   "yaml_dump": "blueprint:\n  name: Req BP\n  domain: automation\n  input:\n    req_one:\n    with_def:\n      default: ok\ntrigger:\n- trigger: event\n  event_type: !input req_one\naction: []\n",
+   "substitutions": [
+    {
+     "name": "omit_req",
+     "input": {},
+     "error": "Missing input req_one"
+    },
+    {
+     "name": "provide_req",
+     "input": {
+      "req_one": "ping"
+     },
+     "inputs_with_default": {
+      "req_one": "ping",
+      "with_def": "ok"
+     },
+     "substituted": {
+      "trigger": [
+       {
+        "trigger": "event",
+        "event_type": "ping"
+       }
+      ],
+      "action": []
+     }
+    }
+   ]
+  },
+  {
+   "name": "invalid_missing_input_def",
+   "yaml": "blueprint:\n  name: Undefined Input\n  domain: automation\n  input:\n    a:\ntrigger:\n  - trigger: event\n    event_type: !input b\naction: []\n",
+   "expected_domain": "automation",
+   "error": "Invalid blueprint: Missing input definition for b"
+  },
+  {
+   "name": "invalid_duplicate_input_in_section",
+   "yaml": "blueprint:\n  name: Dup Input\n  domain: automation\n  input:\n    dup_key:\n    sec:\n      input:\n        dup_key:\naction: []\n",
+   "expected_domain": "automation",
+   "error": "Invalid blueprint: Duplicate use of input key dup_key in blueprint. at 'blueprint.input'. Got {'dup_key': None, 'sec': {'input': {'dup_key': None}}}"
+  },
+  {
+   "name": "invalid_wrong_domain",
+   "yaml": "blueprint:\n  name: Wrong Domain\n  domain: script\nsequence: []\n",
+   "expected_domain": "automation",
+   "error": "Invalid blueprint: Found incorrect blueprint type script, expected automation"
+  },
+  {
+   "name": "invalid_min_version_format",
+   "yaml": "blueprint:\n  name: Bad Ver\n  domain: automation\n  homeassistant:\n    min_version: 2024.1\naction: []\n",
+   "expected_domain": "automation",
+   "error": "Invalid blueprint: Version needs to be a string at 'blueprint.homeassistant.min_version'. Got 2024.1"
+  },
+  {
+   "name": "future_min_version_validate",
+   "yaml": "blueprint:\n  name: Future Ver\n  domain: automation\n  homeassistant:\n    min_version: 2099.1.0\naction: []\n",
+   "expected_domain": "automation",
+   "domain": "automation",
+   "bp_name": "Future Ver",
+   "inputs": {},
+   "input_visibility": {},
+   "validation_errors": [
+    "Requires at least Home Assistant 2099.1.0"
+   ],
+   "yaml_dump": "blueprint:\n  name: Future Ver\n  domain: automation\n  homeassistant:\n    min_version: 2099.1.0\naction: []\n",
+   "substitutions": []
+  }
+ ],
+ "integration_cases": [
+  {
+   "name": "automation_blueprint_lifecycle_ws_and_traces",
+   "yaml": "automation:\n  - id: bp_auto_1\n    alias: Blueprint Auto\n    use_blueprint:\n      path: custom/notify.yaml\n      input:\n        ev_name: go_bp\n",
+   "files": {
+    "blueprints/automation/custom/notify.yaml": "blueprint:\n  name: Custom Notify\n  domain: automation\n  input:\n    ev_name:\n    payload:\n      default: def_val\ntrigger:\n  - trigger: event\n    event_type: !input ev_name\naction:\n  - event: test_event\n    event_data:\n      from_bp: !input payload\n      trig: \"{{ trigger.event.data.x | default('none') }}\"\n"
+   },
+   "steps": [
+    {
+     "step": null,
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "blueprint/list",
+       "domain": "automation"
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": true,
+      "result": {
+       "custom/notify.yaml": {
+        "metadata": {
+         "name": "Custom Notify",
+         "domain": "automation",
+         "input": {
+          "ev_name": null,
+          "payload": {
+           "default": "def_val"
+          }
+         }
+        }
+       }
+      }
+     },
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "automation/config",
+       "entity_id": "automation.blueprint_auto"
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": true,
+      "result": {
+       "config": {
+        "triggers": [
+         {
+          "trigger": "event",
+          "event_type": "go_bp"
+         }
+        ],
+        "actions": [
+         {
+          "event": "test_event",
+          "event_data": {
+           "from_bp": "def_val",
+           "trig": "{{ trigger.event.data.x | default('none') }}"
+          }
+         }
+        ],
+        "id": "bp_auto_1",
+        "alias": "Blueprint Auto"
+       }
+      }
+     },
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    },
+    {
+     "step": {
+      "fire": [
+       "go_bp",
+       {
+        "x": 42
+       }
+      ]
+     },
+     "logs": [],
+     "events": [
+      {
+       "type": "test_event",
+       "data": {
+        "from_bp": "def_val",
+        "trig": 42
+       }
+      }
+     ],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "trace/list",
+       "domain": "automation"
+      }
+     },
+     "blueprint_inputs": {
+      "id": "bp_auto_1",
+      "alias": "Blueprint Auto",
+      "use_blueprint": {
+       "path": "custom/notify.yaml",
+       "input": {
+        "ev_name": "go_bp"
+       }
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": true,
+      "result": [
+       {
+        "last_step": "action/0",
+        "state": "stopped",
+        "script_execution": "finished",
+        "timestamp": {
+         "start": "2026-06-15T12:00:00+00:00",
+         "finish": "2026-06-15T12:00:00+00:00"
+        },
+        "domain": "automation",
+        "item_id": "bp_auto_1",
+        "trigger": "event 'go_bp'"
+       }
+      ]
+     },
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "blueprint/delete",
+       "domain": "automation",
+       "path": "custom/notify.yaml"
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "home_assistant_error",
+       "message": "Blueprint in use"
+      }
+     },
+     "logs": [
+      "ERROR golden.ws: Error handling message: Blueprint in use (home_assistant_error) Admin"
+     ],
+     "events": [],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "blueprint/substitute",
+       "domain": "automation",
+       "path": "custom/notify.yaml",
+       "input": {
+        "ev_name": "sub_ev"
+       }
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": true,
+      "result": {
+       "substituted_config": {
+        "triggers": [
+         {
+          "trigger": "event",
+          "event_type": "sub_ev"
+         }
+        ],
+        "actions": [
+         {
+          "event": "test_event",
+          "event_data": {
+           "from_bp": "def_val",
+           "trig": "{{ trigger.event.data.x | default('none') }}"
+          }
+         }
+        ]
+       }
+      }
+     },
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "blueprint/substitute",
+       "domain": "automation",
+       "path": "custom/notify.yaml",
+       "input": {}
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "unknown_error",
+       "message": "Missing input ev_name"
+      }
+     },
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "blueprint/save",
+       "domain": "automation",
+       "path": "custom/notify",
+       "yaml": "blueprint:\n  name: Custom Notify V2\n  domain: automation\n  input:\n    ev_name:\n    payload:\n      default: v2_def\ntrigger:\n  - trigger: event\n    event_type: !input ev_name\naction:\n  - event: test_event\n    event_data:\n      from_bp: v2\n"
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "already_exists",
+       "message": "File already exists"
+      }
+     },
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "blueprint/save",
+       "domain": "automation",
+       "path": "custom/notify.yaml",
+       "allow_override": true,
+       "source_url": "https://example.org/override.yaml",
+       "yaml": "blueprint:\n  name: Custom Notify V2\n  domain: automation\n  input:\n    ev_name:\n    payload:\n      default: v2_def\ntrigger:\n  - trigger: event\n    event_type: !input ev_name\naction:\n  - event: test_event\n    event_data:\n      from_bp: v2\n"
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": true,
+      "result": {
+       "overrides_existing": true
+      }
+     },
+     "logs": [],
+     "events": [
+      {
+       "type": "automation_reloaded",
+       "data": {}
+      }
+     ],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    },
+    {
+     "step": {
+      "fire": [
+       "go_bp",
+       {}
+      ]
+     },
+     "logs": [],
+     "events": [
+      {
+       "type": "test_event",
+       "data": {
+        "from_bp": "v2"
+       }
+      }
+     ],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "blueprint/import",
+       "url": "https://community.home-assistant.io/t/motion-light-test/123/2"
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": true,
+      "result": {
+       "suggested_filename": "frenck/motion-light-test",
+       "raw_data": "blueprint:\n  name: Forum Motion Light\n  domain: automation\n  input:\n    sensor:\ntrigger:\n  - trigger: state\n    entity_id: !input sensor\naction:\n  - event: test_event",
+       "blueprint": {
+        "metadata": {
+         "name": "Forum Motion Light",
+         "domain": "automation",
+         "input": {
+          "sensor": null
+         },
+         "source_url": "https://community.home-assistant.io/t/motion-light-test/123/2"
+        }
+       },
+       "validation_errors": null,
+       "exists": false
+      }
+     },
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "blueprint/import",
+       "url": "https://github.com/balloob/repo/blob/main/blueprints/motion.yaml"
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": true,
+      "result": {
+       "suggested_filename": "balloob/motion",
+       "raw_data": "blueprint:\n  name: GitHub Motion\n  description: Turns on light\n  domain: automation\n  input:\n    target_entity:\n      selector:\n        entity: {}\ntrigger:\n  - trigger: state\n    entity_id: !input target_entity\naction:\n  - event: test_event\n",
+       "blueprint": {
+        "metadata": {
+         "name": "GitHub Motion",
+         "description": "Turns on light",
+         "domain": "automation",
+         "input": {
+          "target_entity": {
+           "selector": {
+            "entity": {
+             "multiple": false,
+             "reorder": false
+            }
+           }
+          }
+         },
+         "source_url": "https://github.com/balloob/repo/blob/main/blueprints/motion.yaml"
+        }
+       },
+       "validation_errors": null,
+       "exists": false
+      }
+     },
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "blueprint/import",
+       "url": "https://gist.github.com/octocat/abc123def"
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": true,
+      "result": {
+       "suggested_filename": "octocat/gist_bp",
+       "raw_data": "blueprint:\n  name: Gist Script\n  domain: script\n  input:\n    msg:\n      default: hello\nsequence:\n  - event: test_event\n    event_data:\n      msg: !input msg\n",
+       "blueprint": {
+        "metadata": {
+         "name": "Gist Script",
+         "domain": "script",
+         "input": {
+          "msg": {
+           "default": "hello"
+          }
+         },
+         "source_url": "https://gist.github.com/octocat/abc123def"
+        }
+       },
+       "validation_errors": null,
+       "exists": false
+      }
+     },
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "blueprint/import",
+       "url": "https://my.home-assistant.io/bp/site_sensor.yaml"
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": true,
+      "result": {
+       "suggested_filename": "homeassistant/site_sensor",
+       "raw_data": "blueprint:\n  name: Website Template\n  domain: template\n  homeassistant:\n    min_version: 2099.1.0\n  input:\n    src:\nsensor:\n  state: !input src\n",
+       "blueprint": {
+        "metadata": {
+         "name": "Website Template",
+         "domain": "template",
+         "homeassistant": {
+          "min_version": "2099.1.0"
+         },
+         "input": {
+          "src": null
+         },
+         "source_url": "https://my.home-assistant.io/bp/site_sensor.yaml"
+        }
+       },
+       "validation_errors": [
+        "Requires at least Home Assistant 2099.1.0"
+       ],
+       "exists": false
+      }
+     },
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "blueprint/import",
+       "url": "https://example.org/files/generic_bp.yaml"
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": true,
+      "result": {
+       "suggested_filename": "example.org/generic_bp",
+       "raw_data": "blueprint:\n  name: Generic Automation\n  domain: automation\n  input:\n    ev:\ntrigger:\n  - trigger: event\n    event_type: !input ev\naction:\n  - event: test_event\n",
+       "blueprint": {
+        "metadata": {
+         "name": "Generic Automation",
+         "domain": "automation",
+         "input": {
+          "ev": null
+         },
+         "source_url": "https://example.org/files/generic_bp.yaml"
+        }
+       },
+       "validation_errors": null,
+       "exists": false
+      }
+     },
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "blueprint/import",
+       "url": "https://example.org/files/unsupported_domain.yaml"
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "Unsupported domain"
+      }
+     },
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "blueprint/import",
+       "url": "https://example.org/files/bad_yaml.yaml"
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "home_assistant_error",
+       "message": "while parsing a flow sequence\n  in \"<unicode string>\", line 1, column 6:\n    foo: [unterminated\n         ^\nexpected ',' or ']', but got '<stream end>'\n  in \"<unicode string>\", line 1, column 19:\n    foo: [unterminated\n                      ^"
+      }
+     },
+     "logs": [
+      "ERROR annotatedyaml.loader: while parsing a flow sequence\n  in \"<unicode string>\", line 1, column 6:\n    foo: [unterminated\n         ^\nexpected ',' or ']', but got '<stream end>'\n  in \"<unicode string>\", line 1, column 19:\n    foo: [unterminated\n                      ^",
+      "ERROR golden.ws: Error handling message: while parsing a flow sequence\n  in \"<unicode string>\", line 1, column 6:\n    foo: [unterminated\n         ^\nexpected ',' or ']', but got '<stream end>'\n  in \"<unicode string>\", line 1, column 19:\n    foo: [unterminated\n                      ^ (home_assistant_error) Admin"
+     ],
+     "events": [],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "blueprint/save",
+       "domain": "automation",
+       "path": "custom/unused.yaml",
+       "yaml": "blueprint:\n  name: Unused\n  domain: automation\naction: []\n"
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": true,
+      "result": {
+       "overrides_existing": false
+      }
+     },
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "blueprint/delete",
+       "domain": "automation",
+       "path": "custom/unused.yaml"
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": true,
+      "result": null
+     },
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "blueprint/list",
+       "domain": "automation"
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": true,
+      "result": {
+       "custom/notify.yaml": {
+        "metadata": {
+         "name": "Custom Notify V2",
+         "domain": "automation",
+         "input": {
+          "ev_name": null,
+          "payload": {
+           "default": "v2_def"
+          }
+         },
+         "source_url": "https://example.org/override.yaml"
+        }
+       }
+      }
+     },
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.blueprint_auto": {
+       "state": "on",
+       "attributes": {
+        "id": "bp_auto_1",
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Blueprint Auto"
+       }
+      }
+     },
+     "issues": {}
+    }
+   ]
+  },
+  {
+   "name": "script_and_template_blueprints_and_errors",
+   "yaml": "automation:\n  - id: bad_missing_file\n    alias: Missing File Auto\n    use_blueprint:\n      path: local/does_not_exist.yaml\n      input: {}\n  - id: bad_missing_input\n    alias: Missing Input Auto\n    use_blueprint:\n      path: ../outside.yaml\n      input: {}\n  - id: bad_generated\n    alias: Broken Generated Auto\n    use_blueprint:\n      path: local/broken_schema.yaml\n      input:\n        bad_trig: not_a_valid_trigger\nscript: !include scripts.yaml\ntemplate:\n  - use_blueprint:\n      path: local/inverted.yaml\n      input:\n        ref_entity: switch.door\n        prefix: custom\n    name: Door Closed\n    unique_id: door_closed_bp\n  - use_blueprint:\n      path: local/bad_multi_platform.yaml\n    name: Multi Plat\n  - use_blueprint:\n      path: local/bad_multi_entity.yaml\n    name: Multi Ent\n",
+   "files": {
+    "scripts.yaml": "greet_world:\n  alias: Greet World\n  use_blueprint:\n    path: local/greet.yaml\n    input:\n      who: hago\nbad_script_bp:\n  alias: Bad Script\n  use_blueprint:\n    path: local/missing.yaml\n",
+    "blueprints/script/local/greet.yaml": "blueprint:\n  name: Greet Script\n  domain: script\n  input:\n    who:\nsequence:\n  - event: test_event\n    event_data:\n      hello: !input who\n",
+    "blueprints/template/local/inverted.yaml": "blueprint:\n  name: Local Inverted\n  domain: template\n  input:\n    ref_entity:\n    prefix:\n      default: inv\nvariables:\n  ref: !input ref_entity\n  pfx: !input prefix\nbinary_sensor:\n  state: \"{{ is_state(ref, 'off') }}\"\n  attributes:\n    tag: \"{{ pfx }}\"\n",
+    "blueprints/template/local/bad_multi_platform.yaml": "blueprint:\n  name: Multi Plat\n  domain: template\nsensor:\n  state: ok\nbinary_sensor:\n  state: true\n",
+    "blueprints/template/local/bad_multi_entity.yaml": "blueprint:\n  name: Multi Ent\n  domain: template\nsensor:\n  - state: a\n  - state: b\n",
+    "blueprints/automation/local/broken_schema.yaml": "blueprint:\n  name: Broken Target\n  domain: automation\n  input:\n    bad_trig:\ntrigger: !input bad_trig\naction: []\n"
+   },
+   "steps": [
+    {
+     "step": null,
+     "logs": [
+      "ERROR homeassistant.components.automation: Failed to generate automation from blueprint: Failed to load blueprint: Unable to find local/does_not_exist.yaml",
+      "ERROR homeassistant.components.automation: Failed to generate automation from blueprint: Invalid blueprint inputs: Invalid path at 'use_blueprint.path'. Got '../outside.yaml'",
+      "ERROR homeassistant.components.automation: Blueprint 'Broken Target' generated invalid automation with inputs {'bad_trig': 'not_a_valid_trigger'}: expected a mapping at 'triggers'. Got 'not_a_valid_trigger'",
+      "ERROR homeassistant.components.script: Failed to generate script from blueprint: Failed to load blueprint: Unable to find local/missing.yaml",
+      "ERROR homeassistant.config: Invalid config for 'template' at configuration.yaml, line 27: more than one platform defined per blueprint '', got {'use_blueprint': {'path': 'local/bad_multi_platform.yaml'}, 'name': 'Multi Plat'}",
+      "ERROR homeassistant.config: Invalid config for 'template' at configuration.yaml, line 30: more than one sensor entity defined in blueprint '', got {'use_blueprint': {'path': 'local/bad_multi_entity.yaml'}, 'name': 'Multi Ent'}"
+     ],
+     "events": [],
+     "states": {
+      "automation.broken_generated_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_generated",
+        "friendly_name": "Broken Generated Auto"
+       }
+      },
+      "automation.missing_file_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_file",
+        "friendly_name": "Missing File Auto"
+       }
+      },
+      "automation.missing_input_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_input",
+        "friendly_name": "Missing Input Auto"
+       }
+      },
+      "binary_sensor.door_closed": {
+       "state": "off",
+       "attributes": {
+        "tag": "custom",
+        "friendly_name": "Door Closed"
+       }
+      },
+      "script.bad_script": {
+       "state": "unavailable",
+       "attributes": {
+        "friendly_name": "Bad Script"
+       }
+      },
+      "script.greet_world": {
+       "state": "off",
+       "attributes": {
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Greet World"
+       }
+      }
+     },
+     "issues": {
+      "automation": [
+       {
+        "id": "automation.broken_generated_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_generated",
+         "entity_id": "automation.broken_generated_auto",
+         "error": "expected a mapping at 'triggers'. Got 'not_a_valid_trigger'",
+         "name": "Broken Generated Auto"
+        }
+       },
+       {
+        "id": "automation.missing_file_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_file",
+         "entity_id": "automation.missing_file_auto",
+         "error": "Failed to load blueprint: Unable to find local/does_not_exist.yaml",
+         "name": "Missing File Auto"
+        }
+       },
+       {
+        "id": "automation.missing_input_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_input",
+         "entity_id": "automation.missing_input_auto",
+         "error": "Invalid blueprint inputs: Invalid path at 'use_blueprint.path'. Got '../outside.yaml'",
+         "name": "Missing Input Auto"
+        }
+       }
+      ],
+      "script": [
+       {
+        "id": "script.bad_script_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/script/edit/bad_script_bp",
+         "entity_id": "script.bad_script",
+         "error": "Failed to load blueprint: Unable to find local/missing.yaml",
+         "name": "Bad Script"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "step": {
+      "set": [
+       "switch.door",
+       "off",
+       {}
+      ]
+     },
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.broken_generated_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_generated",
+        "friendly_name": "Broken Generated Auto"
+       }
+      },
+      "automation.missing_file_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_file",
+        "friendly_name": "Missing File Auto"
+       }
+      },
+      "automation.missing_input_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_input",
+        "friendly_name": "Missing Input Auto"
+       }
+      },
+      "binary_sensor.door_closed": {
+       "state": "on",
+       "attributes": {
+        "tag": "custom",
+        "friendly_name": "Door Closed"
+       }
+      },
+      "script.bad_script": {
+       "state": "unavailable",
+       "attributes": {
+        "friendly_name": "Bad Script"
+       }
+      },
+      "script.greet_world": {
+       "state": "off",
+       "attributes": {
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Greet World"
+       }
+      }
+     },
+     "issues": {
+      "automation": [
+       {
+        "id": "automation.broken_generated_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_generated",
+         "entity_id": "automation.broken_generated_auto",
+         "error": "expected a mapping at 'triggers'. Got 'not_a_valid_trigger'",
+         "name": "Broken Generated Auto"
+        }
+       },
+       {
+        "id": "automation.missing_file_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_file",
+         "entity_id": "automation.missing_file_auto",
+         "error": "Failed to load blueprint: Unable to find local/does_not_exist.yaml",
+         "name": "Missing File Auto"
+        }
+       },
+       {
+        "id": "automation.missing_input_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_input",
+         "entity_id": "automation.missing_input_auto",
+         "error": "Invalid blueprint inputs: Invalid path at 'use_blueprint.path'. Got '../outside.yaml'",
+         "name": "Missing Input Auto"
+        }
+       }
+      ],
+      "script": [
+       {
+        "id": "script.bad_script_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/script/edit/bad_script_bp",
+         "entity_id": "script.bad_script",
+         "error": "Failed to load blueprint: Unable to find local/missing.yaml",
+         "name": "Bad Script"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "step": {
+      "call": [
+       "script",
+       "greet_world",
+       {}
+      ]
+     },
+     "logs": [],
+     "events": [
+      {
+       "type": "test_event",
+       "data": {
+        "hello": "hago"
+       }
+      }
+     ],
+     "states": {
+      "automation.broken_generated_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_generated",
+        "friendly_name": "Broken Generated Auto"
+       }
+      },
+      "automation.missing_file_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_file",
+        "friendly_name": "Missing File Auto"
+       }
+      },
+      "automation.missing_input_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_input",
+        "friendly_name": "Missing Input Auto"
+       }
+      },
+      "binary_sensor.door_closed": {
+       "state": "on",
+       "attributes": {
+        "tag": "custom",
+        "friendly_name": "Door Closed"
+       }
+      },
+      "script.bad_script": {
+       "state": "unavailable",
+       "attributes": {
+        "friendly_name": "Bad Script"
+       }
+      },
+      "script.greet_world": {
+       "state": "off",
+       "attributes": {
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Greet World"
+       }
+      }
+     },
+     "issues": {
+      "automation": [
+       {
+        "id": "automation.broken_generated_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_generated",
+         "entity_id": "automation.broken_generated_auto",
+         "error": "expected a mapping at 'triggers'. Got 'not_a_valid_trigger'",
+         "name": "Broken Generated Auto"
+        }
+       },
+       {
+        "id": "automation.missing_file_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_file",
+         "entity_id": "automation.missing_file_auto",
+         "error": "Failed to load blueprint: Unable to find local/does_not_exist.yaml",
+         "name": "Missing File Auto"
+        }
+       },
+       {
+        "id": "automation.missing_input_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_input",
+         "entity_id": "automation.missing_input_auto",
+         "error": "Invalid blueprint inputs: Invalid path at 'use_blueprint.path'. Got '../outside.yaml'",
+         "name": "Missing Input Auto"
+        }
+       }
+      ],
+      "script": [
+       {
+        "id": "script.bad_script_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/script/edit/bad_script_bp",
+         "entity_id": "script.bad_script",
+         "error": "Failed to load blueprint: Unable to find local/missing.yaml",
+         "name": "Bad Script"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "script/config",
+       "entity_id": "script.greet_world"
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": true,
+      "result": {
+       "config": {
+        "sequence": [
+         {
+          "event": "test_event",
+          "event_data": {
+           "hello": "hago"
+          }
+         }
+        ],
+        "alias": "Greet World"
+       }
+      }
+     },
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.broken_generated_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_generated",
+        "friendly_name": "Broken Generated Auto"
+       }
+      },
+      "automation.missing_file_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_file",
+        "friendly_name": "Missing File Auto"
+       }
+      },
+      "automation.missing_input_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_input",
+        "friendly_name": "Missing Input Auto"
+       }
+      },
+      "binary_sensor.door_closed": {
+       "state": "on",
+       "attributes": {
+        "tag": "custom",
+        "friendly_name": "Door Closed"
+       }
+      },
+      "script.bad_script": {
+       "state": "unavailable",
+       "attributes": {
+        "friendly_name": "Bad Script"
+       }
+      },
+      "script.greet_world": {
+       "state": "off",
+       "attributes": {
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Greet World"
+       }
+      }
+     },
+     "issues": {
+      "automation": [
+       {
+        "id": "automation.broken_generated_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_generated",
+         "entity_id": "automation.broken_generated_auto",
+         "error": "expected a mapping at 'triggers'. Got 'not_a_valid_trigger'",
+         "name": "Broken Generated Auto"
+        }
+       },
+       {
+        "id": "automation.missing_file_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_file",
+         "entity_id": "automation.missing_file_auto",
+         "error": "Failed to load blueprint: Unable to find local/does_not_exist.yaml",
+         "name": "Missing File Auto"
+        }
+       },
+       {
+        "id": "automation.missing_input_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_input",
+         "entity_id": "automation.missing_input_auto",
+         "error": "Invalid blueprint inputs: Invalid path at 'use_blueprint.path'. Got '../outside.yaml'",
+         "name": "Missing Input Auto"
+        }
+       }
+      ],
+      "script": [
+       {
+        "id": "script.bad_script_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/script/edit/bad_script_bp",
+         "entity_id": "script.bad_script",
+         "error": "Failed to load blueprint: Unable to find local/missing.yaml",
+         "name": "Bad Script"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "trace/list",
+       "domain": "script"
+      }
+     },
+     "blueprint_inputs": {
+      "alias": "Greet World",
+      "use_blueprint": {
+       "path": "local/greet.yaml",
+       "input": {
+        "who": "hago"
+       }
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": true,
+      "result": [
+       {
+        "last_step": "sequence/0",
+        "state": "stopped",
+        "script_execution": "finished",
+        "timestamp": {
+         "start": "2026-06-15T12:00:00+00:00",
+         "finish": "2026-06-15T12:00:00+00:00"
+        },
+        "domain": "script",
+        "item_id": "greet_world"
+       }
+      ]
+     },
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.broken_generated_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_generated",
+        "friendly_name": "Broken Generated Auto"
+       }
+      },
+      "automation.missing_file_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_file",
+        "friendly_name": "Missing File Auto"
+       }
+      },
+      "automation.missing_input_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_input",
+        "friendly_name": "Missing Input Auto"
+       }
+      },
+      "binary_sensor.door_closed": {
+       "state": "on",
+       "attributes": {
+        "tag": "custom",
+        "friendly_name": "Door Closed"
+       }
+      },
+      "script.bad_script": {
+       "state": "unavailable",
+       "attributes": {
+        "friendly_name": "Bad Script"
+       }
+      },
+      "script.greet_world": {
+       "state": "off",
+       "attributes": {
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Greet World"
+       }
+      }
+     },
+     "issues": {
+      "automation": [
+       {
+        "id": "automation.broken_generated_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_generated",
+         "entity_id": "automation.broken_generated_auto",
+         "error": "expected a mapping at 'triggers'. Got 'not_a_valid_trigger'",
+         "name": "Broken Generated Auto"
+        }
+       },
+       {
+        "id": "automation.missing_file_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_file",
+         "entity_id": "automation.missing_file_auto",
+         "error": "Failed to load blueprint: Unable to find local/does_not_exist.yaml",
+         "name": "Missing File Auto"
+        }
+       },
+       {
+        "id": "automation.missing_input_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_input",
+         "entity_id": "automation.missing_input_auto",
+         "error": "Invalid blueprint inputs: Invalid path at 'use_blueprint.path'. Got '../outside.yaml'",
+         "name": "Missing Input Auto"
+        }
+       }
+      ],
+      "script": [
+       {
+        "id": "script.bad_script_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/script/edit/bad_script_bp",
+         "entity_id": "script.bad_script",
+         "error": "Failed to load blueprint: Unable to find local/missing.yaml",
+         "name": "Bad Script"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "blueprint/delete",
+       "domain": "script",
+       "path": "local/greet.yaml"
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "home_assistant_error",
+       "message": "Blueprint in use"
+      }
+     },
+     "logs": [
+      "ERROR golden.ws: Error handling message: Blueprint in use (home_assistant_error) Admin"
+     ],
+     "events": [],
+     "states": {
+      "automation.broken_generated_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_generated",
+        "friendly_name": "Broken Generated Auto"
+       }
+      },
+      "automation.missing_file_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_file",
+        "friendly_name": "Missing File Auto"
+       }
+      },
+      "automation.missing_input_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_input",
+        "friendly_name": "Missing Input Auto"
+       }
+      },
+      "binary_sensor.door_closed": {
+       "state": "on",
+       "attributes": {
+        "tag": "custom",
+        "friendly_name": "Door Closed"
+       }
+      },
+      "script.bad_script": {
+       "state": "unavailable",
+       "attributes": {
+        "friendly_name": "Bad Script"
+       }
+      },
+      "script.greet_world": {
+       "state": "off",
+       "attributes": {
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Greet World"
+       }
+      }
+     },
+     "issues": {
+      "automation": [
+       {
+        "id": "automation.broken_generated_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_generated",
+         "entity_id": "automation.broken_generated_auto",
+         "error": "expected a mapping at 'triggers'. Got 'not_a_valid_trigger'",
+         "name": "Broken Generated Auto"
+        }
+       },
+       {
+        "id": "automation.missing_file_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_file",
+         "entity_id": "automation.missing_file_auto",
+         "error": "Failed to load blueprint: Unable to find local/does_not_exist.yaml",
+         "name": "Missing File Auto"
+        }
+       },
+       {
+        "id": "automation.missing_input_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_input",
+         "entity_id": "automation.missing_input_auto",
+         "error": "Invalid blueprint inputs: Invalid path at 'use_blueprint.path'. Got '../outside.yaml'",
+         "name": "Missing Input Auto"
+        }
+       }
+      ],
+      "script": [
+       {
+        "id": "script.bad_script_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/script/edit/bad_script_bp",
+         "entity_id": "script.bad_script",
+         "error": "Failed to load blueprint: Unable to find local/missing.yaml",
+         "name": "Bad Script"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "step": {
+      "ws": {
+       "type": "blueprint/delete",
+       "domain": "template",
+       "path": "local/inverted.yaml"
+      }
+     },
+     "ws_result": {
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "home_assistant_error",
+       "message": "Blueprint in use"
+      }
+     },
+     "logs": [
+      "ERROR golden.ws: Error handling message: Blueprint in use (home_assistant_error) Admin"
+     ],
+     "events": [],
+     "states": {
+      "automation.broken_generated_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_generated",
+        "friendly_name": "Broken Generated Auto"
+       }
+      },
+      "automation.missing_file_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_file",
+        "friendly_name": "Missing File Auto"
+       }
+      },
+      "automation.missing_input_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_input",
+        "friendly_name": "Missing Input Auto"
+       }
+      },
+      "binary_sensor.door_closed": {
+       "state": "on",
+       "attributes": {
+        "tag": "custom",
+        "friendly_name": "Door Closed"
+       }
+      },
+      "script.bad_script": {
+       "state": "unavailable",
+       "attributes": {
+        "friendly_name": "Bad Script"
+       }
+      },
+      "script.greet_world": {
+       "state": "off",
+       "attributes": {
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Greet World"
+       }
+      }
+     },
+     "issues": {
+      "automation": [
+       {
+        "id": "automation.broken_generated_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_generated",
+         "entity_id": "automation.broken_generated_auto",
+         "error": "expected a mapping at 'triggers'. Got 'not_a_valid_trigger'",
+         "name": "Broken Generated Auto"
+        }
+       },
+       {
+        "id": "automation.missing_file_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_file",
+         "entity_id": "automation.missing_file_auto",
+         "error": "Failed to load blueprint: Unable to find local/does_not_exist.yaml",
+         "name": "Missing File Auto"
+        }
+       },
+       {
+        "id": "automation.missing_input_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_input",
+         "entity_id": "automation.missing_input_auto",
+         "error": "Invalid blueprint inputs: Invalid path at 'use_blueprint.path'. Got '../outside.yaml'",
+         "name": "Missing Input Auto"
+        }
+       }
+      ],
+      "script": [
+       {
+        "id": "script.bad_script_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/script/edit/bad_script_bp",
+         "entity_id": "script.bad_script",
+         "error": "Failed to load blueprint: Unable to find local/missing.yaml",
+         "name": "Bad Script"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "step": {
+      "edit": [
+       "script",
+       "POST",
+       "edited_bp_script",
+       {
+        "use_blueprint": {
+         "path": "local/greet.yaml",
+         "input": {
+          "who": "editor"
+         }
+        }
+       }
+      ]
+     },
+     "status": 200,
+     "body": {
+      "result": "ok"
+     },
+     "logs": [
+      "ERROR homeassistant.components.script: Failed to generate script from blueprint: Failed to load blueprint: Unable to find local/missing.yaml"
+     ],
+     "events": [],
+     "states": {
+      "automation.broken_generated_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_generated",
+        "friendly_name": "Broken Generated Auto"
+       }
+      },
+      "automation.missing_file_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_file",
+        "friendly_name": "Missing File Auto"
+       }
+      },
+      "automation.missing_input_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_input",
+        "friendly_name": "Missing Input Auto"
+       }
+      },
+      "binary_sensor.door_closed": {
+       "state": "on",
+       "attributes": {
+        "tag": "custom",
+        "friendly_name": "Door Closed"
+       }
+      },
+      "script.bad_script": {
+       "state": "unavailable",
+       "attributes": {
+        "friendly_name": "Bad Script"
+       }
+      },
+      "script.edited_bp_script": {
+       "state": "off",
+       "attributes": {
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "edited_bp_script"
+       }
+      },
+      "script.greet_world": {
+       "state": "off",
+       "attributes": {
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Greet World"
+       }
+      }
+     },
+     "issues": {
+      "automation": [
+       {
+        "id": "automation.broken_generated_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_generated",
+         "entity_id": "automation.broken_generated_auto",
+         "error": "expected a mapping at 'triggers'. Got 'not_a_valid_trigger'",
+         "name": "Broken Generated Auto"
+        }
+       },
+       {
+        "id": "automation.missing_file_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_file",
+         "entity_id": "automation.missing_file_auto",
+         "error": "Failed to load blueprint: Unable to find local/does_not_exist.yaml",
+         "name": "Missing File Auto"
+        }
+       },
+       {
+        "id": "automation.missing_input_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_input",
+         "entity_id": "automation.missing_input_auto",
+         "error": "Invalid blueprint inputs: Invalid path at 'use_blueprint.path'. Got '../outside.yaml'",
+         "name": "Missing Input Auto"
+        }
+       }
+      ],
+      "script": [
+       {
+        "id": "script.bad_script_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/script/edit/bad_script_bp",
+         "entity_id": "script.bad_script",
+         "error": "Failed to load blueprint: Unable to find local/missing.yaml",
+         "name": "Bad Script"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "step": {
+      "call": [
+       "script",
+       "edited_bp_script",
+       {}
+      ]
+     },
+     "logs": [],
+     "events": [
+      {
+       "type": "test_event",
+       "data": {
+        "hello": "editor"
+       }
+      }
+     ],
+     "states": {
+      "automation.broken_generated_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_generated",
+        "friendly_name": "Broken Generated Auto"
+       }
+      },
+      "automation.missing_file_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_file",
+        "friendly_name": "Missing File Auto"
+       }
+      },
+      "automation.missing_input_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_input",
+        "friendly_name": "Missing Input Auto"
+       }
+      },
+      "binary_sensor.door_closed": {
+       "state": "on",
+       "attributes": {
+        "tag": "custom",
+        "friendly_name": "Door Closed"
+       }
+      },
+      "script.bad_script": {
+       "state": "unavailable",
+       "attributes": {
+        "friendly_name": "Bad Script"
+       }
+      },
+      "script.edited_bp_script": {
+       "state": "off",
+       "attributes": {
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "edited_bp_script"
+       }
+      },
+      "script.greet_world": {
+       "state": "off",
+       "attributes": {
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Greet World"
+       }
+      }
+     },
+     "issues": {
+      "automation": [
+       {
+        "id": "automation.broken_generated_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_generated",
+         "entity_id": "automation.broken_generated_auto",
+         "error": "expected a mapping at 'triggers'. Got 'not_a_valid_trigger'",
+         "name": "Broken Generated Auto"
+        }
+       },
+       {
+        "id": "automation.missing_file_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_file",
+         "entity_id": "automation.missing_file_auto",
+         "error": "Failed to load blueprint: Unable to find local/does_not_exist.yaml",
+         "name": "Missing File Auto"
+        }
+       },
+       {
+        "id": "automation.missing_input_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_input",
+         "entity_id": "automation.missing_input_auto",
+         "error": "Invalid blueprint inputs: Invalid path at 'use_blueprint.path'. Got '../outside.yaml'",
+         "name": "Missing Input Auto"
+        }
+       }
+      ],
+      "script": [
+       {
+        "id": "script.bad_script_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/script/edit/bad_script_bp",
+         "entity_id": "script.bad_script",
+         "error": "Failed to load blueprint: Unable to find local/missing.yaml",
+         "name": "Bad Script"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "step": {
+      "edit": [
+       "automation",
+       "POST",
+       "edited_bp_auto",
+       {
+        "alias": "Edited",
+        "use_blueprint": {
+         "path": "local/missing.yaml",
+         "input": {}
+        }
+       }
+      ]
+     },
+     "status": 400,
+     "body": {
+      "message": "Message malformed: Failed to load blueprint: Unable to find local/missing.yaml"
+     },
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.broken_generated_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_generated",
+        "friendly_name": "Broken Generated Auto"
+       }
+      },
+      "automation.missing_file_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_file",
+        "friendly_name": "Missing File Auto"
+       }
+      },
+      "automation.missing_input_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_input",
+        "friendly_name": "Missing Input Auto"
+       }
+      },
+      "binary_sensor.door_closed": {
+       "state": "on",
+       "attributes": {
+        "tag": "custom",
+        "friendly_name": "Door Closed"
+       }
+      },
+      "script.bad_script": {
+       "state": "unavailable",
+       "attributes": {
+        "friendly_name": "Bad Script"
+       }
+      },
+      "script.edited_bp_script": {
+       "state": "off",
+       "attributes": {
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "edited_bp_script"
+       }
+      },
+      "script.greet_world": {
+       "state": "off",
+       "attributes": {
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Greet World"
+       }
+      }
+     },
+     "issues": {
+      "automation": [
+       {
+        "id": "automation.broken_generated_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_generated",
+         "entity_id": "automation.broken_generated_auto",
+         "error": "expected a mapping at 'triggers'. Got 'not_a_valid_trigger'",
+         "name": "Broken Generated Auto"
+        }
+       },
+       {
+        "id": "automation.missing_file_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_file",
+         "entity_id": "automation.missing_file_auto",
+         "error": "Failed to load blueprint: Unable to find local/does_not_exist.yaml",
+         "name": "Missing File Auto"
+        }
+       },
+       {
+        "id": "automation.missing_input_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_input",
+         "entity_id": "automation.missing_input_auto",
+         "error": "Invalid blueprint inputs: Invalid path at 'use_blueprint.path'. Got '../outside.yaml'",
+         "name": "Missing Input Auto"
+        }
+       }
+      ],
+      "script": [
+       {
+        "id": "script.bad_script_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/script/edit/bad_script_bp",
+         "entity_id": "script.bad_script",
+         "error": "Failed to load blueprint: Unable to find local/missing.yaml",
+         "name": "Bad Script"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "step": {
+      "write": [
+       "blueprints/template/local/inverted.yaml",
+       "blueprint:\n  name: Local Inverted\n  domain: template\n  input:\n    ref_entity:\n    prefix:\n      default: reloaded\nvariables:\n  ref: !input ref_entity\nbinary_sensor:\n  state: \"{{ is_state(ref, 'on') }}\"\n"
+      ]
+     },
+     "logs": [],
+     "events": [],
+     "states": {
+      "automation.broken_generated_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_generated",
+        "friendly_name": "Broken Generated Auto"
+       }
+      },
+      "automation.missing_file_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_file",
+        "friendly_name": "Missing File Auto"
+       }
+      },
+      "automation.missing_input_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_input",
+        "friendly_name": "Missing Input Auto"
+       }
+      },
+      "binary_sensor.door_closed": {
+       "state": "on",
+       "attributes": {
+        "tag": "custom",
+        "friendly_name": "Door Closed"
+       }
+      },
+      "script.bad_script": {
+       "state": "unavailable",
+       "attributes": {
+        "friendly_name": "Bad Script"
+       }
+      },
+      "script.edited_bp_script": {
+       "state": "off",
+       "attributes": {
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "edited_bp_script"
+       }
+      },
+      "script.greet_world": {
+       "state": "off",
+       "attributes": {
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Greet World"
+       }
+      }
+     },
+     "issues": {
+      "automation": [
+       {
+        "id": "automation.broken_generated_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_generated",
+         "entity_id": "automation.broken_generated_auto",
+         "error": "expected a mapping at 'triggers'. Got 'not_a_valid_trigger'",
+         "name": "Broken Generated Auto"
+        }
+       },
+       {
+        "id": "automation.missing_file_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_file",
+         "entity_id": "automation.missing_file_auto",
+         "error": "Failed to load blueprint: Unable to find local/does_not_exist.yaml",
+         "name": "Missing File Auto"
+        }
+       },
+       {
+        "id": "automation.missing_input_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_input",
+         "entity_id": "automation.missing_input_auto",
+         "error": "Invalid blueprint inputs: Invalid path at 'use_blueprint.path'. Got '../outside.yaml'",
+         "name": "Missing Input Auto"
+        }
+       }
+      ],
+      "script": [
+       {
+        "id": "script.bad_script_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/script/edit/bad_script_bp",
+         "entity_id": "script.bad_script",
+         "error": "Failed to load blueprint: Unable to find local/missing.yaml",
+         "name": "Bad Script"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "step": {
+      "call": [
+       "template",
+       "reload",
+       {}
+      ]
+     },
+     "logs": [
+      "ERROR homeassistant.config: Invalid config for 'template' at configuration.yaml, line 27: more than one platform defined per blueprint '', got {'use_blueprint': {'path': 'local/bad_multi_platform.yaml'}, 'name': 'Multi Plat'}",
+      "ERROR homeassistant.config: Invalid config for 'template' at configuration.yaml, line 30: more than one sensor entity defined in blueprint '', got {'use_blueprint': {'path': 'local/bad_multi_entity.yaml'}, 'name': 'Multi Ent'}"
+     ],
+     "events": [
+      {
+       "type": "event_template_reloaded",
+       "data": {}
+      }
+     ],
+     "states": {
+      "automation.broken_generated_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_generated",
+        "friendly_name": "Broken Generated Auto"
+       }
+      },
+      "automation.missing_file_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_file",
+        "friendly_name": "Missing File Auto"
+       }
+      },
+      "automation.missing_input_auto": {
+       "state": "unavailable",
+       "attributes": {
+        "id": "bad_missing_input",
+        "friendly_name": "Missing Input Auto"
+       }
+      },
+      "binary_sensor.door_closed": {
+       "state": "off",
+       "attributes": {
+        "friendly_name": "Door Closed"
+       }
+      },
+      "script.bad_script": {
+       "state": "unavailable",
+       "attributes": {
+        "friendly_name": "Bad Script"
+       }
+      },
+      "script.edited_bp_script": {
+       "state": "off",
+       "attributes": {
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "edited_bp_script"
+       }
+      },
+      "script.greet_world": {
+       "state": "off",
+       "attributes": {
+        "mode": "single",
+        "current": 0,
+        "friendly_name": "Greet World"
+       }
+      }
+     },
+     "issues": {
+      "automation": [
+       {
+        "id": "automation.broken_generated_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_generated",
+         "entity_id": "automation.broken_generated_auto",
+         "error": "expected a mapping at 'triggers'. Got 'not_a_valid_trigger'",
+         "name": "Broken Generated Auto"
+        }
+       },
+       {
+        "id": "automation.missing_file_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_file",
+         "entity_id": "automation.missing_file_auto",
+         "error": "Failed to load blueprint: Unable to find local/does_not_exist.yaml",
+         "name": "Missing File Auto"
+        }
+       },
+       {
+        "id": "automation.missing_input_auto_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/automation/edit/bad_missing_input",
+         "entity_id": "automation.missing_input_auto",
+         "error": "Invalid blueprint inputs: Invalid path at 'use_blueprint.path'. Got '../outside.yaml'",
+         "name": "Missing Input Auto"
+        }
+       }
+      ],
+      "script": [
+       {
+        "id": "script.bad_script_validation_failed_blueprint",
+        "severity": "error",
+        "translation_key": "validation_failed_blueprint",
+        "placeholders": {
+         "edit": "/config/script/edit/bad_script_bp",
+         "entity_id": "script.bad_script",
+         "error": "Failed to load blueprint: Unable to find local/missing.yaml",
+         "name": "Bad Script"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

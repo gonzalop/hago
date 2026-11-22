@@ -3,7 +3,7 @@
 // script.<key> action, and the turn_on, turn_off, toggle and reload
 // actions.
 //
-// shortcut: no blueprints (5l), no logbook descriptions,
+// shortcut: no logbook descriptions,
 // no referenced entities/devices/areas/floors/labels (search) yet.
 package script
 
@@ -14,6 +14,7 @@ import (
 
 	acv "github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/automation/script"
+	"github.com/gonzalop/hago/internal/components/blueprint"
 	tracecomp "github.com/gonzalop/hago/internal/components/trace"
 	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
@@ -49,6 +50,7 @@ type Scripts struct {
 	m      *entity.Manager
 	comp   *entity.Component
 	engine *script.Engine
+	bp     *blueprint.DomainBlueprints
 	issues *registry.IssueRegistry
 	traces *tracecomp.Traces // nil without the trace integration
 	load   func() (*config.Config, error)
@@ -71,8 +73,25 @@ func Setup(ctx context.Context, o Options) (*Scripts, error) {
 	h := o.Entities.Hass()
 	s := &Scripts{m: o.Entities, comp: o.Entities.NewComponent(Domain, 0), engine: script.Shared(h), issues: o.Issues,
 		traces: tracecomp.Get(h), load: o.Load, log: h.Log}
+	s.bp = blueprint.NewDomainBlueprints(blueprint.DomainBlueprintsOptions{
+		Hass:     h,
+		Domain:   Domain,
+		Logger:   h.Log,
+		Schema:   blueprint.BlueprintSchema,
+		Register: true,
+		InUse: func(path string) bool {
+			return len(s.withBlueprint(path)) > 0
+		},
+		ReloadConsumers: func(ctx context.Context, _ string) error {
+			_, err := h.Services.Call(ctx, Domain, "reload", pyval.NewDict(), core.CallOptions{Blocking: true})
+			return err
+		},
+	})
 	if err := s.processConfig(ctx, s.validator().validateConfig(o.Config)); err != nil {
 		return nil, err
+	}
+	if err := s.bp.Populate(); err != nil {
+		h.Log.Warn("Failed to populate default blueprints", "domain", Domain, "error", err)
 	}
 	s.registerServices()
 	if o.WS != nil {
@@ -96,12 +115,34 @@ func Setup(ctx context.Context, o Options) (*Scripts, error) {
 	return s, nil
 }
 
-func (s *Scripts) validator() *validator { return &validator{e: s.engine, log: s.log} }
+// Blueprints returns the DomainBlueprints manager for script.
+func (s *Scripts) Blueprints() *blueprint.DomainBlueprints { return s.bp }
+
+func (s *Scripts) withBlueprint(path string) []string {
+	var out []string
+	for _, e := range s.comp.Entities() {
+		if b, ok := e.(baseEntity); ok && b.referencedBlueprint() == path {
+			out = append(out, b.EntityBase().EntityID())
+		}
+	}
+	return out
+}
+
+func (s *Scripts) validator() *validator { return &validator{e: s.engine, bp: s.bp, log: s.log} }
 
 // Check is async_validate_config for check_config: the logged errors of
 // the script sections.
 func Check(c *config.Config, log *slog.Logger, e *script.Engine) {
-	(&validator{e: e, log: log}).validateConfig(c)
+	var bp *blueprint.DomainBlueprints
+	if c != nil && c.Dir != "" {
+		bp = blueprint.NewDomainBlueprints(blueprint.DomainBlueprintsOptions{
+			ConfigDir: c.Dir,
+			Domain:    Domain,
+			Logger:    log,
+			Schema:    blueprint.BlueprintSchema,
+		})
+	}
+	(&validator{e: e, bp: bp, log: log}).validateConfig(c)
 }
 
 // processConfig is async_process_config: scripts whose key and raw
@@ -157,6 +198,9 @@ func rawEqual(a, b *pyval.Dict) bool {
 func (s *Scripts) reload(ctx context.Context) error {
 	s.reloadMu.Lock()
 	defer s.reloadMu.Unlock()
+	if s.bp != nil {
+		s.bp.ResetCache()
+	}
 	c, err := s.load()
 	if err != nil {
 		return config.LoadError(err)

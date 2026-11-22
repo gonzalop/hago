@@ -178,6 +178,10 @@ func FromPy(v any) *Value {
 		return &Value{Kind: Float, F: x}
 	case string:
 		return &Value{Kind: String, S: x}
+	case InputRef:
+		return &Value{Kind: Input, S: x.Name}
+	case *InputRef:
+		return &Value{Kind: Input, S: x.Name}
 	case *pyval.List:
 		out := &Value{Kind: Seq}
 		for _, it := range x.Items {

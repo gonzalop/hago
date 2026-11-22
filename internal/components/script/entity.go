@@ -9,6 +9,7 @@ import (
 	acv "github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/automation/script"
 	"github.com/gonzalop/hago/internal/automation/trace"
+	"github.com/gonzalop/hago/internal/components/blueprint"
 	tracecomp "github.com/gonzalop/hago/internal/components/trace"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/dtutil"
@@ -22,6 +23,7 @@ type baseEntity interface {
 	entity.Entity
 	key() string
 	rawConfig() *pyval.Dict
+	referencedBlueprint() string
 }
 
 // unrecorded is _entity_component_unrecorded_attributes.
@@ -31,12 +33,13 @@ var unrecorded = []string{"last_triggered", "mode", "current", "max", "last_acti
 type Entity struct {
 	entity.Toggle
 	entity.Restore
-	s           *Scripts
-	id          string
-	raw         *pyval.Dict
-	script      *script.Script
-	description string
-	fields      any
+	s               *Scripts
+	id              string
+	raw             *pyval.Dict
+	blueprintInputs *pyval.Dict
+	script          *script.Script
+	description     string
+	fields          any
 	// storedTraces is trace: stored_traces.
 	storedTraces int
 
@@ -46,7 +49,7 @@ type Entity struct {
 
 func (s *Scripts) newEntity(ic *itemConfig) *Entity {
 	c := ic.conf
-	e := &Entity{s: s, id: ic.key, raw: ic.raw, changed: core.NewFuture()}
+	e := &Entity{s: s, id: ic.key, raw: ic.raw, blueprintInputs: ic.blueprintInputs, changed: core.NewFuture()}
 	e.description = pyval.Str(get(c, "description"))
 	e.storedTraces = tracecomp.DefaultStoredTraces
 	if tc, ok := get(c, "trace").(*pyval.Dict); ok {
@@ -89,6 +92,29 @@ func (*Entity) ShouldPoll() bool { return false }
 
 func (e *Entity) key() string            { return e.id }
 func (e *Entity) rawConfig() *pyval.Dict { return e.raw }
+func (e *Entity) referencedBlueprint() string {
+	return blueprintPathFromConfig(e.blueprintInputs)
+}
+
+func blueprintPathFromConfig(d *pyval.Dict) string {
+	if d == nil {
+		return ""
+	}
+	ub, ok := d.GetStr(blueprint.ConfUseBlueprint)
+	if !ok {
+		return ""
+	}
+	ubd, ok := ub.(*pyval.Dict)
+	if !ok {
+		return ""
+	}
+	p, ok := ubd.GetStr("path")
+	if !ok {
+		return ""
+	}
+	s, _ := p.(string)
+	return s
+}
 
 // UnrecordedAttributes implements entity.UnrecordedAttributes.
 func (*Entity) UnrecordedAttributes() []string { return unrecorded }
@@ -157,7 +183,7 @@ func (e *Entity) startRun(ctx context.Context, variables *pyval.Dict, hctx *core
 // run is _async_run, traced (trace_script).
 func (e *Entity) run(ctx context.Context, variables *pyval.Dict, hctx *core.Context) (res *script.Result, err error) {
 	h := e.Hass()
-	ctx, st := tracecomp.NewActionTrace(ctx, h, Domain, &e.id, e.raw, nil, hctx)
+	ctx, st := tracecomp.NewActionTrace(ctx, h, Domain, &e.id, e.raw, e.blueprintInputs, hctx)
 	e.s.traces.Store(st, e.storedTraces)
 	ctx = st.Begin(ctx)
 	defer func() {
@@ -231,13 +257,14 @@ func (e *Entity) WillRemoveFromHass(ctx context.Context) {
 // validate, with a repair issue.
 type unavailableEntity struct {
 	entity.Base
-	s         *Scripts
-	id        string
-	raw       *pyval.Dict
-	name      string
-	errorText string
-	status    string
-	issueID   string // the issue's id, made from the entity id when added; guarded by s.mu
+	s               *Scripts
+	id              string
+	raw             *pyval.Dict
+	blueprintInputs *pyval.Dict
+	name            string
+	errorText       string
+	status          string
+	issueID         string // the issue's id, made from the entity id when added; guarded by s.mu
 }
 
 func (s *Scripts) newUnavailable(ic *itemConfig) *unavailableEntity {
@@ -247,7 +274,8 @@ func (s *Scripts) newUnavailable(ic *itemConfig) *unavailableEntity {
 			name = pyval.Str(alias)
 		}
 	}
-	e := &unavailableEntity{s: s, id: ic.key, raw: ic.raw, name: name, errorText: ic.errorText, status: ic.status}
+	e := &unavailableEntity{s: s, id: ic.key, raw: ic.raw, blueprintInputs: ic.blueprintInputs,
+		name: name, errorText: ic.errorText, status: ic.status}
 	uid := ic.key
 	e.Attr.UniqueID = &uid
 	e.Attr.Name = entity.Set(&name)
@@ -260,6 +288,12 @@ func (*unavailableEntity) ShouldPoll() bool { return false }
 
 func (e *unavailableEntity) key() string            { return e.id }
 func (e *unavailableEntity) rawConfig() *pyval.Dict { return e.raw }
+func (e *unavailableEntity) referencedBlueprint() string {
+	if p := blueprintPathFromConfig(e.blueprintInputs); p != "" {
+		return p
+	}
+	return blueprintPathFromConfig(e.raw)
+}
 
 func (e *unavailableEntity) issueIDFor(entityID string) string {
 	return entityID + "_validation_" + e.status

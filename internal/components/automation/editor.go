@@ -28,7 +28,7 @@ func (a *Automations) RegisterEditor(srv *httpapi.Server, reg *registry.EntityRe
 func (a *Automations) Editor(reg *registry.EntityRegistry) *configedit.View {
 	return &configedit.View{
 		Component: Domain, ConfigType: "config", Path: ConfigPath, IDBased: true, KeySchema: schema.String,
-		Validate: func(_ string, data any) error { return ValidateItem(a.engine, data) },
+		Validate: func(_ string, data any) error { return ValidateItem(a.engine, a.bp, data) },
 		Write:    writeValue,
 		Hook: func(ctx context.Context, action, key string) {
 			if action != configedit.ActionDelete {
