@@ -10,6 +10,8 @@ package cv
 
 import (
 	"fmt"
+	"maps"
+	"slices"
 
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
@@ -24,6 +26,9 @@ type Template struct {
 
 // NewTemplate returns a template for src without validating it.
 func NewTemplate(env *template.Env, src string) *Template { return &Template{Src: src, env: env} }
+
+// Env is the environment the template renders in.
+func (t *Template) Env() *template.Env { return t.env }
 
 // Static is Template.is_static.
 func (t *Template) Static() bool { return !template.IsTemplateString(t.Src) }
@@ -242,10 +247,8 @@ func IsComplex(v any) bool {
 	case *Template:
 		return true
 	case *pyval.List:
-		for _, item := range x.Items {
-			if IsComplex(item) {
-				return true
-			}
+		if slices.ContainsFunc(x.Items, IsComplex) {
+			return true
 		}
 	case *pyval.Dict:
 		for i := range x.Len() {
@@ -356,9 +359,7 @@ func (s *ScriptVariables) SimpleRender(run map[string]any) (*pyval.Dict, error) 
 		return s.Vars, nil
 	}
 	vars := make(map[string]any, len(run)+s.Vars.Len())
-	for k, x := range run {
-		vars[k] = x
-	}
+	maps.Copy(vars, run)
 	out := pyval.NewDict()
 	for i := range s.Vars.Len() {
 		k, x := s.Vars.At(i)

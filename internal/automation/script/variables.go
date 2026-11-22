@@ -1,5 +1,7 @@
 package script
 
+import "slices"
+
 import "github.com/gonzalop/hago/internal/pyval"
 
 // chain is a collections.ChainMap: lookups go through the maps in order.
@@ -21,9 +23,9 @@ func (c chain) newChild(m *pyval.Dict) chain { return append(chain{m}, c...) }
 // map first) with the nearest values.
 func (c chain) dict() *pyval.Dict {
 	out := pyval.NewDict()
-	for i := len(c) - 1; i >= 0; i-- {
-		for j := range c[i].Len() {
-			k, _ := c[i].At(j)
+	for _, v := range slices.Backward(c) {
+		for j := range v.Len() {
+			k, _ := v.At(j)
 			if _, ok := out.Get(k); !ok {
 				_ = out.Set(k, nil)
 			}
@@ -146,8 +148,8 @@ func (v *Variables) Full() *pyval.Dict { return v.full.dict() }
 // Map returns the full scope as template variables.
 func (v *Variables) Map() map[string]any {
 	m := map[string]any{}
-	for i := len(v.full) - 1; i >= 0; i-- {
-		d := v.full[i]
+	for _, d := range slices.Backward(v.full) {
+
 		for j := range d.Len() {
 			k, x := d.At(j)
 			m[k.(string)] = x

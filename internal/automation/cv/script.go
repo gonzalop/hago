@@ -66,8 +66,8 @@ func DetermineAction(action *pyval.Dict) string {
 // builtInConditions are the keys of cv.BUILT_IN_CONDITIONS, in order.
 var builtInConditions = []string{"and", "device", "not", "numeric_state", "or", "state", "template", "time", "trigger"}
 
-// inputEntityID is cv.INPUT_ENTITY_ID.
-var inputEntityID = func() *pyre.Regexp {
+// InputEntityID is cv.INPUT_ENTITY_ID.
+var InputEntityID = func() *pyre.Regexp {
 	re, err := pyre.Compile(`^input_(?:select|text|number|boolean|datetime)\.(?!.+__)(?!_)[\da-z_]+(?<!_)$`, 0)
 	if err != nil {
 		panic(err)
@@ -142,7 +142,7 @@ func (v *V) buildScript() {
 		f(opt("data"), serviceData),
 		f(opt("data_template"), serviceData),
 		f(opt("entity_id"), CompEntityIDs),
-		f(opt("target"), schema.Any(schema.All(targetFields, excludeRequiresTarget), v.dynamicTemplate)),
+		f(opt("target"), schema.Any(schema.All(targetFields, ExcludeRequiresTarget), v.dynamicTemplate)),
 		f(opt("response_variable"), schema.Str),
 		f(rem("metadata"), isDict),
 	}), schema.AtLeastOneKey("action", "service_template"))
@@ -266,8 +266,8 @@ func backwardCompatService(x any) (any, error) {
 	return out, nil
 }
 
-// excludeRequiresTarget is cv.exclude_requires_target.
-func excludeRequiresTarget(x any) (any, error) {
+// ExcludeRequiresTarget is cv.exclude_requires_target.
+func ExcludeRequiresTarget(x any) (any, error) {
 	d := x.(*pyval.Dict)
 	if _, ok := d.GetStr(entity.KeyExclude); !ok {
 		return x, nil
@@ -337,7 +337,7 @@ func (v *V) buildConditions(base []schema.Field, condition schema.Validator) {
 				states = l.Items
 			}
 			for _, s := range states {
-				if str, ok := s.(string); ok && inputEntityID.MatchString(str) {
+				if str, ok := s.(string); ok && InputEntityID.MatchString(str) {
 					return nil, schema.Errorf("Cannot use 'for' with a state referencing an entity")
 				}
 			}

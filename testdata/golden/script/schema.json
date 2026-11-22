@@ -1858,6 +1858,412 @@
   }
  },
  {
+  "name": "condition sun",
+  "yaml": "- condition: sun\n  after: Sunrise\n  after_offset: '-01:00'\n  alias: day\n",
+  "static": {
+   "value": [
+    {
+     "condition": "sun",
+     "after": "Sunrise",
+     "after_offset": "-01:00",
+     "alias": "day"
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "condition": "sun",
+     "alias": "day",
+     "options": {
+      "after": "sunrise",
+      "after_offset": {
+       "!timedelta": -3600.0
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "condition sun options",
+  "yaml": "- condition: sun\n  options:\n    before: sunset\n    before_offset: 30\n",
+  "static": {
+   "value": [
+    {
+     "condition": "sun",
+     "options": {
+      "before": "sunset",
+      "before_offset": 30
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "condition": "sun",
+     "options": {
+      "before": "sunset",
+      "before_offset": {
+       "!timedelta": 30.0
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "condition sun none",
+  "yaml": "- condition: sun\n",
+  "static": {
+   "value": [
+    {
+     "condition": "sun"
+    }
+   ]
+  },
+  "full": {
+   "error": "at least one of ['before', 'after'] is required at '[0].options'"
+  }
+ },
+ {
+  "name": "condition sun bad event",
+  "yaml": "- condition: sun\n  after: noon\n",
+  "static": {
+   "value": [
+    {
+     "condition": "sun",
+     "after": "noon"
+    }
+   ]
+  },
+  "full": {
+   "error": "expected 'sunset' or 'sunrise' at '[0].options.after'"
+  }
+ },
+ {
+  "name": "condition sun extra",
+  "yaml": "- condition: sun\n  after: sunset\n  foo: 1\n",
+  "static": {
+   "value": [
+    {
+     "condition": "sun",
+     "after": "sunset",
+     "foo": 1
+    }
+   ]
+  },
+  "full": {
+   "error": "not a valid option at '[0].foo'"
+  }
+ },
+ {
+  "name": "condition sun options and top",
+  "yaml": "- condition: sun\n  after: sunset\n  options: {before: sunrise}\n",
+  "static": {
+   "value": [
+    {
+     "condition": "sun",
+     "after": "sunset",
+     "options": {
+      "before": "sunrise"
+     }
+    }
+   ]
+  },
+  "full": {
+   "error": "not a valid option at '[0].after'"
+  }
+ },
+ {
+  "name": "condition sun target",
+  "yaml": "- condition: sun\n  after: sunset\n  target: {exclude: {entity_id: light.a}}\n",
+  "static": {
+   "value": [
+    {
+     "condition": "sun",
+     "after": "sunset",
+     "target": {
+      "exclude": {
+       "entity_id": "light.a"
+      }
+     }
+    }
+   ]
+  },
+  "full": {
+   "error": "an exclude block requires a target to exclude from at '[0].target'"
+  }
+ },
+ {
+  "name": "condition zone",
+  "yaml": "- condition: zone\n  entity_id: person.a, device_tracker.b\n  zone: zone.home\n",
+  "static": {
+   "value": [
+    {
+     "condition": "zone",
+     "entity_id": "person.a, device_tracker.b",
+     "zone": "zone.home"
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "condition": "zone",
+     "options": {
+      "entity_id": [
+       "person.a",
+       "device_tracker.b"
+      ],
+      "zone": [
+       "zone.home"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "condition zone options",
+  "yaml": "- condition: zone\n  options:\n    entity_id: [person.a]\n    zone: [zone.home, zone.work]\n",
+  "static": {
+   "value": [
+    {
+     "condition": "zone",
+     "options": {
+      "entity_id": [
+       "person.a"
+      ],
+      "zone": [
+       "zone.home",
+       "zone.work"
+      ]
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "condition": "zone",
+     "options": {
+      "entity_id": [
+       "person.a"
+      ],
+      "zone": [
+       "zone.home",
+       "zone.work"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "condition zone missing",
+  "yaml": "- condition: zone\n  entity_id: person.a\n",
+  "static": {
+   "value": [
+    {
+     "condition": "zone",
+     "entity_id": "person.a"
+    }
+   ]
+  },
+  "full": {
+   "error": "required key not provided at '[0].options.zone'"
+  }
+ },
+ {
+  "name": "condition zone bad entity",
+  "yaml": "- condition: zone\n  entity_id: nope\n  zone: zone.home\n",
+  "static": {
+   "value": [
+    {
+     "condition": "zone",
+     "entity_id": "nope",
+     "zone": "zone.home"
+    }
+   ]
+  },
+  "full": {
+   "error": "Entity ID nope is an invalid entity ID at '[0].options.entity_id'"
+  }
+ },
+ {
+  "name": "condition not integration",
+  "yaml": "- condition: not_a_domain.thing\n",
+  "static": {
+   "value": [
+    {
+     "condition": "not_a_domain.thing"
+    }
+   ]
+  },
+  "full": {
+   "error": "HomeAssistantError: Invalid condition \"not_a_domain.thing\" specified"
+  }
+ },
+ {
+  "name": "condition no platform",
+  "yaml": "- condition: http\n",
+  "static": {
+   "value": [
+    {
+     "condition": "http"
+    }
+   ]
+  },
+  "full": {
+   "error": "HomeAssistantError: Integration 'http' does not provide condition support"
+  }
+ },
+ {
+  "name": "condition sun unknown sub",
+  "yaml": "- condition: sun.bogus\n",
+  "static": {
+   "value": [
+    {
+     "condition": "sun.bogus"
+    }
+   ]
+  },
+  "full": {
+   "error": "Invalid condition 'sun.bogus' specified at '[0]'"
+  }
+ },
+ {
+  "name": "condition nested sun",
+  "yaml": "- or:\n    - condition: sun\n      before: sunrise\n    - condition: zone\n      zone: zone.home\n",
+  "static": {
+   "value": [
+    {
+     "condition": "or",
+     "conditions": [
+      {
+       "condition": "sun",
+       "before": "sunrise"
+      },
+      {
+       "condition": "zone",
+       "zone": "zone.home"
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "error": "required key not provided at '[0].conditions[1].options.entity_id'"
+  }
+ },
+ {
+  "name": "condition nested bad",
+  "yaml": "- not:\n    - condition: state\n      entity_id: light.a\n      state: \"on\"\n    - condition: bogus\n",
+  "static": {
+   "value": [
+    {
+     "condition": "not",
+     "conditions": [
+      {
+       "condition": "state",
+       "entity_id": [
+        "light.a"
+       ],
+       "state": "on",
+       "match": "all"
+      },
+      {
+       "condition": "bogus"
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "error": "HomeAssistantError: Invalid condition \"bogus\" specified"
+  }
+ },
+ {
+  "name": "condition uuid",
+  "yaml": "- condition: numeric_state\n  entity_id: 0123456789abcdef0123456789abcdef\n  above: 1\n",
+  "static": {
+   "value": [
+    {
+     "condition": "numeric_state",
+     "entity_id": [
+      "0123456789abcdef0123456789abcdef"
+     ],
+     "above": 1.0
+    }
+   ]
+  },
+  "full": {
+   "error": "Unknown entity registry entry 0123456789abcdef0123456789abcdef at '[0]'"
+  }
+ },
+ {
+  "name": "choose sun",
+  "yaml": "- choose:\n    - conditions: [{condition: sun, before: sunset}]\n      sequence: []\n",
+  "static": {
+   "value": [
+    {
+     "choose": [
+      {
+       "conditions": [
+        {
+         "condition": "sun",
+         "before": "sunset"
+        }
+       ],
+       "sequence": []
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "choose": [
+      {
+       "conditions": [
+        {
+         "condition": "sun",
+         "options": {
+          "before": "sunset"
+         }
+        }
+       ],
+       "sequence": []
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "if zone bad",
+  "yaml": "- if:\n    - condition: zone\n      entity_id: person.a\n  then: []\n",
+  "static": {
+   "value": [
+    {
+     "if": [
+      {
+       "condition": "zone",
+       "entity_id": "person.a"
+      }
+     ],
+     "then": []
+    }
+   ]
+  },
+  "full": {
+   "error": "required key not provided at '[0].if[0].options.zone'"
+  }
+ },
+ {
   "name": "wait for trigger",
   "yaml": "- wait_for_trigger:\n    - trigger: state\n      entity_id: light.a\n      to: \"on\"\n  timeout: \"{{ t }}\"\n",
   "static": {

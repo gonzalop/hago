@@ -83,6 +83,15 @@ func Binary(op string, a, b any) (any, error) {
 			return v, err
 		}
 	}
+	if op == "*" {
+		// sq_repeat: a sequence times a non-int.
+		for _, p := range [][2]any{{a, b}, {b, a}} {
+			switch p[0].(type) {
+			case string, Bytes, *List, Tuple:
+				return nil, TypeError("can't multiply sequence by non-int of type '%s'", QualName(p[1]))
+			}
+		}
+	}
 	return nil, unsupported(op, a, b)
 }
 

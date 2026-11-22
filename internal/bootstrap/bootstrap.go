@@ -161,6 +161,7 @@ func Start(o Options) (*Instance, error) {
 	}
 	script.Shared(h).SetEntities(reg.Entities)
 	cfg := coreconfig.New(h, coreconfig.Options{Issues: reg.Issues})
+	script.Shared(h).SetConfig(cfg)
 	if err := processCoreConfig(cfg, yamlCfg, o.Log); err != nil {
 		return nil, err
 	}

@@ -2950,5 +2950,592 @@
     "last_action": null
    }
   ]
+ },
+ {
+  "name": "condition pass fail",
+  "sequence": "\n- condition: state\n  alias: Light on\n  entity_id: light.a\n  state: \"on\"\n- event: passed\n- condition: \"{{ x == 1 }}\"\n- event: second\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "set": [
+      "light.a",
+      "on"
+     ]
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "x": 1
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "passed",
+      "data": {},
+      "context": true
+     },
+     {
+      "type": "second",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Test condition Light on: True",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step passed",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Test condition template: True",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step second"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "x": 1
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "x": 2
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "passed",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Test condition Light on: True",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step passed",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Test condition template: False"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "x": 2
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "set": [
+      "light.a",
+      "off"
+     ]
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "x": 1
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Test condition Light on: False"
+    ],
+    "results": [
+     {
+      "run": 3,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "x": 1
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "condition error",
+  "sequence": "\n- condition: and\n  conditions:\n    - condition: state\n      entity_id: light.missing\n      state: \"on\"\n    - condition: numeric_state\n      entity_id: [sensor.t, sensor.missing]\n      above: 1\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "set": [
+      "sensor.t",
+      "abc"
+     ]
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "WARNING homeassistant.helpers.script.test_name: Test Name: Error in 'condition' evaluation:\nIn 'and' (item 1 of 2):\n  In 'state':\n    In 'state' condition: unknown entity light.missing\nIn 'and' (item 2 of 2):\n  In 'numeric_state' (item 1 of 2):\n    In 'numeric_state' condition: entity sensor.t state 'abc' cannot be processed as a number\n  In 'numeric_state' (item 2 of 2):\n    In 'numeric_state' condition: unknown entity sensor.missing",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Test condition and: False"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "condition template error",
+  "sequence": "- condition: template\n  value_template: \"{{ 1 / 0 }}\"\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "WARNING homeassistant.helpers.script.test_name: Test Name: Error in 'condition' evaluation:\nIn 'template' condition: ZeroDivisionError: division by zero",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Test condition template: False"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "condition disabled",
+  "sequence": "\n- condition: \"{{ false }}\"\n  enabled: false\n- condition: or\n  conditions:\n    - condition: template\n      value_template: \"{{ false }}\"\n      enabled: \"{{ false }}\"\n    - \"{{ true }}\"\n- condition: not\n  conditions:\n    - condition: state\n      entity_id: light.a\n      state: \"on\"\n      enabled: false\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Skipped disabled step condition",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Test condition or: True",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Test condition not: True",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "condition enabled template",
+  "sequence": "- condition: \"{{ false }}\"\n  enabled: \"{{ go }}\"\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "go": true
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Test condition template: False"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "go": true
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "go": false
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Skipped disabled step condition",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "go": false
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "condition trigger id",
+  "sequence": "- condition: trigger\n  id: [a, b]\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "trigger": {
+       "id": "b"
+      }
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Test condition trigger: True",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "trigger": {
+         "id": "b"
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "trigger": {
+       "id": "c"
+      }
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Test condition trigger: False"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "trigger": {
+         "id": "c"
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Test condition trigger: False"
+    ],
+    "results": [
+     {
+      "run": 3,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "condition in sequence",
+  "sequence": "- sequence:\n    - condition: \"{{ false }}\"\n    - event: inner\n- event: outer\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "outer",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Sequence action at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Sequence action at step 1: Test condition template: False",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step outer"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "condition state for",
+  "sequence": "- condition: state\n  entity_id: light.a\n  state: \"on\"\n  for: \"{{ secs }}\"\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "set": [
+      "light.a",
+      "on"
+     ]
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "advance": 5
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "secs": 10
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Test condition state: False"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "secs": 10
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "secs": 4
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Test condition state: True",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "secs": 4
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "secs": "x"
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "WARNING homeassistant.helpers.script.test_name: Test Name: Error in 'condition' evaluation:\nIn 'state':\n  In 'state' condition: schema error: offset x should be format 'HH:MM', 'HH:MM:SS' or 'HH:MM:SS.F'",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Test condition state: False"
+    ],
+    "results": [
+     {
+      "run": 3,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "secs": "x"
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
  }
 ]

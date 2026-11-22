@@ -50,7 +50,7 @@ from homeassistant.core import Context, ServiceResponse, SupportsResponse, callb
 from homeassistant.exceptions import HomeAssistantError  # noqa: E402
 from onboarding_transcript import english_translations  # noqa: E402
 
-from homeassistant.helpers import config_validation as cv, script, translation  # noqa: E402
+from homeassistant.helpers import condition, config_validation as cv, script, translation  # noqa: E402
 from homeassistant.helpers.script_variables import ScriptVariables  # noqa: E402
 from homeassistant.helpers.template import Template  # noqa: E402
 from homeassistant.util.yaml import parse_yaml  # noqa: E402
@@ -181,6 +181,25 @@ SCHEMA_CASES = {
     "condition unknown": "- condition: bogus\n",
     "condition state attribute": "- condition: state\n  entity_id: light.a\n  attribute: brightness\n  state: 5\n",
     "condition state for attribute": "- condition: state\n  entity_id: light.a\n  attribute: b\n  state: 5\n  for: 1\n",
+    "condition sun": "- condition: sun\n  after: Sunrise\n  after_offset: '-01:00'\n  alias: day\n",
+    "condition sun options": "- condition: sun\n  options:\n    before: sunset\n    before_offset: 30\n",
+    "condition sun none": "- condition: sun\n",
+    "condition sun bad event": "- condition: sun\n  after: noon\n",
+    "condition sun extra": "- condition: sun\n  after: sunset\n  foo: 1\n",
+    "condition sun options and top": "- condition: sun\n  after: sunset\n  options: {before: sunrise}\n",
+    "condition sun target": "- condition: sun\n  after: sunset\n  target: {exclude: {entity_id: light.a}}\n",
+    "condition zone": "- condition: zone\n  entity_id: person.a, device_tracker.b\n  zone: zone.home\n",
+    "condition zone options": "- condition: zone\n  options:\n    entity_id: [person.a]\n    zone: [zone.home, zone.work]\n",
+    "condition zone missing": "- condition: zone\n  entity_id: person.a\n",
+    "condition zone bad entity": "- condition: zone\n  entity_id: nope\n  zone: zone.home\n",
+    "condition not integration": "- condition: not_a_domain.thing\n",
+    "condition no platform": "- condition: http\n",
+    "condition sun unknown sub": "- condition: sun.bogus\n",
+    "condition nested sun": "- or:\n    - condition: sun\n      before: sunrise\n    - condition: zone\n      zone: zone.home\n",
+    "condition nested bad": "- not:\n    - condition: state\n      entity_id: light.a\n      state: \"on\"\n    - condition: bogus\n",
+    "condition uuid": "- condition: numeric_state\n  entity_id: 0123456789abcdef0123456789abcdef\n  above: 1\n",
+    "choose sun": "- choose:\n    - conditions: [{condition: sun, before: sunset}]\n      sequence: []\n",
+    "if zone bad": "- if:\n    - condition: zone\n      entity_id: person.a\n  then: []\n",
     # wait_for_trigger
     "wait for trigger": "- wait_for_trigger:\n    - trigger: state\n      entity_id: light.a\n      to: \"on\"\n  timeout: \"{{ t }}\"\n",
     "wait for trigger platform": "- wait_for_trigger:\n    platform: event\n    event_type: x\n",
@@ -396,7 +415,232 @@ RUN_CASES = [
     {"name": "restart during service", "sequence": "- event: start\n- action: test.slow\n- event: after\n",
      "options": {"mode": "restart"}, "steps": [{"run": None}, {"advance": 1}, {"run": None}, {"advance": 10}]},
     {"name": "unsupported later", "sequence": "- event: a\n", "steps": [{"run": None}, {"stop": True}]},
+    {"name": "condition pass fail", "sequence": """
+- condition: state
+  alias: Light on
+  entity_id: light.a
+  state: "on"
+- event: passed
+- condition: "{{ x == 1 }}"
+- event: second
+""", "steps": [{"set": ["light.a", "on"]}, {"run": {"x": 1}}, {"run": {"x": 2}}, {"set": ["light.a", "off"]}, {"run": {"x": 1}}]},
+    {"name": "condition error", "sequence": """
+- condition: and
+  conditions:
+    - condition: state
+      entity_id: light.missing
+      state: "on"
+    - condition: numeric_state
+      entity_id: [sensor.t, sensor.missing]
+      above: 1
+- event: after
+""", "steps": [{"set": ["sensor.t", "abc"]}, {"run": None}]},
+    {"name": "condition template error", "sequence": "- condition: template\n  value_template: \"{{ 1 / 0 }}\"\n- event: after\n",
+     "steps": [{"run": None}]},
+    {"name": "condition disabled", "sequence": """
+- condition: "{{ false }}"
+  enabled: false
+- condition: or
+  conditions:
+    - condition: template
+      value_template: "{{ false }}"
+      enabled: "{{ false }}"
+    - "{{ true }}"
+- condition: not
+  conditions:
+    - condition: state
+      entity_id: light.a
+      state: "on"
+      enabled: false
+- event: after
+""", "steps": [{"run": None}]},
+    {"name": "condition enabled template", "sequence": "- condition: \"{{ false }}\"\n  enabled: \"{{ go }}\"\n- event: after\n",
+     "steps": [{"run": {"go": True}}, {"run": {"go": False}}]},
+    {"name": "condition trigger id", "sequence": "- condition: trigger\n  id: [a, b]\n- event: after\n",
+     "steps": [{"run": {"trigger": {"id": "b"}}}, {"run": {"trigger": {"id": "c"}}}, {"run": None}]},
+    {"name": "condition in sequence", "sequence": "- sequence:\n    - condition: \"{{ false }}\"\n    - event: inner\n- event: outer\n",
+     "steps": [{"run": None}]},
+    {"name": "condition state for", "sequence": "- condition: state\n  entity_id: light.a\n  state: \"on\"\n  for: \"{{ secs }}\"\n- event: after\n",
+     "steps": [{"set": ["light.a", "on"]}, {"advance": 5}, {"run": {"secs": 10}}, {"run": {"secs": 4}}, {"run": {"secs": "x"}}]},
 ]
+
+# Each condition case is one condition: validated with cv.CONDITION_SCHEMA
+# and condition.async_validate_condition_config, made with
+# condition.async_from_config once, then checked after each step. Steps:
+# {"set": {entity_id: [state, attributes]}}, {"advance": seconds},
+# {"at": iso datetime} (moves the frozen clock), {"check": variables}.
+COND_STATES = {
+    "light.a": ["on", {"brightness": 100, "list": [1, 2]}],
+    "light.b": ["off", {}],
+    "sensor.t": ["21.5", {"unit_of_measurement": "°C", "level": 3, "text": "x"}],
+    "sensor.low": ["10", {}],
+    "sensor.high": ["30", {}],
+    "sensor.bad": ["abc", {}],
+    "sensor.unav": ["unavailable", {}],
+    "input_select.mode": ["on", {}],
+    "input_datetime.wake": ["04:30:00", {"hour": 4, "minute": 30, "second": 0}],
+    "input_datetime.empty": ["unknown", {}],
+    "time.alarm": ["06:15:00", {}],
+    "time.bad": ["6pm", {}],
+    "sensor.ts": ["2026-06-15T11:30:00+00:00", {"device_class": "timestamp"}],
+    "sensor.ts_bad": ["soon", {"device_class": "timestamp"}],
+    "zone.home": ["0", {"latitude": 32.87336, "longitude": -117.22743, "radius": 100}],
+    "zone.work": ["0", {"latitude": 32.9, "longitude": -117.2, "radius": 50}],
+    "zone.off": ["unavailable", {"latitude": 32.87336, "longitude": -117.22743, "radius": 100}],
+    "person.a": ["home", {"in_zones": ["zone.home"]}],
+    "device_tracker.b": ["not_home", {"latitude": 32.8734, "longitude": -117.2274, "gps_accuracy": 10}],
+    "device_tracker.far": ["not_home", {"latitude": 33.5, "longitude": -117.0}],
+    "device_tracker.nogps": ["home", {}],
+    "device_tracker.unknown": ["unknown", {}],
+}
+
+CHECK = {"check": None}
+
+CONDITION_CASES = [
+    {"name": "state", "yaml": "condition: state\nentity_id: light.a\nstate: 'on'\n",
+     "steps": [CHECK, {"set": {"light.a": ["off", {}]}}, CHECK]},
+    {"name": "state list any", "yaml": "condition: state\nentity_id: [light.a, light.b]\nstate: ['off', 'dim']\nmatch: any\n",
+     "steps": [CHECK, {"set": {"light.a": ["dim", {}]}}, CHECK, {"set": {"light.b": ["on", {}]}}, CHECK]},
+    {"name": "state all", "yaml": "condition: state\nentity_id: [light.a, light.b]\nstate: 'on'\n",
+     "steps": [CHECK, {"set": {"light.b": ["on", {}]}}, CHECK]},
+    {"name": "state attribute", "yaml": "condition: state\nentity_id: light.a\nattribute: brightness\nstate: 100\n",
+     "steps": [CHECK, {"set": {"light.a": ["on", {"brightness": 50}]}}, CHECK, {"set": {"light.a": ["on", {}]}}, CHECK]},
+    {"name": "state attribute list", "yaml": "condition: state\nentity_id: light.a\nattribute: list\nstate: [[1, 2]]\n", "steps": [CHECK]},
+    {"name": "state entity ref", "yaml": "condition: state\nentity_id: light.a\nstate: input_select.mode\n",
+     "steps": [CHECK, {"set": {"input_select.mode": ["off", {}]}}, CHECK]},
+    {"name": "state entity ref missing", "yaml": "condition: state\nentity_id: light.a\nstate: input_select.none\n", "steps": [CHECK]},
+    {"name": "state unknown entity", "yaml": "condition: state\nentity_id: light.none\nstate: 'on'\n", "steps": [CHECK]},
+    {"name": "state errors", "yaml": "condition: state\nentity_id: [light.x, light.a, light.y]\nstate: 'on'\n",
+     "steps": [CHECK, {"set": {"light.a": ["off", {}]}}, CHECK]},
+    {"name": "state errors any", "yaml": "condition: state\nentity_id: [light.x, light.a]\nstate: 'on'\nmatch: any\n", "steps": [CHECK]},
+    {"name": "state for", "yaml": "condition: state\nentity_id: light.a\nstate: 'on'\nfor: 5\n",
+     "steps": [CHECK, {"advance": 5}, CHECK, {"advance": 0.5}, CHECK]},
+    {"name": "state for template", "yaml": "condition: state\nentity_id: light.a\nstate: 'on'\nfor:\n  seconds: \"{{ s }}\"\n",
+     "steps": [{"advance": 10}, {"check": {"s": 5}}, {"check": {"s": 20}}, {"check": {"s": "x"}}, {"check": {"s": -3}}]},
+    {"name": "state for template error", "yaml": "condition: state\nentity_id: light.a\nstate: 'on'\nfor: \"{{ 1 / 0 }}\"\n", "steps": [CHECK]},
+    {"name": "numeric above below", "yaml": "condition: numeric_state\nentity_id: sensor.t\nabove: 20\nbelow: 22\n",
+     "steps": [CHECK, {"set": {"sensor.t": ["22", {}]}}, CHECK, {"set": {"sensor.t": ["20", {}]}}, CHECK,
+               {"set": {"sensor.t": ["unknown", {}]}}, CHECK, {"set": {"sensor.t": ["warm", {}]}}, CHECK]},
+    {"name": "numeric entities", "yaml": "condition: numeric_state\nentity_id: sensor.t\nabove: sensor.low\nbelow: sensor.high\n",
+     "steps": [CHECK, {"set": {"sensor.high": ["unavailable", {}]}}, CHECK, {"set": {"sensor.high": ["x", {}]}}, CHECK,
+               {"set": {"sensor.high": ["40", {}], "sensor.low": ["y", {}]}}, CHECK]},
+    {"name": "numeric missing threshold", "yaml": "condition: numeric_state\nentity_id: sensor.t\nbelow: sensor.none\n", "steps": [CHECK]},
+    {"name": "numeric missing above", "yaml": "condition: numeric_state\nentity_id: sensor.t\nabove: sensor.none\n", "steps": [CHECK]},
+    {"name": "numeric attribute", "yaml": "condition: numeric_state\nentity_id: sensor.t\nattribute: level\nabove: 2\n",
+     "steps": [CHECK, {"set": {"sensor.t": ["1", {"level": None}]}}, CHECK, {"set": {"sensor.t": ["1", {}]}}, CHECK,
+               {"set": {"sensor.t": ["1", {"level": [1]}]}}, CHECK]},
+    {"name": "numeric template", "yaml": "condition: numeric_state\nentity_id: sensor.t\nvalue_template: \"{{ state.state | float * f }}\"\nbelow: 50\n",
+     "steps": [{"check": {"f": 2}}, {"check": {"f": 3}}, {"check": {"f": "z"}}]},
+    {"name": "numeric template error", "yaml": "condition: numeric_state\nentity_id: sensor.t\nvalue_template: \"{{ 1 / 0 }}\"\nbelow: 50\n", "steps": [CHECK]},
+    {"name": "numeric errors", "yaml": "condition: numeric_state\nentity_id: [sensor.bad, sensor.none, sensor.t]\nabove: 10\n",
+     "steps": [CHECK, {"set": {"sensor.t": ["5", {}]}}, CHECK]},
+    {"name": "numeric unavailable", "yaml": "condition: numeric_state\nentity_id: sensor.unav\nabove: 10\n", "steps": [CHECK]},
+    {"name": "template", "yaml": "condition: template\nvalue_template: \"{{ x }}\"\n",
+     "steps": [{"check": {"x": True}}, {"check": {"x": "TRUE"}}, {"check": {"x": 1}}, {"check": {"x": " true"}}, CHECK]},
+    {"name": "template shorthand", "yaml": "\"{{ is_state('light.a', 'on') }}\"\n", "steps": [CHECK, {"set": {"light.a": ["off", {}]}}, CHECK]},
+    {"name": "template error", "yaml": "condition: template\nvalue_template: \"{{ 1 / 0 }}\"\n", "steps": [CHECK]},
+    {"name": "trigger", "yaml": "condition: trigger\nid: [a, '1']\n",
+     "steps": [{"check": {"trigger": {"id": "a"}}}, {"check": {"trigger": {"id": "c"}}}, {"check": {"trigger": {}}}, {"check": {"x": 1}}, CHECK]},
+    {"name": "time after before", "yaml": "condition: time\nafter: '04:00'\nbefore: '06:00'\n",
+     "steps": [CHECK, {"at": "2026-06-15T13:00:00+00:00"}, CHECK, {"at": "2026-06-15T11:00:00+00:00"}, CHECK]},
+    {"name": "time midnight", "yaml": "condition: time\nafter: '22:00'\nbefore: '06:00:30'\n",
+     "steps": [CHECK, {"at": "2026-06-15T20:00:00+00:00"}, CHECK, {"at": "2026-06-16T05:30:00+00:00"}, CHECK, {"at": "2026-06-15T13:00:29+00:00"}, CHECK]},
+    {"name": "time weekday", "yaml": "condition: time\nweekday: [mon, wed]\n",
+     "steps": [CHECK, {"at": "2026-06-16T12:00:00+00:00"}, CHECK, {"at": "2026-06-16T06:00:00+00:00"}, CHECK]},
+    {"name": "time weekday single", "yaml": "condition: time\nafter: '01:00'\nweekday: tue\n", "steps": [CHECK]},
+    {"name": "time entities", "yaml": "condition: time\nafter: input_datetime.wake\nbefore: time.alarm\n",
+     "steps": [CHECK, {"at": "2026-06-15T11:00:00+00:00"}, CHECK, {"set": {"time.alarm": ["unknown", {}]}}, CHECK]},
+    {"name": "time input datetime empty", "yaml": "condition: time\nafter: input_datetime.empty\n", "steps": [CHECK]},
+    {"name": "time sensor", "yaml": "condition: time\nafter: sensor.ts\n",
+     "steps": [CHECK, {"at": "2026-06-15T11:00:00+00:00"}, CHECK, {"set": {"sensor.ts": ["unavailable", {"device_class": "timestamp"}]}}, CHECK]},
+    {"name": "time sensor bad", "yaml": "condition: time\nbefore: sensor.ts_bad\n", "steps": [CHECK]},
+    {"name": "time before bad time entity", "yaml": "condition: time\nbefore: time.bad\n", "steps": [CHECK]},
+    {"name": "time sensor no class", "yaml": "condition: time\nafter: sensor.t\n", "steps": [CHECK]},
+    {"name": "time unknown entity", "yaml": "condition: time\nbefore: sensor.none\n", "steps": [CHECK]},
+    {"name": "time unknown after", "yaml": "condition: time\nafter: time.none\n", "steps": [CHECK]},
+    {"name": "and", "yaml": "condition: and\nconditions:\n  - condition: state\n    entity_id: light.a\n    state: 'on'\n  - \"{{ x }}\"\n",
+     "steps": [{"check": {"x": True}}, {"check": {"x": False}}]},
+    {"name": "and errors", "yaml": "and:\n  - condition: state\n    entity_id: light.none\n    state: 'on'\n  - condition: template\n    value_template: \"{{ x }}\"\n",
+     "steps": [{"check": {"x": True}}, {"check": {"x": False}}]},
+    {"name": "or errors", "yaml": "or:\n  - condition: state\n    entity_id: light.none\n    state: 'on'\n  - \"{{ x }}\"\n  - condition: numeric_state\n    entity_id: sensor.bad\n    above: 1\n",
+     "steps": [{"check": {"x": True}}, {"check": {"x": False}}]},
+    {"name": "or single error", "yaml": "or:\n  - condition: state\n    entity_id: light.none\n    state: 'on'\n", "steps": [CHECK]},
+    {"name": "not", "yaml": "not:\n  - condition: state\n    entity_id: light.a\n    state: 'off'\n  - \"{{ x }}\"\n",
+     "steps": [{"check": {"x": False}}, {"check": {"x": True}}]},
+    {"name": "not errors", "yaml": "not:\n  - condition: state\n    entity_id: light.none\n    state: 'on'\n  - \"{{ x }}\"\n",
+     "steps": [{"check": {"x": False}}, {"check": {"x": True}}]},
+    {"name": "nested errors", "yaml": "or:\n  - and:\n      - condition: state\n        entity_id: [light.a, light.none]\n        state: 'on'\n  - not:\n      - condition: template\n        value_template: \"{{ 1 / 0 }}\"\n", "steps": [CHECK]},
+    {"name": "disabled", "yaml": "condition: state\nentity_id: light.none\nstate: 'on'\nenabled: false\n", "steps": [CHECK]},
+    {"name": "disabled template", "yaml": "condition: template\nvalue_template: \"{{ false }}\"\nenabled: \"{{ is_state('light.a', 'off') }}\"\n",
+     "steps": [CHECK, {"set": {"light.a": ["off", {}]}}, CHECK]},
+    {"name": "enabled template error", "yaml": "condition: template\nvalue_template: \"{{ false }}\"\nenabled: \"{{ 1 / 0 }}\"\n", "steps": [CHECK]},
+    {"name": "and disabled children", "yaml": "or:\n  - condition: state\n    entity_id: light.none\n    state: 'on'\n    enabled: false\n  - \"{{ false }}\"\n", "steps": [CHECK]},
+    {"name": "not disabled", "yaml": "not:\n  - condition: state\n    entity_id: light.a\n    state: 'on'\n    enabled: false\n", "steps": [CHECK]},
+    {"name": "sun after sunrise", "yaml": "condition: sun\nafter: sunrise\n",
+     "steps": [CHECK, {"at": "2026-06-15T13:00:00+00:00"}, CHECK, {"at": "2026-06-16T06:30:00+00:00"}, CHECK]},
+    {"name": "sun before sunset offset", "yaml": "condition: sun\nbefore: sunset\nbefore_offset: '-02:00'\n",
+     "steps": [CHECK, {"at": "2026-06-16T01:00:00+00:00"}, CHECK, {"at": "2026-06-16T03:00:00+00:00"}, CHECK, {"at": "2026-06-16T07:30:00+00:00"}, CHECK]},
+    {"name": "sun dark", "yaml": "condition: sun\nafter: sunset\nbefore: sunrise\n",
+     "steps": [CHECK, {"at": "2026-06-15T20:00:00+00:00"}, CHECK, {"at": "2026-06-16T05:00:00+00:00"}, CHECK]},
+    {"name": "sun day", "yaml": "condition: sun\nafter: sunrise\nafter_offset: '00:30'\nbefore: sunset\n",
+     "steps": [CHECK, {"at": "2026-06-15T13:00:00+00:00"}, CHECK, {"at": "2026-06-15T12:50:00+00:00"}, CHECK]},
+    {"name": "sun options", "yaml": "condition: sun\noptions:\n  after: sunset\n",
+     "steps": [CHECK, {"at": "2026-06-16T05:00:00+00:00"}, CHECK, {"at": "2026-12-21T07:59:00+00:00"}, CHECK]},
+    {"name": "zone", "yaml": "condition: zone\nentity_id: [person.a, device_tracker.b]\nzone: zone.home\n",
+     "steps": [CHECK, {"set": {"person.a": ["away", {"in_zones": []}]}}, CHECK]},
+    {"name": "zone any of zones", "yaml": "condition: zone\nentity_id: device_tracker.far\nzone: [zone.home, zone.work]\n",
+     "steps": [CHECK, {"set": {"device_tracker.far": ["x", {"latitude": 32.9001, "longitude": -117.2001}]}}, CHECK]},
+    {"name": "zone unavailable zone", "yaml": "condition: zone\nentity_id: device_tracker.b\nzone: zone.off\n", "steps": [CHECK]},
+    {"name": "zone errors", "yaml": "condition: zone\nentity_id: [device_tracker.nogps, device_tracker.b]\nzone: [zone.home, zone.none]\n", "steps": [CHECK]},
+    {"name": "zone errors match", "yaml": "condition: zone\nentity_id: device_tracker.b\nzone: [zone.none, zone.home]\n", "steps": [CHECK]},
+    {"name": "zone unknown entity", "yaml": "condition: zone\nentity_id: [device_tracker.unknown, person.none]\nzone: zone.home\n", "steps": [CHECK]},
+    {"name": "zone no longitude", "yaml": "condition: zone\nentity_id: device_tracker.x\nzone: zone.home\n",
+     "steps": [{"set": {"device_tracker.x": ["home", {"latitude": 1}]}}, CHECK]},
+]
+
+
+async def record_conditions():
+    out = []
+    for case in CONDITION_CASES:
+        rec = {"name": case["name"], "yaml": case["yaml"], "states": COND_STATES, "steps": []}
+        with freeze_time(START) as frozen:
+            async with async_test_home_assistant() as hass:
+                for eid, (st, attrs) in COND_STATES.items():
+                    hass.states.async_set(eid, st, attrs)
+                try:
+                    static = cv.CONDITION_SCHEMA(parse_yaml(case["yaml"]))
+                    validated = await condition.async_validate_condition_config(hass, static)
+                    rec["validated"] = enc(validated)
+                except probatio.Invalid as err:
+                    rec["error"] = str(err)
+                except Exception as err:  # noqa: BLE001
+                    rec["error"] = f"{type(err).__name__}: {err}"
+                checker = None
+                if "error" not in rec:
+                    try:
+                        checker = await condition.async_from_config(hass, validated)
+                    except Exception as err:  # noqa: BLE001
+                        rec["from_config_error"] = f"{type(err).__name__}: {err}"
+                if checker is not None:
+                    for step in case["steps"]:
+                        if "set" in step:
+                            for eid, (st, attrs) in step["set"].items():
+                                hass.states.async_set(eid, st, attrs)
+                        elif "advance" in step:
+                            frozen.tick(timedelta(seconds=step["advance"]))
+                        elif "at" in step:
+                            frozen.move_to(datetime.fromisoformat(step["at"]))
+                        res = {"step": step}
+                        rec["steps"].append(res)
+                        if "check" not in step:
+                            continue
+                        try:
+                            res["result"] = checker.async_check(variables=step["check"])
+                        except HomeAssistantError as err:
+                            res["error"] = f"{type(err).__name__}: {err}"
+                await hass.async_stop(force=True)
+        out.append(rec)
+    return out
 
 
 class Capture(logging.Handler):
@@ -533,6 +777,10 @@ async def main():
         await hass.async_stop(force=True)
     with open(os.path.join(out_dir, "schema.json"), "w") as f:
         json.dump(schema, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    conds = await record_conditions()
+    with open(os.path.join(out_dir, "conditions.json"), "w") as f:
+        json.dump(conds, f, indent=1, ensure_ascii=False)
         f.write("\n")
     cap = Capture()
     logging.getLogger().addHandler(cap)

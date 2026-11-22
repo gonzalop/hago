@@ -57,6 +57,24 @@ func Literal(want any) Validator {
 	}
 }
 
+// AnyLiteral is probatio.Any over constant values: a value equal to one
+// of them, else "expected <a> or <b>".
+func AnyLiteral(values ...any) Validator {
+	reprs := make([]string, len(values))
+	for i, x := range values {
+		reprs[i] = pyval.Repr(x)
+	}
+	msg := "expected " + strings.Join(reprs, " or ")
+	return func(v any) (any, error) {
+		for _, x := range values {
+			if pyval.Equal(v, x) {
+				return v, nil
+			}
+		}
+		return nil, Errorf(msg)
+	}
+}
+
 // Msg replaces the message of any error from f (a validator's msg=).
 func Msg(f Validator, msg string) Validator {
 	return func(v any) (any, error) {

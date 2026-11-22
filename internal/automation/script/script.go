@@ -16,6 +16,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/gonzalop/hago/internal/automation/condition"
 	"github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -53,10 +54,13 @@ type Engine struct {
 	CV   *cv.V
 	// Entities resolves entity registry ids in targets; nil skips it.
 	Entities *registry.EntityRegistry
-	// Validators validate the nested blocks of actions.
+	// Validators validate the nested trigger and device blocks of actions.
 	Validators Validators
+	// Cond validates and makes conditions.
+	Cond *condition.Env
 
 	mu      sync.Mutex
+	config  condition.Config
 	scripts map[*Script]bool // top-level scripts: started before shutdown
 }
 
@@ -66,6 +70,7 @@ type Engine struct {
 // new runs are not refused then.
 func NewEngine(h *core.Hass, v *cv.V, entities *registry.EntityRegistry) *Engine {
 	e := &Engine{Hass: h, CV: v, Entities: entities, scripts: map[*Script]bool{}}
+	e.Cond = &condition.Env{Hass: h, Entities: e.entities, Config: e.coreConfig}
 	h.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) {
 		e.mu.Lock()
 		var running []*Script
@@ -99,6 +104,20 @@ func (e *Engine) SetEntities(r *registry.EntityRegistry) {
 	e.mu.Lock()
 	e.Entities = r
 	e.mu.Unlock()
+}
+
+// SetConfig sets the core config conditions read the location and time
+// zone from.
+func (e *Engine) SetConfig(c condition.Config) {
+	e.mu.Lock()
+	e.config = c
+	e.mu.Unlock()
+}
+
+func (e *Engine) coreConfig() condition.Config {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	return e.config
 }
 
 func (e *Engine) entities() *registry.EntityRegistry {
@@ -155,6 +174,7 @@ type Script struct {
 	unloaded       bool
 	queue          queueLock
 	sequences      map[int]*Script
+	conditions     map[*pyval.Dict]condition.Checker // _condition_cache
 }
 
 var scriptIDs struct {

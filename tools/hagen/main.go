@@ -164,6 +164,17 @@ func writeIntegrations(src, dst string) error {
 		}
 	}
 	buf.WriteString("}\n")
+	conds, err := filepath.Glob(filepath.Join(src, "*", "condition.py"))
+	if err != nil {
+		return err
+	}
+	sort.Strings(conds)
+	buf.WriteString("\n// ConditionPlatforms lists the integrations with a condition platform, sorted.\n")
+	buf.WriteString("var ConditionPlatforms = []string{\n")
+	for _, c := range conds {
+		fmt.Fprintf(&buf, "\t%q,\n", filepath.Base(filepath.Dir(c)))
+	}
+	buf.WriteString("}\n")
 	formatted, err := format.Source(buf.Bytes())
 	if err != nil {
 		return err

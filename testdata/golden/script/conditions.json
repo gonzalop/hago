@@ -1,0 +1,10303 @@
+[
+ {
+  "name": "state",
+  "yaml": "condition: state\nentity_id: light.a\nstate: 'on'\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "state",
+   "entity_id": [
+    "light.a"
+   ],
+   "state": "on",
+   "match": "all"
+  }
+ },
+ {
+  "name": "state list any",
+  "yaml": "condition: state\nentity_id: [light.a, light.b]\nstate: ['off', 'dim']\nmatch: any\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "dim",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "set": {
+      "light.b": [
+       "on",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   }
+  ],
+  "validated": {
+   "condition": "state",
+   "entity_id": [
+    "light.a",
+    "light.b"
+   ],
+   "state": [
+    "off",
+    "dim"
+   ],
+   "match": "any"
+  }
+ },
+ {
+  "name": "state all",
+  "yaml": "condition: state\nentity_id: [light.a, light.b]\nstate: 'on'\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "set": {
+      "light.b": [
+       "on",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   }
+  ],
+  "validated": {
+   "condition": "state",
+   "entity_id": [
+    "light.a",
+    "light.b"
+   ],
+   "state": "on",
+   "match": "all"
+  }
+ },
+ {
+  "name": "state attribute",
+  "yaml": "condition: state\nentity_id: light.a\nattribute: brightness\nstate: 100\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {
+        "brightness": 50
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "on",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "state",
+   "entity_id": [
+    "light.a"
+   ],
+   "attribute": "brightness",
+   "state": 100,
+   "match": "all"
+  }
+ },
+ {
+  "name": "state attribute list",
+  "yaml": "condition: state\nentity_id: light.a\nattribute: list\nstate: [[1, 2]]\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   }
+  ],
+  "validated": {
+   "condition": "state",
+   "entity_id": [
+    "light.a"
+   ],
+   "attribute": "list",
+   "state": [
+    [
+     1,
+     2
+    ]
+   ],
+   "match": "all"
+  }
+ },
+ {
+  "name": "state entity ref",
+  "yaml": "condition: state\nentity_id: light.a\nstate: input_select.mode\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "set": {
+      "input_select.mode": [
+       "off",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "state",
+   "entity_id": [
+    "light.a"
+   ],
+   "state": "input_select.mode",
+   "match": "all"
+  }
+ },
+ {
+  "name": "state entity ref missing",
+  "yaml": "condition: state\nentity_id: light.a\nstate: input_select.none\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorContainer: In 'state':\n  In 'state' condition: the 'state' entity input_select.none is unavailable"
+   }
+  ],
+  "validated": {
+   "condition": "state",
+   "entity_id": [
+    "light.a"
+   ],
+   "state": "input_select.none",
+   "match": "all"
+  }
+ },
+ {
+  "name": "state unknown entity",
+  "yaml": "condition: state\nentity_id: light.none\nstate: 'on'\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorContainer: In 'state':\n  In 'state' condition: unknown entity light.none"
+   }
+  ],
+  "validated": {
+   "condition": "state",
+   "entity_id": [
+    "light.none"
+   ],
+   "state": "on",
+   "match": "all"
+  }
+ },
+ {
+  "name": "state errors",
+  "yaml": "condition: state\nentity_id: [light.x, light.a, light.y]\nstate: 'on'\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorContainer: In 'state' (item 1 of 3):\n  In 'state' condition: unknown entity light.x\nIn 'state' (item 3 of 3):\n  In 'state' condition: unknown entity light.y"
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "state",
+   "entity_id": [
+    "light.x",
+    "light.a",
+    "light.y"
+   ],
+   "state": "on",
+   "match": "all"
+  }
+ },
+ {
+  "name": "state errors any",
+  "yaml": "condition: state\nentity_id: [light.x, light.a]\nstate: 'on'\nmatch: any\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorContainer: In 'state' (item 1 of 2):\n  In 'state' condition: unknown entity light.x"
+   }
+  ],
+  "validated": {
+   "condition": "state",
+   "entity_id": [
+    "light.x",
+    "light.a"
+   ],
+   "state": "on",
+   "match": "any"
+  }
+ },
+ {
+  "name": "state for",
+  "yaml": "condition: state\nentity_id: light.a\nstate: 'on'\nfor: 5\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "advance": 5
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "advance": 0.5
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   }
+  ],
+  "validated": {
+   "condition": "state",
+   "entity_id": [
+    "light.a"
+   ],
+   "state": "on",
+   "for": {
+    "!timedelta": 5.0
+   },
+   "match": "all"
+  }
+ },
+ {
+  "name": "state for template",
+  "yaml": "condition: state\nentity_id: light.a\nstate: 'on'\nfor:\n  seconds: \"{{ s }}\"\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "advance": 10
+    }
+   },
+   {
+    "step": {
+     "check": {
+      "s": 5
+     }
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "check": {
+      "s": 20
+     }
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "check": {
+      "s": "x"
+     }
+    },
+    "error": "ConditionErrorContainer: In 'state':\n  In 'state' condition: schema error: expected float at 'seconds'"
+   },
+   {
+    "step": {
+     "check": {
+      "s": -3
+     }
+    },
+    "error": "ConditionErrorContainer: In 'state':\n  In 'state' condition: schema error: Time period should be positive"
+   }
+  ],
+  "validated": {
+   "condition": "state",
+   "entity_id": [
+    "light.a"
+   ],
+   "state": "on",
+   "for": {
+    "seconds": {
+     "!template": "{{ s }}"
+    }
+   },
+   "match": "all"
+  }
+ },
+ {
+  "name": "state for template error",
+  "yaml": "condition: state\nentity_id: light.a\nstate: 'on'\nfor: \"{{ 1 / 0 }}\"\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorContainer: In 'state':\n  In 'state' condition: template error: ZeroDivisionError: division by zero"
+   }
+  ],
+  "validated": {
+   "condition": "state",
+   "entity_id": [
+    "light.a"
+   ],
+   "state": "on",
+   "for": {
+    "!template": "{{ 1 / 0 }}"
+   },
+   "match": "all"
+  }
+ },
+ {
+  "name": "numeric above below",
+  "yaml": "condition: numeric_state\nentity_id: sensor.t\nabove: 20\nbelow: 22\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "22",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "20",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "unknown",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "warm",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorContainer: In 'numeric_state':\n  In 'numeric_state' condition: entity sensor.t state 'warm' cannot be processed as a number"
+   }
+  ],
+  "validated": {
+   "condition": "numeric_state",
+   "entity_id": [
+    "sensor.t"
+   ],
+   "above": 20.0,
+   "below": 22.0
+  }
+ },
+ {
+  "name": "numeric entities",
+  "yaml": "condition: numeric_state\nentity_id: sensor.t\nabove: sensor.low\nbelow: sensor.high\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.high": [
+       "unavailable",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.high": [
+       "x",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorContainer: In 'numeric_state':\n  In 'numeric_state' condition: the 'below' entity sensor.high state 'x' cannot be processed as a number"
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.high": [
+       "40",
+       {}
+      ],
+      "sensor.low": [
+       "y",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorContainer: In 'numeric_state':\n  In 'numeric_state' condition: the 'above' entity sensor.low state 'y' cannot be processed as a number"
+   }
+  ],
+  "validated": {
+   "condition": "numeric_state",
+   "entity_id": [
+    "sensor.t"
+   ],
+   "above": "sensor.low",
+   "below": "sensor.high"
+  }
+ },
+ {
+  "name": "numeric missing threshold",
+  "yaml": "condition: numeric_state\nentity_id: sensor.t\nbelow: sensor.none\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorContainer: In 'numeric_state':\n  In 'numeric_state' condition: unknown 'below' entity sensor.none"
+   }
+  ],
+  "validated": {
+   "condition": "numeric_state",
+   "entity_id": [
+    "sensor.t"
+   ],
+   "below": "sensor.none"
+  }
+ },
+ {
+  "name": "numeric missing above",
+  "yaml": "condition: numeric_state\nentity_id: sensor.t\nabove: sensor.none\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorContainer: In 'numeric_state':\n  In 'numeric_state' condition: unknown 'above' entity sensor.none"
+   }
+  ],
+  "validated": {
+   "condition": "numeric_state",
+   "entity_id": [
+    "sensor.t"
+   ],
+   "above": "sensor.none"
+  }
+ },
+ {
+  "name": "numeric attribute",
+  "yaml": "condition: numeric_state\nentity_id: sensor.t\nattribute: level\nabove: 2\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "1",
+       {
+        "level": null
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "1",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "1",
+       {
+        "level": [
+         1
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorContainer: In 'numeric_state':\n  In 'numeric_state' condition: entity sensor.t state '[1]' cannot be processed as a number"
+   }
+  ],
+  "validated": {
+   "condition": "numeric_state",
+   "entity_id": [
+    "sensor.t"
+   ],
+   "attribute": "level",
+   "above": 2.0
+  }
+ },
+ {
+  "name": "numeric template",
+  "yaml": "condition: numeric_state\nentity_id: sensor.t\nvalue_template: \"{{ state.state | float * f }}\"\nbelow: 50\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": {
+      "f": 2
+     }
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "check": {
+      "f": 3
+     }
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "check": {
+      "f": "z"
+     }
+    },
+    "error": "ConditionErrorContainer: In 'numeric_state':\n  In 'numeric_state' condition: template error: TypeError: can't multiply sequence by non-int of type 'float'"
+   }
+  ],
+  "validated": {
+   "condition": "numeric_state",
+   "entity_id": [
+    "sensor.t"
+   ],
+   "value_template": {
+    "!template": "{{ state.state | float * f }}"
+   },
+   "below": 50.0
+  }
+ },
+ {
+  "name": "numeric template error",
+  "yaml": "condition: numeric_state\nentity_id: sensor.t\nvalue_template: \"{{ 1 / 0 }}\"\nbelow: 50\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorContainer: In 'numeric_state':\n  In 'numeric_state' condition: template error: ZeroDivisionError: division by zero"
+   }
+  ],
+  "validated": {
+   "condition": "numeric_state",
+   "entity_id": [
+    "sensor.t"
+   ],
+   "value_template": {
+    "!template": "{{ 1 / 0 }}"
+   },
+   "below": 50.0
+  }
+ },
+ {
+  "name": "numeric errors",
+  "yaml": "condition: numeric_state\nentity_id: [sensor.bad, sensor.none, sensor.t]\nabove: 10\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorContainer: In 'numeric_state' (item 1 of 3):\n  In 'numeric_state' condition: entity sensor.bad state 'abc' cannot be processed as a number\nIn 'numeric_state' (item 2 of 3):\n  In 'numeric_state' condition: unknown entity sensor.none"
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.t": [
+       "5",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "numeric_state",
+   "entity_id": [
+    "sensor.bad",
+    "sensor.none",
+    "sensor.t"
+   ],
+   "above": 10.0
+  }
+ },
+ {
+  "name": "numeric unavailable",
+  "yaml": "condition: numeric_state\nentity_id: sensor.unav\nabove: 10\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "numeric_state",
+   "entity_id": [
+    "sensor.unav"
+   ],
+   "above": 10.0
+  }
+ },
+ {
+  "name": "template",
+  "yaml": "condition: template\nvalue_template: \"{{ x }}\"\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": {
+      "x": true
+     }
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "check": {
+      "x": "TRUE"
+     }
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "check": {
+      "x": 1
+     }
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "check": {
+      "x": " true"
+     }
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "template",
+   "value_template": {
+    "!template": "{{ x }}"
+   }
+  }
+ },
+ {
+  "name": "template shorthand",
+  "yaml": "\"{{ is_state('light.a', 'on') }}\"\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "set": {
+      "light.a": [
+       "off",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "value_template": {
+    "!template": "{{ is_state('light.a', 'on') }}"
+   },
+   "condition": "template"
+  }
+ },
+ {
+  "name": "template error",
+  "yaml": "condition: template\nvalue_template: \"{{ 1 / 0 }}\"\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorMessage: In 'template' condition: ZeroDivisionError: division by zero"
+   }
+  ],
+  "validated": {
+   "condition": "template",
+   "value_template": {
+    "!template": "{{ 1 / 0 }}"
+   }
+  }
+ },
+ {
+  "name": "trigger",
+  "yaml": "condition: trigger\nid: [a, '1']\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": {
+      "trigger": {
+       "id": "a"
+      }
+     }
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "check": {
+      "trigger": {
+       "id": "c"
+      }
+     }
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "check": {
+      "trigger": {}
+     }
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "check": {
+      "x": 1
+     }
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "trigger",
+   "id": [
+    "a",
+    "1"
+   ]
+  }
+ },
+ {
+  "name": "time after before",
+  "yaml": "condition: time\nafter: '04:00'\nbefore: '06:00'\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "at": "2026-06-15T13:00:00+00:00"
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "at": "2026-06-15T11:00:00+00:00"
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   }
+  ],
+  "validated": {
+   "condition": "time",
+   "after": {
+    "!time": "04:00:00"
+   },
+   "before": {
+    "!time": "06:00:00"
+   }
+  }
+ },
+ {
+  "name": "time midnight",
+  "yaml": "condition: time\nafter: '22:00'\nbefore: '06:00:30'\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "at": "2026-06-15T20:00:00+00:00"
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "at": "2026-06-16T05:30:00+00:00"
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "at": "2026-06-15T13:00:29+00:00"
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   }
+  ],
+  "validated": {
+   "condition": "time",
+   "after": {
+    "!time": "22:00:00"
+   },
+   "before": {
+    "!time": "06:00:30"
+   }
+  }
+ },
+ {
+  "name": "time weekday",
+  "yaml": "condition: time\nweekday: [mon, wed]\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "at": "2026-06-16T12:00:00+00:00"
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "at": "2026-06-16T06:00:00+00:00"
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   }
+  ],
+  "validated": {
+   "condition": "time",
+   "weekday": [
+    "mon",
+    "wed"
+   ]
+  }
+ },
+ {
+  "name": "time weekday single",
+  "yaml": "condition: time\nafter: '01:00'\nweekday: tue\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "time",
+   "after": {
+    "!time": "01:00:00"
+   },
+   "weekday": [
+    "tue"
+   ]
+  }
+ },
+ {
+  "name": "time entities",
+  "yaml": "condition: time\nafter: input_datetime.wake\nbefore: time.alarm\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "at": "2026-06-15T11:00:00+00:00"
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "set": {
+      "time.alarm": [
+       "unknown",
+       {}
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "time",
+   "after": "input_datetime.wake",
+   "before": "time.alarm"
+  }
+ },
+ {
+  "name": "time input datetime empty",
+  "yaml": "condition: time\nafter: input_datetime.empty\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "time",
+   "after": "input_datetime.empty"
+  }
+ },
+ {
+  "name": "time sensor",
+  "yaml": "condition: time\nafter: sensor.ts\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "at": "2026-06-15T11:00:00+00:00"
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "set": {
+      "sensor.ts": [
+       "unavailable",
+       {
+        "device_class": "timestamp"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "time",
+   "after": "sensor.ts"
+  }
+ },
+ {
+  "name": "time sensor bad",
+  "yaml": "condition: time\nbefore: sensor.ts_bad\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "time",
+   "before": "sensor.ts_bad"
+  }
+ },
+ {
+  "name": "time before bad time entity",
+  "yaml": "condition: time\nbefore: time.bad\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "time",
+   "before": "time.bad"
+  }
+ },
+ {
+  "name": "time sensor no class",
+  "yaml": "condition: time\nafter: sensor.t\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "time",
+   "after": "sensor.t"
+  }
+ },
+ {
+  "name": "time unknown entity",
+  "yaml": "condition: time\nbefore: sensor.none\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorMessage: In 'time' condition: unknown 'before' entity sensor.none"
+   }
+  ],
+  "validated": {
+   "condition": "time",
+   "before": "sensor.none"
+  }
+ },
+ {
+  "name": "time unknown after",
+  "yaml": "condition: time\nafter: time.none\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorMessage: In 'time' condition: unknown 'after' entity time.none"
+   }
+  ],
+  "validated": {
+   "condition": "time",
+   "after": "time.none"
+  }
+ },
+ {
+  "name": "and",
+  "yaml": "condition: and\nconditions:\n  - condition: state\n    entity_id: light.a\n    state: 'on'\n  - \"{{ x }}\"\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": {
+      "x": true
+     }
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "check": {
+      "x": false
+     }
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "and",
+   "conditions": [
+    {
+     "condition": "state",
+     "entity_id": [
+      "light.a"
+     ],
+     "state": "on",
+     "match": "all"
+    },
+    {
+     "value_template": {
+      "!template": "{{ x }}"
+     },
+     "condition": "template"
+    }
+   ]
+  }
+ },
+ {
+  "name": "and errors",
+  "yaml": "and:\n  - condition: state\n    entity_id: light.none\n    state: 'on'\n  - condition: template\n    value_template: \"{{ x }}\"\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": {
+      "x": true
+     }
+    },
+    "error": "ConditionErrorContainer: In 'and' (item 1 of 2):\n  In 'state':\n    In 'state' condition: unknown entity light.none"
+   },
+   {
+    "step": {
+     "check": {
+      "x": false
+     }
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "and",
+   "conditions": [
+    {
+     "condition": "state",
+     "entity_id": [
+      "light.none"
+     ],
+     "state": "on",
+     "match": "all"
+    },
+    {
+     "condition": "template",
+     "value_template": {
+      "!template": "{{ x }}"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "or errors",
+  "yaml": "or:\n  - condition: state\n    entity_id: light.none\n    state: 'on'\n  - \"{{ x }}\"\n  - condition: numeric_state\n    entity_id: sensor.bad\n    above: 1\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": {
+      "x": true
+     }
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "check": {
+      "x": false
+     }
+    },
+    "error": "ConditionErrorContainer: In 'or' (item 1 of 3):\n  In 'state':\n    In 'state' condition: unknown entity light.none\nIn 'or' (item 3 of 3):\n  In 'numeric_state':\n    In 'numeric_state' condition: entity sensor.bad state 'abc' cannot be processed as a number"
+   }
+  ],
+  "validated": {
+   "condition": "or",
+   "conditions": [
+    {
+     "condition": "state",
+     "entity_id": [
+      "light.none"
+     ],
+     "state": "on",
+     "match": "all"
+    },
+    {
+     "value_template": {
+      "!template": "{{ x }}"
+     },
+     "condition": "template"
+    },
+    {
+     "condition": "numeric_state",
+     "entity_id": [
+      "sensor.bad"
+     ],
+     "above": 1.0
+    }
+   ]
+  }
+ },
+ {
+  "name": "or single error",
+  "yaml": "or:\n  - condition: state\n    entity_id: light.none\n    state: 'on'\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorContainer: In 'or':\n  In 'state':\n    In 'state' condition: unknown entity light.none"
+   }
+  ],
+  "validated": {
+   "condition": "or",
+   "conditions": [
+    {
+     "condition": "state",
+     "entity_id": [
+      "light.none"
+     ],
+     "state": "on",
+     "match": "all"
+    }
+   ]
+  }
+ },
+ {
+  "name": "not",
+  "yaml": "not:\n  - condition: state\n    entity_id: light.a\n    state: 'off'\n  - \"{{ x }}\"\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": {
+      "x": false
+     }
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "check": {
+      "x": true
+     }
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "not",
+   "conditions": [
+    {
+     "condition": "state",
+     "entity_id": [
+      "light.a"
+     ],
+     "state": "off",
+     "match": "all"
+    },
+    {
+     "value_template": {
+      "!template": "{{ x }}"
+     },
+     "condition": "template"
+    }
+   ]
+  }
+ },
+ {
+  "name": "not errors",
+  "yaml": "not:\n  - condition: state\n    entity_id: light.none\n    state: 'on'\n  - \"{{ x }}\"\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": {
+      "x": false
+     }
+    },
+    "error": "ConditionErrorContainer: In 'not' (item 1 of 2):\n  In 'state':\n    In 'state' condition: unknown entity light.none"
+   },
+   {
+    "step": {
+     "check": {
+      "x": true
+     }
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "not",
+   "conditions": [
+    {
+     "condition": "state",
+     "entity_id": [
+      "light.none"
+     ],
+     "state": "on",
+     "match": "all"
+    },
+    {
+     "value_template": {
+      "!template": "{{ x }}"
+     },
+     "condition": "template"
+    }
+   ]
+  }
+ },
+ {
+  "name": "nested errors",
+  "yaml": "or:\n  - and:\n      - condition: state\n        entity_id: [light.a, light.none]\n        state: 'on'\n  - not:\n      - condition: template\n        value_template: \"{{ 1 / 0 }}\"\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorContainer: In 'or' (item 1 of 2):\n  In 'and':\n    In 'state' (item 2 of 2):\n      In 'state' condition: unknown entity light.none\nIn 'or' (item 2 of 2):\n  In 'not':\n    In 'template' condition: ZeroDivisionError: division by zero"
+   }
+  ],
+  "validated": {
+   "condition": "or",
+   "conditions": [
+    {
+     "condition": "and",
+     "conditions": [
+      {
+       "condition": "state",
+       "entity_id": [
+        "light.a",
+        "light.none"
+       ],
+       "state": "on",
+       "match": "all"
+      }
+     ]
+    },
+    {
+     "condition": "not",
+     "conditions": [
+      {
+       "condition": "template",
+       "value_template": {
+        "!template": "{{ 1 / 0 }}"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "disabled",
+  "yaml": "condition: state\nentity_id: light.none\nstate: 'on'\nenabled: false\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": null
+   }
+  ],
+  "validated": {
+   "condition": "state",
+   "entity_id": [
+    "light.none"
+   ],
+   "state": "on",
+   "enabled": false,
+   "match": "all"
+  }
+ },
+ {
+  "name": "disabled template",
+  "yaml": "condition: template\nvalue_template: \"{{ false }}\"\nenabled: \"{{ is_state('light.a', 'off') }}\"\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [],
+  "validated": {
+   "condition": "template",
+   "value_template": {
+    "!template": "{{ false }}"
+   },
+   "enabled": {
+    "!template": "{{ is_state('light.a', 'off') }}"
+   }
+  },
+  "from_config_error": "HomeAssistantError: Error rendering condition enabled template: TemplateError: Use of 'is_state' is not supported in limited templates"
+ },
+ {
+  "name": "enabled template error",
+  "yaml": "condition: template\nvalue_template: \"{{ false }}\"\nenabled: \"{{ 1 / 0 }}\"\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [],
+  "validated": {
+   "condition": "template",
+   "value_template": {
+    "!template": "{{ false }}"
+   },
+   "enabled": {
+    "!template": "{{ 1 / 0 }}"
+   }
+  },
+  "from_config_error": "HomeAssistantError: Error rendering condition enabled template: ZeroDivisionError: division by zero"
+ },
+ {
+  "name": "and disabled children",
+  "yaml": "or:\n  - condition: state\n    entity_id: light.none\n    state: 'on'\n    enabled: false\n  - \"{{ false }}\"\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "or",
+   "conditions": [
+    {
+     "condition": "state",
+     "entity_id": [
+      "light.none"
+     ],
+     "state": "on",
+     "enabled": false,
+     "match": "all"
+    },
+    {
+     "value_template": {
+      "!template": "{{ false }}"
+     },
+     "condition": "template"
+    }
+   ]
+  }
+ },
+ {
+  "name": "not disabled",
+  "yaml": "not:\n  - condition: state\n    entity_id: light.a\n    state: 'on'\n    enabled: false\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   }
+  ],
+  "validated": {
+   "condition": "not",
+   "conditions": [
+    {
+     "condition": "state",
+     "entity_id": [
+      "light.a"
+     ],
+     "state": "on",
+     "enabled": false,
+     "match": "all"
+    }
+   ]
+  }
+ },
+ {
+  "name": "sun after sunrise",
+  "yaml": "condition: sun\nafter: sunrise\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "at": "2026-06-15T13:00:00+00:00"
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "at": "2026-06-16T06:30:00+00:00"
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   }
+  ],
+  "validated": {
+   "condition": "sun",
+   "options": {
+    "after": "sunrise"
+   }
+  }
+ },
+ {
+  "name": "sun before sunset offset",
+  "yaml": "condition: sun\nbefore: sunset\nbefore_offset: '-02:00'\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "at": "2026-06-16T01:00:00+00:00"
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "at": "2026-06-16T03:00:00+00:00"
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "at": "2026-06-16T07:30:00+00:00"
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   }
+  ],
+  "validated": {
+   "condition": "sun",
+   "options": {
+    "before": "sunset",
+    "before_offset": {
+     "!timedelta": -7200.0
+    }
+   }
+  }
+ },
+ {
+  "name": "sun dark",
+  "yaml": "condition: sun\nafter: sunset\nbefore: sunrise\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "at": "2026-06-15T20:00:00+00:00"
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "at": "2026-06-16T05:00:00+00:00"
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   }
+  ],
+  "validated": {
+   "condition": "sun",
+   "options": {
+    "before": "sunrise",
+    "after": "sunset"
+   }
+  }
+ },
+ {
+  "name": "sun day",
+  "yaml": "condition: sun\nafter: sunrise\nafter_offset: '00:30'\nbefore: sunset\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "at": "2026-06-15T13:00:00+00:00"
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "at": "2026-06-15T12:50:00+00:00"
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "sun",
+   "options": {
+    "before": "sunset",
+    "after": "sunrise",
+    "after_offset": {
+     "!timedelta": 1800.0
+    }
+   }
+  }
+ },
+ {
+  "name": "sun options",
+  "yaml": "condition: sun\noptions:\n  after: sunset\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "at": "2026-06-16T05:00:00+00:00"
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "at": "2026-12-21T07:59:00+00:00"
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   }
+  ],
+  "validated": {
+   "condition": "sun",
+   "options": {
+    "after": "sunset"
+   }
+  }
+ },
+ {
+  "name": "zone",
+  "yaml": "condition: zone\nentity_id: [person.a, device_tracker.b]\nzone: zone.home\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   },
+   {
+    "step": {
+     "set": {
+      "person.a": [
+       "away",
+       {
+        "in_zones": []
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "zone",
+   "options": {
+    "entity_id": [
+     "person.a",
+     "device_tracker.b"
+    ],
+    "zone": [
+     "zone.home"
+    ]
+   }
+  }
+ },
+ {
+  "name": "zone any of zones",
+  "yaml": "condition: zone\nentity_id: device_tracker.far\nzone: [zone.home, zone.work]\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   },
+   {
+    "step": {
+     "set": {
+      "device_tracker.far": [
+       "x",
+       {
+        "latitude": 32.9001,
+        "longitude": -117.2001
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   }
+  ],
+  "validated": {
+   "condition": "zone",
+   "options": {
+    "entity_id": [
+     "device_tracker.far"
+    ],
+    "zone": [
+     "zone.home",
+     "zone.work"
+    ]
+   }
+  }
+ },
+ {
+  "name": "zone unavailable zone",
+  "yaml": "condition: zone\nentity_id: device_tracker.b\nzone: zone.off\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": false
+   }
+  ],
+  "validated": {
+   "condition": "zone",
+   "options": {
+    "entity_id": [
+     "device_tracker.b"
+    ],
+    "zone": [
+     "zone.off"
+    ]
+   }
+  }
+ },
+ {
+  "name": "zone errors",
+  "yaml": "condition: zone\nentity_id: [device_tracker.nogps, device_tracker.b]\nzone: [zone.home, zone.none]\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorContainer: In 'zone' condition: error matching device_tracker.nogps with zone.home: entity device_tracker.nogps has no 'latitude' attribute\nIn 'zone' condition: error matching device_tracker.nogps with zone.none: unknown zone zone.none\nIn 'zone' condition: error matching device_tracker.b with zone.none: unknown zone zone.none"
+   }
+  ],
+  "validated": {
+   "condition": "zone",
+   "options": {
+    "entity_id": [
+     "device_tracker.nogps",
+     "device_tracker.b"
+    ],
+    "zone": [
+     "zone.home",
+     "zone.none"
+    ]
+   }
+  }
+ },
+ {
+  "name": "zone errors match",
+  "yaml": "condition: zone\nentity_id: device_tracker.b\nzone: [zone.none, zone.home]\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "result": true
+   }
+  ],
+  "validated": {
+   "condition": "zone",
+   "options": {
+    "entity_id": [
+     "device_tracker.b"
+    ],
+    "zone": [
+     "zone.none",
+     "zone.home"
+    ]
+   }
+  }
+ },
+ {
+  "name": "zone unknown entity",
+  "yaml": "condition: zone\nentity_id: [device_tracker.unknown, person.none]\nzone: zone.home\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorContainer: In 'zone' condition: error matching person.none with zone.home: unknown entity person.none"
+   }
+  ],
+  "validated": {
+   "condition": "zone",
+   "options": {
+    "entity_id": [
+     "device_tracker.unknown",
+     "person.none"
+    ],
+    "zone": [
+     "zone.home"
+    ]
+   }
+  }
+ },
+ {
+  "name": "zone no longitude",
+  "yaml": "condition: zone\nentity_id: device_tracker.x\nzone: zone.home\n",
+  "states": {
+   "light.a": [
+    "on",
+    {
+     "brightness": 100,
+     "list": [
+      1,
+      2
+     ]
+    }
+   ],
+   "light.b": [
+    "off",
+    {}
+   ],
+   "sensor.t": [
+    "21.5",
+    {
+     "unit_of_measurement": "°C",
+     "level": 3,
+     "text": "x"
+    }
+   ],
+   "sensor.low": [
+    "10",
+    {}
+   ],
+   "sensor.high": [
+    "30",
+    {}
+   ],
+   "sensor.bad": [
+    "abc",
+    {}
+   ],
+   "sensor.unav": [
+    "unavailable",
+    {}
+   ],
+   "input_select.mode": [
+    "on",
+    {}
+   ],
+   "input_datetime.wake": [
+    "04:30:00",
+    {
+     "hour": 4,
+     "minute": 30,
+     "second": 0
+    }
+   ],
+   "input_datetime.empty": [
+    "unknown",
+    {}
+   ],
+   "time.alarm": [
+    "06:15:00",
+    {}
+   ],
+   "time.bad": [
+    "6pm",
+    {}
+   ],
+   "sensor.ts": [
+    "2026-06-15T11:30:00+00:00",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "sensor.ts_bad": [
+    "soon",
+    {
+     "device_class": "timestamp"
+    }
+   ],
+   "zone.home": [
+    "0",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "zone.work": [
+    "0",
+    {
+     "latitude": 32.9,
+     "longitude": -117.2,
+     "radius": 50
+    }
+   ],
+   "zone.off": [
+    "unavailable",
+    {
+     "latitude": 32.87336,
+     "longitude": -117.22743,
+     "radius": 100
+    }
+   ],
+   "person.a": [
+    "home",
+    {
+     "in_zones": [
+      "zone.home"
+     ]
+    }
+   ],
+   "device_tracker.b": [
+    "not_home",
+    {
+     "latitude": 32.8734,
+     "longitude": -117.2274,
+     "gps_accuracy": 10
+    }
+   ],
+   "device_tracker.far": [
+    "not_home",
+    {
+     "latitude": 33.5,
+     "longitude": -117.0
+    }
+   ],
+   "device_tracker.nogps": [
+    "home",
+    {}
+   ],
+   "device_tracker.unknown": [
+    "unknown",
+    {}
+   ]
+  },
+  "steps": [
+   {
+    "step": {
+     "set": {
+      "device_tracker.x": [
+       "home",
+       {
+        "latitude": 1
+       }
+      ]
+     }
+    }
+   },
+   {
+    "step": {
+     "check": null
+    },
+    "error": "ConditionErrorContainer: In 'zone' condition: error matching device_tracker.x with zone.home: entity device_tracker.x has no 'longitude' attribute"
+   }
+  ],
+  "validated": {
+   "condition": "zone",
+   "options": {
+    "entity_id": [
+     "device_tracker.x"
+    ],
+    "zone": [
+     "zone.home"
+    ]
+   }
+  }
+ }
+]

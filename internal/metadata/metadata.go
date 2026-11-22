@@ -85,3 +85,10 @@ func IntegrationDescriptions() []byte {
 	b, _ := File(CoreDomain, "integrations.json")
 	return b
 }
+
+// HasConditions reports whether an integration of the pinned release has
+// a condition platform.
+func HasConditions(domain string) bool {
+	_, ok := slices.BinarySearch(ConditionPlatforms, domain)
+	return ok
+}

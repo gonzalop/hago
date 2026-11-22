@@ -2,6 +2,7 @@ package script
 
 import (
 	"errors"
+	"github.com/gonzalop/hago/internal/automation/condition"
 
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/schema"
@@ -48,22 +49,17 @@ func isHalt(err error) bool {
 // even with continue_on_error.
 func isConfigurationError(err error) bool {
 	switch err.(type) {
-	case *schema.Invalid, *template.Error, *core.ServiceNotFound, *ConditionError:
+	case *schema.Invalid, *template.Error, *core.ServiceNotFound, condition.Error:
 		return true
 	}
 	return false
 }
 
-// ConditionError is exceptions.ConditionError.
-type ConditionError struct{ Msg string }
-
-func (e *ConditionError) Error() string { return e.Msg }
-
 // isHomeAssistantError reports a HomeAssistantError (or subclass).
 func isHomeAssistantError(err error) bool {
 	switch err.(type) {
 	case *core.HomeAssistantError, *core.TranslatedError, *core.ServiceValidationError, *core.ServiceNotFound,
-		*core.Unauthorized, *core.MaxLengthExceeded, *template.Error, *ConditionError:
+		*core.Unauthorized, *core.MaxLengthExceeded, *template.Error, condition.Error:
 		return true
 	}
 	return false

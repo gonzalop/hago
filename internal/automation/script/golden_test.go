@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"maps"
 	"os"
 	"slices"
 	"strings"
@@ -83,20 +84,30 @@ func jsonRepr(t *testing.T, raw json.RawMessage) string {
 type testConfig struct{}
 
 func (testConfig) Location() (float64, float64) { return 32.87336, -117.22743 }
+func (testConfig) Elevation() float64           { return 0 }
 func (testConfig) Units() *units.System         { return units.Metric }
 func (testConfig) TimeZone() string             { return "US/Pacific" }
 
-// fullPending are schema cases whose second pass needs the condition,
-// trigger or device automation validators (5b, 5d, 5j).
+// fullPending are schema cases whose second pass needs the trigger or
+// device automation validators (5d, 5j).
 var fullPending = map[string]bool{
-	"condition unknown": true, "wait for trigger": true, "wait for trigger sublist": true, "device": true,
-	"wait for trigger platform": true,
+	"wait for trigger": true, "wait for trigger sublist": true, "device": true, "wait for trigger platform": true,
+}
+
+// errString is the recorder's str() of an error: an Invalid's message,
+// else "<class>: <message>".
+func errString(err error) string {
+	if e, ok := err.(*core.HomeAssistantError); ok {
+		return "HomeAssistantError: " + e.Msg
+	}
+	return err.Error()
 }
 
 func TestValidateActionsGolden(t *testing.T) {
 	h := core.New(core.Options{})
 	v := cv.New(template.NewProductionEnv(h, testConfig{}, nil))
 	e := NewEngine(h, v, nil)
+	e.SetConfig(testConfig{})
 	var cases []struct {
 		Name, YAML   string
 		Static, Full *struct {
@@ -123,7 +134,7 @@ func TestValidateActionsGolden(t *testing.T) {
 			got, err := e.ValidateActions(static.(*pyval.List))
 			gotErr := ""
 			if err != nil {
-				gotErr = err.Error()
+				gotErr = errString(err)
 			}
 			match := gotErr == c.Full.Error
 			if match && err == nil {
@@ -133,7 +144,11 @@ func TestValidateActionsGolden(t *testing.T) {
 			case fullPending[c.Name] && match:
 				t.Errorf("pending case now matches; remove it from fullPending")
 			case !fullPending[c.Name] && !match:
-				t.Errorf("got %s / %q, want %s / %q", pyval.Repr(enc(got)), gotErr, jsonRepr(t, c.Full.Value), c.Full.Error)
+				var gotV any
+				if got != nil {
+					gotV = enc(got)
+				}
+				t.Errorf("got %s / %q, want %s / %q", pyval.Repr(gotV), gotErr, jsonRepr(t, c.Full.Value), c.Full.Error)
 			}
 		})
 	}
@@ -265,17 +280,14 @@ func replayRun(t *testing.T, c runCase) {
 	env := template.NewProductionEnv(h, testConfig{}, nil)
 	v := cv.New(env)
 	e := NewEngine(h, v, nil)
+	e.SetConfig(testConfig{})
 
 	var mu sync.Mutex
 	var calls, events []string
 	var results []string
 	services := map[string]string{}
-	for k, b := range mockServices {
-		services[k] = b
-	}
-	for k, b := range c.Services {
-		services[k] = b
-	}
+	maps.Copy(services, mockServices)
+	maps.Copy(services, c.Services)
 	for name, behavior := range services {
 		domain, svc, _ := strings.Cut(name, ".")
 		supports := core.ResponseNone

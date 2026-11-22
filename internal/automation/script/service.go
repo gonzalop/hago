@@ -3,6 +3,7 @@ package script
 import (
 	"context"
 	"fmt"
+	"github.com/gonzalop/hago/internal/automation/condition"
 	"strings"
 
 	"github.com/gonzalop/hago/internal/automation/cv"
@@ -96,7 +97,7 @@ func (e *Engine) renderTarget(conf any, vars map[string]any, target *pyval.Dict)
 		v, err := cv.CompEntityIDsOrUUIDs(ids)
 		if err == nil {
 			if l, isList := v.(*pyval.List); isList {
-				v, err = e.validateEntityIDs(l)
+				v, err = condition.ValidateEntityIDs(e.entities(), l)
 			}
 		}
 		if err != nil {
@@ -112,28 +113,6 @@ func (e *Engine) renderTarget(conf any, vars map[string]any, target *pyval.Dict)
 		_ = target.Set(entity.KeyExclude, v)
 	}
 	return nil
-}
-
-// validateEntityIDs is entity_registry.async_validate_entity_ids.
-func (e *Engine) validateEntityIDs(ids *pyval.List) (*pyval.List, error) {
-	out := pyval.NewList()
-	for _, x := range ids.Items {
-		id := x.(string)
-		if !core.ValidEntityID(id) {
-			var ent string
-			if reg := e.entities(); reg != nil {
-				if entry := reg.Get(id); entry != nil {
-					ent = entry.EntityID
-				}
-			}
-			if ent == "" {
-				return nil, schema.Errorf("Unknown entity registry entry " + id)
-			}
-			id = ent
-		}
-		out.Items = append(out.Items, id)
-	}
-	return out, nil
 }
 
 // callService is _async_step_call_service.

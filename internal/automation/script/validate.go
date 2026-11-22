@@ -6,18 +6,17 @@ import (
 	"github.com/gonzalop/hago/internal/schema"
 )
 
-// Validators are the second validation pass of the blocks an action
-// nests (condition.async_validate_conditions_config and friends). A nil
-// one returns the block unchanged.
+// Validators are the second validation pass of the trigger blocks and
+// device actions (trigger.async_validate_trigger_config and
+// device_action.async_validate_action_config). A nil one returns the
+// block unchanged.
 type Validators struct {
-	Conditions func(*pyval.List) (*pyval.List, error)
-	Condition  func(*pyval.Dict) (*pyval.Dict, error)
-	Triggers   func(*pyval.List) (*pyval.List, error)
-	Device     func(*pyval.Dict) (*pyval.Dict, error)
+	Triggers func(*pyval.List) (*pyval.List, error)
+	Device   func(*pyval.Dict) (*pyval.Dict, error)
 }
 
-// shortcut: until conditions (5b), triggers (5d) and device automations
-// (5j) are ported, their blocks keep their static validation.
+// shortcut: until triggers (5d) and device automations (5j) are ported,
+// their blocks keep their static validation.
 func (e *Engine) validators() Validators { return e.Validators }
 
 type blockKind int
@@ -112,10 +111,7 @@ func (e *Engine) ValidateAction(config *pyval.Dict) (*pyval.Dict, error) {
 		}
 		return vs.Device(config)
 	case cv.ActionCondition:
-		if vs.Condition == nil {
-			return config, nil
-		}
-		return vs.Condition(config)
+		return e.Cond.Validate(config)
 	}
 	l := nestedBlocks[t]
 	out := config.Copy()
@@ -134,10 +130,7 @@ func (e *Engine) validateBlock(kind blockKind, b *pyval.List) (*pyval.List, erro
 		}
 		return vs.Triggers(b)
 	case blockConditions:
-		if vs.Conditions == nil {
-			return b, nil
-		}
-		return vs.Conditions(b)
+		return e.Cond.ValidateList(b)
 	}
 	return e.ValidateActions(b)
 }

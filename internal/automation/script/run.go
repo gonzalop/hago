@@ -177,6 +177,8 @@ func (r *run) dispatch(ctx context.Context, action string) error {
 	switch action {
 	case cv.ActionCallService:
 		return r.callService(ctx)
+	case cv.ActionCondition:
+		return r.condition()
 	case cv.ActionDelay:
 		return r.delay(ctx)
 	case cv.ActionEvent:
@@ -192,7 +194,7 @@ func (r *run) dispatch(ctx context.Context, action string) error {
 	case cv.ActionVariables:
 		return r.variables()
 	}
-	// shortcut: conditions (5b), choose/if/repeat/parallel/waits (5c) and
+	// shortcut: choose/if/repeat/parallel/waits (5c) and
 	// device actions (5j) do not run yet.
 	return &core.HomeAssistantError{Msg: "hago does not run " + action + " actions yet"}
 }
