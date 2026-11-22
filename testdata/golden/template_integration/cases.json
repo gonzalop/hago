@@ -7335,5 +7335,1394 @@
     }
    }
   }
+ },
+ {
+  "name": "actions run",
+  "yaml": "template:\n  - select:\n      - name: Sink\n        options: \"{{ ['on', 'off', '5.0', '128-50', 'hs 30 60', 'pos 100', 'pos 0', 'pos 40', 'stop', 'tilt 100', 'pressed', 'opt-b', 'sw.sw'] }}\"\n        select_option: []\n      - name: Pick\n        options: \"{{ ['a', 'b'] }}\"\n        select_option:\n          - action: select.select_option\n            target: {entity_id: select.sink}\n            data: {option: \"opt-{{ option }}\"}\n  - switch:\n      - name: Sw\n        turn_on:\n          - action: select.select_option\n            target: {entity_id: select.sink}\n            data: {option: \"on\"}\n        turn_off:\n          - variables: {id: \"{{ this.entity_id | replace('switch', 'sw') }}\"}\n          - action: select.select_option\n            target: {entity_id: select.sink}\n            data: {option: \"{{ id }}\"}\n  - number:\n      - name: Num\n        min: 0\n        max: 10\n        step: 1\n        set_value:\n          - action: select.select_option\n            target: {entity_id: select.sink}\n            data: {option: \"{{ value }}\"}\n  - light:\n      - name: Lt\n        turn_on:\n          - action: select.select_option\n            target: {entity_id: select.sink}\n            data: {option: \"on\"}\n        turn_off:\n          - action: select.select_option\n            target: {entity_id: select.sink}\n            data: {option: \"off\"}\n        set_level:\n          - action: select.select_option\n            target: {entity_id: select.sink}\n            data: {option: \"{{ brightness }}-{{ brightness_pct }}\"}\n        set_hs:\n          - action: select.select_option\n            target: {entity_id: select.sink}\n            data: {option: \"hs {{ h }} {{ s }}\"}\n  - cover:\n      - name: Cv\n        set_cover_position:\n          - action: select.select_option\n            target: {entity_id: select.sink}\n            data: {option: \"pos {{ position }}\"}\n        stop_cover:\n          - action: select.select_option\n            target: {entity_id: select.sink}\n            data: {option: stop}\n        set_cover_tilt_position:\n          - action: select.select_option\n            target: {entity_id: select.sink}\n            data: {option: \"tilt {{ tilt }}\"}\n  - button:\n      - name: Bt\n        variables: {word: pressed}\n        press:\n          - action: select.select_option\n            target: {entity_id: select.sink}\n            data: {option: \"{{ word }}\"}\n",
+  "inputs": [
+   [
+    "sensor.c",
+    "20"
+   ],
+   [
+    "input_boolean.b",
+    "off"
+   ],
+   [
+    "input_text.t",
+    "hello"
+   ],
+   [
+    "sensor.src",
+    "7"
+   ]
+  ],
+  "steps": [
+   {
+    "step": null,
+    "logs": [],
+    "states": {
+     "button.bt": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bt"
+      }
+     },
+     "cover.cv": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "assumed_state": true,
+       "friendly_name": "Cv",
+       "supported_features": 255
+      }
+     },
+     "light.lt": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "assumed_state": true,
+       "friendly_name": "Lt",
+       "supported_features": 0
+      }
+     },
+     "number.num": {
+      "state": "unknown",
+      "attributes": {
+       "min": 0.0,
+       "max": 10.0,
+       "step": 1.0,
+       "mode": "auto",
+       "assumed_state": true,
+       "friendly_name": "Num"
+      }
+     },
+     "select.pick": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Pick"
+      }
+     },
+     "select.sink": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "on",
+        "off",
+        "5.0",
+        "128-50",
+        "hs 30 60",
+        "pos 100",
+        "pos 0",
+        "pos 40",
+        "stop",
+        "tilt 100",
+        "pressed",
+        "opt-b",
+        "sw.sw"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Sink"
+      }
+     },
+     "switch.sw": {
+      "state": "unknown",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Sw"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "switch",
+      "turn_on",
+      {
+       "entity_id": "switch.sw"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "button.bt": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bt"
+      }
+     },
+     "cover.cv": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "assumed_state": true,
+       "friendly_name": "Cv",
+       "supported_features": 255
+      }
+     },
+     "light.lt": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "assumed_state": true,
+       "friendly_name": "Lt",
+       "supported_features": 0
+      }
+     },
+     "number.num": {
+      "state": "unknown",
+      "attributes": {
+       "min": 0.0,
+       "max": 10.0,
+       "step": 1.0,
+       "mode": "auto",
+       "assumed_state": true,
+       "friendly_name": "Num"
+      }
+     },
+     "select.pick": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Pick"
+      }
+     },
+     "select.sink": {
+      "state": "on",
+      "attributes": {
+       "options": [
+        "on",
+        "off",
+        "5.0",
+        "128-50",
+        "hs 30 60",
+        "pos 100",
+        "pos 0",
+        "pos 40",
+        "stop",
+        "tilt 100",
+        "pressed",
+        "opt-b",
+        "sw.sw"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Sink"
+      }
+     },
+     "switch.sw": {
+      "state": "on",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Sw"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "switch",
+      "turn_off",
+      {
+       "entity_id": "switch.sw"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "button.bt": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bt"
+      }
+     },
+     "cover.cv": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "assumed_state": true,
+       "friendly_name": "Cv",
+       "supported_features": 255
+      }
+     },
+     "light.lt": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "assumed_state": true,
+       "friendly_name": "Lt",
+       "supported_features": 0
+      }
+     },
+     "number.num": {
+      "state": "unknown",
+      "attributes": {
+       "min": 0.0,
+       "max": 10.0,
+       "step": 1.0,
+       "mode": "auto",
+       "assumed_state": true,
+       "friendly_name": "Num"
+      }
+     },
+     "select.pick": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Pick"
+      }
+     },
+     "select.sink": {
+      "state": "sw.sw",
+      "attributes": {
+       "options": [
+        "on",
+        "off",
+        "5.0",
+        "128-50",
+        "hs 30 60",
+        "pos 100",
+        "pos 0",
+        "pos 40",
+        "stop",
+        "tilt 100",
+        "pressed",
+        "opt-b",
+        "sw.sw"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Sink"
+      }
+     },
+     "switch.sw": {
+      "state": "off",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Sw"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "number",
+      "set_value",
+      {
+       "entity_id": "number.num",
+       "value": 5
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "button.bt": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bt"
+      }
+     },
+     "cover.cv": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "assumed_state": true,
+       "friendly_name": "Cv",
+       "supported_features": 255
+      }
+     },
+     "light.lt": {
+      "state": "unknown",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "assumed_state": true,
+       "friendly_name": "Lt",
+       "supported_features": 0
+      }
+     },
+     "number.num": {
+      "state": "5.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 10.0,
+       "step": 1.0,
+       "mode": "auto",
+       "assumed_state": true,
+       "friendly_name": "Num"
+      }
+     },
+     "select.pick": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Pick"
+      }
+     },
+     "select.sink": {
+      "state": "5.0",
+      "attributes": {
+       "options": [
+        "on",
+        "off",
+        "5.0",
+        "128-50",
+        "hs 30 60",
+        "pos 100",
+        "pos 0",
+        "pos 40",
+        "stop",
+        "tilt 100",
+        "pressed",
+        "opt-b",
+        "sw.sw"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Sink"
+      }
+     },
+     "switch.sw": {
+      "state": "off",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Sw"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "light",
+      "turn_on",
+      {
+       "entity_id": "light.lt",
+       "brightness": 128
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "button.bt": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bt"
+      }
+     },
+     "cover.cv": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "assumed_state": true,
+       "friendly_name": "Cv",
+       "supported_features": 255
+      }
+     },
+     "light.lt": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": "hs",
+       "brightness": 128,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "assumed_state": true,
+       "friendly_name": "Lt",
+       "supported_features": 0
+      }
+     },
+     "number.num": {
+      "state": "5.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 10.0,
+       "step": 1.0,
+       "mode": "auto",
+       "assumed_state": true,
+       "friendly_name": "Num"
+      }
+     },
+     "select.pick": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Pick"
+      }
+     },
+     "select.sink": {
+      "state": "128-50",
+      "attributes": {
+       "options": [
+        "on",
+        "off",
+        "5.0",
+        "128-50",
+        "hs 30 60",
+        "pos 100",
+        "pos 0",
+        "pos 40",
+        "stop",
+        "tilt 100",
+        "pressed",
+        "opt-b",
+        "sw.sw"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Sink"
+      }
+     },
+     "switch.sw": {
+      "state": "off",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Sw"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "light",
+      "turn_on",
+      {
+       "entity_id": "light.lt",
+       "hs_color": [
+        30,
+        60
+       ]
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "button.bt": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bt"
+      }
+     },
+     "cover.cv": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "assumed_state": true,
+       "friendly_name": "Cv",
+       "supported_features": 255
+      }
+     },
+     "light.lt": {
+      "state": "on",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": "hs",
+       "brightness": 128,
+       "hs_color": [
+        30.0,
+        60.0
+       ],
+       "rgb_color": [
+        255,
+        178,
+        102
+       ],
+       "xy_color": [
+        0.501,
+        0.39
+       ],
+       "assumed_state": true,
+       "friendly_name": "Lt",
+       "supported_features": 0
+      }
+     },
+     "number.num": {
+      "state": "5.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 10.0,
+       "step": 1.0,
+       "mode": "auto",
+       "assumed_state": true,
+       "friendly_name": "Num"
+      }
+     },
+     "select.pick": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Pick"
+      }
+     },
+     "select.sink": {
+      "state": "hs 30 60",
+      "attributes": {
+       "options": [
+        "on",
+        "off",
+        "5.0",
+        "128-50",
+        "hs 30 60",
+        "pos 100",
+        "pos 0",
+        "pos 40",
+        "stop",
+        "tilt 100",
+        "pressed",
+        "opt-b",
+        "sw.sw"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Sink"
+      }
+     },
+     "switch.sw": {
+      "state": "off",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Sw"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "light",
+      "turn_off",
+      {
+       "entity_id": "light.lt"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "button.bt": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bt"
+      }
+     },
+     "cover.cv": {
+      "state": "unknown",
+      "attributes": {
+       "is_closed": null,
+       "assumed_state": true,
+       "friendly_name": "Cv",
+       "supported_features": 255
+      }
+     },
+     "light.lt": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "assumed_state": true,
+       "friendly_name": "Lt",
+       "supported_features": 0
+      }
+     },
+     "number.num": {
+      "state": "5.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 10.0,
+       "step": 1.0,
+       "mode": "auto",
+       "assumed_state": true,
+       "friendly_name": "Num"
+      }
+     },
+     "select.pick": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Pick"
+      }
+     },
+     "select.sink": {
+      "state": "off",
+      "attributes": {
+       "options": [
+        "on",
+        "off",
+        "5.0",
+        "128-50",
+        "hs 30 60",
+        "pos 100",
+        "pos 0",
+        "pos 40",
+        "stop",
+        "tilt 100",
+        "pressed",
+        "opt-b",
+        "sw.sw"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Sink"
+      }
+     },
+     "switch.sw": {
+      "state": "off",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Sw"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "set_cover_position",
+      {
+       "entity_id": "cover.cv",
+       "position": 40
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "button.bt": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bt"
+      }
+     },
+     "cover.cv": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 40,
+       "assumed_state": true,
+       "friendly_name": "Cv",
+       "supported_features": 255
+      }
+     },
+     "light.lt": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "assumed_state": true,
+       "friendly_name": "Lt",
+       "supported_features": 0
+      }
+     },
+     "number.num": {
+      "state": "5.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 10.0,
+       "step": 1.0,
+       "mode": "auto",
+       "assumed_state": true,
+       "friendly_name": "Num"
+      }
+     },
+     "select.pick": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Pick"
+      }
+     },
+     "select.sink": {
+      "state": "pos 40",
+      "attributes": {
+       "options": [
+        "on",
+        "off",
+        "5.0",
+        "128-50",
+        "hs 30 60",
+        "pos 100",
+        "pos 0",
+        "pos 40",
+        "stop",
+        "tilt 100",
+        "pressed",
+        "opt-b",
+        "sw.sw"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Sink"
+      }
+     },
+     "switch.sw": {
+      "state": "off",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Sw"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "open_cover",
+      {
+       "entity_id": "cover.cv"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "button.bt": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bt"
+      }
+     },
+     "cover.cv": {
+      "state": "open",
+      "attributes": {
+       "is_closed": false,
+       "current_position": 100,
+       "assumed_state": true,
+       "friendly_name": "Cv",
+       "supported_features": 255
+      }
+     },
+     "light.lt": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "assumed_state": true,
+       "friendly_name": "Lt",
+       "supported_features": 0
+      }
+     },
+     "number.num": {
+      "state": "5.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 10.0,
+       "step": 1.0,
+       "mode": "auto",
+       "assumed_state": true,
+       "friendly_name": "Num"
+      }
+     },
+     "select.pick": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Pick"
+      }
+     },
+     "select.sink": {
+      "state": "pos 100",
+      "attributes": {
+       "options": [
+        "on",
+        "off",
+        "5.0",
+        "128-50",
+        "hs 30 60",
+        "pos 100",
+        "pos 0",
+        "pos 40",
+        "stop",
+        "tilt 100",
+        "pressed",
+        "opt-b",
+        "sw.sw"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Sink"
+      }
+     },
+     "switch.sw": {
+      "state": "off",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Sw"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "close_cover",
+      {
+       "entity_id": "cover.cv"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "button.bt": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bt"
+      }
+     },
+     "cover.cv": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "assumed_state": true,
+       "friendly_name": "Cv",
+       "supported_features": 255
+      }
+     },
+     "light.lt": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "assumed_state": true,
+       "friendly_name": "Lt",
+       "supported_features": 0
+      }
+     },
+     "number.num": {
+      "state": "5.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 10.0,
+       "step": 1.0,
+       "mode": "auto",
+       "assumed_state": true,
+       "friendly_name": "Num"
+      }
+     },
+     "select.pick": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Pick"
+      }
+     },
+     "select.sink": {
+      "state": "pos 0",
+      "attributes": {
+       "options": [
+        "on",
+        "off",
+        "5.0",
+        "128-50",
+        "hs 30 60",
+        "pos 100",
+        "pos 0",
+        "pos 40",
+        "stop",
+        "tilt 100",
+        "pressed",
+        "opt-b",
+        "sw.sw"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Sink"
+      }
+     },
+     "switch.sw": {
+      "state": "off",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Sw"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "stop_cover",
+      {
+       "entity_id": "cover.cv"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "button.bt": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bt"
+      }
+     },
+     "cover.cv": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "assumed_state": true,
+       "friendly_name": "Cv",
+       "supported_features": 255
+      }
+     },
+     "light.lt": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "assumed_state": true,
+       "friendly_name": "Lt",
+       "supported_features": 0
+      }
+     },
+     "number.num": {
+      "state": "5.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 10.0,
+       "step": 1.0,
+       "mode": "auto",
+       "assumed_state": true,
+       "friendly_name": "Num"
+      }
+     },
+     "select.pick": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Pick"
+      }
+     },
+     "select.sink": {
+      "state": "stop",
+      "attributes": {
+       "options": [
+        "on",
+        "off",
+        "5.0",
+        "128-50",
+        "hs 30 60",
+        "pos 100",
+        "pos 0",
+        "pos 40",
+        "stop",
+        "tilt 100",
+        "pressed",
+        "opt-b",
+        "sw.sw"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Sink"
+      }
+     },
+     "switch.sw": {
+      "state": "off",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Sw"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "cover",
+      "set_cover_tilt_position",
+      {
+       "entity_id": "cover.cv",
+       "tilt_position": 100
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "button.bt": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Bt"
+      }
+     },
+     "cover.cv": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "current_tilt_position": 100,
+       "assumed_state": true,
+       "friendly_name": "Cv",
+       "supported_features": 255
+      }
+     },
+     "light.lt": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "assumed_state": true,
+       "friendly_name": "Lt",
+       "supported_features": 0
+      }
+     },
+     "number.num": {
+      "state": "5.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 10.0,
+       "step": 1.0,
+       "mode": "auto",
+       "assumed_state": true,
+       "friendly_name": "Num"
+      }
+     },
+     "select.pick": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Pick"
+      }
+     },
+     "select.sink": {
+      "state": "tilt 100",
+      "attributes": {
+       "options": [
+        "on",
+        "off",
+        "5.0",
+        "128-50",
+        "hs 30 60",
+        "pos 100",
+        "pos 0",
+        "pos 40",
+        "stop",
+        "tilt 100",
+        "pressed",
+        "opt-b",
+        "sw.sw"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Sink"
+      }
+     },
+     "switch.sw": {
+      "state": "off",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Sw"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "button",
+      "press",
+      {
+       "entity_id": "button.bt"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "button.bt": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "Bt"
+      }
+     },
+     "cover.cv": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "current_tilt_position": 100,
+       "assumed_state": true,
+       "friendly_name": "Cv",
+       "supported_features": 255
+      }
+     },
+     "light.lt": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "assumed_state": true,
+       "friendly_name": "Lt",
+       "supported_features": 0
+      }
+     },
+     "number.num": {
+      "state": "5.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 10.0,
+       "step": 1.0,
+       "mode": "auto",
+       "assumed_state": true,
+       "friendly_name": "Num"
+      }
+     },
+     "select.pick": {
+      "state": "unknown",
+      "attributes": {
+       "options": [
+        "a",
+        "b"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Pick"
+      }
+     },
+     "select.sink": {
+      "state": "pressed",
+      "attributes": {
+       "options": [
+        "on",
+        "off",
+        "5.0",
+        "128-50",
+        "hs 30 60",
+        "pos 100",
+        "pos 0",
+        "pos 40",
+        "stop",
+        "tilt 100",
+        "pressed",
+        "opt-b",
+        "sw.sw"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Sink"
+      }
+     },
+     "switch.sw": {
+      "state": "off",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Sw"
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "select",
+      "select_option",
+      {
+       "entity_id": "select.pick",
+       "option": "b"
+      }
+     ]
+    },
+    "logs": [],
+    "states": {
+     "button.bt": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "Bt"
+      }
+     },
+     "cover.cv": {
+      "state": "closed",
+      "attributes": {
+       "is_closed": true,
+       "current_position": 0,
+       "current_tilt_position": 100,
+       "assumed_state": true,
+       "friendly_name": "Cv",
+       "supported_features": 255
+      }
+     },
+     "light.lt": {
+      "state": "off",
+      "attributes": {
+       "supported_color_modes": [
+        "hs"
+       ],
+       "color_mode": null,
+       "brightness": null,
+       "hs_color": null,
+       "rgb_color": null,
+       "xy_color": null,
+       "assumed_state": true,
+       "friendly_name": "Lt",
+       "supported_features": 0
+      }
+     },
+     "number.num": {
+      "state": "5.0",
+      "attributes": {
+       "min": 0.0,
+       "max": 10.0,
+       "step": 1.0,
+       "mode": "auto",
+       "assumed_state": true,
+       "friendly_name": "Num"
+      }
+     },
+     "select.pick": {
+      "state": "b",
+      "attributes": {
+       "options": [
+        "a",
+        "b"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Pick"
+      }
+     },
+     "select.sink": {
+      "state": "opt-b",
+      "attributes": {
+       "options": [
+        "on",
+        "off",
+        "5.0",
+        "128-50",
+        "hs 30 60",
+        "pos 100",
+        "pos 0",
+        "pos 40",
+        "stop",
+        "tilt 100",
+        "pressed",
+        "opt-b",
+        "sw.sw"
+       ],
+       "assumed_state": true,
+       "friendly_name": "Sink"
+      }
+     },
+     "switch.sw": {
+      "state": "off",
+      "attributes": {
+       "assumed_state": true,
+       "friendly_name": "Sw"
+      }
+     }
+    }
+   }
+  ]
  }
 ]

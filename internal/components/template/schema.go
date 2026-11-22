@@ -5,6 +5,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/components/binarysensor"
 	"github.com/gonzalop/hago/internal/components/button"
 	"github.com/gonzalop/hago/internal/components/cover"
@@ -223,8 +224,8 @@ func validateAttributes(breadcrumb string, blocked []string) schema.Validator {
 }
 
 // anyValue accepts any value: options hago validates no further.
-// shortcut: actions (SCRIPT_SCHEMA), conditions and triggers are not
-// validated until the script engine (stage 5).
+// shortcut: conditions and triggers are not validated until they are
+// ported (5b, 5d); trigger-based sections' actions wait for 5m.
 func anyValue(v any) (any, error) { return v, nil }
 
 // schemas are the template integration's validators, bound to the
@@ -238,6 +239,7 @@ type schemas struct {
 func newSchemas(env *template.Env) *schemas {
 	f, opt, req := schema.F, schema.Optional, schema.Required
 	tpl := templateV(env)
+	act := cv.New(env).Script // cv.SCRIPT_SCHEMA
 	common := func(domain string, blocked []string) []schema.Field {
 		def := defaultNames[domain]
 		return []schema.Field{
@@ -280,26 +282,26 @@ func newSchemas(env *template.Env) *schemas {
 	}
 	switchCommon := []schema.Field{
 		f(opt("state"), tpl),
-		f(opt("turn_off"), anyValue),
-		f(opt("turn_on"), anyValue),
+		f(opt("turn_off"), act),
+		f(opt("turn_on"), act),
 	}
 	numberCommon := []schema.Field{
 		f(opt("device_class"), number.DeviceClassesSchema),
 		f(schema.Default("max", number.DefaultMaxValue), tpl),
 		f(schema.Default("min", number.DefaultMinValue), tpl),
-		f(req("set_value"), anyValue),
+		f(req("set_value"), act),
 		f(opt("state"), tpl),
 		f(schema.Default("step", number.DefaultStep), tpl),
 		f(opt("unit_of_measurement"), schema.String),
 	}
 	selectCommon := []schema.Field{
 		f(req("options"), tpl),
-		f(opt("select_option"), anyValue),
+		f(opt("select_option"), act),
 		f(opt("state"), tpl),
 	}
-	lightCommon := []schema.Field{f(req("turn_off"), anyValue), f(req("turn_on"), anyValue)}
+	lightCommon := []schema.Field{f(req("turn_off"), act), f(req("turn_on"), act)}
 	for _, k := range []string{"set_effect", "set_hs", "set_level", "set_rgb", "set_rgbw", "set_rgbww", "set_temperature", "set_xy"} {
-		lightCommon = append(lightCommon, f(opt(k), anyValue))
+		lightCommon = append(lightCommon, f(opt(k), act))
 	}
 	for _, k := range []string{"effect_list", "effect", "hs", "level", "max_mireds", "min_mireds", "rgb", "rgbw", "rgbww",
 		"state", "supports_transition", "temperature", "xy"} {
@@ -307,15 +309,15 @@ func newSchemas(env *template.Env) *schemas {
 	}
 	lightGroup := inclusiveGroup("effect", "effect", "effect_list", "set_effect")
 	coverCommon := []schema.Field{
-		f(schema.Inclusive("close_cover", "open_or_close"), anyValue),
-		f(schema.Inclusive("open_cover", "open_or_close"), anyValue),
+		f(schema.Inclusive("close_cover", "open_or_close"), act),
+		f(schema.Inclusive("open_cover", "open_or_close"), act),
 		f(opt("device_class"), cover.DeviceClassesSchema),
 		f(opt("position"), tpl),
 		f(opt("state"), tpl),
 		f(opt("tilt"), tpl),
-		f(opt("set_cover_position"), anyValue),
-		f(opt("stop_cover"), anyValue),
-		f(opt("set_cover_tilt_position"), anyValue),
+		f(opt("set_cover_position"), act),
+		f(opt("stop_cover"), act),
+		f(opt("set_cover_tilt_position"), act),
 	}
 	coverOne := schema.AtLeastOneKey("open_cover", "set_cover_position")
 	platform := map[string]schema.Validator{
@@ -323,7 +325,7 @@ func newSchemas(env *template.Env) *schemas {
 		"binary_sensor": dict(binaryCommon, common("binary_sensor", nil)),
 		"switch":        dict(switchCommon, optimistic, common("switch", []string{"device_class"})),
 		"button": dict([]schema.Field{
-			f(req("press"), anyValue),
+			f(req("press"), act),
 			f(opt("device_class"), button.DeviceClassesSchema),
 		}, common("button", []string{"device_class"})),
 		"number": dict(numberCommon, optimistic, common("number", numberBlocked)),
@@ -339,7 +341,7 @@ func newSchemas(env *template.Env) *schemas {
 		"binary_sensor": dict(binaryCommon, entryCommon),
 		"switch":        dict(switchCommon, entryCommon),
 		"button": dict([]schema.Field{
-			f(opt("press"), anyValue),
+			f(opt("press"), act),
 			f(opt("device_class"), button.DeviceClassesSchema),
 		}, entryCommon),
 		"number": dict(numberCommon, entryCommon),

@@ -1,0 +1,2954 @@
+[
+ {
+  "name": "event basic",
+  "sequence": "- event: test_event\n  alias: Fire\n  event_data:\n    hello: world\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "test_event",
+      "data": {
+       "hello": "world"
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step Fire"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "event template",
+  "sequence": "\n- event: test_event\n  event_data:\n    list: [\"{{ a }}\", 2]\n    dict: {\"{{ 'k' ~ a }}\": \"{{ b }}\"}\n    plain: \"{{ a + 1 }}\"\n  event_data_template:\n    extra: \"{{ b | upper }}\"\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "a": 1,
+      "b": "x"
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "test_event",
+      "data": {
+       "list": [
+        1,
+        2
+       ],
+       "dict": {
+        "k1": "x"
+       },
+       "plain": 2,
+       "extra": "X"
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step test_event"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "a": 1,
+        "b": "x"
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "event template error",
+  "sequence": "- event: test_event\n  event_data:\n    a: \"{{ 1 / 0 }}\"\n  event_data_template:\n    b: 2\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "test_event",
+      "data": {
+       "b": 2
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step test_event",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error rendering event data template: ZeroDivisionError: division by zero"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "service basic",
+  "sequence": "\n- action: test.ok\n  alias: Call it\n  data: {hello: world}\n  target: {entity_id: light.a}\n- service: test.ok\n  entity_id: light.b\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [
+     {
+      "service": "test.ok",
+      "data": {
+       "hello": "world",
+       "entity_id": [
+        "light.a"
+       ]
+      },
+      "context": true
+     },
+     {
+      "service": "test.ok",
+      "data": {
+       "entity_id": [
+        "light.b"
+       ]
+      },
+      "context": true
+     }
+    ],
+    "events": [
+     {
+      "type": "call_service",
+      "data": {
+       "domain": "test",
+       "service": "ok",
+       "service_data": {
+        "hello": "world",
+        "entity_id": [
+         "light.a"
+        ]
+       }
+      },
+      "context": true
+     },
+     {
+      "type": "call_service",
+      "data": {
+       "domain": "test",
+       "service": "ok",
+       "service_data": {
+        "entity_id": [
+         "light.b"
+        ]
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step Call it",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step call service"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "service templates",
+  "sequence": "\n- action: \"test.{{ svc }}\"\n  data:\n    msg: \"Hi {{ who }}\"\n    n: \"{{ 2 + 3 }}\"\n  data_template:\n    more: \"{{ [who] }}\"\n  target:\n    entity_id: [\"light.a\", \"{{ ent }}\"]\n    area_id: \"{{ area }}\"\n- action: test.ok\n  target: \"{{ {'device_id': 'abc'} }}\"\n- service_template: \"{{ 'test.ok' }}\"\n  data: \"{{ {'x': who} }}\"\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "svc": "ok",
+      "who": "Bob",
+      "ent": "light.b",
+      "area": "kitchen"
+     }
+    },
+    "calls": [
+     {
+      "service": "test.ok",
+      "data": {
+       "msg": "Hi Bob",
+       "n": 5,
+       "more": [
+        "Bob"
+       ],
+       "entity_id": [
+        "light.a",
+        "light.b"
+       ],
+       "area_id": "kitchen"
+      },
+      "context": true
+     },
+     {
+      "service": "test.ok",
+      "data": {
+       "device_id": "abc"
+      },
+      "context": true
+     },
+     {
+      "service": "test.ok",
+      "data": {
+       "x": "Bob"
+      },
+      "context": true
+     }
+    ],
+    "events": [
+     {
+      "type": "call_service",
+      "data": {
+       "domain": "test",
+       "service": "ok",
+       "service_data": {
+        "msg": "Hi Bob",
+        "n": 5,
+        "more": [
+         "Bob"
+        ],
+        "entity_id": [
+         "light.a",
+         "light.b"
+        ],
+        "area_id": "kitchen"
+       }
+      },
+      "context": true
+     },
+     {
+      "type": "call_service",
+      "data": {
+       "domain": "test",
+       "service": "ok",
+       "service_data": {
+        "device_id": "abc"
+       }
+      },
+      "context": true
+     },
+     {
+      "type": "call_service",
+      "data": {
+       "domain": "test",
+       "service": "ok",
+       "service_data": {
+        "x": "Bob"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step call service",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step call service",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step call service"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "svc": "ok",
+        "who": "Bob",
+        "ent": "light.b",
+        "area": "kitchen"
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "service bad name template",
+  "sequence": "- action: \"{{ 'nodot' }}\"\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step call service",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error executing script. Error for call_service at pos 1: Template rendered invalid service: nodot"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "error": "HomeAssistantError: Template rendered invalid service: nodot"
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "service bad entity template",
+  "sequence": "- action: test.ok\n  target:\n    entity_id: \"{{ 'nope' }}\"\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step call service",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error executing script. Error for call_service at pos 1: Template rendered invalid entity IDs: nope"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "error": "HomeAssistantError: Template rendered invalid entity IDs: nope"
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "service data not dict",
+  "sequence": "- action: test.ok\n  data: \"{{ [1] }}\"\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step call service",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error executing script. Error for call_service at pos 1: Error rendering data template: Result is not a Dictionary"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "error": "HomeAssistantError: Error rendering data template: Result is not a Dictionary"
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "service data error",
+  "sequence": "- action: test.ok\n  data:\n    a: \"{{ 1 / 0 }}\"\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step call service",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error executing script. Error for call_service at pos 1: Error rendering data template: ZeroDivisionError: division by zero"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "error": "HomeAssistantError: Error rendering data template: ZeroDivisionError: division by zero"
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "service response",
+  "sequence": "\n- action: test.resp\n  data: {x: 1}\n  response_variable: r\n- event: got\n  event_data: {r: \"{{ r }}\"}\n- action: test.only\n  response_variable: o\n- event: got\n  event_data: {o: \"{{ o }}\"}\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [
+     {
+      "service": "test.resp",
+      "data": {
+       "x": 1
+      },
+      "context": true
+     },
+     {
+      "service": "test.only",
+      "data": {},
+      "context": true
+     }
+    ],
+    "events": [
+     {
+      "type": "call_service",
+      "data": {
+       "domain": "test",
+       "service": "resp",
+       "service_data": {
+        "x": 1
+       }
+      },
+      "context": true
+     },
+     {
+      "type": "got",
+      "data": {
+       "r": {
+        "echo": {
+         "x": 1
+        }
+       }
+      },
+      "context": true
+     },
+     {
+      "type": "call_service",
+      "data": {
+       "domain": "test",
+       "service": "only",
+       "service_data": {}
+      },
+      "context": true
+     },
+     {
+      "type": "got",
+      "data": {
+       "o": {
+        "echo": {}
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step call service",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step got",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step call service",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step got"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "r": {
+         "echo": {
+          "x": 1
+         }
+        },
+        "o": {
+         "echo": {}
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "service only without response",
+  "sequence": "- action: test.only\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step call service",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error executing script. Invalid data for call_service at pos 1: Script requires 'response_variable' for response data for service call test.only"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "error": "Invalid: Script requires 'response_variable' for response data for service call test.only"
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "service none with response",
+  "sequence": "- action: test.none\n  response_variable: r\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step call service",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error executing script. Invalid data for call_service at pos 1: Script does not support 'response_variable' for service 'test.none' which does not support response data."
+    ],
+    "results": [
+     {
+      "run": 1,
+      "error": "Invalid: Script does not support 'response_variable' for service 'test.none' which does not support response data."
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "service not found",
+  "sequence": "- action: test.missing\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step call service",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error executing script. Service not found for call_service at pos 1: Action test.missing not found"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "error": "ServiceNotFound: Action test.missing not found"
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "service not found continue",
+  "sequence": "- action: test.missing\n  continue_on_error: true\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step call service",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error executing script. Service not found for call_service at pos 1: Action test.missing not found"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "error": "ServiceNotFound: Action test.missing not found"
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "service error",
+  "sequence": "- action: test.error\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [
+     {
+      "service": "test.error",
+      "data": {},
+      "context": true
+     }
+    ],
+    "events": [
+     {
+      "type": "call_service",
+      "data": {
+       "domain": "test",
+       "service": "error",
+       "service_data": {}
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step call service",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error executing script. Error for call_service at pos 1: boom"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "error": "HomeAssistantError: boom"
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "service error continue",
+  "sequence": "- action: test.error\n  continue_on_error: true\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [
+     {
+      "service": "test.error",
+      "data": {},
+      "context": true
+     }
+    ],
+    "events": [
+     {
+      "type": "call_service",
+      "data": {
+       "domain": "test",
+       "service": "error",
+       "service_data": {}
+      },
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step call service",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error executing script. Error for call_service at pos 1: boom",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "service unexpected continue",
+  "sequence": "- action: test.unexpected\n  continue_on_error: true\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [
+     {
+      "service": "test.unexpected",
+      "data": {},
+      "context": true
+     }
+    ],
+    "events": [
+     {
+      "type": "call_service",
+      "data": {
+       "domain": "test",
+       "service": "unexpected",
+       "service_data": {}
+      },
+      "context": true
+     },
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step call service",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error executing script. Error for call_service at pos 1: bad",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "scene",
+  "sequence": "- scene: scene.night\n",
+  "options": {},
+  "services": {
+   "scene.turn_on": "ok"
+  },
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [
+     {
+      "service": "scene.turn_on",
+      "data": {
+       "entity_id": "scene.night"
+      },
+      "context": true
+     }
+    ],
+    "events": [
+     {
+      "type": "call_service",
+      "data": {
+       "domain": "scene",
+       "service": "turn_on",
+       "service_data": {
+        "entity_id": "scene.night"
+       }
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step activate scene"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "delay basic",
+  "sequence": "- delay: 5\n  alias: Wait\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step Wait"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "Wait"
+   },
+   {
+    "step": {
+     "advance": 4
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 1,
+    "last_action": "Wait"
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "delay zero",
+  "sequence": "- delay: 0\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step delay 0:00:00",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "delay template",
+  "sequence": "- delay: \"{{ d }}\"\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "d": "00:00:03"
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step delay 0:00:03"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:03"
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "d": "00:00:03"
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "delay template seconds",
+  "sequence": "- delay: \"{{ d }}\"\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "d": 2
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step delay 0:00:02"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:02"
+   },
+   {
+    "step": {
+     "advance": 2
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "d": 2
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "delay template invalid",
+  "sequence": "- event: before\n- delay: \"{{ d }}\"\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "d": "soon"
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "before",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step before",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error rendering Test Name delay template: offset soon should be format 'HH:MM', 'HH:MM:SS' or 'HH:MM:SS.F'"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "d": "soon"
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "delay template complex",
+  "sequence": "- delay:\n    seconds: \"{{ s }}\"\n    minutes: 1\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "s": 5
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step delay 0:01:05"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:01:05"
+   },
+   {
+    "step": {
+     "advance": 64
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:01:05"
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "s": 5
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "delay template complex invalid",
+  "sequence": "- delay:\n    seconds: \"{{ s }}\"\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "s": "x"
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error rendering Test Name delay template: expected float at 'seconds'"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "s": "x"
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "delay stop",
+  "sequence": "- delay: 10\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step delay 0:00:10"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:10"
+   },
+   {
+    "step": {
+     "advance": 2
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:10"
+   },
+   {
+    "step": {
+     "stop": true
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "advance": 10
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "stop",
+  "sequence": "- event: a\n- stop: Done here\n- event: b\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "a",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step a",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Stop script sequence: Done here"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "stop response",
+  "sequence": "- variables:\n    out: {a: 1}\n- stop: Done\n  response_variable: out\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step assigning variables",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Stop script sequence: Done"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": {
+        "a": 1
+       },
+       "variables": {
+        "out": {
+         "a": 1
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "stop response undefined",
+  "sequence": "- stop: Done\n  response_variable: nope\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Stop script sequence: Done"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "stop error",
+  "sequence": "- stop: Broken\n  error: true\n- event: b\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Error script sequence: Broken"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "stop in sequence",
+  "sequence": "- sequence:\n    - variables: {r: {x: 2}}\n    - stop: inner\n      response_variable: r\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Sequence action at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Sequence action at step 1: Executing step assigning variables",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Sequence action at step 1: Stop script sequence: inner"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": {
+        "x": 2
+       },
+       "variables": {
+        "r": {
+         "x": 2
+        }
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "variables",
+  "sequence": "\n- variables:\n    a: 1\n    b: \"{{ a + 1 }}\"\n    c: [\"{{ b * 2 }}\"]\n- event: vars\n  event_data: {a: \"{{ a }}\", b: \"{{ b }}\", c: \"{{ c }}\", d: \"{{ d }}\"}\n- variables:\n    a: \"{{ a + 10 }}\"\n- event: vars\n  event_data: {a: \"{{ a }}\"}\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "d": "run"
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "vars",
+      "data": {
+       "a": 1,
+       "b": 2,
+       "c": [
+        4
+       ],
+       "d": "run"
+      },
+      "context": true
+     },
+     {
+      "type": "vars",
+      "data": {
+       "a": 11
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step assigning variables",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step vars",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step assigning variables",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step vars"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "d": "run",
+        "a": 11,
+        "b": 2,
+        "c": [
+         4
+        ]
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "script variables",
+  "sequence": "- event: vars\n  event_data: {x: \"{{ x }}\", y: \"{{ y }}\", z: \"{{ z }}\"}\n",
+  "options": {
+   "variables": "x: 1\ny: \"{{ x + 1 }}\"\nz: \"{{ y * 10 }}\"\n"
+  },
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "vars",
+      "data": {
+       "x": 1,
+       "y": 2,
+       "z": 20
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step vars"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "x": 1,
+        "y": 2,
+        "z": 20
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "x": 5
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "vars",
+      "data": {
+       "x": 5,
+       "y": 6,
+       "z": 60
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step vars"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "x": 5,
+        "y": 6,
+        "z": 60
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "y": 7
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "vars",
+      "data": {
+       "x": 1,
+       "y": 7,
+       "z": 70
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step vars"
+    ],
+    "results": [
+     {
+      "run": 3,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "y": 7,
+        "x": 1,
+        "z": 70
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "script variables error",
+  "sequence": "- event: vars\n",
+  "options": {
+   "variables": "x: \"{{ 1 / 0 }}\"\n"
+  },
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error rendering variables: ZeroDivisionError: division by zero"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "error": "TemplateError: ZeroDivisionError: division by zero"
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "variables in sequence",
+  "sequence": "\n- variables: {outer: 1}\n- sequence:\n    - variables: {outer: 2, inner: 3}\n    - event: in\n      event_data: {outer: \"{{ outer }}\", inner: \"{{ inner }}\"}\n- event: out\n  event_data: {outer: \"{{ outer }}\", inner: \"{{ inner | default('none') }}\"}\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "in",
+      "data": {
+       "outer": 2,
+       "inner": 3
+      },
+      "context": true
+     },
+     {
+      "type": "out",
+      "data": {
+       "outer": 2,
+       "inner": 3
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step assigning variables",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Sequence action at step 2: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Sequence action at step 2: Executing step assigning variables",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Sequence action at step 2: Executing step in",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step out"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "outer": 2,
+        "inner": 3
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "disabled",
+  "sequence": "\n- event: a\n  enabled: false\n- event: b\n  enabled: \"{{ flag }}\"\n- event: c\n  alias: Gated\n  enabled: \"{{ is_state('input_boolean.x', 'on') }}\"\n- event: d\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "flag": true
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "b",
+      "data": {},
+      "context": true
+     },
+     {
+      "type": "d",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Skipped disabled step event",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step b",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Skipped disabled step Gated",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step d"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "flag": true
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "set": [
+      "input_boolean.x",
+      "on"
+     ]
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": {
+      "flag": false
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "c",
+      "data": {},
+      "context": true
+     },
+     {
+      "type": "d",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Skipped disabled step event",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Skipped disabled step event",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step Gated",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step d"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "flag": false
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "enabled error",
+  "sequence": "- event: a\n  enabled: \"{{ 1 / 0 }}\"\n- event: b\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Error executing script. Error rendering template for event at pos 1: ZeroDivisionError: division by zero"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "error": "TemplateError: ZeroDivisionError: division by zero"
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "conversation response",
+  "sequence": "\n- set_conversation_response: \"Hello {{ who }}\"\n- sequence:\n    - set_conversation_response: \"Inner\"\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "who": "you"
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step setting conversation response",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Sequence action at step 2: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Sequence action at step 2: Executing step setting conversation response",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "Inner",
+       "service_response": null,
+       "variables": {
+        "who": "you"
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "conversation response none",
+  "sequence": "- set_conversation_response: hi\n- set_conversation_response:\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step setting conversation response",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step setting conversation response"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": null,
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "conversation response stop",
+  "sequence": "- sequence:\n    - set_conversation_response: nested\n    - stop: s\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Sequence action at step 1: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Sequence action at step 1: Executing step setting conversation response",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Sequence action at step 1: Stop script sequence: s"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "nested",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "mode single",
+  "sequence": "- event: start\n- delay: 5\n- event: end\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "start",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step start",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step delay 0:00:05"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:05"
+   },
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "WARNING homeassistant.helpers.script.test_name: Test Name: Already running"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": null
+     }
+    ],
+    "running": 1,
+    "last_action": "delay 0:00:05"
+   },
+   {
+    "step": {
+     "advance": 5
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "end",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step end"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "start",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step start",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step delay 0:00:05"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:05"
+   },
+   {
+    "step": {
+     "advance": 5
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "end",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step end"
+    ],
+    "results": [
+     {
+      "run": 3,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "mode single silent",
+  "sequence": "- delay: 5\n",
+  "options": {
+   "max_exceeded": "silent"
+  },
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step delay 0:00:05"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:05"
+   },
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [
+     {
+      "run": 2,
+      "result": null
+     }
+    ],
+    "running": 1,
+    "last_action": "delay 0:00:05"
+   },
+   {
+    "step": {
+     "advance": 5
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "mode single error level",
+  "sequence": "- delay: 5\n",
+  "options": {
+   "max_exceeded": "error"
+  },
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step delay 0:00:05"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:05"
+   },
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "ERROR homeassistant.helpers.script.test_name: Test Name: Already running"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": null
+     }
+    ],
+    "running": 1,
+    "last_action": "delay 0:00:05"
+   },
+   {
+    "step": {
+     "advance": 5
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "mode restart",
+  "sequence": "- event: start\n  event_data: {n: \"{{ n }}\"}\n- delay: 5\n- event: end\n  event_data: {n: \"{{ n }}\"}\n",
+  "options": {
+   "mode": "restart"
+  },
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "n": 1
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "start",
+      "data": {
+       "n": 1
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step start",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step delay 0:00:05"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:05"
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:05"
+   },
+   {
+    "step": {
+     "run": {
+      "n": 2
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "start",
+      "data": {
+       "n": 2
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Restarting",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step start",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step delay 0:00:05"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "n": 1
+       }
+      }
+     }
+    ],
+    "running": 1,
+    "last_action": "delay 0:00:05"
+   },
+   {
+    "step": {
+     "advance": 3
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:05"
+   },
+   {
+    "step": {
+     "advance": 2
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "end",
+      "data": {
+       "n": 2
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step end"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "n": 2
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "mode queued",
+  "sequence": "- event: start\n  event_data: {n: \"{{ n }}\"}\n- delay: 5\n- event: end\n  event_data: {n: \"{{ n }}\"}\n",
+  "options": {
+   "mode": "queued",
+   "max": 2
+  },
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "n": 1
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "start",
+      "data": {
+       "n": 1
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step start",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step delay 0:00:05"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:05"
+   },
+   {
+    "step": {
+     "run": {
+      "n": 2
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 2,
+    "last_action": "delay 0:00:05"
+   },
+   {
+    "step": {
+     "run": {
+      "n": 3
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "WARNING homeassistant.helpers.script.test_name: Test Name: Maximum number of runs exceeded"
+    ],
+    "results": [
+     {
+      "run": 3,
+      "result": null
+     }
+    ],
+    "running": 2,
+    "last_action": "delay 0:00:05"
+   },
+   {
+    "step": {
+     "advance": 5
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "end",
+      "data": {
+       "n": 1
+      },
+      "context": true
+     },
+     {
+      "type": "start",
+      "data": {
+       "n": 2
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step end",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step start",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step delay 0:00:05"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "n": 1
+       }
+      }
+     }
+    ],
+    "running": 1,
+    "last_action": "delay 0:00:05"
+   },
+   {
+    "step": {
+     "advance": 5
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "end",
+      "data": {
+       "n": 2
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step end"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "n": 2
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "mode queued stop",
+  "sequence": "- event: start\n  event_data: {n: \"{{ n }}\"}\n- delay: 5\n",
+  "options": {
+   "mode": "queued"
+  },
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "n": 1
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "start",
+      "data": {
+       "n": 1
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step start",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step delay 0:00:05"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:05"
+   },
+   {
+    "step": {
+     "run": {
+      "n": 2
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 2,
+    "last_action": "delay 0:00:05"
+   },
+   {
+    "step": {
+     "stop": true
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "n": 1
+       }
+      }
+     },
+     {
+      "run": 2,
+      "error": "CancelledError"
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "advance": 5
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "mode parallel",
+  "sequence": "- event: start\n  event_data: {n: \"{{ n }}\"}\n- delay: \"{{ n }}\"\n- event: end\n  event_data: {n: \"{{ n }}\"}\n",
+  "options": {
+   "mode": "parallel",
+   "max": 2
+  },
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": {
+      "n": 4
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "start",
+      "data": {
+       "n": 4
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step start",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step delay 0:00:04"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "delay 0:00:04"
+   },
+   {
+    "step": {
+     "run": {
+      "n": 2
+     }
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "start",
+      "data": {
+       "n": 2
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step start",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step delay 0:00:02"
+    ],
+    "results": [],
+    "running": 2,
+    "last_action": "delay 0:00:02"
+   },
+   {
+    "step": {
+     "run": {
+      "n": 1
+     }
+    },
+    "calls": [],
+    "events": [],
+    "logs": [
+     "WARNING homeassistant.helpers.script.test_name: Test Name: Maximum number of runs exceeded"
+    ],
+    "results": [
+     {
+      "run": 3,
+      "result": null
+     }
+    ],
+    "running": 2,
+    "last_action": "delay 0:00:02"
+   },
+   {
+    "step": {
+     "advance": 2
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "end",
+      "data": {
+       "n": 2
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step end"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "n": 2
+       }
+      }
+     }
+    ],
+    "running": 1,
+    "last_action": "end"
+   },
+   {
+    "step": {
+     "advance": 2
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "end",
+      "data": {
+       "n": 4
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step end"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {
+        "n": 4
+       }
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "stop during service",
+  "sequence": "- action: test.slow\n- event: after\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [
+     {
+      "service": "test.slow",
+      "data": {},
+      "context": true
+     }
+    ],
+    "events": [
+     {
+      "type": "call_service",
+      "data": {
+       "domain": "test",
+       "service": "slow",
+       "service_data": {}
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step call service"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "call service"
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 1,
+    "last_action": "call service"
+   },
+   {
+    "step": {
+     "stop": true
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [
+     {
+      "run": 1,
+      "error": "CancelledError"
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "advance": 10
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "restart during service",
+  "sequence": "- event: start\n- action: test.slow\n- event: after\n",
+  "options": {
+   "mode": "restart"
+  },
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [
+     {
+      "service": "test.slow",
+      "data": {},
+      "context": true
+     }
+    ],
+    "events": [
+     {
+      "type": "start",
+      "data": {},
+      "context": true
+     },
+     {
+      "type": "call_service",
+      "data": {
+       "domain": "test",
+       "service": "slow",
+       "service_data": {}
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step start",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step call service"
+    ],
+    "results": [],
+    "running": 1,
+    "last_action": "call service"
+   },
+   {
+    "step": {
+     "advance": 1
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 1,
+    "last_action": "call service"
+   },
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [
+     {
+      "service": "test.slow",
+      "data": {},
+      "context": true
+     }
+    ],
+    "events": [
+     {
+      "type": "start",
+      "data": {},
+      "context": true
+     },
+     {
+      "type": "call_service",
+      "data": {
+       "domain": "test",
+       "service": "slow",
+       "service_data": {}
+      },
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Restarting",
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step start",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step call service"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "error": "CancelledError"
+     }
+    ],
+    "running": 1,
+    "last_action": "call service"
+   },
+   {
+    "step": {
+     "advance": 10
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "after",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step after"
+    ],
+    "results": [
+     {
+      "run": 2,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ },
+ {
+  "name": "unsupported later",
+  "sequence": "- event: a\n",
+  "options": {},
+  "services": {},
+  "steps": [
+   {
+    "step": {
+     "run": null
+    },
+    "calls": [],
+    "events": [
+     {
+      "type": "a",
+      "data": {},
+      "context": true
+     }
+    ],
+    "logs": [
+     "INFO homeassistant.helpers.script.test_name: Test Name: Running test script",
+     "DEBUG homeassistant.helpers.script.test_name: Test Name: Executing step a"
+    ],
+    "results": [
+     {
+      "run": 1,
+      "result": {
+       "conversation_response": "!undefined",
+       "service_response": null,
+       "variables": {}
+      }
+     }
+    ],
+    "running": 0,
+    "last_action": null
+   },
+   {
+    "step": {
+     "stop": true
+    },
+    "calls": [],
+    "events": [],
+    "logs": [],
+    "results": [],
+    "running": 0,
+    "last_action": null
+   }
+  ]
+ }
+]

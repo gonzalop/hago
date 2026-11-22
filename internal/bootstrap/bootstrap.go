@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/gonzalop/hago/internal/automation/script"
 	"log/slog"
 	"net/netip"
 	"os"
@@ -158,6 +159,7 @@ func Start(o Options) (*Instance, error) {
 	if err := reg.Load(); err != nil {
 		return nil, err
 	}
+	script.Shared(h).SetEntities(reg.Entities)
 	cfg := coreconfig.New(h, coreconfig.Options{Issues: reg.Issues})
 	if err := processCoreConfig(cfg, yamlCfg, o.Log); err != nil {
 		return nil, err

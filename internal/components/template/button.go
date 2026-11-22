@@ -23,12 +23,12 @@ func newButton(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string) *
 	b.Attr.ShouldPoll = entity.Set(false)
 	dc, _ := conf.GetStr("device_class")
 	b.Attr.DeviceClass = entity.Set(optStr(dc))
-	b.scripts = scriptOptions(conf, "press")
+	b.scripts = b.addScripts(conf, "press")
 	return b
 }
 
 // Press implements button.Presser (async_press).
-func (b *Button) Press(context.Context) error { return b.runScript("press") }
+func (b *Button) Press(ctx context.Context) error { return b.runScript(ctx, "press", nil) }
 
 func (b *Button) restoredSet() bool                      { return false }
 func (b *Button) restoreLastStateState(*core.State) bool { return true }

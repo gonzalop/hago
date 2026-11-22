@@ -1,0 +1,2049 @@
+[
+ {
+  "name": "service basic",
+  "yaml": "- action: light.turn_on\n  target: {entity_id: light.a}\n",
+  "static": {
+   "value": [
+    {
+     "action": "light.turn_on",
+     "target": {
+      "entity_id": [
+       "light.a"
+      ]
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "action": "light.turn_on",
+     "target": {
+      "entity_id": [
+       "light.a"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "service legacy key",
+  "yaml": "- service: Light.Turn_On\n  entity_id: light.a\n",
+  "static": {
+   "value": [
+    {
+     "entity_id": [
+      "light.a"
+     ],
+     "action": "light.turn_on"
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "entity_id": [
+      "light.a"
+     ],
+     "action": "light.turn_on"
+    }
+   ]
+  }
+ },
+ {
+  "name": "service both keys",
+  "yaml": "- service: light.turn_on\n  action: light.turn_off\n",
+  "static": {
+   "error": "Cannot specify both 'service' and 'action'. Please use 'action' only. at '[0]'"
+  }
+ },
+ {
+  "name": "service template name",
+  "yaml": "- action: \"{{ 'light.' ~ x }}\"\n",
+  "static": {
+   "value": [
+    {
+     "action": {
+      "!template": "{{ 'light.' ~ x }}"
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "action": {
+      "!template": "{{ 'light.' ~ x }}"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "service static template name",
+  "yaml": "- service_template: light.turn_on\n",
+  "static": {
+   "value": [
+    {
+     "service_template": "light.turn_on"
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "service_template": "light.turn_on"
+    }
+   ]
+  }
+ },
+ {
+  "name": "service template exclusive",
+  "yaml": "- action: light.turn_on\n  service_template: light.turn_off\n",
+  "static": {
+   "error": "two or more values in the same group of exclusion 'service name' at '[0][<service name>]'"
+  }
+ },
+ {
+  "name": "service bad name",
+  "yaml": "- action: turn_on\n",
+  "static": {
+   "error": "Service turn_on does not match format <domain>.<name> at '[0].action'"
+  }
+ },
+ {
+  "name": "service data",
+  "yaml": "\n- action: notify.x\n  alias: Tell\n  continue_on_error: true\n  enabled: \"{{ true }}\"\n  data:\n    message: \"Hi {{ name }}\"\n    count: 3\n    nested: [a, \"{{ b }}\", {c: \"{{ d }}\"}]\n  data_template:\n    title: t\n  response_variable: resp\n  metadata: {}\n",
+  "static": {
+   "value": [
+    {
+     "action": "notify.x",
+     "alias": "Tell",
+     "continue_on_error": true,
+     "enabled": {
+      "!template": "{{ true }}"
+     },
+     "data": {
+      "message": {
+       "!template": "Hi {{ name }}"
+      },
+      "count": 3,
+      "nested": [
+       "a",
+       {
+        "!template": "{{ b }}"
+       },
+       {
+        "c": {
+         "!template": "{{ d }}"
+        }
+       }
+      ]
+     },
+     "data_template": {
+      "title": "t"
+     },
+     "response_variable": "resp"
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "action": "notify.x",
+     "alias": "Tell",
+     "continue_on_error": true,
+     "enabled": {
+      "!template": "{{ true }}"
+     },
+     "data": {
+      "message": {
+       "!template": "Hi {{ name }}"
+      },
+      "count": 3,
+      "nested": [
+       "a",
+       {
+        "!template": "{{ b }}"
+       },
+       {
+        "c": {
+         "!template": "{{ d }}"
+        }
+       }
+      ]
+     },
+     "data_template": {
+      "title": "t"
+     },
+     "response_variable": "resp"
+    }
+   ]
+  }
+ },
+ {
+  "name": "service data template string",
+  "yaml": "- action: notify.x\n  data: \"{{ {'a': 1} }}\"\n",
+  "static": {
+   "value": [
+    {
+     "action": "notify.x",
+     "data": {
+      "!template": "{{ {'a': 1} }}"
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "action": "notify.x",
+     "data": {
+      "!template": "{{ {'a': 1} }}"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "service bad template",
+  "yaml": "- action: notify.x\n  data:\n    message: \"{{ x \"\n",
+  "static": {
+   "error": "invalid template (TemplateSyntaxError: unexpected end of template, expected 'end of print statement'.) at '[0].data.message'"
+  }
+ },
+ {
+  "name": "service target template",
+  "yaml": "- action: light.turn_on\n  target: \"{{ {'entity_id': 'light.a'} }}\"\n",
+  "static": {
+   "value": [
+    {
+     "action": "light.turn_on",
+     "target": {
+      "!template": "{{ {'entity_id': 'light.a'} }}"
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "action": "light.turn_on",
+     "target": {
+      "!template": "{{ {'entity_id': 'light.a'} }}"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "service target lists",
+  "yaml": "\n- action: light.turn_on\n  target:\n    entity_id: [light.a, \"{{ e }}\"]\n    device_id: abc\n    area_id: [kitchen, \"{{ a }}\"]\n    floor_id: none\n    label_id: \"{{ l }}\"\n",
+  "static": {
+   "value": [
+    {
+     "action": "light.turn_on",
+     "target": {
+      "entity_id": [
+       "light.a",
+       {
+        "!template": "{{ e }}"
+       }
+      ],
+      "device_id": [
+       "abc"
+      ],
+      "area_id": [
+       "kitchen",
+       {
+        "!template": "{{ a }}"
+       }
+      ],
+      "floor_id": "none",
+      "label_id": {
+       "!template": "{{ l }}"
+      }
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "action": "light.turn_on",
+     "target": {
+      "entity_id": [
+       "light.a",
+       {
+        "!template": "{{ e }}"
+       }
+      ],
+      "device_id": [
+       "abc"
+      ],
+      "area_id": [
+       "kitchen",
+       {
+        "!template": "{{ a }}"
+       }
+      ],
+      "floor_id": "none",
+      "label_id": {
+       "!template": "{{ l }}"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "service target entity csv",
+  "yaml": "- action: light.turn_on\n  target:\n    entity_id: light.a, Light.B\n",
+  "static": {
+   "value": [
+    {
+     "action": "light.turn_on",
+     "target": {
+      "entity_id": [
+       "light.a",
+       "light.b"
+      ]
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "action": "light.turn_on",
+     "target": {
+      "entity_id": [
+       "light.a",
+       "light.b"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "service target uuid",
+  "yaml": "- action: light.turn_on\n  target:\n    entity_id: 0123456789abcdef0123456789abcdef\n",
+  "static": {
+   "value": [
+    {
+     "action": "light.turn_on",
+     "target": {
+      "entity_id": [
+       "0123456789abcdef0123456789abcdef"
+      ]
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "action": "light.turn_on",
+     "target": {
+      "entity_id": [
+       "0123456789abcdef0123456789abcdef"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "service target bad entity",
+  "yaml": "- action: light.turn_on\n  target:\n    entity_id: nope\n",
+  "static": {
+   "error": "Entity nope is neither a valid entity ID nor a valid UUID at '[0].target.entity_id'"
+  }
+ },
+ {
+  "name": "service target exclude",
+  "yaml": "- action: light.turn_on\n  target:\n    area_id: kitchen\n    exclude:\n      entity_id: light.a\n",
+  "static": {
+   "value": [
+    {
+     "action": "light.turn_on",
+     "target": {
+      "area_id": [
+       "kitchen"
+      ],
+      "exclude": {
+       "entity_id": [
+        "light.a"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "action": "light.turn_on",
+     "target": {
+      "area_id": [
+       "kitchen"
+      ],
+      "exclude": {
+       "entity_id": [
+        "light.a"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "service exclude alone",
+  "yaml": "- action: light.turn_on\n  target:\n    exclude:\n      entity_id: light.a\n",
+  "static": {
+   "error": "an exclude block requires a target to exclude from at '[0].target'"
+  }
+ },
+ {
+  "name": "service entity all",
+  "yaml": "- action: light.turn_on\n  entity_id: ALL\n",
+  "static": {
+   "value": [
+    {
+     "action": "light.turn_on",
+     "entity_id": "all"
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "action": "light.turn_on",
+     "entity_id": "all"
+    }
+   ]
+  }
+ },
+ {
+  "name": "service extra key",
+  "yaml": "- action: light.turn_on\n  foo: 1\n",
+  "static": {
+   "error": "not a valid option at '[0].foo'"
+  }
+ },
+ {
+  "name": "service note removed",
+  "yaml": "- action: light.turn_on\n  note: hello\n",
+  "static": {
+   "value": [
+    {
+     "action": "light.turn_on"
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "action": "light.turn_on"
+    }
+   ]
+  }
+ },
+ {
+  "name": "service enabled false",
+  "yaml": "- action: light.turn_on\n  enabled: false\n",
+  "static": {
+   "value": [
+    {
+     "action": "light.turn_on",
+     "enabled": false
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "action": "light.turn_on",
+     "enabled": false
+    }
+   ]
+  }
+ },
+ {
+  "name": "service enabled bad",
+  "yaml": "- action: light.turn_on\n  enabled: maybe\n",
+  "static": {
+   "value": [
+    {
+     "action": "light.turn_on",
+     "enabled": {
+      "!template": "maybe"
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "action": "light.turn_on",
+     "enabled": {
+      "!template": "maybe"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "service response var not str",
+  "yaml": "- action: light.turn_on\n  response_variable: 3\n",
+  "static": {
+   "error": "expected str at '[0].response_variable'"
+  }
+ },
+ {
+  "name": "event",
+  "yaml": "- event: my_event\n  event_data:\n    a: \"{{ x }}\"\n  event_data_template:\n    b: 2\n",
+  "static": {
+   "value": [
+    {
+     "event": "my_event",
+     "event_data": {
+      "a": {
+       "!template": "{{ x }}"
+      }
+     },
+     "event_data_template": {
+      "b": 2
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "event": "my_event",
+     "event_data": {
+      "a": {
+       "!template": "{{ x }}"
+      }
+     },
+     "event_data_template": {
+      "b": 2
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "event data not dict",
+  "yaml": "- event: my_event\n  event_data: [1]\n",
+  "static": {
+   "error": "expected dict at '[0].event_data'"
+  }
+ },
+ {
+  "name": "event number",
+  "yaml": "- event: 5\n",
+  "static": {
+   "value": [
+    {
+     "event": "5"
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "event": "5"
+    }
+   ]
+  }
+ },
+ {
+  "name": "delay string",
+  "yaml": "- delay: '00:00:05'\n",
+  "static": {
+   "value": [
+    {
+     "delay": {
+      "!timedelta": 5.0
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "delay": {
+      "!timedelta": 5.0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "delay seconds",
+  "yaml": "- delay: 5\n",
+  "static": {
+   "value": [
+    {
+     "delay": {
+      "!timedelta": 5.0
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "delay": {
+      "!timedelta": 5.0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "delay dict",
+  "yaml": "- delay:\n    minutes: 1\n    seconds: 30\n",
+  "static": {
+   "value": [
+    {
+     "delay": {
+      "!timedelta": 90.0
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "delay": {
+      "!timedelta": 90.0
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "delay template",
+  "yaml": "- delay: \"{{ d }}\"\n",
+  "static": {
+   "value": [
+    {
+     "delay": {
+      "!template": "{{ d }}"
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "delay": {
+      "!template": "{{ d }}"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "delay template dict",
+  "yaml": "- delay:\n    seconds: \"{{ s }}\"\n    minutes: 1\n",
+  "static": {
+   "value": [
+    {
+     "delay": {
+      "seconds": {
+       "!template": "{{ s }}"
+      },
+      "minutes": 1
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "delay": {
+      "seconds": {
+       "!template": "{{ s }}"
+      },
+      "minutes": 1
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "delay template dict bad key",
+  "yaml": "- delay:\n    weeks: \"{{ s }}\"\n",
+  "static": {
+   "error": "not a valid option at '[0].delay.weeks'"
+  }
+ },
+ {
+  "name": "delay negative",
+  "yaml": "- delay: -5\n",
+  "static": {
+   "error": "Time period should be positive at '[0].delay'"
+  }
+ },
+ {
+  "name": "delay bad",
+  "yaml": "- delay: soon\n",
+  "static": {
+   "error": "offset soon should be format 'HH:MM', 'HH:MM:SS' or 'HH:MM:SS.F' at '[0].delay'"
+  }
+ },
+ {
+  "name": "delay empty dict",
+  "yaml": "- delay: {}\n",
+  "static": {
+   "error": "offset {} should be format 'HH:MM', 'HH:MM:SS' or 'HH:MM:SS.F' at '[0].delay'"
+  }
+ },
+ {
+  "name": "delay int string",
+  "yaml": "- delay: 1\n  alias: wait a bit\n",
+  "static": {
+   "value": [
+    {
+     "delay": {
+      "!timedelta": 1.0
+     },
+     "alias": "wait a bit"
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "delay": {
+      "!timedelta": 1.0
+     },
+     "alias": "wait a bit"
+    }
+   ]
+  }
+ },
+ {
+  "name": "wait template",
+  "yaml": "- wait_template: \"{{ is_state('light.a', 'on') }}\"\n  timeout: 10\n  continue_on_timeout: false\n",
+  "static": {
+   "value": [
+    {
+     "wait_template": {
+      "!template": "{{ is_state('light.a', 'on') }}"
+     },
+     "timeout": {
+      "!timedelta": 10.0
+     },
+     "continue_on_timeout": false
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "wait_template": {
+      "!template": "{{ is_state('light.a', 'on') }}"
+     },
+     "timeout": {
+      "!timedelta": 10.0
+     },
+     "continue_on_timeout": false
+    }
+   ]
+  }
+ },
+ {
+  "name": "wait template static",
+  "yaml": "- wait_template: 'true'\n",
+  "static": {
+   "value": [
+    {
+     "wait_template": {
+      "!template": "true"
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "wait_template": {
+      "!template": "true"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "variables",
+  "yaml": "- variables:\n    a: 1\n    b: \"{{ a + 1 }}\"\n    c: [\"{{ a }}\"]\n",
+  "static": {
+   "value": [
+    {
+     "variables": {
+      "!vars": {
+       "a": 1,
+       "b": {
+        "!template": "{{ a + 1 }}"
+       },
+       "c": [
+        {
+         "!template": "{{ a }}"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "variables": {
+      "!vars": {
+       "a": 1,
+       "b": {
+        "!template": "{{ a + 1 }}"
+       },
+       "c": [
+        {
+         "!template": "{{ a }}"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "variables not dict",
+  "yaml": "- variables: [1]\n",
+  "static": {
+   "error": "expected a mapping at '[0].variables'"
+  }
+ },
+ {
+  "name": "variables key not str",
+  "yaml": "- variables:\n    1: a\n",
+  "static": {
+   "error": "expected str at '[0].variables[1]'"
+  }
+ },
+ {
+  "name": "stop",
+  "yaml": "- stop: done\n",
+  "static": {
+   "value": [
+    {
+     "stop": "done"
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "stop": "done"
+    }
+   ]
+  }
+ },
+ {
+  "name": "stop none",
+  "yaml": "- stop:\n",
+  "static": {
+   "value": [
+    {
+     "stop": null
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "stop": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "stop response",
+  "yaml": "- stop: done\n  response_variable: r\n",
+  "static": {
+   "value": [
+    {
+     "stop": "done",
+     "response_variable": "r"
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "stop": "done",
+     "response_variable": "r"
+    }
+   ]
+  }
+ },
+ {
+  "name": "stop error",
+  "yaml": "- stop: bad\n  error: true\n",
+  "static": {
+   "value": [
+    {
+     "stop": "bad",
+     "error": true
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "stop": "bad",
+     "error": true
+    }
+   ]
+  }
+ },
+ {
+  "name": "stop error response",
+  "yaml": "- stop: bad\n  error: true\n  response_variable: r\n",
+  "static": {
+   "error": "not allowed to add a response to an error stop action at '[0]'"
+  }
+ },
+ {
+  "name": "conversation response",
+  "yaml": "- set_conversation_response: \"Hi {{ x }}\"\n",
+  "static": {
+   "value": [
+    {
+     "set_conversation_response": {
+      "!template": "Hi {{ x }}"
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "set_conversation_response": {
+      "!template": "Hi {{ x }}"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "conversation response none",
+  "yaml": "- set_conversation_response:\n",
+  "static": {
+   "value": [
+    {
+     "set_conversation_response": null
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "set_conversation_response": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "scene",
+  "yaml": "- scene: scene.night\n",
+  "static": {
+   "value": [
+    {
+     "scene": "scene.night"
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "scene": "scene.night"
+    }
+   ]
+  }
+ },
+ {
+  "name": "scene bad",
+  "yaml": "- scene: light.night\n",
+  "static": {
+   "error": "Entity ID 'light.night' does not belong to domain 'scene' at '[0].scene'"
+  }
+ },
+ {
+  "name": "sequence",
+  "yaml": "- sequence:\n    - event: a\n    - delay: 1\n  metadata: {}\n",
+  "static": {
+   "value": [
+    {
+     "sequence": [
+      {
+       "event": "a"
+      },
+      {
+       "delay": {
+        "!timedelta": 1.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "sequence": [
+      {
+       "event": "a"
+      },
+      {
+       "delay": {
+        "!timedelta": 1.0
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "sequence empty",
+  "yaml": "- sequence: []\n",
+  "static": {
+   "value": [
+    {
+     "sequence": []
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "sequence": []
+    }
+   ]
+  }
+ },
+ {
+  "name": "sequence single",
+  "yaml": "- sequence:\n    event: a\n",
+  "static": {
+   "value": [
+    {
+     "sequence": [
+      {
+       "event": "a"
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "sequence": [
+      {
+       "event": "a"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "sequence bad",
+  "yaml": "- sequence:\n    - foo: 1\n",
+  "static": {
+   "error": "Unable to determine action at '[0].sequence[0]'"
+  }
+ },
+ {
+  "name": "parallel",
+  "yaml": "- parallel:\n    - event: a\n    - sequence:\n        - event: b\n      alias: seq\n    - [{event: c}, {delay: 1}]\n",
+  "static": {
+   "value": [
+    {
+     "parallel": [
+      {
+       "sequence": [
+        {
+         "event": "a"
+        }
+       ]
+      },
+      {
+       "sequence": [
+        {
+         "event": "b"
+        }
+       ],
+       "alias": "seq"
+      },
+      {
+       "sequence": [
+        {
+         "event": "c"
+        },
+        {
+         "delay": {
+          "!timedelta": 1.0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "parallel": [
+      {
+       "sequence": [
+        {
+         "event": "a"
+        }
+       ]
+      },
+      {
+       "sequence": [
+        {
+         "event": "b"
+        }
+       ],
+       "alias": "seq"
+      },
+      {
+       "sequence": [
+        {
+         "event": "c"
+        },
+        {
+         "delay": {
+          "!timedelta": 1.0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "parallel bad",
+  "yaml": "- parallel:\n    - event: a\n    - bogus: 1\n",
+  "static": {
+   "error": "Unable to determine action at '[0].parallel[1]'"
+  }
+ },
+ {
+  "name": "choose",
+  "yaml": "\n- choose:\n    - alias: first\n      conditions:\n        - condition: state\n          entity_id: light.a\n          state: \"on\"\n      sequence:\n        - event: a\n    - conditions: \"{{ x }}\"\n      sequence: {event: b}\n  default:\n    - event: c\n",
+  "static": {
+   "value": [
+    {
+     "choose": [
+      {
+       "alias": "first",
+       "conditions": [
+        {
+         "condition": "state",
+         "entity_id": [
+          "light.a"
+         ],
+         "state": "on",
+         "match": "all"
+        }
+       ],
+       "sequence": [
+        {
+         "event": "a"
+        }
+       ]
+      },
+      {
+       "conditions": [
+        {
+         "value_template": {
+          "!template": "{{ x }}"
+         },
+         "condition": "template"
+        }
+       ],
+       "sequence": [
+        {
+         "event": "b"
+        }
+       ]
+      }
+     ],
+     "default": [
+      {
+       "event": "c"
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "choose": [
+      {
+       "alias": "first",
+       "conditions": [
+        {
+         "condition": "state",
+         "entity_id": [
+          "light.a"
+         ],
+         "state": "on",
+         "match": "all"
+        }
+       ],
+       "sequence": [
+        {
+         "event": "a"
+        }
+       ]
+      },
+      {
+       "conditions": [
+        {
+         "value_template": {
+          "!template": "{{ x }}"
+         },
+         "condition": "template"
+        }
+       ],
+       "sequence": [
+        {
+         "event": "b"
+        }
+       ]
+      }
+     ],
+     "default": [
+      {
+       "event": "c"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "choose missing sequence",
+  "yaml": "- choose:\n    - conditions: []\n",
+  "static": {
+   "error": "required key not provided at '[0].choose[0].sequence'"
+  }
+ },
+ {
+  "name": "choose bad condition",
+  "yaml": "- choose:\n    - conditions: [{condition: state}]\n      sequence: []\n",
+  "static": {
+   "error": "required key not provided at '[0].choose[0].conditions[0].entity_id'"
+  }
+ },
+ {
+  "name": "if",
+  "yaml": "- if:\n    - \"{{ x }}\"\n  then:\n    - event: a\n  else:\n    - event: b\n",
+  "static": {
+   "value": [
+    {
+     "if": [
+      {
+       "value_template": {
+        "!template": "{{ x }}"
+       },
+       "condition": "template"
+      }
+     ],
+     "then": [
+      {
+       "event": "a"
+      }
+     ],
+     "else": [
+      {
+       "event": "b"
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "if": [
+      {
+       "value_template": {
+        "!template": "{{ x }}"
+       },
+       "condition": "template"
+      }
+     ],
+     "then": [
+      {
+       "event": "a"
+      }
+     ],
+     "else": [
+      {
+       "event": "b"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "if missing then",
+  "yaml": "- if: []\n",
+  "static": {
+   "error": "required key not provided at '[0].then'"
+  }
+ },
+ {
+  "name": "repeat count",
+  "yaml": "- repeat:\n    count: \"3\"\n    sequence:\n      - event: a\n",
+  "static": {
+   "value": [
+    {
+     "repeat": {
+      "count": 3,
+      "sequence": [
+       {
+        "event": "a"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "repeat": {
+      "count": 3,
+      "sequence": [
+       {
+        "event": "a"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "repeat count template",
+  "yaml": "- repeat:\n    count: \"{{ n }}\"\n    sequence: [{event: a}]\n",
+  "static": {
+   "value": [
+    {
+     "repeat": {
+      "count": {
+       "!template": "{{ n }}"
+      },
+      "sequence": [
+       {
+        "event": "a"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "repeat": {
+      "count": {
+       "!template": "{{ n }}"
+      },
+      "sequence": [
+       {
+        "event": "a"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "repeat for each",
+  "yaml": "- repeat:\n    for_each: [a, \"{{ b }}\"]\n    sequence: [{event: a}]\n",
+  "static": {
+   "value": [
+    {
+     "repeat": {
+      "for_each": [
+       "a",
+       {
+        "!template": "{{ b }}"
+       }
+      ],
+      "sequence": [
+       {
+        "event": "a"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "repeat": {
+      "for_each": [
+       "a",
+       {
+        "!template": "{{ b }}"
+       }
+      ],
+      "sequence": [
+       {
+        "event": "a"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "repeat for each template",
+  "yaml": "- repeat:\n    for_each: \"{{ items }}\"\n    sequence: [{event: a}]\n",
+  "static": {
+   "value": [
+    {
+     "repeat": {
+      "for_each": {
+       "!template": "{{ items }}"
+      },
+      "sequence": [
+       {
+        "event": "a"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "repeat": {
+      "for_each": {
+       "!template": "{{ items }}"
+      },
+      "sequence": [
+       {
+        "event": "a"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "repeat while",
+  "yaml": "- repeat:\n    while:\n      - condition: template\n        value_template: \"{{ repeat.index < 3 }}\"\n    sequence: [{event: a}]\n",
+  "static": {
+   "value": [
+    {
+     "repeat": {
+      "while": [
+       {
+        "condition": "template",
+        "value_template": {
+         "!template": "{{ repeat.index < 3 }}"
+        }
+       }
+      ],
+      "sequence": [
+       {
+        "event": "a"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "repeat": {
+      "while": [
+       {
+        "condition": "template",
+        "value_template": {
+         "!template": "{{ repeat.index < 3 }}"
+        }
+       }
+      ],
+      "sequence": [
+       {
+        "event": "a"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "repeat until",
+  "yaml": "- repeat:\n    until: \"{{ x }}\"\n    sequence: [{event: a}]\n",
+  "static": {
+   "value": [
+    {
+     "repeat": {
+      "until": [
+       {
+        "value_template": {
+         "!template": "{{ x }}"
+        },
+        "condition": "template"
+       }
+      ],
+      "sequence": [
+       {
+        "event": "a"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "repeat": {
+      "until": [
+       {
+        "value_template": {
+         "!template": "{{ x }}"
+        },
+        "condition": "template"
+       }
+      ],
+      "sequence": [
+       {
+        "event": "a"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "repeat two kinds",
+  "yaml": "- repeat:\n    count: 2\n    until: \"{{ x }}\"\n    sequence: [{event: a}]\n",
+  "static": {
+   "error": "two or more values in the same group of exclusion 'repeat' at '[0].repeat.<repeat>'"
+  }
+ },
+ {
+  "name": "repeat none",
+  "yaml": "- repeat:\n    sequence: [{event: a}]\n",
+  "static": {
+   "error": "at least one of ['count', 'for_each', 'while', 'until'] is required at '[0].repeat'"
+  }
+ },
+ {
+  "name": "condition state",
+  "yaml": "- condition: state\n  entity_id: light.a\n  state: \"on\"\n  for: 5\n",
+  "static": {
+   "value": [
+    {
+     "condition": "state",
+     "entity_id": [
+      "light.a"
+     ],
+     "state": "on",
+     "for": {
+      "!timedelta": 5.0
+     },
+     "match": "all"
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "condition": "state",
+     "entity_id": [
+      "light.a"
+     ],
+     "state": "on",
+     "for": {
+      "!timedelta": 5.0
+     },
+     "match": "all"
+    }
+   ]
+  }
+ },
+ {
+  "name": "condition shorthand template",
+  "yaml": "- condition: \"{{ x }}\"\n  alias: test\n",
+  "static": {
+   "value": [
+    {
+     "condition": "template",
+     "alias": "test",
+     "value_template": {
+      "!template": "{{ x }}"
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "condition": "template",
+     "alias": "test",
+     "value_template": {
+      "!template": "{{ x }}"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "condition and shorthand",
+  "yaml": "- and:\n    - \"{{ x }}\"\n    - condition: template\n      value_template: \"{{ y }}\"\n",
+  "static": {
+   "value": [
+    {
+     "condition": "and",
+     "conditions": [
+      {
+       "value_template": {
+        "!template": "{{ x }}"
+       },
+       "condition": "template"
+      },
+      {
+       "condition": "template",
+       "value_template": {
+        "!template": "{{ y }}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "condition": "and",
+     "conditions": [
+      {
+       "value_template": {
+        "!template": "{{ x }}"
+       },
+       "condition": "template"
+      },
+      {
+       "condition": "template",
+       "value_template": {
+        "!template": "{{ y }}"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "condition list",
+  "yaml": "- condition:\n    - \"{{ x }}\"\n",
+  "static": {
+   "value": [
+    {
+     "condition": "and",
+     "conditions": [
+      {
+       "value_template": {
+        "!template": "{{ x }}"
+       },
+       "condition": "template"
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "condition": "and",
+     "conditions": [
+      {
+       "value_template": {
+        "!template": "{{ x }}"
+       },
+       "condition": "template"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "condition numeric",
+  "yaml": "- condition: numeric_state\n  entity_id: sensor.t\n  above: 5\n  below: sensor.b\n",
+  "static": {
+   "value": [
+    {
+     "condition": "numeric_state",
+     "entity_id": [
+      "sensor.t"
+     ],
+     "above": 5.0,
+     "below": "sensor.b"
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "condition": "numeric_state",
+     "entity_id": [
+      "sensor.t"
+     ],
+     "above": 5.0,
+     "below": "sensor.b"
+    }
+   ]
+  }
+ },
+ {
+  "name": "condition numeric none",
+  "yaml": "- condition: numeric_state\n  entity_id: sensor.t\n",
+  "static": {
+   "error": "at least one of ['below', 'above'] is required at '[0]'"
+  }
+ },
+ {
+  "name": "condition time",
+  "yaml": "- condition: time\n  after: '08:00'\n  weekday: [mon, tue]\n",
+  "static": {
+   "value": [
+    {
+     "condition": "time",
+     "after": {
+      "!time": "08:00:00"
+     },
+     "weekday": [
+      "mon",
+      "tue"
+     ]
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "condition": "time",
+     "after": {
+      "!time": "08:00:00"
+     },
+     "weekday": [
+      "mon",
+      "tue"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "condition trigger",
+  "yaml": "- condition: trigger\n  id: a\n",
+  "static": {
+   "value": [
+    {
+     "condition": "trigger",
+     "id": [
+      "a"
+     ]
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "condition": "trigger",
+     "id": [
+      "a"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "condition unknown",
+  "yaml": "- condition: bogus\n",
+  "static": {
+   "value": [
+    {
+     "condition": "bogus"
+    }
+   ]
+  },
+  "full": {
+   "error": "HomeAssistantError: Invalid condition \"bogus\" specified"
+  }
+ },
+ {
+  "name": "condition state attribute",
+  "yaml": "- condition: state\n  entity_id: light.a\n  attribute: brightness\n  state: 5\n",
+  "static": {
+   "value": [
+    {
+     "condition": "state",
+     "entity_id": [
+      "light.a"
+     ],
+     "attribute": "brightness",
+     "state": 5,
+     "match": "all"
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "condition": "state",
+     "entity_id": [
+      "light.a"
+     ],
+     "attribute": "brightness",
+     "state": 5,
+     "match": "all"
+    }
+   ]
+  }
+ },
+ {
+  "name": "condition state for attribute",
+  "yaml": "- condition: state\n  entity_id: light.a\n  attribute: b\n  state: 5\n  for: 1\n",
+  "static": {
+   "error": "Cannot use 'for' with an attribute at '[0]'"
+  }
+ },
+ {
+  "name": "wait for trigger",
+  "yaml": "- wait_for_trigger:\n    - trigger: state\n      entity_id: light.a\n      to: \"on\"\n  timeout: \"{{ t }}\"\n",
+  "static": {
+   "value": [
+    {
+     "wait_for_trigger": [
+      {
+       "entity_id": "light.a",
+       "to": "on",
+       "platform": "state"
+      }
+     ],
+     "timeout": {
+      "!template": "{{ t }}"
+     }
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "wait_for_trigger": [
+      {
+       "entity_id": [
+        "light.a"
+       ],
+       "to": "on",
+       "platform": "state"
+      }
+     ],
+     "timeout": {
+      "!template": "{{ t }}"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "wait for trigger platform",
+  "yaml": "- wait_for_trigger:\n    platform: event\n    event_type: x\n",
+  "static": {
+   "value": [
+    {
+     "wait_for_trigger": [
+      {
+       "platform": "event",
+       "event_type": "x"
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "wait_for_trigger": [
+      {
+       "platform": "event",
+       "event_type": [
+        {
+         "!template": "x"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "wait for trigger both",
+  "yaml": "- wait_for_trigger:\n    - platform: event\n      trigger: event\n",
+  "static": {
+   "error": "Cannot specify both 'platform' and 'trigger'. Please use 'trigger' only. at '[0].wait_for_trigger[0]'"
+  }
+ },
+ {
+  "name": "wait for trigger missing",
+  "yaml": "- wait_for_trigger:\n    - event_type: x\n",
+  "static": {
+   "error": "required key not provided at '[0].wait_for_trigger[0].trigger'"
+  }
+ },
+ {
+  "name": "wait for trigger sublist",
+  "yaml": "- wait_for_trigger:\n    - triggers:\n        - trigger: event\n          event_type: x\n",
+  "static": {
+   "value": [
+    {
+     "wait_for_trigger": [
+      {
+       "event_type": "x",
+       "platform": "event"
+      }
+     ]
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "wait_for_trigger": [
+      {
+       "event_type": [
+        {
+         "!template": "x"
+        }
+       ],
+       "platform": "event"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "device",
+  "yaml": "- device_id: abc\n  domain: light\n  type: turn_on\n  entity_id: light.a\n",
+  "static": {
+   "value": [
+    {
+     "device_id": "abc",
+     "domain": "light",
+     "type": "turn_on",
+     "entity_id": "light.a"
+    }
+   ]
+  },
+  "full": {
+   "error": "InvalidDeviceAutomationConfig: Unknown device 'abc'"
+  }
+ },
+ {
+  "name": "unknown action",
+  "yaml": "- foo: bar\n",
+  "static": {
+   "error": "Unable to determine action at '[0]'"
+  }
+ },
+ {
+  "name": "not a dict",
+  "yaml": "- just a string\n",
+  "static": {
+   "error": "expected dictionary at '[0]'"
+  }
+ },
+ {
+  "name": "ambiguous",
+  "yaml": "- delay: 1\n  event: a\n",
+  "static": {
+   "error": "not a valid option at '[0].event'"
+  }
+ },
+ {
+  "name": "single action",
+  "yaml": "event: a\n",
+  "static": {
+   "value": [
+    {
+     "event": "a"
+    }
+   ]
+  },
+  "full": {
+   "value": [
+    {
+     "event": "a"
+    }
+   ]
+  }
+ },
+ {
+  "name": "none",
+  "yaml": "",
+  "static": {
+   "value": []
+  },
+  "full": {
+   "value": []
+  }
+ },
+ {
+  "name": "list of errors",
+  "yaml": "- delay: soon\n- event: [1]\n",
+  "static": {
+   "error": "offset soon should be format 'HH:MM', 'HH:MM:SS' or 'HH:MM:SS.F' at '[0].delay'"
+  }
+ }
+]

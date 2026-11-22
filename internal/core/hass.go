@@ -42,6 +42,7 @@ type Hass struct {
 	// stopHooks run (in registration order) after homeassistant_stop and
 	// before final_write; storage flushes register here.
 	finalWriteHooks []func(context.Context)
+	tasks           tasks
 }
 
 // Options configure New.

@@ -29,7 +29,7 @@ func newSelect(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string) *
 		l, _ := v.([]string)
 		s.AttrOptions = l
 	})
-	s.scripts = scriptOptions(conf, "select_option")
+	s.scripts = s.addScripts(conf, "select_option")
 	return s
 }
 
@@ -64,13 +64,13 @@ func (s *Select) listOfStrings(res any) (any, error) {
 }
 
 // SelectOption implements selectcomp.OptionSelecter (async_select_option).
-func (s *Select) SelectOption(_ context.Context, option string) error {
+func (s *Select) SelectOption(ctx context.Context, option string) error {
 	var assumed bool
 	s.Mutate(func() { assumed = s.assumedState })
 	if assumed {
 		entity.Apply(s, func() { s.AttrCurrentOption = &option })
 	}
-	return s.runScript("select_option")
+	return s.runScript(ctx, "select_option", pyval.DictOf("option", option))
 }
 
 // selectExtraData is SelectExtraStoredData.

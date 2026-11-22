@@ -137,6 +137,9 @@ var targetIDFields = []schema.Field{
 	schema.F(schema.Optional(KeyLabelID), strList),
 }
 
+// StrictEntityIDs is probatio.All(ensure_list, [cv.strict_entity_id]).
+var StrictEntityIDs schema.Validator = strictEntityIDList
+
 // ExcludeBlock is cv.TARGET_EXCLUDE_SCHEMA.
 var ExcludeBlock schema.Validator = excludeBlock
 

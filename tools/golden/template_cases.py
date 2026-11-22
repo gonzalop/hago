@@ -930,6 +930,98 @@ template:
             {"call": ["cover", "close_cover", {"entity_id": "cover.opt_cover"}]},
         ],
     },
+    {
+        # Every action selects an option of an optimistic select, so what
+        # the action ran (and its run variables) shows in a state.
+        "name": "actions run",
+        "yaml": """
+template:
+  - select:
+      - name: Sink
+        options: "{{ ['on', 'off', '5.0', '128-50', 'hs 30 60', 'pos 100', 'pos 0', 'pos 40', 'stop', 'tilt 100', 'pressed', 'opt-b', 'sw.sw'] }}"
+        select_option: []
+      - name: Pick
+        options: "{{ ['a', 'b'] }}"
+        select_option:
+          - action: select.select_option
+            target: {entity_id: select.sink}
+            data: {option: "opt-{{ option }}"}
+  - switch:
+      - name: Sw
+        turn_on:
+          - action: select.select_option
+            target: {entity_id: select.sink}
+            data: {option: "on"}
+        turn_off:
+          - variables: {id: "{{ this.entity_id | replace('switch', 'sw') }}"}
+          - action: select.select_option
+            target: {entity_id: select.sink}
+            data: {option: "{{ id }}"}
+  - number:
+      - name: Num
+        min: 0
+        max: 10
+        step: 1
+        set_value:
+          - action: select.select_option
+            target: {entity_id: select.sink}
+            data: {option: "{{ value }}"}
+  - light:
+      - name: Lt
+        turn_on:
+          - action: select.select_option
+            target: {entity_id: select.sink}
+            data: {option: "on"}
+        turn_off:
+          - action: select.select_option
+            target: {entity_id: select.sink}
+            data: {option: "off"}
+        set_level:
+          - action: select.select_option
+            target: {entity_id: select.sink}
+            data: {option: "{{ brightness }}-{{ brightness_pct }}"}
+        set_hs:
+          - action: select.select_option
+            target: {entity_id: select.sink}
+            data: {option: "hs {{ h }} {{ s }}"}
+  - cover:
+      - name: Cv
+        set_cover_position:
+          - action: select.select_option
+            target: {entity_id: select.sink}
+            data: {option: "pos {{ position }}"}
+        stop_cover:
+          - action: select.select_option
+            target: {entity_id: select.sink}
+            data: {option: stop}
+        set_cover_tilt_position:
+          - action: select.select_option
+            target: {entity_id: select.sink}
+            data: {option: "tilt {{ tilt }}"}
+  - button:
+      - name: Bt
+        variables: {word: pressed}
+        press:
+          - action: select.select_option
+            target: {entity_id: select.sink}
+            data: {option: "{{ word }}"}
+""",
+        "steps": [
+            {"call": ["switch", "turn_on", {"entity_id": "switch.sw"}]},
+            {"call": ["switch", "turn_off", {"entity_id": "switch.sw"}]},
+            {"call": ["number", "set_value", {"entity_id": "number.num", "value": 5}]},
+            {"call": ["light", "turn_on", {"entity_id": "light.lt", "brightness": 128}]},
+            {"call": ["light", "turn_on", {"entity_id": "light.lt", "hs_color": [30, 60]}]},
+            {"call": ["light", "turn_off", {"entity_id": "light.lt"}]},
+            {"call": ["cover", "set_cover_position", {"entity_id": "cover.cv", "position": 40}]},
+            {"call": ["cover", "open_cover", {"entity_id": "cover.cv"}]},
+            {"call": ["cover", "close_cover", {"entity_id": "cover.cv"}]},
+            {"call": ["cover", "stop_cover", {"entity_id": "cover.cv"}]},
+            {"call": ["cover", "set_cover_tilt_position", {"entity_id": "cover.cv", "tilt_position": 100}]},
+            {"call": ["button", "press", {"entity_id": "button.bt"}]},
+            {"call": ["select", "select_option", {"entity_id": "select.pick", "option": "b"}]},
+        ],
+    },
 ]
 
 

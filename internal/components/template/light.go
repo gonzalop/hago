@@ -125,7 +125,7 @@ func newLight(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string) *L
 		l.validator(func(v any) any { return l.boolean("supports_transition", v) }),
 		l.updateSupportsTransition, func(any) {}, true, true)
 
-	l.scripts = scriptOptions(conf, lightScripts...)
+	l.scripts = l.addScripts(conf, lightScripts...)
 	modes := []string{light.ColorModeOnOff}
 	for _, a := range []struct{ action, mode string }{{"set_temperature", light.ColorModeColorTemp},
 		{"set_level", light.ColorModeBrightness}, {"set_hs", light.ColorModeHS}, {"set_rgb", light.ColorModeRGB},
@@ -409,10 +409,50 @@ func (l *Light) updateSupportsTransition(v any) {
 	l.Attr.SupportedFeatures = &f
 }
 
-// registeredScript is get_registered_script without its run variables.
-// shortcut: the variables wait for the script engine (stage 5).
-func (l *Light) registeredScript(params *pyval.Dict) string {
+// pyInt is int(v) of a number.
+func pyInt(v any) any {
+	if f, ok := v.(float64); ok {
+		return int64(f)
+	}
+	return v
+}
+
+// pyFloat is float(v) of a number.
+func pyFloat(v any) any {
+	if i, ok := v.(int64); ok {
+		return float64(i)
+	}
+	return v
+}
+
+func items(v any) []any {
+	switch x := v.(type) {
+	case pyval.Tuple:
+		return x
+	case *pyval.List:
+		return x.Items
+	}
+	return nil
+}
+
+// registeredScript is get_registered_script: the action and its run
+// variables.
+func (l *Light) registeredScript(params *pyval.Dict) (string, *pyval.Dict) {
+	if params == nil {
+		params = pyval.NewDict()
+	}
 	has := func(k string) bool { _, ok := params.GetStr(k); return ok }
+	get := func(k string) any { v, _ := params.GetStr(k); return v }
+	vars := pyval.NewDict()
+	if has(light.AttrBrightness) {
+		b := get(light.AttrBrightness)
+		_ = vars.Set("brightness", b)
+		f, _ := pyval.AsFloat(b)
+		_ = vars.Set("brightness_pct", int64(math.RoundToEven(f/255*100)))
+	}
+	if has(light.AttrTransition) && l.supportsTransition {
+		_ = vars.Set("transition", get(light.AttrTransition))
+	}
 	for _, c := range []struct{ attr, script string }{
 		{light.AttrColorTempKelvin, "set_temperature"}, {light.AttrEffect, "set_effect"},
 		{light.AttrHSColor, "set_hs"}, {light.AttrRGBWWColor, "set_rgbww"}, {light.AttrRGBWColor, "set_rgbw"},
@@ -431,9 +471,37 @@ func (l *Light) registeredScript(params *pyval.Dict) string {
 					pyval.Str(effect), l.EntityID(), pyval.Repr(strList(list))))
 			}
 		}
-		return c.script
+		v := get(c.attr)
+		ch := items(v)
+		set := func(kv ...any) {
+			for i := 0; i < len(kv); i += 2 {
+				_ = vars.Set(kv[i], kv[i+1])
+			}
+		}
+		switch c.script {
+		case "set_temperature":
+			set(light.AttrColorTempKelvin, v)
+			f, _ := pyval.AsFloat(v)
+			m, _ := color.KelvinToMired(f)
+			set("color_temp", int64(m))
+		case "set_effect":
+			set("effect", v)
+		case "set_hs":
+			set("hs", v, "h", pyInt(ch[0]), "s", pyInt(ch[1]))
+		case "set_rgbww":
+			set("rgbww", v, "rgb", pyval.Tuple{pyInt(ch[0]), pyInt(ch[1]), pyInt(ch[2])},
+				"r", pyInt(ch[0]), "g", pyInt(ch[1]), "b", pyInt(ch[2]), "cw", pyInt(ch[3]), "ww", pyInt(ch[4]))
+		case "set_rgbw":
+			set("rgbw", v, "rgb", pyval.Tuple{pyInt(ch[0]), pyInt(ch[1]), pyInt(ch[2])},
+				"r", pyInt(ch[0]), "g", pyInt(ch[1]), "b", pyInt(ch[2]), "w", pyInt(ch[3]))
+		case "set_rgb":
+			set("rgb", v, "r", pyInt(ch[0]), "g", pyInt(ch[1]), "b", pyInt(ch[2]))
+		case "set_xy":
+			set("xy", v, "x", pyFloat(ch[0]), "y", pyFloat(ch[1]))
+		}
+		return c.script, vars
 	}
-	return "turn_on"
+	return "turn_on", vars
 }
 
 func strList(l []string) *pyval.List {
@@ -445,8 +513,9 @@ func strList(l []string) *pyval.List {
 }
 
 // TurnOn implements entity.TurnOner (async_turn_on).
-func (l *Light) TurnOn(_ context.Context, params *pyval.Dict) error {
-	if err := l.runScript(l.registeredScript(params)); err != nil {
+func (l *Light) TurnOn(ctx context.Context, params *pyval.Dict) error {
+	key, vars := l.registeredScript(params)
+	if err := l.runScript(ctx, key, vars); err != nil {
 		return err
 	}
 	var set bool
@@ -458,8 +527,14 @@ func (l *Light) TurnOn(_ context.Context, params *pyval.Dict) error {
 }
 
 // TurnOff implements entity.TurnOffer (async_turn_off).
-func (l *Light) TurnOff(context.Context, *pyval.Dict) error {
-	if err := l.runScript("turn_off"); err != nil {
+func (l *Light) TurnOff(ctx context.Context, params *pyval.Dict) error {
+	var vars *pyval.Dict
+	if params != nil && l.supportsTransition {
+		if t, ok := params.GetStr(light.AttrTransition); ok {
+			vars = pyval.DictOf("transition", t)
+		}
+	}
+	if err := l.runScript(ctx, "turn_off", vars); err != nil {
 		return err
 	}
 	var assumed bool

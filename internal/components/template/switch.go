@@ -30,7 +30,7 @@ func newSwitch(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string) *
 		}
 		s.AttrIsOn = &b
 	})
-	s.scripts = scriptOptions(conf, "turn_on", "turn_off")
+	s.scripts = s.addScripts(conf, "turn_on", "turn_off")
 	return s
 }
 
@@ -45,8 +45,8 @@ func (s *Switch) TurnOff(ctx context.Context, _ *pyval.Dict) error {
 }
 
 // turn is async_turn_on and async_turn_off.
-func (s *Switch) turn(_ context.Context, script string, on bool) error {
-	if err := s.runScript(script); err != nil {
+func (s *Switch) turn(ctx context.Context, script string, on bool) error {
+	if err := s.runScript(ctx, script, nil); err != nil {
 		return err
 	}
 	var assumed bool

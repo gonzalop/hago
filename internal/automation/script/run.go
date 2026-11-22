@@ -1,0 +1,393 @@
+package script
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"log/slog"
+	"sync"
+	"time"
+
+	"github.com/gonzalop/hago/internal/automation/cv"
+	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/schema"
+	"github.com/gonzalop/hago/internal/template"
+)
+
+// run is _ScriptRun (and _QueuedScriptRun when queued).
+type run struct {
+	s             *Script
+	vars          *Variables
+	hctx          *core.Context
+	logExceptions bool
+	step          int
+	action        *pyval.Dict
+
+	mu      sync.Mutex
+	started bool
+	stop    *core.Future
+	stopped *core.Future
+
+	conversationResponse any
+	queued               bool
+	lockAcquired         bool
+}
+
+func (r *run) isStarted() bool {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return r.started
+}
+
+// changed is _ScriptRun._changed.
+func (r *run) changed() {
+	if !r.stop.Done() {
+		r.s.changed()
+	}
+}
+
+func (r *run) log(level slog.Level, format string, args ...any) { r.s.log(level, format, args...) }
+
+// stepLog is _step_log.
+func (r *run) stepLog(def string, timeout *float64) {
+	a := aliasOr(r.action, def)
+	r.s.setLastAction(&a)
+	t := ""
+	if timeout != nil {
+		t = " (timeout: " + pyval.Str(secondsDelta(*timeout)) + ")"
+	}
+	r.log(slog.LevelDebug, "Executing step %s%s", a, t)
+}
+
+func secondsDelta(sec float64) pyval.TimeDelta {
+	us := int64(sec*1e6 + 0.5)
+	if sec < 0 {
+		us = int64(sec*1e6 - 0.5)
+	}
+	return pyval.NewTimeDelta(0, 0, us)
+}
+
+// execute is _ScriptRun.async_run (with _QueuedScriptRun's lock).
+func (r *run) execute(ctx context.Context) (*Result, error) {
+	h := r.s.e.Hass
+	if r.queued {
+		if !r.s.queue.acquire(ctx, h, r.stop) {
+			r.finish()
+			return nil, ErrCancelled
+		}
+		r.lockAcquired = true
+	}
+	r.mu.Lock()
+	r.started = true
+	r.mu.Unlock()
+	defer r.finish()
+	level := slog.LevelDebug
+	if r.s.topLevel {
+		level = slog.LevelInfo
+	}
+	r.log(level, "Running %s", r.s.runningDescription)
+	var response any
+	for i, a := range r.s.Sequence {
+		r.step, r.action = i, a
+		if r.stop.Done() {
+			break
+		}
+		if err := r.runStep(ctx, false); err != nil {
+			var stop *stopScript
+			switch {
+			case errors.As(err, new(*abortScript)):
+				if !r.s.topLevel {
+					return nil, err
+				}
+			case errors.As(err, new(conditionFail)):
+			case errors.As(err, &stop):
+				if !r.s.topLevel {
+					return nil, err
+				}
+				response = stop.response
+				if stop.conversationResponse != Undefined {
+					r.conversationResponse = stop.conversationResponse
+				}
+			default:
+				return nil, err
+			}
+			break
+		}
+	}
+	return &Result{ConversationResponse: r.conversationResponse, ServiceResponse: response, Variables: r.vars.Local()}, nil
+}
+
+// finish is _finish.
+func (r *run) finish() {
+	if r.lockAcquired {
+		r.s.queue.release()
+		r.lockAcquired = false
+	}
+	s := r.s
+	s.mu.Lock()
+	for i, x := range s.runs {
+		if x == r {
+			s.runs = append(s.runs[:i:i], s.runs[i+1:]...)
+			break
+		}
+	}
+	if len(s.runs) == 0 {
+		s.lastAction = nil
+	}
+	s.mu.Unlock()
+	r.changed()
+	r.stopped.Set()
+}
+
+// runStep is _async_step.
+func (r *run) runStep(ctx context.Context, logExceptions bool) error {
+	continueOnError := false
+	if v, ok := r.action.GetStr("continue_on_error"); ok {
+		continueOnError = pyval.Truthy(v)
+	}
+	if r.stop.Done() {
+		return nil
+	}
+	action := cv.DetermineAction(r.action)
+	if e, ok := r.action.GetStr("enabled"); ok {
+		enabled := e
+		if t, isTpl := e.(*cv.Template); isTpl {
+			out, err := t.Render(r.vars.Map())
+			if err != nil {
+				if herr := r.handleException(err, continueOnError, r.logExceptions || logExceptions); herr != nil {
+					return herr
+				}
+			} else {
+				enabled = out
+			}
+		}
+		if !pyval.Truthy(enabled) {
+			r.log(slog.LevelDebug, "Skipped disabled step %s", aliasOr(r.action, action))
+			return nil
+		}
+	}
+	if err := r.dispatch(ctx, action); err != nil {
+		return r.handleException(err, continueOnError, r.logExceptions || logExceptions)
+	}
+	return nil
+}
+
+func (r *run) dispatch(ctx context.Context, action string) error {
+	switch action {
+	case cv.ActionCallService:
+		return r.callService(ctx)
+	case cv.ActionDelay:
+		return r.delay(ctx)
+	case cv.ActionEvent:
+		return r.event()
+	case cv.ActionScene:
+		return r.scene(ctx)
+	case cv.ActionSequence:
+		return r.sequence(ctx)
+	case cv.ActionSetConversationResponse:
+		return r.setConversationResponse()
+	case cv.ActionStop:
+		return r.stopAction()
+	case cv.ActionVariables:
+		return r.variables()
+	}
+	// shortcut: conditions (5b), choose/if/repeat/parallel/waits (5c) and
+	// device actions (5j) do not run yet.
+	return &core.HomeAssistantError{Msg: "hago does not run " + action + " actions yet"}
+}
+
+// handleException is _handle_exception: nil when the run continues.
+func (r *run) handleException(err error, continueOnError, logExceptions bool) error {
+	if errors.Is(err, ErrCancelled) {
+		return err
+	}
+	if !isHalt(err) && logExceptions {
+		r.logException(err)
+	}
+	if !continueOnError {
+		return err
+	}
+	if _, ok := err.(*stopScript); ok {
+		return err
+	}
+	if isConfigurationError(err) || !isHomeAssistantError(err) {
+		return err
+	}
+	return nil
+}
+
+// logException is _log_exception.
+func (r *run) logException(err error) {
+	desc, level := "Error", slog.LevelError
+	switch err.(type) {
+	case *schema.Invalid:
+		desc = "Invalid data"
+	case *template.Error:
+		desc = "Error rendering template"
+	case *core.Unauthorized:
+		desc = "Unauthorized"
+	case *core.ServiceNotFound:
+		desc = "Service not found"
+	default:
+		if !isHomeAssistantError(err) {
+			desc = "Unexpected error"
+		}
+	}
+	r.log(level, "Error executing script. %s for %s at pos %d: %s", desc, cv.DetermineAction(r.action), r.step+1, err)
+}
+
+// long is _async_run_long_action: fn runs on its own goroutine and a stop
+// interrupts the wait with ErrCancelled.
+func (r *run) long(ctx context.Context, fn func(ctx context.Context) error) error {
+	h := r.s.e.Hass
+	done := core.NewFuture()
+	var err error
+	lctx, cancel := context.WithCancel(ctx)
+	defer cancel()
+	h.Go(lctx, func(ctx context.Context) {
+		err = fn(ctx)
+		done.Set()
+	})
+	if h.Wait(ctx, r.stop, done) == 0 && !done.Done() {
+		return ErrCancelled
+	}
+	return err
+}
+
+// runScript is _async_run_script.
+func (r *run) runScript(ctx context.Context, sub *Script, parallel bool) error {
+	if !sub.enabled {
+		r.log(slog.LevelInfo, "Skipping disabled script: %s", sub.Name)
+		return nil
+	}
+	var res *Result
+	err := r.long(ctx, func(ctx context.Context) error {
+		var err error
+		res, err = sub.run(ctx, nil, r.vars.EnterScope(parallel), r.hctx, nil)
+		return err
+	})
+	if err != nil {
+		return err
+	}
+	if res != nil && res.ConversationResponse != Undefined {
+		r.conversationResponse = res.ConversationResponse
+	}
+	return nil
+}
+
+func (r *run) sequence(ctx context.Context) error {
+	return r.runScript(ctx, r.s.sequenceScript(r.step), false)
+}
+
+func (r *run) stopAction() error {
+	stop, _ := r.action.GetStr("stop")
+	isErr, _ := r.action.GetStr("error")
+	msg := pyval.Str(stop)
+	if pyval.Truthy(isErr) {
+		r.log(slog.LevelInfo, "Error script sequence: %s", msg)
+		return &abortScript{msg: msg}
+	}
+	r.log(slog.LevelInfo, "Stop script sequence: %s", msg)
+	var response any
+	if rv, ok := r.action.GetStr("response_variable"); ok {
+		v, found := r.vars.Get(rv.(string))
+		if !found {
+			return &abortScript{msg: fmt.Sprintf("Response variable '%s' is not defined", rv)}
+		}
+		response = v
+	}
+	return &stopScript{msg: msg, response: response, conversationResponse: r.conversationResponse}
+}
+
+func (r *run) variables() error {
+	r.stepLog("assigning variables", nil)
+	v, _ := r.action.GetStr("variables")
+	out, err := v.(*cv.ScriptVariables).SimpleRender(r.vars.Map())
+	if err != nil {
+		return err
+	}
+	r.vars.Update(out)
+	return nil
+}
+
+func (r *run) setConversationResponse() error {
+	r.stepLog("setting conversation response", nil)
+	v, _ := r.action.GetStr("set_conversation_response")
+	t, ok := v.(*cv.Template)
+	if !ok {
+		r.conversationResponse = nil
+		return nil
+	}
+	out, err := t.RenderString(r.vars.Map())
+	if err != nil {
+		return err
+	}
+	r.conversationResponse = out
+	return nil
+}
+
+func (r *run) event() error {
+	name, _ := r.action.GetStr("event")
+	r.stepLog(aliasOr(r.action, pyval.Str(name)), nil)
+	data := pyval.NewDict()
+	for _, key := range []string{"event_data", "event_data_template"} {
+		conf, ok := r.action.GetStr(key)
+		if !ok {
+			continue
+		}
+		out, err := cv.RenderComplex(conf, r.vars.Map(), false)
+		if err != nil {
+			r.log(slog.LevelError, "Error rendering event data template: %s", err)
+			continue
+		}
+		if d, ok := out.(*pyval.Dict); ok {
+			for i := range d.Len() {
+				k, x := d.At(i)
+				_ = data.Set(k, x)
+			}
+		}
+	}
+	return r.s.e.Hass.Bus.Fire(pyval.Str(name), data, core.OriginLocal, r.hctx)
+}
+
+func (r *run) scene(ctx context.Context) error {
+	r.stepLog("activate scene", nil)
+	sc, _ := r.action.GetStr("scene")
+	_, err := r.s.e.Hass.Services.Call(ctx, "scene", "turn_on", pyval.DictOf("entity_id", sc),
+		core.CallOptions{Blocking: true, Context: r.hctx})
+	return err
+}
+
+// posTimePeriod is _get_pos_time_period_template.
+func (r *run) posTimePeriod(key string) (pyval.TimeDelta, error) {
+	conf, _ := r.action.GetStr(key)
+	out, err := cv.RenderComplex(conf, r.vars.Map(), false)
+	if err == nil {
+		out, err = cv.PositiveTimePeriod(out)
+	}
+	if err != nil {
+		r.log(slog.LevelError, "Error rendering %s %s template: %s", r.s.Name, key, err)
+		return pyval.TimeDelta{}, &abortScript{cause: err}
+	}
+	return out.(pyval.TimeDelta), nil
+}
+
+func (r *run) delay(ctx context.Context) error {
+	d, err := r.posTimePeriod("delay")
+	if err != nil {
+		return err
+	}
+	r.stepLog("delay "+pyval.Str(d), nil)
+	r.changed()
+	dur := d.Duration()
+	if dur <= 0 {
+		return nil
+	}
+	h := r.s.e.Hass
+	timeout := core.NewFuture()
+	cancel := h.CallLater(dur, func(time.Time) { timeout.Set() })
+	defer cancel()
+	h.Wait(ctx, r.stop, timeout)
+	return nil
+}

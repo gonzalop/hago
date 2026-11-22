@@ -47,7 +47,7 @@ func newNumber(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string) *
 	n.setupTemplate("max", "_attr_native_max_value", n.numberV("max"), func(v any) {
 		n.AttrNativeMaxValue = optValue(v)
 	})
-	n.scripts = scriptOptions(conf, "set_value")
+	n.scripts = n.addScripts(conf, "set_value")
 	return n
 }
 
@@ -67,13 +67,13 @@ func optValue(v any) entity.Opt[float64] {
 }
 
 // SetNativeValue implements number.ValueSetter (async_set_native_value).
-func (n *Number) SetNativeValue(_ context.Context, v float64) error {
+func (n *Number) SetNativeValue(ctx context.Context, v float64) error {
 	var assumed bool
 	n.Mutate(func() { assumed = n.assumedState })
 	if assumed {
 		entity.Apply(n, func() { n.AttrNativeValue = &v })
 	}
-	return n.runScript("set_value")
+	return n.runScript(ctx, "set_value", pyval.DictOf("value", v))
 }
 
 func (n *Number) restoredSet() bool                      { return n.AttrNativeValue != nil }

@@ -53,7 +53,7 @@ func newCover(env *template.Env, h *core.Hass, conf *pyval.Dict, uid *string) *C
 		}
 	}
 
-	c.scripts = scriptOptions(conf, coverScripts...)
+	c.scripts = c.addScripts(conf, coverScripts...)
 	features := cover.FeatureOpen | cover.FeatureClose
 	for _, a := range []struct {
 		action  string
@@ -131,16 +131,36 @@ func (c *Cover) IsClosed() *bool {
 	return &closed
 }
 
+// speedVariables is _speed_variables.
+func (c *Cover) speedVariables(params *pyval.Dict) *pyval.Dict {
+	if len(c.AttrSupportedSpeeds) == 0 {
+		return pyval.NewDict()
+	}
+	var speed any
+	if params != nil {
+		speed, _ = params.GetStr("speed")
+	}
+	return pyval.DictOf("speed", speed)
+}
+
 // moveTo runs action, or the position action with position, then sets the
 // position when it is assumed (async_open_cover / async_close_cover).
-// shortcut: no run variables (position, speed) until stage 5.
-func (c *Cover) moveTo(action string, position int64) error {
-	key := action
-	if !c.hasScript(key) {
-		key = "set_cover_position"
-	}
-	if err := c.runScript(key); err != nil {
-		return err
+func (c *Cover) moveTo(ctx context.Context, action string, position int64, params *pyval.Dict) error {
+	vars := c.speedVariables(params)
+	switch {
+	case c.hasScript(action):
+		if err := c.runScript(ctx, action, vars); err != nil {
+			return err
+		}
+	case c.hasScript("set_cover_position"):
+		run := pyval.DictOf("position", position)
+		for i := range vars.Len() {
+			k, x := vars.At(i)
+			_ = run.Set(k, x)
+		}
+		if err := c.runScript(ctx, "set_cover_position", run); err != nil {
+			return err
+		}
 	}
 	return c.assumePosition(position)
 }
@@ -155,26 +175,38 @@ func (c *Cover) assumePosition(position any) error {
 }
 
 // OpenCover implements cover.Opener.
-func (c *Cover) OpenCover(context.Context, *pyval.Dict) error { return c.moveTo("open_cover", 100) }
+func (c *Cover) OpenCover(ctx context.Context, params *pyval.Dict) error {
+	return c.moveTo(ctx, "open_cover", 100, params)
+}
 
 // CloseCover implements cover.Closer.
-func (c *Cover) CloseCover(context.Context, *pyval.Dict) error { return c.moveTo("close_cover", 0) }
+func (c *Cover) CloseCover(ctx context.Context, params *pyval.Dict) error {
+	return c.moveTo(ctx, "close_cover", 0, params)
+}
 
 // StopCover implements cover.Stopper.
-func (c *Cover) StopCover(context.Context, *pyval.Dict) error { return c.runScript("stop_cover") }
+func (c *Cover) StopCover(ctx context.Context, _ *pyval.Dict) error {
+	return c.runScript(ctx, "stop_cover", nil)
+}
 
 // SetCoverPosition implements cover.PositionSetter.
-func (c *Cover) SetCoverPosition(_ context.Context, params *pyval.Dict) error {
-	if err := c.runScript("set_cover_position"); err != nil {
+func (c *Cover) SetCoverPosition(ctx context.Context, params *pyval.Dict) error {
+	position, _ := params.GetStr(cover.AttrPosition)
+	run := pyval.DictOf("position", position)
+	vars := c.speedVariables(params)
+	for i := range vars.Len() {
+		k, x := vars.At(i)
+		_ = run.Set(k, x)
+	}
+	if err := c.runScript(ctx, "set_cover_position", run); err != nil {
 		return err
 	}
-	position, _ := params.GetStr(cover.AttrPosition)
 	return c.assumePosition(position)
 }
 
 // setTiltPosition is _set_tilt_position.
-func (c *Cover) setTiltPosition(position any) error {
-	if err := c.runScript("set_cover_tilt_position"); err != nil {
+func (c *Cover) setTiltPosition(ctx context.Context, position any) error {
+	if err := c.runScript(ctx, "set_cover_tilt_position", pyval.DictOf("tilt", position)); err != nil {
 		return err
 	}
 	var set bool
@@ -186,19 +218,19 @@ func (c *Cover) setTiltPosition(position any) error {
 }
 
 // OpenCoverTilt implements cover.TiltOpener.
-func (c *Cover) OpenCoverTilt(context.Context, *pyval.Dict) error {
-	return c.setTiltPosition(int64(100))
+func (c *Cover) OpenCoverTilt(ctx context.Context, _ *pyval.Dict) error {
+	return c.setTiltPosition(ctx, int64(100))
 }
 
 // CloseCoverTilt implements cover.TiltCloser.
-func (c *Cover) CloseCoverTilt(context.Context, *pyval.Dict) error {
-	return c.setTiltPosition(int64(0))
+func (c *Cover) CloseCoverTilt(ctx context.Context, _ *pyval.Dict) error {
+	return c.setTiltPosition(ctx, int64(0))
 }
 
 // SetCoverTiltPosition implements cover.TiltPositionSetter.
-func (c *Cover) SetCoverTiltPosition(_ context.Context, params *pyval.Dict) error {
+func (c *Cover) SetCoverTiltPosition(ctx context.Context, params *pyval.Dict) error {
 	position, _ := params.GetStr(cover.AttrTiltPosition)
-	return c.setTiltPosition(position)
+	return c.setTiltPosition(ctx, position)
 }
 
 // coverExtraKeys are CoverExtraStoredData's fields.

@@ -1,6 +1,7 @@
 package templatecomp
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"log/slog"
@@ -10,6 +11,7 @@ import (
 	"sync"
 	"unicode/utf8"
 
+	"github.com/gonzalop/hago/internal/automation/script"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -70,8 +72,8 @@ type common struct {
 	runVars       *scriptVariables
 	assumedState  bool
 	stateOption   string
-	scripts       map[string]bool      // see scriptOptions
-	assumed       map[string]func(any) // _assumed_attributes: option -> setattr
+	scripts       map[string]*script.Script // _action_scripts
+	assumed       map[string]func(any)      // _assumed_attributes: option -> setattr
 
 	// Guarded by the attribute lock.
 	available bool
@@ -813,17 +815,21 @@ func (c *common) numberV(attribute string) schema.Validator {
 	return func(v any) (any, error) { return c.number(attribute, v), nil }
 }
 
-// scriptOptions are the action options of conf (add_script): true when
-// the action has steps, false when it is empty.
-func scriptOptions(conf *pyval.Dict, keys ...string) map[string]bool {
-	m := map[string]bool{}
+// addScripts is add_script for each action option of conf that is set
+// (an empty one too).
+func (c *common) addScripts(conf *pyval.Dict, keys ...string) map[string]*script.Script {
+	m := map[string]*script.Script{}
+	name := "None"
+	if c.name != nil {
+		name = *c.name
+	}
+	e := script.Shared(c.hass)
 	for _, k := range keys {
 		v, ok := conf.GetStr(k)
-		if !ok {
+		if !ok || v == nil {
 			continue
 		}
-		l, isList := v.(*pyval.List)
-		m[k] = v != nil && (!isList || len(l.Items) > 0)
+		m[k] = e.New(v.(*pyval.List), name+" "+k, Domain, script.Options{})
 	}
 	return m
 }
@@ -834,13 +840,42 @@ func (c *common) hasScript(key string) bool {
 	return ok
 }
 
-// runScript is async_run_script for the action of option key, if any.
-// shortcut: the actions need the script engine (stage 5); one with steps
-// fails the call instead of running them (an empty one does nothing, as
-// in HA).
-func (c *common) runScript(key string) error {
-	if c.scripts[key] {
-		return &core.HomeAssistantError{Msg: "hago does not run template " + c.idFormat + " actions yet (" + key + ")"}
+// runScript is async_run_script for the action of option key, if any,
+// with run variables vars (nil for none).
+func (c *common) runScript(ctx context.Context, key string, vars *pyval.Dict) error {
+	s := c.scripts[key]
+	if s == nil {
+		return nil
 	}
-	return nil
+	this := c.env.StateFromEntityID(c.thisID())
+	run := pyval.DictOf("this", this)
+	rendered := c.renderVariables(this)
+	if c.runVars != nil {
+		for i := range c.runVars.vars.Len() {
+			k, _ := c.runVars.vars.At(i)
+			_ = run.Set(k, rendered[k.(string)])
+		}
+	}
+	if vars != nil {
+		for i := range vars.Len() {
+			k, x := vars.At(i)
+			_ = run.Set(k, x)
+		}
+	}
+	_, err := s.Run(ctx, run, c.b.Context(), nil)
+	return err
+}
+
+// WillRemoveFromHass is async_will_remove_from_hass: the scripts are
+// unloaded (on their own goroutine: lifecycle hooks must not block).
+func (c *common) WillRemoveFromHass(ctx context.Context) {
+	if len(c.scripts) == 0 {
+		return
+	}
+	scripts := c.scripts
+	c.hass.Go(context.WithoutCancel(ctx), func(ctx context.Context) {
+		for _, s := range scripts {
+			s.Unload(ctx)
+		}
+	})
 }
