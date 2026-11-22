@@ -1,0 +1,851 @@
+[
+ {
+  "name": "states and features",
+  "entities": [
+   {
+    "name": "Plain"
+   },
+   {
+    "name": "Titled",
+    "attrs": {
+     "supported_features": 1
+    }
+   },
+   {
+    "name": "Desc",
+    "description": {
+     "key": "d",
+     "icon": "mdi:bell"
+    }
+   },
+   {
+    "name": "Config",
+    "attrs": {
+     "entity_category": "config"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "notify.config": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Config",
+       "supported_features": 0
+      }
+     },
+     "notify.desc": {
+      "state": "unknown",
+      "attributes": {
+       "icon": "mdi:bell",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "notify.plain": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     },
+     "notify.titled": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Titled",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "available": false
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "notify.config": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Config",
+       "supported_features": 0
+      }
+     },
+     "notify.desc": {
+      "state": "unknown",
+      "attributes": {
+       "icon": "mdi:bell",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "notify.plain": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     },
+     "notify.titled": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Titled",
+       "supported_features": 1
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      1,
+      {
+       "available": true
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "notify.config": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Config",
+       "supported_features": 0
+      }
+     },
+     "notify.desc": {
+      "state": "unknown",
+      "attributes": {
+       "icon": "mdi:bell",
+       "friendly_name": "Desc",
+       "supported_features": 0
+      }
+     },
+     "notify.plain": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Plain",
+       "supported_features": 0
+      }
+     },
+     "notify.titled": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Titled",
+       "supported_features": 1
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "send_message",
+  "entities": [
+   {
+    "name": "A",
+    "attrs": {
+     "supported_features": 1
+    },
+    "methods": {
+     "async_send_message": {}
+    }
+   },
+   {
+    "name": "B",
+    "methods": {
+     "async_send_message": {}
+    }
+   },
+   {
+    "name": "Broken",
+    "raise": {
+     "async_send_message": "boom"
+    }
+   },
+   {
+    "name": "Unimpl"
+   },
+   {
+    "name": "Off",
+    "methods": {
+     "async_send_message": {}
+    },
+    "attrs": {
+     "available": false
+    }
+   }
+  ],
+  "steps": [
+   {
+    "step": null,
+    "calls": [],
+    "states": {
+     "notify.a": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "A",
+       "supported_features": 1
+      }
+     },
+     "notify.b": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "B",
+       "supported_features": 0
+      }
+     },
+     "notify.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "notify.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off",
+       "supported_features": 0
+      }
+     },
+     "notify.unimpl": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unimpl",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "notify",
+      "send_message",
+      {
+       "entity_id": "notify.a",
+       "message": "hello"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_send_message",
+      {
+       "message": "hello"
+      }
+     ]
+    ],
+    "states": {
+     "notify.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A",
+       "supported_features": 1
+      }
+     },
+     "notify.b": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "B",
+       "supported_features": 0
+      }
+     },
+     "notify.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "notify.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off",
+       "supported_features": 0
+      }
+     },
+     "notify.unimpl": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unimpl",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "notify",
+      "send_message",
+      {
+       "entity_id": "notify.a",
+       "message": "hi",
+       "title": "T"
+      }
+     ]
+    },
+    "calls": [
+     [
+      0,
+      "async_send_message",
+      {
+       "message": "hi",
+       "title": "T"
+      }
+     ]
+    ],
+    "states": {
+     "notify.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A",
+       "supported_features": 1
+      }
+     },
+     "notify.b": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "B",
+       "supported_features": 0
+      }
+     },
+     "notify.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "notify.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off",
+       "supported_features": 0
+      }
+     },
+     "notify.unimpl": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unimpl",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "notify",
+      "send_message",
+      {
+       "entity_id": "notify.b",
+       "message": "hi",
+       "title": "T"
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_send_message",
+      {
+       "message": "hi",
+       "title": "T"
+      }
+     ]
+    ],
+    "states": {
+     "notify.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A",
+       "supported_features": 1
+      }
+     },
+     "notify.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B",
+       "supported_features": 0
+      }
+     },
+     "notify.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "notify.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off",
+       "supported_features": 0
+      }
+     },
+     "notify.unimpl": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unimpl",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "notify",
+      "send_message",
+      {
+       "entity_id": [
+        "notify.b",
+        "notify.off"
+       ],
+       "message": "multi"
+      }
+     ]
+    },
+    "calls": [
+     [
+      1,
+      "async_send_message",
+      {
+       "message": "multi"
+      }
+     ]
+    ],
+    "states": {
+     "notify.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A",
+       "supported_features": 1
+      }
+     },
+     "notify.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B",
+       "supported_features": 0
+      }
+     },
+     "notify.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "notify.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off",
+       "supported_features": 0
+      }
+     },
+     "notify.unimpl": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unimpl",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "notify",
+      "send_message",
+      {
+       "entity_id": "notify.broken",
+       "message": "x"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      2,
+      "async_send_message",
+      {
+       "message": "x"
+      }
+     ]
+    ],
+    "states": {
+     "notify.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A",
+       "supported_features": 1
+      }
+     },
+     "notify.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B",
+       "supported_features": 0
+      }
+     },
+     "notify.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "notify.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off",
+       "supported_features": 0
+      }
+     },
+     "notify.unimpl": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unimpl",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "notify",
+      "send_message",
+      {
+       "entity_id": "notify.unimpl",
+       "message": "x"
+      }
+     ]
+    },
+    "error": "NotImplementedError: ",
+    "calls": [],
+    "states": {
+     "notify.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A",
+       "supported_features": 1
+      }
+     },
+     "notify.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B",
+       "supported_features": 0
+      }
+     },
+     "notify.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "notify.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off",
+       "supported_features": 0
+      }
+     },
+     "notify.unimpl": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unimpl",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "notify",
+      "send_message",
+      {
+       "entity_id": "all",
+       "message": "all"
+      }
+     ]
+    },
+    "error": "HomeAssistantError: boom",
+    "calls": [
+     [
+      0,
+      "async_send_message",
+      {
+       "message": "all"
+      }
+     ],
+     [
+      1,
+      "async_send_message",
+      {
+       "message": "all"
+      }
+     ],
+     [
+      2,
+      "async_send_message",
+      {
+       "message": "all"
+      }
+     ]
+    ],
+    "states": {
+     "notify.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A",
+       "supported_features": 1
+      }
+     },
+     "notify.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B",
+       "supported_features": 0
+      }
+     },
+     "notify.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "notify.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off",
+       "supported_features": 0
+      }
+     },
+     "notify.unimpl": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unimpl",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "notify",
+      "send_message",
+      {
+       "entity_id": "notify.a"
+      }
+     ]
+    },
+    "error": "MultipleInvalid: required key not provided at 'message'",
+    "calls": [],
+    "states": {
+     "notify.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A",
+       "supported_features": 1
+      }
+     },
+     "notify.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B",
+       "supported_features": 0
+      }
+     },
+     "notify.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "notify.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off",
+       "supported_features": 0
+      }
+     },
+     "notify.unimpl": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unimpl",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "notify",
+      "send_message",
+      {
+       "entity_id": "notify.a",
+       "message": "x",
+       "extra": 1
+      }
+     ]
+    },
+    "error": "MultipleInvalid: not a valid option at 'extra'",
+    "calls": [],
+    "states": {
+     "notify.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A",
+       "supported_features": 1
+      }
+     },
+     "notify.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B",
+       "supported_features": 0
+      }
+     },
+     "notify.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "notify.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off",
+       "supported_features": 0
+      }
+     },
+     "notify.unimpl": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unimpl",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "call": [
+      "notify",
+      "send_message",
+      {}
+     ]
+    },
+    "error": "MultipleInvalid: required key not provided at 'message'",
+    "calls": [],
+    "states": {
+     "notify.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A",
+       "supported_features": 1
+      }
+     },
+     "notify.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B",
+       "supported_features": 0
+      }
+     },
+     "notify.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "notify.off": {
+      "state": "unavailable",
+      "attributes": {
+       "friendly_name": "Off",
+       "supported_features": 0
+      }
+     },
+     "notify.unimpl": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unimpl",
+       "supported_features": 0
+      }
+     }
+    }
+   },
+   {
+    "step": {
+     "set": [
+      4,
+      {
+       "available": true
+      }
+     ]
+    },
+    "calls": [],
+    "states": {
+     "notify.a": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "A",
+       "supported_features": 1
+      }
+     },
+     "notify.b": {
+      "state": "2026-06-15T12:00:00+00:00",
+      "attributes": {
+       "friendly_name": "B",
+       "supported_features": 0
+      }
+     },
+     "notify.broken": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Broken",
+       "supported_features": 0
+      }
+     },
+     "notify.off": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Off",
+       "supported_features": 0
+      }
+     },
+     "notify.unimpl": {
+      "state": "unknown",
+      "attributes": {
+       "friendly_name": "Unimpl",
+       "supported_features": 0
+      }
+     }
+    }
+   }
+  ]
+ }
+]

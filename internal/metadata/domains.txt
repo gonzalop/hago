@@ -53,6 +53,7 @@ time
 datetime
 humidifier
 lawn_mower
+notify
 
 # Stage 3 helpers
 input_boolean

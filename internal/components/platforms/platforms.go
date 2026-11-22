@@ -29,6 +29,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/lawnmower"
 	"github.com/gonzalop/hago/internal/components/light"
 	"github.com/gonzalop/hago/internal/components/lock"
+	"github.com/gonzalop/hago/internal/components/notify"
 	"github.com/gonzalop/hago/internal/components/number"
 	"github.com/gonzalop/hago/internal/components/scene"
 	selectcomp "github.com/gonzalop/hago/internal/components/select"
@@ -64,6 +65,7 @@ var Domains = map[string]func(*entity.Manager) *entity.Component{
 	lawnmower.Domain:         lawnmower.Setup,
 	light.Domain:             light.Setup,
 	lock.Domain:              lock.Setup,
+	notify.Domain:            notify.Setup,
 	number.Domain:            number.Setup,
 	scene.Domain:             scene.Setup,
 	siren.Domain:             siren.Setup,
@@ -78,7 +80,10 @@ var Domains = map[string]func(*entity.Manager) *entity.Component{
 
 // Dependencies are the integrations a domain in Domains sets up first
 // (manifest dependencies hago has beyond http).
-var Dependencies = map[string][]string{camera.Domain: {camera.WebRTCDomain}}
+var Dependencies = map[string][]string{
+	camera.Domain: {camera.WebRTCDomain},
+	notify.Domain: {"repairs"},
+}
 
 const templateDomain = "template"
 

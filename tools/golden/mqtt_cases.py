@@ -51,7 +51,7 @@ from onboarding_transcript import english_translations  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES = os.path.join(HERE, "..", "..", "testdata", "golden", "mqtt")
 PUBLISHED: list[list[Any]] = []
-PLATFORMS = ("alarm_control_panel", "binary_sensor", "button", "camera", "climate", "cover", "date", "datetime", "device_tracker", "event", "fan", "humidifier", "lawn_mower", "light", "lock", "number", "scene", "select", "sensor", "siren", "switch", "text", "time", "update", "valve")
+PLATFORMS = ("alarm_control_panel", "binary_sensor", "button", "camera", "climate", "cover", "date", "datetime", "device_tracker", "event", "fan", "humidifier", "lawn_mower", "light", "lock", "notify", "number", "scene", "select", "sensor", "siren", "switch", "text", "time", "update", "valve")
 
 
 async def fake_connect(self, client_available):
@@ -120,6 +120,8 @@ def records(hass, entry_id):
             state = "{activated}"  # the activation time
         if s.domain == "event" and state not in ("unknown", "unavailable"):
             state = "{triggered}"  # the event time
+        if s.domain == "notify" and state not in ("unknown", "unavailable"):
+            state = "{notified}"  # the notification time
         attrs = plain(dict(s.attributes))
         if s.domain == "camera":
             # The random access token.
@@ -1179,6 +1181,15 @@ STEPS = [
     call("lawn_mower", "start_mowing", "lawn_mower.mqtt_lawn_mower"),
     call("lawn_mower", "dock", "lawn_mower.mqtt_lawn_mower"),
     disc("lawn_mower", "blm1", {"dock_command_topic": "#"}),
+    # Notify: command topic/template, default name, template errors, invalid topic.
+    disc("notify", "ntf1", {"cmd_t": "ntf1/send", "name": "Alert", "uniq_id": "ntf1"}),
+    call("notify", "send_message", "notify.alert", message="door open"),
+    call("notify", "send_message", "notify.alert", message="hi", title="Ignored"),
+    disc("notify", "ntf2", {"cmd_t": "ntf2/send", "cmd_tpl": '{"msg":"{{ value }}"}', "ret": True}),
+    call("notify", "send_message", "notify.mqtt_notify", message="ping"),
+    disc("notify", "ntf_oops", {"cmd_t": "ntf/oops", "cmd_tpl": "{{ 1 / 0 }}", "name": "BadNotify"}),
+    call("notify", "send_message", "notify.badnotify", message="boom"),
+    disc("notify", "bntf1", {"command_topic": "#"}),
 ]
 
 
