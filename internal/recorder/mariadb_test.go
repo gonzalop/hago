@@ -93,3 +93,7 @@ func TestGoldenMariaDB(t *testing.T) {
 	checkDDL(t, g, &mysqlDialect{})
 	replay(t, &mariadbBackend{server: server}, g, []string{"fresh", "reopen", "unclean", "newer", "older"})
 }
+
+func TestGoldenWriterMariaDB(t *testing.T) {
+	replayWriter(t, &mariadbBackend{server: mariadbServer(t)}, "mariadb")
+}

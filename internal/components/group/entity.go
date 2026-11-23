@@ -165,3 +165,19 @@ func assumedFromMembers(states []*core.State) bool {
 	}
 	return false
 }
+
+// UnrecordedAttributes implements entity.UnrecordedAttributes: the
+// domain's and the group's (GroupEntity's _unrecorded_attributes).
+func (g *LightGroup) UnrecordedAttributes() []string {
+	return append(g.Entity.UnrecordedAttributes(), g.member.UnrecordedAttributes()...)
+}
+
+// UnrecordedAttributes implements entity.UnrecordedAttributes.
+func (g *SensorGroup) UnrecordedAttributes() []string {
+	return append(g.Entity.UnrecordedAttributes(), g.member.UnrecordedAttributes()...)
+}
+
+// UnrecordedAttributes implements entity.UnrecordedAttributes.
+func (g *CoverGroup) UnrecordedAttributes() []string {
+	return append(g.Entity.UnrecordedAttributes(), g.member.UnrecordedAttributes()...)
+}

@@ -587,7 +587,8 @@ func setupRecorder(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notif
 		return nil
 	}
 	r := recorder.New(recorder.OptionsFromConfig(sec, recorder.Options{ConfigDir: h.ConfigDir, Log: log, Now: h.Now,
-		Notify: func(message, title string) { notifications.Create(message, &title, "") }}))
+		Notify: func(message, title string) { notifications.Create(message, &title, "") },
+		Bus:    h.Bus, EntityCount: func() int { return h.States.Count() }}))
 	r.Start()
 	h.OnFinalWrite(r.Stop)
 	if !r.WaitReady(context.Background()) {

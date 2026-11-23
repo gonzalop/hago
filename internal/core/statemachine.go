@@ -159,6 +159,8 @@ type SetOptions struct {
 	Context     *Context
 	// Time overrides the write time (HA's timestamp argument).
 	Time time.Time
+	// Unrecorded is state_info's unrecorded_attributes (State.Unrecorded).
+	Unrecorded []string
 }
 
 // Set writes a state, firing state_changed, or state_reported when neither
@@ -214,6 +216,7 @@ func (sm *StateMachine) setInternal(entityID, newState string, attrs *pyval.Dict
 		sm.mu.Unlock()
 		return err
 	}
+	st.Unrecorded = o.Unrecorded
 	if _, ok := sm.added[entityID]; !ok {
 		sm.seq++
 		sm.added[entityID] = sm.seq

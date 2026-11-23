@@ -11,6 +11,7 @@ import (
 	"slices"
 	"testing"
 
+	"github.com/gonzalop/hago/internal/core"
 	_ "modernc.org/sqlite"
 )
 
@@ -46,7 +47,7 @@ func recorderRuns(t *testing.T, path string) (runs, ended int) {
 }
 
 // TestRecorderSetup: default_config sets the recorder up on the default
-// database; the run ends at shutdown (final write).
+// database; it records states, and the run ends at shutdown (final write).
 func TestRecorderSetup(t *testing.T) {
 	dir := recorderConfigDir(t, "default_config:\n")
 	logs := &exitLogs{}
@@ -62,7 +63,20 @@ func TestRecorderSetup(t *testing.T) {
 	if runs, ended := recorderRuns(t, path); runs != 1 || ended != 0 {
 		t.Errorf("running: %d runs, %d ended", runs, ended)
 	}
+	if err := in.Hass.States.Set("sensor.recorded", "1", nil, core.SetOptions{}); err != nil {
+		t.Fatal(err)
+	}
 	in.Stop(context.Background())
+	db, err := sql.Open("sqlite", path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var n int
+	if err := db.QueryRow("SELECT COUNT(*) FROM states s JOIN states_meta m ON s.metadata_id = m.metadata_id " +
+		"WHERE m.entity_id = 'sensor.recorded' AND s.state = '1'").Scan(&n); err != nil || n != 1 {
+		t.Errorf("recorded state: %d rows, %v", n, err)
+	}
+	_ = db.Close()
 	if runs, ended := recorderRuns(t, path); runs != 1 || ended != 1 {
 		t.Errorf("stopped: %d runs, %d ended", runs, ended)
 	}

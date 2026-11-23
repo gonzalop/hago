@@ -1,0 +1,411 @@
+{
+ "domains": {
+  "automation": [
+   "current",
+   "id",
+   "last_triggered",
+   "max",
+   "mode"
+  ],
+  "camera": [
+   "access_token",
+   "entity_picture"
+  ],
+  "climate": [
+   "fan_modes",
+   "hvac_modes",
+   "max_humidity",
+   "max_temp",
+   "min_humidity",
+   "min_temp",
+   "preset_modes",
+   "swing_modes",
+   "target_humidity_step",
+   "target_temp_step"
+  ],
+  "cover": [
+   "supported_speeds"
+  ],
+  "event": [
+   "event_types"
+  ],
+  "fan": [
+   "preset_modes"
+  ],
+  "humidifier": [
+   "available_modes",
+   "max_humidity",
+   "min_humidity",
+   "target_humidity_step"
+  ],
+  "image": [
+   "access_token",
+   "entity_picture"
+  ],
+  "input_select": [
+   "editable"
+  ],
+  "light": [
+   "brightness",
+   "color_mode",
+   "color_temp_kelvin",
+   "effect",
+   "effect_list",
+   "hs_color",
+   "max_color_temp_kelvin",
+   "min_color_temp_kelvin",
+   "rgb_color",
+   "rgbw_color",
+   "rgbww_color",
+   "supported_color_modes",
+   "xy_color"
+  ],
+  "number": [
+   "max",
+   "min",
+   "mode",
+   "step"
+  ],
+  "person": [
+   "device_trackers"
+  ],
+  "schedule": [
+   "editable",
+   "next_event"
+  ],
+  "script": [
+   "current",
+   "last_action",
+   "last_triggered",
+   "max",
+   "mode"
+  ],
+  "select": [
+   "options"
+  ],
+  "sensor": [
+   "options"
+  ],
+  "siren": [
+   "available_tones"
+  ],
+  "text": [
+   "max",
+   "min",
+   "mode",
+   "pattern"
+  ],
+  "update": [
+   "display_precision",
+   "entity_picture",
+   "in_progress",
+   "release_summary",
+   "update_percentage"
+  ],
+  "vacuum": [
+   "fan_speed_list"
+  ],
+  "water_heater": [
+   "max_temp",
+   "min_temp",
+   "operation_list",
+   "target_temp_step"
+  ]
+ },
+ "platforms": {
+  "automation.automation": [
+   "current",
+   "id",
+   "last_triggered",
+   "max",
+   "mode"
+  ],
+  "climate.climate": [
+   "fan_modes",
+   "hvac_modes",
+   "max_humidity",
+   "max_temp",
+   "min_humidity",
+   "min_temp",
+   "preset_modes",
+   "swing_modes",
+   "target_humidity_step",
+   "target_temp_step"
+  ],
+  "group.binary_sensor": [
+   "entity_id",
+   "group_entities"
+  ],
+  "group.button": [
+   "entity_id",
+   "group_entities"
+  ],
+  "group.cover": [
+   "entity_id",
+   "group_entities",
+   "supported_speeds"
+  ],
+  "group.event": [
+   "entity_id",
+   "event_types",
+   "group_entities"
+  ],
+  "group.fan": [
+   "entity_id",
+   "group_entities",
+   "preset_modes"
+  ],
+  "group.group": [
+   "auto",
+   "entity_id",
+   "order"
+  ],
+  "group.light": [
+   "brightness",
+   "color_mode",
+   "color_temp_kelvin",
+   "effect",
+   "effect_list",
+   "entity_id",
+   "group_entities",
+   "hs_color",
+   "max_color_temp_kelvin",
+   "min_color_temp_kelvin",
+   "rgb_color",
+   "rgbw_color",
+   "rgbww_color",
+   "supported_color_modes",
+   "xy_color"
+  ],
+  "group.lock": [
+   "entity_id",
+   "group_entities"
+  ],
+  "group.notify": [
+   "entity_id",
+   "group_entities"
+  ],
+  "group.sensor": [
+   "entity_id",
+   "group_entities",
+   "options"
+  ],
+  "group.switch": [
+   "entity_id",
+   "group_entities"
+  ],
+  "group.valve": [
+   "entity_id",
+   "group_entities"
+  ],
+  "input_boolean.input_boolean": [
+   "editable"
+  ],
+  "input_button.input_button": [
+   "editable"
+  ],
+  "input_datetime.input_datetime": [
+   "editable",
+   "has_date",
+   "has_time"
+  ],
+  "input_number.input_number": [
+   "editable",
+   "max",
+   "min",
+   "mode",
+   "step"
+  ],
+  "input_select.input_select": [
+   "editable"
+  ],
+  "input_text.input_text": [
+   "editable",
+   "max",
+   "min",
+   "mode",
+   "pattern"
+  ],
+  "mqtt.camera": [
+   "access_token",
+   "entity_picture"
+  ],
+  "mqtt.climate": [
+   "fan_modes",
+   "hvac_modes",
+   "max_humidity",
+   "max_temp",
+   "min_humidity",
+   "min_temp",
+   "preset_modes",
+   "swing_modes",
+   "target_humidity_step",
+   "target_temp_step"
+  ],
+  "mqtt.cover": [
+   "supported_speeds"
+  ],
+  "mqtt.event": [
+   "event_types"
+  ],
+  "mqtt.fan": [
+   "preset_modes"
+  ],
+  "mqtt.humidifier": [
+   "available_modes",
+   "max_humidity",
+   "min_humidity",
+   "target_humidity_step"
+  ],
+  "mqtt.image": [
+   "access_token",
+   "entity_picture"
+  ],
+  "mqtt.number": [
+   "max",
+   "min",
+   "mode",
+   "step"
+  ],
+  "mqtt.select": [
+   "options"
+  ],
+  "mqtt.sensor": [
+   "options"
+  ],
+  "mqtt.siren": [
+   "available_tones"
+  ],
+  "mqtt.text": [
+   "max",
+   "min",
+   "mode",
+   "pattern"
+  ],
+  "mqtt.update": [
+   "display_precision",
+   "entity_picture",
+   "in_progress",
+   "release_summary",
+   "update_percentage"
+  ],
+  "mqtt.vacuum": [
+   "fan_speed_list"
+  ],
+  "mqtt.water_heater": [
+   "max_temp",
+   "min_temp",
+   "operation_list",
+   "target_temp_step"
+  ],
+  "person.person": [
+   "device_trackers"
+  ],
+  "schedule.schedule": [
+   "editable",
+   "next_event"
+  ],
+  "script.script": [
+   "current",
+   "last_action",
+   "last_triggered",
+   "max",
+   "mode"
+  ],
+  "switch.light": [
+   "brightness",
+   "color_mode",
+   "color_temp_kelvin",
+   "effect",
+   "effect_list",
+   "hs_color",
+   "max_color_temp_kelvin",
+   "min_color_temp_kelvin",
+   "rgb_color",
+   "rgbw_color",
+   "rgbww_color",
+   "supported_color_modes",
+   "xy_color"
+  ],
+  "tag.tag": [
+   "tag_id"
+  ],
+  "template.climate": [
+   "fan_modes",
+   "hvac_modes",
+   "max_humidity",
+   "max_temp",
+   "min_humidity",
+   "min_temp",
+   "preset_modes",
+   "swing_modes",
+   "target_humidity_step",
+   "target_temp_step"
+  ],
+  "template.cover": [
+   "supported_speeds"
+  ],
+  "template.event": [
+   "event_types"
+  ],
+  "template.fan": [
+   "preset_modes"
+  ],
+  "template.image": [
+   "access_token",
+   "entity_picture"
+  ],
+  "template.light": [
+   "brightness",
+   "color_mode",
+   "color_temp_kelvin",
+   "effect",
+   "effect_list",
+   "hs_color",
+   "max_color_temp_kelvin",
+   "min_color_temp_kelvin",
+   "rgb_color",
+   "rgbw_color",
+   "rgbww_color",
+   "supported_color_modes",
+   "xy_color"
+  ],
+  "template.number": [
+   "max",
+   "min",
+   "mode",
+   "step"
+  ],
+  "template.select": [
+   "options"
+  ],
+  "template.sensor": [
+   "options"
+  ],
+  "template.update": [
+   "display_precision",
+   "entity_picture",
+   "in_progress",
+   "release_summary",
+   "update_percentage"
+  ],
+  "template.vacuum": [
+   "fan_speed_list"
+  ],
+  "template.water_heater": [
+   "max_temp",
+   "min_temp",
+   "operation_list",
+   "target_temp_step"
+  ],
+  "text.text": [
+   "max",
+   "min",
+   "mode",
+   "pattern"
+  ],
+  "websocket_api.sensor": [
+   "options"
+  ]
+ }
+}

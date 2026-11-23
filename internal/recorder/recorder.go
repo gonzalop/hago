@@ -4,7 +4,8 @@
 //
 // Like HA's recorder thread, one goroutine owns the database: it connects
 // (retrying), creates or checks the schema, records the run in
-// recorder_runs, and closes the run at shutdown.
+// recorder_runs, writes the events and states the bus listener queues
+// (writer.go), and closes the run at shutdown.
 package recorder
 
 import (
@@ -19,6 +20,7 @@ import (
 	"time"
 
 	"github.com/gonzalop/hago/internal/compat"
+	"github.com/gonzalop/hago/internal/core"
 )
 
 // Domain is the integration domain.
@@ -28,9 +30,12 @@ const Domain = "recorder"
 const DefaultDBFile = "home-assistant_v2.db"
 
 const (
-	loggerCore      = "homeassistant.components.recorder.core"
-	loggerUtil      = "homeassistant.components.recorder.util"
-	loggerMigration = "homeassistant.components.recorder.migration"
+	loggerCore           = "homeassistant.components.recorder.core"
+	loggerUtil           = "homeassistant.components.recorder.util"
+	loggerMigration      = "homeassistant.components.recorder.migration"
+	loggerDBSchema       = "homeassistant.components.recorder.db_schema"
+	loggerEntityRegistry = "homeassistant.components.recorder.entity_registry"
+	loggerInit           = "homeassistant.components.recorder"
 )
 
 // Options configure a Recorder (the recorder YAML section, see Config).
@@ -50,6 +55,14 @@ type Options struct {
 	Now func() time.Time
 	// Notify creates a persistent notification with a random id.
 	Notify func(message, title string)
+	// Bus is the bus whose events are recorded (nil: none).
+	Bus *core.Bus
+	// EntityFilter is the include/exclude filter (nil: every entity).
+	EntityFilter func(entityID string) bool
+	// ExcludeEventTypes is exclude.event_types.
+	ExcludeEventTypes []string
+	// EntityCount is the number of states; the caches grow with it.
+	EntityCount func() int
 }
 
 // Recorder is the recorder instance (core.Recorder).
@@ -65,6 +78,15 @@ type Recorder struct {
 	// recordingStart is RecorderRunsManager.recording_start.
 	recordingStart time.Time
 	runID          int64
+
+	q           *taskQueue
+	w           *writer
+	unlisten    []func()
+	listenMu    sync.Mutex
+	hassStarted chan struct{}
+	startedOnce sync.Once
+	stopping    chan struct{}
+	stopOnce    sync.Once
 
 	ctx    context.Context
 	cancel context.CancelFunc
@@ -85,7 +107,8 @@ func New(o Options) *Recorder {
 	if o.MaxRetries == 0 {
 		o.MaxRetries = 10
 	}
-	r := &Recorder{o: o, log: o.Log, url: o.URL, ready: make(chan struct{}), done: make(chan struct{})}
+	r := &Recorder{o: o, log: o.Log, url: o.URL, ready: make(chan struct{}), done: make(chan struct{}),
+		q: newTaskQueue(), hassStarted: make(chan struct{}), stopping: make(chan struct{})}
 	if r.url == "" {
 		r.url = DefaultURL(o.ConfigDir)
 	}
@@ -114,8 +137,12 @@ func (r *Recorder) DialectName() string {
 	return r.d.name()
 }
 
-// Start starts the recorder goroutine.
-func (r *Recorder) Start() { go r.run() }
+// Start starts listening to the bus (async_initialize) and the recorder
+// goroutine.
+func (r *Recorder) Start() {
+	r.listen()
+	go r.run()
+}
 
 // WaitReady waits for the database to be ready (async_db_ready): false
 // when the recorder could not start.
@@ -128,13 +155,31 @@ func (r *Recorder) WaitReady(ctx context.Context) bool {
 	}
 }
 
-// Stop ends the run and closes the database (EVENT_HOMEASSISTANT_FINAL_WRITE).
+// Stop records what is queued, ends the run and closes the database
+// (_async_shutdown at EVENT_HOMEASSISTANT_FINAL_WRITE).
 func (r *Recorder) Stop(ctx context.Context) {
-	r.cancel()
+	r.stopListeners()
+	r.q.put(stopTask{})
+	r.stopOnce.Do(func() { close(r.stopping) })
 	select {
 	case <-r.done:
 	case <-ctx.Done():
+		r.cancel()
 	}
+}
+
+// Flush waits until what is queued is committed (async_block_till_done):
+// false when the recorder is not recording or ctx ends first.
+func (r *Recorder) Flush(ctx context.Context) bool {
+	done := make(chan struct{})
+	r.q.put(syncTask{done: done})
+	select {
+	case <-done:
+		return true
+	case <-r.done:
+	case <-ctx.Done():
+	}
+	return false
 }
 
 func (r *Recorder) setReady(ok bool) {
@@ -161,8 +206,16 @@ func (r *Recorder) run() {
 		return
 	}
 	started = true
+	r.w = newWriter(r)
 	r.setReady(true)
-	<-r.ctx.Done()
+	// _wait_startup_or_shutdown: the queue waits for Home Assistant to
+	// have started; a stop before that drops it.
+	select {
+	case <-r.hassStarted:
+	case <-r.stopping:
+		return
+	}
+	r.loop()
 }
 
 // setupRecorder is _setup_recorder: connect, retrying db_max_retries
@@ -189,7 +242,7 @@ func (r *Recorder) setupRecorder() bool {
 			r.closeConnection()
 			select {
 			case <-time.After(r.o.RetryWait):
-			case <-r.ctx.Done():
+			case <-r.stopping:
 				return false
 			}
 		}
@@ -361,6 +414,12 @@ func (r *Recorder) shutdown(started bool) {
 			r.o.Notify("The recorder could not start, check [the logs](/config/logs)", "Recorder")
 		}
 	}
+	r.stopListeners()
+	if r.w != nil && r.runID != 0 && r.db != nil {
+		// _end_session: the run ends with the last commit.
+		r.w.s.endRun, r.w.s.dirty = true, true
+		r.w.commit()
+	}
 	if r.runID != 0 && r.db != nil {
 		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 		_, err := r.db.ExecContext(ctx, "UPDATE recorder_runs SET "+r.d.quote("end")+" = ? WHERE run_id = ?",
@@ -372,6 +431,7 @@ func (r *Recorder) shutdown(started bool) {
 		r.runID = 0
 	}
 	r.closeConnection()
+	r.cancel()
 }
 
 // pyDatetimeStr is str() of the naive datetime a DATETIME column reads

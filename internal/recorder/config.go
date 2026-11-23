@@ -1,8 +1,10 @@
 package recorder
 
 import (
+	"slices"
 	"time"
 
+	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entityfilter"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
@@ -64,10 +66,11 @@ func ConfigSchema(logWarn func(string), near func(any) string) schema.Validator 
 	}
 }
 
-// OptionsFromConfig fills the Options a validated section sets.
+// OptionsFromConfig fills the Options a validated section sets (o.Log
+// gets async_setup's error about excluding state_changed).
 //
-// shortcut: auto_purge, auto_repack, purge_keep_days and the filters are
-// validated but not used yet (stage 6b/6c).
+// shortcut: auto_purge, auto_repack and purge_keep_days are validated but
+// not used yet (stage 6c).
 func OptionsFromConfig(sec *pyval.Dict, o Options) Options {
 	num := func(k string) int {
 		v, _ := sec.GetStr(k)
@@ -80,5 +83,30 @@ func OptionsFromConfig(sec *pyval.Dict, o Options) Options {
 	o.CommitInterval = num("commit_interval")
 	o.MaxRetries = num("db_max_retries")
 	o.RetryWait = time.Duration(num("db_retry_wait")) * time.Second
+	if f := entityfilter.FromIncludeExclude(sec); !f.Empty() {
+		o.EntityFilter = f.Match
+	}
+	o.ExcludeEventTypes = nil
+	ex, _ := sec.GetStr("exclude")
+	exd, _ := ex.(*pyval.Dict)
+	var types any
+	if exd != nil {
+		types, _ = exd.GetStr("event_types")
+	}
+	l, _ := types.(*pyval.List)
+	if l != nil {
+		for _, t := range l.Items {
+			s, _ := t.(string)
+			if s == core.EventStateChanged {
+				if o.Log != nil {
+					o.Log.Error("State change events cannot be excluded, use a filter instead", "logger", loggerInit)
+				}
+				continue
+			}
+			if !slices.Contains(o.ExcludeEventTypes, s) {
+				o.ExcludeEventTypes = append(o.ExcludeEventTypes, s)
+			}
+		}
+	}
 	return o
 }

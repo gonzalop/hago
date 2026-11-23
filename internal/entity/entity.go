@@ -857,6 +857,10 @@ func (b *Base) writeOnce(e Entity) error {
 
 	b.attrMu.Lock()
 	c := calculate(e, b, p.data, entry, m.reg.Entities)
+	var unrecorded []string // state_info
+	if u, ok := e.(UnrecordedAttributes); ok {
+		unrecorded = u.UnrecordedAttributes()
+	}
 	b.attrMu.Unlock()
 	if c.stateErr != nil {
 		return c.stateErr
@@ -898,7 +902,8 @@ func (b *Base) writeOnce(e Entity) error {
 	ctx := b.ctx
 	b.mu.Unlock()
 
-	if err := p.hass.States.Set(id, c.state, c.attrs, core.SetOptions{ForceUpdate: c.forceUpdate, Context: ctx, Time: now}); err != nil {
+	if err := p.hass.States.Set(id, c.state, c.attrs, core.SetOptions{ForceUpdate: c.forceUpdate, Context: ctx, Time: now,
+		Unrecorded: unrecorded}); err != nil {
 		p.log.Error("writing state", "entity_id", id, "error", err)
 	}
 	return nil

@@ -225,8 +225,10 @@ class MariaDB(Backend):
             return c.execute(text("SELECT VERSION()")).scalar()
 
 
-async def run_ha(backend: Backend, cfg: str, capture: Capture, ddl: list[str] | None) -> dict[str, Any]:
-    """Start the recorder, let it settle, stop. Returns the notifications."""
+async def run_ha(backend: Backend, cfg: str, capture: Capture, ddl: list[str] | None, write: bool = False) -> dict[str, Any]:
+    """Start the recorder, let it settle, stop. Returns the notifications.
+
+    With write, a state and an event are recorded too (the cross-open check)."""
     wait_period()
 
     def on_execute(conn, cursor, statement, parameters, context, executemany):  # noqa: ARG001
@@ -244,6 +246,11 @@ async def run_ha(backend: Backend, cfg: str, capture: Capture, ddl: list[str] | 
             if ok:
                 await get_instance(hass).async_recorder_ready.wait()
                 await hass.async_add_executor_job(get_instance(hass).block_till_done)
+                if write:
+                    hass.states.async_set("sensor.interop", str(time.time()), {"friendly_name": "Interop"})
+                    hass.bus.async_fire("hago_interop", {"x": 1})
+                    await hass.async_block_till_done()
+                    await get_instance(hass).async_block_till_done()
             # Ids not given by the creator are random uuids.
             notes = {
                 ("<random>" if re.fullmatch(r"[0-9a-f]{32}", k) else k): {"title": v["title"], "message": v["message"]}
@@ -353,7 +360,7 @@ async def open_once(target: str, out: str) -> None:
     for lg in loggers:
         lg.addHandler(capture)
     try:
-        res = await run_ha(backend, cfg, capture, None)
+        res = await run_ha(backend, cfg, capture, None, write=True)
     finally:
         for lg in loggers:
             lg.removeHandler(capture)

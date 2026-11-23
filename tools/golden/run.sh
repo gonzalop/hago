@@ -25,7 +25,8 @@
 #   tools/golden/run.sh exitcheck [dir]           # stage 3 exit check
 #   tools/golden/run.sh mqtt-exitcheck [dir snap broker] # stage 4 exit check
 #   tools/golden/run.sh mqtt       # testdata/golden/mqtt/cases.json
-#   tools/golden/run.sh recorder [mariadb url]  # testdata/golden/recorder/{sqlite,mariadb}.json
+#   tools/golden/run.sh recorder [mariadb url]  # testdata/golden/recorder/{sqlite,mariadb}.json,
+#                                  # writer_{sqlite,mariadb}.json, unrecorded.json
 #                                  # and internal/recorder/schema_*.sql; the url names a
 #                                  # throwaway MariaDB server (mysql://root:pw@127.0.0.1:3306)
 #   tools/golden/run.sh recorder-interop [mariadb url]  # hago and HA take turns on one database
@@ -575,6 +576,20 @@ run_recorder() {
 		echo "recorder_cases failed; see $TMP/recorder.log" >&2
 		exit 1
 	}
+	echo ">> recording recorder_writer_cases" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/recorder_writer_cases.py" "$out" ${1:+"$1"}) \
+		>"$TMP/recorder_writer.log" 2>&1 || {
+		tail -n 30 "$TMP/recorder_writer.log" >&2
+		echo "recorder_writer_cases failed; see $TMP/recorder_writer.log" >&2
+		exit 1
+	}
+	echo ">> recording unrecorded_cases" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/unrecorded_cases.py" "$REPO/internal/metadata/domains.txt" "$out/unrecorded.json") \
+		>"$TMP/unrecorded.log" 2>&1 || {
+		tail -n 30 "$TMP/unrecorded.log" >&2
+		echo "unrecorded_cases failed; see $TMP/unrecorded.log" >&2
+		exit 1
+	}
 	echo ">> wrote $out" >&2
 }
 
@@ -587,7 +602,7 @@ run_recorder_interop() {
 		"$VENV/bin/pip" install -q --disable-pip-version-check pymysql==1.1.2
 	fi
 	(cd "$REPO" && HAGO_RECORDER_INTEROP=1 HAGO_MARIADB_URL="${1:-}" HA_CORE="$HA_CORE" VENV="$VENV" \
-		go test -count=1 -v -run 'TestInterop|TestGoldenMariaDB' ./internal/recorder)
+		go test -count=1 -v -run 'TestInterop|TestGoldenMariaDB|TestGoldenWriterMariaDB' ./internal/recorder)
 }
 
 run_mqtt_exitcheck() {

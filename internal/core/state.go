@@ -57,6 +57,9 @@ type State struct {
 	LastChanged time.Time
 	LastUpdated time.Time
 	Context     *Context
+	// Unrecorded is state_info's unrecorded_attributes: the attributes the
+	// recorder leaves out (MatchAll: all but a few). Read-only.
+	Unrecorded []string
 
 	lastReported atomic.Int64 // unix microseconds
 

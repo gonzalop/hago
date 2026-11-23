@@ -124,6 +124,10 @@ type Person struct {
 	unsub    func()
 }
 
+// UnrecordedAttributes implements entity.UnrecordedAttributes
+// (PersonEntity's _entity_component_unrecorded_attributes).
+func (*Person) UnrecordedAttributes() []string { return []string{"device_trackers"} }
+
 func newPerson(config *pyval.Dict, editable bool) *Person {
 	p := &Person{editable: editable, inZones: pyval.NewList()}
 	id := pyval.Str(get(config, "id"))
