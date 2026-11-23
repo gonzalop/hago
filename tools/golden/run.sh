@@ -25,6 +25,11 @@
 #   tools/golden/run.sh exitcheck [dir]           # stage 3 exit check
 #   tools/golden/run.sh mqtt-exitcheck [dir snap broker] # stage 4 exit check
 #   tools/golden/run.sh mqtt       # testdata/golden/mqtt/cases.json
+#   tools/golden/run.sh recorder [mariadb url]  # testdata/golden/recorder/{sqlite,mariadb}.json
+#                                  # and internal/recorder/schema_*.sql; the url names a
+#                                  # throwaway MariaDB server (mysql://root:pw@127.0.0.1:3306)
+#   tools/golden/run.sh recorder-interop [mariadb url]  # hago and HA take turns on one database
+#                                  # (internal/recorder TestInterop; MariaDB goldens too with a url)
 #   tools/golden/run.sh all
 #
 # Environment overrides:
@@ -553,6 +558,38 @@ run_blueprint() {
 	echo ">> wrote $out" >&2
 }
 
+# run_recorder [<mariadb server url>]: the recorder's startup and shutdown
+# on SQLite and, with a url, on MariaDB (recorder_cases.py).
+run_recorder() {
+	local out="$REPO/testdata/golden/recorder"
+	common_env
+	mkdir -p "$out"
+	if [[ -n "${1:-}" ]] && ! "$VENV/bin/python" -c 'import pymysql' 2>/dev/null; then
+		echo ">> installing pymysql" >&2
+		"$VENV/bin/pip" install -q --disable-pip-version-check pymysql==1.1.2
+	fi
+	echo ">> recording recorder_cases" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/recorder_cases.py" "$out" "$REPO/internal/recorder" ${1:+"$1"}) \
+		>"$TMP/recorder.log" 2>&1 || {
+		tail -n 30 "$TMP/recorder.log" >&2
+		echo "recorder_cases failed; see $TMP/recorder.log" >&2
+		exit 1
+	}
+	echo ">> wrote $out" >&2
+}
+
+# run_recorder_interop [<mariadb server url>]: the recorder cross-open
+# check, and with a url the MariaDB golden replay.
+run_recorder_interop() {
+	common_env
+	if [[ -n "${1:-}" ]] && ! "$VENV/bin/python" -c 'import pymysql' 2>/dev/null; then
+		echo ">> installing pymysql" >&2
+		"$VENV/bin/pip" install -q --disable-pip-version-check pymysql==1.1.2
+	fi
+	(cd "$REPO" && HAGO_RECORDER_INTEROP=1 HAGO_MARIADB_URL="${1:-}" HA_CORE="$HA_CORE" VENV="$VENV" \
+		go test -count=1 -v -run 'TestInterop|TestGoldenMariaDB' ./internal/recorder)
+}
+
 run_mqtt_exitcheck() {
 	local src="${1:-$REPO/testdata/mqtt_exitcheck/config}"
 	local snap="${2:-$REPO/testdata/mqtt_exitcheck/snapshot.jsonl}"
@@ -610,9 +647,11 @@ mqtt-exitcheck) ensure_venv && run_mqtt_exitcheck "${2:-}" "${3:-}" "${4:-}" ;;
 configentries) ensure_venv && run_configentries ;;
 flow) ensure_venv && run_flow ;;
 mqtt) ensure_venv && run_mqtt ;;
-all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser && run_exitcheck && run_configentries && run_flow && run_mqtt && run_script && run_automation && run_blueprint && run_scene && run_trace && run_device_automation ;;
+recorder) ensure_venv && run_recorder "${2:-}" ;;
+recorder-interop) ensure_venv && run_recorder_interop "${2:-}" ;;
+all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser && run_exitcheck && run_configentries && run_flow && run_mqtt && run_script && run_automation && run_blueprint && run_scene && run_trace && run_device_automation && run_recorder ;;
 *)
-	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|exitcheck [dir]|mqtt-exitcheck [dir snap broker]|configentries|flow|mqtt|script|automation|blueprint|scene|trace|device_automation|all}" >&2
+	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|exitcheck [dir]|mqtt-exitcheck [dir snap broker]|configentries|flow|mqtt|recorder [mariadb url]|recorder-interop [mariadb url]|script|automation|blueprint|scene|trace|device_automation|all}" >&2
 	exit 2
 	;;
 esac

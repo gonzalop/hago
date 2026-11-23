@@ -1,0 +1,3467 @@
+{
+ "ddl": [
+  "CREATE TABLE event_data (\n\tdata_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_data TEXT, \n\tPRIMARY KEY (data_id)\n)",
+  "CREATE INDEX ix_event_data_hash ON event_data (hash)",
+  "CREATE TABLE event_types (\n\tevent_type_id INTEGER NOT NULL, \n\tevent_type VARCHAR(64), \n\tPRIMARY KEY (event_type_id)\n)",
+  "CREATE UNIQUE INDEX ix_event_types_event_type ON event_types (event_type)",
+  "CREATE TABLE state_attributes (\n\tattributes_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_attrs TEXT, \n\tPRIMARY KEY (attributes_id)\n)",
+  "CREATE INDEX ix_state_attributes_hash ON state_attributes (hash)",
+  "CREATE TABLE states_meta (\n\tmetadata_id INTEGER NOT NULL, \n\tentity_id VARCHAR(255), \n\tPRIMARY KEY (metadata_id)\n)",
+  "CREATE UNIQUE INDEX ix_states_meta_entity_id ON states_meta (entity_id)",
+  "CREATE TABLE statistics_meta (\n\tid INTEGER NOT NULL, \n\tstatistic_id VARCHAR(255), \n\tsource VARCHAR(32), \n\tunit_of_measurement VARCHAR(255), \n\tunit_class VARCHAR(255), \n\thas_mean BOOLEAN, \n\thas_sum BOOLEAN, \n\tname VARCHAR(255), \n\tmean_type SMALLINT NOT NULL, \n\tPRIMARY KEY (id)\n)",
+  "CREATE UNIQUE INDEX ix_statistics_meta_statistic_id ON statistics_meta (statistic_id)",
+  "CREATE TABLE recorder_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\t\"end\" DATETIME, \n\tclosed_incorrect BOOLEAN NOT NULL, \n\tcreated DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)",
+  "CREATE INDEX ix_recorder_runs_start_end ON recorder_runs (start, \"end\")",
+  "CREATE TABLE migration_changes (\n\tmigration_id VARCHAR(255) NOT NULL, \n\tversion SMALLINT NOT NULL, \n\tPRIMARY KEY (migration_id)\n)",
+  "CREATE TABLE schema_changes (\n\tchange_id INTEGER NOT NULL, \n\tschema_version INTEGER, \n\tchanged DATETIME NOT NULL, \n\tPRIMARY KEY (change_id)\n)",
+  "CREATE TABLE statistics_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)",
+  "CREATE INDEX ix_statistics_runs_start ON statistics_runs (start)",
+  "CREATE TABLE events (\n\tevent_id INTEGER NOT NULL, \n\tevent_type CHAR(0), \n\tevent_data CHAR(0), \n\torigin CHAR(0), \n\torigin_idx SMALLINT, \n\ttime_fired CHAR(0), \n\ttime_fired_ts FLOAT, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\tdata_id INTEGER, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tevent_type_id INTEGER, \n\tPRIMARY KEY (event_id), \n\tFOREIGN KEY(data_id) REFERENCES event_data (data_id), \n\tFOREIGN KEY(event_type_id) REFERENCES event_types (event_type_id)\n)",
+  "CREATE INDEX ix_events_data_id ON events (data_id)",
+  "CREATE INDEX ix_events_event_type_id_time_fired_ts ON events (event_type_id, time_fired_ts)",
+  "CREATE INDEX ix_events_time_fired_ts ON events (time_fired_ts)",
+  "CREATE INDEX ix_events_context_id_bin ON events (context_id_bin)",
+  "CREATE TABLE states (\n\tstate_id INTEGER NOT NULL, \n\tentity_id CHAR(0), \n\tstate VARCHAR(255), \n\tattributes CHAR(0), \n\tevent_id SMALLINT, \n\tlast_changed CHAR(0), \n\tlast_changed_ts FLOAT, \n\tlast_reported_ts FLOAT, \n\tlast_updated CHAR(0), \n\tlast_updated_ts FLOAT, \n\told_state_id INTEGER, \n\tattributes_id INTEGER, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\torigin_idx SMALLINT, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tmetadata_id INTEGER, \n\tPRIMARY KEY (state_id), \n\tFOREIGN KEY(old_state_id) REFERENCES states (state_id), \n\tFOREIGN KEY(attributes_id) REFERENCES state_attributes (attributes_id), \n\tFOREIGN KEY(metadata_id) REFERENCES states_meta (metadata_id)\n)",
+  "CREATE INDEX ix_states_last_updated_ts ON states (last_updated_ts)",
+  "CREATE INDEX ix_states_old_state_id ON states (old_state_id)",
+  "CREATE INDEX ix_states_metadata_id_last_updated_ts ON states (metadata_id, last_updated_ts)",
+  "CREATE INDEX ix_states_context_id_bin ON states (context_id_bin)",
+  "CREATE INDEX ix_states_attributes_id ON states (attributes_id)",
+  "CREATE TABLE statistics (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)",
+  "CREATE UNIQUE INDEX ix_statistics_statistic_id_start_ts ON statistics (metadata_id, start_ts)",
+  "CREATE INDEX ix_statistics_start_ts ON statistics (start_ts)",
+  "CREATE TABLE statistics_short_term (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)",
+  "CREATE UNIQUE INDEX ix_statistics_short_term_statistic_id_start_ts ON statistics_short_term (metadata_id, start_ts)",
+  "CREATE INDEX ix_statistics_short_term_start_ts ON statistics_short_term (start_ts)"
+ ],
+ "scenarios": {
+  "corrupt": {
+   "first": {
+    "files": [
+     "home-assistant_v2.db",
+     "home-assistant_v2.db.corrupt.nnnn-nn-nnTnn:nn:nn.nnnnnn+nn:nn"
+    ],
+    "logs": [
+     [
+      "ERROR",
+      "homeassistant.components.recorder.util",
+      "The database at <config>/home-assistant_v2.db is corrupt or malformed"
+     ],
+     [
+      "ERROR",
+      "homeassistant.components.recorder.util",
+      "The system will rename the corrupt database file <config>/home-assistant_v2.db to <config>/home-assistant_v2.db.corrupt.nnnn-nn-nnTnn:nn:nn.nnnnnn+nn:nn in order to allow startup to proceed"
+     ]
+    ],
+    "notifications": {},
+    "rows": {
+     "migration_changes": [],
+     "recorder_runs": [
+      {
+       "closed_incorrect": 0,
+       "created": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "created_aligned": false,
+       "end": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "end_aligned": false,
+       "end_vs_next_start": null,
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": false
+      }
+     ],
+     "schema_changes": [
+      {
+       "change_id": 1,
+       "changed": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "changed_aligned": false,
+       "schema_version": 53
+      }
+     ],
+     "statistics_runs": [
+      {
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": true
+      }
+     ]
+    },
+    "schema": {
+     "master": [
+      [
+       "index",
+       "ix_event_data_hash",
+       "event_data",
+       "CREATE INDEX ix_event_data_hash ON event_data (hash)"
+      ],
+      [
+       "index",
+       "ix_event_types_event_type",
+       "event_types",
+       "CREATE UNIQUE INDEX ix_event_types_event_type ON event_types (event_type)"
+      ],
+      [
+       "index",
+       "ix_events_context_id_bin",
+       "events",
+       "CREATE INDEX ix_events_context_id_bin ON events (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_events_data_id",
+       "events",
+       "CREATE INDEX ix_events_data_id ON events (data_id)"
+      ],
+      [
+       "index",
+       "ix_events_event_type_id_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_event_type_id_time_fired_ts ON events (event_type_id, time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_events_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_time_fired_ts ON events (time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_recorder_runs_start_end",
+       "recorder_runs",
+       "CREATE INDEX ix_recorder_runs_start_end ON recorder_runs (start, \"end\")"
+      ],
+      [
+       "index",
+       "ix_state_attributes_hash",
+       "state_attributes",
+       "CREATE INDEX ix_state_attributes_hash ON state_attributes (hash)"
+      ],
+      [
+       "index",
+       "ix_states_attributes_id",
+       "states",
+       "CREATE INDEX ix_states_attributes_id ON states (attributes_id)"
+      ],
+      [
+       "index",
+       "ix_states_context_id_bin",
+       "states",
+       "CREATE INDEX ix_states_context_id_bin ON states (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_states_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_last_updated_ts ON states (last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_meta_entity_id",
+       "states_meta",
+       "CREATE UNIQUE INDEX ix_states_meta_entity_id ON states_meta (entity_id)"
+      ],
+      [
+       "index",
+       "ix_states_metadata_id_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_metadata_id_last_updated_ts ON states (metadata_id, last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_old_state_id",
+       "states",
+       "CREATE INDEX ix_states_old_state_id ON states (old_state_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_meta_statistic_id",
+       "statistics_meta",
+       "CREATE UNIQUE INDEX ix_statistics_meta_statistic_id ON statistics_meta (statistic_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_runs_start",
+       "statistics_runs",
+       "CREATE INDEX ix_statistics_runs_start ON statistics_runs (start)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_start_ts",
+       "statistics_short_term",
+       "CREATE INDEX ix_statistics_short_term_start_ts ON statistics_short_term (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_statistic_id_start_ts",
+       "statistics_short_term",
+       "CREATE UNIQUE INDEX ix_statistics_short_term_statistic_id_start_ts ON statistics_short_term (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_start_ts",
+       "statistics",
+       "CREATE INDEX ix_statistics_start_ts ON statistics (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_statistic_id_start_ts",
+       "statistics",
+       "CREATE UNIQUE INDEX ix_statistics_statistic_id_start_ts ON statistics (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "sqlite_autoindex_migration_changes_1",
+       "migration_changes",
+       null
+      ],
+      [
+       "table",
+       "event_data",
+       "event_data",
+       "CREATE TABLE event_data (\n\tdata_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_data TEXT, \n\tPRIMARY KEY (data_id)\n)"
+      ],
+      [
+       "table",
+       "event_types",
+       "event_types",
+       "CREATE TABLE event_types (\n\tevent_type_id INTEGER NOT NULL, \n\tevent_type VARCHAR(64), \n\tPRIMARY KEY (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "events",
+       "events",
+       "CREATE TABLE events (\n\tevent_id INTEGER NOT NULL, \n\tevent_type CHAR(0), \n\tevent_data CHAR(0), \n\torigin CHAR(0), \n\torigin_idx SMALLINT, \n\ttime_fired CHAR(0), \n\ttime_fired_ts FLOAT, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\tdata_id INTEGER, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tevent_type_id INTEGER, \n\tPRIMARY KEY (event_id), \n\tFOREIGN KEY(data_id) REFERENCES event_data (data_id), \n\tFOREIGN KEY(event_type_id) REFERENCES event_types (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "migration_changes",
+       "migration_changes",
+       "CREATE TABLE migration_changes (\n\tmigration_id VARCHAR(255) NOT NULL, \n\tversion SMALLINT NOT NULL, \n\tPRIMARY KEY (migration_id)\n)"
+      ],
+      [
+       "table",
+       "recorder_runs",
+       "recorder_runs",
+       "CREATE TABLE recorder_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\t\"end\" DATETIME, \n\tclosed_incorrect BOOLEAN NOT NULL, \n\tcreated DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "schema_changes",
+       "schema_changes",
+       "CREATE TABLE schema_changes (\n\tchange_id INTEGER NOT NULL, \n\tschema_version INTEGER, \n\tchanged DATETIME NOT NULL, \n\tPRIMARY KEY (change_id)\n)"
+      ],
+      [
+       "table",
+       "state_attributes",
+       "state_attributes",
+       "CREATE TABLE state_attributes (\n\tattributes_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_attrs TEXT, \n\tPRIMARY KEY (attributes_id)\n)"
+      ],
+      [
+       "table",
+       "states",
+       "states",
+       "CREATE TABLE states (\n\tstate_id INTEGER NOT NULL, \n\tentity_id CHAR(0), \n\tstate VARCHAR(255), \n\tattributes CHAR(0), \n\tevent_id SMALLINT, \n\tlast_changed CHAR(0), \n\tlast_changed_ts FLOAT, \n\tlast_reported_ts FLOAT, \n\tlast_updated CHAR(0), \n\tlast_updated_ts FLOAT, \n\told_state_id INTEGER, \n\tattributes_id INTEGER, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\torigin_idx SMALLINT, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tmetadata_id INTEGER, \n\tPRIMARY KEY (state_id), \n\tFOREIGN KEY(old_state_id) REFERENCES states (state_id), \n\tFOREIGN KEY(attributes_id) REFERENCES state_attributes (attributes_id), \n\tFOREIGN KEY(metadata_id) REFERENCES states_meta (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "states_meta",
+       "states_meta",
+       "CREATE TABLE states_meta (\n\tmetadata_id INTEGER NOT NULL, \n\tentity_id VARCHAR(255), \n\tPRIMARY KEY (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "statistics",
+       "statistics",
+       "CREATE TABLE statistics (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ],
+      [
+       "table",
+       "statistics_meta",
+       "statistics_meta",
+       "CREATE TABLE statistics_meta (\n\tid INTEGER NOT NULL, \n\tstatistic_id VARCHAR(255), \n\tsource VARCHAR(32), \n\tunit_of_measurement VARCHAR(255), \n\tunit_class VARCHAR(255), \n\thas_mean BOOLEAN, \n\thas_sum BOOLEAN, \n\tname VARCHAR(255), \n\tmean_type SMALLINT NOT NULL, \n\tPRIMARY KEY (id)\n)"
+      ],
+      [
+       "table",
+       "statistics_runs",
+       "statistics_runs",
+       "CREATE TABLE statistics_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "statistics_short_term",
+       "statistics_short_term",
+       "CREATE TABLE statistics_short_term (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ]
+     ],
+     "pragmas": {
+      "application_id": 0,
+      "auto_vacuum": 0,
+      "encoding": "UTF-8",
+      "journal_mode": "wal",
+      "page_size": 4096,
+      "user_version": 0
+     }
+    },
+    "setup": true
+   }
+  },
+  "empty": {
+   "first": {
+    "files": [
+     "home-assistant_v2.db",
+     "home-assistant_v2.db.corrupt.nnnn-nn-nnTnn:nn:nn.nnnnnn+nn:nn"
+    ],
+    "logs": [
+     [
+      "ERROR",
+      "homeassistant.components.recorder.util",
+      "The database at <config>/home-assistant_v2.db is corrupt or malformed"
+     ],
+     [
+      "ERROR",
+      "homeassistant.components.recorder.util",
+      "The system will rename the corrupt database file <config>/home-assistant_v2.db to <config>/home-assistant_v2.db.corrupt.nnnn-nn-nnTnn:nn:nn.nnnnnn+nn:nn in order to allow startup to proceed"
+     ]
+    ],
+    "notifications": {},
+    "rows": {
+     "migration_changes": [],
+     "recorder_runs": [
+      {
+       "closed_incorrect": 0,
+       "created": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "created_aligned": false,
+       "end": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "end_aligned": false,
+       "end_vs_next_start": null,
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": false
+      }
+     ],
+     "schema_changes": [
+      {
+       "change_id": 1,
+       "changed": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "changed_aligned": false,
+       "schema_version": 53
+      }
+     ],
+     "statistics_runs": [
+      {
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": true
+      }
+     ]
+    },
+    "schema": {
+     "master": [
+      [
+       "index",
+       "ix_event_data_hash",
+       "event_data",
+       "CREATE INDEX ix_event_data_hash ON event_data (hash)"
+      ],
+      [
+       "index",
+       "ix_event_types_event_type",
+       "event_types",
+       "CREATE UNIQUE INDEX ix_event_types_event_type ON event_types (event_type)"
+      ],
+      [
+       "index",
+       "ix_events_context_id_bin",
+       "events",
+       "CREATE INDEX ix_events_context_id_bin ON events (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_events_data_id",
+       "events",
+       "CREATE INDEX ix_events_data_id ON events (data_id)"
+      ],
+      [
+       "index",
+       "ix_events_event_type_id_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_event_type_id_time_fired_ts ON events (event_type_id, time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_events_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_time_fired_ts ON events (time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_recorder_runs_start_end",
+       "recorder_runs",
+       "CREATE INDEX ix_recorder_runs_start_end ON recorder_runs (start, \"end\")"
+      ],
+      [
+       "index",
+       "ix_state_attributes_hash",
+       "state_attributes",
+       "CREATE INDEX ix_state_attributes_hash ON state_attributes (hash)"
+      ],
+      [
+       "index",
+       "ix_states_attributes_id",
+       "states",
+       "CREATE INDEX ix_states_attributes_id ON states (attributes_id)"
+      ],
+      [
+       "index",
+       "ix_states_context_id_bin",
+       "states",
+       "CREATE INDEX ix_states_context_id_bin ON states (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_states_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_last_updated_ts ON states (last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_meta_entity_id",
+       "states_meta",
+       "CREATE UNIQUE INDEX ix_states_meta_entity_id ON states_meta (entity_id)"
+      ],
+      [
+       "index",
+       "ix_states_metadata_id_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_metadata_id_last_updated_ts ON states (metadata_id, last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_old_state_id",
+       "states",
+       "CREATE INDEX ix_states_old_state_id ON states (old_state_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_meta_statistic_id",
+       "statistics_meta",
+       "CREATE UNIQUE INDEX ix_statistics_meta_statistic_id ON statistics_meta (statistic_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_runs_start",
+       "statistics_runs",
+       "CREATE INDEX ix_statistics_runs_start ON statistics_runs (start)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_start_ts",
+       "statistics_short_term",
+       "CREATE INDEX ix_statistics_short_term_start_ts ON statistics_short_term (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_statistic_id_start_ts",
+       "statistics_short_term",
+       "CREATE UNIQUE INDEX ix_statistics_short_term_statistic_id_start_ts ON statistics_short_term (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_start_ts",
+       "statistics",
+       "CREATE INDEX ix_statistics_start_ts ON statistics (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_statistic_id_start_ts",
+       "statistics",
+       "CREATE UNIQUE INDEX ix_statistics_statistic_id_start_ts ON statistics (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "sqlite_autoindex_migration_changes_1",
+       "migration_changes",
+       null
+      ],
+      [
+       "table",
+       "event_data",
+       "event_data",
+       "CREATE TABLE event_data (\n\tdata_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_data TEXT, \n\tPRIMARY KEY (data_id)\n)"
+      ],
+      [
+       "table",
+       "event_types",
+       "event_types",
+       "CREATE TABLE event_types (\n\tevent_type_id INTEGER NOT NULL, \n\tevent_type VARCHAR(64), \n\tPRIMARY KEY (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "events",
+       "events",
+       "CREATE TABLE events (\n\tevent_id INTEGER NOT NULL, \n\tevent_type CHAR(0), \n\tevent_data CHAR(0), \n\torigin CHAR(0), \n\torigin_idx SMALLINT, \n\ttime_fired CHAR(0), \n\ttime_fired_ts FLOAT, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\tdata_id INTEGER, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tevent_type_id INTEGER, \n\tPRIMARY KEY (event_id), \n\tFOREIGN KEY(data_id) REFERENCES event_data (data_id), \n\tFOREIGN KEY(event_type_id) REFERENCES event_types (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "migration_changes",
+       "migration_changes",
+       "CREATE TABLE migration_changes (\n\tmigration_id VARCHAR(255) NOT NULL, \n\tversion SMALLINT NOT NULL, \n\tPRIMARY KEY (migration_id)\n)"
+      ],
+      [
+       "table",
+       "recorder_runs",
+       "recorder_runs",
+       "CREATE TABLE recorder_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\t\"end\" DATETIME, \n\tclosed_incorrect BOOLEAN NOT NULL, \n\tcreated DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "schema_changes",
+       "schema_changes",
+       "CREATE TABLE schema_changes (\n\tchange_id INTEGER NOT NULL, \n\tschema_version INTEGER, \n\tchanged DATETIME NOT NULL, \n\tPRIMARY KEY (change_id)\n)"
+      ],
+      [
+       "table",
+       "state_attributes",
+       "state_attributes",
+       "CREATE TABLE state_attributes (\n\tattributes_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_attrs TEXT, \n\tPRIMARY KEY (attributes_id)\n)"
+      ],
+      [
+       "table",
+       "states",
+       "states",
+       "CREATE TABLE states (\n\tstate_id INTEGER NOT NULL, \n\tentity_id CHAR(0), \n\tstate VARCHAR(255), \n\tattributes CHAR(0), \n\tevent_id SMALLINT, \n\tlast_changed CHAR(0), \n\tlast_changed_ts FLOAT, \n\tlast_reported_ts FLOAT, \n\tlast_updated CHAR(0), \n\tlast_updated_ts FLOAT, \n\told_state_id INTEGER, \n\tattributes_id INTEGER, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\torigin_idx SMALLINT, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tmetadata_id INTEGER, \n\tPRIMARY KEY (state_id), \n\tFOREIGN KEY(old_state_id) REFERENCES states (state_id), \n\tFOREIGN KEY(attributes_id) REFERENCES state_attributes (attributes_id), \n\tFOREIGN KEY(metadata_id) REFERENCES states_meta (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "states_meta",
+       "states_meta",
+       "CREATE TABLE states_meta (\n\tmetadata_id INTEGER NOT NULL, \n\tentity_id VARCHAR(255), \n\tPRIMARY KEY (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "statistics",
+       "statistics",
+       "CREATE TABLE statistics (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ],
+      [
+       "table",
+       "statistics_meta",
+       "statistics_meta",
+       "CREATE TABLE statistics_meta (\n\tid INTEGER NOT NULL, \n\tstatistic_id VARCHAR(255), \n\tsource VARCHAR(32), \n\tunit_of_measurement VARCHAR(255), \n\tunit_class VARCHAR(255), \n\thas_mean BOOLEAN, \n\thas_sum BOOLEAN, \n\tname VARCHAR(255), \n\tmean_type SMALLINT NOT NULL, \n\tPRIMARY KEY (id)\n)"
+      ],
+      [
+       "table",
+       "statistics_runs",
+       "statistics_runs",
+       "CREATE TABLE statistics_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "statistics_short_term",
+       "statistics_short_term",
+       "CREATE TABLE statistics_short_term (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ]
+     ],
+     "pragmas": {
+      "application_id": 0,
+      "auto_vacuum": 0,
+      "encoding": "UTF-8",
+      "journal_mode": "wal",
+      "page_size": 4096,
+      "user_version": 0
+     }
+    },
+    "setup": true
+   }
+  },
+  "fresh": {
+   "first": {
+    "files": [
+     "home-assistant_v2.db"
+    ],
+    "logs": [],
+    "notifications": {},
+    "rows": {
+     "migration_changes": [],
+     "recorder_runs": [
+      {
+       "closed_incorrect": 0,
+       "created": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "created_aligned": false,
+       "end": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "end_aligned": false,
+       "end_vs_next_start": null,
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": false
+      }
+     ],
+     "schema_changes": [
+      {
+       "change_id": 1,
+       "changed": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "changed_aligned": false,
+       "schema_version": 53
+      }
+     ],
+     "statistics_runs": [
+      {
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": true
+      }
+     ]
+    },
+    "schema": {
+     "master": [
+      [
+       "index",
+       "ix_event_data_hash",
+       "event_data",
+       "CREATE INDEX ix_event_data_hash ON event_data (hash)"
+      ],
+      [
+       "index",
+       "ix_event_types_event_type",
+       "event_types",
+       "CREATE UNIQUE INDEX ix_event_types_event_type ON event_types (event_type)"
+      ],
+      [
+       "index",
+       "ix_events_context_id_bin",
+       "events",
+       "CREATE INDEX ix_events_context_id_bin ON events (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_events_data_id",
+       "events",
+       "CREATE INDEX ix_events_data_id ON events (data_id)"
+      ],
+      [
+       "index",
+       "ix_events_event_type_id_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_event_type_id_time_fired_ts ON events (event_type_id, time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_events_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_time_fired_ts ON events (time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_recorder_runs_start_end",
+       "recorder_runs",
+       "CREATE INDEX ix_recorder_runs_start_end ON recorder_runs (start, \"end\")"
+      ],
+      [
+       "index",
+       "ix_state_attributes_hash",
+       "state_attributes",
+       "CREATE INDEX ix_state_attributes_hash ON state_attributes (hash)"
+      ],
+      [
+       "index",
+       "ix_states_attributes_id",
+       "states",
+       "CREATE INDEX ix_states_attributes_id ON states (attributes_id)"
+      ],
+      [
+       "index",
+       "ix_states_context_id_bin",
+       "states",
+       "CREATE INDEX ix_states_context_id_bin ON states (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_states_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_last_updated_ts ON states (last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_meta_entity_id",
+       "states_meta",
+       "CREATE UNIQUE INDEX ix_states_meta_entity_id ON states_meta (entity_id)"
+      ],
+      [
+       "index",
+       "ix_states_metadata_id_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_metadata_id_last_updated_ts ON states (metadata_id, last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_old_state_id",
+       "states",
+       "CREATE INDEX ix_states_old_state_id ON states (old_state_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_meta_statistic_id",
+       "statistics_meta",
+       "CREATE UNIQUE INDEX ix_statistics_meta_statistic_id ON statistics_meta (statistic_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_runs_start",
+       "statistics_runs",
+       "CREATE INDEX ix_statistics_runs_start ON statistics_runs (start)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_start_ts",
+       "statistics_short_term",
+       "CREATE INDEX ix_statistics_short_term_start_ts ON statistics_short_term (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_statistic_id_start_ts",
+       "statistics_short_term",
+       "CREATE UNIQUE INDEX ix_statistics_short_term_statistic_id_start_ts ON statistics_short_term (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_start_ts",
+       "statistics",
+       "CREATE INDEX ix_statistics_start_ts ON statistics (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_statistic_id_start_ts",
+       "statistics",
+       "CREATE UNIQUE INDEX ix_statistics_statistic_id_start_ts ON statistics (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "sqlite_autoindex_migration_changes_1",
+       "migration_changes",
+       null
+      ],
+      [
+       "table",
+       "event_data",
+       "event_data",
+       "CREATE TABLE event_data (\n\tdata_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_data TEXT, \n\tPRIMARY KEY (data_id)\n)"
+      ],
+      [
+       "table",
+       "event_types",
+       "event_types",
+       "CREATE TABLE event_types (\n\tevent_type_id INTEGER NOT NULL, \n\tevent_type VARCHAR(64), \n\tPRIMARY KEY (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "events",
+       "events",
+       "CREATE TABLE events (\n\tevent_id INTEGER NOT NULL, \n\tevent_type CHAR(0), \n\tevent_data CHAR(0), \n\torigin CHAR(0), \n\torigin_idx SMALLINT, \n\ttime_fired CHAR(0), \n\ttime_fired_ts FLOAT, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\tdata_id INTEGER, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tevent_type_id INTEGER, \n\tPRIMARY KEY (event_id), \n\tFOREIGN KEY(data_id) REFERENCES event_data (data_id), \n\tFOREIGN KEY(event_type_id) REFERENCES event_types (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "migration_changes",
+       "migration_changes",
+       "CREATE TABLE migration_changes (\n\tmigration_id VARCHAR(255) NOT NULL, \n\tversion SMALLINT NOT NULL, \n\tPRIMARY KEY (migration_id)\n)"
+      ],
+      [
+       "table",
+       "recorder_runs",
+       "recorder_runs",
+       "CREATE TABLE recorder_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\t\"end\" DATETIME, \n\tclosed_incorrect BOOLEAN NOT NULL, \n\tcreated DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "schema_changes",
+       "schema_changes",
+       "CREATE TABLE schema_changes (\n\tchange_id INTEGER NOT NULL, \n\tschema_version INTEGER, \n\tchanged DATETIME NOT NULL, \n\tPRIMARY KEY (change_id)\n)"
+      ],
+      [
+       "table",
+       "state_attributes",
+       "state_attributes",
+       "CREATE TABLE state_attributes (\n\tattributes_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_attrs TEXT, \n\tPRIMARY KEY (attributes_id)\n)"
+      ],
+      [
+       "table",
+       "states",
+       "states",
+       "CREATE TABLE states (\n\tstate_id INTEGER NOT NULL, \n\tentity_id CHAR(0), \n\tstate VARCHAR(255), \n\tattributes CHAR(0), \n\tevent_id SMALLINT, \n\tlast_changed CHAR(0), \n\tlast_changed_ts FLOAT, \n\tlast_reported_ts FLOAT, \n\tlast_updated CHAR(0), \n\tlast_updated_ts FLOAT, \n\told_state_id INTEGER, \n\tattributes_id INTEGER, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\torigin_idx SMALLINT, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tmetadata_id INTEGER, \n\tPRIMARY KEY (state_id), \n\tFOREIGN KEY(old_state_id) REFERENCES states (state_id), \n\tFOREIGN KEY(attributes_id) REFERENCES state_attributes (attributes_id), \n\tFOREIGN KEY(metadata_id) REFERENCES states_meta (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "states_meta",
+       "states_meta",
+       "CREATE TABLE states_meta (\n\tmetadata_id INTEGER NOT NULL, \n\tentity_id VARCHAR(255), \n\tPRIMARY KEY (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "statistics",
+       "statistics",
+       "CREATE TABLE statistics (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ],
+      [
+       "table",
+       "statistics_meta",
+       "statistics_meta",
+       "CREATE TABLE statistics_meta (\n\tid INTEGER NOT NULL, \n\tstatistic_id VARCHAR(255), \n\tsource VARCHAR(32), \n\tunit_of_measurement VARCHAR(255), \n\tunit_class VARCHAR(255), \n\thas_mean BOOLEAN, \n\thas_sum BOOLEAN, \n\tname VARCHAR(255), \n\tmean_type SMALLINT NOT NULL, \n\tPRIMARY KEY (id)\n)"
+      ],
+      [
+       "table",
+       "statistics_runs",
+       "statistics_runs",
+       "CREATE TABLE statistics_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "statistics_short_term",
+       "statistics_short_term",
+       "CREATE TABLE statistics_short_term (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ]
+     ],
+     "pragmas": {
+      "application_id": 0,
+      "auto_vacuum": 0,
+      "encoding": "UTF-8",
+      "journal_mode": "wal",
+      "page_size": 4096,
+      "user_version": 0
+     }
+    },
+    "setup": true
+   }
+  },
+  "newer": {
+   "first": {
+    "files": [
+     "home-assistant_v2.db"
+    ],
+    "logs": [],
+    "notifications": {},
+    "rows": {
+     "migration_changes": [],
+     "recorder_runs": [
+      {
+       "closed_incorrect": 0,
+       "created": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "created_aligned": false,
+       "end": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "end_aligned": false,
+       "end_vs_next_start": null,
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": false
+      }
+     ],
+     "schema_changes": [
+      {
+       "change_id": 1,
+       "changed": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "changed_aligned": false,
+       "schema_version": 53
+      }
+     ],
+     "statistics_runs": [
+      {
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": true
+      }
+     ]
+    },
+    "schema": {
+     "master": [
+      [
+       "index",
+       "ix_event_data_hash",
+       "event_data",
+       "CREATE INDEX ix_event_data_hash ON event_data (hash)"
+      ],
+      [
+       "index",
+       "ix_event_types_event_type",
+       "event_types",
+       "CREATE UNIQUE INDEX ix_event_types_event_type ON event_types (event_type)"
+      ],
+      [
+       "index",
+       "ix_events_context_id_bin",
+       "events",
+       "CREATE INDEX ix_events_context_id_bin ON events (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_events_data_id",
+       "events",
+       "CREATE INDEX ix_events_data_id ON events (data_id)"
+      ],
+      [
+       "index",
+       "ix_events_event_type_id_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_event_type_id_time_fired_ts ON events (event_type_id, time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_events_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_time_fired_ts ON events (time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_recorder_runs_start_end",
+       "recorder_runs",
+       "CREATE INDEX ix_recorder_runs_start_end ON recorder_runs (start, \"end\")"
+      ],
+      [
+       "index",
+       "ix_state_attributes_hash",
+       "state_attributes",
+       "CREATE INDEX ix_state_attributes_hash ON state_attributes (hash)"
+      ],
+      [
+       "index",
+       "ix_states_attributes_id",
+       "states",
+       "CREATE INDEX ix_states_attributes_id ON states (attributes_id)"
+      ],
+      [
+       "index",
+       "ix_states_context_id_bin",
+       "states",
+       "CREATE INDEX ix_states_context_id_bin ON states (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_states_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_last_updated_ts ON states (last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_meta_entity_id",
+       "states_meta",
+       "CREATE UNIQUE INDEX ix_states_meta_entity_id ON states_meta (entity_id)"
+      ],
+      [
+       "index",
+       "ix_states_metadata_id_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_metadata_id_last_updated_ts ON states (metadata_id, last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_old_state_id",
+       "states",
+       "CREATE INDEX ix_states_old_state_id ON states (old_state_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_meta_statistic_id",
+       "statistics_meta",
+       "CREATE UNIQUE INDEX ix_statistics_meta_statistic_id ON statistics_meta (statistic_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_runs_start",
+       "statistics_runs",
+       "CREATE INDEX ix_statistics_runs_start ON statistics_runs (start)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_start_ts",
+       "statistics_short_term",
+       "CREATE INDEX ix_statistics_short_term_start_ts ON statistics_short_term (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_statistic_id_start_ts",
+       "statistics_short_term",
+       "CREATE UNIQUE INDEX ix_statistics_short_term_statistic_id_start_ts ON statistics_short_term (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_start_ts",
+       "statistics",
+       "CREATE INDEX ix_statistics_start_ts ON statistics (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_statistic_id_start_ts",
+       "statistics",
+       "CREATE UNIQUE INDEX ix_statistics_statistic_id_start_ts ON statistics (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "sqlite_autoindex_migration_changes_1",
+       "migration_changes",
+       null
+      ],
+      [
+       "table",
+       "event_data",
+       "event_data",
+       "CREATE TABLE event_data (\n\tdata_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_data TEXT, \n\tPRIMARY KEY (data_id)\n)"
+      ],
+      [
+       "table",
+       "event_types",
+       "event_types",
+       "CREATE TABLE event_types (\n\tevent_type_id INTEGER NOT NULL, \n\tevent_type VARCHAR(64), \n\tPRIMARY KEY (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "events",
+       "events",
+       "CREATE TABLE events (\n\tevent_id INTEGER NOT NULL, \n\tevent_type CHAR(0), \n\tevent_data CHAR(0), \n\torigin CHAR(0), \n\torigin_idx SMALLINT, \n\ttime_fired CHAR(0), \n\ttime_fired_ts FLOAT, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\tdata_id INTEGER, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tevent_type_id INTEGER, \n\tPRIMARY KEY (event_id), \n\tFOREIGN KEY(data_id) REFERENCES event_data (data_id), \n\tFOREIGN KEY(event_type_id) REFERENCES event_types (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "migration_changes",
+       "migration_changes",
+       "CREATE TABLE migration_changes (\n\tmigration_id VARCHAR(255) NOT NULL, \n\tversion SMALLINT NOT NULL, \n\tPRIMARY KEY (migration_id)\n)"
+      ],
+      [
+       "table",
+       "recorder_runs",
+       "recorder_runs",
+       "CREATE TABLE recorder_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\t\"end\" DATETIME, \n\tclosed_incorrect BOOLEAN NOT NULL, \n\tcreated DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "schema_changes",
+       "schema_changes",
+       "CREATE TABLE schema_changes (\n\tchange_id INTEGER NOT NULL, \n\tschema_version INTEGER, \n\tchanged DATETIME NOT NULL, \n\tPRIMARY KEY (change_id)\n)"
+      ],
+      [
+       "table",
+       "state_attributes",
+       "state_attributes",
+       "CREATE TABLE state_attributes (\n\tattributes_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_attrs TEXT, \n\tPRIMARY KEY (attributes_id)\n)"
+      ],
+      [
+       "table",
+       "states",
+       "states",
+       "CREATE TABLE states (\n\tstate_id INTEGER NOT NULL, \n\tentity_id CHAR(0), \n\tstate VARCHAR(255), \n\tattributes CHAR(0), \n\tevent_id SMALLINT, \n\tlast_changed CHAR(0), \n\tlast_changed_ts FLOAT, \n\tlast_reported_ts FLOAT, \n\tlast_updated CHAR(0), \n\tlast_updated_ts FLOAT, \n\told_state_id INTEGER, \n\tattributes_id INTEGER, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\torigin_idx SMALLINT, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tmetadata_id INTEGER, \n\tPRIMARY KEY (state_id), \n\tFOREIGN KEY(old_state_id) REFERENCES states (state_id), \n\tFOREIGN KEY(attributes_id) REFERENCES state_attributes (attributes_id), \n\tFOREIGN KEY(metadata_id) REFERENCES states_meta (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "states_meta",
+       "states_meta",
+       "CREATE TABLE states_meta (\n\tmetadata_id INTEGER NOT NULL, \n\tentity_id VARCHAR(255), \n\tPRIMARY KEY (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "statistics",
+       "statistics",
+       "CREATE TABLE statistics (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ],
+      [
+       "table",
+       "statistics_meta",
+       "statistics_meta",
+       "CREATE TABLE statistics_meta (\n\tid INTEGER NOT NULL, \n\tstatistic_id VARCHAR(255), \n\tsource VARCHAR(32), \n\tunit_of_measurement VARCHAR(255), \n\tunit_class VARCHAR(255), \n\thas_mean BOOLEAN, \n\thas_sum BOOLEAN, \n\tname VARCHAR(255), \n\tmean_type SMALLINT NOT NULL, \n\tPRIMARY KEY (id)\n)"
+      ],
+      [
+       "table",
+       "statistics_runs",
+       "statistics_runs",
+       "CREATE TABLE statistics_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "statistics_short_term",
+       "statistics_short_term",
+       "CREATE TABLE statistics_short_term (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ]
+     ],
+     "pragmas": {
+      "application_id": 0,
+      "auto_vacuum": 0,
+      "encoding": "UTF-8",
+      "journal_mode": "wal",
+      "page_size": 4096,
+      "user_version": 0
+     }
+    },
+    "setup": true
+   },
+   "second": {
+    "files": [
+     "home-assistant_v2.db"
+    ],
+    "logs": [
+     [
+      "ERROR",
+      "homeassistant.components.recorder.core",
+      "The database schema version 54 is newer than 53 which is the maximum database schema version supported by the installed version of Home Assistant Core, either upgrade Home Assistant Core or restore the database from a backup compatible with this version"
+     ],
+     [
+      "ERROR",
+      "homeassistant.setup",
+      "Setup failed for 'recorder': Integration failed to initialize."
+     ]
+    ],
+    "notifications": {
+     "<random>": {
+      "message": "The recorder could not start, check [the logs](/config/logs)",
+      "title": "Recorder"
+     },
+     "invalid_config": {
+      "message": "The following integrations and platforms could not be set up:\n\n - [recorder](https://www.home-assistant.io/integrations/recorder) ([Show logs](/config/logs?filter=recorder))\n\nPlease check your config and [logs](/config/logs).",
+      "title": "Invalid config"
+     }
+    },
+    "rows": {
+     "migration_changes": [],
+     "recorder_runs": [
+      {
+       "closed_incorrect": 0,
+       "created": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "created_aligned": false,
+       "end": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "end_aligned": false,
+       "end_vs_next_start": null,
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": false
+      }
+     ],
+     "schema_changes": [
+      {
+       "change_id": 1,
+       "changed": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "changed_aligned": false,
+       "schema_version": 53
+      },
+      {
+       "change_id": 2,
+       "changed": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "changed_aligned": true,
+       "schema_version": 54
+      }
+     ],
+     "statistics_runs": [
+      {
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": true
+      }
+     ]
+    },
+    "schema": {
+     "master": [
+      [
+       "index",
+       "ix_event_data_hash",
+       "event_data",
+       "CREATE INDEX ix_event_data_hash ON event_data (hash)"
+      ],
+      [
+       "index",
+       "ix_event_types_event_type",
+       "event_types",
+       "CREATE UNIQUE INDEX ix_event_types_event_type ON event_types (event_type)"
+      ],
+      [
+       "index",
+       "ix_events_context_id_bin",
+       "events",
+       "CREATE INDEX ix_events_context_id_bin ON events (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_events_data_id",
+       "events",
+       "CREATE INDEX ix_events_data_id ON events (data_id)"
+      ],
+      [
+       "index",
+       "ix_events_event_type_id_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_event_type_id_time_fired_ts ON events (event_type_id, time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_events_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_time_fired_ts ON events (time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_recorder_runs_start_end",
+       "recorder_runs",
+       "CREATE INDEX ix_recorder_runs_start_end ON recorder_runs (start, \"end\")"
+      ],
+      [
+       "index",
+       "ix_state_attributes_hash",
+       "state_attributes",
+       "CREATE INDEX ix_state_attributes_hash ON state_attributes (hash)"
+      ],
+      [
+       "index",
+       "ix_states_attributes_id",
+       "states",
+       "CREATE INDEX ix_states_attributes_id ON states (attributes_id)"
+      ],
+      [
+       "index",
+       "ix_states_context_id_bin",
+       "states",
+       "CREATE INDEX ix_states_context_id_bin ON states (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_states_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_last_updated_ts ON states (last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_meta_entity_id",
+       "states_meta",
+       "CREATE UNIQUE INDEX ix_states_meta_entity_id ON states_meta (entity_id)"
+      ],
+      [
+       "index",
+       "ix_states_metadata_id_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_metadata_id_last_updated_ts ON states (metadata_id, last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_old_state_id",
+       "states",
+       "CREATE INDEX ix_states_old_state_id ON states (old_state_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_meta_statistic_id",
+       "statistics_meta",
+       "CREATE UNIQUE INDEX ix_statistics_meta_statistic_id ON statistics_meta (statistic_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_runs_start",
+       "statistics_runs",
+       "CREATE INDEX ix_statistics_runs_start ON statistics_runs (start)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_start_ts",
+       "statistics_short_term",
+       "CREATE INDEX ix_statistics_short_term_start_ts ON statistics_short_term (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_statistic_id_start_ts",
+       "statistics_short_term",
+       "CREATE UNIQUE INDEX ix_statistics_short_term_statistic_id_start_ts ON statistics_short_term (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_start_ts",
+       "statistics",
+       "CREATE INDEX ix_statistics_start_ts ON statistics (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_statistic_id_start_ts",
+       "statistics",
+       "CREATE UNIQUE INDEX ix_statistics_statistic_id_start_ts ON statistics (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "sqlite_autoindex_migration_changes_1",
+       "migration_changes",
+       null
+      ],
+      [
+       "table",
+       "event_data",
+       "event_data",
+       "CREATE TABLE event_data (\n\tdata_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_data TEXT, \n\tPRIMARY KEY (data_id)\n)"
+      ],
+      [
+       "table",
+       "event_types",
+       "event_types",
+       "CREATE TABLE event_types (\n\tevent_type_id INTEGER NOT NULL, \n\tevent_type VARCHAR(64), \n\tPRIMARY KEY (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "events",
+       "events",
+       "CREATE TABLE events (\n\tevent_id INTEGER NOT NULL, \n\tevent_type CHAR(0), \n\tevent_data CHAR(0), \n\torigin CHAR(0), \n\torigin_idx SMALLINT, \n\ttime_fired CHAR(0), \n\ttime_fired_ts FLOAT, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\tdata_id INTEGER, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tevent_type_id INTEGER, \n\tPRIMARY KEY (event_id), \n\tFOREIGN KEY(data_id) REFERENCES event_data (data_id), \n\tFOREIGN KEY(event_type_id) REFERENCES event_types (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "migration_changes",
+       "migration_changes",
+       "CREATE TABLE migration_changes (\n\tmigration_id VARCHAR(255) NOT NULL, \n\tversion SMALLINT NOT NULL, \n\tPRIMARY KEY (migration_id)\n)"
+      ],
+      [
+       "table",
+       "recorder_runs",
+       "recorder_runs",
+       "CREATE TABLE recorder_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\t\"end\" DATETIME, \n\tclosed_incorrect BOOLEAN NOT NULL, \n\tcreated DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "schema_changes",
+       "schema_changes",
+       "CREATE TABLE schema_changes (\n\tchange_id INTEGER NOT NULL, \n\tschema_version INTEGER, \n\tchanged DATETIME NOT NULL, \n\tPRIMARY KEY (change_id)\n)"
+      ],
+      [
+       "table",
+       "state_attributes",
+       "state_attributes",
+       "CREATE TABLE state_attributes (\n\tattributes_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_attrs TEXT, \n\tPRIMARY KEY (attributes_id)\n)"
+      ],
+      [
+       "table",
+       "states",
+       "states",
+       "CREATE TABLE states (\n\tstate_id INTEGER NOT NULL, \n\tentity_id CHAR(0), \n\tstate VARCHAR(255), \n\tattributes CHAR(0), \n\tevent_id SMALLINT, \n\tlast_changed CHAR(0), \n\tlast_changed_ts FLOAT, \n\tlast_reported_ts FLOAT, \n\tlast_updated CHAR(0), \n\tlast_updated_ts FLOAT, \n\told_state_id INTEGER, \n\tattributes_id INTEGER, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\torigin_idx SMALLINT, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tmetadata_id INTEGER, \n\tPRIMARY KEY (state_id), \n\tFOREIGN KEY(old_state_id) REFERENCES states (state_id), \n\tFOREIGN KEY(attributes_id) REFERENCES state_attributes (attributes_id), \n\tFOREIGN KEY(metadata_id) REFERENCES states_meta (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "states_meta",
+       "states_meta",
+       "CREATE TABLE states_meta (\n\tmetadata_id INTEGER NOT NULL, \n\tentity_id VARCHAR(255), \n\tPRIMARY KEY (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "statistics",
+       "statistics",
+       "CREATE TABLE statistics (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ],
+      [
+       "table",
+       "statistics_meta",
+       "statistics_meta",
+       "CREATE TABLE statistics_meta (\n\tid INTEGER NOT NULL, \n\tstatistic_id VARCHAR(255), \n\tsource VARCHAR(32), \n\tunit_of_measurement VARCHAR(255), \n\tunit_class VARCHAR(255), \n\thas_mean BOOLEAN, \n\thas_sum BOOLEAN, \n\tname VARCHAR(255), \n\tmean_type SMALLINT NOT NULL, \n\tPRIMARY KEY (id)\n)"
+      ],
+      [
+       "table",
+       "statistics_runs",
+       "statistics_runs",
+       "CREATE TABLE statistics_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "statistics_short_term",
+       "statistics_short_term",
+       "CREATE TABLE statistics_short_term (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ]
+     ],
+     "pragmas": {
+      "application_id": 0,
+      "auto_vacuum": 0,
+      "encoding": "UTF-8",
+      "journal_mode": "wal",
+      "page_size": 4096,
+      "user_version": 0
+     }
+    },
+    "setup": false
+   }
+  },
+  "older": {
+   "first": {
+    "files": [
+     "home-assistant_v2.db"
+    ],
+    "logs": [],
+    "notifications": {},
+    "rows": {
+     "migration_changes": [],
+     "recorder_runs": [
+      {
+       "closed_incorrect": 0,
+       "created": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "created_aligned": false,
+       "end": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "end_aligned": false,
+       "end_vs_next_start": null,
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": false
+      }
+     ],
+     "schema_changes": [
+      {
+       "change_id": 1,
+       "changed": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "changed_aligned": false,
+       "schema_version": 53
+      }
+     ],
+     "statistics_runs": [
+      {
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": true
+      }
+     ]
+    },
+    "schema": {
+     "master": [
+      [
+       "index",
+       "ix_event_data_hash",
+       "event_data",
+       "CREATE INDEX ix_event_data_hash ON event_data (hash)"
+      ],
+      [
+       "index",
+       "ix_event_types_event_type",
+       "event_types",
+       "CREATE UNIQUE INDEX ix_event_types_event_type ON event_types (event_type)"
+      ],
+      [
+       "index",
+       "ix_events_context_id_bin",
+       "events",
+       "CREATE INDEX ix_events_context_id_bin ON events (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_events_data_id",
+       "events",
+       "CREATE INDEX ix_events_data_id ON events (data_id)"
+      ],
+      [
+       "index",
+       "ix_events_event_type_id_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_event_type_id_time_fired_ts ON events (event_type_id, time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_events_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_time_fired_ts ON events (time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_recorder_runs_start_end",
+       "recorder_runs",
+       "CREATE INDEX ix_recorder_runs_start_end ON recorder_runs (start, \"end\")"
+      ],
+      [
+       "index",
+       "ix_state_attributes_hash",
+       "state_attributes",
+       "CREATE INDEX ix_state_attributes_hash ON state_attributes (hash)"
+      ],
+      [
+       "index",
+       "ix_states_attributes_id",
+       "states",
+       "CREATE INDEX ix_states_attributes_id ON states (attributes_id)"
+      ],
+      [
+       "index",
+       "ix_states_context_id_bin",
+       "states",
+       "CREATE INDEX ix_states_context_id_bin ON states (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_states_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_last_updated_ts ON states (last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_meta_entity_id",
+       "states_meta",
+       "CREATE UNIQUE INDEX ix_states_meta_entity_id ON states_meta (entity_id)"
+      ],
+      [
+       "index",
+       "ix_states_metadata_id_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_metadata_id_last_updated_ts ON states (metadata_id, last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_old_state_id",
+       "states",
+       "CREATE INDEX ix_states_old_state_id ON states (old_state_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_meta_statistic_id",
+       "statistics_meta",
+       "CREATE UNIQUE INDEX ix_statistics_meta_statistic_id ON statistics_meta (statistic_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_runs_start",
+       "statistics_runs",
+       "CREATE INDEX ix_statistics_runs_start ON statistics_runs (start)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_start_ts",
+       "statistics_short_term",
+       "CREATE INDEX ix_statistics_short_term_start_ts ON statistics_short_term (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_statistic_id_start_ts",
+       "statistics_short_term",
+       "CREATE UNIQUE INDEX ix_statistics_short_term_statistic_id_start_ts ON statistics_short_term (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_start_ts",
+       "statistics",
+       "CREATE INDEX ix_statistics_start_ts ON statistics (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_statistic_id_start_ts",
+       "statistics",
+       "CREATE UNIQUE INDEX ix_statistics_statistic_id_start_ts ON statistics (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "sqlite_autoindex_migration_changes_1",
+       "migration_changes",
+       null
+      ],
+      [
+       "table",
+       "event_data",
+       "event_data",
+       "CREATE TABLE event_data (\n\tdata_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_data TEXT, \n\tPRIMARY KEY (data_id)\n)"
+      ],
+      [
+       "table",
+       "event_types",
+       "event_types",
+       "CREATE TABLE event_types (\n\tevent_type_id INTEGER NOT NULL, \n\tevent_type VARCHAR(64), \n\tPRIMARY KEY (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "events",
+       "events",
+       "CREATE TABLE events (\n\tevent_id INTEGER NOT NULL, \n\tevent_type CHAR(0), \n\tevent_data CHAR(0), \n\torigin CHAR(0), \n\torigin_idx SMALLINT, \n\ttime_fired CHAR(0), \n\ttime_fired_ts FLOAT, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\tdata_id INTEGER, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tevent_type_id INTEGER, \n\tPRIMARY KEY (event_id), \n\tFOREIGN KEY(data_id) REFERENCES event_data (data_id), \n\tFOREIGN KEY(event_type_id) REFERENCES event_types (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "migration_changes",
+       "migration_changes",
+       "CREATE TABLE migration_changes (\n\tmigration_id VARCHAR(255) NOT NULL, \n\tversion SMALLINT NOT NULL, \n\tPRIMARY KEY (migration_id)\n)"
+      ],
+      [
+       "table",
+       "recorder_runs",
+       "recorder_runs",
+       "CREATE TABLE recorder_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\t\"end\" DATETIME, \n\tclosed_incorrect BOOLEAN NOT NULL, \n\tcreated DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "schema_changes",
+       "schema_changes",
+       "CREATE TABLE schema_changes (\n\tchange_id INTEGER NOT NULL, \n\tschema_version INTEGER, \n\tchanged DATETIME NOT NULL, \n\tPRIMARY KEY (change_id)\n)"
+      ],
+      [
+       "table",
+       "state_attributes",
+       "state_attributes",
+       "CREATE TABLE state_attributes (\n\tattributes_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_attrs TEXT, \n\tPRIMARY KEY (attributes_id)\n)"
+      ],
+      [
+       "table",
+       "states",
+       "states",
+       "CREATE TABLE states (\n\tstate_id INTEGER NOT NULL, \n\tentity_id CHAR(0), \n\tstate VARCHAR(255), \n\tattributes CHAR(0), \n\tevent_id SMALLINT, \n\tlast_changed CHAR(0), \n\tlast_changed_ts FLOAT, \n\tlast_reported_ts FLOAT, \n\tlast_updated CHAR(0), \n\tlast_updated_ts FLOAT, \n\told_state_id INTEGER, \n\tattributes_id INTEGER, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\torigin_idx SMALLINT, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tmetadata_id INTEGER, \n\tPRIMARY KEY (state_id), \n\tFOREIGN KEY(old_state_id) REFERENCES states (state_id), \n\tFOREIGN KEY(attributes_id) REFERENCES state_attributes (attributes_id), \n\tFOREIGN KEY(metadata_id) REFERENCES states_meta (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "states_meta",
+       "states_meta",
+       "CREATE TABLE states_meta (\n\tmetadata_id INTEGER NOT NULL, \n\tentity_id VARCHAR(255), \n\tPRIMARY KEY (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "statistics",
+       "statistics",
+       "CREATE TABLE statistics (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ],
+      [
+       "table",
+       "statistics_meta",
+       "statistics_meta",
+       "CREATE TABLE statistics_meta (\n\tid INTEGER NOT NULL, \n\tstatistic_id VARCHAR(255), \n\tsource VARCHAR(32), \n\tunit_of_measurement VARCHAR(255), \n\tunit_class VARCHAR(255), \n\thas_mean BOOLEAN, \n\thas_sum BOOLEAN, \n\tname VARCHAR(255), \n\tmean_type SMALLINT NOT NULL, \n\tPRIMARY KEY (id)\n)"
+      ],
+      [
+       "table",
+       "statistics_runs",
+       "statistics_runs",
+       "CREATE TABLE statistics_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "statistics_short_term",
+       "statistics_short_term",
+       "CREATE TABLE statistics_short_term (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ]
+     ],
+     "pragmas": {
+      "application_id": 0,
+      "auto_vacuum": 0,
+      "encoding": "UTF-8",
+      "journal_mode": "wal",
+      "page_size": 4096,
+      "user_version": 0
+     }
+    },
+    "setup": true
+   },
+   "stamped": {
+    "files": [
+     "home-assistant_v2.db"
+    ],
+    "rows": {
+     "migration_changes": [],
+     "recorder_runs": [
+      {
+       "closed_incorrect": 0,
+       "created": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "created_aligned": false,
+       "end": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "end_aligned": false,
+       "end_vs_next_start": null,
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": false
+      }
+     ],
+     "schema_changes": [
+      {
+       "change_id": 1,
+       "changed": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "changed_aligned": false,
+       "schema_version": 52
+      }
+     ],
+     "statistics_runs": [
+      {
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": true
+      }
+     ]
+    },
+    "schema": {
+     "master": [
+      [
+       "index",
+       "ix_event_data_hash",
+       "event_data",
+       "CREATE INDEX ix_event_data_hash ON event_data (hash)"
+      ],
+      [
+       "index",
+       "ix_event_types_event_type",
+       "event_types",
+       "CREATE UNIQUE INDEX ix_event_types_event_type ON event_types (event_type)"
+      ],
+      [
+       "index",
+       "ix_events_context_id_bin",
+       "events",
+       "CREATE INDEX ix_events_context_id_bin ON events (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_events_data_id",
+       "events",
+       "CREATE INDEX ix_events_data_id ON events (data_id)"
+      ],
+      [
+       "index",
+       "ix_events_event_type_id_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_event_type_id_time_fired_ts ON events (event_type_id, time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_events_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_time_fired_ts ON events (time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_recorder_runs_start_end",
+       "recorder_runs",
+       "CREATE INDEX ix_recorder_runs_start_end ON recorder_runs (start, \"end\")"
+      ],
+      [
+       "index",
+       "ix_state_attributes_hash",
+       "state_attributes",
+       "CREATE INDEX ix_state_attributes_hash ON state_attributes (hash)"
+      ],
+      [
+       "index",
+       "ix_states_attributes_id",
+       "states",
+       "CREATE INDEX ix_states_attributes_id ON states (attributes_id)"
+      ],
+      [
+       "index",
+       "ix_states_context_id_bin",
+       "states",
+       "CREATE INDEX ix_states_context_id_bin ON states (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_states_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_last_updated_ts ON states (last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_meta_entity_id",
+       "states_meta",
+       "CREATE UNIQUE INDEX ix_states_meta_entity_id ON states_meta (entity_id)"
+      ],
+      [
+       "index",
+       "ix_states_metadata_id_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_metadata_id_last_updated_ts ON states (metadata_id, last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_old_state_id",
+       "states",
+       "CREATE INDEX ix_states_old_state_id ON states (old_state_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_meta_statistic_id",
+       "statistics_meta",
+       "CREATE UNIQUE INDEX ix_statistics_meta_statistic_id ON statistics_meta (statistic_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_runs_start",
+       "statistics_runs",
+       "CREATE INDEX ix_statistics_runs_start ON statistics_runs (start)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_start_ts",
+       "statistics_short_term",
+       "CREATE INDEX ix_statistics_short_term_start_ts ON statistics_short_term (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_statistic_id_start_ts",
+       "statistics_short_term",
+       "CREATE UNIQUE INDEX ix_statistics_short_term_statistic_id_start_ts ON statistics_short_term (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_start_ts",
+       "statistics",
+       "CREATE INDEX ix_statistics_start_ts ON statistics (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_statistic_id_start_ts",
+       "statistics",
+       "CREATE UNIQUE INDEX ix_statistics_statistic_id_start_ts ON statistics (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "sqlite_autoindex_migration_changes_1",
+       "migration_changes",
+       null
+      ],
+      [
+       "table",
+       "event_data",
+       "event_data",
+       "CREATE TABLE event_data (\n\tdata_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_data TEXT, \n\tPRIMARY KEY (data_id)\n)"
+      ],
+      [
+       "table",
+       "event_types",
+       "event_types",
+       "CREATE TABLE event_types (\n\tevent_type_id INTEGER NOT NULL, \n\tevent_type VARCHAR(64), \n\tPRIMARY KEY (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "events",
+       "events",
+       "CREATE TABLE events (\n\tevent_id INTEGER NOT NULL, \n\tevent_type CHAR(0), \n\tevent_data CHAR(0), \n\torigin CHAR(0), \n\torigin_idx SMALLINT, \n\ttime_fired CHAR(0), \n\ttime_fired_ts FLOAT, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\tdata_id INTEGER, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tevent_type_id INTEGER, \n\tPRIMARY KEY (event_id), \n\tFOREIGN KEY(data_id) REFERENCES event_data (data_id), \n\tFOREIGN KEY(event_type_id) REFERENCES event_types (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "migration_changes",
+       "migration_changes",
+       "CREATE TABLE migration_changes (\n\tmigration_id VARCHAR(255) NOT NULL, \n\tversion SMALLINT NOT NULL, \n\tPRIMARY KEY (migration_id)\n)"
+      ],
+      [
+       "table",
+       "recorder_runs",
+       "recorder_runs",
+       "CREATE TABLE recorder_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\t\"end\" DATETIME, \n\tclosed_incorrect BOOLEAN NOT NULL, \n\tcreated DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "schema_changes",
+       "schema_changes",
+       "CREATE TABLE schema_changes (\n\tchange_id INTEGER NOT NULL, \n\tschema_version INTEGER, \n\tchanged DATETIME NOT NULL, \n\tPRIMARY KEY (change_id)\n)"
+      ],
+      [
+       "table",
+       "state_attributes",
+       "state_attributes",
+       "CREATE TABLE state_attributes (\n\tattributes_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_attrs TEXT, \n\tPRIMARY KEY (attributes_id)\n)"
+      ],
+      [
+       "table",
+       "states",
+       "states",
+       "CREATE TABLE states (\n\tstate_id INTEGER NOT NULL, \n\tentity_id CHAR(0), \n\tstate VARCHAR(255), \n\tattributes CHAR(0), \n\tevent_id SMALLINT, \n\tlast_changed CHAR(0), \n\tlast_changed_ts FLOAT, \n\tlast_reported_ts FLOAT, \n\tlast_updated CHAR(0), \n\tlast_updated_ts FLOAT, \n\told_state_id INTEGER, \n\tattributes_id INTEGER, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\torigin_idx SMALLINT, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tmetadata_id INTEGER, \n\tPRIMARY KEY (state_id), \n\tFOREIGN KEY(old_state_id) REFERENCES states (state_id), \n\tFOREIGN KEY(attributes_id) REFERENCES state_attributes (attributes_id), \n\tFOREIGN KEY(metadata_id) REFERENCES states_meta (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "states_meta",
+       "states_meta",
+       "CREATE TABLE states_meta (\n\tmetadata_id INTEGER NOT NULL, \n\tentity_id VARCHAR(255), \n\tPRIMARY KEY (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "statistics",
+       "statistics",
+       "CREATE TABLE statistics (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ],
+      [
+       "table",
+       "statistics_meta",
+       "statistics_meta",
+       "CREATE TABLE statistics_meta (\n\tid INTEGER NOT NULL, \n\tstatistic_id VARCHAR(255), \n\tsource VARCHAR(32), \n\tunit_of_measurement VARCHAR(255), \n\tunit_class VARCHAR(255), \n\thas_mean BOOLEAN, \n\thas_sum BOOLEAN, \n\tname VARCHAR(255), \n\tmean_type SMALLINT NOT NULL, \n\tPRIMARY KEY (id)\n)"
+      ],
+      [
+       "table",
+       "statistics_runs",
+       "statistics_runs",
+       "CREATE TABLE statistics_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "statistics_short_term",
+       "statistics_short_term",
+       "CREATE TABLE statistics_short_term (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ]
+     ],
+     "pragmas": {
+      "application_id": 0,
+      "auto_vacuum": 0,
+      "encoding": "UTF-8",
+      "journal_mode": "wal",
+      "page_size": 4096,
+      "user_version": 0
+     }
+    }
+   }
+  },
+  "reopen": {
+   "first": {
+    "files": [
+     "home-assistant_v2.db"
+    ],
+    "logs": [],
+    "notifications": {},
+    "rows": {
+     "migration_changes": [],
+     "recorder_runs": [
+      {
+       "closed_incorrect": 0,
+       "created": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "created_aligned": false,
+       "end": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "end_aligned": false,
+       "end_vs_next_start": null,
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": false
+      }
+     ],
+     "schema_changes": [
+      {
+       "change_id": 1,
+       "changed": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "changed_aligned": false,
+       "schema_version": 53
+      }
+     ],
+     "statistics_runs": [
+      {
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": true
+      }
+     ]
+    },
+    "schema": {
+     "master": [
+      [
+       "index",
+       "ix_event_data_hash",
+       "event_data",
+       "CREATE INDEX ix_event_data_hash ON event_data (hash)"
+      ],
+      [
+       "index",
+       "ix_event_types_event_type",
+       "event_types",
+       "CREATE UNIQUE INDEX ix_event_types_event_type ON event_types (event_type)"
+      ],
+      [
+       "index",
+       "ix_events_context_id_bin",
+       "events",
+       "CREATE INDEX ix_events_context_id_bin ON events (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_events_data_id",
+       "events",
+       "CREATE INDEX ix_events_data_id ON events (data_id)"
+      ],
+      [
+       "index",
+       "ix_events_event_type_id_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_event_type_id_time_fired_ts ON events (event_type_id, time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_events_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_time_fired_ts ON events (time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_recorder_runs_start_end",
+       "recorder_runs",
+       "CREATE INDEX ix_recorder_runs_start_end ON recorder_runs (start, \"end\")"
+      ],
+      [
+       "index",
+       "ix_state_attributes_hash",
+       "state_attributes",
+       "CREATE INDEX ix_state_attributes_hash ON state_attributes (hash)"
+      ],
+      [
+       "index",
+       "ix_states_attributes_id",
+       "states",
+       "CREATE INDEX ix_states_attributes_id ON states (attributes_id)"
+      ],
+      [
+       "index",
+       "ix_states_context_id_bin",
+       "states",
+       "CREATE INDEX ix_states_context_id_bin ON states (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_states_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_last_updated_ts ON states (last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_meta_entity_id",
+       "states_meta",
+       "CREATE UNIQUE INDEX ix_states_meta_entity_id ON states_meta (entity_id)"
+      ],
+      [
+       "index",
+       "ix_states_metadata_id_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_metadata_id_last_updated_ts ON states (metadata_id, last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_old_state_id",
+       "states",
+       "CREATE INDEX ix_states_old_state_id ON states (old_state_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_meta_statistic_id",
+       "statistics_meta",
+       "CREATE UNIQUE INDEX ix_statistics_meta_statistic_id ON statistics_meta (statistic_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_runs_start",
+       "statistics_runs",
+       "CREATE INDEX ix_statistics_runs_start ON statistics_runs (start)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_start_ts",
+       "statistics_short_term",
+       "CREATE INDEX ix_statistics_short_term_start_ts ON statistics_short_term (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_statistic_id_start_ts",
+       "statistics_short_term",
+       "CREATE UNIQUE INDEX ix_statistics_short_term_statistic_id_start_ts ON statistics_short_term (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_start_ts",
+       "statistics",
+       "CREATE INDEX ix_statistics_start_ts ON statistics (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_statistic_id_start_ts",
+       "statistics",
+       "CREATE UNIQUE INDEX ix_statistics_statistic_id_start_ts ON statistics (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "sqlite_autoindex_migration_changes_1",
+       "migration_changes",
+       null
+      ],
+      [
+       "table",
+       "event_data",
+       "event_data",
+       "CREATE TABLE event_data (\n\tdata_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_data TEXT, \n\tPRIMARY KEY (data_id)\n)"
+      ],
+      [
+       "table",
+       "event_types",
+       "event_types",
+       "CREATE TABLE event_types (\n\tevent_type_id INTEGER NOT NULL, \n\tevent_type VARCHAR(64), \n\tPRIMARY KEY (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "events",
+       "events",
+       "CREATE TABLE events (\n\tevent_id INTEGER NOT NULL, \n\tevent_type CHAR(0), \n\tevent_data CHAR(0), \n\torigin CHAR(0), \n\torigin_idx SMALLINT, \n\ttime_fired CHAR(0), \n\ttime_fired_ts FLOAT, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\tdata_id INTEGER, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tevent_type_id INTEGER, \n\tPRIMARY KEY (event_id), \n\tFOREIGN KEY(data_id) REFERENCES event_data (data_id), \n\tFOREIGN KEY(event_type_id) REFERENCES event_types (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "migration_changes",
+       "migration_changes",
+       "CREATE TABLE migration_changes (\n\tmigration_id VARCHAR(255) NOT NULL, \n\tversion SMALLINT NOT NULL, \n\tPRIMARY KEY (migration_id)\n)"
+      ],
+      [
+       "table",
+       "recorder_runs",
+       "recorder_runs",
+       "CREATE TABLE recorder_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\t\"end\" DATETIME, \n\tclosed_incorrect BOOLEAN NOT NULL, \n\tcreated DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "schema_changes",
+       "schema_changes",
+       "CREATE TABLE schema_changes (\n\tchange_id INTEGER NOT NULL, \n\tschema_version INTEGER, \n\tchanged DATETIME NOT NULL, \n\tPRIMARY KEY (change_id)\n)"
+      ],
+      [
+       "table",
+       "state_attributes",
+       "state_attributes",
+       "CREATE TABLE state_attributes (\n\tattributes_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_attrs TEXT, \n\tPRIMARY KEY (attributes_id)\n)"
+      ],
+      [
+       "table",
+       "states",
+       "states",
+       "CREATE TABLE states (\n\tstate_id INTEGER NOT NULL, \n\tentity_id CHAR(0), \n\tstate VARCHAR(255), \n\tattributes CHAR(0), \n\tevent_id SMALLINT, \n\tlast_changed CHAR(0), \n\tlast_changed_ts FLOAT, \n\tlast_reported_ts FLOAT, \n\tlast_updated CHAR(0), \n\tlast_updated_ts FLOAT, \n\told_state_id INTEGER, \n\tattributes_id INTEGER, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\torigin_idx SMALLINT, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tmetadata_id INTEGER, \n\tPRIMARY KEY (state_id), \n\tFOREIGN KEY(old_state_id) REFERENCES states (state_id), \n\tFOREIGN KEY(attributes_id) REFERENCES state_attributes (attributes_id), \n\tFOREIGN KEY(metadata_id) REFERENCES states_meta (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "states_meta",
+       "states_meta",
+       "CREATE TABLE states_meta (\n\tmetadata_id INTEGER NOT NULL, \n\tentity_id VARCHAR(255), \n\tPRIMARY KEY (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "statistics",
+       "statistics",
+       "CREATE TABLE statistics (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ],
+      [
+       "table",
+       "statistics_meta",
+       "statistics_meta",
+       "CREATE TABLE statistics_meta (\n\tid INTEGER NOT NULL, \n\tstatistic_id VARCHAR(255), \n\tsource VARCHAR(32), \n\tunit_of_measurement VARCHAR(255), \n\tunit_class VARCHAR(255), \n\thas_mean BOOLEAN, \n\thas_sum BOOLEAN, \n\tname VARCHAR(255), \n\tmean_type SMALLINT NOT NULL, \n\tPRIMARY KEY (id)\n)"
+      ],
+      [
+       "table",
+       "statistics_runs",
+       "statistics_runs",
+       "CREATE TABLE statistics_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "statistics_short_term",
+       "statistics_short_term",
+       "CREATE TABLE statistics_short_term (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ]
+     ],
+     "pragmas": {
+      "application_id": 0,
+      "auto_vacuum": 0,
+      "encoding": "UTF-8",
+      "journal_mode": "wal",
+      "page_size": 4096,
+      "user_version": 0
+     }
+    },
+    "setup": true
+   },
+   "second": {
+    "files": [
+     "home-assistant_v2.db"
+    ],
+    "logs": [],
+    "notifications": {},
+    "rows": {
+     "migration_changes": [],
+     "recorder_runs": [
+      {
+       "closed_incorrect": 0,
+       "created": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "created_aligned": false,
+       "end": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "end_aligned": false,
+       "end_vs_next_start": "lt",
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": false
+      },
+      {
+       "closed_incorrect": 0,
+       "created": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "created_aligned": false,
+       "end": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "end_aligned": false,
+       "end_vs_next_start": null,
+       "run_id": 2,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": false
+      }
+     ],
+     "schema_changes": [
+      {
+       "change_id": 1,
+       "changed": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "changed_aligned": false,
+       "schema_version": 53
+      }
+     ],
+     "statistics_runs": [
+      {
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": true
+      }
+     ]
+    },
+    "schema": {
+     "master": [
+      [
+       "index",
+       "ix_event_data_hash",
+       "event_data",
+       "CREATE INDEX ix_event_data_hash ON event_data (hash)"
+      ],
+      [
+       "index",
+       "ix_event_types_event_type",
+       "event_types",
+       "CREATE UNIQUE INDEX ix_event_types_event_type ON event_types (event_type)"
+      ],
+      [
+       "index",
+       "ix_events_context_id_bin",
+       "events",
+       "CREATE INDEX ix_events_context_id_bin ON events (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_events_data_id",
+       "events",
+       "CREATE INDEX ix_events_data_id ON events (data_id)"
+      ],
+      [
+       "index",
+       "ix_events_event_type_id_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_event_type_id_time_fired_ts ON events (event_type_id, time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_events_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_time_fired_ts ON events (time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_recorder_runs_start_end",
+       "recorder_runs",
+       "CREATE INDEX ix_recorder_runs_start_end ON recorder_runs (start, \"end\")"
+      ],
+      [
+       "index",
+       "ix_state_attributes_hash",
+       "state_attributes",
+       "CREATE INDEX ix_state_attributes_hash ON state_attributes (hash)"
+      ],
+      [
+       "index",
+       "ix_states_attributes_id",
+       "states",
+       "CREATE INDEX ix_states_attributes_id ON states (attributes_id)"
+      ],
+      [
+       "index",
+       "ix_states_context_id_bin",
+       "states",
+       "CREATE INDEX ix_states_context_id_bin ON states (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_states_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_last_updated_ts ON states (last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_meta_entity_id",
+       "states_meta",
+       "CREATE UNIQUE INDEX ix_states_meta_entity_id ON states_meta (entity_id)"
+      ],
+      [
+       "index",
+       "ix_states_metadata_id_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_metadata_id_last_updated_ts ON states (metadata_id, last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_old_state_id",
+       "states",
+       "CREATE INDEX ix_states_old_state_id ON states (old_state_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_meta_statistic_id",
+       "statistics_meta",
+       "CREATE UNIQUE INDEX ix_statistics_meta_statistic_id ON statistics_meta (statistic_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_runs_start",
+       "statistics_runs",
+       "CREATE INDEX ix_statistics_runs_start ON statistics_runs (start)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_start_ts",
+       "statistics_short_term",
+       "CREATE INDEX ix_statistics_short_term_start_ts ON statistics_short_term (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_statistic_id_start_ts",
+       "statistics_short_term",
+       "CREATE UNIQUE INDEX ix_statistics_short_term_statistic_id_start_ts ON statistics_short_term (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_start_ts",
+       "statistics",
+       "CREATE INDEX ix_statistics_start_ts ON statistics (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_statistic_id_start_ts",
+       "statistics",
+       "CREATE UNIQUE INDEX ix_statistics_statistic_id_start_ts ON statistics (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "sqlite_autoindex_migration_changes_1",
+       "migration_changes",
+       null
+      ],
+      [
+       "table",
+       "event_data",
+       "event_data",
+       "CREATE TABLE event_data (\n\tdata_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_data TEXT, \n\tPRIMARY KEY (data_id)\n)"
+      ],
+      [
+       "table",
+       "event_types",
+       "event_types",
+       "CREATE TABLE event_types (\n\tevent_type_id INTEGER NOT NULL, \n\tevent_type VARCHAR(64), \n\tPRIMARY KEY (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "events",
+       "events",
+       "CREATE TABLE events (\n\tevent_id INTEGER NOT NULL, \n\tevent_type CHAR(0), \n\tevent_data CHAR(0), \n\torigin CHAR(0), \n\torigin_idx SMALLINT, \n\ttime_fired CHAR(0), \n\ttime_fired_ts FLOAT, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\tdata_id INTEGER, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tevent_type_id INTEGER, \n\tPRIMARY KEY (event_id), \n\tFOREIGN KEY(data_id) REFERENCES event_data (data_id), \n\tFOREIGN KEY(event_type_id) REFERENCES event_types (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "migration_changes",
+       "migration_changes",
+       "CREATE TABLE migration_changes (\n\tmigration_id VARCHAR(255) NOT NULL, \n\tversion SMALLINT NOT NULL, \n\tPRIMARY KEY (migration_id)\n)"
+      ],
+      [
+       "table",
+       "recorder_runs",
+       "recorder_runs",
+       "CREATE TABLE recorder_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\t\"end\" DATETIME, \n\tclosed_incorrect BOOLEAN NOT NULL, \n\tcreated DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "schema_changes",
+       "schema_changes",
+       "CREATE TABLE schema_changes (\n\tchange_id INTEGER NOT NULL, \n\tschema_version INTEGER, \n\tchanged DATETIME NOT NULL, \n\tPRIMARY KEY (change_id)\n)"
+      ],
+      [
+       "table",
+       "state_attributes",
+       "state_attributes",
+       "CREATE TABLE state_attributes (\n\tattributes_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_attrs TEXT, \n\tPRIMARY KEY (attributes_id)\n)"
+      ],
+      [
+       "table",
+       "states",
+       "states",
+       "CREATE TABLE states (\n\tstate_id INTEGER NOT NULL, \n\tentity_id CHAR(0), \n\tstate VARCHAR(255), \n\tattributes CHAR(0), \n\tevent_id SMALLINT, \n\tlast_changed CHAR(0), \n\tlast_changed_ts FLOAT, \n\tlast_reported_ts FLOAT, \n\tlast_updated CHAR(0), \n\tlast_updated_ts FLOAT, \n\told_state_id INTEGER, \n\tattributes_id INTEGER, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\torigin_idx SMALLINT, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tmetadata_id INTEGER, \n\tPRIMARY KEY (state_id), \n\tFOREIGN KEY(old_state_id) REFERENCES states (state_id), \n\tFOREIGN KEY(attributes_id) REFERENCES state_attributes (attributes_id), \n\tFOREIGN KEY(metadata_id) REFERENCES states_meta (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "states_meta",
+       "states_meta",
+       "CREATE TABLE states_meta (\n\tmetadata_id INTEGER NOT NULL, \n\tentity_id VARCHAR(255), \n\tPRIMARY KEY (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "statistics",
+       "statistics",
+       "CREATE TABLE statistics (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ],
+      [
+       "table",
+       "statistics_meta",
+       "statistics_meta",
+       "CREATE TABLE statistics_meta (\n\tid INTEGER NOT NULL, \n\tstatistic_id VARCHAR(255), \n\tsource VARCHAR(32), \n\tunit_of_measurement VARCHAR(255), \n\tunit_class VARCHAR(255), \n\thas_mean BOOLEAN, \n\thas_sum BOOLEAN, \n\tname VARCHAR(255), \n\tmean_type SMALLINT NOT NULL, \n\tPRIMARY KEY (id)\n)"
+      ],
+      [
+       "table",
+       "statistics_runs",
+       "statistics_runs",
+       "CREATE TABLE statistics_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "statistics_short_term",
+       "statistics_short_term",
+       "CREATE TABLE statistics_short_term (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ]
+     ],
+     "pragmas": {
+      "application_id": 0,
+      "auto_vacuum": 0,
+      "encoding": "UTF-8",
+      "journal_mode": "wal",
+      "page_size": 4096,
+      "user_version": 0
+     }
+    },
+    "setup": true
+   }
+  },
+  "stale": {
+   "first": {
+    "files": [
+     "home-assistant_v2.db"
+    ],
+    "logs": [],
+    "notifications": {},
+    "rows": {
+     "migration_changes": [],
+     "recorder_runs": [
+      {
+       "closed_incorrect": 0,
+       "created": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "created_aligned": false,
+       "end": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "end_aligned": false,
+       "end_vs_next_start": null,
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": false
+      }
+     ],
+     "schema_changes": [
+      {
+       "change_id": 1,
+       "changed": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "changed_aligned": false,
+       "schema_version": 53
+      }
+     ],
+     "statistics_runs": [
+      {
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": true
+      }
+     ]
+    },
+    "schema": {
+     "master": [
+      [
+       "index",
+       "ix_event_data_hash",
+       "event_data",
+       "CREATE INDEX ix_event_data_hash ON event_data (hash)"
+      ],
+      [
+       "index",
+       "ix_event_types_event_type",
+       "event_types",
+       "CREATE UNIQUE INDEX ix_event_types_event_type ON event_types (event_type)"
+      ],
+      [
+       "index",
+       "ix_events_context_id_bin",
+       "events",
+       "CREATE INDEX ix_events_context_id_bin ON events (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_events_data_id",
+       "events",
+       "CREATE INDEX ix_events_data_id ON events (data_id)"
+      ],
+      [
+       "index",
+       "ix_events_event_type_id_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_event_type_id_time_fired_ts ON events (event_type_id, time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_events_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_time_fired_ts ON events (time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_recorder_runs_start_end",
+       "recorder_runs",
+       "CREATE INDEX ix_recorder_runs_start_end ON recorder_runs (start, \"end\")"
+      ],
+      [
+       "index",
+       "ix_state_attributes_hash",
+       "state_attributes",
+       "CREATE INDEX ix_state_attributes_hash ON state_attributes (hash)"
+      ],
+      [
+       "index",
+       "ix_states_attributes_id",
+       "states",
+       "CREATE INDEX ix_states_attributes_id ON states (attributes_id)"
+      ],
+      [
+       "index",
+       "ix_states_context_id_bin",
+       "states",
+       "CREATE INDEX ix_states_context_id_bin ON states (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_states_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_last_updated_ts ON states (last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_meta_entity_id",
+       "states_meta",
+       "CREATE UNIQUE INDEX ix_states_meta_entity_id ON states_meta (entity_id)"
+      ],
+      [
+       "index",
+       "ix_states_metadata_id_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_metadata_id_last_updated_ts ON states (metadata_id, last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_old_state_id",
+       "states",
+       "CREATE INDEX ix_states_old_state_id ON states (old_state_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_meta_statistic_id",
+       "statistics_meta",
+       "CREATE UNIQUE INDEX ix_statistics_meta_statistic_id ON statistics_meta (statistic_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_runs_start",
+       "statistics_runs",
+       "CREATE INDEX ix_statistics_runs_start ON statistics_runs (start)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_start_ts",
+       "statistics_short_term",
+       "CREATE INDEX ix_statistics_short_term_start_ts ON statistics_short_term (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_statistic_id_start_ts",
+       "statistics_short_term",
+       "CREATE UNIQUE INDEX ix_statistics_short_term_statistic_id_start_ts ON statistics_short_term (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_start_ts",
+       "statistics",
+       "CREATE INDEX ix_statistics_start_ts ON statistics (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_statistic_id_start_ts",
+       "statistics",
+       "CREATE UNIQUE INDEX ix_statistics_statistic_id_start_ts ON statistics (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "sqlite_autoindex_migration_changes_1",
+       "migration_changes",
+       null
+      ],
+      [
+       "table",
+       "event_data",
+       "event_data",
+       "CREATE TABLE event_data (\n\tdata_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_data TEXT, \n\tPRIMARY KEY (data_id)\n)"
+      ],
+      [
+       "table",
+       "event_types",
+       "event_types",
+       "CREATE TABLE event_types (\n\tevent_type_id INTEGER NOT NULL, \n\tevent_type VARCHAR(64), \n\tPRIMARY KEY (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "events",
+       "events",
+       "CREATE TABLE events (\n\tevent_id INTEGER NOT NULL, \n\tevent_type CHAR(0), \n\tevent_data CHAR(0), \n\torigin CHAR(0), \n\torigin_idx SMALLINT, \n\ttime_fired CHAR(0), \n\ttime_fired_ts FLOAT, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\tdata_id INTEGER, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tevent_type_id INTEGER, \n\tPRIMARY KEY (event_id), \n\tFOREIGN KEY(data_id) REFERENCES event_data (data_id), \n\tFOREIGN KEY(event_type_id) REFERENCES event_types (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "migration_changes",
+       "migration_changes",
+       "CREATE TABLE migration_changes (\n\tmigration_id VARCHAR(255) NOT NULL, \n\tversion SMALLINT NOT NULL, \n\tPRIMARY KEY (migration_id)\n)"
+      ],
+      [
+       "table",
+       "recorder_runs",
+       "recorder_runs",
+       "CREATE TABLE recorder_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\t\"end\" DATETIME, \n\tclosed_incorrect BOOLEAN NOT NULL, \n\tcreated DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "schema_changes",
+       "schema_changes",
+       "CREATE TABLE schema_changes (\n\tchange_id INTEGER NOT NULL, \n\tschema_version INTEGER, \n\tchanged DATETIME NOT NULL, \n\tPRIMARY KEY (change_id)\n)"
+      ],
+      [
+       "table",
+       "state_attributes",
+       "state_attributes",
+       "CREATE TABLE state_attributes (\n\tattributes_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_attrs TEXT, \n\tPRIMARY KEY (attributes_id)\n)"
+      ],
+      [
+       "table",
+       "states",
+       "states",
+       "CREATE TABLE states (\n\tstate_id INTEGER NOT NULL, \n\tentity_id CHAR(0), \n\tstate VARCHAR(255), \n\tattributes CHAR(0), \n\tevent_id SMALLINT, \n\tlast_changed CHAR(0), \n\tlast_changed_ts FLOAT, \n\tlast_reported_ts FLOAT, \n\tlast_updated CHAR(0), \n\tlast_updated_ts FLOAT, \n\told_state_id INTEGER, \n\tattributes_id INTEGER, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\torigin_idx SMALLINT, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tmetadata_id INTEGER, \n\tPRIMARY KEY (state_id), \n\tFOREIGN KEY(old_state_id) REFERENCES states (state_id), \n\tFOREIGN KEY(attributes_id) REFERENCES state_attributes (attributes_id), \n\tFOREIGN KEY(metadata_id) REFERENCES states_meta (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "states_meta",
+       "states_meta",
+       "CREATE TABLE states_meta (\n\tmetadata_id INTEGER NOT NULL, \n\tentity_id VARCHAR(255), \n\tPRIMARY KEY (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "statistics",
+       "statistics",
+       "CREATE TABLE statistics (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ],
+      [
+       "table",
+       "statistics_meta",
+       "statistics_meta",
+       "CREATE TABLE statistics_meta (\n\tid INTEGER NOT NULL, \n\tstatistic_id VARCHAR(255), \n\tsource VARCHAR(32), \n\tunit_of_measurement VARCHAR(255), \n\tunit_class VARCHAR(255), \n\thas_mean BOOLEAN, \n\thas_sum BOOLEAN, \n\tname VARCHAR(255), \n\tmean_type SMALLINT NOT NULL, \n\tPRIMARY KEY (id)\n)"
+      ],
+      [
+       "table",
+       "statistics_runs",
+       "statistics_runs",
+       "CREATE TABLE statistics_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "statistics_short_term",
+       "statistics_short_term",
+       "CREATE TABLE statistics_short_term (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ]
+     ],
+     "pragmas": {
+      "application_id": 0,
+      "auto_vacuum": 0,
+      "encoding": "UTF-8",
+      "journal_mode": "wal",
+      "page_size": 4096,
+      "user_version": 0
+     }
+    },
+    "setup": true
+   },
+   "second": {
+    "files": [
+     "home-assistant_v2.db"
+    ],
+    "logs": [
+     [
+      "WARNING",
+      "homeassistant.components.recorder.util",
+      "The system could not validate that the sqlite3 database at <config>/home-assistant_v2.db was shutdown cleanly"
+     ]
+    ],
+    "notifications": {},
+    "rows": {
+     "migration_changes": [],
+     "recorder_runs": [
+      {
+       "closed_incorrect": 0,
+       "created": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "created_aligned": false,
+       "end": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "end_aligned": false,
+       "end_vs_next_start": "lt",
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": false
+      },
+      {
+       "closed_incorrect": 0,
+       "created": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "created_aligned": false,
+       "end": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "end_aligned": false,
+       "end_vs_next_start": null,
+       "run_id": 2,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": false
+      }
+     ],
+     "schema_changes": [
+      {
+       "change_id": 1,
+       "changed": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "changed_aligned": false,
+       "schema_version": 53
+      }
+     ],
+     "statistics_runs": [
+      {
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": true
+      }
+     ]
+    },
+    "schema": {
+     "master": [
+      [
+       "index",
+       "ix_event_data_hash",
+       "event_data",
+       "CREATE INDEX ix_event_data_hash ON event_data (hash)"
+      ],
+      [
+       "index",
+       "ix_event_types_event_type",
+       "event_types",
+       "CREATE UNIQUE INDEX ix_event_types_event_type ON event_types (event_type)"
+      ],
+      [
+       "index",
+       "ix_events_context_id_bin",
+       "events",
+       "CREATE INDEX ix_events_context_id_bin ON events (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_events_data_id",
+       "events",
+       "CREATE INDEX ix_events_data_id ON events (data_id)"
+      ],
+      [
+       "index",
+       "ix_events_event_type_id_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_event_type_id_time_fired_ts ON events (event_type_id, time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_events_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_time_fired_ts ON events (time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_recorder_runs_start_end",
+       "recorder_runs",
+       "CREATE INDEX ix_recorder_runs_start_end ON recorder_runs (start, \"end\")"
+      ],
+      [
+       "index",
+       "ix_state_attributes_hash",
+       "state_attributes",
+       "CREATE INDEX ix_state_attributes_hash ON state_attributes (hash)"
+      ],
+      [
+       "index",
+       "ix_states_attributes_id",
+       "states",
+       "CREATE INDEX ix_states_attributes_id ON states (attributes_id)"
+      ],
+      [
+       "index",
+       "ix_states_context_id_bin",
+       "states",
+       "CREATE INDEX ix_states_context_id_bin ON states (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_states_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_last_updated_ts ON states (last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_meta_entity_id",
+       "states_meta",
+       "CREATE UNIQUE INDEX ix_states_meta_entity_id ON states_meta (entity_id)"
+      ],
+      [
+       "index",
+       "ix_states_metadata_id_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_metadata_id_last_updated_ts ON states (metadata_id, last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_old_state_id",
+       "states",
+       "CREATE INDEX ix_states_old_state_id ON states (old_state_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_meta_statistic_id",
+       "statistics_meta",
+       "CREATE UNIQUE INDEX ix_statistics_meta_statistic_id ON statistics_meta (statistic_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_runs_start",
+       "statistics_runs",
+       "CREATE INDEX ix_statistics_runs_start ON statistics_runs (start)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_start_ts",
+       "statistics_short_term",
+       "CREATE INDEX ix_statistics_short_term_start_ts ON statistics_short_term (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_statistic_id_start_ts",
+       "statistics_short_term",
+       "CREATE UNIQUE INDEX ix_statistics_short_term_statistic_id_start_ts ON statistics_short_term (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_start_ts",
+       "statistics",
+       "CREATE INDEX ix_statistics_start_ts ON statistics (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_statistic_id_start_ts",
+       "statistics",
+       "CREATE UNIQUE INDEX ix_statistics_statistic_id_start_ts ON statistics (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "sqlite_autoindex_migration_changes_1",
+       "migration_changes",
+       null
+      ],
+      [
+       "table",
+       "event_data",
+       "event_data",
+       "CREATE TABLE event_data (\n\tdata_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_data TEXT, \n\tPRIMARY KEY (data_id)\n)"
+      ],
+      [
+       "table",
+       "event_types",
+       "event_types",
+       "CREATE TABLE event_types (\n\tevent_type_id INTEGER NOT NULL, \n\tevent_type VARCHAR(64), \n\tPRIMARY KEY (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "events",
+       "events",
+       "CREATE TABLE events (\n\tevent_id INTEGER NOT NULL, \n\tevent_type CHAR(0), \n\tevent_data CHAR(0), \n\torigin CHAR(0), \n\torigin_idx SMALLINT, \n\ttime_fired CHAR(0), \n\ttime_fired_ts FLOAT, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\tdata_id INTEGER, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tevent_type_id INTEGER, \n\tPRIMARY KEY (event_id), \n\tFOREIGN KEY(data_id) REFERENCES event_data (data_id), \n\tFOREIGN KEY(event_type_id) REFERENCES event_types (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "migration_changes",
+       "migration_changes",
+       "CREATE TABLE migration_changes (\n\tmigration_id VARCHAR(255) NOT NULL, \n\tversion SMALLINT NOT NULL, \n\tPRIMARY KEY (migration_id)\n)"
+      ],
+      [
+       "table",
+       "recorder_runs",
+       "recorder_runs",
+       "CREATE TABLE recorder_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\t\"end\" DATETIME, \n\tclosed_incorrect BOOLEAN NOT NULL, \n\tcreated DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "schema_changes",
+       "schema_changes",
+       "CREATE TABLE schema_changes (\n\tchange_id INTEGER NOT NULL, \n\tschema_version INTEGER, \n\tchanged DATETIME NOT NULL, \n\tPRIMARY KEY (change_id)\n)"
+      ],
+      [
+       "table",
+       "state_attributes",
+       "state_attributes",
+       "CREATE TABLE state_attributes (\n\tattributes_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_attrs TEXT, \n\tPRIMARY KEY (attributes_id)\n)"
+      ],
+      [
+       "table",
+       "states",
+       "states",
+       "CREATE TABLE states (\n\tstate_id INTEGER NOT NULL, \n\tentity_id CHAR(0), \n\tstate VARCHAR(255), \n\tattributes CHAR(0), \n\tevent_id SMALLINT, \n\tlast_changed CHAR(0), \n\tlast_changed_ts FLOAT, \n\tlast_reported_ts FLOAT, \n\tlast_updated CHAR(0), \n\tlast_updated_ts FLOAT, \n\told_state_id INTEGER, \n\tattributes_id INTEGER, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\torigin_idx SMALLINT, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tmetadata_id INTEGER, \n\tPRIMARY KEY (state_id), \n\tFOREIGN KEY(old_state_id) REFERENCES states (state_id), \n\tFOREIGN KEY(attributes_id) REFERENCES state_attributes (attributes_id), \n\tFOREIGN KEY(metadata_id) REFERENCES states_meta (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "states_meta",
+       "states_meta",
+       "CREATE TABLE states_meta (\n\tmetadata_id INTEGER NOT NULL, \n\tentity_id VARCHAR(255), \n\tPRIMARY KEY (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "statistics",
+       "statistics",
+       "CREATE TABLE statistics (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ],
+      [
+       "table",
+       "statistics_meta",
+       "statistics_meta",
+       "CREATE TABLE statistics_meta (\n\tid INTEGER NOT NULL, \n\tstatistic_id VARCHAR(255), \n\tsource VARCHAR(32), \n\tunit_of_measurement VARCHAR(255), \n\tunit_class VARCHAR(255), \n\thas_mean BOOLEAN, \n\thas_sum BOOLEAN, \n\tname VARCHAR(255), \n\tmean_type SMALLINT NOT NULL, \n\tPRIMARY KEY (id)\n)"
+      ],
+      [
+       "table",
+       "statistics_runs",
+       "statistics_runs",
+       "CREATE TABLE statistics_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "statistics_short_term",
+       "statistics_short_term",
+       "CREATE TABLE statistics_short_term (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ]
+     ],
+     "pragmas": {
+      "application_id": 0,
+      "auto_vacuum": 0,
+      "encoding": "UTF-8",
+      "journal_mode": "wal",
+      "page_size": 4096,
+      "user_version": 0
+     }
+    },
+    "setup": true
+   }
+  },
+  "unclean": {
+   "first": {
+    "files": [
+     "home-assistant_v2.db"
+    ],
+    "logs": [],
+    "notifications": {},
+    "rows": {
+     "migration_changes": [],
+     "recorder_runs": [
+      {
+       "closed_incorrect": 0,
+       "created": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "created_aligned": false,
+       "end": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "end_aligned": false,
+       "end_vs_next_start": null,
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": false
+      }
+     ],
+     "schema_changes": [
+      {
+       "change_id": 1,
+       "changed": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "changed_aligned": false,
+       "schema_version": 53
+      }
+     ],
+     "statistics_runs": [
+      {
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": true
+      }
+     ]
+    },
+    "schema": {
+     "master": [
+      [
+       "index",
+       "ix_event_data_hash",
+       "event_data",
+       "CREATE INDEX ix_event_data_hash ON event_data (hash)"
+      ],
+      [
+       "index",
+       "ix_event_types_event_type",
+       "event_types",
+       "CREATE UNIQUE INDEX ix_event_types_event_type ON event_types (event_type)"
+      ],
+      [
+       "index",
+       "ix_events_context_id_bin",
+       "events",
+       "CREATE INDEX ix_events_context_id_bin ON events (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_events_data_id",
+       "events",
+       "CREATE INDEX ix_events_data_id ON events (data_id)"
+      ],
+      [
+       "index",
+       "ix_events_event_type_id_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_event_type_id_time_fired_ts ON events (event_type_id, time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_events_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_time_fired_ts ON events (time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_recorder_runs_start_end",
+       "recorder_runs",
+       "CREATE INDEX ix_recorder_runs_start_end ON recorder_runs (start, \"end\")"
+      ],
+      [
+       "index",
+       "ix_state_attributes_hash",
+       "state_attributes",
+       "CREATE INDEX ix_state_attributes_hash ON state_attributes (hash)"
+      ],
+      [
+       "index",
+       "ix_states_attributes_id",
+       "states",
+       "CREATE INDEX ix_states_attributes_id ON states (attributes_id)"
+      ],
+      [
+       "index",
+       "ix_states_context_id_bin",
+       "states",
+       "CREATE INDEX ix_states_context_id_bin ON states (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_states_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_last_updated_ts ON states (last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_meta_entity_id",
+       "states_meta",
+       "CREATE UNIQUE INDEX ix_states_meta_entity_id ON states_meta (entity_id)"
+      ],
+      [
+       "index",
+       "ix_states_metadata_id_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_metadata_id_last_updated_ts ON states (metadata_id, last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_old_state_id",
+       "states",
+       "CREATE INDEX ix_states_old_state_id ON states (old_state_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_meta_statistic_id",
+       "statistics_meta",
+       "CREATE UNIQUE INDEX ix_statistics_meta_statistic_id ON statistics_meta (statistic_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_runs_start",
+       "statistics_runs",
+       "CREATE INDEX ix_statistics_runs_start ON statistics_runs (start)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_start_ts",
+       "statistics_short_term",
+       "CREATE INDEX ix_statistics_short_term_start_ts ON statistics_short_term (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_statistic_id_start_ts",
+       "statistics_short_term",
+       "CREATE UNIQUE INDEX ix_statistics_short_term_statistic_id_start_ts ON statistics_short_term (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_start_ts",
+       "statistics",
+       "CREATE INDEX ix_statistics_start_ts ON statistics (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_statistic_id_start_ts",
+       "statistics",
+       "CREATE UNIQUE INDEX ix_statistics_statistic_id_start_ts ON statistics (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "sqlite_autoindex_migration_changes_1",
+       "migration_changes",
+       null
+      ],
+      [
+       "table",
+       "event_data",
+       "event_data",
+       "CREATE TABLE event_data (\n\tdata_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_data TEXT, \n\tPRIMARY KEY (data_id)\n)"
+      ],
+      [
+       "table",
+       "event_types",
+       "event_types",
+       "CREATE TABLE event_types (\n\tevent_type_id INTEGER NOT NULL, \n\tevent_type VARCHAR(64), \n\tPRIMARY KEY (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "events",
+       "events",
+       "CREATE TABLE events (\n\tevent_id INTEGER NOT NULL, \n\tevent_type CHAR(0), \n\tevent_data CHAR(0), \n\torigin CHAR(0), \n\torigin_idx SMALLINT, \n\ttime_fired CHAR(0), \n\ttime_fired_ts FLOAT, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\tdata_id INTEGER, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tevent_type_id INTEGER, \n\tPRIMARY KEY (event_id), \n\tFOREIGN KEY(data_id) REFERENCES event_data (data_id), \n\tFOREIGN KEY(event_type_id) REFERENCES event_types (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "migration_changes",
+       "migration_changes",
+       "CREATE TABLE migration_changes (\n\tmigration_id VARCHAR(255) NOT NULL, \n\tversion SMALLINT NOT NULL, \n\tPRIMARY KEY (migration_id)\n)"
+      ],
+      [
+       "table",
+       "recorder_runs",
+       "recorder_runs",
+       "CREATE TABLE recorder_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\t\"end\" DATETIME, \n\tclosed_incorrect BOOLEAN NOT NULL, \n\tcreated DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "schema_changes",
+       "schema_changes",
+       "CREATE TABLE schema_changes (\n\tchange_id INTEGER NOT NULL, \n\tschema_version INTEGER, \n\tchanged DATETIME NOT NULL, \n\tPRIMARY KEY (change_id)\n)"
+      ],
+      [
+       "table",
+       "state_attributes",
+       "state_attributes",
+       "CREATE TABLE state_attributes (\n\tattributes_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_attrs TEXT, \n\tPRIMARY KEY (attributes_id)\n)"
+      ],
+      [
+       "table",
+       "states",
+       "states",
+       "CREATE TABLE states (\n\tstate_id INTEGER NOT NULL, \n\tentity_id CHAR(0), \n\tstate VARCHAR(255), \n\tattributes CHAR(0), \n\tevent_id SMALLINT, \n\tlast_changed CHAR(0), \n\tlast_changed_ts FLOAT, \n\tlast_reported_ts FLOAT, \n\tlast_updated CHAR(0), \n\tlast_updated_ts FLOAT, \n\told_state_id INTEGER, \n\tattributes_id INTEGER, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\torigin_idx SMALLINT, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tmetadata_id INTEGER, \n\tPRIMARY KEY (state_id), \n\tFOREIGN KEY(old_state_id) REFERENCES states (state_id), \n\tFOREIGN KEY(attributes_id) REFERENCES state_attributes (attributes_id), \n\tFOREIGN KEY(metadata_id) REFERENCES states_meta (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "states_meta",
+       "states_meta",
+       "CREATE TABLE states_meta (\n\tmetadata_id INTEGER NOT NULL, \n\tentity_id VARCHAR(255), \n\tPRIMARY KEY (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "statistics",
+       "statistics",
+       "CREATE TABLE statistics (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ],
+      [
+       "table",
+       "statistics_meta",
+       "statistics_meta",
+       "CREATE TABLE statistics_meta (\n\tid INTEGER NOT NULL, \n\tstatistic_id VARCHAR(255), \n\tsource VARCHAR(32), \n\tunit_of_measurement VARCHAR(255), \n\tunit_class VARCHAR(255), \n\thas_mean BOOLEAN, \n\thas_sum BOOLEAN, \n\tname VARCHAR(255), \n\tmean_type SMALLINT NOT NULL, \n\tPRIMARY KEY (id)\n)"
+      ],
+      [
+       "table",
+       "statistics_runs",
+       "statistics_runs",
+       "CREATE TABLE statistics_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "statistics_short_term",
+       "statistics_short_term",
+       "CREATE TABLE statistics_short_term (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ]
+     ],
+     "pragmas": {
+      "application_id": 0,
+      "auto_vacuum": 0,
+      "encoding": "UTF-8",
+      "journal_mode": "wal",
+      "page_size": 4096,
+      "user_version": 0
+     }
+    },
+    "setup": true
+   },
+   "second": {
+    "files": [
+     "home-assistant_v2.db"
+    ],
+    "logs": [
+     [
+      "WARNING",
+      "homeassistant.components.recorder.util",
+      "The system could not validate that the sqlite3 database at <config>/home-assistant_v2.db was shutdown cleanly"
+     ],
+     [
+      "WARNING",
+      "homeassistant.components.recorder.util",
+      "Ended unfinished session (id=1 from nnnn-nn-nn nn:nn:nn.nnnnnn)"
+     ]
+    ],
+    "notifications": {},
+    "rows": {
+     "migration_changes": [],
+     "recorder_runs": [
+      {
+       "closed_incorrect": 1,
+       "created": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "created_aligned": false,
+       "end": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "end_aligned": false,
+       "end_vs_next_start": "eq",
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": false
+      },
+      {
+       "closed_incorrect": 0,
+       "created": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "created_aligned": false,
+       "end": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "end_aligned": false,
+       "end_vs_next_start": null,
+       "run_id": 2,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": false
+      }
+     ],
+     "schema_changes": [
+      {
+       "change_id": 1,
+       "changed": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "changed_aligned": false,
+       "schema_version": 53
+      }
+     ],
+     "statistics_runs": [
+      {
+       "run_id": 1,
+       "start": "nnnn-nn-nn nn:nn:nn.nnnnnn",
+       "start_aligned": true
+      }
+     ]
+    },
+    "schema": {
+     "master": [
+      [
+       "index",
+       "ix_event_data_hash",
+       "event_data",
+       "CREATE INDEX ix_event_data_hash ON event_data (hash)"
+      ],
+      [
+       "index",
+       "ix_event_types_event_type",
+       "event_types",
+       "CREATE UNIQUE INDEX ix_event_types_event_type ON event_types (event_type)"
+      ],
+      [
+       "index",
+       "ix_events_context_id_bin",
+       "events",
+       "CREATE INDEX ix_events_context_id_bin ON events (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_events_data_id",
+       "events",
+       "CREATE INDEX ix_events_data_id ON events (data_id)"
+      ],
+      [
+       "index",
+       "ix_events_event_type_id_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_event_type_id_time_fired_ts ON events (event_type_id, time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_events_time_fired_ts",
+       "events",
+       "CREATE INDEX ix_events_time_fired_ts ON events (time_fired_ts)"
+      ],
+      [
+       "index",
+       "ix_recorder_runs_start_end",
+       "recorder_runs",
+       "CREATE INDEX ix_recorder_runs_start_end ON recorder_runs (start, \"end\")"
+      ],
+      [
+       "index",
+       "ix_state_attributes_hash",
+       "state_attributes",
+       "CREATE INDEX ix_state_attributes_hash ON state_attributes (hash)"
+      ],
+      [
+       "index",
+       "ix_states_attributes_id",
+       "states",
+       "CREATE INDEX ix_states_attributes_id ON states (attributes_id)"
+      ],
+      [
+       "index",
+       "ix_states_context_id_bin",
+       "states",
+       "CREATE INDEX ix_states_context_id_bin ON states (context_id_bin)"
+      ],
+      [
+       "index",
+       "ix_states_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_last_updated_ts ON states (last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_meta_entity_id",
+       "states_meta",
+       "CREATE UNIQUE INDEX ix_states_meta_entity_id ON states_meta (entity_id)"
+      ],
+      [
+       "index",
+       "ix_states_metadata_id_last_updated_ts",
+       "states",
+       "CREATE INDEX ix_states_metadata_id_last_updated_ts ON states (metadata_id, last_updated_ts)"
+      ],
+      [
+       "index",
+       "ix_states_old_state_id",
+       "states",
+       "CREATE INDEX ix_states_old_state_id ON states (old_state_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_meta_statistic_id",
+       "statistics_meta",
+       "CREATE UNIQUE INDEX ix_statistics_meta_statistic_id ON statistics_meta (statistic_id)"
+      ],
+      [
+       "index",
+       "ix_statistics_runs_start",
+       "statistics_runs",
+       "CREATE INDEX ix_statistics_runs_start ON statistics_runs (start)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_start_ts",
+       "statistics_short_term",
+       "CREATE INDEX ix_statistics_short_term_start_ts ON statistics_short_term (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_short_term_statistic_id_start_ts",
+       "statistics_short_term",
+       "CREATE UNIQUE INDEX ix_statistics_short_term_statistic_id_start_ts ON statistics_short_term (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_start_ts",
+       "statistics",
+       "CREATE INDEX ix_statistics_start_ts ON statistics (start_ts)"
+      ],
+      [
+       "index",
+       "ix_statistics_statistic_id_start_ts",
+       "statistics",
+       "CREATE UNIQUE INDEX ix_statistics_statistic_id_start_ts ON statistics (metadata_id, start_ts)"
+      ],
+      [
+       "index",
+       "sqlite_autoindex_migration_changes_1",
+       "migration_changes",
+       null
+      ],
+      [
+       "table",
+       "event_data",
+       "event_data",
+       "CREATE TABLE event_data (\n\tdata_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_data TEXT, \n\tPRIMARY KEY (data_id)\n)"
+      ],
+      [
+       "table",
+       "event_types",
+       "event_types",
+       "CREATE TABLE event_types (\n\tevent_type_id INTEGER NOT NULL, \n\tevent_type VARCHAR(64), \n\tPRIMARY KEY (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "events",
+       "events",
+       "CREATE TABLE events (\n\tevent_id INTEGER NOT NULL, \n\tevent_type CHAR(0), \n\tevent_data CHAR(0), \n\torigin CHAR(0), \n\torigin_idx SMALLINT, \n\ttime_fired CHAR(0), \n\ttime_fired_ts FLOAT, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\tdata_id INTEGER, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tevent_type_id INTEGER, \n\tPRIMARY KEY (event_id), \n\tFOREIGN KEY(data_id) REFERENCES event_data (data_id), \n\tFOREIGN KEY(event_type_id) REFERENCES event_types (event_type_id)\n)"
+      ],
+      [
+       "table",
+       "migration_changes",
+       "migration_changes",
+       "CREATE TABLE migration_changes (\n\tmigration_id VARCHAR(255) NOT NULL, \n\tversion SMALLINT NOT NULL, \n\tPRIMARY KEY (migration_id)\n)"
+      ],
+      [
+       "table",
+       "recorder_runs",
+       "recorder_runs",
+       "CREATE TABLE recorder_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\t\"end\" DATETIME, \n\tclosed_incorrect BOOLEAN NOT NULL, \n\tcreated DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "schema_changes",
+       "schema_changes",
+       "CREATE TABLE schema_changes (\n\tchange_id INTEGER NOT NULL, \n\tschema_version INTEGER, \n\tchanged DATETIME NOT NULL, \n\tPRIMARY KEY (change_id)\n)"
+      ],
+      [
+       "table",
+       "state_attributes",
+       "state_attributes",
+       "CREATE TABLE state_attributes (\n\tattributes_id INTEGER NOT NULL, \n\thash BIGINT, \n\tshared_attrs TEXT, \n\tPRIMARY KEY (attributes_id)\n)"
+      ],
+      [
+       "table",
+       "states",
+       "states",
+       "CREATE TABLE states (\n\tstate_id INTEGER NOT NULL, \n\tentity_id CHAR(0), \n\tstate VARCHAR(255), \n\tattributes CHAR(0), \n\tevent_id SMALLINT, \n\tlast_changed CHAR(0), \n\tlast_changed_ts FLOAT, \n\tlast_reported_ts FLOAT, \n\tlast_updated CHAR(0), \n\tlast_updated_ts FLOAT, \n\told_state_id INTEGER, \n\tattributes_id INTEGER, \n\tcontext_id CHAR(0), \n\tcontext_user_id CHAR(0), \n\tcontext_parent_id CHAR(0), \n\torigin_idx SMALLINT, \n\tcontext_id_bin BLOB, \n\tcontext_user_id_bin BLOB, \n\tcontext_parent_id_bin BLOB, \n\tmetadata_id INTEGER, \n\tPRIMARY KEY (state_id), \n\tFOREIGN KEY(old_state_id) REFERENCES states (state_id), \n\tFOREIGN KEY(attributes_id) REFERENCES state_attributes (attributes_id), \n\tFOREIGN KEY(metadata_id) REFERENCES states_meta (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "states_meta",
+       "states_meta",
+       "CREATE TABLE states_meta (\n\tmetadata_id INTEGER NOT NULL, \n\tentity_id VARCHAR(255), \n\tPRIMARY KEY (metadata_id)\n)"
+      ],
+      [
+       "table",
+       "statistics",
+       "statistics",
+       "CREATE TABLE statistics (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ],
+      [
+       "table",
+       "statistics_meta",
+       "statistics_meta",
+       "CREATE TABLE statistics_meta (\n\tid INTEGER NOT NULL, \n\tstatistic_id VARCHAR(255), \n\tsource VARCHAR(32), \n\tunit_of_measurement VARCHAR(255), \n\tunit_class VARCHAR(255), \n\thas_mean BOOLEAN, \n\thas_sum BOOLEAN, \n\tname VARCHAR(255), \n\tmean_type SMALLINT NOT NULL, \n\tPRIMARY KEY (id)\n)"
+      ],
+      [
+       "table",
+       "statistics_runs",
+       "statistics_runs",
+       "CREATE TABLE statistics_runs (\n\trun_id INTEGER NOT NULL, \n\tstart DATETIME NOT NULL, \n\tPRIMARY KEY (run_id)\n)"
+      ],
+      [
+       "table",
+       "statistics_short_term",
+       "statistics_short_term",
+       "CREATE TABLE statistics_short_term (\n\tid INTEGER NOT NULL, \n\tcreated CHAR(0), \n\tcreated_ts FLOAT, \n\tmetadata_id INTEGER, \n\tstart CHAR(0), \n\tstart_ts FLOAT, \n\tmean FLOAT, \n\tmean_weight FLOAT, \n\tmin FLOAT, \n\tmax FLOAT, \n\tlast_reset CHAR(0), \n\tlast_reset_ts FLOAT, \n\tstate FLOAT, \n\tsum FLOAT, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(metadata_id) REFERENCES statistics_meta (id) ON DELETE CASCADE\n)"
+      ]
+     ],
+     "pragmas": {
+      "application_id": 0,
+      "auto_vacuum": 0,
+      "encoding": "UTF-8",
+      "journal_mode": "wal",
+      "page_size": 4096,
+      "user_version": 0
+     }
+    },
+    "setup": true
+   }
+  }
+ }
+}

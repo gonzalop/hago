@@ -1543,6 +1543,333 @@
   "logs": []
  },
  {
+  "name": "recorder_null",
+  "yaml": "recorder:\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "recorder"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "recorder": {
+    "include": {
+     "domains": [],
+     "entity_globs": [],
+     "entities": []
+    },
+    "exclude": {
+     "domains": [],
+     "entity_globs": [],
+     "entities": []
+    },
+    "auto_purge": true,
+    "auto_repack": true,
+    "purge_keep_days": 10,
+    "purge_interval": 1,
+    "commit_interval": 5,
+    "db_max_retries": 10,
+    "db_retry_wait": 3,
+    "db_integrity_check": true
+   }
+  },
+  "logs": []
+ },
+ {
+  "name": "recorder_ok",
+  "yaml": "recorder:\n  db_url: mysql://hago:pw@db.lan:3307/ha?charset=utf8mb4\n  commit_interval: '1'\n  purge_keep_days: 3\n  auto_purge: no\n  db_max_retries: 2\n  db_retry_wait: 1\n  include:\n    domains: light\n    entity_globs: [sensor.x_*]\n  exclude:\n    entities: [light.a]\n    event_types: call_service\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "recorder"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "recorder": {
+    "db_url": "mysql://hago:pw@db.lan:3307/ha?charset=utf8mb4",
+    "commit_interval": 1,
+    "purge_keep_days": 3,
+    "auto_purge": false,
+    "db_max_retries": 2,
+    "db_retry_wait": 1,
+    "include": {
+     "domains": [
+      "light"
+     ],
+     "entity_globs": [
+      "sensor.x_*"
+     ],
+     "entities": []
+    },
+    "exclude": {
+     "entities": [
+      "light.a"
+     ],
+     "event_types": [
+      "call_service"
+     ],
+     "domains": [],
+     "entity_globs": []
+    },
+    "auto_repack": true,
+    "purge_interval": 1,
+    "db_integrity_check": true
+   }
+  },
+  "logs": []
+ },
+ {
+  "name": "recorder_bad",
+  "yaml": "recorder:\n  purge_keep_days: 0\n  commit_interval: -1\n  auto_repack: maybe\n  bogus: 1\n  exclude:\n    entities: nope\n    event_types: [1, {a: 1}]\n",
+  "errors": {},
+  "warnings": {
+   "recorder": [
+    "Invalid config for 'recorder' at configuration.yaml, line 2: value must be at least 1 for dictionary value 'recorder->purge_keep_days', got 0\nInvalid config for 'recorder' at configuration.yaml, line 3: value must be at least 0 for dictionary value 'recorder->commit_interval', got -1\nInvalid config for 'recorder' at configuration.yaml, line 4: invalid boolean value maybe for dictionary value 'recorder->auto_repack', got 'maybe'\nInvalid config for 'recorder' at configuration.yaml, line 5: 'bogus' is an invalid option for 'recorder', check: recorder->bogus\nInvalid config for 'recorder' at configuration.yaml, line 7: Entity ID nope is an invalid entity ID for dictionary value 'recorder->exclude->entities', got 'nope'\nInvalid config for 'recorder' at configuration.yaml, line 8: value should be a string 'recorder->exclude->event_types->1', got {'a': 1}",
+    {
+     "purge_keep_days": 0,
+     "commit_interval": -1,
+     "auto_repack": "maybe",
+     "bogus": 1,
+     "exclude": {
+      "entities": "nope",
+      "event_types": [
+       1,
+       {
+        "a": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "components": [
+   "homeassistant"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "recorder_bad_url",
+  "yaml": "recorder:\n  db_url: not a url\n",
+  "errors": {},
+  "warnings": {
+   "recorder": [
+    "Invalid config for 'recorder' at configuration.yaml, line 2: Invalid database URL for dictionary value 'recorder->db_url', got 'not a url'",
+    {
+     "db_url": "not a url"
+    }
+   ]
+  },
+  "components": [
+   "homeassistant"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "recorder_bad_port",
+  "yaml": "recorder:\n  db_url: mysql://u@h:abc/db\n",
+  "errors": {},
+  "warnings": {
+   "recorder": [
+    "Invalid config for 'recorder' at configuration.yaml, line 2: Invalid database URL for dictionary value 'recorder->db_url', got 'mysql://u@h:abc/db'",
+    {
+     "db_url": "mysql://u@h:abc/db"
+    }
+   ]
+  },
+  "components": [
+   "homeassistant"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "recorder_memory",
+  "yaml": "recorder:\n  db_url: 'sqlite://'\n",
+  "errors": {},
+  "warnings": {
+   "recorder": [
+    "Invalid config for 'recorder' at configuration.yaml, line 2: In-memory SQLite database is not supported for dictionary value 'recorder->db_url', got 'sqlite://'",
+    {
+     "db_url": "sqlite://"
+    }
+   ]
+  },
+  "components": [
+   "homeassistant"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "recorder_memory_named",
+  "yaml": "recorder:\n  db_url: 'sqlite:///:memory:'\n",
+  "errors": {},
+  "warnings": {
+   "recorder": [
+    "Invalid config for 'recorder' at configuration.yaml, line 2: In-memory SQLite database is not supported for dictionary value 'recorder->db_url', got 'sqlite:///:memory:'",
+    {
+     "db_url": "sqlite:///:memory:"
+    }
+   ]
+  },
+  "components": [
+   "homeassistant"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "recorder_sqlite_host",
+  "yaml": "recorder:\n  db_url: sqlite://user@host/x.db\n",
+  "errors": {},
+  "warnings": {
+   "recorder": [
+    "Invalid config for 'recorder' at configuration.yaml, line 2: Invalid database URL for dictionary value 'recorder->db_url', got 'sqlite://user@host/x.db'",
+    {
+     "db_url": "sqlite://user@host/x.db"
+    }
+   ]
+  },
+  "components": [
+   "homeassistant"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "recorder_empty_url",
+  "yaml": "recorder:\n  db_url: ''\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "recorder"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "recorder": {
+    "db_url": "",
+    "include": {
+     "domains": [],
+     "entity_globs": [],
+     "entities": []
+    },
+    "exclude": {
+     "domains": [],
+     "entity_globs": [],
+     "entities": []
+    },
+    "auto_purge": true,
+    "auto_repack": true,
+    "purge_keep_days": 10,
+    "purge_interval": 1,
+    "commit_interval": 5,
+    "db_max_retries": 10,
+    "db_retry_wait": 3,
+    "db_integrity_check": true
+   }
+  },
+  "logs": []
+ },
+ {
+  "name": "recorder_deprecated",
+  "yaml": "recorder:\n  purge_interval: 2\n  db_integrity_check: false\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "recorder"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {
+   "recorder": {
+    "purge_interval": 2,
+    "db_integrity_check": false,
+    "include": {
+     "domains": [],
+     "entity_globs": [],
+     "entities": []
+    },
+    "exclude": {
+     "domains": [],
+     "entity_globs": [],
+     "entities": []
+    },
+    "auto_purge": true,
+    "auto_repack": true,
+    "purge_keep_days": 10,
+    "commit_interval": 5,
+    "db_max_retries": 10,
+    "db_retry_wait": 3
+   }
+  },
+  "logs": []
+ },
+ {
+  "name": "recorder_not_dict",
+  "yaml": "recorder: 5\n",
+  "errors": {
+   "General Errors": [
+    "argument of type 'int' is not a container or iterable"
+   ]
+  },
+  "warnings": {},
+  "components": [],
+  "core": null,
+  "sections": {},
+  "logs": []
+ },
+ {
   "name": "system_log_ok",
   "yaml": "system_log:\n  max_entries: '10'\n  fire_event: yes\n",
   "errors": {},

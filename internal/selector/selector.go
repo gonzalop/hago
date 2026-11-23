@@ -350,9 +350,10 @@ func init() {
 				"number", "password", "search", "tel", "text", "time", "url", "week")),
 			f(opt("autocomplete"), schema.Str),
 			f(def("multiple", false), schema.Bool)),
-		"icon":  configSchema(f(opt("placeholder"), schema.Str)),
-		"theme": configSchema(f(def("include_default", false), schema.Boolean)),
-		"time":  configSchema(),
+		"icon":      configSchema(f(opt("placeholder"), schema.Str)),
+		"statistic": configSchema(f(def("multiple", false), schema.Boolean)),
+		"theme":     configSchema(f(def("include_default", false), schema.Boolean)),
+		"time":      configSchema(),
 	}
 	selectors["object"] = configSchema(
 		f(opt("fields"), schema.StrKeyed(schema.NewDict(schema.PreventExtra,

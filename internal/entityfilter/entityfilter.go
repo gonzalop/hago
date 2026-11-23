@@ -153,12 +153,15 @@ func stringsOf(v any) []string {
 
 var strList = schema.All(schema.EnsureList, schema.ListOf(schema.String))
 
-// innerSchema is INCLUDE_EXCLUDE_FILTER_SCHEMA_INNER.
-var innerSchema = schema.NewDict(schema.PreventExtra,
+// InnerFields are INCLUDE_EXCLUDE_FILTER_SCHEMA_INNER's keys.
+var InnerFields = []schema.Field{
 	schema.F(schema.Default("domains", pyval.NewList()), strList),
 	schema.F(schema.Default("entity_globs", pyval.NewList()), strList),
 	schema.F(schema.Default("entities", pyval.NewList()), entity.EntityIDs),
-).Validate
+}
+
+// innerSchema is INCLUDE_EXCLUDE_FILTER_SCHEMA_INNER.
+var innerSchema = schema.NewDict(schema.PreventExtra, InnerFields...).Validate
 
 // IncludeExcludeFields are INCLUDE_EXCLUDE_BASE_FILTER_SCHEMA's keys.
 var IncludeExcludeFields = []schema.Field{

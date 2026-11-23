@@ -36,6 +36,9 @@ var differs = map[string]string{
 	// file as empty (as config.Load does).
 	"empty":    "script mock crash",
 	"not_dict": "script mock crash",
+	// cv.deprecated raises TypeError on a non-mapping section, which the
+	// script reports as a general error; hago reports the schema error.
+	"recorder_not_dict": "cv.deprecated crash",
 }
 
 func dumps(t *testing.T, v any) string {
@@ -130,7 +133,7 @@ func TestGolden(t *testing.T) {
 			if got, want := dumps(t, core), dumps(t, want); got != want {
 				t.Errorf("core:\n got %s\nwant %s", got, want)
 			}
-			for _, d := range []string{"frontend", "lovelace", "http", "logger", "system_log", "sensor", "binary_sensor", "switch", "light", "cover", "text"} {
+			for _, d := range []string{"frontend", "lovelace", "http", "logger", "system_log", "sensor", "binary_sensor", "switch", "light", "cover", "text", "recorder"} {
 				got, _ := r.Components.GetStr(d)
 				want, err := pyval.FromJSON(c.Sections[d])
 				if c.Sections[d] == nil {

@@ -28,7 +28,7 @@ from homeassistant.scripts import check_config  # noqa: E402
 check_config.color = lambda _color, *args, reset=None: " ".join(args)
 
 # The sections whose validated config the golden keeps.
-SECTIONS = ("frontend", "lovelace", "http", "logger", "system_log", "sensor", "binary_sensor", "switch", "light", "cover", "text")
+SECTIONS = ("frontend", "lovelace", "http", "logger", "system_log", "sensor", "binary_sensor", "switch", "light", "cover", "text", "recorder")
 
 PKG = "homeassistant:\n  packages:\n"
 
@@ -146,6 +146,21 @@ CASES = {
     "logger_bad": "frontend:\nlogger:\n  default: loud\n  logs:\n    x: 5\n  filters:\n    y: '[('\n"
     + "    z:\n      - '[('\n      - 3\n  bogus: 1\n",
     "logger_null": "logger:\n",
+    "recorder_null": "recorder:\n",
+    "recorder_ok": "recorder:\n  db_url: mysql://hago:pw@db.lan:3307/ha?charset=utf8mb4\n  commit_interval: '1'\n"
+    + "  purge_keep_days: 3\n  auto_purge: no\n  db_max_retries: 2\n  db_retry_wait: 1\n"
+    + "  include:\n    domains: light\n    entity_globs: [sensor.x_*]\n"
+    + "  exclude:\n    entities: [light.a]\n    event_types: call_service\n",
+    "recorder_bad": "recorder:\n  purge_keep_days: 0\n  commit_interval: -1\n  auto_repack: maybe\n  bogus: 1\n"
+    + "  exclude:\n    entities: nope\n    event_types: [1, {a: 1}]\n",
+    "recorder_bad_url": "recorder:\n  db_url: not a url\n",
+    "recorder_bad_port": "recorder:\n  db_url: mysql://u@h:abc/db\n",
+    "recorder_memory": "recorder:\n  db_url: 'sqlite://'\n",
+    "recorder_memory_named": "recorder:\n  db_url: 'sqlite:///:memory:'\n",
+    "recorder_sqlite_host": "recorder:\n  db_url: sqlite://user@host/x.db\n",
+    "recorder_empty_url": "recorder:\n  db_url: ''\n",
+    "recorder_deprecated": "recorder:\n  purge_interval: 2\n  db_integrity_check: false\n",
+    "recorder_not_dict": "recorder: 5\n",
     "system_log_ok": "system_log:\n  max_entries: '10'\n  fire_event: yes\n",
     "system_log_bad": "default_config:\nsystem_log:\n  max_entries: -1\n  fire_event: maybe\n  x: 1\n",
     "system_log_null": "system_log:\n",

@@ -26,7 +26,7 @@ func runServe(args []string) error {
 	}
 	level := new(slog.LevelVar) // INFO
 	log := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: level}))
-	o := bootstrap.Options{ConfigDir: fs.Arg(0), Log: log, LogLevel: level, HTTP: true, FrontendDir: *frontendDir}
+	o := bootstrap.Options{ConfigDir: fs.Arg(0), Log: log, LogLevel: level, HTTP: true, FrontendDir: *frontendDir, Recorder: true}
 	if *demo {
 		o.Setup = setupDemo
 	}

@@ -41,6 +41,7 @@ import (
 	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/metadata"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/recorder"
 	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/template"
@@ -128,6 +129,10 @@ var checkers = map[string]func(*config.Config, *slog.Logger) (any, error){
 	inputdatetime.Domain: inputdatetime.Check, inputnumber.Domain: inputnumber.Check, inputselect.Domain: inputselect.Check,
 	inputtext.Domain: inputtext.Check, schedule.Domain: schedule.Check, timer.Domain: timer.Check,
 	logger.Domain: func(c *config.Config, _ *slog.Logger) (any, error) { return logger.ConfigSchema(c.Data) },
+	// cv.deprecated logs a WARNING, which check_config leaves out.
+	recorder.Domain: func(c *config.Config, _ *slog.Logger) (any, error) {
+		return recorder.ConfigSchema(func(string) {}, c.Near)(c.Data)
+	},
 }
 
 func noLog(f func(*config.Config) (any, error)) func(*config.Config, *slog.Logger) (any, error) {
@@ -164,7 +169,7 @@ var frontendSchemas = map[string]func(c *config.Config, logErr func(string)) sch
 //
 // shortcut: of the integrations HA knows, hago validates group, person,
 // template, automation, script, scene, zone, frontend, lovelace, http,
-// logger, system_log, the helpers (input_*, counter, timer, schedule),
+// logger, recorder, system_log, the helpers (input_*, counter, timer, schedule),
 // the platform entries of the entity domains hago has (against
 // PLATFORM_SCHEMA_BASE only, see platforms.Check) and the ones without
 // options; every other section is reported as not supported (hago

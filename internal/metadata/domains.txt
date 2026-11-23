@@ -21,6 +21,7 @@ map_tiles
 network
 onboarding
 person
+recorder
 repairs
 system_health
 system_log

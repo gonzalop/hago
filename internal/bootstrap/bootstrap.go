@@ -72,7 +72,9 @@ import (
 	"github.com/gonzalop/hago/internal/frontend"
 	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/httpapi/httpws"
+	"github.com/gonzalop/hago/internal/metadata"
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/recorder"
 	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/template"
@@ -85,7 +87,10 @@ const VersionFile = ".HA_VERSION"
 // Instance is a running hago core.
 type Instance struct {
 	// MQTT is the mqtt integration (nil when Offline).
-	MQTT       *mqtt.MQTT
+	MQTT *mqtt.MQTT
+	// Recorder is the recorder (nil unless Options.Recorder and the
+	// config has recorder or default_config).
+	Recorder   *recorder.Recorder
 	Hass       *core.Hass
 	Config     *coreconfig.Config
 	Registries *registry.Registries
@@ -140,6 +145,9 @@ type Options struct {
 	Offline bool
 	// MQTTFake replaces the MQTT broker (tests).
 	MQTTFake *mqtt.FakeBroker
+	// Recorder sets up the recorder when the config has recorder or
+	// default_config (needs HTTP, for its notifications).
+	Recorder bool
 }
 
 // Start loads the config dir and starts the instance. The config dir is
@@ -241,6 +249,9 @@ func Start(o Options) (*Instance, error) {
 		notifications := persistentnotification.New(h)
 		notifySetupError = notifications.NotifySetupError
 		yamlCfg.NotifySetupError = notifications.NotifySetupError
+		if o.Recorder {
+			in.Recorder = setupRecorder(h, yamlCfg, o.Log, notifications)
+		}
 		httpYAML, httpOK := yamlCfg.Process(o.Log, httpapi.Domain, httpapi.ConfigSchema(func(m string) { o.Log.Warn(m) }, yamlCfg.Near))
 		httpSection, _ := httpYAML.(*pyval.Dict)
 		srv, store, err := httpapi.Setup(h, httpapi.Options{Log: o.Log, Issues: reg.Issues, Config: cfg, Auth: am.HTTPAuth(),
@@ -555,6 +566,36 @@ func Start(o Options) (*Instance, error) {
 		in.HTTP.Start()
 	}
 	return in, nil
+}
+
+// setupRecorder sets up the recorder (HA's stage 0 integration) when the
+// config has recorder or default_config, and waits for its database
+// (async_setup awaits async_db_ready). It returns nil when it is not set
+// up.
+//
+// shortcut: "recorder" is not added to the loaded components: the
+// frontend would then call its WS commands, which come with stages 6d-6g.
+func setupRecorder(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notifications *persistentnotification.Notifications) *recorder.Recorder {
+	_, rec := yamlCfg.Data.GetStr(recorder.Domain)
+	_, dc := yamlCfg.Data.GetStr("default_config")
+	if !rec && !dc {
+		return nil
+	}
+	v, ok := yamlCfg.ProcessSetup(log, recorder.Domain, recorder.ConfigSchema(func(m string) { log.Warn(m) }, yamlCfg.Near))
+	sec, _ := v.(*pyval.Dict)
+	if !ok || sec == nil {
+		return nil
+	}
+	r := recorder.New(recorder.OptionsFromConfig(sec, recorder.Options{ConfigDir: h.ConfigDir, Log: log, Now: h.Now,
+		Notify: func(message, title string) { notifications.Create(message, &title, "") }}))
+	r.Start()
+	h.OnFinalWrite(r.Stop)
+	if !r.WaitReady(context.Background()) {
+		log.Error("Setup failed for 'recorder': Integration failed to initialize.", "logger", "homeassistant.setup")
+		notifications.NotifySetupError(recorder.Domain, metadata.Documentation(recorder.Domain))
+		return nil
+	}
+	return r
 }
 
 // runningProgress is the bootstrap progress kept for late subscribers
