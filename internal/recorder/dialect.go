@@ -54,7 +54,7 @@ func parseVersion(s string) []int {
 		return nil
 	}
 	var out []int
-	for _, p := range strings.Split(m, ".") {
+	for p := range strings.SplitSeq(m, ".") {
 		n, err := strconv.Atoi(p)
 		if err != nil {
 			return nil

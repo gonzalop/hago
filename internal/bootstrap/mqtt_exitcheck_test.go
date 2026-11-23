@@ -1292,6 +1292,7 @@ func TestMQTTExitCheckBrowser(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer cdp.CloseNow()
+	cdp.SetReadLimit(-1) // CDP events carry whole WebSocket frames
 
 	nextID := 0
 	cdpCall := func(method string, params map[string]any) map[string]any {

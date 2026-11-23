@@ -688,6 +688,7 @@ func TestStage5ExitCheckBrowser(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer cdp.CloseNow()
+	cdp.SetReadLimit(-1) // CDP events carry whole WebSocket frames
 
 	knownUnknownWS := map[string]bool{
 		"recorder/info":       true, // stage 6
