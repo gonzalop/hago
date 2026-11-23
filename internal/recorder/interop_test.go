@@ -53,7 +53,7 @@ func TestInterop(t *testing.T) {
 					var setup bool
 					if who == "hago" {
 						capture := &captureLog{}
-						setup = hagoWrites(t, b, capture)
+						setup = hagoWrites(t, b, capture, i+1)
 						logs = capture.lines
 					} else {
 						out := filepath.Join(t.TempDir(), "open.json")
@@ -117,10 +117,11 @@ func envOr(k, def string) string {
 	return def
 }
 
-// hagoWrites starts hago's recorder on the database and records what
-// recorder_cases.py's open step does: a state of sensor.interop and a
-// hago_interop event.
-func hagoWrites(t *testing.T, b backend, capture *captureLog) bool {
+// hagoWrites starts hago's recorder on the database, records what
+// recorder_cases.py's open step does (a state of sensor.interop and a
+// hago_interop event), and reads back all wantCount states across HA
+// and hago runs.
+func hagoWrites(t *testing.T, b backend, capture *captureLog, wantCount int) bool {
 	t.Helper()
 	bus := core.NewBus(nil, slog.New(capture))
 	states := core.NewStateMachine(bus, nil, slog.New(capture))
@@ -136,7 +137,23 @@ func hagoWrites(t *testing.T, b backend, capture *captureLog) bool {
 	_ = states.Set("sensor.interop", strconv.FormatInt(time.Now().UnixNano(), 10), pyval.DictOf("friendly_name", "Interop"),
 		core.SetOptions{})
 	_ = bus.Fire("hago_interop", pyval.DictOf("x", int64(1)), core.OriginLocal, nil)
-	return r.Flush(ctx)
+	if !r.Flush(ctx) {
+		return false
+	}
+	hist, err := r.StateChangesDuringPeriod(ctx, time.Now().Add(-time.Hour), time.Time{}, "sensor.interop", false, false, 0, false)
+	if err != nil {
+		t.Errorf("start %d StateChangesDuringPeriod: %v", wantCount, err)
+		return false
+	}
+	if len(hist["sensor.interop"]) != wantCount {
+		t.Errorf("start %d StateChangesDuringPeriod count = %d, want %d", wantCount, len(hist["sensor.interop"]), wantCount)
+	}
+	for _, st := range hist["sensor.interop"] {
+		if fn, _ := st.Attributes.GetStr("friendly_name"); fn != "Interop" {
+			t.Errorf("start %d friendly_name = %v, want Interop", wantCount, fn)
+		}
+	}
+	return true
 }
 
 // checkInteropRows: after n starts, each side's state and event share

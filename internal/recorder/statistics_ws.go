@@ -277,8 +277,6 @@ type statPeriods struct {
 	tailOnly                                                   bool
 }
 
-func tp(t time.Time) *time.Time { return &t }
-
 // StatisticDuringPeriod is statistic_during_period: the max, mean, min
 // and change (types; zero: all) of a statistic from start to end (nil:
 // open), combining the hourly and 5-minute statistics, in the display
@@ -322,9 +320,9 @@ func (r *Recorder) StatisticDuringPeriod(ctx context.Context, start, end *time.T
 		(start == nil || start.Before(*oldest5)):
 		// To improve the accuracy of statistics added within the
 		// recorder's retention period.
-		p.headStart, p.headEnd = oldest5, tp(oldest5.Truncate(time.Hour).Add(hourDuration))
+		p.headStart, p.headEnd = oldest5, new(oldest5.Truncate(time.Hour).Add(hourDuration))
 	case !p.tailOnly && start != nil && start.Minute() != 0:
-		p.headStart, p.headEnd = start, tp(start.Truncate(time.Hour).Add(hourDuration))
+		p.headStart, p.headEnd = start, new(start.Truncate(time.Hour).Add(hourDuration))
 	}
 	switch {
 	case end == nil:
@@ -333,14 +331,14 @@ func (r *Recorder) StatisticDuringPeriod(ctx context.Context, start, end *time.T
 			return nil, err
 		}
 		if last != nil {
-			p.tailStart = tp(last.Add(hourDuration))
+			p.tailStart = new(last.Add(hourDuration))
 		} else {
-			p.tailStart = tp(now.Truncate(time.Hour))
+			p.tailStart = new(now.Truncate(time.Hour))
 		}
 	case p.tailOnly:
 		p.tailStart, p.tailEnd = start, end
 	case end.Minute() != 0:
-		p.tailStart, p.tailEnd = tp(end.Truncate(time.Hour)), end
+		p.tailStart, p.tailEnd = new(end.Truncate(time.Hour)), end
 	}
 	if !p.tailOnly {
 		p.mainStart, p.mainEnd = start, end
@@ -719,7 +717,7 @@ func (r *Recorder) ImportStatistics(meta StatisticMetaData, unitClassSet bool, s
 			if i < len(naive) && naive[i].LastReset {
 				return &core.HomeAssistantError{Msg: "Naive timestamp"}
 			}
-			stats[i].LastReset = tp(stats[i].LastReset.UTC())
+			stats[i].LastReset = new(stats[i].LastReset.UTC())
 		}
 	}
 	r.q.put(importStatisticsTask{meta: meta, stats: stats})

@@ -37,6 +37,8 @@ const (
 	sharedCacheSize = 2048
 	// keepAliveTime is KEEPALIVE_TIME (MySQL only).
 	keepAliveTime = 30 * time.Second
+	// defaultWALLimit is the SQLite WAL threshold for wal_checkpoint(TRUNCATE).
+	defaultWALLimit = 64 << 20
 )
 
 // allDomainExcludeAttrs is ALL_DOMAIN_EXCLUDE_ATTRS.
@@ -480,7 +482,11 @@ func (w *writer) commit() {
 	for tries := 1; ; tries++ {
 		err := w.flush()
 		if err == nil {
+			endRun := w.s.endRun
 			w.postCommit()
+			if !endRun {
+				w.r.boundWAL()
+			}
 			return
 		}
 		if w.r.handleDatabaseError(err) {

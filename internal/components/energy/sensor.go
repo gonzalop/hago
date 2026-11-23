@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"log/slog"
+	"maps"
 	"slices"
 	"strings"
 	"sync"
@@ -87,13 +88,9 @@ func (sm *sensorManager) process() {
 	var toAdd []entity.Entity
 	toRemove := map[string]*costSensor{}
 	var removeOrder []string
-	for k, v := range sm.current {
-		toRemove[k] = v
-	}
+	maps.Copy(toRemove, sm.current)
 	powerToRemove := map[string]*powerSensor{}
-	for k, v := range sm.currentP {
-		powerToRemove[k] = v
-	}
+	maps.Copy(powerToRemove, sm.currentP)
 	if d := sm.e.m.Data(); d != nil && d.Len() > 0 {
 		for _, s := range dicts(get(d, "energy_sources")) {
 			for _, a := range sourceAdapters {

@@ -99,6 +99,9 @@ type Recorder struct {
 	db  *sql.DB
 	// sqlitePath is the database file when it is a SQLite file.
 	sqlitePath string
+	// walLimit is the WAL byte threshold before wal_checkpoint(TRUNCATE);
+	// 0 defaults to defaultWALLimit (64 MiB).
+	walLimit int64
 
 	// recordingStart is RecorderRunsManager.recording_start.
 	recordingStart time.Time
@@ -216,6 +219,9 @@ func (r *Recorder) CompileMissingStatistics() {
 
 // FilterConfig is the configured include/exclude lists.
 func (r *Recorder) FilterConfig() entityfilter.Config { return r.o.FilterConfig }
+
+// QueueLen returns the number of items waiting in the recorder queue.
+func (r *Recorder) QueueLen() int { return r.q.len() }
 
 // Flush waits until what is queued is committed (async_block_till_done):
 // false when the recorder is not recording or ctx ends first.

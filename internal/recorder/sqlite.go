@@ -40,9 +40,10 @@ func sqliteDSN(path string, params ...string) string {
 }
 
 func (d *sqliteDialect) open() (*sql.DB, error) {
-	// pysqlite waits 5 s for a lock (sqlite3.connect's timeout).
+	// pysqlite waits 5 s for a lock (sqlite3.connect's timeout);
+	// journal_size_limit caps the WAL file after checkpoints (decision D8).
 	return sql.Open("sqlite", sqliteDSN(d.path, "_pragma=busy_timeout(5000)", "_pragma=cache_size(-16384)",
-		"_pragma=synchronous("+d.synchronous+")", "_pragma=foreign_keys(ON)"))
+		"_pragma=synchronous("+d.synchronous+")", "_pragma=foreign_keys(ON)", "_pragma=journal_size_limit(67108864)"))
 }
 
 func (d *sqliteDialect) firstConnection(ctx context.Context, db *sql.DB) error {
@@ -201,4 +202,22 @@ func pyISOFormat(t time.Time) string {
 		return t.Format("2006-01-02T15:04:05") + "+00:00"
 	}
 	return t.Format("2006-01-02T15:04:05.000000") + "+00:00"
+}
+
+// boundWAL checkpoints and truncates the SQLite WAL once it reaches the
+// configured threshold (decision D8).
+func (r *Recorder) boundWAL() {
+	if r.sqlitePath == "" || r.db == nil {
+		return
+	}
+	limit := r.walLimit
+	if limit <= 0 {
+		limit = defaultWALLimit
+	}
+	fi, err := os.Stat(r.sqlitePath + "-wal")
+	if err != nil || fi.Size() < limit {
+		return
+	}
+	var busy, logPages, checkpointed int
+	_ = r.db.QueryRowContext(r.ctx, "PRAGMA wal_checkpoint(TRUNCATE);").Scan(&busy, &logPages, &checkpointed)
 }

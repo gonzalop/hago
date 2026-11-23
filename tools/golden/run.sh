@@ -651,7 +651,7 @@ run_recorder_interop() {
 		"$VENV/bin/pip" install -q --disable-pip-version-check pymysql==1.1.2
 	fi
 	(cd "$REPO" && HAGO_RECORDER_INTEROP=1 HAGO_MARIADB_URL="${1:-}" HA_CORE="$HA_CORE" VENV="$VENV" \
-		go test -count=1 -v -run 'TestInterop|TestGoldenMariaDB|TestGoldenWriterMariaDB|TestGoldenStatisticsMariaDB|TestGoldenStatisticsWSMariaDB|TestGoldenEnergyMariaDB' ./internal/recorder ./internal/recorder/recorderws ./internal/components/energy ./internal/components/history ./internal/components/logbook ./internal/components/sensor)
+		go test -count=1 -v -run 'TestInterop|TestGoldenMariaDB|TestGoldenWriterMariaDB|TestGoldenStatisticsMariaDB|TestGoldenStatisticsWSMariaDB|TestGoldenEnergyMariaDB|TestStage6ExitCheck' ./internal/recorder ./internal/recorder/recorderws ./internal/components/energy ./internal/components/history ./internal/components/logbook ./internal/components/sensor ./internal/bootstrap)
 }
 
 run_mqtt_exitcheck() {
