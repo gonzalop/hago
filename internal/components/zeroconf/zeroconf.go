@@ -17,6 +17,7 @@ import (
 	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/wsapi"
+	"github.com/miekg/dns"
 )
 
 // Domain is the zeroconf integration domain.
@@ -106,6 +107,12 @@ func (z *Zeroconf) WatchHost(hostname string, fn func()) func() {
 // Subscribe registers callbacks for service updates and removals.
 func (z *Zeroconf) Subscribe(onUpdate func(ServiceInfo), onRemove func(string)) func() {
 	return z.b.subscribe(onUpdate, onRemove)
+}
+
+// SimulateMessage injects a decoded mDNS DNS packet directly into the browser
+// for deterministic offline discovery testing.
+func (z *Zeroconf) SimulateMessage(msg *dns.Msg) {
+	z.b.handleMessage(msg, time.Now())
 }
 
 func (z *Zeroconf) onServiceUpdate(info ServiceInfo) {

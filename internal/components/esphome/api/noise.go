@@ -280,12 +280,18 @@ func parseServerHello(hello []byte, expectedName, expectedMAC string) (serverNam
 		rest = rest[idx+1:]
 		if macIdx := bytes.IndexByte(rest, 0x00); macIdx != -1 {
 			serverMAC = string(rest[:macIdx])
-			if expectedMAC != "" && serverMAC != expectedMAC {
+			if expectedMAC != "" && normalizeNoiseMAC(serverMAC) != normalizeNoiseMAC(expectedMAC) {
 				return "", "", &BadIdentityError{Err: ErrBadMAC, Expected: expectedMAC, Got: serverMAC}
 			}
 		}
 	}
 	return serverName, serverMAC, nil
+}
+
+func normalizeNoiseMAC(s string) string {
+	s = strings.ReplaceAll(s, ":", "")
+	s = strings.ReplaceAll(s, "-", "")
+	return strings.ToLower(s)
 }
 
 func readNoiseRawFrame(r io.Reader) ([]byte, error) {
@@ -445,4 +451,30 @@ func acceptNoiseServer(conn net.Conn, psk [32]byte, serverName, serverMAC string
 		serverName: serverName,
 		serverMAC:  serverMAC,
 	}, nil
+}
+
+// AcceptServerFramer establishes the server side of a plaintext or Noise
+// ESPHome Native API connection for fake devices and end-to-end tests.
+func AcceptServerFramer(conn net.Conn, noisePSK, serverName, serverMAC string) (Framer, error) {
+	if noisePSK == "" {
+		return newPlaintextFramer(conn), nil
+	}
+	psk, err := DecodeNoisePSK(noisePSK)
+	if err != nil {
+		return nil, err
+	}
+	nf, err := acceptNoiseServer(conn, psk, serverName, serverMAC)
+	if err != nil {
+		if errors.Is(err, ErrPlaintextDevice) {
+			_, _ = conn.Write(noiseHelloBytes)
+		}
+		return nil, err
+	}
+	return nf, nil
+}
+
+// ReplyRequiresEncryption sends the plaintext mismatch frame when a plaintext
+// server receives a Noise preamble.
+func ReplyRequiresEncryption(conn net.Conn) {
+	_, _ = conn.Write([]byte{plaintextPreamble, 0x00, 0x00})
 }

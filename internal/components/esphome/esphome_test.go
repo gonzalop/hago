@@ -377,8 +377,11 @@ func TestStorageEncryptionKeysAndEntryStore(t *testing.T) {
 		t.Fatalf("unexpected loaded snapshot: %+v", loaded)
 	}
 	uid := BuildDeviceUniqueID("aa:bb:cc:dd:ee:01", loaded.Entities[0])
-	if uid != "AA:BB:CC:DD:EE:01-sensor-temp" {
+	if uid != "AA:BB:CC:DD:EE:01/0/sensor/Temp" {
 		t.Fatalf("BuildDeviceUniqueID = %q", uid)
+	}
+	if leg := buildLegacyDeviceUniqueID("aa:bb:cc:dd:ee:01", loaded.Entities[0], 1); leg != "AA:BB:CC:DD:EE:01-sensor-temp" {
+		t.Fatalf("legacy v1 unique_id = %q", leg)
 	}
 }
 

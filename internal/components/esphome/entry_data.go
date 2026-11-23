@@ -132,7 +132,7 @@ func ComponentTypeAndObjectID(info proto.Message) (componentType, objectID strin
 	case *pb.ListEntitiesSwitchResponse:
 		return "switch", m.ObjectId, m.DeviceId, true
 	case *pb.ListEntitiesTextResponse:
-		return "text", m.ObjectId, m.DeviceId, true
+		return "text_info", m.ObjectId, m.DeviceId, true
 	case *pb.ListEntitiesTextSensorResponse:
 		return "text_sensor", m.ObjectId, m.DeviceId, true
 	case *pb.ListEntitiesTimeResponse:
@@ -409,18 +409,42 @@ func withDeviceID(msg proto.Message, deviceID uint32) proto.Message {
 }
 
 // BuildDeviceUniqueID builds the HA entity unique_id matching
-// aioesphomeapi.build_device_unique_id: "<MAC>-<component>-<object_id>" (or
-// "<MAC>-<device_id>-<component>-<object_id>" when device_id != 0).
+// aioesphomeapi.build_device_unique_id(version=3):
+// "<MAC>/<device_id>/<component>/<name>".
 func BuildDeviceUniqueID(mac string, info proto.Message) string {
-	comp, objID, devID, ok := ComponentTypeAndObjectID(info)
+	comp, _, devID, ok := ComponentTypeAndObjectID(info)
+	if !ok {
+		return ""
+	}
+	ci, ok := extractCommonInfo(info)
 	if !ok {
 		return ""
 	}
 	upperMAC := strings.ToUpper(FormatMAC(mac))
-	if devID != 0 {
-		return fmt.Sprintf("%s-%d-%s-%s", upperMAC, devID, comp, objID)
+	return fmt.Sprintf("%s/%d/%s/%s", upperMAC, devID, comp, ci.name)
+}
+
+// buildLegacyDeviceUniqueID builds the legacy v1 ("-object_id") or v2 ("-name")
+// ESPHome unique_id so existing registries migrate to version 3.
+func buildLegacyDeviceUniqueID(mac string, info proto.Message, version int) string {
+	comp, objID, devID, ok := ComponentTypeAndObjectID(info)
+	if !ok {
+		return ""
 	}
-	return fmt.Sprintf("%s-%s-%s", upperMAC, comp, objID)
+	suffix := objID
+	if version == 2 {
+		ci, ok := extractCommonInfo(info)
+		if !ok {
+			return ""
+		}
+		suffix = ci.name
+	}
+	upperMAC := strings.ToUpper(FormatMAC(mac))
+	base := fmt.Sprintf("%s-%s-%s", upperMAC, comp, suffix)
+	if devID != 0 {
+		return fmt.Sprintf("%s@%d", base, devID)
+	}
+	return base
 }
 
 // MigrateUniqueID updates an entity registry entry's unique_id from oldUniqueID
@@ -835,9 +859,7 @@ func (d *RuntimeEntryData) ensurePlatformsLoaded(ctx context.Context, e *ESPHome
 	var needed []string
 	for _, p := range platforms {
 		if _, loaded := d.LoadedPlatforms[p]; !loaded {
-			if e.o.Entities.Component(p) != nil {
-				needed = append(needed, p)
-			}
+			needed = append(needed, p)
 		}
 	}
 	if len(needed) == 0 {

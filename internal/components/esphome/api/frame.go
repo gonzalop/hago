@@ -16,11 +16,14 @@ const (
 	maxVaruintBytes       = 4
 )
 
-type framer interface {
+// Framer reads and writes framed ESPHome Native API packets.
+type Framer interface {
 	ReadPacket() (msgType uint16, payload []byte, err error)
 	WritePacket(msgType uint16, payload []byte) error
 	Close() error
 }
+
+type framer = Framer
 
 type plaintextFramer struct {
 	conn net.Conn

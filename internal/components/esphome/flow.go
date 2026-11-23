@@ -133,7 +133,7 @@ func (f *configFlow) stepUserBase(in *pyval.Dict, errCode string) (*flow.Result,
 	}
 	s := form.New(
 		hostField,
-		form.F(schema.RequiredDefault(ConfPort, int64(portDefault)), form.CoerceInt),
+		form.F(schema.Default(ConfPort, int64(portDefault)), form.CoerceInt),
 	)
 	errs := pyval.NewDict()
 	if errCode != "" {
@@ -706,6 +706,7 @@ func (f *configFlow) fetchDeviceInfoRaw(host string, port int, noisePSK string) 
 		Address:     addr,
 		NoisePSK:    noisePSK,
 		Password:    f.password,
+		SkipAuth:    f.password == "",
 		ClientInfo:  ClientInfo,
 		DialTimeout: dialTimeout,
 		Logger:      f.e.log,

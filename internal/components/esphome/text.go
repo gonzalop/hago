@@ -24,7 +24,8 @@ func (e *esphomeText) applyStaticInfo(msg proto.Message) {
 	info := msg.(*pb.ListEntitiesTextResponse)
 	e.AttrNativeMin = entity.Set(int64(info.MinLength))
 	e.AttrNativeMax = entity.Set(int64(info.MaxLength))
-	e.AttrPattern = entity.Set(optStrPtr(info.Pattern))
+	pat := info.Pattern
+	e.AttrPattern = entity.Set(&pat)
 	mode := text.ModeText
 	if info.Mode == pb.TextMode_TEXT_MODE_PASSWORD {
 		mode = text.ModePassword

@@ -50,7 +50,7 @@ func (e *esphomeUpdate) applyState(msg proto.Message, hasState bool) {
 	e.AttrLatestVersion = new(st.LatestVersion)
 	e.AttrInProgress = entity.Set(new(st.InProgress))
 	e.AttrReleaseSummary = optNonEmpty(st.ReleaseSummary)
-	e.AttrReleaseURL = optNonEmpty(st.ReleaseUrl)
+	e.AttrReleaseURL = new(st.ReleaseUrl)
 	e.AttrTitle = optNonEmpty(st.Title)
 	if st.HasProgress {
 		e.AttrUpdatePercentage = int64(st.Progress)

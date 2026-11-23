@@ -1,0 +1,3532 @@
+{
+ "device": {
+  "fixture": {
+   "device_info": {
+    "api_encryption_provisionable": false,
+    "api_encryption_supported": false,
+    "api_outgoing_connection_supported": false,
+    "area": {
+     "area_id": 0,
+     "name": ""
+    },
+    "areas": [],
+    "bluetooth_mac_address": "",
+    "bluetooth_proxy_feature_flags": 0,
+    "compilation_time": "2026-02-01 12:00:00",
+    "devices": [
+     {
+      "area_id": 0,
+      "device_id": 1001,
+      "name": "Relay Board",
+      "relation": 0
+     },
+     {
+      "area_id": 0,
+      "device_id": 1002,
+      "name": "Child Module",
+      "relation": 0
+     }
+    ],
+    "esphome_version": "2026.2.0",
+    "friendly_name": "Golden Node",
+    "has_deep_sleep": true,
+    "legacy_bluetooth_proxy_version": 0,
+    "legacy_voice_assistant_version": 0,
+    "mac_address": "AA:BB:CC:DD:EE:01",
+    "manufacturer": "Espressif",
+    "model": "ESP32-S3",
+    "name": "golden_node",
+    "project_name": "hago.golden",
+    "project_version": "1.0",
+    "serial_proxies": [],
+    "suggested_area": "Office",
+    "uses_password": false,
+    "voice_assistant_feature_flags": 0,
+    "webserver_port": 80,
+    "zwave_home_id": 0,
+    "zwave_proxy_feature_flags": 0
+   },
+   "services": [
+    {
+     "args": [
+      {
+       "default_value": "",
+       "description": "",
+       "example": "",
+       "name": "msg",
+       "optional": false,
+       "type": 3
+      },
+      {
+       "default_value": "",
+       "description": "",
+       "example": "",
+       "name": "count",
+       "optional": false,
+       "type": 1
+      }
+     ],
+     "description": "",
+     "key": 9001,
+     "name": "ping_device",
+     "supports_response": 0
+    }
+   ]
+  },
+  "steps": [
+   {
+    "devices": [
+     {
+      "configuration_url": "http://10.0.0.100:80",
+      "connections": [
+       [
+        "mac",
+        "aa:bb:cc:dd:ee:01"
+       ]
+      ],
+      "hw_version": null,
+      "id": "{id0}",
+      "identifiers": [],
+      "manufacturer": "hago",
+      "model": "golden",
+      "name": "Golden Node",
+      "sw_version": "1.0 (ESPHome 2026.2.0)",
+      "via_device_id": null
+     },
+     {
+      "configuration_url": null,
+      "connections": [],
+      "hw_version": null,
+      "id": "{id1}",
+      "identifiers": [
+       [
+        "esphome",
+        "AA:BB:CC:DD:EE:01_1001"
+       ]
+      ],
+      "manufacturer": "hago",
+      "model": "golden",
+      "name": "Relay Board",
+      "sw_version": "1.0 (ESPHome 2026.2.0)",
+      "via_device_id": "{id0}"
+     },
+     {
+      "configuration_url": null,
+      "connections": [],
+      "hw_version": null,
+      "id": "{id2}",
+      "identifiers": [
+       [
+        "esphome",
+        "AA:BB:CC:DD:EE:01_1002"
+       ]
+      ],
+      "manufacturer": "hago",
+      "model": "golden",
+      "name": "Child Module",
+      "sw_version": "1.0 (ESPHome 2026.2.0)",
+      "via_device_id": "{id0}"
+     }
+    ],
+    "entities": [
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "alarm_control_panel.office_golden_node_house_alarm",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "House Alarm",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/alarm_control_panel/House Alarm"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "binary_sensor.office_golden_node_door",
+      "has_entity_name": true,
+      "original_device_class": "door",
+      "original_icon": null,
+      "original_name": "Door",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/binary_sensor/Door"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": "diagnostic",
+      "entity_id": "binary_sensor.office_golden_node_status",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Status",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/binary_sensor/Status"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "button.office_golden_node_reboot",
+      "has_entity_name": true,
+      "original_device_class": "restart",
+      "original_icon": null,
+      "original_name": "Reboot",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/button/Reboot"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "camera.office_golden_node_front_cam",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Front Cam",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/camera/Front Cam"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "climate.office_golden_node_thermostat",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Thermostat",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/climate/Thermostat"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "cover.office_golden_node_blind",
+      "has_entity_name": true,
+      "original_device_class": "blind",
+      "original_icon": null,
+      "original_name": "Blind",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/cover/Blind"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "date.office_golden_node_schedule_date",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Schedule Date",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/date/Schedule Date"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "datetime.office_golden_node_schedule_datetime",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Schedule DateTime",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/datetime/Schedule DateTime"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "event.office_golden_node_doorbell",
+      "has_entity_name": true,
+      "original_device_class": "doorbell",
+      "original_icon": null,
+      "original_name": "Doorbell",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/event/Doorbell"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "fan.office_golden_node_fan",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Fan",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/fan/Fan"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "light.office_golden_node_lamp",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Lamp",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/light/Lamp"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "lock.office_golden_node_front_lock",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Front Lock",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/lock/Front Lock"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "number.office_golden_node_target_pct",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Target Pct",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/number/Target Pct"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "select.office_golden_node_mode",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Mode",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/select/Mode"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": "diagnostic",
+      "entity_id": "sensor.office_golden_node_firmware_info",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Firmware Info",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/text_sensor/Firmware Info"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "sensor.office_golden_node_temperature",
+      "has_entity_name": true,
+      "original_device_class": "temperature",
+      "original_icon": null,
+      "original_name": "Temperature",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/sensor/Temperature"
+     },
+     {
+      "device_id": "{id1}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "switch.relay_board_relay",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Relay",
+      "unique_id": "AA:BB:CC:DD:EE:01/1001/switch/Relay"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "text.office_golden_node_label",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Label",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/text_info/Label"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "time.office_golden_node_schedule_time",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Schedule Time",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/time/Schedule Time"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "update.office_golden_node_firmware_update",
+      "has_entity_name": true,
+      "original_device_class": "firmware",
+      "original_icon": null,
+      "original_name": "Firmware Update",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/update/Firmware Update"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "valve.office_golden_node_water_valve",
+      "has_entity_name": true,
+      "original_device_class": "water",
+      "original_icon": null,
+      "original_name": "Water Valve",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/valve/Water Valve"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "water_heater.office_golden_node_boiler",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Boiler",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/water_heater/Boiler"
+     }
+    ],
+    "esphome_services": [
+     "golden_node_ping_device"
+    ],
+    "states": [
+     [
+      "alarm_control_panel.office_golden_node_house_alarm",
+      "disarmed",
+      {
+       "changed_by": null,
+       "code_arm_required": true,
+       "code_format": "number",
+       "friendly_name": "Golden Node House Alarm",
+       "supported_features": 15
+      }
+     ],
+     [
+      "binary_sensor.office_golden_node_door",
+      "off",
+      {
+       "device_class": "door",
+       "friendly_name": "Golden Node Door"
+      }
+     ],
+     [
+      "binary_sensor.office_golden_node_status",
+      "on",
+      {
+       "friendly_name": "Golden Node Status"
+      }
+     ],
+     [
+      "button.office_golden_node_reboot",
+      "unknown",
+      {
+       "device_class": "restart",
+       "friendly_name": "Golden Node Reboot"
+      }
+     ],
+     [
+      "camera.office_golden_node_front_cam",
+      "idle",
+      {
+       "access_token": "{token}",
+       "entity_picture": "/api/camera_proxy/camera.office_golden_node_front_cam?token={token}",
+       "friendly_name": "Golden Node Front Cam",
+       "supported_features": 0
+      }
+     ],
+     [
+      "climate.office_golden_node_thermostat",
+      "heat_cool",
+      {
+       "current_temperature": 21.0,
+       "fan_mode": "auto",
+       "fan_modes": [
+        "auto",
+        "low",
+        "high"
+       ],
+       "friendly_name": "Golden Node Thermostat",
+       "hvac_action": "idle",
+       "hvac_modes": [
+        "off",
+        "heat",
+        "cool",
+        "heat_cool"
+       ],
+       "max_temp": 32.0,
+       "min_temp": 10.0,
+       "preset_mode": "home",
+       "preset_modes": [
+        "none",
+        "home",
+        "away",
+        "EcoPlus"
+       ],
+       "supported_features": 443,
+       "swing_mode": "off",
+       "swing_modes": [
+        "off",
+        "both"
+       ],
+       "target_temp_high": 24.0,
+       "target_temp_low": 19.0,
+       "target_temp_step": 0.5,
+       "temperature": null,
+       "temperature_unit": "°C"
+      }
+     ],
+     [
+      "cover.office_golden_node_blind",
+      "open",
+      {
+       "current_position": 75,
+       "current_tilt_position": 50,
+       "device_class": "blind",
+       "friendly_name": "Golden Node Blind",
+       "is_closed": false,
+       "supported_features": 191
+      }
+     ],
+     [
+      "date.office_golden_node_schedule_date",
+      "2026-11-23",
+      {
+       "friendly_name": "Golden Node Schedule Date"
+      }
+     ],
+     [
+      "datetime.office_golden_node_schedule_datetime",
+      "2026-11-23T08:30:00+00:00",
+      {
+       "friendly_name": "Golden Node Schedule DateTime"
+      }
+     ],
+     [
+      "event.office_golden_node_doorbell",
+      "unknown",
+      {
+       "device_class": "doorbell",
+       "event_type": null,
+       "event_types": [
+        "ring",
+        "long_press"
+       ],
+       "friendly_name": "Golden Node Doorbell"
+      }
+     ],
+     [
+      "fan.office_golden_node_fan",
+      "on",
+      {
+       "direction": "forward",
+       "friendly_name": "Golden Node Fan",
+       "oscillating": false,
+       "percentage": 50,
+       "percentage_step": 1.0,
+       "preset_mode": "Sleep",
+       "preset_modes": [
+        "Sleep",
+        "Turbo"
+       ],
+       "supported_features": 63
+      }
+     ],
+     [
+      "light.office_golden_node_lamp",
+      "on",
+      {
+       "brightness": 128,
+       "color_mode": "rgb",
+       "color_temp_kelvin": null,
+       "effect": "None",
+       "effect_list": [
+        "None",
+        "Pulse"
+       ],
+       "friendly_name": "Golden Node Lamp",
+       "hs_color": [
+        0.0,
+        0.0
+       ],
+       "max_color_temp_kelvin": 6536,
+       "min_color_temp_kelvin": 2000,
+       "rgb_color": [
+        0,
+        0,
+        0
+       ],
+       "supported_color_modes": [
+        "color_temp",
+        "rgb"
+       ],
+       "supported_features": 44,
+       "xy_color": [
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     [
+      "lock.office_golden_node_front_lock",
+      "locked",
+      {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Golden Node Front Lock",
+       "supported_features": 1
+      }
+     ],
+     [
+      "number.office_golden_node_target_pct",
+      "50.0",
+      {
+       "friendly_name": "Golden Node Target Pct",
+       "max": 100.0,
+       "min": 0.0,
+       "mode": "slider",
+       "step": 5.0,
+       "unit_of_measurement": "%"
+      }
+     ],
+     [
+      "select.office_golden_node_mode",
+      "auto",
+      {
+       "friendly_name": "Golden Node Mode",
+       "options": [
+        "auto",
+        "eco",
+        "boost"
+       ]
+      }
+     ],
+     [
+      "sensor.ha_outside_temp",
+      "17.2",
+      {
+       "unit_of_measurement": "°C"
+      }
+     ],
+     [
+      "sensor.office_golden_node_firmware_info",
+      "v1.0.0",
+      {
+       "friendly_name": "Golden Node Firmware Info"
+      }
+     ],
+     [
+      "sensor.office_golden_node_temperature",
+      "21.5",
+      {
+       "device_class": "temperature",
+       "friendly_name": "Golden Node Temperature",
+       "state_class": "measurement",
+       "unit_of_measurement": "°C"
+      }
+     ],
+     [
+      "switch.relay_board_relay",
+      "off",
+      {
+       "friendly_name": "Relay Board Relay"
+      }
+     ],
+     [
+      "text.office_golden_node_label",
+      "hello",
+      {
+       "friendly_name": "Golden Node Label",
+       "max": 32,
+       "min": 1,
+       "mode": "text",
+       "pattern": ""
+      }
+     ],
+     [
+      "time.office_golden_node_schedule_time",
+      "08:30:00",
+      {
+       "friendly_name": "Golden Node Schedule Time"
+      }
+     ],
+     [
+      "update.office_golden_node_firmware_update",
+      "on",
+      {
+       "auto_update": false,
+       "device_class": "firmware",
+       "display_precision": 0,
+       "entity_picture": "/api/brands/integration/esphome/icon.png",
+       "friendly_name": "Golden Node Firmware Update",
+       "in_progress": false,
+       "installed_version": "2026.2.0",
+       "latest_version": "2026.3.0",
+       "release_summary": null,
+       "release_url": "",
+       "skipped_version": null,
+       "supported_features": 21,
+       "title": "ESPHome FW",
+       "update_percentage": null
+      }
+     ],
+     [
+      "valve.office_golden_node_water_valve",
+      "open",
+      {
+       "current_position": 100,
+       "device_class": "water",
+       "friendly_name": "Golden Node Water Valve",
+       "is_closed": false,
+       "supported_features": 15
+      }
+     ],
+     [
+      "water_heater.office_golden_node_boiler",
+      "eco",
+      {
+       "away_mode": "off",
+       "current_temperature": 48.0,
+       "friendly_name": "Golden Node Boiler",
+       "max_temp": 75.0,
+       "min_temp": 35.0,
+       "operation_list": [
+        "off",
+        "eco",
+        "electric"
+       ],
+       "operation_mode": "eco",
+       "supported_features": 15,
+       "target_temp_high": null,
+       "target_temp_low": null,
+       "target_temp_step": 1.0,
+       "temperature": 55.0,
+       "temperature_unit": "°C"
+      }
+     ]
+    ],
+    "step": "connect_initial"
+   },
+   {
+    "devices": [
+     {
+      "configuration_url": "http://10.0.0.100:80",
+      "connections": [
+       [
+        "mac",
+        "aa:bb:cc:dd:ee:01"
+       ]
+      ],
+      "hw_version": null,
+      "id": "{id0}",
+      "identifiers": [],
+      "manufacturer": "hago",
+      "model": "golden",
+      "name": "Golden Node",
+      "sw_version": "1.0 (ESPHome 2026.2.0)",
+      "via_device_id": null
+     },
+     {
+      "configuration_url": null,
+      "connections": [],
+      "hw_version": null,
+      "id": "{id1}",
+      "identifiers": [
+       [
+        "esphome",
+        "AA:BB:CC:DD:EE:01_1001"
+       ]
+      ],
+      "manufacturer": "hago",
+      "model": "golden",
+      "name": "Relay Board",
+      "sw_version": "1.0 (ESPHome 2026.2.0)",
+      "via_device_id": "{id0}"
+     },
+     {
+      "configuration_url": null,
+      "connections": [],
+      "hw_version": null,
+      "id": "{id2}",
+      "identifiers": [
+       [
+        "esphome",
+        "AA:BB:CC:DD:EE:01_1002"
+       ]
+      ],
+      "manufacturer": "hago",
+      "model": "golden",
+      "name": "Child Module",
+      "sw_version": "1.0 (ESPHome 2026.2.0)",
+      "via_device_id": "{id0}"
+     }
+    ],
+    "entities": [
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "alarm_control_panel.office_golden_node_house_alarm",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "House Alarm",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/alarm_control_panel/House Alarm"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "binary_sensor.office_golden_node_door",
+      "has_entity_name": true,
+      "original_device_class": "door",
+      "original_icon": null,
+      "original_name": "Door",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/binary_sensor/Door"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": "diagnostic",
+      "entity_id": "binary_sensor.office_golden_node_status",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Status",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/binary_sensor/Status"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "button.office_golden_node_reboot",
+      "has_entity_name": true,
+      "original_device_class": "restart",
+      "original_icon": null,
+      "original_name": "Reboot",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/button/Reboot"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "camera.office_golden_node_front_cam",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Front Cam",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/camera/Front Cam"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "climate.office_golden_node_thermostat",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Thermostat",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/climate/Thermostat"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "cover.office_golden_node_blind",
+      "has_entity_name": true,
+      "original_device_class": "blind",
+      "original_icon": null,
+      "original_name": "Blind",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/cover/Blind"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "date.office_golden_node_schedule_date",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Schedule Date",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/date/Schedule Date"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "datetime.office_golden_node_schedule_datetime",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Schedule DateTime",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/datetime/Schedule DateTime"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "event.office_golden_node_doorbell",
+      "has_entity_name": true,
+      "original_device_class": "doorbell",
+      "original_icon": null,
+      "original_name": "Doorbell",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/event/Doorbell"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "fan.office_golden_node_fan",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Fan",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/fan/Fan"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "light.office_golden_node_lamp",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Lamp",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/light/Lamp"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "lock.office_golden_node_front_lock",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Front Lock",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/lock/Front Lock"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "number.office_golden_node_target_pct",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Target Pct",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/number/Target Pct"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "select.office_golden_node_mode",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Mode",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/select/Mode"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": "diagnostic",
+      "entity_id": "sensor.office_golden_node_firmware_info",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Firmware Info",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/text_sensor/Firmware Info"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "sensor.office_golden_node_temperature",
+      "has_entity_name": true,
+      "original_device_class": "temperature",
+      "original_icon": null,
+      "original_name": "Temperature",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/sensor/Temperature"
+     },
+     {
+      "device_id": "{id1}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "switch.relay_board_relay",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Relay",
+      "unique_id": "AA:BB:CC:DD:EE:01/1001/switch/Relay"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "text.office_golden_node_label",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Label",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/text_info/Label"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "time.office_golden_node_schedule_time",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Schedule Time",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/time/Schedule Time"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "update.office_golden_node_firmware_update",
+      "has_entity_name": true,
+      "original_device_class": "firmware",
+      "original_icon": null,
+      "original_name": "Firmware Update",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/update/Firmware Update"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "valve.office_golden_node_water_valve",
+      "has_entity_name": true,
+      "original_device_class": "water",
+      "original_icon": null,
+      "original_name": "Water Valve",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/valve/Water Valve"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "water_heater.office_golden_node_boiler",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Boiler",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/water_heater/Boiler"
+     }
+    ],
+    "esphome_services": [
+     "golden_node_ping_device"
+    ],
+    "events": [
+     {
+      "data": {
+       "button": "A",
+       "clicks": "2",
+       "device_id": "{id0}"
+      },
+      "event_type": "esphome.golden_event"
+     }
+    ],
+    "ha_states_sent": [
+     [
+      "sensor.ha_outside_temp",
+      null,
+      "17.2"
+     ],
+     [
+      "sensor.ha_outside_temp",
+      null,
+      "17.2"
+     ],
+     [
+      "sensor.ha_outside_temp",
+      null,
+      "18.9"
+     ]
+    ],
+    "states": [
+     [
+      "alarm_control_panel.office_golden_node_house_alarm",
+      "disarmed",
+      {
+       "changed_by": null,
+       "code_arm_required": true,
+       "code_format": "number",
+       "friendly_name": "Golden Node House Alarm",
+       "supported_features": 15
+      }
+     ],
+     [
+      "binary_sensor.office_golden_node_door",
+      "off",
+      {
+       "device_class": "door",
+       "friendly_name": "Golden Node Door"
+      }
+     ],
+     [
+      "binary_sensor.office_golden_node_status",
+      "on",
+      {
+       "friendly_name": "Golden Node Status"
+      }
+     ],
+     [
+      "button.office_golden_node_reboot",
+      "unknown",
+      {
+       "device_class": "restart",
+       "friendly_name": "Golden Node Reboot"
+      }
+     ],
+     [
+      "camera.office_golden_node_front_cam",
+      "idle",
+      {
+       "access_token": "{token}",
+       "entity_picture": "/api/camera_proxy/camera.office_golden_node_front_cam?token={token}",
+       "friendly_name": "Golden Node Front Cam",
+       "supported_features": 0
+      }
+     ],
+     [
+      "climate.office_golden_node_thermostat",
+      "heat_cool",
+      {
+       "current_temperature": 21.0,
+       "fan_mode": "auto",
+       "fan_modes": [
+        "auto",
+        "low",
+        "high"
+       ],
+       "friendly_name": "Golden Node Thermostat",
+       "hvac_action": "idle",
+       "hvac_modes": [
+        "off",
+        "heat",
+        "cool",
+        "heat_cool"
+       ],
+       "max_temp": 32.0,
+       "min_temp": 10.0,
+       "preset_mode": "home",
+       "preset_modes": [
+        "none",
+        "home",
+        "away",
+        "EcoPlus"
+       ],
+       "supported_features": 443,
+       "swing_mode": "off",
+       "swing_modes": [
+        "off",
+        "both"
+       ],
+       "target_temp_high": 24.0,
+       "target_temp_low": 19.0,
+       "target_temp_step": 0.5,
+       "temperature": null,
+       "temperature_unit": "°C"
+      }
+     ],
+     [
+      "cover.office_golden_node_blind",
+      "open",
+      {
+       "current_position": 75,
+       "current_tilt_position": 50,
+       "device_class": "blind",
+       "friendly_name": "Golden Node Blind",
+       "is_closed": false,
+       "supported_features": 191
+      }
+     ],
+     [
+      "date.office_golden_node_schedule_date",
+      "2026-11-23",
+      {
+       "friendly_name": "Golden Node Schedule Date"
+      }
+     ],
+     [
+      "datetime.office_golden_node_schedule_datetime",
+      "2026-11-23T08:30:00+00:00",
+      {
+       "friendly_name": "Golden Node Schedule DateTime"
+      }
+     ],
+     [
+      "event.office_golden_node_doorbell",
+      "{event_ts}",
+      {
+       "device_class": "doorbell",
+       "event_type": "ring",
+       "event_types": [
+        "ring",
+        "long_press"
+       ],
+       "friendly_name": "Golden Node Doorbell"
+      }
+     ],
+     [
+      "fan.office_golden_node_fan",
+      "on",
+      {
+       "direction": "forward",
+       "friendly_name": "Golden Node Fan",
+       "oscillating": false,
+       "percentage": 50,
+       "percentage_step": 1.0,
+       "preset_mode": "Sleep",
+       "preset_modes": [
+        "Sleep",
+        "Turbo"
+       ],
+       "supported_features": 63
+      }
+     ],
+     [
+      "light.office_golden_node_lamp",
+      "on",
+      {
+       "brightness": 128,
+       "color_mode": "rgb",
+       "color_temp_kelvin": null,
+       "effect": "None",
+       "effect_list": [
+        "None",
+        "Pulse"
+       ],
+       "friendly_name": "Golden Node Lamp",
+       "hs_color": [
+        0.0,
+        0.0
+       ],
+       "max_color_temp_kelvin": 6536,
+       "min_color_temp_kelvin": 2000,
+       "rgb_color": [
+        0,
+        0,
+        0
+       ],
+       "supported_color_modes": [
+        "color_temp",
+        "rgb"
+       ],
+       "supported_features": 44,
+       "xy_color": [
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     [
+      "lock.office_golden_node_front_lock",
+      "locked",
+      {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Golden Node Front Lock",
+       "supported_features": 1
+      }
+     ],
+     [
+      "number.office_golden_node_target_pct",
+      "50.0",
+      {
+       "friendly_name": "Golden Node Target Pct",
+       "max": 100.0,
+       "min": 0.0,
+       "mode": "slider",
+       "step": 5.0,
+       "unit_of_measurement": "%"
+      }
+     ],
+     [
+      "select.office_golden_node_mode",
+      "auto",
+      {
+       "friendly_name": "Golden Node Mode",
+       "options": [
+        "auto",
+        "eco",
+        "boost"
+       ]
+      }
+     ],
+     [
+      "sensor.ha_outside_temp",
+      "18.9",
+      {
+       "unit_of_measurement": "°C"
+      }
+     ],
+     [
+      "sensor.office_golden_node_firmware_info",
+      "v1.0.0",
+      {
+       "friendly_name": "Golden Node Firmware Info"
+      }
+     ],
+     [
+      "sensor.office_golden_node_temperature",
+      "22.75",
+      {
+       "device_class": "temperature",
+       "friendly_name": "Golden Node Temperature",
+       "state_class": "measurement",
+       "unit_of_measurement": "°C"
+      }
+     ],
+     [
+      "switch.relay_board_relay",
+      "off",
+      {
+       "friendly_name": "Relay Board Relay"
+      }
+     ],
+     [
+      "text.office_golden_node_label",
+      "hello",
+      {
+       "friendly_name": "Golden Node Label",
+       "max": 32,
+       "min": 1,
+       "mode": "text",
+       "pattern": ""
+      }
+     ],
+     [
+      "time.office_golden_node_schedule_time",
+      "08:30:00",
+      {
+       "friendly_name": "Golden Node Schedule Time"
+      }
+     ],
+     [
+      "update.office_golden_node_firmware_update",
+      "on",
+      {
+       "auto_update": false,
+       "device_class": "firmware",
+       "display_precision": 0,
+       "entity_picture": "/api/brands/integration/esphome/icon.png",
+       "friendly_name": "Golden Node Firmware Update",
+       "in_progress": false,
+       "installed_version": "2026.2.0",
+       "latest_version": "2026.3.0",
+       "release_summary": null,
+       "release_url": "",
+       "skipped_version": null,
+       "supported_features": 21,
+       "title": "ESPHome FW",
+       "update_percentage": null
+      }
+     ],
+     [
+      "valve.office_golden_node_water_valve",
+      "open",
+      {
+       "current_position": 100,
+       "device_class": "water",
+       "friendly_name": "Golden Node Water Valve",
+       "is_closed": false,
+       "supported_features": 15
+      }
+     ],
+     [
+      "water_heater.office_golden_node_boiler",
+      "eco",
+      {
+       "away_mode": "off",
+       "current_temperature": 48.0,
+       "friendly_name": "Golden Node Boiler",
+       "max_temp": 75.0,
+       "min_temp": 35.0,
+       "operation_list": [
+        "off",
+        "eco",
+        "electric"
+       ],
+       "operation_mode": "eco",
+       "supported_features": 15,
+       "target_temp_high": null,
+       "target_temp_low": null,
+       "target_temp_step": 1.0,
+       "temperature": 55.0,
+       "temperature_unit": "°C"
+      }
+     ]
+    ],
+    "step": "push_and_ha_bridge"
+   },
+   {
+    "camera_image": "JPEGDATA123",
+    "commands": [
+     {
+      "args": [
+       6,
+       true
+      ],
+      "kwargs": {
+       "device_id": 1001
+      },
+      "op": "switch_command"
+     },
+     {
+      "args": [
+       7
+      ],
+      "kwargs": {
+       "device_id": 0
+      },
+      "op": "button_command"
+     },
+     {
+      "args": [
+       8,
+       75.0
+      ],
+      "kwargs": {
+       "device_id": 0
+      },
+      "op": "number_command"
+     },
+     {
+      "args": [
+       9,
+       "boost"
+      ],
+      "kwargs": {
+       "device_id": 0
+      },
+      "op": "select_command"
+     },
+     {
+      "args": [
+       10,
+       "world"
+      ],
+      "kwargs": {
+       "device_id": 0
+      },
+      "op": "text_command"
+     },
+     {
+      "args": [],
+      "kwargs": {
+       "brightness": 0.5019607843137255,
+       "color_brightness": 0.11764705882352941,
+       "color_mode": 35,
+       "device_id": 0,
+       "key": 11,
+       "rgb": [
+        0.3333333333333333,
+        0.6666666666666666,
+        1.0
+       ],
+       "state": true
+      },
+      "op": "light_command"
+     },
+     {
+      "args": [],
+      "kwargs": {
+       "device_id": 0,
+       "key": 12,
+       "position": 0.4
+      },
+      "op": "cover_command"
+     },
+     {
+      "args": [],
+      "kwargs": {
+       "device_id": 0,
+       "key": 13,
+       "speed_level": 80,
+       "state": true
+      },
+      "op": "fan_command"
+     },
+     {
+      "args": [],
+      "kwargs": {
+       "device_id": 0,
+       "key": 14,
+       "target_temperature_high": 25.0,
+       "target_temperature_low": 20.0
+      },
+      "op": "climate_command"
+     },
+     {
+      "args": [],
+      "kwargs": {
+       "device_id": 0,
+       "key": 15,
+       "position": 0.5
+      },
+      "op": "valve_command"
+     },
+     {
+      "args": [
+       16,
+       1
+      ],
+      "kwargs": {
+       "device_id": 0
+      },
+      "op": "lock_command"
+     },
+     {
+      "args": [],
+      "kwargs": {
+       "device_id": 0,
+       "key": 17,
+       "mode": 2
+      },
+      "op": "water_heater_command"
+     },
+     {
+      "args": [
+       18,
+       2026,
+       12,
+       1
+      ],
+      "kwargs": {
+       "device_id": 0
+      },
+      "op": "date_command"
+     },
+     {
+      "args": [
+       19,
+       9,
+       15,
+       30
+      ],
+      "kwargs": {
+       "device_id": 0
+      },
+      "op": "time_command"
+     },
+     {
+      "args": [
+       20,
+       1796116530
+      ],
+      "kwargs": {
+       "device_id": 0
+      },
+      "op": "datetime_command"
+     },
+     {
+      "args": [],
+      "kwargs": {
+       "command": 1,
+       "device_id": 0,
+       "key": 22
+      },
+      "op": "update_command"
+     },
+     {
+      "args": [
+       23,
+       1,
+       "1234"
+      ],
+      "kwargs": {
+       "device_id": 0
+      },
+      "op": "alarm_control_panel_command"
+     },
+     {
+      "args": [
+       {
+        "args": [
+         {
+          "default_value": "",
+          "description": "",
+          "example": "",
+          "name": "msg",
+          "optional": false,
+          "type": 3
+         },
+         {
+          "default_value": "",
+          "description": "",
+          "example": "",
+          "name": "count",
+          "optional": false,
+          "type": 1
+         }
+        ],
+        "description": "",
+        "key": 9001,
+        "name": "ping_device",
+        "supports_response": 0
+       },
+       {
+        "count": 3,
+        "msg": "hi"
+       }
+      ],
+      "kwargs": {},
+      "op": "execute_service"
+     },
+     {
+      "args": [],
+      "kwargs": {},
+      "op": "request_single_image"
+     }
+    ],
+    "step": "call_services"
+   },
+   {
+    "devices": [
+     {
+      "configuration_url": "http://10.0.0.100:80",
+      "connections": [
+       [
+        "mac",
+        "aa:bb:cc:dd:ee:01"
+       ]
+      ],
+      "hw_version": null,
+      "id": "{id0}",
+      "identifiers": [],
+      "manufacturer": "hago",
+      "model": "golden",
+      "name": "Golden Node",
+      "sw_version": "1.0 (ESPHome 2026.2.0)",
+      "via_device_id": null
+     },
+     {
+      "configuration_url": null,
+      "connections": [],
+      "hw_version": null,
+      "id": "{id1}",
+      "identifiers": [
+       [
+        "esphome",
+        "AA:BB:CC:DD:EE:01_1001"
+       ]
+      ],
+      "manufacturer": "hago",
+      "model": "golden",
+      "name": "Relay Board",
+      "sw_version": "1.0 (ESPHome 2026.2.0)",
+      "via_device_id": "{id0}"
+     },
+     {
+      "configuration_url": null,
+      "connections": [],
+      "hw_version": null,
+      "id": "{id2}",
+      "identifiers": [
+       [
+        "esphome",
+        "AA:BB:CC:DD:EE:01_1002"
+       ]
+      ],
+      "manufacturer": "hago",
+      "model": "golden",
+      "name": "Child Module",
+      "sw_version": "1.0 (ESPHome 2026.2.0)",
+      "via_device_id": "{id0}"
+     }
+    ],
+    "entities": [
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "alarm_control_panel.office_golden_node_house_alarm",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "House Alarm",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/alarm_control_panel/House Alarm"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "binary_sensor.office_golden_node_door",
+      "has_entity_name": true,
+      "original_device_class": "door",
+      "original_icon": null,
+      "original_name": "Door",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/binary_sensor/Door"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": "diagnostic",
+      "entity_id": "binary_sensor.office_golden_node_status",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Status",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/binary_sensor/Status"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "button.office_golden_node_reboot",
+      "has_entity_name": true,
+      "original_device_class": "restart",
+      "original_icon": null,
+      "original_name": "Reboot",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/button/Reboot"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "camera.office_golden_node_front_cam",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Front Cam",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/camera/Front Cam"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "climate.office_golden_node_thermostat",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Thermostat",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/climate/Thermostat"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "cover.office_golden_node_blind",
+      "has_entity_name": true,
+      "original_device_class": "blind",
+      "original_icon": null,
+      "original_name": "Blind",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/cover/Blind"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "date.office_golden_node_schedule_date",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Schedule Date",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/date/Schedule Date"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "datetime.office_golden_node_schedule_datetime",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Schedule DateTime",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/datetime/Schedule DateTime"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "event.office_golden_node_doorbell",
+      "has_entity_name": true,
+      "original_device_class": "doorbell",
+      "original_icon": null,
+      "original_name": "Doorbell",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/event/Doorbell"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "fan.office_golden_node_fan",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Fan",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/fan/Fan"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "light.office_golden_node_lamp",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Lamp",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/light/Lamp"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "lock.office_golden_node_front_lock",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Front Lock",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/lock/Front Lock"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "number.office_golden_node_target_pct",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Target Pct",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/number/Target Pct"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "select.office_golden_node_mode",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Mode",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/select/Mode"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": "diagnostic",
+      "entity_id": "sensor.office_golden_node_firmware_info",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Firmware Info",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/text_sensor/Firmware Info"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "sensor.office_golden_node_temperature",
+      "has_entity_name": true,
+      "original_device_class": "temperature",
+      "original_icon": null,
+      "original_name": "Temperature",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/sensor/Temperature"
+     },
+     {
+      "device_id": "{id1}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "switch.relay_board_relay",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Relay",
+      "unique_id": "AA:BB:CC:DD:EE:01/1001/switch/Relay"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "text.office_golden_node_label",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Label",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/text_info/Label"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "time.office_golden_node_schedule_time",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Schedule Time",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/time/Schedule Time"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "update.office_golden_node_firmware_update",
+      "has_entity_name": true,
+      "original_device_class": "firmware",
+      "original_icon": null,
+      "original_name": "Firmware Update",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/update/Firmware Update"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "valve.office_golden_node_water_valve",
+      "has_entity_name": true,
+      "original_device_class": "water",
+      "original_icon": null,
+      "original_name": "Water Valve",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/valve/Water Valve"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "water_heater.office_golden_node_boiler",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Boiler",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/water_heater/Boiler"
+     }
+    ],
+    "esphome_services": [
+     "golden_node_ping_device"
+    ],
+    "states": [
+     [
+      "alarm_control_panel.office_golden_node_house_alarm",
+      "unavailable",
+      {
+       "friendly_name": "Golden Node House Alarm",
+       "supported_features": 15
+      }
+     ],
+     [
+      "binary_sensor.office_golden_node_door",
+      "unavailable",
+      {
+       "device_class": "door",
+       "friendly_name": "Golden Node Door"
+      }
+     ],
+     [
+      "binary_sensor.office_golden_node_status",
+      "off",
+      {
+       "friendly_name": "Golden Node Status"
+      }
+     ],
+     [
+      "button.office_golden_node_reboot",
+      "unavailable",
+      {
+       "device_class": "restart",
+       "friendly_name": "Golden Node Reboot"
+      }
+     ],
+     [
+      "camera.office_golden_node_front_cam",
+      "unavailable",
+      {
+       "entity_picture": "/api/camera_proxy/camera.office_golden_node_front_cam?token={token}",
+       "friendly_name": "Golden Node Front Cam",
+       "supported_features": 0
+      }
+     ],
+     [
+      "climate.office_golden_node_thermostat",
+      "unavailable",
+      {
+       "fan_modes": [
+        "auto",
+        "low",
+        "high"
+       ],
+       "friendly_name": "Golden Node Thermostat",
+       "hvac_modes": [
+        "off",
+        "heat",
+        "cool",
+        "heat_cool"
+       ],
+       "max_temp": 32.0,
+       "min_temp": 10.0,
+       "preset_modes": [
+        "none",
+        "home",
+        "away",
+        "EcoPlus"
+       ],
+       "supported_features": 443,
+       "swing_modes": [
+        "off",
+        "both"
+       ],
+       "target_temp_step": 0.5,
+       "temperature_unit": "°C"
+      }
+     ],
+     [
+      "cover.office_golden_node_blind",
+      "unavailable",
+      {
+       "device_class": "blind",
+       "friendly_name": "Golden Node Blind",
+       "supported_features": 191
+      }
+     ],
+     [
+      "date.office_golden_node_schedule_date",
+      "unavailable",
+      {
+       "friendly_name": "Golden Node Schedule Date"
+      }
+     ],
+     [
+      "datetime.office_golden_node_schedule_datetime",
+      "unavailable",
+      {
+       "friendly_name": "Golden Node Schedule DateTime"
+      }
+     ],
+     [
+      "event.office_golden_node_doorbell",
+      "unavailable",
+      {
+       "device_class": "doorbell",
+       "event_types": [
+        "ring",
+        "long_press"
+       ],
+       "friendly_name": "Golden Node Doorbell"
+      }
+     ],
+     [
+      "fan.office_golden_node_fan",
+      "unavailable",
+      {
+       "friendly_name": "Golden Node Fan",
+       "preset_modes": [
+        "Sleep",
+        "Turbo"
+       ],
+       "supported_features": 63
+      }
+     ],
+     [
+      "light.office_golden_node_lamp",
+      "unavailable",
+      {
+       "effect_list": [
+        "None",
+        "Pulse"
+       ],
+       "friendly_name": "Golden Node Lamp",
+       "max_color_temp_kelvin": 6536,
+       "min_color_temp_kelvin": 2000,
+       "supported_color_modes": [
+        "color_temp",
+        "rgb"
+       ],
+       "supported_features": 44
+      }
+     ],
+     [
+      "lock.office_golden_node_front_lock",
+      "unavailable",
+      {
+       "friendly_name": "Golden Node Front Lock",
+       "supported_features": 1
+      }
+     ],
+     [
+      "number.office_golden_node_target_pct",
+      "unavailable",
+      {
+       "friendly_name": "Golden Node Target Pct",
+       "max": 100.0,
+       "min": 0.0,
+       "mode": "slider",
+       "step": 5.0,
+       "unit_of_measurement": "%"
+      }
+     ],
+     [
+      "select.office_golden_node_mode",
+      "unavailable",
+      {
+       "friendly_name": "Golden Node Mode",
+       "options": [
+        "auto",
+        "eco",
+        "boost"
+       ]
+      }
+     ],
+     [
+      "sensor.ha_outside_temp",
+      "18.9",
+      {
+       "unit_of_measurement": "°C"
+      }
+     ],
+     [
+      "sensor.office_golden_node_firmware_info",
+      "unavailable",
+      {
+       "friendly_name": "Golden Node Firmware Info"
+      }
+     ],
+     [
+      "sensor.office_golden_node_temperature",
+      "unavailable",
+      {
+       "device_class": "temperature",
+       "friendly_name": "Golden Node Temperature",
+       "state_class": "measurement",
+       "unit_of_measurement": "°C"
+      }
+     ],
+     [
+      "switch.relay_board_relay",
+      "unavailable",
+      {
+       "friendly_name": "Relay Board Relay"
+      }
+     ],
+     [
+      "text.office_golden_node_label",
+      "unavailable",
+      {
+       "friendly_name": "Golden Node Label",
+       "max": 32,
+       "min": 1,
+       "mode": "text",
+       "pattern": ""
+      }
+     ],
+     [
+      "time.office_golden_node_schedule_time",
+      "unavailable",
+      {
+       "friendly_name": "Golden Node Schedule Time"
+      }
+     ],
+     [
+      "update.office_golden_node_firmware_update",
+      "unavailable",
+      {
+       "device_class": "firmware",
+       "entity_picture": "/api/brands/integration/esphome/icon.png",
+       "friendly_name": "Golden Node Firmware Update",
+       "supported_features": 21
+      }
+     ],
+     [
+      "valve.office_golden_node_water_valve",
+      "unavailable",
+      {
+       "device_class": "water",
+       "friendly_name": "Golden Node Water Valve",
+       "supported_features": 15
+      }
+     ],
+     [
+      "water_heater.office_golden_node_boiler",
+      "unavailable",
+      {
+       "friendly_name": "Golden Node Boiler",
+       "max_temp": 75.0,
+       "min_temp": 35.0,
+       "operation_list": [
+        "off",
+        "eco",
+        "electric"
+       ],
+       "supported_features": 15,
+       "target_temp_step": 1.0,
+       "temperature_unit": "°C"
+      }
+     ]
+    ],
+    "step": "disconnect_unexpected"
+   },
+   {
+    "devices": [
+     {
+      "configuration_url": "http://10.0.0.100:80",
+      "connections": [
+       [
+        "mac",
+        "aa:bb:cc:dd:ee:01"
+       ]
+      ],
+      "hw_version": null,
+      "id": "{id0}",
+      "identifiers": [],
+      "manufacturer": "hago",
+      "model": "golden",
+      "name": "Golden Node",
+      "sw_version": "1.0 (ESPHome 2026.2.0)",
+      "via_device_id": null
+     },
+     {
+      "configuration_url": null,
+      "connections": [],
+      "hw_version": null,
+      "id": "{id1}",
+      "identifiers": [
+       [
+        "esphome",
+        "AA:BB:CC:DD:EE:01_1001"
+       ]
+      ],
+      "manufacturer": "hago",
+      "model": "golden",
+      "name": "Relay Board",
+      "sw_version": "1.0 (ESPHome 2026.2.0)",
+      "via_device_id": "{id0}"
+     },
+     {
+      "configuration_url": null,
+      "connections": [],
+      "hw_version": null,
+      "id": "{id2}",
+      "identifiers": [
+       [
+        "esphome",
+        "AA:BB:CC:DD:EE:01_1002"
+       ]
+      ],
+      "manufacturer": "hago",
+      "model": "golden",
+      "name": "Child Module",
+      "sw_version": "1.0 (ESPHome 2026.2.0)",
+      "via_device_id": "{id0}"
+     }
+    ],
+    "entities": [
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "alarm_control_panel.office_golden_node_house_alarm",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "House Alarm",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/alarm_control_panel/House Alarm"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "binary_sensor.office_golden_node_door",
+      "has_entity_name": true,
+      "original_device_class": "door",
+      "original_icon": null,
+      "original_name": "Door",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/binary_sensor/Door"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": "diagnostic",
+      "entity_id": "binary_sensor.office_golden_node_status",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Status",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/binary_sensor/Status"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "button.office_golden_node_reboot",
+      "has_entity_name": true,
+      "original_device_class": "restart",
+      "original_icon": null,
+      "original_name": "Reboot",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/button/Reboot"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "camera.office_golden_node_front_cam",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Front Cam",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/camera/Front Cam"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "climate.office_golden_node_thermostat",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Thermostat",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/climate/Thermostat"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "cover.office_golden_node_blind",
+      "has_entity_name": true,
+      "original_device_class": "blind",
+      "original_icon": null,
+      "original_name": "Blind",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/cover/Blind"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "date.office_golden_node_schedule_date",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Schedule Date",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/date/Schedule Date"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "datetime.office_golden_node_schedule_datetime",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Schedule DateTime",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/datetime/Schedule DateTime"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "event.office_golden_node_doorbell",
+      "has_entity_name": true,
+      "original_device_class": "doorbell",
+      "original_icon": null,
+      "original_name": "Doorbell",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/event/Doorbell"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "fan.office_golden_node_fan",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Fan",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/fan/Fan"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "light.office_golden_node_lamp",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Lamp",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/light/Lamp"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "lock.office_golden_node_front_lock",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Front Lock",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/lock/Front Lock"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "number.office_golden_node_target_pct",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Target Pct",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/number/Target Pct"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "select.office_golden_node_mode",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Mode",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/select/Mode"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": "diagnostic",
+      "entity_id": "sensor.office_golden_node_firmware_info",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Firmware Info",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/text_sensor/Firmware Info"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "sensor.office_golden_node_temperature",
+      "has_entity_name": true,
+      "original_device_class": "temperature",
+      "original_icon": null,
+      "original_name": "Temperature",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/sensor/Temperature"
+     },
+     {
+      "device_id": "{id1}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "switch.relay_board_relay",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Relay",
+      "unique_id": "AA:BB:CC:DD:EE:01/1001/switch/Relay"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "text.office_golden_node_label",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Label",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/text_info/Label"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "time.office_golden_node_schedule_time",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Schedule Time",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/time/Schedule Time"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "update.office_golden_node_firmware_update",
+      "has_entity_name": true,
+      "original_device_class": "firmware",
+      "original_icon": null,
+      "original_name": "Firmware Update",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/update/Firmware Update"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "valve.office_golden_node_water_valve",
+      "has_entity_name": true,
+      "original_device_class": "water",
+      "original_icon": null,
+      "original_name": "Water Valve",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/valve/Water Valve"
+     },
+     {
+      "device_id": "{id0}",
+      "disabled_by": null,
+      "entity_category": null,
+      "entity_id": "water_heater.office_golden_node_boiler",
+      "has_entity_name": true,
+      "original_device_class": null,
+      "original_icon": null,
+      "original_name": "Boiler",
+      "unique_id": "AA:BB:CC:DD:EE:01/0/water_heater/Boiler"
+     }
+    ],
+    "esphome_services": [
+     "golden_node_ping_device"
+    ],
+    "states": [
+     [
+      "alarm_control_panel.office_golden_node_house_alarm",
+      "disarmed",
+      {
+       "changed_by": null,
+       "code_arm_required": true,
+       "code_format": "number",
+       "friendly_name": "Golden Node House Alarm",
+       "supported_features": 15
+      }
+     ],
+     [
+      "binary_sensor.office_golden_node_door",
+      "off",
+      {
+       "device_class": "door",
+       "friendly_name": "Golden Node Door"
+      }
+     ],
+     [
+      "binary_sensor.office_golden_node_status",
+      "off",
+      {
+       "friendly_name": "Golden Node Status"
+      }
+     ],
+     [
+      "button.office_golden_node_reboot",
+      "{button_ts}",
+      {
+       "device_class": "restart",
+       "friendly_name": "Golden Node Reboot"
+      }
+     ],
+     [
+      "camera.office_golden_node_front_cam",
+      "idle",
+      {
+       "access_token": "{token}",
+       "entity_picture": "/api/camera_proxy/camera.office_golden_node_front_cam?token={token}",
+       "friendly_name": "Golden Node Front Cam",
+       "supported_features": 0
+      }
+     ],
+     [
+      "climate.office_golden_node_thermostat",
+      "heat_cool",
+      {
+       "current_temperature": 21.0,
+       "fan_mode": "auto",
+       "fan_modes": [
+        "auto",
+        "low",
+        "high"
+       ],
+       "friendly_name": "Golden Node Thermostat",
+       "hvac_action": "idle",
+       "hvac_modes": [
+        "off",
+        "heat",
+        "cool",
+        "heat_cool"
+       ],
+       "max_temp": 32.0,
+       "min_temp": 10.0,
+       "preset_mode": "home",
+       "preset_modes": [
+        "none",
+        "home",
+        "away",
+        "EcoPlus"
+       ],
+       "supported_features": 443,
+       "swing_mode": "off",
+       "swing_modes": [
+        "off",
+        "both"
+       ],
+       "target_temp_high": 24.0,
+       "target_temp_low": 19.0,
+       "target_temp_step": 0.5,
+       "temperature": null,
+       "temperature_unit": "°C"
+      }
+     ],
+     [
+      "cover.office_golden_node_blind",
+      "open",
+      {
+       "current_position": 75,
+       "current_tilt_position": 50,
+       "device_class": "blind",
+       "friendly_name": "Golden Node Blind",
+       "is_closed": false,
+       "supported_features": 191
+      }
+     ],
+     [
+      "date.office_golden_node_schedule_date",
+      "2026-11-23",
+      {
+       "friendly_name": "Golden Node Schedule Date"
+      }
+     ],
+     [
+      "datetime.office_golden_node_schedule_datetime",
+      "2026-11-23T08:30:00+00:00",
+      {
+       "friendly_name": "Golden Node Schedule DateTime"
+      }
+     ],
+     [
+      "event.office_golden_node_doorbell",
+      "{event_ts}",
+      {
+       "device_class": "doorbell",
+       "event_type": "ring",
+       "event_types": [
+        "ring",
+        "long_press"
+       ],
+       "friendly_name": "Golden Node Doorbell"
+      }
+     ],
+     [
+      "fan.office_golden_node_fan",
+      "on",
+      {
+       "direction": "forward",
+       "friendly_name": "Golden Node Fan",
+       "oscillating": false,
+       "percentage": 50,
+       "percentage_step": 1.0,
+       "preset_mode": "Sleep",
+       "preset_modes": [
+        "Sleep",
+        "Turbo"
+       ],
+       "supported_features": 63
+      }
+     ],
+     [
+      "light.office_golden_node_lamp",
+      "on",
+      {
+       "brightness": 128,
+       "color_mode": "rgb",
+       "color_temp_kelvin": null,
+       "effect": "None",
+       "effect_list": [
+        "None",
+        "Pulse"
+       ],
+       "friendly_name": "Golden Node Lamp",
+       "hs_color": [
+        0.0,
+        0.0
+       ],
+       "max_color_temp_kelvin": 6536,
+       "min_color_temp_kelvin": 2000,
+       "rgb_color": [
+        0,
+        0,
+        0
+       ],
+       "supported_color_modes": [
+        "color_temp",
+        "rgb"
+       ],
+       "supported_features": 44,
+       "xy_color": [
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     [
+      "lock.office_golden_node_front_lock",
+      "locked",
+      {
+       "code_format": "^\\d{4}$",
+       "friendly_name": "Golden Node Front Lock",
+       "supported_features": 1
+      }
+     ],
+     [
+      "number.office_golden_node_target_pct",
+      "50.0",
+      {
+       "friendly_name": "Golden Node Target Pct",
+       "max": 100.0,
+       "min": 0.0,
+       "mode": "slider",
+       "step": 5.0,
+       "unit_of_measurement": "%"
+      }
+     ],
+     [
+      "select.office_golden_node_mode",
+      "auto",
+      {
+       "friendly_name": "Golden Node Mode",
+       "options": [
+        "auto",
+        "eco",
+        "boost"
+       ]
+      }
+     ],
+     [
+      "sensor.ha_outside_temp",
+      "18.9",
+      {
+       "unit_of_measurement": "°C"
+      }
+     ],
+     [
+      "sensor.office_golden_node_firmware_info",
+      "v1.0.0",
+      {
+       "friendly_name": "Golden Node Firmware Info"
+      }
+     ],
+     [
+      "sensor.office_golden_node_temperature",
+      "23.25",
+      {
+       "device_class": "temperature",
+       "friendly_name": "Golden Node Temperature",
+       "state_class": "measurement",
+       "unit_of_measurement": "°C"
+      }
+     ],
+     [
+      "switch.relay_board_relay",
+      "off",
+      {
+       "friendly_name": "Relay Board Relay"
+      }
+     ],
+     [
+      "text.office_golden_node_label",
+      "hello",
+      {
+       "friendly_name": "Golden Node Label",
+       "max": 32,
+       "min": 1,
+       "mode": "text",
+       "pattern": ""
+      }
+     ],
+     [
+      "time.office_golden_node_schedule_time",
+      "08:30:00",
+      {
+       "friendly_name": "Golden Node Schedule Time"
+      }
+     ],
+     [
+      "update.office_golden_node_firmware_update",
+      "on",
+      {
+       "auto_update": false,
+       "device_class": "firmware",
+       "display_precision": 0,
+       "entity_picture": "/api/brands/integration/esphome/icon.png",
+       "friendly_name": "Golden Node Firmware Update",
+       "in_progress": false,
+       "installed_version": "2026.2.0",
+       "latest_version": "2026.3.0",
+       "release_summary": null,
+       "release_url": "",
+       "skipped_version": null,
+       "supported_features": 21,
+       "title": "ESPHome FW",
+       "update_percentage": null
+      }
+     ],
+     [
+      "valve.office_golden_node_water_valve",
+      "open",
+      {
+       "current_position": 100,
+       "device_class": "water",
+       "friendly_name": "Golden Node Water Valve",
+       "is_closed": false,
+       "supported_features": 15
+      }
+     ],
+     [
+      "water_heater.office_golden_node_boiler",
+      "eco",
+      {
+       "away_mode": "off",
+       "current_temperature": 48.0,
+       "friendly_name": "Golden Node Boiler",
+       "max_temp": 75.0,
+       "min_temp": 35.0,
+       "operation_list": [
+        "off",
+        "eco",
+        "electric"
+       ],
+       "operation_mode": "eco",
+       "supported_features": 15,
+       "target_temp_high": null,
+       "target_temp_low": null,
+       "target_temp_step": 1.0,
+       "temperature": 55.0,
+       "temperature_unit": "°C"
+      }
+     ]
+    ],
+    "step": "disconnect_expected_deepsleep"
+   }
+  ]
+ },
+ "flows": {
+  "entries": [
+   {
+    "data": {
+     "device_name": "noise_node",
+     "host": "noise.local",
+     "noise_psk": "MTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTI=",
+     "password": "",
+     "port": 6053
+    },
+    "options": {
+     "allow_service_calls": true,
+     "subscribe_logs": true
+    },
+    "source": "user",
+    "title": "Noise Node",
+    "unique_id": "aa:bb:cc:00:00:02"
+   },
+   {
+    "data": {
+     "device_name": "pwd_node",
+     "host": "pwd.local",
+     "noise_psk": "",
+     "password": "secret",
+     "port": 6053
+    },
+    "options": {
+     "allow_service_calls": false
+    },
+    "source": "user",
+    "title": "Pwd Node",
+    "unique_id": "aa:bb:cc:00:00:03"
+   },
+   {
+    "data": {
+     "device_name": "zc_plain",
+     "host": "10.0.0.44",
+     "noise_psk": "",
+     "password": "",
+     "port": 6053
+    },
+    "options": {
+     "allow_service_calls": false
+    },
+    "source": "zeroconf",
+    "title": "ZC Plain",
+    "unique_id": "aa:bb:cc:00:00:04"
+   },
+   {
+    "data": {
+     "device_name": "zc_noise",
+     "host": "10.0.0.5",
+     "noise_psk": "MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDE=",
+     "password": "",
+     "port": 6053
+    },
+    "options": {
+     "allow_service_calls": false
+    },
+    "source": "zeroconf",
+    "title": "ZC Noise",
+    "unique_id": "aa:bb:cc:00:00:05"
+   },
+   {
+    "data": {
+     "device_name": "plain_node",
+     "host": "conflict.local",
+     "noise_psk": "",
+     "password": "",
+     "port": 6053
+    },
+    "options": {
+     "allow_service_calls": false
+    },
+    "source": "user",
+    "title": "Plain Node Replaced",
+    "unique_id": "aa:bb:cc:00:00:99"
+   }
+  ],
+  "name_conflict": [
+   {
+    "body": {
+     "data_schema": [
+      {
+       "name": "host",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "default": 6053,
+       "name": "port",
+       "optional": true,
+       "required": false,
+       "type": "integer"
+      }
+     ],
+     "description_placeholders": null,
+     "errors": {},
+     "flow_id": "{id13}",
+     "handler": "esphome",
+     "last_step": null,
+     "preview": null,
+     "step_id": "user",
+     "type": "form"
+    },
+    "status": 200
+   },
+   {
+    "body": {
+     "data_schema": [
+      {
+       "name": "next_step_id",
+       "options": [
+        [
+         "name_conflict_migrate",
+         "name_conflict_migrate"
+        ],
+        [
+         "name_conflict_overwrite",
+         "name_conflict_overwrite"
+        ]
+       ],
+       "required": false,
+       "type": "select"
+      }
+     ],
+     "description_placeholders": {
+      "existing_mac": "aa:bb:cc:00:00:01",
+      "existing_title": "Plain Node",
+      "mac": "aa:bb:cc:00:00:99",
+      "name": "plain_node"
+     },
+     "flow_id": "{id13}",
+     "handler": "esphome",
+     "menu_options": [
+      "name_conflict_migrate",
+      "name_conflict_overwrite"
+     ],
+     "step_id": "name_conflict",
+     "type": "menu"
+    },
+    "status": 200
+   },
+   {
+    "body": {
+     "description": null,
+     "description_placeholders": null,
+     "flow_id": "{id13}",
+     "handler": "esphome",
+     "minor_version": 1,
+     "options": {
+      "allow_service_calls": false
+     },
+     "result": {
+      "disabled_by": null,
+      "domain": "esphome",
+      "entry_id": "{id14}",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0,
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "reason": null,
+      "source": "user",
+      "state": "loaded",
+      "supported_subentry_types": {},
+      "supports_options": true,
+      "supports_reconfigure": true,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "title": "Plain Node Replaced"
+     },
+     "subentries": [],
+     "title": "Plain Node Replaced",
+     "type": "create_entry",
+     "version": 1
+    },
+    "status": 200
+   }
+  ],
+  "options": [
+   {
+    "data_schema": [
+     {
+      "default": false,
+      "name": "allow_service_calls",
+      "required": true,
+      "type": "boolean"
+     },
+     {
+      "default": false,
+      "name": "subscribe_logs",
+      "required": true,
+      "type": "boolean"
+     }
+    ],
+    "description_placeholders": null,
+    "errors": null,
+    "flow_id": "{id15}",
+    "handler": "{id3}",
+    "last_step": null,
+    "preview": null,
+    "step_id": "init",
+    "type": "form"
+   },
+   {
+    "description": null,
+    "description_placeholders": null,
+    "flow_id": "{id15}",
+    "handler": "{id3}",
+    "title": "",
+    "type": "create_entry"
+   }
+  ],
+  "reauth": [
+   {
+    "data_schema": [
+     {
+      "name": "noise_psk",
+      "required": true,
+      "type": "string"
+     }
+    ],
+    "description_placeholders": {
+     "name": "Noise Node (noise_node)"
+    },
+    "errors": {},
+    "flow_id": "{id11}",
+    "handler": "esphome",
+    "last_step": null,
+    "preview": null,
+    "step_id": "reauth_confirm",
+    "type": "form"
+   },
+   {
+    "data_schema": [
+     {
+      "name": "noise_psk",
+      "required": true,
+      "type": "string"
+     }
+    ],
+    "description_placeholders": {
+     "name": "Noise Node (noise_node)"
+    },
+    "errors": {
+     "base": "invalid_psk"
+    },
+    "flow_id": "{id11}",
+    "handler": "esphome",
+    "last_step": null,
+    "preview": null,
+    "step_id": "reauth_confirm",
+    "type": "form"
+   },
+   {
+    "description_placeholders": null,
+    "flow_id": "{id11}",
+    "handler": "esphome",
+    "reason": "reauth_successful",
+    "translation_domain": "homeassistant",
+    "type": "abort"
+   }
+  ],
+  "reconfigure": [
+   {
+    "data_schema": [
+     {
+      "default": "plain.local",
+      "name": "host",
+      "required": true,
+      "type": "string"
+     },
+     {
+      "default": 6053,
+      "name": "port",
+      "optional": true,
+      "required": false,
+      "type": "integer"
+     }
+    ],
+    "description_placeholders": null,
+    "errors": {},
+    "flow_id": "{id12}",
+    "handler": "esphome",
+    "last_step": null,
+    "preview": null,
+    "step_id": "user",
+    "type": "form"
+   },
+   {
+    "description_placeholders": null,
+    "flow_id": "{id12}",
+    "handler": "esphome",
+    "reason": "reconfigure_successful",
+    "translation_domain": "homeassistant",
+    "type": "abort"
+   }
+  ],
+  "user_noise": [
+   {
+    "body": {
+     "data_schema": [
+      {
+       "name": "host",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "default": 6053,
+       "name": "port",
+       "optional": true,
+       "required": false,
+       "type": "integer"
+      }
+     ],
+     "description_placeholders": null,
+     "errors": {},
+     "flow_id": "{id2}",
+     "handler": "esphome",
+     "last_step": null,
+     "preview": null,
+     "step_id": "user",
+     "type": "form"
+    },
+    "status": 200
+   },
+   {
+    "body": {
+     "data_schema": [
+      {
+       "name": "noise_psk",
+       "required": true,
+       "type": "string"
+      }
+     ],
+     "description_placeholders": {
+      "name": "noise_node"
+     },
+     "errors": {},
+     "flow_id": "{id2}",
+     "handler": "esphome",
+     "last_step": null,
+     "preview": null,
+     "step_id": "encryption_key",
+     "type": "form"
+    },
+    "status": 200
+   },
+   {
+    "body": {
+     "data_schema": [
+      {
+       "name": "noise_psk",
+       "required": true,
+       "type": "string"
+      }
+     ],
+     "description_placeholders": {
+      "name": "noise_node"
+     },
+     "errors": {
+      "base": "invalid_psk"
+     },
+     "flow_id": "{id2}",
+     "handler": "esphome",
+     "last_step": null,
+     "preview": null,
+     "step_id": "encryption_key",
+     "type": "form"
+    },
+    "status": 200
+   },
+   {
+    "body": {
+     "description": null,
+     "description_placeholders": null,
+     "flow_id": "{id2}",
+     "handler": "esphome",
+     "minor_version": 1,
+     "options": {
+      "allow_service_calls": false
+     },
+     "result": {
+      "disabled_by": null,
+      "domain": "esphome",
+      "entry_id": "{id3}",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0,
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "reason": null,
+      "source": "user",
+      "state": "loaded",
+      "supported_subentry_types": {},
+      "supports_options": true,
+      "supports_reconfigure": true,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "title": "Noise Node"
+     },
+     "subentries": [],
+     "title": "Noise Node",
+     "type": "create_entry",
+     "version": 1
+    },
+    "status": 200
+   }
+  ],
+  "user_password": [
+   {
+    "body": {
+     "data_schema": [
+      {
+       "name": "host",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "default": 6053,
+       "name": "port",
+       "optional": true,
+       "required": false,
+       "type": "integer"
+      }
+     ],
+     "description_placeholders": null,
+     "errors": {},
+     "flow_id": "{id4}",
+     "handler": "esphome",
+     "last_step": null,
+     "preview": null,
+     "step_id": "user",
+     "type": "form"
+    },
+    "status": 200
+   },
+   {
+    "body": {
+     "data_schema": [
+      {
+       "name": "password",
+       "required": true,
+       "type": "string"
+      }
+     ],
+     "description_placeholders": {
+      "name": "Pwd Node (pwd_node)"
+     },
+     "errors": {},
+     "flow_id": "{id4}",
+     "handler": "esphome",
+     "last_step": null,
+     "preview": null,
+     "step_id": "authenticate",
+     "type": "form"
+    },
+    "status": 200
+   },
+   {
+    "body": {
+     "data_schema": [
+      {
+       "name": "password",
+       "required": true,
+       "type": "string"
+      }
+     ],
+     "description_placeholders": {
+      "name": "Pwd Node (pwd_node)"
+     },
+     "errors": {
+      "base": "invalid_auth"
+     },
+     "flow_id": "{id4}",
+     "handler": "esphome",
+     "last_step": null,
+     "preview": null,
+     "step_id": "authenticate",
+     "type": "form"
+    },
+    "status": 200
+   },
+   {
+    "body": {
+     "description": null,
+     "description_placeholders": null,
+     "flow_id": "{id4}",
+     "handler": "esphome",
+     "minor_version": 1,
+     "options": {
+      "allow_service_calls": false
+     },
+     "result": {
+      "disabled_by": null,
+      "domain": "esphome",
+      "entry_id": "{id5}",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0,
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "reason": null,
+      "source": "user",
+      "state": "loaded",
+      "supported_subentry_types": {},
+      "supports_options": true,
+      "supports_reconfigure": true,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "title": "Pwd Node"
+     },
+     "subentries": [],
+     "title": "Pwd Node",
+     "type": "create_entry",
+     "version": 1
+    },
+    "status": 200
+   }
+  ],
+  "user_plain": [
+   {
+    "body": {
+     "data_schema": [
+      {
+       "name": "host",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "default": 6053,
+       "name": "port",
+       "optional": true,
+       "required": false,
+       "type": "integer"
+      }
+     ],
+     "description_placeholders": null,
+     "errors": {},
+     "flow_id": "{id0}",
+     "handler": "esphome",
+     "last_step": null,
+     "preview": null,
+     "step_id": "user",
+     "type": "form"
+    },
+    "status": 200
+   },
+   {
+    "body": {
+     "data_schema": [
+      {
+       "default": "bad.local",
+       "name": "host",
+       "required": true,
+       "type": "string"
+      },
+      {
+       "default": 6053,
+       "name": "port",
+       "optional": true,
+       "required": false,
+       "type": "integer"
+      }
+     ],
+     "description_placeholders": null,
+     "errors": {
+      "base": "connection_error"
+     },
+     "flow_id": "{id0}",
+     "handler": "esphome",
+     "last_step": null,
+     "preview": null,
+     "step_id": "user",
+     "type": "form"
+    },
+    "status": 200
+   },
+   {
+    "body": {
+     "description": null,
+     "description_placeholders": null,
+     "flow_id": "{id0}",
+     "handler": "esphome",
+     "minor_version": 1,
+     "options": {
+      "allow_service_calls": false
+     },
+     "result": {
+      "disabled_by": null,
+      "domain": "esphome",
+      "entry_id": "{id1}",
+      "error_reason_translation_domain": null,
+      "error_reason_translation_key": null,
+      "error_reason_translation_placeholders": null,
+      "num_subentries": 0,
+      "pref_disable_new_entities": false,
+      "pref_disable_polling": false,
+      "reason": null,
+      "source": "user",
+      "state": "loaded",
+      "supported_subentry_types": {},
+      "supports_options": true,
+      "supports_reconfigure": true,
+      "supports_remove_device": false,
+      "supports_unload": true,
+      "title": "Plain Node"
+     },
+     "subentries": [],
+     "title": "Plain Node",
+     "type": "create_entry",
+     "version": 1
+    },
+    "status": 200
+   }
+  ],
+  "zeroconf_noise": [
+   {
+    "data_schema": [],
+    "description_placeholders": {
+     "name": "ZC Noise (zcnoise)"
+    },
+    "errors": null,
+    "flow_id": "{id9}",
+    "handler": "esphome",
+    "last_step": null,
+    "preview": null,
+    "step_id": "discovery_confirm",
+    "type": "form"
+   },
+   {
+    "data_schema": [
+     {
+      "name": "noise_psk",
+      "required": true,
+      "type": "string"
+     }
+    ],
+    "description_placeholders": {
+     "name": "ZC Noise (zcnoise)"
+    },
+    "errors": {},
+    "flow_id": "{id9}",
+    "handler": "esphome",
+    "last_step": null,
+    "preview": null,
+    "step_id": "encryption_key",
+    "type": "form"
+   },
+   {
+    "description": null,
+    "description_placeholders": null,
+    "flow_id": "{id9}",
+    "handler": "esphome",
+    "minor_version": 1,
+    "options": {
+     "allow_service_calls": false
+    },
+    "result": {
+     "disabled_by": null,
+     "domain": "esphome",
+     "entry_id": "{id10}",
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0,
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "reason": null,
+     "source": "zeroconf",
+     "state": "loaded",
+     "supported_subentry_types": {},
+     "supports_options": true,
+     "supports_reconfigure": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "title": "ZC Noise"
+    },
+    "subentries": [],
+    "title": "ZC Noise",
+    "type": "create_entry",
+    "version": 1
+   }
+  ],
+  "zeroconf_plain": [
+   {
+    "data_schema": [],
+    "description_placeholders": {
+     "name": "ZC Plain (zcplain)"
+    },
+    "errors": null,
+    "flow_id": "{id6}",
+    "handler": "esphome",
+    "last_step": null,
+    "preview": null,
+    "step_id": "discovery_confirm",
+    "type": "form"
+   },
+   {
+    "description": null,
+    "description_placeholders": null,
+    "flow_id": "{id6}",
+    "handler": "esphome",
+    "minor_version": 1,
+    "options": {
+     "allow_service_calls": false
+    },
+    "result": {
+     "disabled_by": null,
+     "domain": "esphome",
+     "entry_id": "{id7}",
+     "error_reason_translation_domain": null,
+     "error_reason_translation_key": null,
+     "error_reason_translation_placeholders": null,
+     "num_subentries": 0,
+     "pref_disable_new_entities": false,
+     "pref_disable_polling": false,
+     "reason": null,
+     "source": "zeroconf",
+     "state": "loaded",
+     "supported_subentry_types": {},
+     "supports_options": true,
+     "supports_reconfigure": true,
+     "supports_remove_device": false,
+     "supports_unload": true,
+     "title": "ZC Plain"
+    },
+    "subentries": [],
+    "title": "ZC Plain",
+    "type": "create_entry",
+    "version": 1
+   },
+   {
+    "description_placeholders": {
+     "mac": "aa:bb:cc:00:00:04",
+     "name": "zc_plain",
+     "title": "ZC Plain"
+    },
+    "flow_id": "{id8}",
+    "handler": "esphome",
+    "reason": "already_configured_updates",
+    "type": "abort"
+   }
+  ]
+ }
+}

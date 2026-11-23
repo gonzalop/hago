@@ -351,6 +351,18 @@ func (e *ESPHome) staticInfoUpdated(
 	if len(infos) > 0 {
 		rd.notifyKeyInfos(infos)
 	}
+	if entReg != nil {
+		for _, info := range addInfos {
+			newUID := BuildDeviceUniqueID(mac, info)
+			if newUID == "" || entReg.GetEntityID(domain, Domain, newUID) != "" {
+				continue
+			}
+			for _, ver := range []int{2, 1} {
+				oldUID := buildLegacyDeviceUniqueID(mac, info, ver)
+				MigrateUniqueID(entReg, domain, oldUID, newUID)
+			}
+		}
+	}
 	if len(addInfos) > 0 && p != nil {
 		addEntities := make([]entity.Entity, 0, len(addInfos))
 		for _, info := range addInfos {

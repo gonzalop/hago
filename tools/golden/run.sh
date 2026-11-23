@@ -25,6 +25,7 @@
 #   tools/golden/run.sh exitcheck [dir]           # stage 3 exit check
 #   tools/golden/run.sh mqtt-exitcheck [dir snap broker] # stage 4 exit check
 #   tools/golden/run.sh mqtt       # testdata/golden/mqtt/cases.json
+#   tools/golden/run.sh esphome    # testdata/golden/esphome/cases.json
 #   tools/golden/run.sh recorder [mariadb url]  # testdata/golden/recorder/{sqlite,mariadb}.json,
 #                                  # writer_{sqlite,mariadb}.json, history_{sqlite,mariadb}.json,
 #                                  # logbook_{sqlite,mariadb}.json, statistics_{sqlite,mariadb}.json,
@@ -549,6 +550,20 @@ run_mqtt() {
 	echo ">> wrote $out" >&2
 }
 
+run_esphome() {
+	local out="$REPO/testdata/golden/esphome"
+	common_env
+	mkdir -p "$out"
+	echo ">> recording esphome_cases" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/esphome_cases.py" "$out/cases.json") \
+		>"$TMP/esphome.log" 2>&1 || {
+		tail -n 30 "$TMP/esphome.log" >&2
+		echo "esphome_cases failed; see $TMP/esphome.log" >&2
+		exit 1
+	}
+	echo ">> wrote $out" >&2
+}
+
 run_blueprint() {
 	local out="$REPO/testdata/golden/blueprint"
 	common_env
@@ -711,13 +726,14 @@ mqtt-exitcheck) ensure_venv && run_mqtt_exitcheck "${2:-}" "${3:-}" "${4:-}" ;;
 configentries) ensure_venv && run_configentries ;;
 flow) ensure_venv && run_flow ;;
 mqtt) ensure_venv && run_mqtt ;;
+esphome) ensure_venv && run_esphome ;;
 recorder) ensure_venv && run_recorder "${2:-}" ;;
 recorder-interop) ensure_venv && run_recorder_interop "${2:-}" ;;
 statistics) ensure_venv && run_statistics "${2:-}" ;;
 energy) ensure_venv && run_energy "${2:-}" ;;
-all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser && run_exitcheck && run_configentries && run_flow && run_mqtt && run_script && run_automation && run_blueprint && run_scene && run_trace && run_device_automation && run_recorder ;;
+all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser && run_exitcheck && run_configentries && run_flow && run_mqtt && run_esphome && run_script && run_automation && run_blueprint && run_scene && run_trace && run_device_automation && run_recorder ;;
 *)
-	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|exitcheck [dir]|mqtt-exitcheck [dir snap broker]|configentries|flow|mqtt|recorder [mariadb url]|recorder-interop [mariadb url]|statistics [mariadb url]|energy [mariadb url]|script|automation|blueprint|scene|trace|device_automation|all}" >&2
+	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|exitcheck [dir]|mqtt-exitcheck [dir snap broker]|configentries|flow|mqtt|esphome|recorder [mariadb url]|recorder-interop [mariadb url]|statistics [mariadb url]|energy [mariadb url]|script|automation|blueprint|scene|trace|device_automation|all}" >&2
 	exit 2
 	;;
 esac

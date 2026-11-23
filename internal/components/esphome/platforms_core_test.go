@@ -588,7 +588,7 @@ func TestReconnectEntityRemovalRekeyRenameAndMove(t *testing.T) {
 		t.Fatal("expected removed entity state to be gone")
 	}
 	if renamed := env.reg.Entities.Get("sensor.dyn_node_renamed_sensor"); renamed == nil ||
-		renamed.UniqueID != BuildDeviceUniqueID(mac, &pb.ListEntitiesSensorResponse{ObjectId: "new_obj"}) {
+		renamed.UniqueID != BuildDeviceUniqueID(mac, &pb.ListEntitiesSensorResponse{ObjectId: "new_obj", Name: "Renamed Sensor"}) {
 		t.Fatalf("expected migrated unique_id for renamed sensor, got %+v", renamed)
 	}
 	subDev := env.reg.Devices.GetDeviceByIdentifier([2]string{Domain, mac + "_5"}, entry.EntryID)

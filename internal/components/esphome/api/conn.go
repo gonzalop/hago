@@ -39,6 +39,9 @@ type Config struct {
 	NoisePSK string
 	// Password is the optional legacy API password for plaintext connections.
 	Password string
+	// SkipAuth skips sending AuthenticationRequest during handshake (e.g., when
+	// probing DeviceInfo before prompting for a password in config flow).
+	SkipAuth bool
 	// ExpectedName, if non-empty, verifies the device name in ServerHello/HelloResponse.
 	ExpectedName string
 	// ExpectedMAC, if non-empty, verifies the MAC address in Noise ServerHello.
@@ -212,10 +215,13 @@ func (c *Conn) handshake(ctx context.Context) error {
 			if m.Name != "" {
 				c.deviceName = m.Name
 			}
-			if c.cfg.NoisePSK == "" || c.cfg.Password != "" {
+			if !c.cfg.SkipAuth && (c.cfg.NoisePSK == "" || c.cfg.Password != "") {
 				//lint:ignore SA1019 legacy plaintext password auth
 				if err := c.Send(&pb.AuthenticationRequest{Password: c.cfg.Password}); err != nil {
 					return err
+				}
+				if c.cfg.Password != "" {
+					return c.waitAuthResponse(ctx)
 				}
 			}
 			return nil
@@ -232,6 +238,37 @@ func (c *Conn) handshake(ctx context.Context) error {
 
 // Version returns the negotiated API version.
 func (c *Conn) Version() Version { return c.apiVersion }
+
+func (c *Conn) waitAuthResponse(ctx context.Context) error {
+	for {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		msgType, payload, err := c.framer.ReadPacket()
+		if err != nil {
+			return err
+		}
+		msg, err := DecodeMessage(msgType, payload)
+		if err != nil {
+			return err
+		}
+		switch m := msg.(type) {
+		//lint:ignore SA1019 legacy plaintext password auth
+		case *pb.AuthenticationResponse:
+			if m.InvalidPassword {
+				return ErrInvalidAuth
+			}
+			return nil
+		case *pb.PingRequest:
+			if err := c.Send(&pb.PingResponse{}); err != nil {
+				return err
+			}
+		case *pb.DisconnectRequest:
+			_ = c.Send(&pb.DisconnectResponse{})
+			return ErrClosed
+		}
+	}
+}
 
 // ServerInfo returns the server software string from HelloResponse.
 func (c *Conn) ServerInfo() string { return c.serverInfo }
