@@ -5,6 +5,7 @@ import (
 	"log/slog"
 	"sync"
 	"sync/atomic"
+	"time"
 
 	"github.com/gonzalop/hago/internal/pyval"
 )
@@ -28,6 +29,7 @@ type queued struct {
 	data    *pyval.Dict
 	origin  EventOrigin
 	context *Context
+	at      time.Time // time_fired; zero: at dispatch
 }
 
 // maxQueuedDispatches is _MAX_QUEUED_EVENT_DISPATCHES.
@@ -93,8 +95,13 @@ func (b *Bus) Fire(typ string, data *pyval.Dict, origin EventOrigin, ctx *Contex
 // ordered with other state (the state machine) call it under their own
 // lock, then call drain after releasing it.
 func (b *Bus) enqueue(typ string, data *pyval.Dict, origin EventOrigin, ctx *Context) {
+	b.enqueueAt(typ, data, origin, ctx, time.Time{})
+}
+
+// enqueueAt is enqueue with the event's time_fired.
+func (b *Bus) enqueueAt(typ string, data *pyval.Dict, origin EventOrigin, ctx *Context, at time.Time) {
 	b.mu.Lock()
-	b.queue = append(b.queue, queued{typ, data, origin, ctx})
+	b.queue = append(b.queue, queued{typ, data, origin, ctx, at})
 	if b.dispatching {
 		b.queuedCount++
 	}
@@ -146,7 +153,10 @@ func (b *Bus) dispatch(q queued, targets []*listener) {
 			continue
 		}
 		if ev == nil {
-			now := b.clock.Now()
+			now := q.at
+			if now.IsZero() {
+				now = b.clock.Now()
+			}
 			ctx := q.context
 			if ctx == nil {
 				ctx = contextAt(now)

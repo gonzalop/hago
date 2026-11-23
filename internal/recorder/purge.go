@@ -173,6 +173,12 @@ func (r *Recorder) purgeOldData(before time.Time, repack, applyFilter bool) bool
 		}
 		return true, p.oldRecorderRuns(before)
 	})
+	if finished {
+		// recorder_runs_manager and states_manager.load_from_db.
+		if err := r.loadOldest(); err != nil {
+			r.log.Error("Error loading the oldest state", "logger", loggerPurge, "error", err)
+		}
+	}
 	if finished && repack {
 		r.repack()
 	}

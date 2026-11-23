@@ -33,6 +33,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/deviceautomation"
 	"github.com/gonzalop/hago/internal/components/fileupload"
 	"github.com/gonzalop/hago/internal/components/group"
+	"github.com/gonzalop/hago/internal/components/history"
 	"github.com/gonzalop/hago/internal/components/homeassistant"
 	"github.com/gonzalop/hago/internal/components/image"
 	"github.com/gonzalop/hago/internal/components/inputboolean"
@@ -511,6 +512,9 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
+		if o.Recorder {
+			setupHistory(h, yamlCfg, o.Log, notifications, in, srv)
+		}
 		if _, err := configcomp.Setup(configcomp.Options{Auth: am, Registries: reg, WS: in.WS, Frontend: in.Frontend,
 			Config: cfg, HTTP: srv, ConfigEntries: entries, CheckConfig: func() (string, string) {
 				r := checkConfig()
@@ -579,7 +583,9 @@ func setupRecorder(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notif
 	am *auth.Manager) *recorder.Recorder {
 	_, rec := yamlCfg.Data.GetStr(recorder.Domain)
 	_, dc := yamlCfg.Data.GetStr("default_config")
-	if !rec && !dc {
+	// history depends on the recorder: it sets it up without a section.
+	_, hist := yamlCfg.Data.GetStr(history.Domain)
+	if !rec && !dc && !hist {
 		return nil
 	}
 	v, ok := yamlCfg.ProcessSetup(log, recorder.Domain, recorder.ConfigSchema(func(m string) { log.Warn(m) }, yamlCfg.Near))
@@ -608,6 +614,30 @@ func setupRecorder(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notif
 		return nil
 	}
 	return r
+}
+
+// setupHistory sets up history when the config has it or default_config:
+// on the recorder, its dependency, which failing fails history too.
+func setupHistory(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notifications *persistentnotification.Notifications,
+	in *Instance, srv *httpapi.Server) {
+	_, hist := yamlCfg.Data.GetStr(history.Domain)
+	_, dc := yamlCfg.Data.GetStr("default_config")
+	if !hist && !dc {
+		return
+	}
+	if in.Recorder == nil {
+		log.Error("Unable to set up dependencies of '"+history.Domain+"'. Setup failed for dependencies: ['"+recorder.Domain+"']",
+			"logger", "homeassistant.setup")
+		log.Error("Setup failed for '"+history.Domain+"': Could not setup dependencies: "+recorder.Domain, "logger", "homeassistant.setup")
+		notifications.NotifySetupError(history.Domain, metadata.Documentation(history.Domain))
+		return
+	}
+	if err := history.Setup(history.Options{Hass: h, Recorder: in.Recorder, WS: in.WS, HTTP: srv, Frontend: in.Frontend,
+		Log: log}); err != nil {
+		log.Error("Error during setup of component history", "logger", "homeassistant.setup", "error", err)
+		return
+	}
+	in.Config.Components().Add(history.Domain)
 }
 
 // runningProgress is the bootstrap progress kept for late subscribers

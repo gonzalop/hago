@@ -99,6 +99,12 @@ type Recorder struct {
 	stopOnce    sync.Once
 	// disabled is the negation of Recorder.enabled (set_enable).
 	disabled atomic.Bool
+	// dbMu guards db for the readers outside the recorder goroutine (the
+	// history queries); the recorder goroutine is the only writer.
+	dbMu sync.RWMutex
+	// oldest is StatesManager.oldest_ts (nil: none).
+	oldestMu sync.Mutex
+	oldest   *float64
 
 	ctx    context.Context
 	cancel context.CancelFunc
@@ -281,7 +287,9 @@ func (r *Recorder) setupConnection() error {
 	if err != nil {
 		return err
 	}
+	r.dbMu.Lock()
 	r.db = db
+	r.dbMu.Unlock()
 	if err := r.d.firstConnection(r.ctx, db); err != nil {
 		return err
 	}
@@ -318,6 +326,8 @@ func (r *Recorder) newDialect() (dialect, string, error) {
 }
 
 func (r *Recorder) closeConnection() {
+	r.dbMu.Lock()
+	defer r.dbMu.Unlock()
 	if r.db != nil {
 		_ = r.db.Close()
 		r.db = nil
@@ -414,7 +424,10 @@ func (r *Recorder) setupRun() error {
 	if r.runID, err = res.LastInsertId(); err != nil {
 		return err
 	}
-	return tx.Commit()
+	if err := tx.Commit(); err != nil {
+		return err
+	}
+	return r.loadOldest()
 }
 
 // shutdown is _shutdown: the run is ended (_end_session) and the

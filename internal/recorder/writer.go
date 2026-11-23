@@ -329,6 +329,7 @@ func (w *writer) processState(ev *core.Event) {
 		row.state = nil
 	} else {
 		s.pendingState[entityID] = row
+		w.r.addOldest(row.lastUpdated)
 	}
 
 	b, ok := w.sharedAttrs(newState)

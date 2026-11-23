@@ -199,7 +199,7 @@ func (sm *StateMachine) setInternal(entityID, newState string, attrs *pyval.Dict
 		oldReported := old.LastReported()
 		old.lastReported.Store(now.UnixMicro())
 		data := pyval.DictOf("entity_id", entityID, "last_reported", now, "old_last_reported", oldReported, "new_state", old)
-		sm.enqueueAt(EventStateReported, data, ctx)
+		sm.enqueueAt(EventStateReported, data, ctx, now)
 		sm.mu.Unlock()
 		sm.flush()
 		return nil
@@ -231,7 +231,7 @@ func (sm *StateMachine) setInternal(entityID, newState string, attrs *pyval.Dict
 		oldV = old
 	}
 	data := pyval.DictOf("entity_id", entityID, "old_state", oldV, "new_state", st)
-	sm.enqueueAt(EventStateChanged, data, ctx)
+	sm.enqueueAt(EventStateChanged, data, ctx, now)
 	sm.mu.Unlock()
 	sm.flush()
 	return nil
@@ -244,8 +244,10 @@ func (sm *StateMachine) enqueue(typ string, data *pyval.Dict, ctx *Context) {
 	sm.bus.enqueue(typ, data, OriginLocal, ctx)
 }
 
-func (sm *StateMachine) enqueueAt(typ string, data *pyval.Dict, ctx *Context) {
-	sm.bus.enqueue(typ, data, OriginLocal, ctx)
+// enqueueAt fires at the write's time, as async_set_internal passes its
+// timestamp as time_fired.
+func (sm *StateMachine) enqueueAt(typ string, data *pyval.Dict, ctx *Context, at time.Time) {
+	sm.bus.enqueueAt(typ, data, OriginLocal, ctx, at)
 }
 
 func (sm *StateMachine) flush() { sm.bus.drain() }

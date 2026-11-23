@@ -15,6 +15,9 @@ import (
 // mysqlDialect is MariaDB and MySQL (SQLAlchemy's "mysql" dialect).
 type mysqlDialect struct {
 	cfg *mysql.Config
+	// slowDependentSubquery is DatabaseOptimizer.slow_dependent_subquery:
+	// MySQL, not MariaDB.
+	slowDependentSubquery bool
 }
 
 // newMySQL maps a mysql:// or mariadb:// URL (any driver) to the driver
@@ -80,6 +83,7 @@ func (d *mysqlDialect) firstConnection(ctx context.Context, db *sql.DB) error {
 	if ver == nil || versionLess(ver, minMySQL) {
 		return errVersion{v, "MySQL", minMySQL}
 	}
+	d.slowDependentSubquery = true
 	return nil
 }
 

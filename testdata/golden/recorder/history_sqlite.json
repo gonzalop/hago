@@ -1,0 +1,2778 @@
+{
+ "cases": {
+  "history": {
+   "config": {},
+   "ops": [
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "Kitchen",
+      "brightness": 200
+     },
+     "time": 1795360981.480757
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.temp",
+     "state": "20",
+     "attributes": {
+      "unit_of_measurement": "°C",
+      "friendly_name": "Temp",
+      "state_class": "measurement"
+     },
+     "time": 1795361081.480757
+    },
+    {
+     "op": "set",
+     "entity_id": "climate.hvac",
+     "state": "heat",
+     "attributes": {
+      "friendly_name": "HVAC",
+      "temperature": 20,
+      "hvac_modes": [
+       "heat",
+       "off"
+      ]
+     },
+     "time": 1795361131.480757
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "Kitchen",
+      "brightness": 100
+     },
+     "time": 1795361181.480757
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.temp",
+     "state": "20",
+     "attributes": {
+      "unit_of_measurement": "°C",
+      "friendly_name": "Temp 2",
+      "state_class": "measurement"
+     },
+     "time": 1795361281.480757
+    },
+    {
+     "op": "set",
+     "entity_id": "input_datetime.alarm",
+     "state": "07:00:00",
+     "attributes": {
+      "friendly_name": "Alarm",
+      "has_date": false,
+      "has_time": true
+     },
+     "time": 1795361681.480757
+    },
+    {
+     "op": "set",
+     "entity_id": "climate.hvac",
+     "state": "heat",
+     "attributes": {
+      "friendly_name": "HVAC",
+      "temperature": 21,
+      "hvac_modes": [
+       "heat",
+       "off"
+      ]
+     },
+     "time": 1795362180.980757
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "off",
+     "attributes": {
+      "friendly_name": "Kitchen",
+      "brightness": 200
+     },
+     "time": 1795363181.230757
+    },
+    {
+     "op": "set",
+     "entity_id": "input_datetime.alarm",
+     "state": "07:30:00",
+     "attributes": {
+      "friendly_name": "Alarm",
+      "has_date": false,
+      "has_time": true
+     },
+     "time": 1795363381.480757
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.temp",
+     "state": "21.5",
+     "attributes": {
+      "unit_of_measurement": "°C",
+      "friendly_name": "Temp",
+      "state_class": "measurement"
+     },
+     "time": 1795364181.480757
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "Kitchen",
+      "brightness": 200
+     },
+     "time": 1795365181.480757
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "on",
+     "attributes": {},
+     "time": 1795366181.480757
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.empty",
+     "state": "",
+     "time": 1795366681.480757
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T15:21:21.480757+00:00",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp",
+       "climate.hvac",
+       "input_datetime.alarm"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T15:21:21.480757+00:00",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp",
+       "climate.hvac",
+       "input_datetime.alarm"
+      ],
+      "minimal_response": true
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T15:21:21.480757+00:00",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp",
+       "climate.hvac",
+       "input_datetime.alarm"
+      ],
+      "minimal_response": true,
+      "no_attributes": true
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T15:21:21.480757+00:00",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp",
+       "climate.hvac",
+       "input_datetime.alarm"
+      ],
+      "significant_changes_only": false
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T15:21:21.480757+00:00",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp",
+       "climate.hvac",
+       "input_datetime.alarm"
+      ],
+      "significant_changes_only": false,
+      "no_attributes": true
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T15:43:01.480757+00:00",
+      "end_time": "2026-11-22T16:24:41.480757+00:00",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp",
+       "climate.hvac",
+       "input_datetime.alarm"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T15:43:01.480757+00:00",
+      "end_time": "2026-11-22T16:24:41.480757+00:00",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp",
+       "climate.hvac",
+       "input_datetime.alarm"
+      ],
+      "minimal_response": true,
+      "significant_changes_only": false
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T15:43:01.480757+00:00",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp",
+       "climate.hvac",
+       "input_datetime.alarm"
+      ],
+      "include_start_time_state": false
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T16:08:01.480757+00:00",
+      "entity_ids": [
+       "light.kitchen"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T16:08:01.480757+00:00",
+      "entity_ids": [
+       "light.kitchen"
+      ],
+      "significant_changes_only": false,
+      "no_attributes": true
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T16:08:01.480757+00:00",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.nope"
+      ],
+      "minimal_response": true
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T15:21:21.480757+00:00",
+      "entity_ids": [
+       "sensor.nope"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T15:21:21.480757+00:00",
+      "entity_ids": [
+       "sensor.empty"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T17:06:21.480757+00:00",
+      "entity_ids": [
+       "light.kitchen"
+      ],
+      "include_start_time_state": false
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T17:06:21.480757+00:00",
+      "entity_ids": [
+       "light.kitchen"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T14:53:01.480757+00:00",
+      "end_time": "2026-11-22T15:09:41.480757+00:00",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp",
+       "climate.hvac",
+       "input_datetime.alarm"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T18:23:01.480757+00:00",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp",
+       "climate.hvac",
+       "input_datetime.alarm"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "nope",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp",
+       "climate.hvac",
+       "input_datetime.alarm"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T15:21:21.480757+00:00",
+      "end_time": "nope",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp",
+       "climate.hvac",
+       "input_datetime.alarm"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T15:21:21.480757+00:00",
+      "entity_ids": [
+       "not valid"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T15:21:21.480757+00:00",
+      "entity_ids": [
+       "Light.Kitchen"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T15:21:21.480757+00:00",
+      "entity_ids": []
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-13-01T00:00:00",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp",
+       "climate.hvac",
+       "input_datetime.alarm"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp",
+       "climate.hvac",
+       "input_datetime.alarm"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/history_during_period",
+      "start_time": "2026-11-22T07:21:21.480757",
+      "entity_ids": [
+       "light.kitchen"
+      ]
+     }
+    },
+    {
+     "op": "rest",
+     "path": "/api/history/period/2026-11-22T15:21:21.480757+00:00?filter_entity_id=light.kitchen,sensor.temp"
+    },
+    {
+     "op": "rest",
+     "path": "/api/history/period/2026-11-22T15:21:21.480757+00:00?filter_entity_id=LIGHT.KITCHEN&minimal_response"
+    },
+    {
+     "op": "rest",
+     "path": "/api/history/period/2026-11-22T15:21:21.480757+00:00?filter_entity_id=light.kitchen,climate.hvac&no_attributes&significant_changes_only=0"
+    },
+    {
+     "op": "rest",
+     "path": "/api/history/period/2026-11-22T15:43:01.480757+00:00?filter_entity_id=light.kitchen,sensor.temp&end_time=2026-11-22T16:24:41.480757%2B00:00"
+    },
+    {
+     "op": "rest",
+     "path": "/api/history/period/2026-11-22T15:43:01.480757+00:00?filter_entity_id=light.kitchen&skip_initial_state"
+    },
+    {
+     "op": "rest",
+     "path": "/api/history/period?filter_entity_id=light.kitchen,input_datetime.alarm&minimal_response&no_attributes"
+    },
+    {
+     "op": "rest",
+     "path": "/api/history/period?filter_entity_id=light.kitchen&end_time=2026-11-22T16:16:21.480757%2B00:00"
+    },
+    {
+     "op": "rest",
+     "path": "/api/history/period/2026-11-22T18:23:01.480757+00:00?filter_entity_id=light.kitchen"
+    },
+    {
+     "op": "rest",
+     "path": "/api/history/period/2026-11-22T15:21:21.480757+00:00"
+    },
+    {
+     "op": "rest",
+     "path": "/api/history/period/2026-11-22T15:21:21.480757+00:00?filter_entity_id="
+    },
+    {
+     "op": "rest",
+     "path": "/api/history/period/2026-11-22T15:21:21.480757+00:00?filter_entity_id=not%20valid"
+    },
+    {
+     "op": "rest",
+     "path": "/api/history/period/nope?filter_entity_id=light.kitchen"
+    },
+    {
+     "op": "rest",
+     "path": "/api/history/period/2026-11-22T15:21:21.480757+00:00?filter_entity_id=light.kitchen&end_time=nope"
+    },
+    {
+     "op": "rest",
+     "path": "/api/history/period/2026-11-22T14:53:01.480757+00:00?filter_entity_id=light.kitchen&end_time=2026-11-22T15:09:41.480757%2B00:00"
+    },
+    {
+     "op": "rest",
+     "path": "/api/history/period/2026-11-22T07:21:21.480757?filter_entity_id=light.kitchen"
+    },
+    {
+     "op": "call",
+     "fn": "state_changes_during_period",
+     "start": 7300,
+     "entity_id": "light.kitchen"
+    },
+    {
+     "op": "call",
+     "fn": "state_changes_during_period",
+     "start": 7300,
+     "entity_id": "light.kitchen",
+     "descending": true,
+     "limit": 2
+    },
+    {
+     "op": "call",
+     "fn": "state_changes_during_period",
+     "start": 7300,
+     "entity_id": "light.kitchen",
+     "limit": 2
+    },
+    {
+     "op": "call",
+     "fn": "state_changes_during_period",
+     "start": 4500,
+     "end": 2500,
+     "entity_id": "light.kitchen",
+     "no_attributes": true
+    },
+    {
+     "op": "call",
+     "fn": "state_changes_during_period",
+     "start": 4500,
+     "entity_id": "light.kitchen",
+     "include_start_time_state": false
+    },
+    {
+     "op": "call",
+     "fn": "state_changes_during_period",
+     "start": 4500,
+     "entity_id": "sensor.nope"
+    },
+    {
+     "op": "call",
+     "fn": "get_last_state_changes",
+     "number": 1,
+     "entity_id": "light.kitchen"
+    },
+    {
+     "op": "call",
+     "fn": "get_last_state_changes",
+     "number": 3,
+     "entity_id": "Light.Kitchen"
+    },
+    {
+     "op": "call",
+     "fn": "get_last_state_changes",
+     "number": 2,
+     "entity_id": "sensor.nope"
+    }
+   ],
+   "now": 1795368181.480757,
+   "tz": "US/Pacific",
+   "results": [
+    [
+     {
+      "id": 1,
+      "type": "result",
+      "success": true,
+      "result": {
+       "light.kitchen": [
+        {
+         "s": "on",
+         "a": {
+          "friendly_name": "Kitchen",
+          "brightness": 200
+         },
+         "lu": 1795360981.480757
+        },
+        {
+         "s": "off",
+         "a": {
+          "friendly_name": "Kitchen",
+          "brightness": 200
+         },
+         "lu": 1795363181.230757
+        },
+        {
+         "s": "on",
+         "a": {
+          "friendly_name": "Kitchen",
+          "brightness": 200
+         },
+         "lu": 1795365181.480757
+        }
+       ],
+       "sensor.temp": [
+        {
+         "s": "20",
+         "a": {
+          "unit_of_measurement": "°C",
+          "friendly_name": "Temp",
+          "state_class": "measurement"
+         },
+         "lu": 1795361081.480757
+        },
+        {
+         "s": "21.5",
+         "a": {
+          "unit_of_measurement": "°C",
+          "friendly_name": "Temp",
+          "state_class": "measurement"
+         },
+         "lu": 1795364181.480757
+        }
+       ],
+       "climate.hvac": [
+        {
+         "s": "heat",
+         "a": {
+          "friendly_name": "HVAC",
+          "temperature": 20,
+          "hvac_modes": [
+           "heat",
+           "off"
+          ]
+         },
+         "lu": 1795361131.480757
+        },
+        {
+         "s": "heat",
+         "a": {
+          "friendly_name": "HVAC",
+          "temperature": 21,
+          "hvac_modes": [
+           "heat",
+           "off"
+          ]
+         },
+         "lu": 1795362180.980757
+        }
+       ],
+       "input_datetime.alarm": [
+        {
+         "s": "07:00:00",
+         "a": {
+          "friendly_name": "Alarm",
+          "has_date": false,
+          "has_time": true
+         },
+         "lu": 1795361681.480757
+        },
+        {
+         "s": "07:30:00",
+         "a": {
+          "friendly_name": "Alarm",
+          "has_date": false,
+          "has_time": true
+         },
+         "lu": 1795363381.480757
+        }
+       ]
+      }
+     }
+    ],
+    [
+     {
+      "id": 2,
+      "type": "result",
+      "success": true,
+      "result": {
+       "light.kitchen": [
+        {
+         "s": "on",
+         "a": {
+          "friendly_name": "Kitchen",
+          "brightness": 200
+         },
+         "lu": 1795360981.480757
+        },
+        {
+         "s": "off",
+         "lu": 1795363181.230757
+        },
+        {
+         "s": "on",
+         "lu": 1795365181.480757
+        }
+       ],
+       "sensor.temp": [
+        {
+         "s": "20",
+         "a": {
+          "unit_of_measurement": "°C",
+          "friendly_name": "Temp",
+          "state_class": "measurement"
+         },
+         "lu": 1795361081.480757
+        },
+        {
+         "s": "21.5",
+         "lu": 1795364181.480757
+        }
+       ],
+       "climate.hvac": [
+        {
+         "s": "heat",
+         "a": {
+          "friendly_name": "HVAC",
+          "temperature": 20,
+          "hvac_modes": [
+           "heat",
+           "off"
+          ]
+         },
+         "lu": 1795361131.480757
+        },
+        {
+         "s": "heat",
+         "a": {
+          "friendly_name": "HVAC",
+          "temperature": 21,
+          "hvac_modes": [
+           "heat",
+           "off"
+          ]
+         },
+         "lu": 1795362180.980757
+        }
+       ],
+       "input_datetime.alarm": [
+        {
+         "s": "07:00:00",
+         "a": {
+          "friendly_name": "Alarm",
+          "has_date": false,
+          "has_time": true
+         },
+         "lu": 1795361681.480757
+        },
+        {
+         "s": "07:30:00",
+         "a": {
+          "friendly_name": "Alarm",
+          "has_date": false,
+          "has_time": true
+         },
+         "lu": 1795363381.480757
+        }
+       ]
+      }
+     }
+    ],
+    [
+     {
+      "id": 3,
+      "type": "result",
+      "success": true,
+      "result": {
+       "light.kitchen": [
+        {
+         "s": "on",
+         "lu": 1795360981.480757
+        },
+        {
+         "s": "off",
+         "lu": 1795363181.230757
+        },
+        {
+         "s": "on",
+         "lu": 1795365181.480757
+        }
+       ],
+       "sensor.temp": [
+        {
+         "s": "20",
+         "lu": 1795361081.480757
+        },
+        {
+         "s": "21.5",
+         "lu": 1795364181.480757
+        }
+       ],
+       "climate.hvac": [
+        {
+         "s": "heat",
+         "a": {},
+         "lu": 1795361131.480757
+        },
+        {
+         "s": "heat",
+         "a": {},
+         "lu": 1795362180.980757
+        }
+       ],
+       "input_datetime.alarm": [
+        {
+         "s": "07:00:00",
+         "a": {},
+         "lu": 1795361681.480757
+        },
+        {
+         "s": "07:30:00",
+         "a": {},
+         "lu": 1795363381.480757
+        }
+       ]
+      }
+     }
+    ],
+    [
+     {
+      "id": 4,
+      "type": "result",
+      "success": true,
+      "result": {
+       "light.kitchen": [
+        {
+         "s": "on",
+         "a": {
+          "friendly_name": "Kitchen",
+          "brightness": 200
+         },
+         "lu": 1795360981.480757
+        },
+        {
+         "s": "on",
+         "a": {
+          "friendly_name": "Kitchen",
+          "brightness": 100
+         },
+         "lu": 1795361181.480757,
+         "lc": 1795360981.480757
+        },
+        {
+         "s": "off",
+         "a": {
+          "friendly_name": "Kitchen",
+          "brightness": 200
+         },
+         "lu": 1795363181.230757
+        },
+        {
+         "s": "on",
+         "a": {
+          "friendly_name": "Kitchen",
+          "brightness": 200
+         },
+         "lu": 1795365181.480757
+        },
+        {
+         "s": "on",
+         "a": {},
+         "lu": 1795366181.480757,
+         "lc": 1795365181.480757
+        }
+       ],
+       "sensor.temp": [
+        {
+         "s": "20",
+         "a": {
+          "unit_of_measurement": "°C",
+          "friendly_name": "Temp",
+          "state_class": "measurement"
+         },
+         "lu": 1795361081.480757
+        },
+        {
+         "s": "20",
+         "a": {
+          "unit_of_measurement": "°C",
+          "friendly_name": "Temp 2",
+          "state_class": "measurement"
+         },
+         "lu": 1795361281.480757,
+         "lc": 1795361081.480757
+        },
+        {
+         "s": "21.5",
+         "a": {
+          "unit_of_measurement": "°C",
+          "friendly_name": "Temp",
+          "state_class": "measurement"
+         },
+         "lu": 1795364181.480757
+        }
+       ],
+       "climate.hvac": [
+        {
+         "s": "heat",
+         "a": {
+          "friendly_name": "HVAC",
+          "temperature": 20,
+          "hvac_modes": [
+           "heat",
+           "off"
+          ]
+         },
+         "lu": 1795361131.480757
+        },
+        {
+         "s": "heat",
+         "a": {
+          "friendly_name": "HVAC",
+          "temperature": 21,
+          "hvac_modes": [
+           "heat",
+           "off"
+          ]
+         },
+         "lu": 1795362180.980757,
+         "lc": 1795361131.480757
+        }
+       ],
+       "input_datetime.alarm": [
+        {
+         "s": "07:00:00",
+         "a": {
+          "friendly_name": "Alarm",
+          "has_date": false,
+          "has_time": true
+         },
+         "lu": 1795361681.480757
+        },
+        {
+         "s": "07:30:00",
+         "a": {
+          "friendly_name": "Alarm",
+          "has_date": false,
+          "has_time": true
+         },
+         "lu": 1795363381.480757
+        }
+       ]
+      }
+     }
+    ],
+    [
+     {
+      "id": 5,
+      "type": "result",
+      "success": true,
+      "result": {
+       "light.kitchen": [
+        {
+         "s": "on",
+         "a": {},
+         "lu": 1795360981.480757
+        },
+        {
+         "s": "on",
+         "a": {},
+         "lu": 1795361181.480757,
+         "lc": 1795360981.480757
+        },
+        {
+         "s": "off",
+         "a": {},
+         "lu": 1795363181.230757
+        },
+        {
+         "s": "on",
+         "a": {},
+         "lu": 1795365181.480757
+        },
+        {
+         "s": "on",
+         "a": {},
+         "lu": 1795366181.480757,
+         "lc": 1795365181.480757
+        }
+       ],
+       "sensor.temp": [
+        {
+         "s": "20",
+         "a": {},
+         "lu": 1795361081.480757
+        },
+        {
+         "s": "20",
+         "a": {},
+         "lu": 1795361281.480757,
+         "lc": 1795361081.480757
+        },
+        {
+         "s": "21.5",
+         "a": {},
+         "lu": 1795364181.480757
+        }
+       ],
+       "climate.hvac": [
+        {
+         "s": "heat",
+         "a": {},
+         "lu": 1795361131.480757
+        },
+        {
+         "s": "heat",
+         "a": {},
+         "lu": 1795362180.980757,
+         "lc": 1795361131.480757
+        }
+       ],
+       "input_datetime.alarm": [
+        {
+         "s": "07:00:00",
+         "a": {},
+         "lu": 1795361681.480757
+        },
+        {
+         "s": "07:30:00",
+         "a": {},
+         "lu": 1795363381.480757
+        }
+       ]
+      }
+     }
+    ],
+    [
+     {
+      "id": 6,
+      "type": "result",
+      "success": true,
+      "result": {
+       "light.kitchen": [
+        {
+         "s": "on",
+         "a": {
+          "friendly_name": "Kitchen",
+          "brightness": 100
+         },
+         "lu": 1795362181.480757
+        },
+        {
+         "s": "off",
+         "a": {
+          "friendly_name": "Kitchen",
+          "brightness": 200
+         },
+         "lu": 1795363181.230757
+        }
+       ],
+       "sensor.temp": [
+        {
+         "s": "20",
+         "a": {
+          "unit_of_measurement": "°C",
+          "friendly_name": "Temp 2",
+          "state_class": "measurement"
+         },
+         "lu": 1795362181.480757
+        },
+        {
+         "s": "21.5",
+         "a": {
+          "unit_of_measurement": "°C",
+          "friendly_name": "Temp",
+          "state_class": "measurement"
+         },
+         "lu": 1795364181.480757
+        }
+       ],
+       "climate.hvac": [
+        {
+         "s": "heat",
+         "a": {
+          "friendly_name": "HVAC",
+          "temperature": 21,
+          "hvac_modes": [
+           "heat",
+           "off"
+          ]
+         },
+         "lu": 1795362181.480757
+        }
+       ],
+       "input_datetime.alarm": [
+        {
+         "s": "07:00:00",
+         "a": {
+          "friendly_name": "Alarm",
+          "has_date": false,
+          "has_time": true
+         },
+         "lu": 1795362181.480757
+        },
+        {
+         "s": "07:30:00",
+         "a": {
+          "friendly_name": "Alarm",
+          "has_date": false,
+          "has_time": true
+         },
+         "lu": 1795363381.480757
+        }
+       ]
+      }
+     }
+    ],
+    [
+     {
+      "id": 7,
+      "type": "result",
+      "success": true,
+      "result": {
+       "light.kitchen": [
+        {
+         "s": "on",
+         "a": {
+          "friendly_name": "Kitchen",
+          "brightness": 100
+         },
+         "lu": 1795362181.480757
+        },
+        {
+         "s": "off",
+         "lu": 1795363181.230757
+        }
+       ],
+       "sensor.temp": [
+        {
+         "s": "20",
+         "a": {
+          "unit_of_measurement": "°C",
+          "friendly_name": "Temp 2",
+          "state_class": "measurement"
+         },
+         "lu": 1795362181.480757
+        },
+        {
+         "s": "21.5",
+         "lu": 1795364181.480757
+        }
+       ],
+       "climate.hvac": [
+        {
+         "s": "heat",
+         "a": {
+          "friendly_name": "HVAC",
+          "temperature": 21,
+          "hvac_modes": [
+           "heat",
+           "off"
+          ]
+         },
+         "lu": 1795362181.480757
+        }
+       ],
+       "input_datetime.alarm": [
+        {
+         "s": "07:00:00",
+         "a": {
+          "friendly_name": "Alarm",
+          "has_date": false,
+          "has_time": true
+         },
+         "lu": 1795362181.480757
+        },
+        {
+         "s": "07:30:00",
+         "a": {
+          "friendly_name": "Alarm",
+          "has_date": false,
+          "has_time": true
+         },
+         "lu": 1795363381.480757
+        }
+       ]
+      }
+     }
+    ],
+    [
+     {
+      "id": 8,
+      "type": "result",
+      "success": true,
+      "result": {
+       "light.kitchen": [
+        {
+         "s": "off",
+         "a": {
+          "friendly_name": "Kitchen",
+          "brightness": 200
+         },
+         "lu": 1795363181.230757
+        },
+        {
+         "s": "on",
+         "a": {
+          "friendly_name": "Kitchen",
+          "brightness": 200
+         },
+         "lu": 1795365181.480757
+        }
+       ],
+       "sensor.temp": [
+        {
+         "s": "21.5",
+         "a": {
+          "unit_of_measurement": "°C",
+          "friendly_name": "Temp",
+          "state_class": "measurement"
+         },
+         "lu": 1795364181.480757
+        }
+       ],
+       "input_datetime.alarm": [
+        {
+         "s": "07:30:00",
+         "a": {
+          "friendly_name": "Alarm",
+          "has_date": false,
+          "has_time": true
+         },
+         "lu": 1795363381.480757
+        }
+       ]
+      }
+     }
+    ],
+    [
+     {
+      "id": 9,
+      "type": "result",
+      "success": true,
+      "result": {
+       "light.kitchen": [
+        {
+         "s": "off",
+         "a": {
+          "friendly_name": "Kitchen",
+          "brightness": 200
+         },
+         "lu": 1795363681.480757
+        },
+        {
+         "s": "on",
+         "a": {
+          "friendly_name": "Kitchen",
+          "brightness": 200
+         },
+         "lu": 1795365181.480757
+        }
+       ]
+      }
+     }
+    ],
+    [
+     {
+      "id": 10,
+      "type": "result",
+      "success": true,
+      "result": {
+       "light.kitchen": [
+        {
+         "s": "off",
+         "a": {},
+         "lu": 1795363681.480757
+        },
+        {
+         "s": "on",
+         "a": {},
+         "lu": 1795365181.480757
+        },
+        {
+         "s": "on",
+         "a": {},
+         "lu": 1795366181.480757,
+         "lc": 1795365181.480757
+        }
+       ]
+      }
+     }
+    ],
+    [
+     {
+      "id": 11,
+      "type": "result",
+      "success": true,
+      "result": {
+       "light.kitchen": [
+        {
+         "s": "off",
+         "a": {
+          "friendly_name": "Kitchen",
+          "brightness": 200
+         },
+         "lu": 1795363681.480757
+        },
+        {
+         "s": "on",
+         "lu": 1795365181.480757
+        }
+       ]
+      }
+     }
+    ],
+    [
+     {
+      "id": 12,
+      "type": "result",
+      "success": true,
+      "result": {}
+     }
+    ],
+    [
+     {
+      "id": 13,
+      "type": "result",
+      "success": true,
+      "result": {
+       "sensor.empty": [
+        {
+         "s": "",
+         "a": {},
+         "lu": 1795366681.480757
+        }
+       ]
+      }
+     }
+    ],
+    [
+     {
+      "id": 14,
+      "type": "result",
+      "success": true,
+      "result": {}
+     }
+    ],
+    [
+     {
+      "id": 15,
+      "type": "result",
+      "success": true,
+      "result": {
+       "light.kitchen": [
+        {
+         "s": "on",
+         "a": {},
+         "lu": 1795367181.480757
+        }
+       ]
+      }
+     }
+    ],
+    [
+     {
+      "id": 16,
+      "type": "result",
+      "success": true,
+      "result": {}
+     }
+    ],
+    [
+     {
+      "id": 17,
+      "type": "result",
+      "success": true,
+      "result": {}
+     }
+    ],
+    [
+     {
+      "id": 18,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_start_time",
+       "message": "Invalid start_time"
+      }
+     }
+    ],
+    [
+     {
+      "id": 19,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_end_time",
+       "message": "Invalid end_time"
+      }
+     }
+    ],
+    [
+     {
+      "id": 20,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_entity_ids",
+       "message": "Invalid entity_ids"
+      }
+     }
+    ],
+    [
+     {
+      "id": 21,
+      "type": "result",
+      "success": true,
+      "result": {}
+     }
+    ],
+    [
+     {
+      "id": 22,
+      "type": "result",
+      "success": true,
+      "result": {}
+     }
+    ],
+    [
+     {
+      "id": 23,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "unknown_error",
+       "message": "Unknown error"
+      }
+     }
+    ],
+    [
+     {
+      "id": 24,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "required key not provided at 'start_time'. Got None"
+      }
+     }
+    ],
+    [
+     {
+      "id": 25,
+      "type": "result",
+      "success": true,
+      "result": {
+       "light.kitchen": [
+        {
+         "s": "on",
+         "a": {
+          "friendly_name": "Kitchen",
+          "brightness": 200
+         },
+         "lu": 1795360981.480757
+        },
+        {
+         "s": "off",
+         "a": {
+          "friendly_name": "Kitchen",
+          "brightness": 200
+         },
+         "lu": 1795363181.230757
+        },
+        {
+         "s": "on",
+         "a": {
+          "friendly_name": "Kitchen",
+          "brightness": 200
+         },
+         "lu": 1795365181.480757
+        }
+       ]
+      }
+     }
+    ],
+    {
+     "status": 200,
+     "body": [
+      [
+       {
+        "entity_id": "light.kitchen",
+        "state": "on",
+        "attributes": {
+         "friendly_name": "Kitchen",
+         "brightness": 200
+        },
+        "last_changed": "2026-11-22T15:23:01.480757+00:00",
+        "last_updated": "2026-11-22T15:23:01.480757+00:00"
+       },
+       {
+        "entity_id": "light.kitchen",
+        "state": "off",
+        "attributes": {
+         "friendly_name": "Kitchen",
+         "brightness": 200
+        },
+        "last_changed": "2026-11-22T15:59:41.230757+00:00",
+        "last_updated": "2026-11-22T15:59:41.230757+00:00"
+       },
+       {
+        "entity_id": "light.kitchen",
+        "state": "on",
+        "attributes": {
+         "friendly_name": "Kitchen",
+         "brightness": 200
+        },
+        "last_changed": "2026-11-22T16:33:01.480757+00:00",
+        "last_updated": "2026-11-22T16:33:01.480757+00:00"
+       }
+      ],
+      [
+       {
+        "entity_id": "sensor.temp",
+        "state": "20",
+        "attributes": {
+         "unit_of_measurement": "°C",
+         "friendly_name": "Temp",
+         "state_class": "measurement"
+        },
+        "last_changed": "2026-11-22T15:24:41.480757+00:00",
+        "last_updated": "2026-11-22T15:24:41.480757+00:00"
+       },
+       {
+        "entity_id": "sensor.temp",
+        "state": "21.5",
+        "attributes": {
+         "unit_of_measurement": "°C",
+         "friendly_name": "Temp",
+         "state_class": "measurement"
+        },
+        "last_changed": "2026-11-22T16:16:21.480757+00:00",
+        "last_updated": "2026-11-22T16:16:21.480757+00:00"
+       }
+      ]
+     ]
+    },
+    {
+     "status": 200,
+     "body": [
+      [
+       {
+        "entity_id": "light.kitchen",
+        "state": "on",
+        "attributes": {
+         "friendly_name": "Kitchen",
+         "brightness": 200
+        },
+        "last_changed": "2026-11-22T15:23:01.480757+00:00",
+        "last_updated": "2026-11-22T15:23:01.480757+00:00"
+       },
+       {
+        "state": "off",
+        "last_changed": "2026-11-22T15:59:41.230757+00:00"
+       },
+       {
+        "state": "on",
+        "last_changed": "2026-11-22T16:33:01.480757+00:00"
+       }
+      ]
+     ]
+    },
+    {
+     "status": 200,
+     "body": [
+      [
+       {
+        "entity_id": "light.kitchen",
+        "state": "on",
+        "attributes": {},
+        "last_changed": "2026-11-22T15:23:01.480757+00:00",
+        "last_updated": "2026-11-22T15:23:01.480757+00:00"
+       },
+       {
+        "entity_id": "light.kitchen",
+        "state": "on",
+        "attributes": {},
+        "last_changed": "2026-11-22T15:23:01.480757+00:00",
+        "last_updated": "2026-11-22T15:26:21.480757+00:00"
+       },
+       {
+        "entity_id": "light.kitchen",
+        "state": "off",
+        "attributes": {},
+        "last_changed": "2026-11-22T15:59:41.230757+00:00",
+        "last_updated": "2026-11-22T15:59:41.230757+00:00"
+       },
+       {
+        "entity_id": "light.kitchen",
+        "state": "on",
+        "attributes": {},
+        "last_changed": "2026-11-22T16:33:01.480757+00:00",
+        "last_updated": "2026-11-22T16:33:01.480757+00:00"
+       },
+       {
+        "entity_id": "light.kitchen",
+        "state": "on",
+        "attributes": {},
+        "last_changed": "2026-11-22T16:33:01.480757+00:00",
+        "last_updated": "2026-11-22T16:49:41.480757+00:00"
+       }
+      ],
+      [
+       {
+        "entity_id": "climate.hvac",
+        "state": "heat",
+        "attributes": {},
+        "last_changed": "2026-11-22T15:25:31.480757+00:00",
+        "last_updated": "2026-11-22T15:25:31.480757+00:00"
+       },
+       {
+        "entity_id": "climate.hvac",
+        "state": "heat",
+        "attributes": {},
+        "last_changed": "2026-11-22T15:25:31.480757+00:00",
+        "last_updated": "2026-11-22T15:43:00.980757+00:00"
+       }
+      ]
+     ]
+    },
+    {
+     "status": 200,
+     "body": [
+      [
+       {
+        "entity_id": "light.kitchen",
+        "state": "on",
+        "attributes": {
+         "friendly_name": "Kitchen",
+         "brightness": 100
+        },
+        "last_changed": "2026-11-22T15:43:01.480757+00:00",
+        "last_updated": "2026-11-22T15:43:01.480757+00:00"
+       },
+       {
+        "entity_id": "light.kitchen",
+        "state": "off",
+        "attributes": {
+         "friendly_name": "Kitchen",
+         "brightness": 200
+        },
+        "last_changed": "2026-11-22T15:59:41.230757+00:00",
+        "last_updated": "2026-11-22T15:59:41.230757+00:00"
+       }
+      ],
+      [
+       {
+        "entity_id": "sensor.temp",
+        "state": "20",
+        "attributes": {
+         "unit_of_measurement": "°C",
+         "friendly_name": "Temp 2",
+         "state_class": "measurement"
+        },
+        "last_changed": "2026-11-22T15:43:01.480757+00:00",
+        "last_updated": "2026-11-22T15:43:01.480757+00:00"
+       },
+       {
+        "entity_id": "sensor.temp",
+        "state": "21.5",
+        "attributes": {
+         "unit_of_measurement": "°C",
+         "friendly_name": "Temp",
+         "state_class": "measurement"
+        },
+        "last_changed": "2026-11-22T16:16:21.480757+00:00",
+        "last_updated": "2026-11-22T16:16:21.480757+00:00"
+       }
+      ]
+     ]
+    },
+    {
+     "status": 200,
+     "body": [
+      [
+       {
+        "entity_id": "light.kitchen",
+        "state": "off",
+        "attributes": {
+         "friendly_name": "Kitchen",
+         "brightness": 200
+        },
+        "last_changed": "2026-11-22T15:59:41.230757+00:00",
+        "last_updated": "2026-11-22T15:59:41.230757+00:00"
+       },
+       {
+        "entity_id": "light.kitchen",
+        "state": "on",
+        "attributes": {
+         "friendly_name": "Kitchen",
+         "brightness": 200
+        },
+        "last_changed": "2026-11-22T16:33:01.480757+00:00",
+        "last_updated": "2026-11-22T16:33:01.480757+00:00"
+       }
+      ]
+     ]
+    },
+    {
+     "status": 200,
+     "body": [
+      [
+       {
+        "entity_id": "light.kitchen",
+        "state": "on",
+        "attributes": {},
+        "last_changed": "2026-11-22T15:23:01.480757+00:00",
+        "last_updated": "2026-11-22T15:23:01.480757+00:00"
+       },
+       {
+        "state": "off",
+        "last_changed": "2026-11-22T15:59:41.230757+00:00"
+       },
+       {
+        "state": "on",
+        "last_changed": "2026-11-22T16:33:01.480757+00:00"
+       }
+      ],
+      [
+       {
+        "entity_id": "input_datetime.alarm",
+        "state": "07:00:00",
+        "attributes": {},
+        "last_changed": "2026-11-22T15:34:41.480757+00:00",
+        "last_updated": "2026-11-22T15:34:41.480757+00:00"
+       },
+       {
+        "entity_id": "input_datetime.alarm",
+        "state": "07:30:00",
+        "attributes": {},
+        "last_changed": "2026-11-22T16:03:01.480757+00:00",
+        "last_updated": "2026-11-22T16:03:01.480757+00:00"
+       }
+      ]
+     ]
+    },
+    {
+     "status": 200,
+     "body": [
+      [
+       {
+        "entity_id": "light.kitchen",
+        "state": "on",
+        "attributes": {
+         "friendly_name": "Kitchen",
+         "brightness": 200
+        },
+        "last_changed": "2026-11-22T15:23:01.480757+00:00",
+        "last_updated": "2026-11-22T15:23:01.480757+00:00"
+       },
+       {
+        "entity_id": "light.kitchen",
+        "state": "off",
+        "attributes": {
+         "friendly_name": "Kitchen",
+         "brightness": 200
+        },
+        "last_changed": "2026-11-22T15:59:41.230757+00:00",
+        "last_updated": "2026-11-22T15:59:41.230757+00:00"
+       }
+      ]
+     ]
+    },
+    {
+     "status": 200,
+     "body": []
+    },
+    {
+     "status": 400,
+     "body": {
+      "message": "filter_entity_id is missing"
+     }
+    },
+    {
+     "status": 400,
+     "body": {
+      "message": "filter_entity_id is missing"
+     }
+    },
+    {
+     "status": 400,
+     "body": {
+      "message": "Invalid filter_entity_id"
+     }
+    },
+    {
+     "status": 400,
+     "body": {
+      "message": "Invalid datetime"
+     }
+    },
+    {
+     "status": 400,
+     "body": {
+      "message": "Invalid end_time"
+     }
+    },
+    {
+     "status": 200,
+     "body": []
+    },
+    {
+     "status": 200,
+     "body": [
+      [
+       {
+        "entity_id": "light.kitchen",
+        "state": "on",
+        "attributes": {
+         "friendly_name": "Kitchen",
+         "brightness": 200
+        },
+        "last_changed": "2026-11-22T15:23:01.480757+00:00",
+        "last_updated": "2026-11-22T15:23:01.480757+00:00"
+       },
+       {
+        "entity_id": "light.kitchen",
+        "state": "off",
+        "attributes": {
+         "friendly_name": "Kitchen",
+         "brightness": 200
+        },
+        "last_changed": "2026-11-22T15:59:41.230757+00:00",
+        "last_updated": "2026-11-22T15:59:41.230757+00:00"
+       },
+       {
+        "entity_id": "light.kitchen",
+        "state": "on",
+        "attributes": {
+         "friendly_name": "Kitchen",
+         "brightness": 200
+        },
+        "last_changed": "2026-11-22T16:33:01.480757+00:00",
+        "last_updated": "2026-11-22T16:33:01.480757+00:00"
+       }
+      ]
+     ]
+    },
+    {
+     "light.kitchen": [
+      {
+       "entity_id": "light.kitchen",
+       "state": "on",
+       "attributes": {
+        "friendly_name": "Kitchen",
+        "brightness": 200
+       },
+       "last_changed": "2026-11-22T15:23:01.480757+00:00",
+       "last_updated": "2026-11-22T15:23:01.480757+00:00",
+       "last_reported": "2026-11-22T15:23:01.480757+00:00"
+      },
+      {
+       "entity_id": "light.kitchen",
+       "state": "off",
+       "attributes": {
+        "friendly_name": "Kitchen",
+        "brightness": 200
+       },
+       "last_changed": "2026-11-22T15:59:41.230757+00:00",
+       "last_updated": "2026-11-22T15:59:41.230757+00:00",
+       "last_reported": "2026-11-22T15:59:41.230757+00:00"
+      },
+      {
+       "entity_id": "light.kitchen",
+       "state": "on",
+       "attributes": {
+        "friendly_name": "Kitchen",
+        "brightness": 200
+       },
+       "last_changed": "2026-11-22T16:33:01.480757+00:00",
+       "last_updated": "2026-11-22T16:33:01.480757+00:00",
+       "last_reported": "2026-11-22T16:33:01.480757+00:00"
+      }
+     ]
+    },
+    {
+     "light.kitchen": [
+      {
+       "entity_id": "light.kitchen",
+       "state": "on",
+       "attributes": {
+        "friendly_name": "Kitchen",
+        "brightness": 200
+       },
+       "last_changed": "2026-11-22T16:33:01.480757+00:00",
+       "last_updated": "2026-11-22T16:33:01.480757+00:00",
+       "last_reported": "2026-11-22T16:33:01.480757+00:00"
+      },
+      {
+       "entity_id": "light.kitchen",
+       "state": "off",
+       "attributes": {
+        "friendly_name": "Kitchen",
+        "brightness": 200
+       },
+       "last_changed": "2026-11-22T15:59:41.230757+00:00",
+       "last_updated": "2026-11-22T15:59:41.230757+00:00",
+       "last_reported": "2026-11-22T15:59:41.230757+00:00"
+      }
+     ]
+    },
+    {
+     "light.kitchen": [
+      {
+       "entity_id": "light.kitchen",
+       "state": "on",
+       "attributes": {
+        "friendly_name": "Kitchen",
+        "brightness": 200
+       },
+       "last_changed": "2026-11-22T15:23:01.480757+00:00",
+       "last_updated": "2026-11-22T15:23:01.480757+00:00",
+       "last_reported": "2026-11-22T15:23:01.480757+00:00"
+      },
+      {
+       "entity_id": "light.kitchen",
+       "state": "off",
+       "attributes": {
+        "friendly_name": "Kitchen",
+        "brightness": 200
+       },
+       "last_changed": "2026-11-22T15:59:41.230757+00:00",
+       "last_updated": "2026-11-22T15:59:41.230757+00:00",
+       "last_reported": "2026-11-22T15:59:41.230757+00:00"
+      }
+     ]
+    },
+    {
+     "light.kitchen": [
+      {
+       "entity_id": "light.kitchen",
+       "state": "off",
+       "attributes": {},
+       "last_changed": "2026-11-22T16:08:01.480757+00:00",
+       "last_updated": "2026-11-22T16:08:01.480757+00:00",
+       "last_reported": "2026-11-22T16:08:01.480757+00:00"
+      },
+      {
+       "entity_id": "light.kitchen",
+       "state": "on",
+       "attributes": {},
+       "last_changed": "2026-11-22T16:33:01.480757+00:00",
+       "last_updated": "2026-11-22T16:33:01.480757+00:00",
+       "last_reported": "2026-11-22T16:33:01.480757+00:00"
+      }
+     ]
+    },
+    {
+     "light.kitchen": [
+      {
+       "entity_id": "light.kitchen",
+       "state": "on",
+       "attributes": {
+        "friendly_name": "Kitchen",
+        "brightness": 200
+       },
+       "last_changed": "2026-11-22T16:33:01.480757+00:00",
+       "last_updated": "2026-11-22T16:33:01.480757+00:00",
+       "last_reported": "2026-11-22T16:33:01.480757+00:00"
+      }
+     ]
+    },
+    {},
+    {
+     "light.kitchen": [
+      {
+       "entity_id": "light.kitchen",
+       "state": "on",
+       "attributes": {},
+       "last_changed": "2026-11-22T16:49:41.480757+00:00",
+       "last_updated": "2026-11-22T16:49:41.480757+00:00",
+       "last_reported": "2026-11-22T16:49:41.480757+00:00"
+      }
+     ]
+    },
+    {},
+    {}
+   ],
+   "logs": []
+  },
+  "stream": {
+   "config": {},
+   "ops": [
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "Kitchen",
+      "brightness": 200
+     },
+     "time": 1795360989.337825
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.temp",
+     "state": "20",
+     "attributes": {
+      "unit_of_measurement": "°C",
+      "friendly_name": "Temp",
+      "state_class": "measurement"
+     },
+     "time": 1795361089.337825
+    },
+    {
+     "op": "set",
+     "entity_id": "climate.hvac",
+     "state": "heat",
+     "attributes": {
+      "friendly_name": "HVAC",
+      "temperature": 20,
+      "hvac_modes": [
+       "heat",
+       "off"
+      ]
+     },
+     "time": 1795361139.337825
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "Kitchen",
+      "brightness": 100
+     },
+     "time": 1795361189.337825
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.temp",
+     "state": "20",
+     "attributes": {
+      "unit_of_measurement": "°C",
+      "friendly_name": "Temp 2",
+      "state_class": "measurement"
+     },
+     "time": 1795361289.337825
+    },
+    {
+     "op": "set",
+     "entity_id": "input_datetime.alarm",
+     "state": "07:00:00",
+     "attributes": {
+      "friendly_name": "Alarm",
+      "has_date": false,
+      "has_time": true
+     },
+     "time": 1795361689.337825
+    },
+    {
+     "op": "set",
+     "entity_id": "climate.hvac",
+     "state": "heat",
+     "attributes": {
+      "friendly_name": "HVAC",
+      "temperature": 21,
+      "hvac_modes": [
+       "heat",
+       "off"
+      ]
+     },
+     "time": 1795362188.837825
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "off",
+     "attributes": {
+      "friendly_name": "Kitchen",
+      "brightness": 200
+     },
+     "time": 1795363189.087825
+    },
+    {
+     "op": "set",
+     "entity_id": "input_datetime.alarm",
+     "state": "07:30:00",
+     "attributes": {
+      "friendly_name": "Alarm",
+      "has_date": false,
+      "has_time": true
+     },
+     "time": 1795363389.337825
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.temp",
+     "state": "21.5",
+     "attributes": {
+      "unit_of_measurement": "°C",
+      "friendly_name": "Temp",
+      "state_class": "measurement"
+     },
+     "time": 1795364189.337825
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "Kitchen",
+      "brightness": 200
+     },
+     "time": 1795365189.337825
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "on",
+     "attributes": {},
+     "time": 1795366189.337825
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.empty",
+     "state": "",
+     "time": 1795366689.337825
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/stream",
+      "start_time": "2026-11-22T15:21:29.337825+00:00",
+      "end_time": "2026-11-22T16:24:49.337825+00:00",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp",
+       "climate.hvac",
+       "input_datetime.alarm"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/stream",
+      "start_time": "2026-11-22T15:21:29.337825+00:00",
+      "end_time": "2026-11-22T16:24:49.337825+00:00",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp",
+       "climate.hvac",
+       "input_datetime.alarm"
+      ],
+      "minimal_response": true,
+      "no_attributes": true
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/stream",
+      "start_time": "2026-11-22T17:06:29.337825+00:00",
+      "end_time": "2026-11-22T17:14:49.337825+00:00",
+      "entity_ids": [
+       "light.kitchen"
+      ],
+      "include_start_time_state": false
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/stream",
+      "start_time": "2026-11-22T14:53:09.337825+00:00",
+      "end_time": "2026-11-22T15:09:49.337825+00:00",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp",
+       "climate.hvac",
+       "input_datetime.alarm"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/stream",
+      "start_time": "2026-11-22T15:21:29.337825+00:00",
+      "entity_ids": [
+       "sensor.nope"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/stream",
+      "start_time": "2026-11-22T18:23:09.337825+00:00",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp",
+       "climate.hvac",
+       "input_datetime.alarm"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/stream",
+      "start_time": "2026-11-22T16:33:09.337825+00:00",
+      "end_time": "2026-11-22T16:16:29.337825+00:00",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp",
+       "climate.hvac",
+       "input_datetime.alarm"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/stream",
+      "start_time": "2026-11-22T16:33:09.337825+00:00",
+      "end_time": "nope",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp",
+       "climate.hvac",
+       "input_datetime.alarm"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/stream",
+      "start_time": "2026-11-22T16:33:09.337825+00:00",
+      "entity_ids": [
+       "not valid"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/stream",
+      "start_time": "2026-11-22T16:08:09.337825+00:00",
+      "entity_ids": [
+       "light.kitchen",
+       "climate.hvac",
+       "sensor.temp"
+      ],
+      "no_attributes": true
+     }
+    },
+    {
+     "op": "live",
+     "sets": [
+      {
+       "entity_id": "light.kitchen",
+       "state": "off",
+       "attributes": {
+        "friendly_name": "Kitchen",
+        "brightness": 200
+       },
+       "time": 1795368289.337825
+      },
+      {
+       "entity_id": "light.kitchen",
+       "state": "off",
+       "attributes": {
+        "friendly_name": "Kitchen",
+        "brightness": 1
+       },
+       "time": 1795368290.337825
+      },
+      {
+       "entity_id": "climate.hvac",
+       "state": "heat",
+       "attributes": {
+        "friendly_name": "HVAC",
+        "temperature": 22,
+        "hvac_modes": [
+         "heat",
+         "off"
+        ]
+       },
+       "time": 1795368291.337825
+      },
+      {
+       "entity_id": "switch.other",
+       "state": "on",
+       "time": 1795368292.337825
+      }
+     ]
+    },
+    {
+     "op": "unsub"
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "history/stream",
+      "start_time": "2026-11-22T17:21:29.337825+00:00",
+      "entity_ids": [
+       "light.kitchen",
+       "sensor.temp"
+      ],
+      "significant_changes_only": false
+     }
+    },
+    {
+     "op": "live",
+     "sets": [
+      {
+       "entity_id": "light.kitchen",
+       "state": "off",
+       "attributes": {
+        "friendly_name": "Kitchen",
+        "brightness": 2
+       },
+       "time": 1795368389.337825
+      },
+      {
+       "entity_id": "sensor.temp",
+       "state": "22",
+       "attributes": {
+        "unit_of_measurement": "°C",
+        "friendly_name": "Temp",
+        "state_class": "measurement"
+       },
+       "time": 1795368390.337825
+      }
+     ]
+    },
+    {
+     "op": "unsub"
+    }
+   ],
+   "now": 1795368189.337825,
+   "tz": "US/Pacific",
+   "results": [
+    [
+     {
+      "id": 1,
+      "type": "result",
+      "success": true,
+      "result": null
+     },
+     {
+      "id": 1,
+      "type": "event",
+      "event": {
+       "states": {
+        "light.kitchen": [
+         {
+          "s": "on",
+          "a": {
+           "friendly_name": "Kitchen",
+           "brightness": 200
+          },
+          "lu": 1795360989.337825
+         },
+         {
+          "s": "off",
+          "a": {
+           "friendly_name": "Kitchen",
+           "brightness": 200
+          },
+          "lu": 1795363189.087825
+         }
+        ],
+        "sensor.temp": [
+         {
+          "s": "20",
+          "a": {
+           "unit_of_measurement": "°C",
+           "friendly_name": "Temp",
+           "state_class": "measurement"
+          },
+          "lu": 1795361089.337825
+         },
+         {
+          "s": "21.5",
+          "a": {
+           "unit_of_measurement": "°C",
+           "friendly_name": "Temp",
+           "state_class": "measurement"
+          },
+          "lu": 1795364189.337825
+         }
+        ],
+        "climate.hvac": [
+         {
+          "s": "heat",
+          "a": {
+           "friendly_name": "HVAC",
+           "temperature": 20,
+           "hvac_modes": [
+            "heat",
+            "off"
+           ]
+          },
+          "lu": 1795361139.337825
+         },
+         {
+          "s": "heat",
+          "a": {
+           "friendly_name": "HVAC",
+           "temperature": 21,
+           "hvac_modes": [
+            "heat",
+            "off"
+           ]
+          },
+          "lu": 1795362188.837825
+         }
+        ],
+        "input_datetime.alarm": [
+         {
+          "s": "07:00:00",
+          "a": {
+           "friendly_name": "Alarm",
+           "has_date": false,
+           "has_time": true
+          },
+          "lu": 1795361689.337825
+         },
+         {
+          "s": "07:30:00",
+          "a": {
+           "friendly_name": "Alarm",
+           "has_date": false,
+           "has_time": true
+          },
+          "lu": 1795363389.337825
+         }
+        ]
+       },
+       "start_time": 1795360889.337825,
+       "end_time": 1795364189.337825
+      }
+     }
+    ],
+    [
+     {
+      "id": 2,
+      "type": "result",
+      "success": true,
+      "result": null
+     },
+     {
+      "id": 2,
+      "type": "event",
+      "event": {
+       "states": {
+        "light.kitchen": [
+         {
+          "s": "on",
+          "lu": 1795360989.337825
+         },
+         {
+          "s": "off",
+          "lu": 1795363189.087825
+         }
+        ],
+        "sensor.temp": [
+         {
+          "s": "20",
+          "lu": 1795361089.337825
+         },
+         {
+          "s": "21.5",
+          "lu": 1795364189.337825
+         }
+        ],
+        "climate.hvac": [
+         {
+          "s": "heat",
+          "a": {},
+          "lu": 1795361139.337825
+         },
+         {
+          "s": "heat",
+          "a": {},
+          "lu": 1795362188.837825
+         }
+        ],
+        "input_datetime.alarm": [
+         {
+          "s": "07:00:00",
+          "a": {},
+          "lu": 1795361689.337825
+         },
+         {
+          "s": "07:30:00",
+          "a": {},
+          "lu": 1795363389.337825
+         }
+        ]
+       },
+       "start_time": 1795360889.337825,
+       "end_time": 1795364189.337825
+      }
+     }
+    ],
+    [
+     {
+      "id": 3,
+      "type": "result",
+      "success": true,
+      "result": null
+     },
+     {
+      "id": 3,
+      "type": "event",
+      "event": {
+       "states": {},
+       "start_time": 1795367189.337825,
+       "end_time": 1795367689.337825
+      }
+     }
+    ],
+    [
+     {
+      "id": 4,
+      "type": "result",
+      "success": true,
+      "result": null
+     },
+     {
+      "id": 4,
+      "type": "event",
+      "event": {
+       "states": {},
+       "start_time": 1795359189.337825,
+       "end_time": 1795360189.337825
+      }
+     }
+    ],
+    [
+     {
+      "id": 5,
+      "type": "result",
+      "success": true,
+      "result": null
+     },
+     {
+      "id": 5,
+      "type": "event",
+      "event": {
+       "states": {},
+       "start_time": 1795360889.337825,
+       "end_time": "<now>"
+      }
+     },
+     {
+      "id": 5,
+      "type": "event",
+      "event": {
+       "states": {},
+       "start_time": 1795360889.337826,
+       "end_time": "<now>"
+      }
+     }
+    ],
+    [
+     {
+      "id": 6,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_start_time",
+       "message": "Invalid start_time"
+      }
+     }
+    ],
+    [
+     {
+      "id": 7,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_end_time",
+       "message": "Invalid end_time"
+      }
+     }
+    ],
+    [
+     {
+      "id": 8,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_end_time",
+       "message": "Invalid end_time"
+      }
+     }
+    ],
+    [
+     {
+      "id": 9,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_entity_ids",
+       "message": "Invalid entity_ids"
+      }
+     }
+    ],
+    [
+     {
+      "id": 10,
+      "type": "result",
+      "success": true,
+      "result": null
+     },
+     {
+      "id": 10,
+      "type": "event",
+      "event": {
+       "states": {
+        "light.kitchen": [
+         {
+          "s": "off",
+          "a": {},
+          "lu": 1795363689.337825
+         },
+         {
+          "s": "on",
+          "a": {},
+          "lu": 1795365189.337825
+         }
+        ],
+        "climate.hvac": [
+         {
+          "s": "heat",
+          "a": {},
+          "lu": 1795363689.337825
+         }
+        ],
+        "sensor.temp": [
+         {
+          "s": "20",
+          "a": {},
+          "lu": 1795363689.337825
+         },
+         {
+          "s": "21.5",
+          "a": {},
+          "lu": 1795364189.337825
+         }
+        ]
+       },
+       "start_time": 1795363689.337825,
+       "end_time": 1795365189.337825
+      }
+     }
+    ],
+    [
+     {
+      "id": 10,
+      "type": "event",
+      "event": {
+       "states": {
+        "light.kitchen": [
+         {
+          "s": "off",
+          "lu": 1795368289.337825
+         }
+        ],
+        "climate.hvac": [
+         {
+          "s": "heat",
+          "a": {
+           "friendly_name": "HVAC",
+           "temperature": 22,
+           "hvac_modes": [
+            "heat",
+            "off"
+           ]
+          },
+          "lu": 1795368291.337825,
+          "lc": 1795361139.337825
+         }
+        ]
+       }
+      }
+     }
+    ],
+    [
+     {
+      "id": 11,
+      "type": "result",
+      "success": true,
+      "result": null
+     }
+    ],
+    [
+     {
+      "id": 12,
+      "type": "result",
+      "success": true,
+      "result": null
+     },
+     {
+      "id": 12,
+      "type": "event",
+      "event": {
+       "states": {
+        "light.kitchen": [
+         {
+          "s": "on",
+          "a": {},
+          "lu": 1795368089.337825
+         }
+        ],
+        "sensor.temp": [
+         {
+          "s": "21.5",
+          "a": {
+           "unit_of_measurement": "°C",
+           "friendly_name": "Temp",
+           "state_class": "measurement"
+          },
+          "lu": 1795368089.337825
+         }
+        ]
+       },
+       "start_time": 1795368089.337825,
+       "end_time": 1795368089.337825
+      }
+     }
+    ],
+    [
+     {
+      "id": 12,
+      "type": "event",
+      "event": {
+       "states": {
+        "light.kitchen": [
+         {
+          "s": "off",
+          "a": {
+           "friendly_name": "Kitchen",
+           "brightness": 2
+          },
+          "lu": 1795368389.337825,
+          "lc": 1795368289.337825
+         }
+        ],
+        "sensor.temp": [
+         {
+          "s": "22",
+          "a": {
+           "unit_of_measurement": "°C",
+           "friendly_name": "Temp",
+           "state_class": "measurement"
+          },
+          "lu": 1795368390.337825
+         }
+        ]
+       }
+      }
+     }
+    ],
+    [
+     {
+      "id": 13,
+      "type": "result",
+      "success": true,
+      "result": null
+     }
+    ]
+   ],
+   "logs": []
+  }
+ }
+}
