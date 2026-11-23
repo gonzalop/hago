@@ -38,3 +38,22 @@ func (e *BadIdentityError) Error() string {
 func (e *BadIdentityError) Unwrap() error {
 	return e.Err
 }
+
+// InvalidPSKError wraps ErrInvalidPSK with the server's advertised name and MAC
+// from the Noise ServerHello (available even when the PSK handshake fails).
+type InvalidPSKError struct {
+	ReceivedName string
+	ReceivedMAC  string
+	Cause        error
+}
+
+func (e *InvalidPSKError) Error() string {
+	if e.Cause != nil {
+		return fmt.Sprintf("%s: %v", ErrInvalidPSK, e.Cause)
+	}
+	return ErrInvalidPSK.Error()
+}
+
+func (e *InvalidPSKError) Unwrap() error {
+	return ErrInvalidPSK
+}

@@ -32,6 +32,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/counter"
 	"github.com/gonzalop/hago/internal/components/deviceautomation"
 	"github.com/gonzalop/hago/internal/components/energy"
+	"github.com/gonzalop/hago/internal/components/esphome"
 	"github.com/gonzalop/hago/internal/components/fileupload"
 	"github.com/gonzalop/hago/internal/components/group"
 	"github.com/gonzalop/hago/internal/components/history"
@@ -95,6 +96,8 @@ const VersionFile = ".HA_VERSION"
 type Instance struct {
 	// MQTT is the mqtt integration (nil when Offline).
 	MQTT *mqtt.MQTT
+	// ESPHome is the esphome integration (nil when Offline).
+	ESPHome *esphome.ESPHome
 	// Zeroconf is the zeroconf discovery integration (nil unless HTTP and configured/default_config).
 	Zeroconf *zeroconf.Zeroconf
 	// SSDP is the ssdp discovery integration (nil unless HTTP and configured/default_config).
@@ -485,6 +488,7 @@ func Start(o Options) (*Instance, error) {
 				in.Stop(context.Background())
 				return nil, err
 			}
+			var esp *esphome.ESPHome
 			mq := mqtt.Register(mqtt.Options{Entities: m, Auth: am, WS: in.WS, ConfigEntries: entries, Issues: reg.Issues,
 				Config: yamlCfg, Load: loadYAML, Uploads: uploads, Template: templates, Fake: o.MQTTFake, OnSetup: func() {
 					// mqtt depends on file_upload.
@@ -494,6 +498,9 @@ func Start(o Options) (*Instance, error) {
 						} else {
 							extra = append(extra, c)
 						}
+					}
+					if esp != nil {
+						esp.SetupMQTTDiscovery()
 					}
 				}})
 			in.MQTT = mq
@@ -507,6 +514,20 @@ func Start(o Options) (*Instance, error) {
 					entries.SkipDomain(mqtt.Domain)
 				}
 			}
+			esp = esphome.Register(esphome.Options{
+				Hass:          h,
+				ConfigEntries: entries,
+				Registries:    reg,
+				Templates:     templates,
+				Zeroconf:      in.Zeroconf,
+				MQTT:          in.MQTT,
+				Log:           o.Log,
+			})
+			in.ESPHome = esp
+			if len(entries.Entries(esphome.Domain, false, false)) > 0 {
+				extra = append(extra, esphome.Domain)
+			}
+			esp.SetupMQTTDiscovery()
 		}
 		// The entity domains with a section, and their platform entries
 		// (a platform's integration, such as template, is set up first).

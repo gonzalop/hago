@@ -822,6 +822,16 @@ type DeviceInfo struct {
 	ViaDeviceID   Opt[*string]
 }
 
+// ChildDeviceInfo holds the arguments of GetOrCreateChild.
+type ChildDeviceInfo struct {
+	ConfigSubentryID Opt[*string]
+	DisabledBy       Opt[*string]
+	Identifiers      [][2]string
+	Name             Opt[*string]
+	ParentDeviceID   string
+	SuggestedArea    Opt[*string]
+}
+
 func validateConfigurationURL(o Opt[*string]) error {
 	v, ok := o.Get()
 	if !ok || v == nil {
@@ -959,6 +969,97 @@ func (dr *DeviceRegistry) GetOrCreate(configEntryID string, info DeviceInfo) (*D
 	u.isNew = isNew
 	var evs []evt
 	res, err := dr.updateLocked(device.ID, u, &evs)
+	if err != nil && placeholder != nil {
+		dr.drop(placeholder)
+	}
+	dr.mu.Unlock()
+	if saveDeleted || len(evs) > 0 {
+		dr.scheduleSave()
+	}
+	dr.r.fireAll(evs)
+	if err != nil {
+		return nil, err
+	}
+	return cp(res), nil
+}
+
+// GetOrCreateChild returns the child device of the config entry matching
+// identifiers, creating (or restoring a deleted) one if needed, and updates it.
+func (dr *DeviceRegistry) GetOrCreateChild(configEntryID string, info ChildDeviceInfo) (*DeviceEntry, error) {
+	entry := dr.r.configEntry(configEntryID)
+	if entry == nil {
+		return nil, haError("Can't link device to unknown config entry %s", configEntryID)
+	}
+	if v, ok := info.ConfigSubentryID.Get(); ok && v != nil && !slices.Contains(entry.Subentries, *v) {
+		return nil, haError("Config entry %s has no subentry %s", configEntryID, *v)
+	}
+	if len(info.Identifiers) == 0 {
+		return nil, deviceInfoError(entry.Domain, "child device info must include at least one identifier")
+	}
+	identifiers := pairUnion(nil, info.Identifiers)
+
+	var suggestedAreaID *string
+	if sa, _ := info.SuggestedArea.Get(); sa != nil && *sa != "" {
+		dr.mu.RLock()
+		existing := dr.childByIdentifierLocked(identifiers, configEntryID) != nil ||
+			dr.deletedMatchLocked(identifiers, nil, configEntryID, entry.Domain) != nil
+		dr.mu.RUnlock()
+		if !existing {
+			a, err := dr.r.Areas.GetOrCreate(*sa)
+			if err != nil {
+				return nil, err
+			}
+			suggestedAreaID = &a.ID
+		}
+	}
+
+	now := dr.r.now()
+	dr.mu.Lock()
+	if dr.devices[info.ParentDeviceID] == nil {
+		dr.mu.Unlock()
+		return nil, deviceInfoError(entry.Domain, fmt.Sprintf("parent_device_id %s is not a registered main device", info.ParentDeviceID))
+	}
+	if d := dr.getEntryLocked(identifiers, nil, &configEntryID); d != nil {
+		dr.mu.Unlock()
+		return nil, deviceInfoError(entry.Domain, fmt.Sprintf("identifiers %s overlap with those of device %s", sortedRepr(identifiers), d.ID))
+	}
+	device := dr.childByIdentifierLocked(identifiers, configEntryID)
+	u := ChildDeviceUpdate{
+		Name:           info.Name,
+		NewIdentifiers: Set(identifiers),
+	}
+	var placeholder *DeviceEntry
+	if device == nil {
+		sub := (*string)(nil)
+		if v, ok := info.ConfigSubentryID.Get(); ok {
+			sub = v
+		}
+		if del := dr.deletedMatchLocked(identifiers, nil, configEntryID, entry.Domain); del != nil {
+			dr.dropDeleted(del.ID)
+			disabled, _ := info.DisabledBy.Get()
+			device = del.toDeviceEntry(entry, sub, disabled, now)
+			device.ParentDeviceID = info.ParentDeviceID
+		} else {
+			device = &DeviceEntry{
+				AreaID:           suggestedAreaID,
+				ConfigEntryID:    configEntryID,
+				ConfigSubentryID: sub,
+				ParentDeviceID:   info.ParentDeviceID,
+				CreatedAt:        now,
+				ModifiedAt:       now,
+				ID:               randomHex(),
+			}
+			u.DisabledBy = info.DisabledBy
+		}
+		placeholder = device
+		dr.put(device)
+		if n, _ := u.Name.Get(); n == nil || *n == "" {
+			u.Name = Str(entry.Title)
+		}
+	}
+	saveDeleted := dr.purgeCollidingDeletedLocked(device, identifiers, nil)
+	var evs []evt
+	res, err := dr.updateChildLocked(device.ID, u, &evs)
 	if err != nil && placeholder != nil {
 		dr.drop(placeholder)
 	}

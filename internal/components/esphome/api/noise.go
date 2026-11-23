@@ -224,7 +224,7 @@ func dialNoiseClient(conn net.Conn, psk [32]byte, expectedName, expectedMAC stri
 	if hsResp[0] != 0x00 {
 		explanation := string(hsResp[1:])
 		if explanation == "Handshake MAC failure" {
-			return nil, ErrInvalidPSK
+			return nil, &InvalidPSKError{ReceivedName: serverName, ReceivedMAC: serverMAC}
 		}
 		return nil, fmt.Errorf("esphome/api: noise handshake failed: %s", explanation)
 	}
@@ -248,7 +248,7 @@ func dialNoiseClient(conn net.Conn, psk [32]byte, expectedName, expectedMAC stri
 		return nil, err
 	}
 	if _, err := sym.decryptAndHash(m2[32:]); err != nil {
-		return nil, fmt.Errorf("%w: %w", ErrInvalidPSK, err)
+		return nil, &InvalidPSKError{ReceivedName: serverName, ReceivedMAC: serverMAC, Cause: err}
 	}
 
 	enc, dec, err := sym.split()

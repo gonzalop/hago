@@ -88,3 +88,4 @@ energy
 # Stage 7 discovery
 zeroconf
 ssdp
+esphome

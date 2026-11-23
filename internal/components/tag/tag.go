@@ -276,13 +276,45 @@ func (e *Entity) WillRemoveFromHass(context.Context) {
 	e.t.mu.Unlock()
 }
 
+// EventTagScanned is fired when a tag is scanned.
+const EventTagScanned = "tag_scanned"
+
+var tagInstances sync.Map // *core.Hass -> *tags
+
+// ScanTag records a tag scan (async_scan_tag), updating the tag's last_scanned
+// timestamp and firing EventTagScanned.
+func ScanTag(h *core.Hass, tagID, deviceID string) error {
+	now := h.Clock.Now().UTC().Format("2006-01-02T15:04:05.000000+00:00")
+	if v, ok := tagInstances.Load(h); ok {
+		t := v.(*tags)
+		upd := pyval.DictOf(lastScanned, now)
+		if deviceID != "" {
+			_ = upd.Set("device_id", deviceID)
+		}
+		if t.coll.Item(tagID) != nil {
+			if _, err := t.coll.Update(tagID, upd); err != nil {
+				return err
+			}
+		} else {
+			_ = upd.Set("tag_id", tagID)
+			if _, err := t.coll.Create(upd); err != nil {
+				return err
+			}
+		}
+	}
+	data := pyval.DictOf("tag_id", tagID)
+	if deviceID != "" {
+		_ = data.Set("device_id", deviceID)
+	}
+	return h.Bus.Fire(EventTagScanned, data, core.OriginLocal, nil)
+}
+
 // Setup sets up the component (async_setup).
 //
-// shortcut: async_scan_tag (the tag_scanned event and the last scan
-// update) arrives with its callers, mobile_app and ESPHome; the tag
-// trigger waits for automations.
+// shortcut: the tag trigger waits for automations.
 func Setup(m *entity.Manager, ws *wsapi.API) error {
 	t := &tags{m: m, reg: m.Registries().Entities, comp: m.NewComponent(Domain, 0), handlers: map[string]*Entity{}}
+	tagInstances.Store(m.Hass(), t)
 	hooks := collection.Hooks{
 		Create:      t.create,
 		SuggestedID: func(d *pyval.Dict) string { return str(d, "id") },
