@@ -198,6 +198,33 @@ func nilDict(d *pyval.Dict) any {
 	return d
 }
 
+// Refresh is a refresh of async_refresh_issues that create runs inside:
+// the domain's issues whose id match accepts and create did not create
+// (through its argument) are deleted at the end, in the registry's order.
+//
+// shortcut: refreshes don't overlap (HA's newest-refresh-decides and
+// deferred deletes), and issues created other than through create's
+// argument don't count.
+func (ir *IssueRegistry) Refresh(domain string, match func(issueID string) bool,
+	create func(add func(issueID string, o IssueCreate))) {
+	var candidates []string
+	for _, e := range ir.List() {
+		if e.Domain == domain && match(e.IssueID) {
+			candidates = append(candidates, e.IssueID)
+		}
+	}
+	touched := map[string]bool{}
+	create(func(issueID string, o IssueCreate) {
+		touched[issueID] = true
+		_, _ = ir.GetOrCreate(domain, issueID, o)
+	})
+	for _, id := range candidates {
+		if !touched[id] {
+			ir.Delete(domain, id)
+		}
+	}
+}
+
 // Delete deletes an issue; deleting an unknown issue is not an error.
 func (ir *IssueRegistry) Delete(domain, issueID string) {
 	ir.mu.Lock()

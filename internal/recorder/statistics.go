@@ -64,6 +64,9 @@ type StatisticMetaData struct {
 	UnitClass   *string
 	// Unit is unit_of_measurement.
 	Unit *string
+	// HasMean is the legacy has_mean an import gives (nil: NULL); only
+	// a new row stores it.
+	HasMean *bool
 }
 
 // MetaEntry is a (metadata_id, StatisticMetaData) tuple.
@@ -336,6 +339,13 @@ func strArg(s *string) any {
 	return *s
 }
 
+func boolArg(b *bool) any {
+	if b == nil {
+		return nil
+	}
+	return *b
+}
+
 func eqStr(a, b *string) bool { return a == b || (a != nil && b != nil && *a == *b) }
 
 // updateOrAddMeta is StatisticsMetaManager.update_or_add: the metadata
@@ -345,8 +355,9 @@ func (r *Recorder) updateOrAddMeta(ctx context.Context, tx *sql.Tx, m StatisticM
 	o, ok := old[m.StatisticID]
 	if !ok {
 		res, err := tx.ExecContext(ctx, "INSERT INTO statistics_meta (statistic_id, source, unit_of_measurement, unit_class, "+
-			"has_mean, has_sum, name, mean_type) VALUES (?, ?, ?, ?, NULL, ?, ?, ?)",
-			m.StatisticID, m.Source, strArg(m.Unit), strArg(m.UnitClass), m.HasSum, strArg(m.Name), int(m.MeanType))
+			"has_mean, has_sum, name, mean_type) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+			m.StatisticID, m.Source, strArg(m.Unit), strArg(m.UnitClass), boolArg(m.HasMean), m.HasSum, strArg(m.Name),
+			int(m.MeanType))
 		if err != nil {
 			return 0, false, err
 		}

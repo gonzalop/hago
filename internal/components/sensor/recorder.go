@@ -14,6 +14,7 @@ import (
 	"github.com/gonzalop/hago/internal/dtutil"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/recorder"
+	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/units"
 )
 
@@ -65,6 +66,8 @@ type RecorderPlatform struct {
 	mu                                                            sync.Mutex
 	seenDip, warnDip, warnNegative, warnUnsupported, warnUnstable map[string]bool
 	warnMeanChanged                                               map[string]bool
+	// issues is where update_statistics_issues creates its issues.
+	issues *registry.IssueRegistry
 }
 
 // NewRecorderPlatform returns the platform; sourceDomain may be nil.

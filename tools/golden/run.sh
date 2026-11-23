@@ -28,10 +28,10 @@
 #   tools/golden/run.sh recorder [mariadb url]  # testdata/golden/recorder/{sqlite,mariadb}.json,
 #                                  # writer_{sqlite,mariadb}.json, history_{sqlite,mariadb}.json,
 #                                  # logbook_{sqlite,mariadb}.json, statistics_{sqlite,mariadb}.json,
-#                                  # unrecorded.json
+#                                  # statistics_ws_{sqlite,mariadb}.json, unrecorded.json
 #                                  # and internal/recorder/schema_*.sql; the url names a
 #                                  # throwaway MariaDB server (mysql://root:pw@127.0.0.1:3306)
-#   tools/golden/run.sh statistics [mariadb url]  # only statistics_{sqlite,mariadb}.json
+#   tools/golden/run.sh statistics [mariadb url]  # only statistics[_ws]_{sqlite,mariadb}.json
 #   tools/golden/run.sh recorder-interop [mariadb url]  # hago and HA take turns on one database
 #                                  # (internal/recorder TestInterop; MariaDB goldens too with a url)
 #   tools/golden/run.sh all
@@ -645,7 +645,7 @@ run_recorder_interop() {
 		"$VENV/bin/pip" install -q --disable-pip-version-check pymysql==1.1.2
 	fi
 	(cd "$REPO" && HAGO_RECORDER_INTEROP=1 HAGO_MARIADB_URL="${1:-}" HA_CORE="$HA_CORE" VENV="$VENV" \
-		go test -count=1 -v -run 'TestInterop|TestGoldenMariaDB|TestGoldenWriterMariaDB|TestGoldenStatisticsMariaDB' ./internal/recorder ./internal/components/history ./internal/components/logbook ./internal/components/sensor)
+		go test -count=1 -v -run 'TestInterop|TestGoldenMariaDB|TestGoldenWriterMariaDB|TestGoldenStatisticsMariaDB|TestGoldenStatisticsWSMariaDB' ./internal/recorder ./internal/recorder/recorderws ./internal/components/history ./internal/components/logbook ./internal/components/sensor)
 }
 
 run_mqtt_exitcheck() {

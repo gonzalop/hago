@@ -219,6 +219,25 @@ func (r *Recorder) loop() {
 				if !r.compileMissing() {
 					r.q.put(x)
 				}
+			case clearStatisticsTask:
+				r.w.commit()
+				r.runClearStatistics(x)
+			case updateStatisticsMetadataTask:
+				r.w.commit()
+				r.runUpdateStatisticsMetadata(x)
+			case importStatisticsTask:
+				r.w.commit()
+				if !r.runImportStatistics(x) {
+					r.q.put(x)
+				}
+			case adjustStatisticsTask:
+				r.w.commit()
+				if !r.runAdjustStatistics(x) {
+					r.q.put(x)
+				}
+			case changeStatisticsUnitTask:
+				r.w.commit()
+				r.runChangeStatisticsUnit(x)
 			case stopTask:
 				return
 			}

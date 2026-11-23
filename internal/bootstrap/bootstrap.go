@@ -78,6 +78,7 @@ import (
 	"github.com/gonzalop/hago/internal/metadata"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/recorder"
+	"github.com/gonzalop/hago/internal/recorder/recorderws"
 	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/template"
@@ -253,7 +254,7 @@ func Start(o Options) (*Instance, error) {
 		notifySetupError = notifications.NotifySetupError
 		yamlCfg.NotifySetupError = notifications.NotifySetupError
 		if o.Recorder {
-			in.Recorder = setupRecorder(h, yamlCfg, o.Log, notifications, am, m)
+			in.Recorder = setupRecorder(h, yamlCfg, o.Log, notifications, am, m, reg.Issues)
 		}
 		httpYAML, httpOK := yamlCfg.Process(o.Log, httpapi.Domain, httpapi.ConfigSchema(func(m string) { o.Log.Warn(m) }, yamlCfg.Near))
 		httpSection, _ := httpYAML.(*pyval.Dict)
@@ -515,6 +516,10 @@ func Start(o Options) (*Instance, error) {
 			return nil, err
 		}
 		if o.Recorder {
+			if in.Recorder != nil {
+				recorderws.Setup(recorderws.Options{Hass: h, Recorder: in.Recorder, WS: in.WS, Log: o.Log})
+				cfg.Components().Add(recorder.Domain)
+			}
 			setupHistory(h, yamlCfg, o.Log, notifications, in, srv)
 			setupLogbook(h, yamlCfg, o.Log, notifications, in, srv, reg, entries)
 		}
@@ -583,7 +588,7 @@ func Start(o Options) (*Instance, error) {
 // shortcut: "recorder" is not added to the loaded components: the
 // frontend would then call its WS commands, which come with stages 6d-6g.
 func setupRecorder(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notifications *persistentnotification.Notifications,
-	am *auth.Manager, m *entity.Manager) *recorder.Recorder {
+	am *auth.Manager, m *entity.Manager, issues *registry.IssueRegistry) *recorder.Recorder {
 	_, rec := yamlCfg.Data.GetStr(recorder.Domain)
 	_, dc := yamlCfg.Data.GetStr("default_config")
 	// history and logbook depend on the recorder: they set it up without
@@ -617,10 +622,12 @@ func setupRecorder(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notif
 		},
 		State: h.States.Get, TimeZone: h.TimeZone}))
 	// The sensor's recorder platform compiles the statistics.
-	r.RegisterPlatform(sensor.Domain, sensor.NewRecorderPlatform(h, r, log, func(id string) string {
+	sp := sensor.NewRecorderPlatform(h, r, log, func(id string) string {
 		src, _ := m.Source(id)
 		return src.Domain
-	}))
+	})
+	sp.SetIssueRegistry(issues)
+	r.RegisterPlatform(sensor.Domain, sp)
 	r.Start()
 	h.OnFinalWrite(r.Stop)
 	r.SetupServices(func(service string, sch core.ServiceSchema, fn func(*core.ServiceCall) error) {
