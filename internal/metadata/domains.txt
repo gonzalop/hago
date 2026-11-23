@@ -81,3 +81,6 @@ web_rtc
 script
 automation
 device_automation
+
+# Stage 6 recorder
+energy

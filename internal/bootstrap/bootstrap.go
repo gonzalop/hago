@@ -31,6 +31,7 @@ import (
 	configcomp "github.com/gonzalop/hago/internal/components/config"
 	"github.com/gonzalop/hago/internal/components/counter"
 	"github.com/gonzalop/hago/internal/components/deviceautomation"
+	"github.com/gonzalop/hago/internal/components/energy"
 	"github.com/gonzalop/hago/internal/components/fileupload"
 	"github.com/gonzalop/hago/internal/components/group"
 	"github.com/gonzalop/hago/internal/components/history"
@@ -118,7 +119,9 @@ type Instance struct {
 	Frontend *frontend.Frontend
 
 	running time.Time
-	stopReq chan bool
+	// sensorStats is the sensor's recorder platform (for energy).
+	sensorStats *sensor.RecorderPlatform
+	stopReq     chan bool
 }
 
 // StopRequested delivers the homeassistant.stop (false) and restart (true)
@@ -254,7 +257,7 @@ func Start(o Options) (*Instance, error) {
 		notifySetupError = notifications.NotifySetupError
 		yamlCfg.NotifySetupError = notifications.NotifySetupError
 		if o.Recorder {
-			in.Recorder = setupRecorder(h, yamlCfg, o.Log, notifications, am, m, reg.Issues)
+			in.Recorder, in.sensorStats = setupRecorder(h, yamlCfg, o.Log, notifications, am, m, reg.Issues)
 		}
 		httpYAML, httpOK := yamlCfg.Process(o.Log, httpapi.Domain, httpapi.ConfigSchema(func(m string) { o.Log.Warn(m) }, yamlCfg.Near))
 		httpSection, _ := httpYAML.(*pyval.Dict)
@@ -522,6 +525,7 @@ func Start(o Options) (*Instance, error) {
 			}
 			setupHistory(h, yamlCfg, o.Log, notifications, in, srv)
 			setupLogbook(h, yamlCfg, o.Log, notifications, in, srv, reg, entries)
+			setupEnergy(h, yamlCfg, o.Log, notifications, in, reg, cfg)
 		}
 		if _, err := configcomp.Setup(configcomp.Options{Auth: am, Registries: reg, WS: in.WS, Frontend: in.Frontend,
 			Config: cfg, HTTP: srv, ConfigEntries: entries, CheckConfig: func() (string, string) {
@@ -588,7 +592,7 @@ func Start(o Options) (*Instance, error) {
 // shortcut: "recorder" is not added to the loaded components: the
 // frontend would then call its WS commands, which come with stages 6d-6g.
 func setupRecorder(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notifications *persistentnotification.Notifications,
-	am *auth.Manager, m *entity.Manager, issues *registry.IssueRegistry) *recorder.Recorder {
+	am *auth.Manager, m *entity.Manager, issues *registry.IssueRegistry) (*recorder.Recorder, *sensor.RecorderPlatform) {
 	_, rec := yamlCfg.Data.GetStr(recorder.Domain)
 	_, dc := yamlCfg.Data.GetStr("default_config")
 	// history and logbook depend on the recorder: they set it up without
@@ -596,12 +600,12 @@ func setupRecorder(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notif
 	_, hist := yamlCfg.Data.GetStr(history.Domain)
 	_, lb := yamlCfg.Data.GetStr(logbook.Domain)
 	if !rec && !dc && !hist && !lb {
-		return nil
+		return nil, nil
 	}
 	v, ok := yamlCfg.ProcessSetup(log, recorder.Domain, recorder.ConfigSchema(func(m string) { log.Warn(m) }, yamlCfg.Near))
 	sec, _ := v.(*pyval.Dict)
 	if !ok || sec == nil {
-		return nil
+		return nil, nil
 	}
 	r := recorder.New(recorder.OptionsFromConfig(sec, recorder.Options{ConfigDir: h.ConfigDir, Log: log, Now: h.Now,
 		Notify: func(message, title string) { notifications.Create(message, &title, "") },
@@ -636,9 +640,9 @@ func setupRecorder(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notif
 	if !r.WaitReady(context.Background()) {
 		log.Error("Setup failed for 'recorder': Integration failed to initialize.", "logger", "homeassistant.setup")
 		notifications.NotifySetupError(recorder.Domain, metadata.Documentation(recorder.Domain))
-		return nil
+		return nil, nil
 	}
-	return r
+	return r, sp
 }
 
 // setupHistory sets up history when the config has it or default_config:
@@ -663,6 +667,35 @@ func setupHistory(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notifi
 		return
 	}
 	in.Config.Components().Add(history.Domain)
+}
+
+// setupEnergy sets up energy when the config has it or default_config:
+// on the recorder, its dependency (with history and websocket_api).
+//
+// shortcut: the energy section is not validated (HA's
+// empty_config_schema logs an error for one with options).
+func setupEnergy(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notifications *persistentnotification.Notifications,
+	in *Instance, reg *registry.Registries, cfg *coreconfig.Config) {
+	_, en := yamlCfg.Data.GetStr(energy.Domain)
+	_, dc := yamlCfg.Data.GetStr("default_config")
+	if !en && !dc {
+		return
+	}
+	if in.Recorder == nil {
+		log.Error("Unable to set up dependencies of '"+energy.Domain+"'. Setup failed for dependencies: ['"+history.Domain+
+			"', '"+recorder.Domain+"']", "logger", "homeassistant.setup")
+		log.Error("Setup failed for '"+energy.Domain+"': Could not setup dependencies: "+history.Domain+", "+recorder.Domain,
+			"logger", "homeassistant.setup")
+		notifications.NotifySetupError(energy.Domain, metadata.Documentation(energy.Domain))
+		return
+	}
+	if _, err := energy.Setup(energy.Options{Hass: h, Recorder: in.Recorder, WS: in.WS, Frontend: in.Frontend,
+		Entities: in.Entities, Registry: reg.Entities, Sensors: in.sensorStats, Currency: cfg.Currency, Log: log}); err != nil {
+		log.Error("Error during setup of component energy", "logger", "homeassistant.setup", "error", err)
+		return
+	}
+	cfg.Components().Add(energy.Domain)
+	cfg.Components().Add(sensor.Domain + "." + energy.Domain)
 }
 
 // runningProgress is the bootstrap progress kept for late subscribers

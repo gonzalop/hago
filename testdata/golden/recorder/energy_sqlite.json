@@ -1,0 +1,3207 @@
+{
+ "cases": {
+  "energy": {
+   "config": {},
+   "ops": [
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/get_prefs"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/info"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/validate"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/solar_forecast"
+     }
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.grid_in",
+     "state": "10",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "kWh",
+      "device_class": "energy",
+      "friendly_name": "Grid in"
+     },
+     "time": 1795380600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.grid_in",
+     "state": "11.5",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "kWh",
+      "device_class": "energy",
+      "friendly_name": "Grid in"
+     },
+     "time": 1795381800
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.grid_in",
+     "state": "12",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "kWh",
+      "device_class": "energy",
+      "friendly_name": "Grid in"
+     },
+     "time": 1795385400
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.grid_in",
+     "state": "14.25",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "kWh",
+      "device_class": "energy",
+      "friendly_name": "Grid in"
+     },
+     "time": 1795389000
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.grid_out",
+     "state": "1",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "kWh",
+      "device_class": "energy"
+     },
+     "time": 1795380600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.grid_out",
+     "state": "2",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "kWh",
+      "device_class": "energy"
+     },
+     "time": 1795389000
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.co2",
+     "state": "40",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "%"
+     },
+     "time": 1795380600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.co2",
+     "state": "60",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "%"
+     },
+     "time": 1795384900
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.solar",
+     "state": "5",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "kWh",
+      "device_class": "energy"
+     },
+     "time": 1795380600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.solar",
+     "state": "6",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "kWh",
+      "device_class": "energy"
+     },
+     "time": 1795385400
+    },
+    {
+     "op": "compile",
+     "start": 1795381200
+    },
+    {
+     "op": "compile",
+     "start": 1795381500
+    },
+    {
+     "op": "compile",
+     "start": 1795381800
+    },
+    {
+     "op": "compile",
+     "start": 1795382100
+    },
+    {
+     "op": "compile",
+     "start": 1795382400
+    },
+    {
+     "op": "compile",
+     "start": 1795382700
+    },
+    {
+     "op": "compile",
+     "start": 1795383000
+    },
+    {
+     "op": "compile",
+     "start": 1795383300
+    },
+    {
+     "op": "compile",
+     "start": 1795383600
+    },
+    {
+     "op": "compile",
+     "start": 1795383900
+    },
+    {
+     "op": "compile",
+     "start": 1795384200
+    },
+    {
+     "op": "compile",
+     "start": 1795384500
+    },
+    {
+     "op": "compile",
+     "start": 1795384800
+    },
+    {
+     "op": "compile",
+     "start": 1795385100
+    },
+    {
+     "op": "compile",
+     "start": 1795385400
+    },
+    {
+     "op": "compile",
+     "start": 1795385700
+    },
+    {
+     "op": "compile",
+     "start": 1795386000
+    },
+    {
+     "op": "compile",
+     "start": 1795386300
+    },
+    {
+     "op": "compile",
+     "start": 1795386600
+    },
+    {
+     "op": "compile",
+     "start": 1795386900
+    },
+    {
+     "op": "compile",
+     "start": 1795387200
+    },
+    {
+     "op": "compile",
+     "start": 1795387500
+    },
+    {
+     "op": "compile",
+     "start": 1795387800
+    },
+    {
+     "op": "compile",
+     "start": 1795388100
+    },
+    {
+     "op": "compile",
+     "start": 1795388400
+    },
+    {
+     "op": "compile",
+     "start": 1795388700
+    },
+    {
+     "op": "compile",
+     "start": 1795389000
+    },
+    {
+     "op": "compile",
+     "start": 1795389300
+    },
+    {
+     "op": "compile",
+     "start": 1795389600
+    },
+    {
+     "op": "compile",
+     "start": 1795389900
+    },
+    {
+     "op": "compile",
+     "start": 1795390200
+    },
+    {
+     "op": "compile",
+     "start": 1795390500
+    },
+    {
+     "op": "compile",
+     "start": 1795390800
+    },
+    {
+     "op": "compile",
+     "start": 1795391100
+    },
+    {
+     "op": "compile",
+     "start": 1795391400
+    },
+    {
+     "op": "compile",
+     "start": 1795391700
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/fossil_energy_consumption",
+      "start_time": "2026-11-22T21:00:00+00:00",
+      "end_time": "2026-11-23T00:00:00+00:00",
+      "energy_statistic_ids": [
+       "sensor.grid_in",
+       "sensor.solar"
+      ],
+      "co2_statistic_id": "sensor.co2",
+      "period": "hour"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/fossil_energy_consumption",
+      "start_time": "2026-11-22T21:00:00+00:00",
+      "end_time": "2026-11-23T00:00:00+00:00",
+      "energy_statistic_ids": [
+       "sensor.grid_in",
+       "sensor.solar"
+      ],
+      "co2_statistic_id": "sensor.co2",
+      "period": "day"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/fossil_energy_consumption",
+      "start_time": "2026-11-22T21:00:00+00:00",
+      "end_time": "2026-11-23T00:00:00+00:00",
+      "energy_statistic_ids": [
+       "sensor.grid_in",
+       "sensor.solar"
+      ],
+      "co2_statistic_id": "sensor.co2",
+      "period": "month"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/fossil_energy_consumption",
+      "start_time": "2026-11-22T21:00:00+00:00",
+      "end_time": "2026-11-23T00:00:00+00:00",
+      "energy_statistic_ids": [
+       "sensor.grid_in",
+       "sensor.solar"
+      ],
+      "co2_statistic_id": "sensor.co2",
+      "period": "5minute"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/fossil_energy_consumption",
+      "start_time": "2026-11-22T21:00:00+00:00",
+      "end_time": "2026-11-23T00:00:00+00:00",
+      "energy_statistic_ids": [
+       "sensor.grid_in",
+       "sensor.nope"
+      ],
+      "co2_statistic_id": "sensor.co2",
+      "period": "hour"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/fossil_energy_consumption",
+      "start_time": "2026-11-21T21:00:00+00:00",
+      "end_time": "2026-11-23T00:00:00+00:00",
+      "energy_statistic_ids": [],
+      "co2_statistic_id": "sensor.co2",
+      "period": "day"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/fossil_energy_consumption",
+      "start_time": "nope",
+      "end_time": "2026-11-22T22:00:00+00:00",
+      "energy_statistic_ids": [
+       "sensor.grid_in"
+      ],
+      "co2_statistic_id": "sensor.co2",
+      "period": "hour"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/fossil_energy_consumption",
+      "start_time": "2026-11-22T21:00:00+00:00",
+      "end_time": "2026-13-01",
+      "energy_statistic_ids": [
+       "sensor.grid_in"
+      ],
+      "co2_statistic_id": "sensor.co2",
+      "period": "hour"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/fossil_energy_consumption",
+      "start_time": "2026-11-22T21:00:00+00:00",
+      "end_time": "2026-11-22T22:00:00+00:00",
+      "energy_statistic_ids": [
+       "sensor.grid_in"
+      ],
+      "co2_statistic_id": "sensor.co2",
+      "period": "week"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "grid",
+        "stat_energy_from": "sensor.grid_in",
+        "stat_energy_to": "sensor.grid_out",
+        "entity_energy_price": "sensor.price",
+        "number_energy_price": 1,
+        "number_energy_price_export": 0.1,
+        "power_config": {
+         "stat_rate_inverted": "sensor.grid_power"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "grid",
+        "stat_energy_from": "sensor.grid_in",
+        "stat_energy_to": "sensor.grid_out",
+        "entity_energy_price": "sensor.price",
+        "number_energy_price": null,
+        "number_energy_price_export": 1,
+        "power_config": {
+         "stat_rate_inverted": "sensor.grid_power"
+        },
+        "entity_energy_price_export": "sensor.p"
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "home",
+        "stat_energy_to": "sensor.a"
+       },
+       {
+        "type": "home",
+        "stat_energy_to": "sensor.b"
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "wind",
+        "stat_energy_from": "sensor.a"
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "stat_energy_from": "sensor.a"
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "grid"
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "grid",
+        "stat_energy_from": "test:ext",
+        "number_energy_price": 1
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "grid",
+        "stat_energy_from": "sensor.a"
+       },
+       {
+        "type": "grid",
+        "stat_energy_from": "sensor.a"
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "grid",
+        "stat_rate": "sensor.p"
+       },
+       {
+        "type": "grid",
+        "stat_rate": "sensor.p"
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "grid",
+        "power_config": {}
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "grid",
+        "power_config": {
+         "stat_rate": "sensor.a",
+         "stat_rate_inverted": "sensor.b"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "grid",
+        "power_config": {
+         "stat_rate": "sensor.a",
+         "stat_rate_from": "sensor.b",
+         "stat_rate_to": "sensor.c"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "grid",
+        "power_config": {
+         "stat_rate_from": "sensor.b"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "grid",
+        "power_config": {
+         "stat_rate_to_home": "sensor.b"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "battery",
+        "stat_energy_from": "sensor.a"
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "battery",
+        "stat_energy_from": "sensor.a",
+        "stat_energy_to": "sensor.b",
+        "stat_energy_to_home": "sensor.c"
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "battery",
+        "stat_energy_from_grid": "sensor.a"
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "battery",
+        "stat_energy_from_grid": "sensor.bat_in",
+        "stat_energy_to_home": "sensor.bat_out",
+        "power_config": {
+         "stat_rate": "sensor.p"
+        },
+        "capacity": "10"
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "battery",
+        "stat_energy_from_grid": "sensor.bat_in",
+        "stat_energy_to_home": "sensor.bat_out",
+        "power_config": null,
+        "capacity": "10",
+        "stat_rate": "sensor.p"
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "battery",
+        "stat_energy_from_grid": "sensor.bat_in",
+        "stat_energy_to_home": "sensor.bat_out",
+        "power_config": {
+         "stat_rate_to_grid": "sensor.p"
+        },
+        "capacity": "10"
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "battery",
+        "stat_energy_from_grid": "sensor.bat_in",
+        "stat_energy_to_home": "sensor.bat_out",
+        "power_config": {
+         "stat_rate_from_grid": "sensor.bat_in"
+        },
+        "capacity": "10"
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "battery",
+        "stat_energy_from_grid": "sensor.bat_in",
+        "stat_energy_to_home": "sensor.bat_out",
+        "power_config": {
+         "stat_rate_from_grid": "not an entity"
+        },
+        "capacity": "10"
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "battery",
+        "stat_energy_from_grid": "sensor.bat_in",
+        "stat_energy_to_home": "sensor.bat_out",
+        "power_config": {
+         "stat_rate_from_grid": "sensor.bat_p_in",
+         "stat_rate_to_home": "sensor.bat_p_out"
+        },
+        "capacity": "10"
+       },
+       {
+        "type": "battery",
+        "stat_energy_from_grid": "sensor.bat_in",
+        "stat_energy_to_home": "sensor.other",
+        "power_config": {
+         "stat_rate_from_grid": "sensor.bat_p_in",
+         "stat_rate_to_home": "sensor.bat_p_out"
+        },
+        "capacity": "10"
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "battery",
+        "stat_energy_from_grid": "sensor.bat_in",
+        "stat_energy_to_home": "sensor.bat_out",
+        "power_config": {
+         "stat_rate_from_grid": "sensor.bat_p_in",
+         "stat_rate_to_home": "sensor.bat_p_out"
+        },
+        "capacity": 0
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "solar"
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "solar",
+        "stat_energy_from": "sensor.a",
+        "extra": 1
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": "nope"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "device_consumption": [
+       {
+        "name": "x"
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "device_consumption": [
+       {
+        "stat_consumption": 3
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "device_consumption_gas": [
+       {
+        "stat_consumption": "sensor.a",
+        "stat_rate": null
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/get_prefs"
+     }
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.price",
+     "state": "0.25",
+     "attributes": {
+      "unit_of_measurement": "EUR/kWh",
+      "friendly_name": "Price"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.water_price",
+     "state": "2",
+     "attributes": {
+      "unit_of_measurement": "EUR/m³"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.gas",
+     "state": "100",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "m³",
+      "device_class": "gas"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.water",
+     "state": "1000",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "L",
+      "device_class": "water"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.grid_power",
+     "state": "1.5",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "kW",
+      "device_class": "power"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.bat_p_in",
+     "state": "2",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "kW",
+      "device_class": "power"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.bat_p_out",
+     "state": "500",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "W",
+      "device_class": "power"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.bat2_p_out",
+     "state": "1",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "kW",
+      "device_class": "power"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.bat2_p_in",
+     "state": "unknown",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "kW",
+      "device_class": "power"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "grid",
+        "stat_energy_from": "sensor.grid_in",
+        "stat_energy_to": "sensor.grid_out",
+        "entity_energy_price": "sensor.price",
+        "number_energy_price": null,
+        "number_energy_price_export": 0.1,
+        "power_config": {
+         "stat_rate_inverted": "sensor.grid_power"
+        }
+       },
+       {
+        "type": "solar",
+        "stat_energy_from": "sensor.solar",
+        "config_entry_solar_forecast": [
+         "abc"
+        ]
+       },
+       {
+        "type": "battery",
+        "stat_energy_from_grid": "sensor.bat_in",
+        "stat_energy_to_home": "sensor.bat_out",
+        "power_config": {
+         "stat_rate_from_grid": "sensor.bat_p_in",
+         "stat_rate_to_home": "sensor.bat_p_out"
+        },
+        "capacity": "10"
+       },
+       {
+        "type": "battery",
+        "stat_energy_from": "sensor.bat2_out",
+        "stat_energy_to": "sensor.bat2_in",
+        "power_config": {
+         "stat_rate_from": "sensor.bat2_p_out",
+         "stat_rate_to": "sensor.bat2_p_in"
+        }
+       },
+       {
+        "type": "gas",
+        "stat_energy_from": "sensor.gas",
+        "stat_cost": null,
+        "entity_energy_price": null,
+        "number_energy_price": "1.5",
+        "stat_rate": "sensor.gas_flow"
+       },
+       {
+        "type": "water",
+        "stat_energy_from": "sensor.water",
+        "entity_energy_price": "sensor.water_price",
+        "number_energy_price": null
+       },
+       {
+        "type": "home",
+        "stat_energy_to": "sensor.home",
+        "stat_rate": "sensor.home_power",
+        "name": "House"
+       },
+       {
+        "type": "grid",
+        "stat_energy_from": "test:ext",
+        "stat_cost": "test:cost"
+       }
+      ],
+      "device_consumption": [
+       {
+        "stat_consumption": "sensor.washer",
+        "name": "Washer"
+       },
+       {
+        "stat_consumption": "sensor.dryer",
+        "included_in_stat": "sensor.washer"
+       }
+      ],
+      "device_consumption_water": [
+       {
+        "stat_consumption": "sensor.shower"
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/get_prefs"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/info"
+     }
+    },
+    {
+     "op": "entities"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.grid_in_cost"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.grid_out_compensation"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.grid_power_inverted"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.gas_cost"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.water_cost"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.energy_battery_bat_p_in_bat_p_out_net_power"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.energy_battery_bat2_p_out_bat2_p_in_net_power"
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.grid_in",
+     "state": "15",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "kWh",
+      "device_class": "energy",
+      "friendly_name": "Grid in"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.price",
+     "state": "0.5",
+     "attributes": {
+      "unit_of_measurement": "EUR/kWh",
+      "friendly_name": "Price"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.grid_in",
+     "state": "16",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "kWh",
+      "device_class": "energy",
+      "friendly_name": "Grid in"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.grid_out",
+     "state": "4",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "kWh",
+      "device_class": "energy"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.gas",
+     "state": "101.5",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "m³",
+      "device_class": "gas"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.water",
+     "state": "1500",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "L",
+      "device_class": "water"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.water",
+     "state": "2",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "m³",
+      "device_class": "water"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.grid_in",
+     "state": "1",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "kWh",
+      "device_class": "energy",
+      "friendly_name": "Grid in"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.grid_in",
+     "state": "-1",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "kWh",
+      "device_class": "energy",
+      "friendly_name": "Grid in"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.grid_in",
+     "state": "2000",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "Wh",
+      "device_class": "energy",
+      "friendly_name": "Grid in"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.price",
+     "state": "0.5",
+     "attributes": {
+      "unit_of_measurement": "EUR/m³"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.grid_in",
+     "state": "3000",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "Wh",
+      "device_class": "energy",
+      "friendly_name": "Grid in"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.price",
+     "state": "x",
+     "attributes": {
+      "unit_of_measurement": "EUR/kWh",
+      "friendly_name": "Price"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.grid_in",
+     "state": "4000",
+     "attributes": {
+      "state_class": "total_increasing",
+      "unit_of_measurement": "Wh",
+      "device_class": "energy",
+      "friendly_name": "Grid in"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.grid_out",
+     "state": "5",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "kWh",
+      "device_class": "energy"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.grid_out",
+     "state": "6",
+     "attributes": {
+      "unit_of_measurement": "kWh",
+      "device_class": "energy"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.grid_out",
+     "state": "7",
+     "attributes": {
+      "state_class": "total",
+      "unit_of_measurement": "V",
+      "device_class": "energy"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.grid_power",
+     "state": "-3",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "W",
+      "device_class": "power"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.bat2_p_in",
+     "state": "250",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "W",
+      "device_class": "power"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.bat_p_out",
+     "state": "x",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "W",
+      "device_class": "power"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.grid_in_cost"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.grid_out_compensation"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.grid_power_inverted"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.gas_cost"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.water_cost"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.energy_battery_bat_p_in_bat_p_out_net_power"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.energy_battery_bat2_p_out_bat2_p_in_net_power"
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.bat_p_out",
+     "state": "1",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "lm",
+      "device_class": "power"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.energy_battery_bat_p_in_bat_p_out_net_power"
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.home",
+     "state": "-2",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "kWh",
+      "device_class": "energy"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.home_power",
+     "state": "3",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "kWh",
+      "device_class": "energy"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.washer",
+     "state": "unavailable",
+     "attributes": null,
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.dryer",
+     "state": "abc",
+     "attributes": null,
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.shower",
+     "state": "3",
+     "attributes": {
+      "state_class": "total",
+      "unit_of_measurement": "L",
+      "device_class": "gas"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.gas_flow",
+     "state": "3",
+     "attributes": {
+      "state_class": "total",
+      "unit_of_measurement": "x",
+      "device_class": "volume_flow_rate"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.bat_in",
+     "state": "3",
+     "attributes": {
+      "state_class": "total",
+      "unit_of_measurement": "Wh"
+     },
+     "time": 1795395600
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/validate"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/solar_forecast"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "energy_sources": [
+       {
+        "type": "grid",
+        "stat_energy_from": "sensor.grid_in",
+        "stat_energy_to": "sensor.grid_out",
+        "entity_energy_price": "sensor.price",
+        "number_energy_price": null,
+        "number_energy_price_export": 0.1,
+        "power_config": {
+         "stat_rate_inverted": "sensor.grid_power"
+        }
+       },
+       {
+        "type": "gas",
+        "stat_energy_from": "sensor.gas",
+        "stat_cost": "sensor.gas_cost_stat"
+       }
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/info"
+     }
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.grid_in_cost"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.grid_out_compensation"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.grid_power_inverted"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.gas_cost"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.water_cost"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.energy_battery_bat_p_in_bat_p_out_net_power"
+    },
+    {
+     "op": "state",
+     "entity_id": "sensor.energy_battery_bat2_p_out_bat2_p_in_net_power"
+    },
+    {
+     "op": "entities"
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/validate"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/save_prefs",
+      "device_consumption": []
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "energy/get_prefs"
+     }
+    }
+   ],
+   "now": 1795396696.538406,
+   "base": 1795381200,
+   "tz": "US/Pacific",
+   "results": [
+    [
+     {
+      "id": 1,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "not_found",
+       "message": "No prefs"
+      }
+     }
+    ],
+    [
+     {
+      "id": 2,
+      "type": "result",
+      "success": true,
+      "result": {
+       "cost_sensors": {},
+       "solar_forecast_domains": []
+      }
+     }
+    ],
+    [
+     {
+      "id": 3,
+      "type": "result",
+      "success": true,
+      "result": {
+       "energy_sources": [],
+       "device_consumption": [],
+       "device_consumption_water": [],
+       "device_consumption_gas": []
+      }
+     }
+    ],
+    [
+     {
+      "id": 4,
+      "type": "result",
+      "success": true,
+      "result": {}
+     }
+    ],
+    [
+     {
+      "id": 5,
+      "type": "result",
+      "success": true,
+      "result": {
+       "2026-11-22T21:00:00+00:00": 0.6,
+       "2026-11-22T22:00:00+00:00": 0.8916666666666667,
+       "2026-11-22T23:00:00+00:00": 1.35
+      }
+     }
+    ],
+    [
+     {
+      "id": 6,
+      "type": "result",
+      "success": true,
+      "result": {
+       "2026-11-22T08:00:00+00:00": 2.841666666666667
+      }
+     }
+    ],
+    [
+     {
+      "id": 7,
+      "type": "result",
+      "success": true,
+      "result": {
+       "2026-11-01T07:00:00+00:00": 2.841666666666667
+      }
+     }
+    ],
+    [
+     {
+      "id": 8,
+      "type": "result",
+      "success": true,
+      "result": {
+       "2026-11-01T07:00:00+00:00": 2.841666666666667
+      }
+     }
+    ],
+    [
+     {
+      "id": 9,
+      "type": "result",
+      "success": true,
+      "result": {
+       "2026-11-22T21:00:00+00:00": 0.6,
+       "2026-11-22T22:00:00+00:00": 0.2972222222222223,
+       "2026-11-22T23:00:00+00:00": 1.35
+      }
+     }
+    ],
+    [
+     {
+      "id": 10,
+      "type": "result",
+      "success": true,
+      "result": {}
+     }
+    ],
+    [
+     {
+      "id": 11,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_start_time",
+       "message": "Invalid start_time"
+      }
+     }
+    ],
+    [
+     {
+      "id": 12,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_end_time",
+       "message": "Invalid end_time"
+      }
+     }
+    ],
+    [
+     {
+      "id": 13,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "expected '5minute' or 'hour' or 'day' or 'month' at 'period'. Got 'week'"
+      }
+     }
+    ],
+    [
+     {
+      "id": 14,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "Define either an entity or a fixed number for import price at 'energy_sources[0]'. Got {'type': 'grid', 'stat_energy_from': 'sensor.grid_in', 'stat_energy_to': 'sensor.grid_out', 'entity_energy_price': 'sensor.price', 'number_energy_price': 1, 'number_energy_price_export': 0.1, 'power_config': {'stat_rate_inverted': 'sensor.grid_power'}}"
+      }
+     }
+    ],
+    [
+     {
+      "id": 15,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "Define either an entity or a fixed number for export price at 'energy_sources[0]'. Got {'type': 'grid', 'stat_energy_from': 'sensor.grid_in', 'stat_energy_to': 'sensor.grid_out', 'entity_energy_price': 'sensor.price', 'number_energy_price': None, 'number_energy_price_export': 1, 'power_config': {'stat_rate_inverted': 'sensor.grid_power'}, 'entity_energy_price_export': 'sensor.p'}"
+      }
+     }
+    ],
+    [
+     {
+      "id": 16,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "Only one home source is allowed at 'energy_sources'. Got [{'type': 'home', 'stat_energy_to': 'sensor.a'}, {'type': 'home', 'stat_energy_to': 'sensor.b'}]"
+      }
+     }
+    ],
+    [
+     {
+      "id": 17,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "expected type to be one of ['grid', 'solar', 'home', 'battery', 'gas', 'water'] at 'energy_sources[0].type'. Got 'wind'"
+      }
+     }
+    ],
+    [
+     {
+      "id": 18,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "expected type to be one of ['grid', 'solar', 'home', 'battery', 'gas', 'water'] at 'energy_sources[0].type'. Got None"
+      }
+     }
+    ],
+    [
+     {
+      "id": 19,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "Grid must have at least one of: import meter, export meter, or power sensor at 'energy_sources[0]'. Got {'type': 'grid'}"
+      }
+     }
+    ],
+    [
+     {
+      "id": 20,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "Entity or number price is not supported for external statistics. Use stat_cost instead at 'energy_sources[0]'. Got {'type': 'grid', 'stat_energy_from': 'test:ext', 'number_energy_price': 1}"
+      }
+     }
+    ],
+    [
+     {
+      "id": 21,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "Import meter sensor.a is used in multiple grid connections at 'energy_sources'. Got [{'type': 'grid', 'stat_energy_from': 'sensor.a'}, {'type': 'grid', 'stat_energy_from': 'sensor.a'}]"
+      }
+     }
+    ],
+    [
+     {
+      "id": 22,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "Power stat sensor.p is used in multiple grid connections at 'energy_sources'. Got [{'type': 'grid', 'stat_rate': 'sensor.p'}, {'type': 'grid', 'stat_rate': 'sensor.p'}]"
+      }
+     }
+    ],
+    [
+     {
+      "id": 23,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "power_config must have at least one option at 'energy_sources[0].power_config'. Got {}"
+      }
+     }
+    ],
+    [
+     {
+      "id": 24,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "two or more values in the same group of exclusion 'power_source' at 'energy_sources[0].power_config.<power_source>'. Got None"
+      }
+     }
+    ],
+    [
+     {
+      "id": 25,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "power_config must use only one configuration method: stat_rate, stat_rate_inverted, stat_rate_from/stat_rate_to, or battery direction sensors at 'energy_sources[0].power_config'. Got {'stat_rate': 'sensor.a', 'stat_rate_from': 'sensor.b', 'stat_rate_to': 'sensor.c'}"
+      }
+     }
+    ],
+    [
+     {
+      "id": 26,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "some but not all values in the same group of inclusion 'two_sensors' at 'energy_sources[0].power_config.<two_sensors>'. Got None"
+      }
+     }
+    ],
+    [
+     {
+      "id": 27,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "not a valid option, did you mean 'stat_rate_to' or 'stat_rate_from'? at 'energy_sources[0].power_config.stat_rate_to_home'. Got 'sensor.b'"
+      }
+     }
+    ],
+    [
+     {
+      "id": 28,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "some but not all values in the same group of inclusion 'total_energy' at 'energy_sources[0].<total_energy>'. Got None"
+      }
+     }
+    ],
+    [
+     {
+      "id": 29,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "Battery must be measured either in total or per direction at 'energy_sources[0]'. Got {'type': 'battery', 'stat_energy_from': 'sensor.a', 'stat_energy_to': 'sensor.b', 'stat_energy_to_home': 'sensor.c'}"
+      }
+     }
+    ],
+    [
+     {
+      "id": 30,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "Battery needs stat_energy_from and stat_energy_to, or at least one charge and one discharge direction at 'energy_sources[0]'. Got {'type': 'battery', 'stat_energy_from_grid': 'sensor.a'}"
+      }
+     }
+    ],
+    [
+     {
+      "id": 31,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "Battery measured per direction needs direction power at 'energy_sources[0]'. Got {'type': 'battery', 'stat_energy_from_grid': 'sensor.bat_in', 'stat_energy_to_home': 'sensor.bat_out', 'power_config': {'stat_rate': 'sensor.p'}, 'capacity': '10'}"
+      }
+     }
+    ],
+    [
+     {
+      "id": 32,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "expected a mapping at 'energy_sources[0].power_config'. Got None"
+      }
+     }
+    ],
+    [
+     {
+      "id": 33,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "stat_rate_to_grid needs stat_energy_to_grid at 'energy_sources[0]'. Got {'type': 'battery', 'stat_energy_from_grid': 'sensor.bat_in', 'stat_energy_to_home': 'sensor.bat_out', 'power_config': {'stat_rate_to_grid': 'sensor.p'}, 'capacity': '10'}"
+      }
+     }
+    ],
+    [
+     {
+      "id": 34,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "A statistic can only be used once in a battery at 'energy_sources[0]'. Got {'type': 'battery', 'stat_energy_from_grid': 'sensor.bat_in', 'stat_energy_to_home': 'sensor.bat_out', 'power_config': {'stat_rate_from_grid': 'sensor.bat_in'}, 'capacity': '10'}"
+      }
+     }
+    ],
+    [
+     {
+      "id": 35,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "Battery direction power must be an entity at 'energy_sources[0].power_config.stat_rate_from_grid'. Got 'not an entity'"
+      }
+     }
+    ],
+    [
+     {
+      "id": 36,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "Battery statistic sensor.bat_in is used in multiple batteries at 'energy_sources'. Got [{'type': 'battery', 'stat_energy_from_grid': 'sensor.bat_in', 'stat_energy_to_home': 'sensor.bat_out', 'power_config': {'stat_rate_from_grid': 'sensor.bat_p_in', 'stat_rate_to_home': 'sensor.bat_p_out'}, 'capacity': '10'}, {'type': 'battery', 'stat_energy_from_grid': 'sensor.bat_in', 'stat_energy_to_home': 'sensor.other', 'power_config': {'stat_rate_from_grid': 'sensor.bat_p_in', 'stat_rate_to_home': 'sensor.bat_p_out'}, 'capacity': '10'}]"
+      }
+     }
+    ],
+    [
+     {
+      "id": 37,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "value must be higher than 0 at 'energy_sources[0].capacity'. Got 0"
+      }
+     }
+    ],
+    [
+     {
+      "id": 38,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "required key not provided at 'energy_sources[0].stat_energy_from'. Got None"
+      }
+     }
+    ],
+    [
+     {
+      "id": 39,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "not a valid option at 'energy_sources[0].extra'. Got 1"
+      }
+     }
+    ],
+    [
+     {
+      "id": 40,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "expected a list at 'energy_sources'. Got 'nope'"
+      }
+     }
+    ],
+    [
+     {
+      "id": 41,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "required key not provided at 'device_consumption[0].stat_consumption'. Got None"
+      }
+     }
+    ],
+    [
+     {
+      "id": 42,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "expected str at 'device_consumption[0].stat_consumption'. Got 3"
+      }
+     }
+    ],
+    [
+     {
+      "id": 43,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_format",
+       "message": "expected str at 'device_consumption_gas[0].stat_rate'. Got None"
+      }
+     }
+    ],
+    [
+     {
+      "id": 44,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "not_found",
+       "message": "No prefs"
+      }
+     }
+    ],
+    [
+     {
+      "id": 45,
+      "type": "result",
+      "success": true,
+      "result": {
+       "energy_sources": [
+        {
+         "type": "grid",
+         "stat_energy_from": "sensor.grid_in",
+         "stat_energy_to": "sensor.grid_out",
+         "entity_energy_price": "sensor.price",
+         "number_energy_price": null,
+         "number_energy_price_export": 0.1,
+         "power_config": {
+          "stat_rate_inverted": "sensor.grid_power"
+         },
+         "stat_cost": null,
+         "stat_compensation": null,
+         "entity_energy_price_export": null,
+         "stat_rate": "sensor.grid_power_inverted"
+        },
+        {
+         "type": "solar",
+         "stat_energy_from": "sensor.solar",
+         "config_entry_solar_forecast": [
+          "abc"
+         ]
+        },
+        {
+         "type": "battery",
+         "stat_energy_from_grid": "sensor.bat_in",
+         "stat_energy_to_home": "sensor.bat_out",
+         "power_config": {
+          "stat_rate_from_grid": "sensor.bat_p_in",
+          "stat_rate_to_home": "sensor.bat_p_out"
+         },
+         "capacity": 10.0,
+         "stat_rate": "sensor.energy_battery_bat_p_in_bat_p_out_net_power"
+        },
+        {
+         "type": "battery",
+         "stat_energy_from": "sensor.bat2_out",
+         "stat_energy_to": "sensor.bat2_in",
+         "power_config": {
+          "stat_rate_from": "sensor.bat2_p_out",
+          "stat_rate_to": "sensor.bat2_p_in"
+         },
+         "stat_rate": "sensor.energy_battery_bat2_p_out_bat2_p_in_net_power"
+        },
+        {
+         "type": "gas",
+         "stat_energy_from": "sensor.gas",
+         "stat_cost": null,
+         "entity_energy_price": null,
+         "number_energy_price": 1.5,
+         "stat_rate": "sensor.gas_flow"
+        },
+        {
+         "type": "water",
+         "stat_energy_from": "sensor.water",
+         "entity_energy_price": "sensor.water_price",
+         "number_energy_price": null
+        },
+        {
+         "type": "home",
+         "stat_energy_to": "sensor.home",
+         "stat_rate": "sensor.home_power",
+         "name": "House"
+        },
+        {
+         "type": "grid",
+         "stat_energy_from": "test:ext",
+         "stat_cost": "test:cost",
+         "stat_energy_to": null,
+         "entity_energy_price": null,
+         "number_energy_price": null,
+         "stat_compensation": null,
+         "entity_energy_price_export": null,
+         "number_energy_price_export": null
+        }
+       ],
+       "device_consumption": [
+        {
+         "stat_consumption": "sensor.washer",
+         "name": "Washer"
+        },
+        {
+         "stat_consumption": "sensor.dryer",
+         "included_in_stat": "sensor.washer"
+        }
+       ],
+       "device_consumption_water": [
+        {
+         "stat_consumption": "sensor.shower"
+        }
+       ],
+       "device_consumption_gas": []
+      }
+     }
+    ],
+    [
+     {
+      "id": 46,
+      "type": "result",
+      "success": true,
+      "result": {
+       "energy_sources": [
+        {
+         "type": "grid",
+         "stat_energy_from": "sensor.grid_in",
+         "stat_energy_to": "sensor.grid_out",
+         "entity_energy_price": "sensor.price",
+         "number_energy_price": null,
+         "number_energy_price_export": 0.1,
+         "power_config": {
+          "stat_rate_inverted": "sensor.grid_power"
+         },
+         "stat_cost": null,
+         "stat_compensation": null,
+         "entity_energy_price_export": null,
+         "stat_rate": "sensor.grid_power_inverted"
+        },
+        {
+         "type": "solar",
+         "stat_energy_from": "sensor.solar",
+         "config_entry_solar_forecast": [
+          "abc"
+         ]
+        },
+        {
+         "type": "battery",
+         "stat_energy_from_grid": "sensor.bat_in",
+         "stat_energy_to_home": "sensor.bat_out",
+         "power_config": {
+          "stat_rate_from_grid": "sensor.bat_p_in",
+          "stat_rate_to_home": "sensor.bat_p_out"
+         },
+         "capacity": 10.0,
+         "stat_rate": "sensor.energy_battery_bat_p_in_bat_p_out_net_power"
+        },
+        {
+         "type": "battery",
+         "stat_energy_from": "sensor.bat2_out",
+         "stat_energy_to": "sensor.bat2_in",
+         "power_config": {
+          "stat_rate_from": "sensor.bat2_p_out",
+          "stat_rate_to": "sensor.bat2_p_in"
+         },
+         "stat_rate": "sensor.energy_battery_bat2_p_out_bat2_p_in_net_power"
+        },
+        {
+         "type": "gas",
+         "stat_energy_from": "sensor.gas",
+         "stat_cost": null,
+         "entity_energy_price": null,
+         "number_energy_price": 1.5,
+         "stat_rate": "sensor.gas_flow"
+        },
+        {
+         "type": "water",
+         "stat_energy_from": "sensor.water",
+         "entity_energy_price": "sensor.water_price",
+         "number_energy_price": null
+        },
+        {
+         "type": "home",
+         "stat_energy_to": "sensor.home",
+         "stat_rate": "sensor.home_power",
+         "name": "House"
+        },
+        {
+         "type": "grid",
+         "stat_energy_from": "test:ext",
+         "stat_cost": "test:cost",
+         "stat_energy_to": null,
+         "entity_energy_price": null,
+         "number_energy_price": null,
+         "stat_compensation": null,
+         "entity_energy_price_export": null,
+         "number_energy_price_export": null
+        }
+       ],
+       "device_consumption": [
+        {
+         "stat_consumption": "sensor.washer",
+         "name": "Washer"
+        },
+        {
+         "stat_consumption": "sensor.dryer",
+         "included_in_stat": "sensor.washer"
+        }
+       ],
+       "device_consumption_water": [
+        {
+         "stat_consumption": "sensor.shower"
+        }
+       ],
+       "device_consumption_gas": []
+      }
+     }
+    ],
+    [
+     {
+      "id": 47,
+      "type": "result",
+      "success": true,
+      "result": {
+       "cost_sensors": {
+        "sensor.grid_in": "sensor.grid_in_cost",
+        "sensor.grid_out": "sensor.grid_out_compensation",
+        "sensor.gas": "sensor.gas_cost",
+        "sensor.water": "sensor.water_cost"
+       },
+       "solar_forecast_domains": []
+      }
+     }
+    ],
+    [
+     {
+      "entity_id": "sensor.energy_battery_bat2_p_out_bat2_p_in_net_power",
+      "unique_id": "energy_power_battery_combined_sensor_bat2_p_out_sensor_bat2_p_in",
+      "hidden_by": null,
+      "translation_key": "battery_power",
+      "has_entity_name": true,
+      "original_name": null,
+      "original_device_class": "power",
+      "unit_of_measurement": "W",
+      "device_id": null
+     },
+     {
+      "entity_id": "sensor.energy_battery_bat_p_in_bat_p_out_net_power",
+      "unique_id": "energy_power_battery_directions_from_grid=sensor.bat_p_in,to_home=sensor.bat_p_out",
+      "hidden_by": null,
+      "translation_key": "battery_power",
+      "has_entity_name": true,
+      "original_name": null,
+      "original_device_class": "power",
+      "unit_of_measurement": "W",
+      "device_id": null
+     },
+     {
+      "entity_id": "sensor.gas_cost",
+      "unique_id": "sensor.gas_gas_cost",
+      "hidden_by": "integration",
+      "translation_key": "cost",
+      "has_entity_name": true,
+      "original_name": null,
+      "original_device_class": "monetary",
+      "unit_of_measurement": "EUR",
+      "device_id": null
+     },
+     {
+      "entity_id": "sensor.grid_in_cost",
+      "unique_id": "sensor.grid_in_grid_cost",
+      "hidden_by": "integration",
+      "translation_key": "cost",
+      "has_entity_name": true,
+      "original_name": null,
+      "original_device_class": "monetary",
+      "unit_of_measurement": "EUR",
+      "device_id": null
+     },
+     {
+      "entity_id": "sensor.grid_out_compensation",
+      "unique_id": "sensor.grid_out_grid_compensation",
+      "hidden_by": "integration",
+      "translation_key": "compensation",
+      "has_entity_name": true,
+      "original_name": null,
+      "original_device_class": "monetary",
+      "unit_of_measurement": "EUR",
+      "device_id": null
+     },
+     {
+      "entity_id": "sensor.grid_power_inverted",
+      "unique_id": "energy_power_grid_inverted_sensor_grid_power",
+      "hidden_by": null,
+      "translation_key": "power_inverted",
+      "has_entity_name": true,
+      "original_name": null,
+      "original_device_class": "power",
+      "unit_of_measurement": null,
+      "device_id": null
+     },
+     {
+      "entity_id": "sensor.water_cost",
+      "unique_id": "sensor.water_water_cost",
+      "hidden_by": "integration",
+      "translation_key": "cost",
+      "has_entity_name": true,
+      "original_name": null,
+      "original_device_class": "monetary",
+      "unit_of_measurement": "EUR",
+      "device_id": null
+     }
+    ],
+    {
+     "state": "0.0",
+     "attributes": {
+      "state_class": "total",
+      "last_reset": "2026-11-23T01:18:30.289403+00:00",
+      "unit_of_measurement": "EUR",
+      "device_class": "monetary"
+     }
+    },
+    {
+     "state": "0.0",
+     "attributes": {
+      "state_class": "total",
+      "last_reset": "2026-11-23T01:18:30.289721+00:00",
+      "unit_of_measurement": "EUR",
+      "device_class": "monetary"
+     }
+    },
+    {
+     "state": "-1.5",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "kW",
+      "device_class": "power"
+     }
+    },
+    {
+     "state": "0.0",
+     "attributes": {
+      "state_class": "total",
+      "last_reset": "2026-11-23T01:18:30.290529+00:00",
+      "unit_of_measurement": "EUR",
+      "device_class": "monetary"
+     }
+    },
+    {
+     "state": "0.0",
+     "attributes": {
+      "state_class": "total",
+      "last_reset": "2026-11-23T01:18:30.290667+00:00",
+      "unit_of_measurement": "EUR",
+      "device_class": "monetary"
+     }
+    },
+    {
+     "state": "-1500.0",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "W",
+      "device_class": "power"
+     }
+    },
+    {
+     "state": "unavailable",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "W",
+      "device_class": "power"
+     }
+    },
+    {
+     "state": "1.5",
+     "attributes": {
+      "state_class": "total",
+      "last_reset": "2026-11-23T01:18:31.216540+00:00",
+      "unit_of_measurement": "EUR",
+      "device_class": "monetary"
+     }
+    },
+    {
+     "state": "0.2",
+     "attributes": {
+      "state_class": "total",
+      "last_reset": "2026-11-23T01:18:30.289721+00:00",
+      "unit_of_measurement": "EUR",
+      "device_class": "monetary"
+     }
+    },
+    {
+     "state": "3.0",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "W",
+      "device_class": "power"
+     }
+    },
+    {
+     "state": "2.25",
+     "attributes": {
+      "state_class": "total",
+      "last_reset": "2026-11-23T01:18:30.290529+00:00",
+      "unit_of_measurement": "EUR",
+      "device_class": "monetary"
+     }
+    },
+    {
+     "state": "2.0",
+     "attributes": {
+      "state_class": "total",
+      "last_reset": "2026-11-23T01:18:30.290667+00:00",
+      "unit_of_measurement": "EUR",
+      "device_class": "monetary"
+     }
+    },
+    {
+     "state": "unknown",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "W",
+      "device_class": "power"
+     }
+    },
+    {
+     "state": "750.0",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "W",
+      "device_class": "power"
+     }
+    },
+    {
+     "state": "unknown",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "W",
+      "device_class": "power"
+     }
+    },
+    [
+     {
+      "id": 48,
+      "type": "result",
+      "success": true,
+      "result": {
+       "energy_sources": [
+        [
+         {
+          "type": "entity_state_non_numeric",
+          "affected_entities": [
+           [
+            "sensor.price",
+            "x"
+           ]
+          ],
+          "translation_placeholders": null
+         },
+         {
+          "type": "entity_unexpected_unit_energy",
+          "affected_entities": [
+           [
+            "sensor.grid_out",
+            "V"
+           ]
+          ],
+          "translation_placeholders": {
+           "energy_units": "J, kJ, MJ, GJ, mWh, Wh, kWh, MWh, GWh, TWh, cal, kcal, Mcal, Gcal, thm"
+          }
+         },
+         {
+          "type": "statistics_not_defined",
+          "affected_entities": [
+           [
+            "sensor.grid_power_inverted",
+            null
+           ]
+          ],
+          "translation_placeholders": null
+         }
+        ],
+        [],
+        [
+         {
+          "type": "statistics_not_defined",
+          "affected_entities": [
+           [
+            "sensor.bat_p_in",
+            null
+           ],
+           [
+            "sensor.bat_p_out",
+            null
+           ],
+           [
+            "sensor.bat_in",
+            null
+           ],
+           [
+            "sensor.bat_out",
+            null
+           ]
+          ],
+          "translation_placeholders": null
+         },
+         {
+          "type": "entity_unexpected_device_class",
+          "affected_entities": [
+           [
+            "sensor.bat_in",
+            null
+           ]
+          ],
+          "translation_placeholders": null
+         },
+         {
+          "type": "entity_not_defined",
+          "affected_entities": [
+           [
+            "sensor.bat_out",
+            null
+           ]
+          ],
+          "translation_placeholders": null
+         },
+         {
+          "type": "entity_unexpected_unit_power",
+          "affected_entities": [
+           [
+            "sensor.bat_p_out",
+            "lm"
+           ]
+          ],
+          "translation_placeholders": {
+           "power_units": "mW, W, kW, MW, GW, TW, BTU/h"
+          }
+         }
+        ],
+        [
+         {
+          "type": "statistics_not_defined",
+          "affected_entities": [
+           [
+            "sensor.bat2_in",
+            null
+           ],
+           [
+            "sensor.bat2_out",
+            null
+           ]
+          ],
+          "translation_placeholders": null
+         },
+         {
+          "type": "entity_not_defined",
+          "affected_entities": [
+           [
+            "sensor.bat2_in",
+            null
+           ],
+           [
+            "sensor.bat2_out",
+            null
+           ]
+          ],
+          "translation_placeholders": null
+         }
+        ],
+        [
+         {
+          "type": "statistics_not_defined",
+          "affected_entities": [
+           [
+            "sensor.gas",
+            null
+           ],
+           [
+            "sensor.gas_flow",
+            null
+           ]
+          ],
+          "translation_placeholders": null
+         },
+         {
+          "type": "entity_unexpected_unit_volume_flow_rate",
+          "affected_entities": [
+           [
+            "sensor.gas_flow",
+            "x"
+           ]
+          ],
+          "translation_placeholders": {
+           "flow_rate_units": "m³/h, m³/min, m³/s, ft³/min, L/h, L/min, L/s, gal/h, gal/min, gal/d, mL/s"
+          }
+         },
+         {
+          "type": "entity_unexpected_state_class",
+          "affected_entities": [
+           [
+            "sensor.gas_flow",
+            "total"
+           ]
+          ],
+          "translation_placeholders": null
+         }
+        ],
+        [
+         {
+          "type": "statistics_not_defined",
+          "affected_entities": [
+           [
+            "sensor.water",
+            null
+           ]
+          ],
+          "translation_placeholders": null
+         }
+        ],
+        [
+         {
+          "type": "statistics_not_defined",
+          "affected_entities": [
+           [
+            "sensor.home",
+            null
+           ],
+           [
+            "sensor.home_power",
+            null
+           ]
+          ],
+          "translation_placeholders": null
+         },
+         {
+          "type": "entity_negative_state",
+          "affected_entities": [
+           [
+            "sensor.home",
+            -2.0
+           ]
+          ],
+          "translation_placeholders": null
+         },
+         {
+          "type": "entity_state_class_measurement_no_last_reset",
+          "affected_entities": [
+           [
+            "sensor.home",
+            null
+           ]
+          ],
+          "translation_placeholders": null
+         },
+         {
+          "type": "entity_unexpected_device_class",
+          "affected_entities": [
+           [
+            "sensor.home_power",
+            "energy"
+           ]
+          ],
+          "translation_placeholders": null
+         }
+        ],
+        [
+         {
+          "type": "statistics_not_defined",
+          "affected_entities": [
+           [
+            "test:cost",
+            null
+           ],
+           [
+            "test:ext",
+            null
+           ]
+          ],
+          "translation_placeholders": null
+         }
+        ]
+       ],
+       "device_consumption": [
+        [
+         {
+          "type": "statistics_not_defined",
+          "affected_entities": [
+           [
+            "sensor.washer",
+            null
+           ]
+          ],
+          "translation_placeholders": null
+         },
+         {
+          "type": "entity_unavailable",
+          "affected_entities": [
+           [
+            "sensor.washer",
+            "unavailable"
+           ]
+          ],
+          "translation_placeholders": null
+         }
+        ],
+        [
+         {
+          "type": "statistics_not_defined",
+          "affected_entities": [
+           [
+            "sensor.dryer",
+            null
+           ]
+          ],
+          "translation_placeholders": null
+         },
+         {
+          "type": "entity_state_non_numeric",
+          "affected_entities": [
+           [
+            "sensor.dryer",
+            "abc"
+           ]
+          ],
+          "translation_placeholders": null
+         }
+        ]
+       ],
+       "device_consumption_water": [
+        [
+         {
+          "type": "statistics_not_defined",
+          "affected_entities": [
+           [
+            "sensor.shower",
+            null
+           ]
+          ],
+          "translation_placeholders": null
+         },
+         {
+          "type": "entity_unexpected_device_class",
+          "affected_entities": [
+           [
+            "sensor.shower",
+            "gas"
+           ]
+          ],
+          "translation_placeholders": null
+         }
+        ]
+       ],
+       "device_consumption_gas": []
+      }
+     }
+    ],
+    [
+     {
+      "id": 49,
+      "type": "result",
+      "success": true,
+      "result": {}
+     }
+    ],
+    [
+     {
+      "id": 50,
+      "type": "result",
+      "success": true,
+      "result": {
+       "energy_sources": [
+        {
+         "type": "grid",
+         "stat_energy_from": "sensor.grid_in",
+         "stat_energy_to": "sensor.grid_out",
+         "entity_energy_price": "sensor.price",
+         "number_energy_price": null,
+         "number_energy_price_export": 0.1,
+         "power_config": {
+          "stat_rate_inverted": "sensor.grid_power"
+         },
+         "stat_cost": null,
+         "stat_compensation": null,
+         "entity_energy_price_export": null,
+         "stat_rate": "sensor.grid_power_inverted"
+        },
+        {
+         "type": "gas",
+         "stat_energy_from": "sensor.gas",
+         "stat_cost": "sensor.gas_cost_stat"
+        }
+       ],
+       "device_consumption": [
+        {
+         "stat_consumption": "sensor.washer",
+         "name": "Washer"
+        },
+        {
+         "stat_consumption": "sensor.dryer",
+         "included_in_stat": "sensor.washer"
+        }
+       ],
+       "device_consumption_water": [
+        {
+         "stat_consumption": "sensor.shower"
+        }
+       ],
+       "device_consumption_gas": []
+      }
+     }
+    ],
+    [
+     {
+      "id": 51,
+      "type": "result",
+      "success": true,
+      "result": {
+       "cost_sensors": {
+        "sensor.grid_in": "sensor.grid_in_cost",
+        "sensor.grid_out": "sensor.grid_out_compensation"
+       },
+       "solar_forecast_domains": []
+      }
+     }
+    ],
+    {
+     "state": "1.5",
+     "attributes": {
+      "state_class": "total",
+      "last_reset": "2026-11-23T01:18:31.216540+00:00",
+      "unit_of_measurement": "EUR",
+      "device_class": "monetary"
+     }
+    },
+    {
+     "state": "0.2",
+     "attributes": {
+      "state_class": "total",
+      "last_reset": "2026-11-23T01:18:30.289721+00:00",
+      "unit_of_measurement": "EUR",
+      "device_class": "monetary"
+     }
+    },
+    {
+     "state": "3.0",
+     "attributes": {
+      "state_class": "measurement",
+      "unit_of_measurement": "W",
+      "device_class": "power"
+     }
+    },
+    {
+     "state": "unavailable",
+     "attributes": {
+      "restored": true,
+      "state_class": "total",
+      "device_class": "monetary",
+      "supported_features": 0,
+      "unit_of_measurement": "EUR"
+     }
+    },
+    {
+     "state": "unavailable",
+     "attributes": {
+      "restored": true,
+      "state_class": "total",
+      "device_class": "monetary",
+      "supported_features": 0,
+      "unit_of_measurement": "EUR"
+     }
+    },
+    {
+     "state": "unavailable",
+     "attributes": {
+      "restored": true,
+      "state_class": "measurement",
+      "device_class": "power",
+      "supported_features": 0,
+      "unit_of_measurement": "W"
+     }
+    },
+    {
+     "state": "unavailable",
+     "attributes": {
+      "restored": true,
+      "state_class": "measurement",
+      "device_class": "power",
+      "supported_features": 0,
+      "unit_of_measurement": "W"
+     }
+    },
+    [
+     {
+      "entity_id": "sensor.energy_battery_bat2_p_out_bat2_p_in_net_power",
+      "unique_id": "energy_power_battery_combined_sensor_bat2_p_out_sensor_bat2_p_in",
+      "hidden_by": null,
+      "translation_key": "battery_power",
+      "has_entity_name": true,
+      "original_name": null,
+      "original_device_class": "power",
+      "unit_of_measurement": "W",
+      "device_id": null
+     },
+     {
+      "entity_id": "sensor.energy_battery_bat_p_in_bat_p_out_net_power",
+      "unique_id": "energy_power_battery_directions_from_grid=sensor.bat_p_in,to_home=sensor.bat_p_out",
+      "hidden_by": null,
+      "translation_key": "battery_power",
+      "has_entity_name": true,
+      "original_name": null,
+      "original_device_class": "power",
+      "unit_of_measurement": "W",
+      "device_id": null
+     },
+     {
+      "entity_id": "sensor.gas_cost",
+      "unique_id": "sensor.gas_gas_cost",
+      "hidden_by": "integration",
+      "translation_key": "cost",
+      "has_entity_name": true,
+      "original_name": null,
+      "original_device_class": "monetary",
+      "unit_of_measurement": "EUR",
+      "device_id": null
+     },
+     {
+      "entity_id": "sensor.grid_in_cost",
+      "unique_id": "sensor.grid_in_grid_cost",
+      "hidden_by": "integration",
+      "translation_key": "cost",
+      "has_entity_name": true,
+      "original_name": null,
+      "original_device_class": "monetary",
+      "unit_of_measurement": "EUR",
+      "device_id": null
+     },
+     {
+      "entity_id": "sensor.grid_out_compensation",
+      "unique_id": "sensor.grid_out_grid_compensation",
+      "hidden_by": "integration",
+      "translation_key": "compensation",
+      "has_entity_name": true,
+      "original_name": null,
+      "original_device_class": "monetary",
+      "unit_of_measurement": "EUR",
+      "device_id": null
+     },
+     {
+      "entity_id": "sensor.grid_power_inverted",
+      "unique_id": "energy_power_grid_inverted_sensor_grid_power",
+      "hidden_by": null,
+      "translation_key": "power_inverted",
+      "has_entity_name": true,
+      "original_name": null,
+      "original_device_class": "power",
+      "unit_of_measurement": null,
+      "device_id": null
+     },
+     {
+      "entity_id": "sensor.water_cost",
+      "unique_id": "sensor.water_water_cost",
+      "hidden_by": "integration",
+      "translation_key": "cost",
+      "has_entity_name": true,
+      "original_name": null,
+      "original_device_class": "monetary",
+      "unit_of_measurement": "EUR",
+      "device_id": null
+     }
+    ],
+    [
+     {
+      "id": 52,
+      "type": "result",
+      "success": true,
+      "result": {
+       "energy_sources": [
+        [
+         {
+          "type": "entity_state_non_numeric",
+          "affected_entities": [
+           [
+            "sensor.price",
+            "x"
+           ]
+          ],
+          "translation_placeholders": null
+         },
+         {
+          "type": "entity_unexpected_unit_energy",
+          "affected_entities": [
+           [
+            "sensor.grid_out",
+            "V"
+           ]
+          ],
+          "translation_placeholders": {
+           "energy_units": "J, kJ, MJ, GJ, mWh, Wh, kWh, MWh, GWh, TWh, cal, kcal, Mcal, Gcal, thm"
+          }
+         },
+         {
+          "type": "statistics_not_defined",
+          "affected_entities": [
+           [
+            "sensor.grid_power_inverted",
+            null
+           ]
+          ],
+          "translation_placeholders": null
+         }
+        ],
+        [
+         {
+          "type": "statistics_not_defined",
+          "affected_entities": [
+           [
+            "sensor.gas_cost_stat",
+            null
+           ],
+           [
+            "sensor.gas",
+            null
+           ]
+          ],
+          "translation_placeholders": null
+         },
+         {
+          "type": "entity_not_defined",
+          "affected_entities": [
+           [
+            "sensor.gas_cost_stat",
+            null
+           ]
+          ],
+          "translation_placeholders": null
+         }
+        ]
+       ],
+       "device_consumption": [
+        [
+         {
+          "type": "statistics_not_defined",
+          "affected_entities": [
+           [
+            "sensor.washer",
+            null
+           ]
+          ],
+          "translation_placeholders": null
+         },
+         {
+          "type": "entity_unavailable",
+          "affected_entities": [
+           [
+            "sensor.washer",
+            "unavailable"
+           ]
+          ],
+          "translation_placeholders": null
+         }
+        ],
+        [
+         {
+          "type": "statistics_not_defined",
+          "affected_entities": [
+           [
+            "sensor.dryer",
+            null
+           ]
+          ],
+          "translation_placeholders": null
+         },
+         {
+          "type": "entity_state_non_numeric",
+          "affected_entities": [
+           [
+            "sensor.dryer",
+            "abc"
+           ]
+          ],
+          "translation_placeholders": null
+         }
+        ]
+       ],
+       "device_consumption_water": [
+        [
+         {
+          "type": "statistics_not_defined",
+          "affected_entities": [
+           [
+            "sensor.shower",
+            null
+           ]
+          ],
+          "translation_placeholders": null
+         },
+         {
+          "type": "entity_unexpected_device_class",
+          "affected_entities": [
+           [
+            "sensor.shower",
+            "gas"
+           ]
+          ],
+          "translation_placeholders": null
+         }
+        ]
+       ],
+       "device_consumption_gas": []
+      }
+     }
+    ],
+    [
+     {
+      "id": 53,
+      "type": "result",
+      "success": true,
+      "result": {
+       "energy_sources": [
+        {
+         "type": "grid",
+         "stat_energy_from": "sensor.grid_in",
+         "stat_energy_to": "sensor.grid_out",
+         "entity_energy_price": "sensor.price",
+         "number_energy_price": null,
+         "number_energy_price_export": 0.1,
+         "power_config": {
+          "stat_rate_inverted": "sensor.grid_power"
+         },
+         "stat_cost": null,
+         "stat_compensation": null,
+         "entity_energy_price_export": null,
+         "stat_rate": "sensor.grid_power_inverted"
+        },
+        {
+         "type": "gas",
+         "stat_energy_from": "sensor.gas",
+         "stat_cost": "sensor.gas_cost_stat"
+        }
+       ],
+       "device_consumption": [],
+       "device_consumption_water": [
+        {
+         "stat_consumption": "sensor.shower"
+        }
+       ],
+       "device_consumption_gas": []
+      }
+     }
+    ],
+    [
+     {
+      "id": 54,
+      "type": "result",
+      "success": true,
+      "result": {
+       "energy_sources": [
+        {
+         "type": "grid",
+         "stat_energy_from": "sensor.grid_in",
+         "stat_energy_to": "sensor.grid_out",
+         "entity_energy_price": "sensor.price",
+         "number_energy_price": null,
+         "number_energy_price_export": 0.1,
+         "power_config": {
+          "stat_rate_inverted": "sensor.grid_power"
+         },
+         "stat_cost": null,
+         "stat_compensation": null,
+         "entity_energy_price_export": null,
+         "stat_rate": "sensor.grid_power_inverted"
+        },
+        {
+         "type": "gas",
+         "stat_energy_from": "sensor.gas",
+         "stat_cost": "sensor.gas_cost_stat"
+        }
+       ],
+       "device_consumption": [],
+       "device_consumption_water": [
+        {
+         "stat_consumption": "sensor.shower"
+        }
+       ],
+       "device_consumption_gas": []
+      }
+     }
+    ]
+   ],
+   "logs": [
+    [
+     "INFO",
+     "homeassistant.components.sensor.recorder",
+     "Compiling initial sum statistics for sensor.grid_in, zero point set to 10.0"
+    ],
+    [
+     "INFO",
+     "homeassistant.components.sensor.recorder",
+     "Compiling initial sum statistics for sensor.grid_out, zero point set to 1.0"
+    ],
+    [
+     "INFO",
+     "homeassistant.components.sensor.recorder",
+     "Compiling initial sum statistics for sensor.solar, zero point set to 5.0"
+    ],
+    [
+     "WARNING",
+     "homeassistant.components.sensor.recorder",
+     "Entity sensor.grid_in has state class total_increasing, but its state is negative. Triggered by state 1 with last_updated set to nnnn-nn-nnTnn:nn:nn+nn:nn. Please create a bug report at https://github.com/home-assistant/core/issues?q=is%3Aopen+is%3Aissue"
+    ],
+    [
+     "WARNING",
+     "homeassistant.components.energy.sensor",
+     "Found unexpected state_class None for sensor.grid_out"
+    ],
+    [
+     "WARNING",
+     "homeassistant.components.energy.sensor",
+     "Found unexpected unit V for sensor.grid_out"
+    ],
+    [
+     "WARNING",
+     "homeassistant.components.energy.sensor",
+     "Unable to combine sensor.bat_p_in and sensor.bat_p_out: lm is not a recognized power unit."
+    ]
+   ]
+  }
+ }
+}

@@ -75,8 +75,8 @@ var digit = regexp.MustCompile(`\d`)
 // loggerSensorRecorder is the sensor recorder platform's logger.
 const loggerSensorRecorder = "homeassistant.components.sensor.recorder"
 
-// statsLog keeps the recorder's WARNING and up and the sensor recorder's
-// INFO and up, timestamps reduced to their shape (recorder_cases.shape).
+// statsLog keeps the recorder's and energy's WARNING and up and the sensor
+// recorder's INFO and up, timestamps reduced to their shape (recorder_cases.shape).
 type statsLog struct {
 	mu    sync.Mutex
 	lines [][3]string
@@ -105,7 +105,8 @@ func (c *statsLog) Handle(_ context.Context, r slog.Record) error {
 }
 
 func (c *statsLog) add(r slog.Record, logger string) {
-	keep := (r.Level >= slog.LevelWarn && strings.HasPrefix(logger, "homeassistant.components.recorder")) ||
+	keep := (r.Level >= slog.LevelWarn && (strings.HasPrefix(logger, "homeassistant.components.recorder") ||
+		strings.HasPrefix(logger, "homeassistant.components.energy"))) ||
 		(r.Level >= slog.LevelInfo && logger == loggerSensorRecorder)
 	if !keep {
 		return

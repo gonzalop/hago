@@ -31,7 +31,8 @@
 #                                  # statistics_ws_{sqlite,mariadb}.json, unrecorded.json
 #                                  # and internal/recorder/schema_*.sql; the url names a
 #                                  # throwaway MariaDB server (mysql://root:pw@127.0.0.1:3306)
-#   tools/golden/run.sh statistics [mariadb url]  # only statistics[_ws]_{sqlite,mariadb}.json
+#   tools/golden/run.sh statistics [mariadb url]  # only statistics[_ws]_{sqlite,mariadb}.json and energy_*.json
+#   tools/golden/run.sh energy [mariadb url]      # only energy_{sqlite,mariadb}.json
 #   tools/golden/run.sh recorder-interop [mariadb url]  # hago and HA take turns on one database
 #                                  # (internal/recorder TestInterop; MariaDB goldens too with a url)
 #   tools/golden/run.sh all
@@ -633,7 +634,12 @@ run_statistics() {
 		"$VENV/bin/pip" install -q --disable-pip-version-check pymysql==1.1.2
 	fi
 	record_statistics "$out" "${1:-}"
-	echo ">> wrote $out/statistics_*.json" >&2
+	echo ">> wrote $out/statistics_*.json and energy_*.json" >&2
+}
+
+# run_energy [<mariadb server url>]: only the energy goldens.
+run_energy() {
+	HAGO_STATS_ONLY=energy run_statistics "${1:-}"
 }
 
 # run_recorder_interop [<mariadb server url>]: the recorder cross-open
@@ -645,7 +651,7 @@ run_recorder_interop() {
 		"$VENV/bin/pip" install -q --disable-pip-version-check pymysql==1.1.2
 	fi
 	(cd "$REPO" && HAGO_RECORDER_INTEROP=1 HAGO_MARIADB_URL="${1:-}" HA_CORE="$HA_CORE" VENV="$VENV" \
-		go test -count=1 -v -run 'TestInterop|TestGoldenMariaDB|TestGoldenWriterMariaDB|TestGoldenStatisticsMariaDB|TestGoldenStatisticsWSMariaDB' ./internal/recorder ./internal/recorder/recorderws ./internal/components/history ./internal/components/logbook ./internal/components/sensor)
+		go test -count=1 -v -run 'TestInterop|TestGoldenMariaDB|TestGoldenWriterMariaDB|TestGoldenStatisticsMariaDB|TestGoldenStatisticsWSMariaDB|TestGoldenEnergyMariaDB' ./internal/recorder ./internal/recorder/recorderws ./internal/components/energy ./internal/components/history ./internal/components/logbook ./internal/components/sensor)
 }
 
 run_mqtt_exitcheck() {
@@ -708,9 +714,10 @@ mqtt) ensure_venv && run_mqtt ;;
 recorder) ensure_venv && run_recorder "${2:-}" ;;
 recorder-interop) ensure_venv && run_recorder_interop "${2:-}" ;;
 statistics) ensure_venv && run_statistics "${2:-}" ;;
+energy) ensure_venv && run_energy "${2:-}" ;;
 all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser && run_exitcheck && run_configentries && run_flow && run_mqtt && run_script && run_automation && run_blueprint && run_scene && run_trace && run_device_automation && run_recorder ;;
 *)
-	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|exitcheck [dir]|mqtt-exitcheck [dir snap broker]|configentries|flow|mqtt|recorder [mariadb url]|recorder-interop [mariadb url]|statistics [mariadb url]|script|automation|blueprint|scene|trace|device_automation|all}" >&2
+	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|exitcheck [dir]|mqtt-exitcheck [dir snap broker]|configentries|flow|mqtt|recorder [mariadb url]|recorder-interop [mariadb url]|statistics [mariadb url]|energy [mariadb url]|script|automation|blueprint|scene|trace|device_automation|all}" >&2
 	exit 2
 	;;
 esac

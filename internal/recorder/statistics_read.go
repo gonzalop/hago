@@ -440,6 +440,13 @@ func (r *Recorder) loc() *time.Location {
 	return time.UTC
 }
 
+// PeriodBounds returns the start and end of the "day", "week", "month" or
+// "year" around t in the instance's time zone (the _*_start_end_ts
+// functions of the reduce_*_ts_factory functions).
+func (r *Recorder) PeriodBounds(period string, t time.Time) (time.Time, time.Time) {
+	return periodBounds(period, r.loc(), t)
+}
+
 // periodBounds returns the start and end of the period around t (the
 // _*_start_end_ts functions of the reduce factories).
 func periodBounds(period string, loc *time.Location, t time.Time) (time.Time, time.Time) {

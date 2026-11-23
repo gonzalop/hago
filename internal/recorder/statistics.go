@@ -138,6 +138,11 @@ func (s *Session) LatestShortTermStatistics(statisticIDs []string, types Types, 
 // EntityFilter is the recorder's entity filter (nil: every entity).
 func (r *Recorder) EntityFilter() func(string) bool { return r.o.EntityFilter }
 
+// IsEntityRecorded is is_entity_recorded.
+func (r *Recorder) IsEntityRecorded(entityID string) bool {
+	return r.o.EntityFilter == nil || r.o.EntityFilter(entityID)
+}
+
 type platformEntry struct {
 	domain string
 	p      Platform

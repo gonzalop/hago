@@ -2,6 +2,9 @@
 
 Usage: statistics_cases.py <out dir> [mariadb server url]
 
+HAGO_STATS_ONLY (a comma-separated list of statistics, statistics_ws and
+energy) records only those goldens.
+
 Each case starts the recorder and the sensor integration's recorder
 platform on a fresh database (the periodic compile is stopped), sets sensor
 states at times given as "t" seconds from a base hour four hours before the
@@ -32,8 +35,13 @@ internal/components/sensor's TestGoldenStatistics* replay the cases on
 hago.
 
 Writes <out dir>/statistics_<backend>.json (CASES, replayed by
-internal/components/sensor) and statistics_ws_<backend>.json (WS_CASES,
-replayed by internal/recorder/recorderws).
+internal/components/sensor), statistics_ws_<backend>.json (WS_CASES,
+replayed by internal/recorder/recorderws) and energy_<backend>.json
+(ENERGY_CASES, with the energy integration set up, replayed by
+internal/components/energy). Energy cases add:
+
+  state     a state (state and attributes), or None
+  entities  the energy platform's entity registry entries
 """
 
 import asyncio
@@ -57,7 +65,9 @@ from homeassistant.components.recorder.tasks import CompileMissingStatisticsTask
 from homeassistant.components.recorder.util import session_scope  # noqa: E402
 from homeassistant.components.websocket_api.connection import ActiveConnection  # noqa: E402
 from homeassistant.core import callback  # noqa: E402
+from homeassistant.helpers import entity_registry as er  # noqa: E402
 from homeassistant.helpers import issue_registry as ir  # noqa: E402
+from homeassistant.helpers.json import JSONEncoder  # noqa: E402
 from homeassistant.helpers import recorder as recorder_helper  # noqa: E402
 from homeassistant.util.json import json_loads  # noqa: E402
 from homeassistant.setup import async_setup_component  # noqa: E402
@@ -434,6 +444,197 @@ WS_CASES: dict[str, dict[str, Any]] = {
     },
 }
 
+# Energy: the sources' sensors, their statistics, then the energy
+# websocket commands, the cost and power sensors' states and the energy
+# platform's registry entries.
+PRICE = attrs("EUR/kWh", None, None, friendly_name="Price")
+GRID_IN = attrs("kWh", "total_increasing", "energy", friendly_name="Grid in")
+GRID_OUT = attrs("kWh", "total_increasing", "energy")
+CO2 = attrs("%", "measurement", None)
+GAS_M3 = attrs("m³", "total_increasing", "gas")
+WATER_L = attrs("L", "total_increasing", "water")
+WATER_PRICE = attrs("EUR/m³", None, None)
+KW = attrs("kW", "measurement", "power")
+
+ENERGY_STATES = [
+    s("sensor.grid_in", "10", GRID_IN, -600),
+    s("sensor.grid_in", "11.5", GRID_IN, 600),
+    s("sensor.grid_in", "12", GRID_IN, H + 600),
+    s("sensor.grid_in", "14.25", GRID_IN, 2 * H + 600),
+    s("sensor.grid_out", "1", GRID_OUT, -600),
+    s("sensor.grid_out", "2", GRID_OUT, 2 * H + 600),
+    s("sensor.co2", "40", CO2, -600),
+    s("sensor.co2", "60", CO2, H + 100),
+    s("sensor.solar", "5", ENERGY, -600),
+    s("sensor.solar", "6", ENERGY, H + 600),
+]
+
+GRID = {"type": "grid", "stat_energy_from": "sensor.grid_in", "stat_energy_to": "sensor.grid_out",
+        "entity_energy_price": "sensor.price", "number_energy_price": None,
+        "number_energy_price_export": 0.1, "power_config": {"stat_rate_inverted": "sensor.grid_power"}}
+BATTERY = {"type": "battery", "stat_energy_from_grid": "sensor.bat_in", "stat_energy_to_home": "sensor.bat_out",
+           "power_config": {"stat_rate_from_grid": "sensor.bat_p_in", "stat_rate_to_home": "sensor.bat_p_out"},
+           "capacity": "10"}
+PREFS = {
+    "energy_sources": [
+        GRID,
+        {"type": "solar", "stat_energy_from": "sensor.solar", "config_entry_solar_forecast": ["abc"]},
+        BATTERY,
+        {"type": "battery", "stat_energy_from": "sensor.bat2_out", "stat_energy_to": "sensor.bat2_in",
+         "power_config": {"stat_rate_from": "sensor.bat2_p_out", "stat_rate_to": "sensor.bat2_p_in"}},
+        {"type": "gas", "stat_energy_from": "sensor.gas", "stat_cost": None, "entity_energy_price": None,
+         "number_energy_price": "1.5", "stat_rate": "sensor.gas_flow"},
+        {"type": "water", "stat_energy_from": "sensor.water", "entity_energy_price": "sensor.water_price",
+         "number_energy_price": None},
+        {"type": "home", "stat_energy_to": "sensor.home", "stat_rate": "sensor.home_power", "name": "House"},
+        {"type": "grid", "stat_energy_from": "test:ext", "stat_cost": "test:cost"},
+    ],
+    "device_consumption": [{"stat_consumption": "sensor.washer", "name": "Washer"},
+                           {"stat_consumption": "sensor.dryer", "included_in_stat": "sensor.washer"}],
+    "device_consumption_water": [{"stat_consumption": "sensor.shower"}],
+}
+
+INVALID_PREFS = [
+    {"energy_sources": [{**GRID, "number_energy_price": 1}]},
+    {"energy_sources": [{**GRID, "number_energy_price_export": 1, "entity_energy_price_export": "sensor.p"}]},
+    {"energy_sources": [{"type": "home", "stat_energy_to": "sensor.a"}, {"type": "home", "stat_energy_to": "sensor.b"}]},
+    {"energy_sources": [{"type": "wind", "stat_energy_from": "sensor.a"}]},
+    {"energy_sources": [{"stat_energy_from": "sensor.a"}]},
+    {"energy_sources": [{"type": "grid"}]},
+    {"energy_sources": [{"type": "grid", "stat_energy_from": "test:ext", "number_energy_price": 1}]},
+    {"energy_sources": [{"type": "grid", "stat_energy_from": "sensor.a"}, {"type": "grid", "stat_energy_from": "sensor.a"}]},
+    {"energy_sources": [{"type": "grid", "stat_rate": "sensor.p"}, {"type": "grid", "stat_rate": "sensor.p"}]},
+    {"energy_sources": [{"type": "grid", "power_config": {}}]},
+    {"energy_sources": [{"type": "grid", "power_config": {"stat_rate": "sensor.a", "stat_rate_inverted": "sensor.b"}}]},
+    {"energy_sources": [{"type": "grid", "power_config": {"stat_rate": "sensor.a", "stat_rate_from": "sensor.b",
+                                                           "stat_rate_to": "sensor.c"}}]},
+    {"energy_sources": [{"type": "grid", "power_config": {"stat_rate_from": "sensor.b"}}]},
+    {"energy_sources": [{"type": "grid", "power_config": {"stat_rate_to_home": "sensor.b"}}]},
+    {"energy_sources": [{"type": "battery", "stat_energy_from": "sensor.a"}]},
+    {"energy_sources": [{"type": "battery", "stat_energy_from": "sensor.a", "stat_energy_to": "sensor.b",
+                         "stat_energy_to_home": "sensor.c"}]},
+    {"energy_sources": [{"type": "battery", "stat_energy_from_grid": "sensor.a"}]},
+    {"energy_sources": [{**BATTERY, "power_config": {"stat_rate": "sensor.p"}}]},
+    {"energy_sources": [{**BATTERY, "stat_rate": "sensor.p", "power_config": None}]},
+    {"energy_sources": [{**BATTERY, "power_config": {"stat_rate_to_grid": "sensor.p"}}]},
+    {"energy_sources": [{**BATTERY, "power_config": {"stat_rate_from_grid": "sensor.bat_in"}}]},
+    {"energy_sources": [{**BATTERY, "power_config": {"stat_rate_from_grid": "not an entity"}}]},
+    {"energy_sources": [BATTERY, {**BATTERY, "stat_energy_to_home": "sensor.other"}]},
+    {"energy_sources": [{**BATTERY, "capacity": 0}]},
+    {"energy_sources": [{"type": "solar"}]},
+    {"energy_sources": [{"type": "solar", "stat_energy_from": "sensor.a", "extra": 1}]},
+    {"energy_sources": "nope"},
+    {"device_consumption": [{"name": "x"}]},
+    {"device_consumption": [{"stat_consumption": 3}]},
+    {"device_consumption_gas": [{"stat_consumption": "sensor.a", "stat_rate": None}]},
+]
+
+
+def fossil(start: float, end: float, period: str, ids: list[str] | None = None) -> dict[str, Any]:
+    return ws("energy/fossil_energy_consumption", start_time=t(start), end_time=t(end),
+              energy_statistic_ids=ids if ids is not None else ["sensor.grid_in", "sensor.solar"],
+              co2_statistic_id="sensor.co2", period=period)
+
+
+def st(entity_id: str) -> dict[str, Any]:
+    return {"op": "state", "entity_id": entity_id}
+
+
+NOW = 4 * H
+ENERGY_SENSORS = ["sensor.grid_in_cost", "sensor.grid_out_compensation", "sensor.grid_power_inverted",
+                  "sensor.gas_cost", "sensor.water_cost", "sensor.energy_battery_bat_p_in_bat_p_out_net_power",
+                  "sensor.energy_battery_bat2_p_out_bat2_p_in_net_power"]
+
+ENERGY_CASES: dict[str, dict[str, Any]] = {
+    "energy": {
+        "config": {},
+        "ops": [
+            ws("energy/get_prefs"),
+            ws("energy/info"),
+            ws("energy/validate"),
+            ws("energy/solar_forecast"),
+            *ENERGY_STATES,
+            *compile_range(0, 3 * H),
+            fossil(0, 3 * H, "hour"),
+            fossil(0, 3 * H, "day"),
+            fossil(0, 3 * H, "month"),
+            fossil(0, 3 * H, "5minute"),
+            fossil(0, 3 * H, "hour", ids=["sensor.grid_in", "sensor.nope"]),
+            fossil(-DAY, 3 * H, "day", ids=[]),
+            ws("energy/fossil_energy_consumption", start_time="nope", end_time=t(H),
+               energy_statistic_ids=["sensor.grid_in"], co2_statistic_id="sensor.co2", period="hour"),
+            ws("energy/fossil_energy_consumption", start_time=t(0), end_time="2026-13-01",
+               energy_statistic_ids=["sensor.grid_in"], co2_statistic_id="sensor.co2", period="hour"),
+            ws("energy/fossil_energy_consumption", start_time=t(0), end_time=t(H),
+               energy_statistic_ids=["sensor.grid_in"], co2_statistic_id="sensor.co2", period="week"),
+            *[ws("energy/save_prefs", **p) for p in INVALID_PREFS],
+            ws("energy/get_prefs"),
+            # The sensors the cost and power sensors read.
+            s("sensor.price", "0.25", PRICE, NOW),
+            s("sensor.water_price", "2", WATER_PRICE, NOW),
+            s("sensor.gas", "100", GAS_M3, NOW),
+            s("sensor.water", "1000", WATER_L, NOW),
+            s("sensor.grid_power", "1.5", KW, NOW),
+            s("sensor.bat_p_in", "2", KW, NOW),
+            s("sensor.bat_p_out", "500", POWER, NOW),
+            s("sensor.bat2_p_out", "1", KW, NOW),
+            s("sensor.bat2_p_in", "unknown", KW, NOW),
+            {"op": "commit"},
+            ws("energy/save_prefs", **PREFS),
+            ws("energy/get_prefs"),
+            ws("energy/info"),
+            {"op": "entities"},
+            *[st(e) for e in ENERGY_SENSORS],
+            # Priced readings, a reset, a negative reading and other units.
+            s("sensor.grid_in", "15", GRID_IN, NOW),
+            s("sensor.price", "0.5", PRICE, NOW),
+            s("sensor.grid_in", "16", GRID_IN, NOW),
+            s("sensor.grid_out", "4", GRID_OUT, NOW),
+            s("sensor.gas", "101.5", GAS_M3, NOW),
+            s("sensor.water", "1500", WATER_L, NOW),
+            s("sensor.water", "2", attrs("m³", "total_increasing", "water"), NOW),
+            s("sensor.grid_in", "1", GRID_IN, NOW),
+            s("sensor.grid_in", "-1", GRID_IN, NOW),
+            s("sensor.grid_in", "2000", attrs("Wh", "total_increasing", "energy", friendly_name="Grid in"), NOW),
+            s("sensor.price", "0.5", attrs("EUR/m³", None, None), NOW),
+            s("sensor.grid_in", "3000", attrs("Wh", "total_increasing", "energy", friendly_name="Grid in"), NOW),
+            s("sensor.price", "x", PRICE, NOW),
+            s("sensor.grid_in", "4000", attrs("Wh", "total_increasing", "energy", friendly_name="Grid in"), NOW),
+            s("sensor.grid_out", "5", attrs("kWh", "measurement", "energy"), NOW),
+            s("sensor.grid_out", "6", attrs("kWh", None, "energy"), NOW),
+            s("sensor.grid_out", "7", attrs("V", "total", "energy"), NOW),
+            s("sensor.grid_power", "-3", attrs("W", "measurement", "power"), NOW),
+            s("sensor.bat2_p_in", "250", POWER, NOW),
+            s("sensor.bat_p_out", "x", POWER, NOW),
+            {"op": "commit"},
+            *[st(e) for e in ENERGY_SENSORS],
+            s("sensor.bat_p_out", "1", attrs("lm", "measurement", "power"), NOW),
+            {"op": "commit"},
+            st("sensor.energy_battery_bat_p_in_bat_p_out_net_power"),
+            # Validation: units, states and missing sensors.
+            s("sensor.home", "-2", attrs("kWh", "measurement", "energy"), NOW),
+            s("sensor.home_power", "3", attrs("kWh", "measurement", "energy"), NOW),
+            s("sensor.washer", "unavailable", None, NOW),
+            s("sensor.dryer", "abc", None, NOW),
+            s("sensor.shower", "3", attrs("L", "total", "gas"), NOW),
+            s("sensor.gas_flow", "3", attrs("x", "total", "volume_flow_rate"), NOW),
+            s("sensor.bat_in", "3", attrs("Wh", "total", None), NOW),
+            {"op": "commit"},
+            ws("energy/validate"),
+            ws("energy/solar_forecast"),
+            # Sources removed: their sensors go.
+            ws("energy/save_prefs", energy_sources=[GRID, {"type": "gas", "stat_energy_from": "sensor.gas",
+                                                          "stat_cost": "sensor.gas_cost_stat"}]),
+            ws("energy/info"),
+            *[st(e) for e in ENERGY_SENSORS],
+            {"op": "entities"},
+            ws("energy/validate"),
+            ws("energy/save_prefs", device_consumption=[]),
+            ws("energy/get_prefs"),
+        ],
+    },
+}
+
 
 class Capture(logging.Handler):
     """The WARNING and up of the recorder, INFO and up of the sensor's."""
@@ -444,6 +645,8 @@ class Capture(logging.Handler):
 
     def emit(self, record: logging.LogRecord) -> None:
         if record.levelno < logging.WARNING and record.name != "homeassistant.components.sensor.recorder":
+            return
+        if record.name.startswith("homeassistant.components.energy") and record.levelno < logging.WARNING:
             return
         msg = record.getMessage()
         msg = re.sub(r"got multiple \{([^}]*)\}",
@@ -503,10 +706,30 @@ def tables(backend) -> dict[str, Any]:
     return out
 
 
-async def run_case(backend, cfg: str, case: dict[str, Any]) -> dict[str, Any]:
+def energy_entities(hass) -> list[Any]:
+    out = []
+    for e in sorted(er.async_get(hass).entities.values(), key=lambda e: e.entity_id):
+        if e.platform != "energy":
+            continue
+        out.append({"entity_id": e.entity_id, "unique_id": e.unique_id, "hidden_by": e.hidden_by,
+                    "translation_key": e.translation_key, "has_entity_name": e.has_entity_name,
+                    "original_name": e.original_name, "original_device_class": e.original_device_class,
+                    "unit_of_measurement": e.unit_of_measurement, "device_id": e.device_id})
+    return json_loads(json.dumps(out))
+
+
+def state_of(hass, entity_id: str) -> Any:
+    st = hass.states.get(entity_id)
+    if st is None:
+        return None
+    return json_loads(json.dumps({"state": st.state, "attributes": dict(st.attributes)}, cls=JSONEncoder))
+
+
+async def run_case(backend, cfg: str, case: dict[str, Any], energy: bool = False) -> dict[str, Any]:
     capture = Capture()
     loggers = [logging.getLogger("homeassistant.components.recorder"),
-               logging.getLogger("homeassistant.components.sensor.recorder")]
+               logging.getLogger("homeassistant.components.sensor.recorder"),
+               logging.getLogger("homeassistant.components.energy")]
     for lg in loggers:
         lg.addHandler(capture)
     logging.getLogger("homeassistant.components.sensor.recorder").setLevel(logging.INFO)
@@ -536,6 +759,9 @@ async def run_case(backend, cfg: str, case: dict[str, Any]) -> dict[str, Any]:
         assert await async_setup_component(hass, "recorder", {"recorder": conf})
         assert await async_setup_component(hass, "sensor", {})
         await hass.async_block_till_done()
+        if energy:
+            assert await async_setup_component(hass, "energy", {})
+            await hass.async_block_till_done()
         instance = get_instance(hass)
         await instance.async_recorder_ready.wait()
         await instance.async_block_till_done()
@@ -625,6 +851,12 @@ async def run_case(backend, cfg: str, case: dict[str, Any]) -> dict[str, Any]:
             elif kind == "issues":
                 await settle(hass, instance)
                 results.append(issues(hass))
+            elif kind == "state":
+                await settle(hass, instance)
+                results.append(state_of(hass, op["entity_id"]))
+            elif kind == "entities":
+                await settle(hass, instance)
+                results.append(energy_entities(hass))
             elif kind == "meta":
                 ids = set(op["ids"]) if op["ids"] is not None else None
                 res = await instance.async_add_executor_job(
@@ -640,13 +872,17 @@ async def run_case(backend, cfg: str, case: dict[str, Any]) -> dict[str, Any]:
 
 
 async def record(name: str, out_dir: str, server: str | None) -> None:
-    for prefix, cases in (("statistics", CASES), ("statistics_ws", WS_CASES)):
+    only = [p for p in os.environ.get("HAGO_STATS_ONLY", "").split(",") if p]
+    for prefix, cases in (("statistics", CASES), ("statistics_ws", WS_CASES), ("energy", ENERGY_CASES)):
+        if only and prefix not in only:
+            continue
         result: dict[str, Any] = {"cases": {}}
         with tempfile.TemporaryDirectory() as cfg:
             backend = SQLite(cfg) if name == "sqlite" else MariaDB(server or "")
             for cname, case in cases.items():
                 print(f">> {prefix} {name} {cname}", file=sys.stderr)
-                result["cases"][cname] = {"config": case["config"], **await run_case(backend, cfg, case)}
+                result["cases"][cname] = {"config": case["config"],
+                                          **await run_case(backend, cfg, case, energy=prefix == "energy")}
         with open(os.path.join(out_dir, f"{prefix}_{name}.json"), "w") as f:
             json.dump(result, f, indent=1, ensure_ascii=False)
             f.write("\n")

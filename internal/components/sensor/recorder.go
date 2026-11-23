@@ -431,6 +431,13 @@ func (p *RecorderPlatform) warnNegativeOnce(entityID string, s *core.State) {
 		core.IsoFormat(s.LastUpdated), p.suggestReportIssue(entityID)), "logger", loggerRecorder)
 }
 
+// ResetDetected is reset_detected for the energy cost sensors: whether
+// f is a reset of the meter after previous, negative being HA's
+// HomeAssistantError.
+func (p *RecorderPlatform) ResetDetected(entityID string, f float64, previous *float64, s *core.State) (reset, negative bool) {
+	return p.resetDetected(entityID, f, previous, s)
+}
+
 // resetDetected is reset_detected; negative is HA's HomeAssistantError
 // (the state is skipped).
 func (p *RecorderPlatform) resetDetected(entityID string, f float64, previous *float64, s *core.State) (reset, negative bool) {
