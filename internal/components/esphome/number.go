@@ -17,7 +17,7 @@ type esphomeNumber struct {
 
 func newNumber(esp *ESPHome, rd *RuntimeEntryData, info proto.Message) entity.Entity {
 	e := &esphomeNumber{}
-	e.esp = newEsphomeEntity(e, esp, rd, number.Domain, info)
+	initEsphomeEntity(e, &e.esp, esp, rd, number.Domain, info)
 	return e
 }
 

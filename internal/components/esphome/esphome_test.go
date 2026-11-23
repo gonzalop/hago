@@ -76,13 +76,14 @@ func newTestEnv(t *testing.T) *testEnv {
 }
 
 type fakeNode struct {
-	t             *testing.T
-	ln            net.Listener
-	deviceInfo    *pb.DeviceInfoResponse
-	entities      []proto.Message
-	services      []*pb.ListEntitiesServicesResponse
-	initialStates []proto.Message
-	noisePSK      string
+	t               *testing.T
+	ln              net.Listener
+	deviceInfo      *pb.DeviceInfoResponse
+	entities        []proto.Message
+	services        []*pb.ListEntitiesServicesResponse
+	initialStates   []proto.Message
+	noisePSK        string
+	apiVersionMinor uint32
 
 	mu       sync.Mutex
 	writeMu  sync.Mutex
@@ -168,9 +169,13 @@ func (fn *fakeNode) serveConn(c net.Conn) {
 		}
 		switch m := msg.(type) {
 		case *pb.HelloRequest:
+			minor := fn.apiVersionMinor
+			if minor == 0 {
+				minor = 10
+			}
 			fn.writeMsg(c, &pb.HelloResponse{
 				ApiVersionMajor: 1,
-				ApiVersionMinor: 10,
+				ApiVersionMinor: minor,
 				ServerInfo:      "fake-esphome",
 				Name:            fn.deviceInfo.Name,
 			})

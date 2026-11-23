@@ -20,12 +20,19 @@ type infoKind string
 const (
 	infoBinarySensor infoKind = "binary_sensor"
 	infoButton       infoKind = "button"
+	infoClimate      infoKind = "climate"
+	infoCover        infoKind = "cover"
+	infoFan          infoKind = "fan"
+	infoLight        infoKind = "light"
+	infoLock         infoKind = "lock"
 	infoNumber       infoKind = "number"
 	infoSelect       infoKind = "select"
 	infoSensor       infoKind = "sensor"
 	infoSwitch       infoKind = "switch"
 	infoText         infoKind = "text"
 	infoTextSensor   infoKind = "text_sensor"
+	infoValve        infoKind = "valve"
+	infoWaterHeater  infoKind = "water_heater"
 )
 
 type stateKind string
@@ -33,12 +40,19 @@ type stateKind string
 const (
 	stateKindNone         stateKind = ""
 	stateKindBinarySensor stateKind = "binary_sensor"
+	stateKindClimate      stateKind = "climate"
+	stateKindCover        stateKind = "cover"
+	stateKindFan          stateKind = "fan"
+	stateKindLight        stateKind = "light"
+	stateKindLock         stateKind = "lock"
 	stateKindNumber       stateKind = "number"
 	stateKindSelect       stateKind = "select"
 	stateKindSensor       stateKind = "sensor"
 	stateKindSwitch       stateKind = "switch"
 	stateKindText         stateKind = "text"
 	stateKindTextSensor   stateKind = "text_sensor"
+	stateKindValve        stateKind = "valve"
+	stateKindWaterHeater  stateKind = "water_heater"
 )
 
 type deviceEntityKey struct {
@@ -181,6 +195,48 @@ func extractCommonInfo(info proto.Message) (commonInfo, bool) {
 			objectID: m.ObjectId, key: m.Key, deviceID: m.DeviceId, name: m.Name,
 			icon: m.Icon, disabledByDefault: m.DisabledByDefault, entityCategory: m.EntityCategory,
 		}, true
+	case *pb.ListEntitiesLightResponse:
+		return commonInfo{
+			infoKind: infoLight, stateKind: stateKindLight, platformDomain: "light",
+			objectID: m.ObjectId, key: m.Key, deviceID: m.DeviceId, name: m.Name,
+			icon: m.Icon, disabledByDefault: m.DisabledByDefault, entityCategory: m.EntityCategory,
+		}, true
+	case *pb.ListEntitiesCoverResponse:
+		return commonInfo{
+			infoKind: infoCover, stateKind: stateKindCover, platformDomain: "cover",
+			objectID: m.ObjectId, key: m.Key, deviceID: m.DeviceId, name: m.Name,
+			icon: m.Icon, disabledByDefault: m.DisabledByDefault, entityCategory: m.EntityCategory,
+		}, true
+	case *pb.ListEntitiesFanResponse:
+		return commonInfo{
+			infoKind: infoFan, stateKind: stateKindFan, platformDomain: "fan",
+			objectID: m.ObjectId, key: m.Key, deviceID: m.DeviceId, name: m.Name,
+			icon: m.Icon, disabledByDefault: m.DisabledByDefault, entityCategory: m.EntityCategory,
+		}, true
+	case *pb.ListEntitiesClimateResponse:
+		return commonInfo{
+			infoKind: infoClimate, stateKind: stateKindClimate, platformDomain: "climate",
+			objectID: m.ObjectId, key: m.Key, deviceID: m.DeviceId, name: m.Name,
+			icon: m.Icon, disabledByDefault: m.DisabledByDefault, entityCategory: m.EntityCategory,
+		}, true
+	case *pb.ListEntitiesValveResponse:
+		return commonInfo{
+			infoKind: infoValve, stateKind: stateKindValve, platformDomain: "valve",
+			objectID: m.ObjectId, key: m.Key, deviceID: m.DeviceId, name: m.Name,
+			icon: m.Icon, disabledByDefault: m.DisabledByDefault, entityCategory: m.EntityCategory,
+		}, true
+	case *pb.ListEntitiesLockResponse:
+		return commonInfo{
+			infoKind: infoLock, stateKind: stateKindLock, platformDomain: "lock",
+			objectID: m.ObjectId, key: m.Key, deviceID: m.DeviceId, name: m.Name,
+			icon: m.Icon, disabledByDefault: m.DisabledByDefault, entityCategory: m.EntityCategory,
+		}, true
+	case *pb.ListEntitiesWaterHeaterResponse:
+		return commonInfo{
+			infoKind: infoWaterHeater, stateKind: stateKindWaterHeater, platformDomain: "water_heater",
+			objectID: m.ObjectId, key: m.Key, deviceID: m.DeviceId, name: m.Name,
+			icon: m.Icon, disabledByDefault: m.DisabledByDefault, entityCategory: m.EntityCategory,
+		}, true
 	default:
 		return commonInfo{}, false
 	}
@@ -202,6 +258,20 @@ func stateMeta(msg proto.Message) (stateSlot, bool) {
 		return stateSlot{kind: stateKindSelect, deviceID: m.DeviceId, key: m.Key}, true
 	case *pb.TextStateResponse:
 		return stateSlot{kind: stateKindText, deviceID: m.DeviceId, key: m.Key}, true
+	case *pb.LightStateResponse:
+		return stateSlot{kind: stateKindLight, deviceID: m.DeviceId, key: m.Key}, true
+	case *pb.CoverStateResponse:
+		return stateSlot{kind: stateKindCover, deviceID: m.DeviceId, key: m.Key}, true
+	case *pb.FanStateResponse:
+		return stateSlot{kind: stateKindFan, deviceID: m.DeviceId, key: m.Key}, true
+	case *pb.ClimateStateResponse:
+		return stateSlot{kind: stateKindClimate, deviceID: m.DeviceId, key: m.Key}, true
+	case *pb.ValveStateResponse:
+		return stateSlot{kind: stateKindValve, deviceID: m.DeviceId, key: m.Key}, true
+	case *pb.LockStateResponse:
+		return stateSlot{kind: stateKindLock, deviceID: m.DeviceId, key: m.Key}, true
+	case *pb.WaterHeaterStateResponse:
+		return stateSlot{kind: stateKindWaterHeater, deviceID: m.DeviceId, key: m.Key}, true
 	default:
 		return stateSlot{}, false
 	}
@@ -223,6 +293,20 @@ func withDeviceID(msg proto.Message, deviceID uint32) proto.Message {
 	case *pb.SelectStateResponse:
 		m.DeviceId = deviceID
 	case *pb.TextStateResponse:
+		m.DeviceId = deviceID
+	case *pb.LightStateResponse:
+		m.DeviceId = deviceID
+	case *pb.CoverStateResponse:
+		m.DeviceId = deviceID
+	case *pb.FanStateResponse:
+		m.DeviceId = deviceID
+	case *pb.ClimateStateResponse:
+		m.DeviceId = deviceID
+	case *pb.ValveStateResponse:
+		m.DeviceId = deviceID
+	case *pb.LockStateResponse:
+		m.DeviceId = deviceID
+	case *pb.WaterHeaterStateResponse:
 		m.DeviceId = deviceID
 	}
 	return cloned
@@ -347,6 +431,7 @@ func (d *RuntimeEntryData) snapshot() *EntrySnapshot {
 	defer d.mu.RUnlock()
 	snap := &EntrySnapshot{
 		DeviceInfo: d.DeviceInfo,
+		APIVersion: d.APIVersion,
 		Entities:   append([]proto.Message(nil), d.Entities...),
 		Services:   append([]*pb.ListEntitiesServicesResponse(nil), d.Services...),
 	}

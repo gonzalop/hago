@@ -173,6 +173,7 @@ func decodeMsg(v any) (proto.Message, error) {
 // .storage/esphome.<entry_id> for offline/deep-sleep boot.
 type EntrySnapshot struct {
 	DeviceInfo         *pb.DeviceInfoResponse
+	APIVersion         api.Version
 	Entities           []proto.Message
 	Services           []*pb.ListEntitiesServicesResponse
 	States             []proto.Message
@@ -250,6 +251,14 @@ func (s *EntryStore) Load() (*EntrySnapshot, error) {
 			}
 		}
 	}
+	if avRaw, ok := d.GetStr("api_version"); ok {
+		if avDict, ok := avRaw.(*pyval.Dict); ok {
+			snap.APIVersion = api.Version{
+				Major: uint32(intFromDict(avDict, "major", 0)),
+				Minor: uint32(intFromDict(avDict, "minor", 0)),
+			}
+		}
+	}
 	if ed, ok := d.GetStr("expected_disconnect"); ok {
 		snap.ExpectedDisconnect, _ = ed.(bool)
 	}
@@ -301,6 +310,12 @@ func (s *EntryStore) Save(snap *EntrySnapshot) error {
 			items = append(items, em)
 		}
 		_ = doc.Set("states", pyval.NewList(items...))
+	}
+	if snap.APIVersion.Major != 0 || snap.APIVersion.Minor != 0 {
+		_ = doc.Set("api_version", pyval.DictOf(
+			"major", int64(snap.APIVersion.Major),
+			"minor", int64(snap.APIVersion.Minor),
+		))
 	}
 	if snap.ExpectedDisconnect {
 		_ = doc.Set("expected_disconnect", true)

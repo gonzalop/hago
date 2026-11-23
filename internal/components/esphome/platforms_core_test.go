@@ -8,12 +8,19 @@ import (
 
 	"github.com/gonzalop/hago/internal/components/binarysensor"
 	"github.com/gonzalop/hago/internal/components/button"
+	"github.com/gonzalop/hago/internal/components/climate"
+	"github.com/gonzalop/hago/internal/components/cover"
 	"github.com/gonzalop/hago/internal/components/esphome/api/pb"
+	"github.com/gonzalop/hago/internal/components/fan"
+	"github.com/gonzalop/hago/internal/components/light"
+	"github.com/gonzalop/hago/internal/components/lock"
 	"github.com/gonzalop/hago/internal/components/number"
 	selectcomp "github.com/gonzalop/hago/internal/components/select"
 	"github.com/gonzalop/hago/internal/components/sensor"
 	switchcomp "github.com/gonzalop/hago/internal/components/switch"
 	"github.com/gonzalop/hago/internal/components/text"
+	"github.com/gonzalop/hago/internal/components/valve"
+	"github.com/gonzalop/hago/internal/components/waterheater"
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
@@ -45,6 +52,13 @@ func newPlatformTestEnv(t *testing.T, dir string) *testEnv {
 		number.Setup,
 		selectcomp.Setup,
 		text.Setup,
+		light.Setup,
+		cover.Setup,
+		fan.Setup,
+		climate.Setup,
+		valve.Setup,
+		lock.Setup,
+		waterheater.Setup,
 	} {
 		setup(entMgr)
 	}

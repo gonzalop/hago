@@ -17,7 +17,7 @@ type esphomeSwitch struct {
 
 func newSwitch(esp *ESPHome, rd *RuntimeEntryData, info proto.Message) entity.Entity {
 	e := &esphomeSwitch{}
-	e.esp = newEsphomeEntity(e, esp, rd, switchcomp.Domain, info)
+	initEsphomeEntity(e, &e.esp, esp, rd, switchcomp.Domain, info)
 	return e
 }
 

@@ -72,6 +72,7 @@ func (m *EntryManager) start() error {
 	if snap != nil {
 		m.rd.mu.Lock()
 		m.rd.DeviceInfo = snap.DeviceInfo
+		m.rd.APIVersion = snap.APIVersion
 		m.rd.Entities = snap.Entities
 		m.rd.Services = snap.Services
 		m.rd.setSubDevices(snap.DeviceInfo)

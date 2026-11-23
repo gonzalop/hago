@@ -17,7 +17,7 @@ type esphomeBinarySensor struct {
 
 func newBinarySensor(esp *ESPHome, rd *RuntimeEntryData, info proto.Message) entity.Entity {
 	e := &esphomeBinarySensor{}
-	e.esp = newEsphomeEntity(e, esp, rd, binarysensor.Domain, info)
+	initEsphomeEntity(e, &e.esp, esp, rd, binarysensor.Domain, info)
 	return e
 }
 

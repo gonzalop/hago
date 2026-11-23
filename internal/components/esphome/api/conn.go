@@ -368,6 +368,8 @@ func (c *Conn) ListEntities(ctx context.Context) ([]proto.Message, error) {
 			*pb.ListEntitiesCameraResponse,
 			*pb.ListEntitiesMediaPlayerResponse,
 			*pb.ListEntitiesAlarmControlPanelResponse,
+			*pb.ListEntitiesWaterHeaterResponse,
+			*pb.ListEntitiesInfraredResponse,
 			*pb.ListEntitiesServicesResponse:
 			mu.Lock()
 			entities = append(entities, m)

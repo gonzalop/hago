@@ -16,7 +16,7 @@ type esphomeButton struct {
 
 func newButton(esp *ESPHome, rd *RuntimeEntryData, info proto.Message) entity.Entity {
 	e := &esphomeButton{}
-	e.esp = newEsphomeEntity(e, esp, rd, button.Domain, info)
+	initEsphomeEntity(e, &e.esp, esp, rd, button.Domain, info)
 	return e
 }
 

@@ -19,7 +19,7 @@ type esphomeSensor struct {
 
 func newSensor(esp *ESPHome, rd *RuntimeEntryData, info proto.Message) entity.Entity {
 	e := &esphomeSensor{}
-	e.esp = newEsphomeEntity(e, esp, rd, sensor.Domain, info)
+	initEsphomeEntity(e, &e.esp, esp, rd, sensor.Domain, info)
 	return e
 }
 
@@ -102,7 +102,7 @@ type esphomeTextSensor struct {
 
 func newTextSensor(esp *ESPHome, rd *RuntimeEntryData, info proto.Message) entity.Entity {
 	e := &esphomeTextSensor{}
-	e.esp = newEsphomeEntity(e, esp, rd, sensor.Domain, info)
+	initEsphomeEntity(e, &e.esp, esp, rd, sensor.Domain, info)
 	return e
 }
 

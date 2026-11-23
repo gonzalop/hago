@@ -17,7 +17,7 @@ type esphomeSelect struct {
 
 func newSelect(esp *ESPHome, rd *RuntimeEntryData, info proto.Message) entity.Entity {
 	e := &esphomeSelect{}
-	e.esp = newEsphomeEntity(e, esp, rd, selectcomp.Domain, info)
+	initEsphomeEntity(e, &e.esp, esp, rd, selectcomp.Domain, info)
 	return e
 }
 

@@ -16,7 +16,7 @@ type esphomeText struct {
 
 func newText(esp *ESPHome, rd *RuntimeEntryData, info proto.Message) entity.Entity {
 	e := &esphomeText{}
-	e.esp = newEsphomeEntity(e, esp, rd, text.Domain, info)
+	initEsphomeEntity(e, &e.esp, esp, rd, text.Domain, info)
 	return e
 }
 

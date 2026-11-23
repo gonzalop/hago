@@ -7,6 +7,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/gonzalop/hago/internal/components/esphome/api"
 	"github.com/gonzalop/hago/internal/components/esphome/api/pb"
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
@@ -53,10 +54,17 @@ func (e *ESPHome) platformSetups() map[string]configentries.PlatformSetup {
 	return map[string]configentries.PlatformSetup{
 		"binary_sensor": setupOne("binary_sensor", infoBinarySensor, newBinarySensor),
 		"button":        setupOne("button", infoButton, newButton),
+		"climate":       setupOne("climate", infoClimate, newClimate),
+		"cover":         setupOne("cover", infoCover, newCover),
+		"fan":           setupOne("fan", infoFan, newFan),
+		"light":         setupOne("light", infoLight, newLight),
+		"lock":          setupOne("lock", infoLock, newLock),
 		"number":        setupOne("number", infoNumber, newNumber),
 		"select":        setupOne("select", infoSelect, newSelect),
 		"switch":        setupOne("switch", infoSwitch, newSwitch),
 		"text":          setupOne("text", infoText, newText),
+		"valve":         setupOne("valve", infoValve, newValve),
+		"water_heater":  setupOne("water_heater", infoWaterHeater, newWaterHeater),
 		"sensor": func(ctx context.Context, entry *configentries.Entry, p *entity.Platform) error {
 			rd := e.RuntimeData(entry.EntryID)
 			if rd == nil {
@@ -350,6 +358,16 @@ func slotMatchesInfoKind(sk stateKind, ik infoKind) bool {
 	switch ik {
 	case infoBinarySensor:
 		return sk == stateKindBinarySensor
+	case infoClimate:
+		return sk == stateKindClimate
+	case infoCover:
+		return sk == stateKindCover
+	case infoFan:
+		return sk == stateKindFan
+	case infoLight:
+		return sk == stateKindLight
+	case infoLock:
+		return sk == stateKindLock
 	case infoNumber:
 		return sk == stateKindNumber
 	case infoSelect:
@@ -362,9 +380,20 @@ func slotMatchesInfoKind(sk stateKind, ik infoKind) bool {
 		return sk == stateKindSwitch
 	case infoText:
 		return sk == stateKindText
+	case infoValve:
+		return sk == stateKindValve
+	case infoWaterHeater:
+		return sk == stateKindWaterHeater
 	default:
 		return false
 	}
+}
+
+func apiVersionLessThan(v api.Version, major, minor uint32) bool {
+	if v.Major == 0 {
+		return false
+	}
+	return v.Major < major || (v.Major == major && v.Minor < minor)
 }
 
 func (d *RuntimeEntryData) deviceEntryForLocked(e *ESPHome, deviceID uint32) *registry.DeviceEntry {
@@ -396,7 +425,7 @@ func (d *RuntimeEntryData) deviceEntryForLocked(e *ESPHome, deviceID uint32) *re
 	return nil
 }
 
-func newEsphomeEntity(adapter entityAdapter, esp *ESPHome, rd *RuntimeEntryData, domain string, info proto.Message) *esphomeEntity {
+func initEsphomeEntity(adapter entityAdapter, dst **esphomeEntity, esp *ESPHome, rd *RuntimeEntryData, domain string, info proto.Message) {
 	ci, _ := extractCommonInfo(info)
 	ee := &esphomeEntity{
 		adapter:  adapter,
@@ -409,6 +438,7 @@ func newEsphomeEntity(adapter entityAdapter, esp *ESPHome, rd *RuntimeEntryData,
 		key:      ci.key,
 		info:     info,
 	}
+	*dst = ee
 
 	b := adapter.EntityBase()
 	b.Attr.HasEntityName = entity.Set(true)
@@ -422,7 +452,6 @@ func newEsphomeEntity(adapter entityAdapter, esp *ESPHome, rd *RuntimeEntryData,
 	ee.applyCommonStaticInfoLocked(info)
 	adapter.applyStaticInfo(info)
 	adapter.applyState(nil, false)
-	return ee
 }
 
 func (ee *esphomeEntity) applyCommonStaticInfoLocked(info proto.Message) {
