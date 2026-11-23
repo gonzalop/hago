@@ -68,8 +68,10 @@ func TestRecorderSetup(t *testing.T) {
 			t.Errorf("no recorder.%s", s)
 		}
 	}
-	if !in.Config.Components().Has("history") {
-		t.Error("history not loaded")
+	for _, c := range []string{"history", "logbook"} {
+		if !in.Config.Components().Has(c) {
+			t.Errorf("%s not loaded", c)
+		}
 	}
 	if err := in.Hass.States.Set("sensor.recorded", "1", nil, core.SetOptions{}); err != nil {
 		t.Fatal(err)
@@ -97,7 +99,7 @@ func TestRecorderSetup(t *testing.T) {
 // the recorder's setup as in HA; the instance still starts.
 func TestRecorderSetupFails(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "r.db")
-	dir := recorderConfigDir(t, "history:\nrecorder:\n  db_url: sqlite:///"+path+"\n")
+	dir := recorderConfigDir(t, "history:\nlogbook:\nrecorder:\n  db_url: sqlite:///"+path+"\n")
 	logs := &exitLogs{}
 	in, err := Start(Options{ConfigDir: dir, HTTP: true, Recorder: true, Log: slog.New(logs)})
 	if err != nil {
@@ -127,7 +129,9 @@ func TestRecorderSetupFails(t *testing.T) {
 	got := logs.take(dir)
 	for _, want := range []string{"ERROR Setup failed for 'recorder': Integration failed to initialize.",
 		"ERROR Unable to set up dependencies of 'history'. Setup failed for dependencies: ['recorder']",
-		"ERROR Setup failed for 'history': Could not setup dependencies: recorder"} {
+		"ERROR Setup failed for 'history': Could not setup dependencies: recorder",
+		"ERROR Unable to set up dependencies of 'logbook'. Setup failed for dependencies: ['recorder']",
+		"ERROR Setup failed for 'logbook': Could not setup dependencies: recorder"} {
 		if !slices.Contains(got, want) {
 			t.Errorf("no %q in logs %q", want, got)
 		}

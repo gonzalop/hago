@@ -15,6 +15,7 @@ webhook
 blueprint
 brands
 labs
+logbook
 logger
 lovelace
 map_tiles

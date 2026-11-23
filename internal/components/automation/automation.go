@@ -3,7 +3,9 @@
 // automations.yaml), their triggers, conditions and actions, and the
 // trigger, turn_on, turn_off, toggle and reload actions.
 //
-// shortcut: no logbook descriptions, no referenced
+// Its logbook descriptions are in internal/components/logbook.
+//
+// shortcut: no referenced
 // entities/devices/areas/floors/labels (search), no reproduce_state and
 // no did_not_trigger reporting (not-triggered traces) yet.
 package automation

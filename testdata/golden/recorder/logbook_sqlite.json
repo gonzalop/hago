@@ -1,0 +1,4524 @@
+{
+ "cases": {
+  "get_events": {
+   "config": {},
+   "ops": [
+    {
+     "op": "fire",
+     "event_type": "homeassistant_stop",
+     "data": {},
+     "ctx": "h0",
+     "time": 1795293492.083678
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "off",
+     "attributes": {
+      "friendly_name": "Kitchen"
+     },
+     "time": 1795376092.083678
+    },
+    {
+     "op": "set",
+     "entity_id": "switch.fan",
+     "state": "off",
+     "attributes": null,
+     "time": 1795376092.083678
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.temp",
+     "state": "20",
+     "attributes": {
+      "unit_of_measurement": "°C"
+     },
+     "time": 1795376092.083678
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.mode",
+     "state": "idle",
+     "attributes": {
+      "friendly_name": "Mode"
+     },
+     "time": 1795376092.083678
+    },
+    {
+     "op": "set",
+     "entity_id": "counter.c",
+     "state": "1",
+     "attributes": null,
+     "time": 1795376092.083678
+    },
+    {
+     "op": "set",
+     "entity_id": "event.doorbell",
+     "state": "unknown",
+     "attributes": {
+      "event_types": [
+       "pressed"
+      ],
+      "friendly_name": "Doorbell"
+     },
+     "time": 1795376092.083678
+    },
+    {
+     "op": "fire",
+     "event_type": "homeassistant_start",
+     "data": {},
+     "ctx": "h1",
+     "time": 1795376192.083678
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "light",
+      "service": "turn_on",
+      "service_data": {
+       "entity_id": "light.kitchen"
+      }
+     },
+     "ctx": "svc",
+     "time": 1795376292.083678
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "Kitchen",
+      "icon": "mdi:lamp"
+     },
+     "ctx": "svc",
+     "time": 1795376293.083678
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "Kitchen",
+      "brightness": 5
+     },
+     "time": 1795376392.083678
+    },
+    {
+     "op": "fire",
+     "event_type": "automation_triggered",
+     "data": {
+      "name": "Wake",
+      "entity_id": "automation.wake",
+      "source": "time pattern",
+      "item_id": "wake",
+      "run_id": "r1"
+     },
+     "ctx": "auto",
+     "time": 1795376492.083678
+    },
+    {
+     "op": "fire",
+     "event_type": "script_started",
+     "data": {
+      "name": "Morning",
+      "entity_id": "script.morning"
+     },
+     "ctx": "scr",
+     "time": 1795376493.083678
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "switch",
+      "service": "turn_on",
+      "service_data": {
+       "entity_id": [
+        "switch.fan"
+       ]
+      }
+     },
+     "ctx": "scr_call",
+     "time": 1795376494.083678
+    },
+    {
+     "op": "set",
+     "entity_id": "switch.fan",
+     "state": "on",
+     "attributes": null,
+     "ctx": "scr_call",
+     "time": 1795376495.083678
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.temp",
+     "state": "21",
+     "attributes": {
+      "unit_of_measurement": "°C"
+     },
+     "time": 1795376592.083678
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.mode",
+     "state": "heating",
+     "attributes": {
+      "friendly_name": "Mode"
+     },
+     "ctx": "child",
+     "time": 1795376692.083678
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "logbook",
+      "service": "log",
+      "service_data": {
+       "name": "Kitchen",
+       "message": "was cleaned",
+       "entity_id": "light.kitchen"
+      }
+     },
+     "ctx": "log1",
+     "time": 1795376742.083678
+    },
+    {
+     "op": "fire",
+     "event_type": "logbook_entry",
+     "data": {
+      "name": "Kitchen",
+      "message": "was cleaned",
+      "entity_id": "light.kitchen"
+     },
+     "ctx": "log1",
+     "time": 1795376742.583678
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "logbook",
+      "service": "log",
+      "service_data": {
+       "name": "Note",
+       "message": "hello"
+      }
+     },
+     "ctx": "log2",
+     "time": 1795376752.083678
+    },
+    {
+     "op": "fire",
+     "event_type": "logbook_entry",
+     "data": {
+      "name": "Note",
+      "message": "hello",
+      "domain": "logbook"
+     },
+     "ctx": "log2",
+     "time": 1795376752.583678
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "logbook",
+      "service": "log",
+      "service_data": {
+       "name": "Other",
+       "message": "armed",
+       "domain": "alarm"
+      }
+     },
+     "ctx": "log3",
+     "time": 1795376762.083678
+    },
+    {
+     "op": "fire",
+     "event_type": "logbook_entry",
+     "data": {
+      "name": "Other",
+      "message": "armed",
+      "domain": "alarm"
+     },
+     "ctx": "log3",
+     "time": 1795376762.583678
+    },
+    {
+     "op": "set",
+     "entity_id": "counter.c",
+     "state": "2",
+     "attributes": null,
+     "time": 1795376892.083678
+    },
+    {
+     "op": "set",
+     "entity_id": "event.doorbell",
+     "state": "2026-01-01T00:00:00.000+00:00",
+     "attributes": {
+      "event_type": "pressed",
+      "event_types": [
+       "pressed"
+      ],
+      "friendly_name": "Doorbell"
+     },
+     "ctx": "door",
+     "time": 1795376992.083678
+    },
+    {
+     "op": "fire",
+     "event_type": "some_other_event",
+     "data": {
+      "entity_id": "light.kitchen"
+     },
+     "ctx": "other",
+     "time": 1795377092.083678
+    },
+    {
+     "op": "fire",
+     "event_type": "automation_triggered",
+     "data": {
+      "name": "Night",
+      "entity_id": "automation.night"
+     },
+     "ctx": "auto2",
+     "time": 1795377191.083678
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "off",
+     "attributes": {
+      "friendly_name": "Kitchen"
+     },
+     "ctx": "auto2",
+     "time": 1795377192.083678
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "light",
+      "service": "turn_off",
+      "service_data": {
+       "entity_id": "light.kitchen"
+      }
+     },
+     "ctx": "svc2",
+     "time": 1795377292.083678
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "Kitchen"
+     },
+     "ctx": "svc3",
+     "time": 1795377392.083678
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_events",
+      "start_time": "2026-11-22T19:33:12.083678+00:00"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_events",
+      "start_time": "2026-11-22T19:33:12.083678+00:00",
+      "end_time": "2026-11-22T19:42:22.083678+00:00"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_events",
+      "start_time": "2026-11-22T19:33:12.083678+00:00",
+      "entity_ids": [
+       "light.kitchen"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_events",
+      "start_time": "2026-11-22T19:33:12.083678+00:00",
+      "entity_ids": [
+       "switch.fan"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_events",
+      "start_time": "2026-11-22T19:33:12.083678+00:00",
+      "entity_ids": [
+       "sensor.temp"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_events",
+      "start_time": "2026-11-22T19:33:12.083678+00:00",
+      "entity_ids": [
+       "sensor.mode",
+       "counter.c",
+       "event.doorbell"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_events",
+      "start_time": "2026-11-22T19:33:12.083678+00:00",
+      "device_ids": [
+       "nope"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_events",
+      "start_time": "2026-11-22T19:33:12.083678+00:00",
+      "entity_ids": [
+       "light.kitchen"
+      ],
+      "device_ids": [
+       "nope"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_events",
+      "start_time": "2026-11-22T19:33:12.083678+00:00",
+      "context_id": "01J00000000000000000000004"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_events",
+      "start_time": "2026-11-22T19:33:12.083678+00:00",
+      "context_id": "01J00000000000000000000003"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_events",
+      "start_time": "2026-11-22T19:33:12.083678+00:00",
+      "end_time": "2026-11-22T19:41:32.083678+00:00",
+      "context_id": "not a ulid"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_events",
+      "start_time": "2026-11-22T22:38:12.083678+00:00"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_events",
+      "start_time": "nope"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_events",
+      "start_time": "2026-11-22T19:33:12.083678+00:00",
+      "end_time": "nope"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_events",
+      "start_time": "2026-11-21T17:51:32.083678+00:00",
+      "end_time": "2026-11-22T19:35:42.083678+00:00"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_events",
+      "start_time": "2026-11-22T11:33:12.083678",
+      "end_time": "2026-11-22T11:41:32.083678"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_action_calls",
+      "start_time": "2026-11-22T19:33:12.083678+00:00"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_action_calls",
+      "start_time": "2026-11-22T19:33:12.083678+00:00",
+      "end_time": "2026-11-22T19:49:52.083678+00:00"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_action_calls",
+      "start_time": "nope"
+     }
+    },
+    {
+     "op": "rest",
+     "path": "/api/logbook/2026-11-22T19:33:12.083678+00:00?end_time=2026-11-22T19:58:12.083678%2B00:00"
+    },
+    {
+     "op": "rest",
+     "path": "/api/logbook/2026-11-22T19:33:12.083678+00:00?entity=light.kitchen&end_time=2026-11-22T19:58:12.083678%2B00:00"
+    },
+    {
+     "op": "rest",
+     "path": "/api/logbook/2026-11-22T19:33:12.083678+00:00?entity=sensor.mode,switch.fan&end_time=2026-11-22T19:58:12.083678%2B00:00"
+    },
+    {
+     "op": "rest",
+     "path": "/api/logbook/2026-11-22T19:33:12.083678+00:00"
+    },
+    {
+     "op": "rest",
+     "path": "/api/logbook/2026-11-22T19:33:12.083678+00:00?period=2"
+    },
+    {
+     "op": "rest",
+     "path": "/api/logbook/2026-11-22T19:33:12.083678+00:00?context_id=01J00000000000000000000005&end_time=2026-11-22T19:58:12.083678%2B00:00"
+    },
+    {
+     "op": "rest",
+     "path": "/api/logbook/2026-11-22T19:33:12.083678+00:00?entity=light.kitchen&context_id=01J00000000000000000000005"
+    },
+    {
+     "op": "rest",
+     "path": "/api/logbook/nope"
+    },
+    {
+     "op": "rest",
+     "path": "/api/logbook/2026-11-22T19:33:12.083678+00:00?end_time=nope"
+    },
+    {
+     "op": "rest",
+     "path": "/api/logbook/2026-11-22T11:33:12.083678?entity=light.kitchen"
+    },
+    {
+     "op": "service",
+     "domain": "logbook",
+     "service": "log",
+     "data": {
+      "name": "Kitchen",
+      "message": "was cleaned",
+      "entity_id": "light.kitchen"
+     },
+     "ctx": "l1"
+    },
+    {
+     "op": "service",
+     "domain": "logbook",
+     "service": "log",
+     "data": {
+      "name": "Note",
+      "message": "hello"
+     },
+     "ctx": "l2"
+    },
+    {
+     "op": "service",
+     "domain": "logbook",
+     "service": "log",
+     "data": {
+      "name": "Other",
+      "message": "armed",
+      "domain": "alarm"
+     },
+     "ctx": "l3"
+    },
+    {
+     "op": "service",
+     "domain": "logbook",
+     "service": "log",
+     "data": {
+      "name": "Both",
+      "message": "m",
+      "domain": "x",
+      "entity_id": "switch.fan"
+     },
+     "ctx": "l4"
+    }
+   ],
+   "now": 1795383492.083678,
+   "tz": "US/Pacific",
+   "contexts": {
+    "h0": {
+     "id": "01J00000000000000000000001"
+    },
+    "h1": {
+     "id": "01J00000000000000000000002"
+    },
+    "svc": {
+     "id": "01J00000000000000000000003",
+     "user_id": "0123456789abcdef0123456789abcdef"
+    },
+    "auto": {
+     "id": "01J00000000000000000000004"
+    },
+    "scr": {
+     "id": "01J00000000000000000000005",
+     "parent_id": "01J00000000000000000000004"
+    },
+    "scr_call": {
+     "id": "01J00000000000000000000006",
+     "parent_id": "01J00000000000000000000005"
+    },
+    "child": {
+     "id": "01J00000000000000000000007",
+     "parent_id": "01J00000000000000000000003"
+    },
+    "log1": {
+     "id": "01J00000000000000000000008",
+     "user_id": "fedcba9876543210fedcba9876543210"
+    },
+    "log2": {
+     "id": "01J00000000000000000000009",
+     "user_id": "fedcba9876543210fedcba9876543210"
+    },
+    "log3": {
+     "id": "01J00000000000000000000010"
+    },
+    "auto2": {
+     "id": "01J00000000000000000000011"
+    },
+    "svc2": {
+     "id": "01J00000000000000000000012",
+     "user_id": "0123456789abcdef0123456789abcdef"
+    },
+    "svc3": {
+     "id": "01J00000000000000000000013",
+     "parent_id": "01J00000000000000000000003"
+    },
+    "other": {
+     "id": "01J00000000000000000000014"
+    },
+    "door": {
+     "id": "01J00000000000000000000015"
+    },
+    "l1": {
+     "id": "01J00000000000000000000020",
+     "user_id": "0123456789abcdef0123456789abcdef"
+    },
+    "l2": {
+     "id": "01J00000000000000000000021",
+     "parent_id": "01J00000000000000000000020"
+    },
+    "l3": {
+     "id": "01J00000000000000000000022"
+    },
+    "l4": {
+     "id": "01J00000000000000000000023",
+     "user_id": "fedcba9876543210fedcba9876543210"
+    },
+    "l5": {
+     "id": "01J00000000000000000000024"
+    },
+    "l6": {
+     "id": "01J00000000000000000000025"
+    }
+   },
+   "described": [
+    "automation_triggered",
+    "homeassistant_start",
+    "homeassistant_stop",
+    "script_started"
+   ],
+   "results": [
+    [
+     {
+      "id": 1,
+      "type": "result",
+      "success": true,
+      "result": [
+       {
+        "name": "Home Assistant",
+        "message": "started",
+        "icon": "mdi:home-assistant",
+        "domain": "homeassistant",
+        "when": 1795376192.083678
+       },
+       {
+        "state": "on",
+        "entity_id": "light.kitchen",
+        "icon": "mdi:lamp",
+        "when": 1795376293.083678,
+        "context_user_id": "0123456789abcdef0123456789abcdef",
+        "context_domain": "light",
+        "context_service": "turn_on",
+        "context_event_type": "call_service"
+       },
+       {
+        "name": "Wake",
+        "message": "triggered by time pattern",
+        "source": "time pattern",
+        "entity_id": "automation.wake",
+        "context_id": "01J00000000000000000000004",
+        "item_id": "wake",
+        "run_id": "r1",
+        "domain": "automation",
+        "when": 1795376492.083678
+       },
+       {
+        "name": "Morning",
+        "message": "started",
+        "entity_id": "script.morning",
+        "context_id": "01J00000000000000000000005",
+        "domain": "script",
+        "when": 1795376493.083678,
+        "context_event_type": "automation_triggered",
+        "context_domain": "automation",
+        "context_name": "Wake",
+        "context_message": "triggered by time pattern",
+        "context_source": "time pattern",
+        "context_entity_id": "automation.wake"
+       },
+       {
+        "state": "on",
+        "entity_id": "switch.fan",
+        "when": 1795376495.083678,
+        "context_domain": "switch",
+        "context_service": "turn_on",
+        "context_event_type": "call_service"
+       },
+       {
+        "state": "heating",
+        "entity_id": "sensor.mode",
+        "when": 1795376692.083678,
+        "context_domain": "light",
+        "context_service": "turn_on",
+        "context_event_type": "call_service",
+        "context_user_id": "0123456789abcdef0123456789abcdef"
+       },
+       {
+        "name": "Kitchen",
+        "message": "was cleaned",
+        "domain": "light",
+        "entity_id": "light.kitchen",
+        "when": 1795376742.583678,
+        "context_user_id": "fedcba9876543210fedcba9876543210",
+        "context_domain": "logbook",
+        "context_service": "log",
+        "context_event_type": "call_service"
+       },
+       {
+        "name": "Note",
+        "message": "hello",
+        "domain": "logbook",
+        "entity_id": null,
+        "when": 1795376752.583678,
+        "context_user_id": "fedcba9876543210fedcba9876543210",
+        "context_domain": "logbook",
+        "context_service": "log",
+        "context_event_type": "call_service"
+       },
+       {
+        "name": "Other",
+        "message": "armed",
+        "domain": "alarm",
+        "entity_id": null,
+        "when": 1795376762.583678,
+        "context_domain": "logbook",
+        "context_service": "log",
+        "context_event_type": "call_service"
+       },
+       {
+        "state": "2026-01-01T00:00:00.000+00:00",
+        "entity_id": "event.doorbell",
+        "attributes": {
+         "event_type": "pressed"
+        },
+        "when": 1795376992.083678
+       },
+       {
+        "name": "Night",
+        "message": "triggered",
+        "source": null,
+        "entity_id": "automation.night",
+        "context_id": "01J00000000000000000000011",
+        "domain": "automation",
+        "when": 1795377191.083678
+       },
+       {
+        "state": "off",
+        "entity_id": "light.kitchen",
+        "when": 1795377192.083678,
+        "context_event_type": "automation_triggered",
+        "context_domain": "automation",
+        "context_name": "Night",
+        "context_message": "triggered",
+        "context_entity_id": "automation.night"
+       },
+       {
+        "state": "on",
+        "entity_id": "light.kitchen",
+        "when": 1795377392.083678,
+        "context_domain": "light",
+        "context_service": "turn_on",
+        "context_event_type": "call_service",
+        "context_user_id": "0123456789abcdef0123456789abcdef"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "id": 2,
+      "type": "result",
+      "success": true,
+      "result": [
+       {
+        "name": "Home Assistant",
+        "message": "started",
+        "icon": "mdi:home-assistant",
+        "domain": "homeassistant",
+        "when": 1795376192.083678
+       },
+       {
+        "state": "on",
+        "entity_id": "light.kitchen",
+        "icon": "mdi:lamp",
+        "when": 1795376293.083678,
+        "context_user_id": "0123456789abcdef0123456789abcdef",
+        "context_domain": "light",
+        "context_service": "turn_on",
+        "context_event_type": "call_service"
+       },
+       {
+        "name": "Wake",
+        "message": "triggered by time pattern",
+        "source": "time pattern",
+        "entity_id": "automation.wake",
+        "context_id": "01J00000000000000000000004",
+        "item_id": "wake",
+        "run_id": "r1",
+        "domain": "automation",
+        "when": 1795376492.083678
+       },
+       {
+        "name": "Morning",
+        "message": "started",
+        "entity_id": "script.morning",
+        "context_id": "01J00000000000000000000005",
+        "domain": "script",
+        "when": 1795376493.083678,
+        "context_event_type": "automation_triggered",
+        "context_domain": "automation",
+        "context_name": "Wake",
+        "context_message": "triggered by time pattern",
+        "context_source": "time pattern",
+        "context_entity_id": "automation.wake"
+       },
+       {
+        "state": "on",
+        "entity_id": "switch.fan",
+        "when": 1795376495.083678,
+        "context_domain": "switch",
+        "context_service": "turn_on",
+        "context_event_type": "call_service"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "id": 3,
+      "type": "result",
+      "success": true,
+      "result": [
+       {
+        "state": "on",
+        "entity_id": "light.kitchen",
+        "icon": "mdi:lamp",
+        "when": 1795376293.083678,
+        "context_user_id": "0123456789abcdef0123456789abcdef",
+        "context_domain": "light",
+        "context_service": "turn_on",
+        "context_event_type": "call_service"
+       },
+       {
+        "name": "Kitchen",
+        "message": "was cleaned",
+        "domain": "light",
+        "entity_id": "light.kitchen",
+        "when": 1795376742.583678,
+        "context_user_id": "fedcba9876543210fedcba9876543210",
+        "context_domain": "logbook",
+        "context_service": "log",
+        "context_event_type": "call_service"
+       },
+       {
+        "state": "off",
+        "entity_id": "light.kitchen",
+        "when": 1795377192.083678,
+        "context_event_type": "automation_triggered",
+        "context_domain": "automation",
+        "context_name": "Night",
+        "context_message": "triggered",
+        "context_entity_id": "automation.night"
+       },
+       {
+        "state": "on",
+        "entity_id": "light.kitchen",
+        "when": 1795377392.083678,
+        "context_domain": "light",
+        "context_service": "turn_on",
+        "context_event_type": "call_service",
+        "context_user_id": "0123456789abcdef0123456789abcdef"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "id": 4,
+      "type": "result",
+      "success": true,
+      "result": [
+       {
+        "state": "on",
+        "entity_id": "switch.fan",
+        "when": 1795376495.083678,
+        "context_domain": "switch",
+        "context_service": "turn_on",
+        "context_event_type": "call_service"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "id": 5,
+      "type": "result",
+      "success": true,
+      "result": []
+     }
+    ],
+    [
+     {
+      "id": 6,
+      "type": "result",
+      "success": true,
+      "result": [
+       {
+        "state": "heating",
+        "entity_id": "sensor.mode",
+        "when": 1795376692.083678,
+        "context_user_id": "0123456789abcdef0123456789abcdef"
+       },
+       {
+        "state": "2026-01-01T00:00:00.000+00:00",
+        "entity_id": "event.doorbell",
+        "attributes": {
+         "event_type": "pressed"
+        },
+        "when": 1795376992.083678
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "id": 7,
+      "type": "result",
+      "success": true,
+      "result": []
+     }
+    ],
+    [
+     {
+      "id": 8,
+      "type": "result",
+      "success": true,
+      "result": [
+       {
+        "state": "on",
+        "entity_id": "light.kitchen",
+        "icon": "mdi:lamp",
+        "when": 1795376293.083678,
+        "context_user_id": "0123456789abcdef0123456789abcdef",
+        "context_domain": "light",
+        "context_service": "turn_on",
+        "context_event_type": "call_service"
+       },
+       {
+        "name": "Kitchen",
+        "message": "was cleaned",
+        "domain": "light",
+        "entity_id": "light.kitchen",
+        "when": 1795376742.583678,
+        "context_user_id": "fedcba9876543210fedcba9876543210",
+        "context_domain": "logbook",
+        "context_service": "log",
+        "context_event_type": "call_service"
+       },
+       {
+        "state": "off",
+        "entity_id": "light.kitchen",
+        "when": 1795377192.083678,
+        "context_event_type": "automation_triggered",
+        "context_domain": "automation",
+        "context_name": "Night",
+        "context_message": "triggered",
+        "context_entity_id": "automation.night"
+       },
+       {
+        "state": "on",
+        "entity_id": "light.kitchen",
+        "when": 1795377392.083678,
+        "context_domain": "light",
+        "context_service": "turn_on",
+        "context_event_type": "call_service",
+        "context_user_id": "0123456789abcdef0123456789abcdef"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "id": 9,
+      "type": "result",
+      "success": true,
+      "result": [
+       {
+        "name": "Wake",
+        "message": "triggered by time pattern",
+        "source": "time pattern",
+        "entity_id": "automation.wake",
+        "context_id": "01J00000000000000000000004",
+        "item_id": "wake",
+        "run_id": "r1",
+        "domain": "automation",
+        "when": 1795376492.083678
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "id": 10,
+      "type": "result",
+      "success": true,
+      "result": [
+       {
+        "state": "on",
+        "entity_id": "light.kitchen",
+        "icon": "mdi:lamp",
+        "when": 1795376293.083678,
+        "context_user_id": "0123456789abcdef0123456789abcdef",
+        "context_domain": "light",
+        "context_service": "turn_on",
+        "context_event_type": "call_service"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "id": 11,
+      "type": "result",
+      "success": true,
+      "result": [
+       {
+        "name": "Home Assistant",
+        "message": "started",
+        "icon": "mdi:home-assistant",
+        "domain": "homeassistant",
+        "when": 1795376192.083678
+       },
+       {
+        "state": "on",
+        "entity_id": "light.kitchen",
+        "icon": "mdi:lamp",
+        "when": 1795376293.083678,
+        "context_user_id": "0123456789abcdef0123456789abcdef",
+        "context_domain": "light",
+        "context_service": "turn_on",
+        "context_event_type": "call_service"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "id": 12,
+      "type": "result",
+      "success": true,
+      "result": []
+     }
+    ],
+    [
+     {
+      "id": 13,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_start_time",
+       "message": "Invalid start_time"
+      }
+     }
+    ],
+    [
+     {
+      "id": 14,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_end_time",
+       "message": "Invalid end_time"
+      }
+     }
+    ],
+    [
+     {
+      "id": 15,
+      "type": "result",
+      "success": true,
+      "result": [
+       {
+        "name": "Home Assistant",
+        "message": "stopped",
+        "icon": "mdi:home-assistant",
+        "domain": "homeassistant",
+        "when": 1795293492.083678
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "id": 16,
+      "type": "result",
+      "success": true,
+      "result": [
+       {
+        "name": "Home Assistant",
+        "message": "started",
+        "icon": "mdi:home-assistant",
+        "domain": "homeassistant",
+        "when": 1795376192.083678
+       },
+       {
+        "state": "on",
+        "entity_id": "light.kitchen",
+        "icon": "mdi:lamp",
+        "when": 1795376293.083678,
+        "context_user_id": "0123456789abcdef0123456789abcdef",
+        "context_domain": "light",
+        "context_service": "turn_on",
+        "context_event_type": "call_service"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "id": 17,
+      "type": "result",
+      "success": true,
+      "result": [
+       {
+        "domain": "light",
+        "service": "turn_on",
+        "service_data": {
+         "entity_id": "light.kitchen"
+        },
+        "context_id": "01J00000000000000000000003",
+        "when": 1795376292.083678,
+        "context_user_id": "0123456789abcdef0123456789abcdef"
+       },
+       {
+        "domain": "switch",
+        "service": "turn_on",
+        "service_data": {
+         "entity_id": [
+          "switch.fan"
+         ]
+        },
+        "context_id": "01J00000000000000000000006",
+        "when": 1795376494.083678,
+        "context_event_type": "script_started",
+        "context_domain": "script",
+        "context_name": "Morning",
+        "context_message": "started",
+        "context_entity_id": "script.morning"
+       },
+       {
+        "domain": "logbook",
+        "service": "log",
+        "service_data": {
+         "name": "Kitchen",
+         "message": "was cleaned",
+         "entity_id": "light.kitchen"
+        },
+        "context_id": "01J00000000000000000000008",
+        "when": 1795376742.083678,
+        "context_user_id": "fedcba9876543210fedcba9876543210"
+       },
+       {
+        "domain": "logbook",
+        "service": "log",
+        "service_data": {
+         "name": "Note",
+         "message": "hello"
+        },
+        "context_id": "01J00000000000000000000009",
+        "when": 1795376752.083678,
+        "context_user_id": "fedcba9876543210fedcba9876543210"
+       },
+       {
+        "domain": "logbook",
+        "service": "log",
+        "service_data": {
+         "name": "Other",
+         "message": "armed",
+         "domain": "alarm"
+        },
+        "context_id": "01J00000000000000000000010",
+        "when": 1795376762.083678
+       },
+       {
+        "domain": "light",
+        "service": "turn_off",
+        "service_data": {
+         "entity_id": "light.kitchen"
+        },
+        "context_id": "01J00000000000000000000012",
+        "when": 1795377292.083678,
+        "context_user_id": "0123456789abcdef0123456789abcdef"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "id": 18,
+      "type": "result",
+      "success": true,
+      "result": [
+       {
+        "domain": "light",
+        "service": "turn_on",
+        "service_data": {
+         "entity_id": "light.kitchen"
+        },
+        "context_id": "01J00000000000000000000003",
+        "when": 1795376292.083678,
+        "context_user_id": "0123456789abcdef0123456789abcdef"
+       },
+       {
+        "domain": "switch",
+        "service": "turn_on",
+        "service_data": {
+         "entity_id": [
+          "switch.fan"
+         ]
+        },
+        "context_id": "01J00000000000000000000006",
+        "when": 1795376494.083678,
+        "context_event_type": "script_started",
+        "context_domain": "script",
+        "context_name": "Morning",
+        "context_message": "started",
+        "context_entity_id": "script.morning"
+       },
+       {
+        "domain": "logbook",
+        "service": "log",
+        "service_data": {
+         "name": "Kitchen",
+         "message": "was cleaned",
+         "entity_id": "light.kitchen"
+        },
+        "context_id": "01J00000000000000000000008",
+        "when": 1795376742.083678,
+        "context_user_id": "fedcba9876543210fedcba9876543210"
+       },
+       {
+        "domain": "logbook",
+        "service": "log",
+        "service_data": {
+         "name": "Note",
+         "message": "hello"
+        },
+        "context_id": "01J00000000000000000000009",
+        "when": 1795376752.083678,
+        "context_user_id": "fedcba9876543210fedcba9876543210"
+       },
+       {
+        "domain": "logbook",
+        "service": "log",
+        "service_data": {
+         "name": "Other",
+         "message": "armed",
+         "domain": "alarm"
+        },
+        "context_id": "01J00000000000000000000010",
+        "when": 1795376762.083678
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "id": 19,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_start_time",
+       "message": "Invalid start_time"
+      }
+     }
+    ],
+    {
+     "status": 200,
+     "body": [
+      {
+       "name": "Home Assistant",
+       "message": "started",
+       "icon": "mdi:home-assistant",
+       "domain": "homeassistant",
+       "when": "2026-11-22T19:36:32.083678+00:00"
+      },
+      {
+       "state": "on",
+       "entity_id": "light.kitchen",
+       "name": "Kitchen",
+       "icon": "mdi:lamp",
+       "when": "2026-11-22T19:38:13.083678+00:00",
+       "context_user_id": "0123456789abcdef0123456789abcdef",
+       "context_domain": "light",
+       "context_service": "turn_on",
+       "context_event_type": "call_service"
+      },
+      {
+       "name": "Wake",
+       "message": "triggered by time pattern",
+       "source": "time pattern",
+       "entity_id": "automation.wake",
+       "context_id": "01J00000000000000000000004",
+       "item_id": "wake",
+       "run_id": "r1",
+       "domain": "automation",
+       "when": "2026-11-22T19:41:32.083678+00:00"
+      },
+      {
+       "name": "Morning",
+       "message": "started",
+       "entity_id": "script.morning",
+       "context_id": "01J00000000000000000000005",
+       "domain": "script",
+       "when": "2026-11-22T19:41:33.083678+00:00",
+       "context_event_type": "automation_triggered",
+       "context_domain": "automation",
+       "context_name": "Wake",
+       "context_message": "triggered by time pattern",
+       "context_source": "time pattern",
+       "context_entity_id": "automation.wake",
+       "context_entity_id_name": "wake"
+      },
+      {
+       "state": "on",
+       "entity_id": "switch.fan",
+       "name": "fan",
+       "when": "2026-11-22T19:41:35.083678+00:00",
+       "context_domain": "switch",
+       "context_service": "turn_on",
+       "context_event_type": "call_service"
+      },
+      {
+       "state": "heating",
+       "entity_id": "sensor.mode",
+       "name": "Mode",
+       "when": "2026-11-22T19:44:52.083678+00:00",
+       "context_domain": "light",
+       "context_service": "turn_on",
+       "context_event_type": "call_service",
+       "context_user_id": "0123456789abcdef0123456789abcdef"
+      },
+      {
+       "name": "Kitchen",
+       "message": "was cleaned",
+       "domain": "light",
+       "entity_id": "light.kitchen",
+       "when": "2026-11-22T19:45:42.583678+00:00",
+       "context_user_id": "fedcba9876543210fedcba9876543210",
+       "context_domain": "logbook",
+       "context_service": "log",
+       "context_event_type": "call_service"
+      },
+      {
+       "name": "Note",
+       "message": "hello",
+       "domain": "logbook",
+       "entity_id": null,
+       "when": "2026-11-22T19:45:52.583678+00:00",
+       "context_user_id": "fedcba9876543210fedcba9876543210",
+       "context_domain": "logbook",
+       "context_service": "log",
+       "context_event_type": "call_service"
+      },
+      {
+       "name": "Other",
+       "message": "armed",
+       "domain": "alarm",
+       "entity_id": null,
+       "when": "2026-11-22T19:46:02.583678+00:00",
+       "context_domain": "logbook",
+       "context_service": "log",
+       "context_event_type": "call_service"
+      },
+      {
+       "state": "2026-01-01T00:00:00.000+00:00",
+       "entity_id": "event.doorbell",
+       "name": "Doorbell",
+       "attributes": {
+        "event_type": "pressed"
+       },
+       "when": "2026-11-22T19:49:52.083678+00:00"
+      },
+      {
+       "name": "Night",
+       "message": "triggered",
+       "source": null,
+       "entity_id": "automation.night",
+       "context_id": "01J00000000000000000000011",
+       "domain": "automation",
+       "when": "2026-11-22T19:53:11.083678+00:00"
+      },
+      {
+       "state": "off",
+       "entity_id": "light.kitchen",
+       "name": "Kitchen",
+       "when": "2026-11-22T19:53:12.083678+00:00",
+       "context_event_type": "automation_triggered",
+       "context_domain": "automation",
+       "context_name": "Night",
+       "context_message": "triggered",
+       "context_entity_id": "automation.night",
+       "context_entity_id_name": "night"
+      },
+      {
+       "state": "on",
+       "entity_id": "light.kitchen",
+       "name": "Kitchen",
+       "when": "2026-11-22T19:56:32.083678+00:00",
+       "context_domain": "light",
+       "context_service": "turn_on",
+       "context_event_type": "call_service",
+       "context_user_id": "0123456789abcdef0123456789abcdef"
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "state": "on",
+       "entity_id": "light.kitchen",
+       "name": "Kitchen",
+       "icon": "mdi:lamp",
+       "when": "2026-11-22T19:38:13.083678+00:00",
+       "context_user_id": "0123456789abcdef0123456789abcdef",
+       "context_domain": "light",
+       "context_service": "turn_on",
+       "context_event_type": "call_service"
+      },
+      {
+       "name": "Kitchen",
+       "message": "was cleaned",
+       "domain": "light",
+       "entity_id": "light.kitchen",
+       "when": "2026-11-22T19:45:42.583678+00:00",
+       "context_user_id": "fedcba9876543210fedcba9876543210",
+       "context_domain": "logbook",
+       "context_service": "log",
+       "context_event_type": "call_service"
+      },
+      {
+       "state": "off",
+       "entity_id": "light.kitchen",
+       "name": "Kitchen",
+       "when": "2026-11-22T19:53:12.083678+00:00",
+       "context_event_type": "automation_triggered",
+       "context_domain": "automation",
+       "context_name": "Night",
+       "context_message": "triggered",
+       "context_entity_id": "automation.night",
+       "context_entity_id_name": "night"
+      },
+      {
+       "state": "on",
+       "entity_id": "light.kitchen",
+       "name": "Kitchen",
+       "when": "2026-11-22T19:56:32.083678+00:00",
+       "context_domain": "light",
+       "context_service": "turn_on",
+       "context_event_type": "call_service",
+       "context_user_id": "0123456789abcdef0123456789abcdef"
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "state": "on",
+       "entity_id": "switch.fan",
+       "name": "fan",
+       "when": "2026-11-22T19:41:35.083678+00:00",
+       "context_domain": "switch",
+       "context_service": "turn_on",
+       "context_event_type": "call_service"
+      },
+      {
+       "state": "heating",
+       "entity_id": "sensor.mode",
+       "name": "Mode",
+       "when": "2026-11-22T19:44:52.083678+00:00",
+       "context_user_id": "0123456789abcdef0123456789abcdef"
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "name": "Home Assistant",
+       "message": "started",
+       "icon": "mdi:home-assistant",
+       "domain": "homeassistant",
+       "when": "2026-11-22T19:36:32.083678+00:00"
+      },
+      {
+       "state": "on",
+       "entity_id": "light.kitchen",
+       "name": "Kitchen",
+       "icon": "mdi:lamp",
+       "when": "2026-11-22T19:38:13.083678+00:00",
+       "context_user_id": "0123456789abcdef0123456789abcdef",
+       "context_domain": "light",
+       "context_service": "turn_on",
+       "context_event_type": "call_service"
+      },
+      {
+       "name": "Wake",
+       "message": "triggered by time pattern",
+       "source": "time pattern",
+       "entity_id": "automation.wake",
+       "context_id": "01J00000000000000000000004",
+       "item_id": "wake",
+       "run_id": "r1",
+       "domain": "automation",
+       "when": "2026-11-22T19:41:32.083678+00:00"
+      },
+      {
+       "name": "Morning",
+       "message": "started",
+       "entity_id": "script.morning",
+       "context_id": "01J00000000000000000000005",
+       "domain": "script",
+       "when": "2026-11-22T19:41:33.083678+00:00",
+       "context_event_type": "automation_triggered",
+       "context_domain": "automation",
+       "context_name": "Wake",
+       "context_message": "triggered by time pattern",
+       "context_source": "time pattern",
+       "context_entity_id": "automation.wake",
+       "context_entity_id_name": "wake"
+      },
+      {
+       "state": "on",
+       "entity_id": "switch.fan",
+       "name": "fan",
+       "when": "2026-11-22T19:41:35.083678+00:00",
+       "context_domain": "switch",
+       "context_service": "turn_on",
+       "context_event_type": "call_service"
+      },
+      {
+       "state": "heating",
+       "entity_id": "sensor.mode",
+       "name": "Mode",
+       "when": "2026-11-22T19:44:52.083678+00:00",
+       "context_domain": "light",
+       "context_service": "turn_on",
+       "context_event_type": "call_service",
+       "context_user_id": "0123456789abcdef0123456789abcdef"
+      },
+      {
+       "name": "Kitchen",
+       "message": "was cleaned",
+       "domain": "light",
+       "entity_id": "light.kitchen",
+       "when": "2026-11-22T19:45:42.583678+00:00",
+       "context_user_id": "fedcba9876543210fedcba9876543210",
+       "context_domain": "logbook",
+       "context_service": "log",
+       "context_event_type": "call_service"
+      },
+      {
+       "name": "Note",
+       "message": "hello",
+       "domain": "logbook",
+       "entity_id": null,
+       "when": "2026-11-22T19:45:52.583678+00:00",
+       "context_user_id": "fedcba9876543210fedcba9876543210",
+       "context_domain": "logbook",
+       "context_service": "log",
+       "context_event_type": "call_service"
+      },
+      {
+       "name": "Other",
+       "message": "armed",
+       "domain": "alarm",
+       "entity_id": null,
+       "when": "2026-11-22T19:46:02.583678+00:00",
+       "context_domain": "logbook",
+       "context_service": "log",
+       "context_event_type": "call_service"
+      },
+      {
+       "state": "2026-01-01T00:00:00.000+00:00",
+       "entity_id": "event.doorbell",
+       "name": "Doorbell",
+       "attributes": {
+        "event_type": "pressed"
+       },
+       "when": "2026-11-22T19:49:52.083678+00:00"
+      },
+      {
+       "name": "Night",
+       "message": "triggered",
+       "source": null,
+       "entity_id": "automation.night",
+       "context_id": "01J00000000000000000000011",
+       "domain": "automation",
+       "when": "2026-11-22T19:53:11.083678+00:00"
+      },
+      {
+       "state": "off",
+       "entity_id": "light.kitchen",
+       "name": "Kitchen",
+       "when": "2026-11-22T19:53:12.083678+00:00",
+       "context_event_type": "automation_triggered",
+       "context_domain": "automation",
+       "context_name": "Night",
+       "context_message": "triggered",
+       "context_entity_id": "automation.night",
+       "context_entity_id_name": "night"
+      },
+      {
+       "state": "on",
+       "entity_id": "light.kitchen",
+       "name": "Kitchen",
+       "when": "2026-11-22T19:56:32.083678+00:00",
+       "context_domain": "light",
+       "context_service": "turn_on",
+       "context_event_type": "call_service",
+       "context_user_id": "0123456789abcdef0123456789abcdef"
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "name": "Home Assistant",
+       "message": "stopped",
+       "icon": "mdi:home-assistant",
+       "domain": "homeassistant",
+       "when": "2026-11-21T20:38:12.083678+00:00"
+      },
+      {
+       "name": "Home Assistant",
+       "message": "started",
+       "icon": "mdi:home-assistant",
+       "domain": "homeassistant",
+       "when": "2026-11-22T19:36:32.083678+00:00"
+      },
+      {
+       "state": "on",
+       "entity_id": "light.kitchen",
+       "name": "Kitchen",
+       "icon": "mdi:lamp",
+       "when": "2026-11-22T19:38:13.083678+00:00",
+       "context_user_id": "0123456789abcdef0123456789abcdef",
+       "context_domain": "light",
+       "context_service": "turn_on",
+       "context_event_type": "call_service"
+      },
+      {
+       "name": "Wake",
+       "message": "triggered by time pattern",
+       "source": "time pattern",
+       "entity_id": "automation.wake",
+       "context_id": "01J00000000000000000000004",
+       "item_id": "wake",
+       "run_id": "r1",
+       "domain": "automation",
+       "when": "2026-11-22T19:41:32.083678+00:00"
+      },
+      {
+       "name": "Morning",
+       "message": "started",
+       "entity_id": "script.morning",
+       "context_id": "01J00000000000000000000005",
+       "domain": "script",
+       "when": "2026-11-22T19:41:33.083678+00:00",
+       "context_event_type": "automation_triggered",
+       "context_domain": "automation",
+       "context_name": "Wake",
+       "context_message": "triggered by time pattern",
+       "context_source": "time pattern",
+       "context_entity_id": "automation.wake",
+       "context_entity_id_name": "wake"
+      },
+      {
+       "state": "on",
+       "entity_id": "switch.fan",
+       "name": "fan",
+       "when": "2026-11-22T19:41:35.083678+00:00",
+       "context_domain": "switch",
+       "context_service": "turn_on",
+       "context_event_type": "call_service"
+      },
+      {
+       "state": "heating",
+       "entity_id": "sensor.mode",
+       "name": "Mode",
+       "when": "2026-11-22T19:44:52.083678+00:00",
+       "context_domain": "light",
+       "context_service": "turn_on",
+       "context_event_type": "call_service",
+       "context_user_id": "0123456789abcdef0123456789abcdef"
+      },
+      {
+       "name": "Kitchen",
+       "message": "was cleaned",
+       "domain": "light",
+       "entity_id": "light.kitchen",
+       "when": "2026-11-22T19:45:42.583678+00:00",
+       "context_user_id": "fedcba9876543210fedcba9876543210",
+       "context_domain": "logbook",
+       "context_service": "log",
+       "context_event_type": "call_service"
+      },
+      {
+       "name": "Note",
+       "message": "hello",
+       "domain": "logbook",
+       "entity_id": null,
+       "when": "2026-11-22T19:45:52.583678+00:00",
+       "context_user_id": "fedcba9876543210fedcba9876543210",
+       "context_domain": "logbook",
+       "context_service": "log",
+       "context_event_type": "call_service"
+      },
+      {
+       "name": "Other",
+       "message": "armed",
+       "domain": "alarm",
+       "entity_id": null,
+       "when": "2026-11-22T19:46:02.583678+00:00",
+       "context_domain": "logbook",
+       "context_service": "log",
+       "context_event_type": "call_service"
+      },
+      {
+       "state": "2026-01-01T00:00:00.000+00:00",
+       "entity_id": "event.doorbell",
+       "name": "Doorbell",
+       "attributes": {
+        "event_type": "pressed"
+       },
+       "when": "2026-11-22T19:49:52.083678+00:00"
+      },
+      {
+       "name": "Night",
+       "message": "triggered",
+       "source": null,
+       "entity_id": "automation.night",
+       "context_id": "01J00000000000000000000011",
+       "domain": "automation",
+       "when": "2026-11-22T19:53:11.083678+00:00"
+      },
+      {
+       "state": "off",
+       "entity_id": "light.kitchen",
+       "name": "Kitchen",
+       "when": "2026-11-22T19:53:12.083678+00:00",
+       "context_event_type": "automation_triggered",
+       "context_domain": "automation",
+       "context_name": "Night",
+       "context_message": "triggered",
+       "context_entity_id": "automation.night",
+       "context_entity_id_name": "night"
+      },
+      {
+       "state": "on",
+       "entity_id": "light.kitchen",
+       "name": "Kitchen",
+       "when": "2026-11-22T19:56:32.083678+00:00",
+       "context_domain": "light",
+       "context_service": "turn_on",
+       "context_event_type": "call_service",
+       "context_user_id": "0123456789abcdef0123456789abcdef"
+      }
+     ]
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "name": "Morning",
+       "message": "started",
+       "entity_id": "script.morning",
+       "context_id": "01J00000000000000000000005",
+       "domain": "script",
+       "when": "2026-11-22T19:41:33.083678+00:00"
+      }
+     ]
+    },
+    {
+     "status": 400,
+     "body": {
+      "message": "Can't combine entity with context_id"
+     }
+    },
+    {
+     "status": 400,
+     "body": {
+      "message": "Invalid datetime"
+     }
+    },
+    {
+     "status": 400,
+     "body": {
+      "message": "Invalid end_time"
+     }
+    },
+    {
+     "status": 200,
+     "body": [
+      {
+       "state": "on",
+       "entity_id": "light.kitchen",
+       "name": "Kitchen",
+       "icon": "mdi:lamp",
+       "when": "2026-11-22T19:38:13.083678+00:00",
+       "context_user_id": "0123456789abcdef0123456789abcdef",
+       "context_domain": "light",
+       "context_service": "turn_on",
+       "context_event_type": "call_service"
+      },
+      {
+       "name": "Kitchen",
+       "message": "was cleaned",
+       "domain": "light",
+       "entity_id": "light.kitchen",
+       "when": "2026-11-22T19:45:42.583678+00:00",
+       "context_user_id": "fedcba9876543210fedcba9876543210",
+       "context_domain": "logbook",
+       "context_service": "log",
+       "context_event_type": "call_service"
+      },
+      {
+       "state": "off",
+       "entity_id": "light.kitchen",
+       "name": "Kitchen",
+       "when": "2026-11-22T19:53:12.083678+00:00",
+       "context_event_type": "automation_triggered",
+       "context_domain": "automation",
+       "context_name": "Night",
+       "context_message": "triggered",
+       "context_entity_id": "automation.night",
+       "context_entity_id_name": "night"
+      },
+      {
+       "state": "on",
+       "entity_id": "light.kitchen",
+       "name": "Kitchen",
+       "when": "2026-11-22T19:56:32.083678+00:00",
+       "context_domain": "light",
+       "context_service": "turn_on",
+       "context_event_type": "call_service",
+       "context_user_id": "0123456789abcdef0123456789abcdef"
+      }
+     ]
+    },
+    [
+     {
+      "data": {
+       "name": "Kitchen",
+       "message": "was cleaned",
+       "entity_id": "light.kitchen"
+      },
+      "context_id": "01J00000000000000000000020",
+      "user_id": "0123456789abcdef0123456789abcdef"
+     }
+    ],
+    [
+     {
+      "data": {
+       "name": "Note",
+       "message": "hello",
+       "domain": "logbook"
+      },
+      "context_id": "01J00000000000000000000021",
+      "user_id": null
+     }
+    ],
+    [
+     {
+      "data": {
+       "name": "Other",
+       "message": "armed",
+       "domain": "alarm"
+      },
+      "context_id": "01J00000000000000000000022",
+      "user_id": null
+     }
+    ],
+    [
+     {
+      "data": {
+       "name": "Both",
+       "message": "m",
+       "domain": "x",
+       "entity_id": "switch.fan"
+      },
+      "context_id": "01J00000000000000000000023",
+      "user_id": "fedcba9876543210fedcba9876543210"
+     }
+    ]
+   ],
+   "logs": []
+  },
+  "filter_include": {
+   "config": {
+    "recorder": {
+     "exclude": {
+      "entities": [
+       "counter.c"
+      ]
+     }
+    },
+    "logbook": {
+     "include": {
+      "domains": [
+       "light",
+       "automation",
+       "alarm"
+      ],
+      "entity_globs": [
+       "sensor.m*"
+      ]
+     },
+     "exclude": {
+      "entities": [
+       "light.other"
+      ],
+      "entity_globs": [
+       "light.kit*"
+      ]
+     }
+    }
+   },
+   "ops": [
+    {
+     "op": "fire",
+     "event_type": "homeassistant_stop",
+     "data": {},
+     "ctx": "h0",
+     "time": 1795293498.183135
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "off",
+     "attributes": {
+      "friendly_name": "Kitchen"
+     },
+     "time": 1795376098.183135
+    },
+    {
+     "op": "set",
+     "entity_id": "switch.fan",
+     "state": "off",
+     "attributes": null,
+     "time": 1795376098.183135
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.temp",
+     "state": "20",
+     "attributes": {
+      "unit_of_measurement": "°C"
+     },
+     "time": 1795376098.183135
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.mode",
+     "state": "idle",
+     "attributes": {
+      "friendly_name": "Mode"
+     },
+     "time": 1795376098.183135
+    },
+    {
+     "op": "set",
+     "entity_id": "counter.c",
+     "state": "1",
+     "attributes": null,
+     "time": 1795376098.183135
+    },
+    {
+     "op": "set",
+     "entity_id": "event.doorbell",
+     "state": "unknown",
+     "attributes": {
+      "event_types": [
+       "pressed"
+      ],
+      "friendly_name": "Doorbell"
+     },
+     "time": 1795376098.183135
+    },
+    {
+     "op": "fire",
+     "event_type": "homeassistant_start",
+     "data": {},
+     "ctx": "h1",
+     "time": 1795376198.183135
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "light",
+      "service": "turn_on",
+      "service_data": {
+       "entity_id": "light.kitchen"
+      }
+     },
+     "ctx": "svc",
+     "time": 1795376298.183135
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "Kitchen",
+      "icon": "mdi:lamp"
+     },
+     "ctx": "svc",
+     "time": 1795376299.183135
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "Kitchen",
+      "brightness": 5
+     },
+     "time": 1795376398.183135
+    },
+    {
+     "op": "fire",
+     "event_type": "automation_triggered",
+     "data": {
+      "name": "Wake",
+      "entity_id": "automation.wake",
+      "source": "time pattern",
+      "item_id": "wake",
+      "run_id": "r1"
+     },
+     "ctx": "auto",
+     "time": 1795376498.183135
+    },
+    {
+     "op": "fire",
+     "event_type": "script_started",
+     "data": {
+      "name": "Morning",
+      "entity_id": "script.morning"
+     },
+     "ctx": "scr",
+     "time": 1795376499.183135
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "switch",
+      "service": "turn_on",
+      "service_data": {
+       "entity_id": [
+        "switch.fan"
+       ]
+      }
+     },
+     "ctx": "scr_call",
+     "time": 1795376500.183135
+    },
+    {
+     "op": "set",
+     "entity_id": "switch.fan",
+     "state": "on",
+     "attributes": null,
+     "ctx": "scr_call",
+     "time": 1795376501.183135
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.temp",
+     "state": "21",
+     "attributes": {
+      "unit_of_measurement": "°C"
+     },
+     "time": 1795376598.183135
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.mode",
+     "state": "heating",
+     "attributes": {
+      "friendly_name": "Mode"
+     },
+     "ctx": "child",
+     "time": 1795376698.183135
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "logbook",
+      "service": "log",
+      "service_data": {
+       "name": "Kitchen",
+       "message": "was cleaned",
+       "entity_id": "light.kitchen"
+      }
+     },
+     "ctx": "log1",
+     "time": 1795376748.183135
+    },
+    {
+     "op": "fire",
+     "event_type": "logbook_entry",
+     "data": {
+      "name": "Kitchen",
+      "message": "was cleaned",
+      "entity_id": "light.kitchen"
+     },
+     "ctx": "log1",
+     "time": 1795376748.683135
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "logbook",
+      "service": "log",
+      "service_data": {
+       "name": "Note",
+       "message": "hello"
+      }
+     },
+     "ctx": "log2",
+     "time": 1795376758.183135
+    },
+    {
+     "op": "fire",
+     "event_type": "logbook_entry",
+     "data": {
+      "name": "Note",
+      "message": "hello",
+      "domain": "logbook"
+     },
+     "ctx": "log2",
+     "time": 1795376758.683135
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "logbook",
+      "service": "log",
+      "service_data": {
+       "name": "Other",
+       "message": "armed",
+       "domain": "alarm"
+      }
+     },
+     "ctx": "log3",
+     "time": 1795376768.183135
+    },
+    {
+     "op": "fire",
+     "event_type": "logbook_entry",
+     "data": {
+      "name": "Other",
+      "message": "armed",
+      "domain": "alarm"
+     },
+     "ctx": "log3",
+     "time": 1795376768.683135
+    },
+    {
+     "op": "set",
+     "entity_id": "counter.c",
+     "state": "2",
+     "attributes": null,
+     "time": 1795376898.183135
+    },
+    {
+     "op": "set",
+     "entity_id": "event.doorbell",
+     "state": "2026-01-01T00:00:00.000+00:00",
+     "attributes": {
+      "event_type": "pressed",
+      "event_types": [
+       "pressed"
+      ],
+      "friendly_name": "Doorbell"
+     },
+     "ctx": "door",
+     "time": 1795376998.183135
+    },
+    {
+     "op": "fire",
+     "event_type": "some_other_event",
+     "data": {
+      "entity_id": "light.kitchen"
+     },
+     "ctx": "other",
+     "time": 1795377098.183135
+    },
+    {
+     "op": "fire",
+     "event_type": "automation_triggered",
+     "data": {
+      "name": "Night",
+      "entity_id": "automation.night"
+     },
+     "ctx": "auto2",
+     "time": 1795377197.183135
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "off",
+     "attributes": {
+      "friendly_name": "Kitchen"
+     },
+     "ctx": "auto2",
+     "time": 1795377198.183135
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "light",
+      "service": "turn_off",
+      "service_data": {
+       "entity_id": "light.kitchen"
+      }
+     },
+     "ctx": "svc2",
+     "time": 1795377298.183135
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "Kitchen"
+     },
+     "ctx": "svc3",
+     "time": 1795377398.183135
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "set",
+     "entity_id": "light.other",
+     "state": "on",
+     "attributes": null,
+     "time": 1795377448.183135
+    },
+    {
+     "op": "set",
+     "entity_id": "light.other",
+     "state": "off",
+     "attributes": null,
+     "time": 1795377458.183135
+    },
+    {
+     "op": "set",
+     "entity_id": "light.third",
+     "state": "on",
+     "attributes": null,
+     "time": 1795377468.183135
+    },
+    {
+     "op": "set",
+     "entity_id": "light.third",
+     "state": "off",
+     "attributes": null,
+     "time": 1795377478.183135
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_events",
+      "start_time": "2026-11-22T19:33:18.183135+00:00"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_events",
+      "start_time": "2026-11-22T19:33:18.183135+00:00",
+      "entity_ids": [
+       "switch.fan"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/event_stream",
+      "start_time": "2026-11-22T21:36:38.183135+00:00"
+     }
+    },
+    {
+     "op": "live",
+     "ops": [
+      {
+       "op": "set",
+       "entity_id": "light.third",
+       "state": "on",
+       "attributes": null,
+       "time": 1795383598.183135
+      },
+      {
+       "op": "set",
+       "entity_id": "switch.fan",
+       "state": "off",
+       "attributes": null,
+       "time": 1795383599.183135
+      },
+      {
+       "op": "set",
+       "entity_id": "sensor.mode",
+       "state": "off",
+       "attributes": {
+        "friendly_name": "Mode"
+       },
+       "time": 1795383600.183135
+      },
+      {
+       "op": "fire",
+       "event_type": "logbook_entry",
+       "data": {
+        "name": "A",
+        "message": "x",
+        "domain": "alarm"
+       },
+       "ctx": "l4",
+       "time": 1795383601.183135
+      },
+      {
+       "op": "fire",
+       "event_type": "logbook_entry",
+       "data": {
+        "name": "B",
+        "message": "x",
+        "domain": "switch"
+       },
+       "ctx": "l4",
+       "time": 1795383602.183135
+      },
+      {
+       "op": "fire",
+       "event_type": "logbook_entry",
+       "data": {
+        "name": "C",
+        "message": "x",
+        "entity_id": "switch.fan"
+       },
+       "ctx": "l4",
+       "time": 1795383603.183135
+      },
+      {
+       "op": "fire",
+       "event_type": "logbook_entry",
+       "data": {
+        "name": "D",
+        "message": "x",
+        "entity_id": "light.third,switch.fan"
+       },
+       "ctx": "l4",
+       "time": 1795383604.183135
+      },
+      {
+       "op": "fire",
+       "event_type": "logbook_entry",
+       "data": {
+        "name": "E",
+        "message": "x"
+       },
+       "ctx": "l4",
+       "time": 1795383605.183135
+      }
+     ]
+    },
+    {
+     "op": "unsub"
+    }
+   ],
+   "now": 1795383498.183135,
+   "tz": "US/Pacific",
+   "contexts": {
+    "h0": {
+     "id": "01J00000000000000000000001"
+    },
+    "h1": {
+     "id": "01J00000000000000000000002"
+    },
+    "svc": {
+     "id": "01J00000000000000000000003",
+     "user_id": "0123456789abcdef0123456789abcdef"
+    },
+    "auto": {
+     "id": "01J00000000000000000000004"
+    },
+    "scr": {
+     "id": "01J00000000000000000000005",
+     "parent_id": "01J00000000000000000000004"
+    },
+    "scr_call": {
+     "id": "01J00000000000000000000006",
+     "parent_id": "01J00000000000000000000005"
+    },
+    "child": {
+     "id": "01J00000000000000000000007",
+     "parent_id": "01J00000000000000000000003"
+    },
+    "log1": {
+     "id": "01J00000000000000000000008",
+     "user_id": "fedcba9876543210fedcba9876543210"
+    },
+    "log2": {
+     "id": "01J00000000000000000000009",
+     "user_id": "fedcba9876543210fedcba9876543210"
+    },
+    "log3": {
+     "id": "01J00000000000000000000010"
+    },
+    "auto2": {
+     "id": "01J00000000000000000000011"
+    },
+    "svc2": {
+     "id": "01J00000000000000000000012",
+     "user_id": "0123456789abcdef0123456789abcdef"
+    },
+    "svc3": {
+     "id": "01J00000000000000000000013",
+     "parent_id": "01J00000000000000000000003"
+    },
+    "other": {
+     "id": "01J00000000000000000000014"
+    },
+    "door": {
+     "id": "01J00000000000000000000015"
+    },
+    "l1": {
+     "id": "01J00000000000000000000020",
+     "user_id": "0123456789abcdef0123456789abcdef"
+    },
+    "l2": {
+     "id": "01J00000000000000000000021",
+     "parent_id": "01J00000000000000000000020"
+    },
+    "l3": {
+     "id": "01J00000000000000000000022"
+    },
+    "l4": {
+     "id": "01J00000000000000000000023",
+     "user_id": "fedcba9876543210fedcba9876543210"
+    },
+    "l5": {
+     "id": "01J00000000000000000000024"
+    },
+    "l6": {
+     "id": "01J00000000000000000000025"
+    }
+   },
+   "described": [
+    "automation_triggered",
+    "homeassistant_start",
+    "homeassistant_stop",
+    "script_started"
+   ],
+   "results": [
+    [
+     {
+      "id": 1,
+      "type": "result",
+      "success": true,
+      "result": [
+       {
+        "name": "Home Assistant",
+        "message": "started",
+        "icon": "mdi:home-assistant",
+        "domain": "homeassistant",
+        "when": 1795376198.183135
+       },
+       {
+        "name": "Wake",
+        "message": "triggered by time pattern",
+        "source": "time pattern",
+        "entity_id": "automation.wake",
+        "context_id": "01J00000000000000000000004",
+        "item_id": "wake",
+        "run_id": "r1",
+        "domain": "automation",
+        "when": 1795376498.183135
+       },
+       {
+        "state": "heating",
+        "entity_id": "sensor.mode",
+        "when": 1795376698.183135,
+        "context_domain": "light",
+        "context_service": "turn_on",
+        "context_event_type": "call_service",
+        "context_user_id": "0123456789abcdef0123456789abcdef"
+       },
+       {
+        "name": "Note",
+        "message": "hello",
+        "domain": "logbook",
+        "entity_id": null,
+        "when": 1795376758.683135,
+        "context_user_id": "fedcba9876543210fedcba9876543210",
+        "context_domain": "logbook",
+        "context_service": "log",
+        "context_event_type": "call_service"
+       },
+       {
+        "name": "Other",
+        "message": "armed",
+        "domain": "alarm",
+        "entity_id": null,
+        "when": 1795376768.683135,
+        "context_domain": "logbook",
+        "context_service": "log",
+        "context_event_type": "call_service"
+       },
+       {
+        "name": "Night",
+        "message": "triggered",
+        "source": null,
+        "entity_id": "automation.night",
+        "context_id": "01J00000000000000000000011",
+        "domain": "automation",
+        "when": 1795377197.183135
+       },
+       {
+        "state": "off",
+        "entity_id": "light.third",
+        "when": 1795377478.183135
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "id": 2,
+      "type": "result",
+      "success": true,
+      "result": [
+       {
+        "state": "on",
+        "entity_id": "switch.fan",
+        "when": 1795376501.183135,
+        "context_domain": "switch",
+        "context_service": "turn_on",
+        "context_event_type": "call_service"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "id": 3,
+      "type": "result",
+      "success": true,
+      "result": null
+     },
+     {
+      "id": 3,
+      "type": "event",
+      "event": {
+       "events": [],
+       "start_time": 1795383398.183135,
+       "end_time": "<now>",
+       "partial": true
+      }
+     },
+     {
+      "id": 3,
+      "type": "event",
+      "event": {
+       "events": [],
+       "start_time": 1795383398.183136,
+       "end_time": "<now>"
+      }
+     }
+    ],
+    [
+     {
+      "id": 3,
+      "type": "event",
+      "event": {
+       "events": [
+        {
+         "state": "on",
+         "entity_id": "light.third",
+         "when": 1795383598.183135
+        },
+        {
+         "state": "off",
+         "entity_id": "sensor.mode",
+         "when": 1795383600.183135
+        },
+        {
+         "name": "A",
+         "message": "x",
+         "domain": "alarm",
+         "entity_id": null,
+         "when": 1795383601.183135,
+         "context_user_id": "fedcba9876543210fedcba9876543210"
+        },
+        {
+         "name": "D",
+         "message": "x",
+         "domain": "light",
+         "entity_id": "light.third,switch.fan",
+         "when": 1795383604.183135,
+         "context_user_id": "fedcba9876543210fedcba9876543210"
+        },
+        {
+         "name": "E",
+         "message": "x",
+         "domain": null,
+         "entity_id": null,
+         "when": 1795383605.183135,
+         "context_user_id": "fedcba9876543210fedcba9876543210"
+        }
+       ]
+      }
+     }
+    ],
+    [
+     {
+      "id": 4,
+      "type": "result",
+      "success": true,
+      "result": null
+     }
+    ]
+   ],
+   "logs": []
+  },
+  "filter_exclude": {
+   "config": {
+    "logbook": {
+     "exclude": {
+      "domains": [
+       "switch"
+      ],
+      "entity_globs": [
+       "sensor.*"
+      ],
+      "entities": [
+       "automation.wake"
+      ]
+     },
+     "include": {
+      "entities": [
+       "sensor.mode"
+      ]
+     }
+    }
+   },
+   "ops": [
+    {
+     "op": "fire",
+     "event_type": "homeassistant_stop",
+     "data": {},
+     "ctx": "h0",
+     "time": 1795293500.822326
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "off",
+     "attributes": {
+      "friendly_name": "Kitchen"
+     },
+     "time": 1795376100.822326
+    },
+    {
+     "op": "set",
+     "entity_id": "switch.fan",
+     "state": "off",
+     "attributes": null,
+     "time": 1795376100.822326
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.temp",
+     "state": "20",
+     "attributes": {
+      "unit_of_measurement": "°C"
+     },
+     "time": 1795376100.822326
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.mode",
+     "state": "idle",
+     "attributes": {
+      "friendly_name": "Mode"
+     },
+     "time": 1795376100.822326
+    },
+    {
+     "op": "set",
+     "entity_id": "counter.c",
+     "state": "1",
+     "attributes": null,
+     "time": 1795376100.822326
+    },
+    {
+     "op": "set",
+     "entity_id": "event.doorbell",
+     "state": "unknown",
+     "attributes": {
+      "event_types": [
+       "pressed"
+      ],
+      "friendly_name": "Doorbell"
+     },
+     "time": 1795376100.822326
+    },
+    {
+     "op": "fire",
+     "event_type": "homeassistant_start",
+     "data": {},
+     "ctx": "h1",
+     "time": 1795376200.822326
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "light",
+      "service": "turn_on",
+      "service_data": {
+       "entity_id": "light.kitchen"
+      }
+     },
+     "ctx": "svc",
+     "time": 1795376300.822326
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "Kitchen",
+      "icon": "mdi:lamp"
+     },
+     "ctx": "svc",
+     "time": 1795376301.822326
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "Kitchen",
+      "brightness": 5
+     },
+     "time": 1795376400.822326
+    },
+    {
+     "op": "fire",
+     "event_type": "automation_triggered",
+     "data": {
+      "name": "Wake",
+      "entity_id": "automation.wake",
+      "source": "time pattern",
+      "item_id": "wake",
+      "run_id": "r1"
+     },
+     "ctx": "auto",
+     "time": 1795376500.822326
+    },
+    {
+     "op": "fire",
+     "event_type": "script_started",
+     "data": {
+      "name": "Morning",
+      "entity_id": "script.morning"
+     },
+     "ctx": "scr",
+     "time": 1795376501.822326
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "switch",
+      "service": "turn_on",
+      "service_data": {
+       "entity_id": [
+        "switch.fan"
+       ]
+      }
+     },
+     "ctx": "scr_call",
+     "time": 1795376502.822326
+    },
+    {
+     "op": "set",
+     "entity_id": "switch.fan",
+     "state": "on",
+     "attributes": null,
+     "ctx": "scr_call",
+     "time": 1795376503.822326
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.temp",
+     "state": "21",
+     "attributes": {
+      "unit_of_measurement": "°C"
+     },
+     "time": 1795376600.822326
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.mode",
+     "state": "heating",
+     "attributes": {
+      "friendly_name": "Mode"
+     },
+     "ctx": "child",
+     "time": 1795376700.822326
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "logbook",
+      "service": "log",
+      "service_data": {
+       "name": "Kitchen",
+       "message": "was cleaned",
+       "entity_id": "light.kitchen"
+      }
+     },
+     "ctx": "log1",
+     "time": 1795376750.822326
+    },
+    {
+     "op": "fire",
+     "event_type": "logbook_entry",
+     "data": {
+      "name": "Kitchen",
+      "message": "was cleaned",
+      "entity_id": "light.kitchen"
+     },
+     "ctx": "log1",
+     "time": 1795376751.322326
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "logbook",
+      "service": "log",
+      "service_data": {
+       "name": "Note",
+       "message": "hello"
+      }
+     },
+     "ctx": "log2",
+     "time": 1795376760.822326
+    },
+    {
+     "op": "fire",
+     "event_type": "logbook_entry",
+     "data": {
+      "name": "Note",
+      "message": "hello",
+      "domain": "logbook"
+     },
+     "ctx": "log2",
+     "time": 1795376761.322326
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "logbook",
+      "service": "log",
+      "service_data": {
+       "name": "Other",
+       "message": "armed",
+       "domain": "alarm"
+      }
+     },
+     "ctx": "log3",
+     "time": 1795376770.822326
+    },
+    {
+     "op": "fire",
+     "event_type": "logbook_entry",
+     "data": {
+      "name": "Other",
+      "message": "armed",
+      "domain": "alarm"
+     },
+     "ctx": "log3",
+     "time": 1795376771.322326
+    },
+    {
+     "op": "set",
+     "entity_id": "counter.c",
+     "state": "2",
+     "attributes": null,
+     "time": 1795376900.822326
+    },
+    {
+     "op": "set",
+     "entity_id": "event.doorbell",
+     "state": "2026-01-01T00:00:00.000+00:00",
+     "attributes": {
+      "event_type": "pressed",
+      "event_types": [
+       "pressed"
+      ],
+      "friendly_name": "Doorbell"
+     },
+     "ctx": "door",
+     "time": 1795377000.822326
+    },
+    {
+     "op": "fire",
+     "event_type": "some_other_event",
+     "data": {
+      "entity_id": "light.kitchen"
+     },
+     "ctx": "other",
+     "time": 1795377100.822326
+    },
+    {
+     "op": "fire",
+     "event_type": "automation_triggered",
+     "data": {
+      "name": "Night",
+      "entity_id": "automation.night"
+     },
+     "ctx": "auto2",
+     "time": 1795377199.822326
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "off",
+     "attributes": {
+      "friendly_name": "Kitchen"
+     },
+     "ctx": "auto2",
+     "time": 1795377200.822326
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "light",
+      "service": "turn_off",
+      "service_data": {
+       "entity_id": "light.kitchen"
+      }
+     },
+     "ctx": "svc2",
+     "time": 1795377300.822326
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "Kitchen"
+     },
+     "ctx": "svc3",
+     "time": 1795377400.822326
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/get_events",
+      "start_time": "2026-11-22T19:33:20.822326+00:00"
+     }
+    },
+    {
+     "op": "rest",
+     "path": "/api/logbook/2026-11-22T19:33:20.822326+00:00?end_time=2026-11-22T19:58:20.822326%2B00:00"
+    }
+   ],
+   "now": 1795383500.822326,
+   "tz": "US/Pacific",
+   "contexts": {
+    "h0": {
+     "id": "01J00000000000000000000001"
+    },
+    "h1": {
+     "id": "01J00000000000000000000002"
+    },
+    "svc": {
+     "id": "01J00000000000000000000003",
+     "user_id": "0123456789abcdef0123456789abcdef"
+    },
+    "auto": {
+     "id": "01J00000000000000000000004"
+    },
+    "scr": {
+     "id": "01J00000000000000000000005",
+     "parent_id": "01J00000000000000000000004"
+    },
+    "scr_call": {
+     "id": "01J00000000000000000000006",
+     "parent_id": "01J00000000000000000000005"
+    },
+    "child": {
+     "id": "01J00000000000000000000007",
+     "parent_id": "01J00000000000000000000003"
+    },
+    "log1": {
+     "id": "01J00000000000000000000008",
+     "user_id": "fedcba9876543210fedcba9876543210"
+    },
+    "log2": {
+     "id": "01J00000000000000000000009",
+     "user_id": "fedcba9876543210fedcba9876543210"
+    },
+    "log3": {
+     "id": "01J00000000000000000000010"
+    },
+    "auto2": {
+     "id": "01J00000000000000000000011"
+    },
+    "svc2": {
+     "id": "01J00000000000000000000012",
+     "user_id": "0123456789abcdef0123456789abcdef"
+    },
+    "svc3": {
+     "id": "01J00000000000000000000013",
+     "parent_id": "01J00000000000000000000003"
+    },
+    "other": {
+     "id": "01J00000000000000000000014"
+    },
+    "door": {
+     "id": "01J00000000000000000000015"
+    },
+    "l1": {
+     "id": "01J00000000000000000000020",
+     "user_id": "0123456789abcdef0123456789abcdef"
+    },
+    "l2": {
+     "id": "01J00000000000000000000021",
+     "parent_id": "01J00000000000000000000020"
+    },
+    "l3": {
+     "id": "01J00000000000000000000022"
+    },
+    "l4": {
+     "id": "01J00000000000000000000023",
+     "user_id": "fedcba9876543210fedcba9876543210"
+    },
+    "l5": {
+     "id": "01J00000000000000000000024"
+    },
+    "l6": {
+     "id": "01J00000000000000000000025"
+    }
+   },
+   "described": [
+    "automation_triggered",
+    "homeassistant_start",
+    "homeassistant_stop",
+    "script_started"
+   ],
+   "results": [
+    [
+     {
+      "id": 1,
+      "type": "result",
+      "success": true,
+      "result": [
+       {
+        "name": "Home Assistant",
+        "message": "started",
+        "icon": "mdi:home-assistant",
+        "domain": "homeassistant",
+        "when": 1795376200.822326
+       },
+       {
+        "state": "on",
+        "entity_id": "light.kitchen",
+        "icon": "mdi:lamp",
+        "when": 1795376301.822326,
+        "context_user_id": "0123456789abcdef0123456789abcdef",
+        "context_domain": "light",
+        "context_service": "turn_on",
+        "context_event_type": "call_service"
+       },
+       {
+        "name": "Morning",
+        "message": "started",
+        "entity_id": "script.morning",
+        "context_id": "01J00000000000000000000005",
+        "domain": "script",
+        "when": 1795376501.822326
+       },
+       {
+        "state": "heating",
+        "entity_id": "sensor.mode",
+        "when": 1795376700.822326,
+        "context_domain": "light",
+        "context_service": "turn_on",
+        "context_event_type": "call_service",
+        "context_user_id": "0123456789abcdef0123456789abcdef"
+       },
+       {
+        "name": "Kitchen",
+        "message": "was cleaned",
+        "domain": "light",
+        "entity_id": "light.kitchen",
+        "when": 1795376751.322326,
+        "context_user_id": "fedcba9876543210fedcba9876543210",
+        "context_domain": "logbook",
+        "context_service": "log",
+        "context_event_type": "call_service"
+       },
+       {
+        "name": "Note",
+        "message": "hello",
+        "domain": "logbook",
+        "entity_id": null,
+        "when": 1795376761.322326,
+        "context_user_id": "fedcba9876543210fedcba9876543210",
+        "context_domain": "logbook",
+        "context_service": "log",
+        "context_event_type": "call_service"
+       },
+       {
+        "name": "Other",
+        "message": "armed",
+        "domain": "alarm",
+        "entity_id": null,
+        "when": 1795376771.322326,
+        "context_domain": "logbook",
+        "context_service": "log",
+        "context_event_type": "call_service"
+       },
+       {
+        "state": "2026-01-01T00:00:00.000+00:00",
+        "entity_id": "event.doorbell",
+        "attributes": {
+         "event_type": "pressed"
+        },
+        "when": 1795377000.822326
+       },
+       {
+        "name": "Night",
+        "message": "triggered",
+        "source": null,
+        "entity_id": "automation.night",
+        "context_id": "01J00000000000000000000011",
+        "domain": "automation",
+        "when": 1795377199.822326
+       },
+       {
+        "state": "off",
+        "entity_id": "light.kitchen",
+        "when": 1795377200.822326,
+        "context_event_type": "automation_triggered",
+        "context_domain": "automation",
+        "context_name": "Night",
+        "context_message": "triggered",
+        "context_entity_id": "automation.night"
+       },
+       {
+        "state": "on",
+        "entity_id": "light.kitchen",
+        "when": 1795377400.822326,
+        "context_domain": "light",
+        "context_service": "turn_on",
+        "context_event_type": "call_service",
+        "context_user_id": "0123456789abcdef0123456789abcdef"
+       }
+      ]
+     }
+    ],
+    {
+     "status": 200,
+     "body": [
+      {
+       "name": "Home Assistant",
+       "message": "started",
+       "icon": "mdi:home-assistant",
+       "domain": "homeassistant",
+       "when": "2026-11-22T19:36:40.822326+00:00"
+      },
+      {
+       "state": "on",
+       "entity_id": "light.kitchen",
+       "name": "Kitchen",
+       "icon": "mdi:lamp",
+       "when": "2026-11-22T19:38:21.822326+00:00",
+       "context_user_id": "0123456789abcdef0123456789abcdef",
+       "context_domain": "light",
+       "context_service": "turn_on",
+       "context_event_type": "call_service"
+      },
+      {
+       "name": "Morning",
+       "message": "started",
+       "entity_id": "script.morning",
+       "context_id": "01J00000000000000000000005",
+       "domain": "script",
+       "when": "2026-11-22T19:41:41.822326+00:00"
+      },
+      {
+       "state": "heating",
+       "entity_id": "sensor.mode",
+       "name": "Mode",
+       "when": "2026-11-22T19:45:00.822326+00:00",
+       "context_domain": "light",
+       "context_service": "turn_on",
+       "context_event_type": "call_service",
+       "context_user_id": "0123456789abcdef0123456789abcdef"
+      },
+      {
+       "name": "Kitchen",
+       "message": "was cleaned",
+       "domain": "light",
+       "entity_id": "light.kitchen",
+       "when": "2026-11-22T19:45:51.322326+00:00",
+       "context_user_id": "fedcba9876543210fedcba9876543210",
+       "context_domain": "logbook",
+       "context_service": "log",
+       "context_event_type": "call_service"
+      },
+      {
+       "name": "Note",
+       "message": "hello",
+       "domain": "logbook",
+       "entity_id": null,
+       "when": "2026-11-22T19:46:01.322326+00:00",
+       "context_user_id": "fedcba9876543210fedcba9876543210",
+       "context_domain": "logbook",
+       "context_service": "log",
+       "context_event_type": "call_service"
+      },
+      {
+       "name": "Other",
+       "message": "armed",
+       "domain": "alarm",
+       "entity_id": null,
+       "when": "2026-11-22T19:46:11.322326+00:00",
+       "context_domain": "logbook",
+       "context_service": "log",
+       "context_event_type": "call_service"
+      },
+      {
+       "state": "2026-01-01T00:00:00.000+00:00",
+       "entity_id": "event.doorbell",
+       "name": "Doorbell",
+       "attributes": {
+        "event_type": "pressed"
+       },
+       "when": "2026-11-22T19:50:00.822326+00:00"
+      },
+      {
+       "name": "Night",
+       "message": "triggered",
+       "source": null,
+       "entity_id": "automation.night",
+       "context_id": "01J00000000000000000000011",
+       "domain": "automation",
+       "when": "2026-11-22T19:53:19.822326+00:00"
+      },
+      {
+       "state": "off",
+       "entity_id": "light.kitchen",
+       "name": "Kitchen",
+       "when": "2026-11-22T19:53:20.822326+00:00",
+       "context_event_type": "automation_triggered",
+       "context_domain": "automation",
+       "context_name": "Night",
+       "context_message": "triggered",
+       "context_entity_id": "automation.night",
+       "context_entity_id_name": "night"
+      },
+      {
+       "state": "on",
+       "entity_id": "light.kitchen",
+       "name": "Kitchen",
+       "when": "2026-11-22T19:56:40.822326+00:00",
+       "context_domain": "light",
+       "context_service": "turn_on",
+       "context_event_type": "call_service",
+       "context_user_id": "0123456789abcdef0123456789abcdef"
+      }
+     ]
+    }
+   ],
+   "logs": []
+  },
+  "stream": {
+   "config": {},
+   "ops": [
+    {
+     "op": "fire",
+     "event_type": "homeassistant_stop",
+     "data": {},
+     "ctx": "h0",
+     "time": 1795293501.200017
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "off",
+     "attributes": {
+      "friendly_name": "Kitchen"
+     },
+     "time": 1795376101.200017
+    },
+    {
+     "op": "set",
+     "entity_id": "switch.fan",
+     "state": "off",
+     "attributes": null,
+     "time": 1795376101.200017
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.temp",
+     "state": "20",
+     "attributes": {
+      "unit_of_measurement": "°C"
+     },
+     "time": 1795376101.200017
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.mode",
+     "state": "idle",
+     "attributes": {
+      "friendly_name": "Mode"
+     },
+     "time": 1795376101.200017
+    },
+    {
+     "op": "set",
+     "entity_id": "counter.c",
+     "state": "1",
+     "attributes": null,
+     "time": 1795376101.200017
+    },
+    {
+     "op": "set",
+     "entity_id": "event.doorbell",
+     "state": "unknown",
+     "attributes": {
+      "event_types": [
+       "pressed"
+      ],
+      "friendly_name": "Doorbell"
+     },
+     "time": 1795376101.200017
+    },
+    {
+     "op": "fire",
+     "event_type": "homeassistant_start",
+     "data": {},
+     "ctx": "h1",
+     "time": 1795376201.200017
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "light",
+      "service": "turn_on",
+      "service_data": {
+       "entity_id": "light.kitchen"
+      }
+     },
+     "ctx": "svc",
+     "time": 1795376301.200017
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "Kitchen",
+      "icon": "mdi:lamp"
+     },
+     "ctx": "svc",
+     "time": 1795376302.200017
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "Kitchen",
+      "brightness": 5
+     },
+     "time": 1795376401.200017
+    },
+    {
+     "op": "fire",
+     "event_type": "automation_triggered",
+     "data": {
+      "name": "Wake",
+      "entity_id": "automation.wake",
+      "source": "time pattern",
+      "item_id": "wake",
+      "run_id": "r1"
+     },
+     "ctx": "auto",
+     "time": 1795376501.200017
+    },
+    {
+     "op": "fire",
+     "event_type": "script_started",
+     "data": {
+      "name": "Morning",
+      "entity_id": "script.morning"
+     },
+     "ctx": "scr",
+     "time": 1795376502.200017
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "switch",
+      "service": "turn_on",
+      "service_data": {
+       "entity_id": [
+        "switch.fan"
+       ]
+      }
+     },
+     "ctx": "scr_call",
+     "time": 1795376503.200017
+    },
+    {
+     "op": "set",
+     "entity_id": "switch.fan",
+     "state": "on",
+     "attributes": null,
+     "ctx": "scr_call",
+     "time": 1795376504.200017
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.temp",
+     "state": "21",
+     "attributes": {
+      "unit_of_measurement": "°C"
+     },
+     "time": 1795376601.200017
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.mode",
+     "state": "heating",
+     "attributes": {
+      "friendly_name": "Mode"
+     },
+     "ctx": "child",
+     "time": 1795376701.200017
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "logbook",
+      "service": "log",
+      "service_data": {
+       "name": "Kitchen",
+       "message": "was cleaned",
+       "entity_id": "light.kitchen"
+      }
+     },
+     "ctx": "log1",
+     "time": 1795376751.200017
+    },
+    {
+     "op": "fire",
+     "event_type": "logbook_entry",
+     "data": {
+      "name": "Kitchen",
+      "message": "was cleaned",
+      "entity_id": "light.kitchen"
+     },
+     "ctx": "log1",
+     "time": 1795376751.700017
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "logbook",
+      "service": "log",
+      "service_data": {
+       "name": "Note",
+       "message": "hello"
+      }
+     },
+     "ctx": "log2",
+     "time": 1795376761.200017
+    },
+    {
+     "op": "fire",
+     "event_type": "logbook_entry",
+     "data": {
+      "name": "Note",
+      "message": "hello",
+      "domain": "logbook"
+     },
+     "ctx": "log2",
+     "time": 1795376761.700017
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "logbook",
+      "service": "log",
+      "service_data": {
+       "name": "Other",
+       "message": "armed",
+       "domain": "alarm"
+      }
+     },
+     "ctx": "log3",
+     "time": 1795376771.200017
+    },
+    {
+     "op": "fire",
+     "event_type": "logbook_entry",
+     "data": {
+      "name": "Other",
+      "message": "armed",
+      "domain": "alarm"
+     },
+     "ctx": "log3",
+     "time": 1795376771.700017
+    },
+    {
+     "op": "set",
+     "entity_id": "counter.c",
+     "state": "2",
+     "attributes": null,
+     "time": 1795376901.200017
+    },
+    {
+     "op": "set",
+     "entity_id": "event.doorbell",
+     "state": "2026-01-01T00:00:00.000+00:00",
+     "attributes": {
+      "event_type": "pressed",
+      "event_types": [
+       "pressed"
+      ],
+      "friendly_name": "Doorbell"
+     },
+     "ctx": "door",
+     "time": 1795377001.200017
+    },
+    {
+     "op": "fire",
+     "event_type": "some_other_event",
+     "data": {
+      "entity_id": "light.kitchen"
+     },
+     "ctx": "other",
+     "time": 1795377101.200017
+    },
+    {
+     "op": "fire",
+     "event_type": "automation_triggered",
+     "data": {
+      "name": "Night",
+      "entity_id": "automation.night"
+     },
+     "ctx": "auto2",
+     "time": 1795377200.200017
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "off",
+     "attributes": {
+      "friendly_name": "Kitchen"
+     },
+     "ctx": "auto2",
+     "time": 1795377201.200017
+    },
+    {
+     "op": "fire",
+     "event_type": "call_service",
+     "data": {
+      "domain": "light",
+      "service": "turn_off",
+      "service_data": {
+       "entity_id": "light.kitchen"
+      }
+     },
+     "ctx": "svc2",
+     "time": 1795377301.200017
+    },
+    {
+     "op": "set",
+     "entity_id": "light.kitchen",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "Kitchen"
+     },
+     "ctx": "svc3",
+     "time": 1795377401.200017
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/event_stream",
+      "start_time": "2026-11-22T19:33:21.200017+00:00",
+      "end_time": "2026-11-22T19:42:31.200017+00:00"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/event_stream",
+      "start_time": "2026-11-22T19:33:21.200017+00:00",
+      "end_time": "2026-11-22T19:42:31.200017+00:00",
+      "entity_ids": [
+       "light.kitchen"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/event_stream",
+      "start_time": "2026-11-21T17:51:41.200017+00:00",
+      "end_time": "2026-11-22T19:35:51.200017+00:00"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/event_stream",
+      "start_time": "2026-11-22T19:33:21.200017+00:00",
+      "entity_ids": [
+       "sensor.temp"
+      ]
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/event_stream",
+      "start_time": "2026-11-22T22:38:21.200017+00:00"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/event_stream",
+      "start_time": "2026-11-22T20:48:21.200017+00:00",
+      "end_time": "2026-11-22T20:31:41.200017+00:00"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/event_stream",
+      "start_time": "2026-11-22T20:48:21.200017+00:00",
+      "end_time": "nope"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/event_stream",
+      "start_time": "nope"
+     }
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/event_stream",
+      "start_time": "2026-11-22T19:33:21.200017+00:00"
+     }
+    },
+    {
+     "op": "live",
+     "ops": [
+      {
+       "op": "fire",
+       "event_type": "call_service",
+       "data": {
+        "domain": "light",
+        "service": "turn_off",
+        "service_data": {
+         "entity_id": "light.kitchen"
+        }
+       },
+       "ctx": "l1",
+       "time": 1795383601.200017
+      },
+      {
+       "op": "set",
+       "entity_id": "light.kitchen",
+       "state": "off",
+       "attributes": {
+        "friendly_name": "Kitchen"
+       },
+       "ctx": "l1",
+       "time": 1795383602.200017
+      },
+      {
+       "op": "set",
+       "entity_id": "switch.fan",
+       "state": "off",
+       "attributes": null,
+       "ctx": "l2",
+       "time": 1795383603.200017
+      },
+      {
+       "op": "fire",
+       "event_type": "automation_triggered",
+       "data": {
+        "name": "Live",
+        "entity_id": "automation.live"
+       },
+       "ctx": "l3",
+       "time": 1795383604.200017
+      },
+      {
+       "op": "set",
+       "entity_id": "sensor.mode",
+       "state": "cooling",
+       "attributes": {
+        "friendly_name": "Mode"
+       },
+       "ctx": "l3",
+       "time": 1795383605.200017
+      },
+      {
+       "op": "set",
+       "entity_id": "sensor.temp",
+       "state": "25",
+       "attributes": {
+        "unit_of_measurement": "°C"
+       },
+       "time": 1795383606.200017
+      },
+      {
+       "op": "set",
+       "entity_id": "counter.c",
+       "state": "3",
+       "attributes": null,
+       "time": 1795383607.200017
+      },
+      {
+       "op": "set",
+       "entity_id": "light.kitchen",
+       "state": "off",
+       "attributes": {
+        "friendly_name": "Kitchen",
+        "brightness": 9
+       },
+       "time": 1795383608.200017
+      },
+      {
+       "op": "fire",
+       "event_type": "logbook_entry",
+       "data": {
+        "name": "Live",
+        "message": "noted",
+        "domain": "logbook"
+       },
+       "ctx": "l4",
+       "time": 1795383609.200017
+      },
+      {
+       "op": "fire",
+       "event_type": "some_other_event",
+       "data": {},
+       "ctx": "l5",
+       "time": 1795383610.200017
+      }
+     ]
+    },
+    {
+     "op": "unsub"
+    },
+    {
+     "op": "ws",
+     "msg": {
+      "type": "logbook/event_stream",
+      "start_time": "2026-11-22T19:33:21.200017+00:00",
+      "entity_ids": [
+       "light.kitchen"
+      ]
+     }
+    },
+    {
+     "op": "live",
+     "ops": [
+      {
+       "op": "set",
+       "entity_id": "light.kitchen",
+       "state": "on",
+       "attributes": {
+        "friendly_name": "Kitchen"
+       },
+       "ctx": "l6",
+       "time": 1795383701.200017
+      },
+      {
+       "op": "set",
+       "entity_id": "switch.fan",
+       "state": "on",
+       "attributes": null,
+       "time": 1795383702.200017
+      },
+      {
+       "op": "fire",
+       "event_type": "logbook_entry",
+       "data": {
+        "name": "Kitchen",
+        "message": "live",
+        "entity_id": "light.kitchen"
+       },
+       "ctx": "l6",
+       "time": 1795383703.200017
+      },
+      {
+       "op": "fire",
+       "event_type": "logbook_entry",
+       "data": {
+        "name": "Fan",
+        "message": "live",
+        "entity_id": "switch.fan"
+       },
+       "ctx": "l6",
+       "time": 1795383704.200017
+      },
+      {
+       "op": "fire",
+       "event_type": "script_started",
+       "data": {
+        "name": "S",
+        "entity_id": "light.kitchen"
+       },
+       "ctx": "l5",
+       "time": 1795383705.200017
+      }
+     ]
+    },
+    {
+     "op": "unsub"
+    }
+   ],
+   "now": 1795383501.200017,
+   "tz": "US/Pacific",
+   "contexts": {
+    "h0": {
+     "id": "01J00000000000000000000001"
+    },
+    "h1": {
+     "id": "01J00000000000000000000002"
+    },
+    "svc": {
+     "id": "01J00000000000000000000003",
+     "user_id": "0123456789abcdef0123456789abcdef"
+    },
+    "auto": {
+     "id": "01J00000000000000000000004"
+    },
+    "scr": {
+     "id": "01J00000000000000000000005",
+     "parent_id": "01J00000000000000000000004"
+    },
+    "scr_call": {
+     "id": "01J00000000000000000000006",
+     "parent_id": "01J00000000000000000000005"
+    },
+    "child": {
+     "id": "01J00000000000000000000007",
+     "parent_id": "01J00000000000000000000003"
+    },
+    "log1": {
+     "id": "01J00000000000000000000008",
+     "user_id": "fedcba9876543210fedcba9876543210"
+    },
+    "log2": {
+     "id": "01J00000000000000000000009",
+     "user_id": "fedcba9876543210fedcba9876543210"
+    },
+    "log3": {
+     "id": "01J00000000000000000000010"
+    },
+    "auto2": {
+     "id": "01J00000000000000000000011"
+    },
+    "svc2": {
+     "id": "01J00000000000000000000012",
+     "user_id": "0123456789abcdef0123456789abcdef"
+    },
+    "svc3": {
+     "id": "01J00000000000000000000013",
+     "parent_id": "01J00000000000000000000003"
+    },
+    "other": {
+     "id": "01J00000000000000000000014"
+    },
+    "door": {
+     "id": "01J00000000000000000000015"
+    },
+    "l1": {
+     "id": "01J00000000000000000000020",
+     "user_id": "0123456789abcdef0123456789abcdef"
+    },
+    "l2": {
+     "id": "01J00000000000000000000021",
+     "parent_id": "01J00000000000000000000020"
+    },
+    "l3": {
+     "id": "01J00000000000000000000022"
+    },
+    "l4": {
+     "id": "01J00000000000000000000023",
+     "user_id": "fedcba9876543210fedcba9876543210"
+    },
+    "l5": {
+     "id": "01J00000000000000000000024"
+    },
+    "l6": {
+     "id": "01J00000000000000000000025"
+    }
+   },
+   "described": [
+    "automation_triggered",
+    "homeassistant_start",
+    "homeassistant_stop",
+    "script_started"
+   ],
+   "results": [
+    [
+     {
+      "id": 1,
+      "type": "result",
+      "success": true,
+      "result": null
+     },
+     {
+      "id": 1,
+      "type": "event",
+      "event": {
+       "events": [
+        {
+         "name": "Home Assistant",
+         "message": "started",
+         "icon": "mdi:home-assistant",
+         "domain": "homeassistant",
+         "when": 1795376201.200017
+        },
+        {
+         "state": "on",
+         "entity_id": "light.kitchen",
+         "icon": "mdi:lamp",
+         "when": 1795376302.200017,
+         "context_user_id": "0123456789abcdef0123456789abcdef",
+         "context_domain": "light",
+         "context_service": "turn_on",
+         "context_event_type": "call_service"
+        },
+        {
+         "name": "Wake",
+         "message": "triggered by time pattern",
+         "source": "time pattern",
+         "entity_id": "automation.wake",
+         "context_id": "01J00000000000000000000004",
+         "item_id": "wake",
+         "run_id": "r1",
+         "domain": "automation",
+         "when": 1795376501.200017
+        },
+        {
+         "name": "Morning",
+         "message": "started",
+         "entity_id": "script.morning",
+         "context_id": "01J00000000000000000000005",
+         "domain": "script",
+         "when": 1795376502.200017,
+         "context_event_type": "automation_triggered",
+         "context_domain": "automation",
+         "context_name": "Wake",
+         "context_message": "triggered by time pattern",
+         "context_source": "time pattern",
+         "context_entity_id": "automation.wake"
+        },
+        {
+         "state": "on",
+         "entity_id": "switch.fan",
+         "when": 1795376504.200017,
+         "context_domain": "switch",
+         "context_service": "turn_on",
+         "context_event_type": "call_service"
+        }
+       ],
+       "start_time": 1795376001.200017,
+       "end_time": 1795376551.200017
+      }
+     }
+    ],
+    [
+     {
+      "id": 2,
+      "type": "result",
+      "success": true,
+      "result": null
+     },
+     {
+      "id": 2,
+      "type": "event",
+      "event": {
+       "events": [
+        {
+         "state": "on",
+         "entity_id": "light.kitchen",
+         "icon": "mdi:lamp",
+         "when": 1795376302.200017,
+         "context_user_id": "0123456789abcdef0123456789abcdef",
+         "context_domain": "light",
+         "context_service": "turn_on",
+         "context_event_type": "call_service"
+        }
+       ],
+       "start_time": 1795376001.200017,
+       "end_time": 1795376551.200017
+      }
+     }
+    ],
+    [
+     {
+      "id": 3,
+      "type": "result",
+      "success": true,
+      "result": null
+     },
+     {
+      "id": 3,
+      "type": "event",
+      "event": {
+       "events": [
+        {
+         "name": "Home Assistant",
+         "message": "stopped",
+         "icon": "mdi:home-assistant",
+         "domain": "homeassistant",
+         "when": 1795293501.200017
+        }
+       ],
+       "start_time": 1795289751.200017,
+       "end_time": 1795376151.200017,
+       "partial": true
+      }
+     },
+     {
+      "id": 3,
+      "type": "event",
+      "event": {
+       "events": [],
+       "start_time": 1795283501.200017,
+       "end_time": 1795289751.200017
+      }
+     }
+    ],
+    [
+     {
+      "id": 4,
+      "type": "result",
+      "success": true,
+      "result": null
+     },
+     {
+      "id": 4,
+      "type": "event",
+      "event": {
+       "events": [],
+       "start_time": 1795376001.200017,
+       "end_time": "<now>"
+      }
+     }
+    ],
+    [
+     {
+      "id": 5,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_start_time",
+       "message": "Invalid start_time"
+      }
+     }
+    ],
+    [
+     {
+      "id": 6,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_end_time",
+       "message": "Invalid end_time"
+      }
+     }
+    ],
+    [
+     {
+      "id": 7,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_end_time",
+       "message": "Invalid end_time"
+      }
+     }
+    ],
+    [
+     {
+      "id": 8,
+      "type": "result",
+      "success": false,
+      "error": {
+       "code": "invalid_start_time",
+       "message": "Invalid start_time"
+      }
+     }
+    ],
+    [
+     {
+      "id": 9,
+      "type": "result",
+      "success": true,
+      "result": null
+     },
+     {
+      "id": 9,
+      "type": "event",
+      "event": {
+       "events": [
+        {
+         "name": "Home Assistant",
+         "message": "started",
+         "icon": "mdi:home-assistant",
+         "domain": "homeassistant",
+         "when": 1795376201.200017
+        },
+        {
+         "state": "on",
+         "entity_id": "light.kitchen",
+         "icon": "mdi:lamp",
+         "when": 1795376302.200017,
+         "context_user_id": "0123456789abcdef0123456789abcdef",
+         "context_domain": "light",
+         "context_service": "turn_on",
+         "context_event_type": "call_service"
+        },
+        {
+         "name": "Wake",
+         "message": "triggered by time pattern",
+         "source": "time pattern",
+         "entity_id": "automation.wake",
+         "context_id": "01J00000000000000000000004",
+         "item_id": "wake",
+         "run_id": "r1",
+         "domain": "automation",
+         "when": 1795376501.200017
+        },
+        {
+         "name": "Morning",
+         "message": "started",
+         "entity_id": "script.morning",
+         "context_id": "01J00000000000000000000005",
+         "domain": "script",
+         "when": 1795376502.200017,
+         "context_event_type": "automation_triggered",
+         "context_domain": "automation",
+         "context_name": "Wake",
+         "context_message": "triggered by time pattern",
+         "context_source": "time pattern",
+         "context_entity_id": "automation.wake"
+        },
+        {
+         "state": "on",
+         "entity_id": "switch.fan",
+         "when": 1795376504.200017,
+         "context_domain": "switch",
+         "context_service": "turn_on",
+         "context_event_type": "call_service"
+        },
+        {
+         "state": "heating",
+         "entity_id": "sensor.mode",
+         "when": 1795376701.200017,
+         "context_domain": "light",
+         "context_service": "turn_on",
+         "context_event_type": "call_service",
+         "context_user_id": "0123456789abcdef0123456789abcdef"
+        },
+        {
+         "name": "Kitchen",
+         "message": "was cleaned",
+         "domain": "light",
+         "entity_id": "light.kitchen",
+         "when": 1795376751.700017,
+         "context_user_id": "fedcba9876543210fedcba9876543210",
+         "context_domain": "logbook",
+         "context_service": "log",
+         "context_event_type": "call_service"
+        },
+        {
+         "name": "Note",
+         "message": "hello",
+         "domain": "logbook",
+         "entity_id": null,
+         "when": 1795376761.700017,
+         "context_user_id": "fedcba9876543210fedcba9876543210",
+         "context_domain": "logbook",
+         "context_service": "log",
+         "context_event_type": "call_service"
+        },
+        {
+         "name": "Other",
+         "message": "armed",
+         "domain": "alarm",
+         "entity_id": null,
+         "when": 1795376771.700017,
+         "context_domain": "logbook",
+         "context_service": "log",
+         "context_event_type": "call_service"
+        },
+        {
+         "state": "2026-01-01T00:00:00.000+00:00",
+         "entity_id": "event.doorbell",
+         "attributes": {
+          "event_type": "pressed"
+         },
+         "when": 1795377001.200017
+        },
+        {
+         "name": "Night",
+         "message": "triggered",
+         "source": null,
+         "entity_id": "automation.night",
+         "context_id": "01J00000000000000000000011",
+         "domain": "automation",
+         "when": 1795377200.200017
+        },
+        {
+         "state": "off",
+         "entity_id": "light.kitchen",
+         "when": 1795377201.200017,
+         "context_event_type": "automation_triggered",
+         "context_domain": "automation",
+         "context_name": "Night",
+         "context_message": "triggered",
+         "context_entity_id": "automation.night"
+        },
+        {
+         "state": "on",
+         "entity_id": "light.kitchen",
+         "when": 1795377401.200017,
+         "context_domain": "light",
+         "context_service": "turn_on",
+         "context_event_type": "call_service",
+         "context_user_id": "0123456789abcdef0123456789abcdef"
+        }
+       ],
+       "start_time": 1795376001.200017,
+       "end_time": "<now>",
+       "partial": true
+      }
+     },
+     {
+      "id": 9,
+      "type": "event",
+      "event": {
+       "events": [],
+       "start_time": 1795377401.200018,
+       "end_time": "<now>"
+      }
+     }
+    ],
+    [
+     {
+      "id": 9,
+      "type": "event",
+      "event": {
+       "events": [
+        {
+         "state": "off",
+         "entity_id": "light.kitchen",
+         "when": 1795383602.200017,
+         "context_user_id": "0123456789abcdef0123456789abcdef",
+         "context_domain": "light",
+         "context_service": "turn_off",
+         "context_event_type": "call_service"
+        },
+        {
+         "state": "off",
+         "entity_id": "switch.fan",
+         "when": 1795383603.200017,
+         "context_user_id": "0123456789abcdef0123456789abcdef"
+        },
+        {
+         "name": "Live",
+         "message": "triggered",
+         "source": null,
+         "entity_id": "automation.live",
+         "context_id": "01J00000000000000000000022",
+         "domain": "automation",
+         "when": 1795383604.200017
+        },
+        {
+         "state": "cooling",
+         "entity_id": "sensor.mode",
+         "when": 1795383605.200017,
+         "context_event_type": "automation_triggered",
+         "context_domain": "automation",
+         "context_name": "Live",
+         "context_message": "triggered",
+         "context_entity_id": "automation.live"
+        },
+        {
+         "name": "Live",
+         "message": "noted",
+         "domain": "logbook",
+         "entity_id": null,
+         "when": 1795383609.200017,
+         "context_user_id": "fedcba9876543210fedcba9876543210"
+        }
+       ]
+      }
+     }
+    ],
+    [
+     {
+      "id": 10,
+      "type": "result",
+      "success": true,
+      "result": null
+     }
+    ],
+    [
+     {
+      "id": 11,
+      "type": "result",
+      "success": true,
+      "result": null
+     },
+     {
+      "id": 11,
+      "type": "event",
+      "event": {
+       "events": [
+        {
+         "state": "on",
+         "entity_id": "light.kitchen",
+         "icon": "mdi:lamp",
+         "when": 1795376302.200017,
+         "context_user_id": "0123456789abcdef0123456789abcdef",
+         "context_domain": "light",
+         "context_service": "turn_on",
+         "context_event_type": "call_service"
+        },
+        {
+         "name": "Kitchen",
+         "message": "was cleaned",
+         "domain": "light",
+         "entity_id": "light.kitchen",
+         "when": 1795376751.700017,
+         "context_user_id": "fedcba9876543210fedcba9876543210",
+         "context_domain": "logbook",
+         "context_service": "log",
+         "context_event_type": "call_service"
+        },
+        {
+         "state": "off",
+         "entity_id": "light.kitchen",
+         "when": 1795377201.200017,
+         "context_event_type": "automation_triggered",
+         "context_domain": "automation",
+         "context_name": "Night",
+         "context_message": "triggered",
+         "context_entity_id": "automation.night"
+        },
+        {
+         "state": "on",
+         "entity_id": "light.kitchen",
+         "when": 1795377401.200017,
+         "context_domain": "light",
+         "context_service": "turn_on",
+         "context_event_type": "call_service",
+         "context_user_id": "0123456789abcdef0123456789abcdef"
+        }
+       ],
+       "start_time": 1795376001.200017,
+       "end_time": "<now>",
+       "partial": true
+      }
+     },
+     {
+      "id": 11,
+      "type": "event",
+      "event": {
+       "events": [],
+       "start_time": 1795377401.200018,
+       "end_time": "<now>"
+      }
+     }
+    ],
+    [
+     {
+      "id": 11,
+      "type": "event",
+      "event": {
+       "events": [
+        {
+         "state": "on",
+         "entity_id": "light.kitchen",
+         "when": 1795383701.200017
+        },
+        {
+         "name": "Kitchen",
+         "message": "live",
+         "domain": "light",
+         "entity_id": "light.kitchen",
+         "when": 1795383703.200017,
+         "context_state": "on",
+         "context_entity_id": "light.kitchen"
+        },
+        {
+         "name": "S",
+         "message": "started",
+         "entity_id": "light.kitchen",
+         "context_id": "01J00000000000000000000024",
+         "domain": "script",
+         "when": 1795383705.200017
+        }
+       ]
+      }
+     }
+    ],
+    [
+     {
+      "id": 12,
+      "type": "result",
+      "success": true,
+      "result": null
+     }
+    ]
+   ],
+   "logs": []
+  }
+ }
+}

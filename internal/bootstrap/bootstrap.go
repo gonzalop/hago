@@ -43,6 +43,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/inputselect"
 	"github.com/gonzalop/hago/internal/components/inputtext"
 	"github.com/gonzalop/hago/internal/components/labs"
+	"github.com/gonzalop/hago/internal/components/logbook"
 	"github.com/gonzalop/hago/internal/components/logger"
 	"github.com/gonzalop/hago/internal/components/lovelace"
 	"github.com/gonzalop/hago/internal/components/maptiles"
@@ -514,6 +515,7 @@ func Start(o Options) (*Instance, error) {
 		}
 		if o.Recorder {
 			setupHistory(h, yamlCfg, o.Log, notifications, in, srv)
+			setupLogbook(h, yamlCfg, o.Log, notifications, in, srv, reg, entries)
 		}
 		if _, err := configcomp.Setup(configcomp.Options{Auth: am, Registries: reg, WS: in.WS, Frontend: in.Frontend,
 			Config: cfg, HTTP: srv, ConfigEntries: entries, CheckConfig: func() (string, string) {
@@ -583,9 +585,11 @@ func setupRecorder(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notif
 	am *auth.Manager) *recorder.Recorder {
 	_, rec := yamlCfg.Data.GetStr(recorder.Domain)
 	_, dc := yamlCfg.Data.GetStr("default_config")
-	// history depends on the recorder: it sets it up without a section.
+	// history and logbook depend on the recorder: they set it up without
+	// a section.
 	_, hist := yamlCfg.Data.GetStr(history.Domain)
-	if !rec && !dc && !hist {
+	_, lb := yamlCfg.Data.GetStr(logbook.Domain)
+	if !rec && !dc && !hist && !lb {
 		return nil
 	}
 	v, ok := yamlCfg.ProcessSetup(log, recorder.Domain, recorder.ConfigSchema(func(m string) { log.Warn(m) }, yamlCfg.Near))
@@ -674,6 +678,36 @@ func upgradeVersionFile(h *core.Hass) error {
 	}
 	h.Log.Info(fmt.Sprintf("Upgrading configuration directory from %s to %s", prev, compat.HAVersion))
 	return os.WriteFile(path, []byte(compat.HAVersion), 0o644)
+}
+
+// setupLogbook sets up logbook when the config has it or default_config:
+// on the recorder, its dependency, which failing fails logbook too.
+func setupLogbook(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notifications *persistentnotification.Notifications,
+	in *Instance, srv *httpapi.Server, reg *registry.Registries, entries *configentries.Manager) {
+	_, lbk := yamlCfg.Data.GetStr(logbook.Domain)
+	_, dc := yamlCfg.Data.GetStr("default_config")
+	if !lbk && !dc {
+		return
+	}
+	if in.Recorder == nil {
+		log.Error("Unable to set up dependencies of '"+logbook.Domain+"'. Setup failed for dependencies: ['"+recorder.Domain+"']",
+			"logger", "homeassistant.setup")
+		log.Error("Setup failed for '"+logbook.Domain+"': Could not setup dependencies: "+recorder.Domain, "logger", "homeassistant.setup")
+		notifications.NotifySetupError(logbook.Domain, metadata.Documentation(logbook.Domain))
+		return
+	}
+	v, ok := yamlCfg.ProcessSetup(log, logbook.Domain, logbook.ConfigSchema)
+	if !ok {
+		return
+	}
+	sec, _ := v.(*pyval.Dict)
+	if err := logbook.Setup(logbook.Options{Hass: h, Recorder: in.Recorder, WS: in.WS, HTTP: srv, Frontend: in.Frontend,
+		Log: log, Entities: reg.Entities, Devices: reg.Devices, ConfigEntries: entries, Loaded: in.Config.Components().Has,
+		Section: sec}); err != nil {
+		log.Error("Error during setup of component logbook", "logger", "homeassistant.setup", "error", err)
+		return
+	}
+	in.Config.Components().Add(logbook.Domain)
 }
 
 // section validates the section of an integration that always sets up

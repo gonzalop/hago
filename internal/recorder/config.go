@@ -87,7 +87,8 @@ func OptionsFromConfig(sec *pyval.Dict, o Options) Options {
 	o.AutoPurge, o.AutoRepack = b("auto_purge"), b("auto_repack")
 	o.MaxRetries = num("db_max_retries")
 	o.RetryWait = time.Duration(num("db_retry_wait")) * time.Second
-	if f := entityfilter.FromIncludeExclude(sec); !f.Empty() {
+	o.FilterConfig = entityfilter.ConfigFromIncludeExclude(sec)
+	if f := entityfilter.New(o.FilterConfig); !f.Empty() {
 		o.EntityFilter = f.Match
 	}
 	o.ExcludeEventTypes = nil

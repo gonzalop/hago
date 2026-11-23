@@ -146,6 +146,11 @@ CASES = {
     "logger_bad": "frontend:\nlogger:\n  default: loud\n  logs:\n    x: 5\n  filters:\n    y: '[('\n"
     + "    z:\n      - '[('\n      - 3\n  bogus: 1\n",
     "logger_null": "logger:\n",
+    "logbook_null": "logbook:\n",
+    "logbook_ok": "logbook:\n  include:\n    domains: light\n    entity_globs: [sensor.x_*]\n"
+    + "  exclude:\n    entities: [Light.A, light.b]\n",
+    "logbook_bad": "logbook:\n  include:\n    entities: nope\n    bogus: 1\n  exclude: 5\n  other: 1\n",
+    "logbook_not_dict": "logbook: 5\n",
     "recorder_null": "recorder:\n",
     "recorder_ok": "recorder:\n  db_url: mysql://hago:pw@db.lan:3307/ha?charset=utf8mb4\n  commit_interval: '1'\n"
     + "  purge_keep_days: 3\n  auto_purge: no\n  db_max_retries: 2\n  db_retry_wait: 1\n"

@@ -27,6 +27,13 @@ func At(t time.Time) string {
 	return encode(b)
 }
 
+// FromBytes is ulid_transform's bytes_to_ulid: the ULID of 16 bytes.
+func FromBytes(b []byte) string {
+	var a [16]byte
+	copy(a[:], b)
+	return encode(a)
+}
+
 func encode(b [16]byte) string {
 	var out [26]byte
 	// 128 bits -> 26 base32 digits; the first digit holds the top 3 bits.

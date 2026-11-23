@@ -253,6 +253,8 @@ func runCase(t *testing.T, b backend, ops []goldenOp, now float64, tz string) ca
 	if err != nil {
 		t.Fatal(err)
 	}
+	// After coreconfig.New, which sets the default time zone.
+	h.SetTimeZone(loc)
 	admin, err := am.CreateUser("Admin", []string{auth.GroupIDAdmin}, nil)
 	if err != nil {
 		t.Fatal(err)

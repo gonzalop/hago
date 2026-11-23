@@ -1543,6 +1543,89 @@
   "logs": []
  },
  {
+  "name": "logbook_null",
+  "yaml": "logbook:\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "logbook"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "logbook_ok",
+  "yaml": "logbook:\n  include:\n    domains: light\n    entity_globs: [sensor.x_*]\n  exclude:\n    entities: [Light.A, light.b]\n",
+  "errors": {},
+  "warnings": {},
+  "components": [
+   "homeassistant",
+   "logbook"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "logbook_bad",
+  "yaml": "logbook:\n  include:\n    entities: nope\n    bogus: 1\n  exclude: 5\n  other: 1\n",
+  "errors": {},
+  "warnings": {
+   "logbook": [
+    "Invalid config for 'logbook' at configuration.yaml, line 3: Entity ID nope is an invalid entity ID for dictionary value 'logbook->include->entities', got 'nope'\nInvalid config for 'logbook' at configuration.yaml, line 4: 'bogus' is an invalid option for 'logbook', check: logbook->include->bogus\nInvalid config for 'logbook' at configuration.yaml, line 5: expected a mapping for dictionary value 'logbook->exclude', got 5\nInvalid config for 'logbook' at configuration.yaml, line 6: 'other' is an invalid option for 'logbook', check: logbook->other",
+    {
+     "include": {
+      "entities": "nope",
+      "bogus": 1
+     },
+     "exclude": 5,
+     "other": 1
+    }
+   ]
+  },
+  "components": [
+   "homeassistant"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
+  "name": "logbook_not_dict",
+  "yaml": "logbook: 5\n",
+  "errors": {},
+  "warnings": {
+   "logbook": [
+    "Invalid config for 'logbook' at configuration.yaml, line 1: expected a mapping for dictionary value 'logbook', got 5",
+    5
+   ]
+  },
+  "components": [
+   "homeassistant"
+  ],
+  "core": {
+   "customize": {},
+   "customize_domain": {},
+   "customize_glob": {}
+  },
+  "sections": {},
+  "logs": []
+ },
+ {
   "name": "recorder_null",
   "yaml": "recorder:\n",
   "errors": {},

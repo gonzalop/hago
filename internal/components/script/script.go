@@ -3,8 +3,9 @@
 // script.<key> action, and the turn_on, turn_off, toggle and reload
 // actions.
 //
-// shortcut: no logbook descriptions,
-// no referenced entities/devices/areas/floors/labels (search) yet.
+// Its logbook descriptions are in internal/components/logbook.
+//
+// shortcut: no referenced entities/devices/areas/floors/labels (search) yet.
 package script
 
 import (

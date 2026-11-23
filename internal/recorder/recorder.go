@@ -22,6 +22,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/compat"
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/entityfilter"
 )
 
 // Domain is the integration domain.
@@ -62,6 +63,9 @@ type Options struct {
 	Bus *core.Bus
 	// EntityFilter is the include/exclude filter (nil: every entity).
 	EntityFilter func(entityID string) bool
+	// FilterConfig is the include/exclude lists EntityFilter is made of
+	// (the logbook merges them with its own).
+	FilterConfig entityfilter.Config
 	// ExcludeEventTypes is exclude.event_types.
 	ExcludeEventTypes []string
 	// EntityCount is the number of states; the caches grow with it.
@@ -185,6 +189,9 @@ func (r *Recorder) Stop(ctx context.Context) {
 		r.cancel()
 	}
 }
+
+// FilterConfig is the configured include/exclude lists.
+func (r *Recorder) FilterConfig() entityfilter.Config { return r.o.FilterConfig }
 
 // Flush waits until what is queued is committed (async_block_till_done):
 // false when the recorder is not recording or ctx ends first.

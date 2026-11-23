@@ -4,6 +4,7 @@ package entityfilter
 
 import (
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/gonzalop/hago/internal/entity"
@@ -171,7 +172,11 @@ var IncludeExcludeFields = []schema.Field{
 
 // FromIncludeExclude is convert_include_exclude_filter over a validated
 // mapping with "include" and "exclude".
-func FromIncludeExclude(d *pyval.Dict) *Filter {
+func FromIncludeExclude(d *pyval.Dict) *Filter { return New(ConfigFromIncludeExclude(d)) }
+
+// ConfigFromIncludeExclude is extract_include_exclude_filter_conf: the
+// lists of a validated mapping with "include" and "exclude".
+func ConfigFromIncludeExclude(d *pyval.Dict) Config {
 	part := func(side, key string) []string {
 		s, _ := d.GetStr(side)
 		sd, _ := s.(*pyval.Dict)
@@ -181,10 +186,29 @@ func FromIncludeExclude(d *pyval.Dict) *Filter {
 		v, _ := sd.GetStr(key)
 		return stringsOf(v)
 	}
-	return New(Config{
+	return Config{
 		IncludeDomains: part("include", "domains"), IncludeGlobs: part("include", "entity_globs"),
 		IncludeEntities: part("include", "entities"),
 		ExcludeDomains:  part("exclude", "domains"), ExcludeGlobs: part("exclude", "entity_globs"),
 		ExcludeEntities: part("exclude", "entities"),
-	})
+	}
+}
+
+// Merge is merge_include_exclude_filters: each list of a with b's added.
+func Merge(a, b Config) Config {
+	add := func(x, y []string) []string {
+		out := append([]string(nil), x...)
+		for _, v := range y {
+			if !slices.Contains(out, v) {
+				out = append(out, v)
+			}
+		}
+		return out
+	}
+	return Config{
+		IncludeDomains: add(a.IncludeDomains, b.IncludeDomains), IncludeGlobs: add(a.IncludeGlobs, b.IncludeGlobs),
+		IncludeEntities: add(a.IncludeEntities, b.IncludeEntities),
+		ExcludeDomains:  add(a.ExcludeDomains, b.ExcludeDomains), ExcludeGlobs: add(a.ExcludeGlobs, b.ExcludeGlobs),
+		ExcludeEntities: add(a.ExcludeEntities, b.ExcludeEntities),
+	}
 }

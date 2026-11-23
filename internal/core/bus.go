@@ -91,6 +91,22 @@ func (b *Bus) Fire(typ string, data *pyval.Dict, origin EventOrigin, ctx *Contex
 	return nil
 }
 
+// FireAt is Fire with the event's time_fired (async_fire's time_fired).
+func (b *Bus) FireAt(typ string, data *pyval.Dict, origin EventOrigin, ctx *Context, at time.Time) error {
+	if len(typ) > MaxLengthEventType {
+		return &MaxLengthExceeded{Value: typ, Property: "event_type", Max: MaxLengthEventType}
+	}
+	if origin == "" {
+		origin = OriginLocal
+	}
+	if data == nil {
+		data = pyval.NewDict()
+	}
+	b.enqueueAt(typ, data, origin, ctx, at)
+	b.drain()
+	return nil
+}
+
 // enqueue appends an event to the queue. Callers that need their event
 // ordered with other state (the state machine) call it under their own
 // lock, then call drain after releasing it.
@@ -162,6 +178,7 @@ func (b *Bus) dispatch(q queued, targets []*listener) {
 				ctx = contextAt(now)
 			}
 			ev = &Event{Type: q.typ, Data: q.data, Origin: q.origin, TimeFired: now, Context: ctx}
+			ctx.origin.CompareAndSwap(nil, ev)
 		}
 		b.runListener(l, ev)
 	}

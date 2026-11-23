@@ -1,6 +1,7 @@
 package core
 
 import (
+	"sync/atomic"
 	"time"
 
 	"github.com/gonzalop/hago/internal/pyval"
@@ -13,7 +14,14 @@ type Context struct {
 	ID       string
 	UserID   string
 	ParentID string
+
+	// origin is origin_event: the first event fired with the context.
+	origin atomic.Pointer[Event]
 }
+
+// OriginEvent is origin_event: the first event dispatched with the
+// context, nil before any.
+func (c *Context) OriginEvent() *Event { return c.origin.Load() }
 
 // NewContext returns a context with a fresh ULID.
 func NewContext(userID, parentID string) *Context {

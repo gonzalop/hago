@@ -23,6 +23,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/inputnumber"
 	"github.com/gonzalop/hago/internal/components/inputselect"
 	"github.com/gonzalop/hago/internal/components/inputtext"
+	"github.com/gonzalop/hago/internal/components/logbook"
 	"github.com/gonzalop/hago/internal/components/logger"
 	"github.com/gonzalop/hago/internal/components/lovelace"
 	"github.com/gonzalop/hago/internal/components/person"
@@ -128,7 +129,8 @@ var checkers = map[string]func(*config.Config, *slog.Logger) (any, error){
 	counter.Domain: counter.Check, inputboolean.Domain: inputboolean.Check, inputbutton.Domain: inputbutton.Check,
 	inputdatetime.Domain: inputdatetime.Check, inputnumber.Domain: inputnumber.Check, inputselect.Domain: inputselect.Check,
 	inputtext.Domain: inputtext.Check, schedule.Domain: schedule.Check, timer.Domain: timer.Check,
-	logger.Domain: func(c *config.Config, _ *slog.Logger) (any, error) { return logger.ConfigSchema(c.Data) },
+	logger.Domain:  func(c *config.Config, _ *slog.Logger) (any, error) { return logger.ConfigSchema(c.Data) },
+	logbook.Domain: func(c *config.Config, _ *slog.Logger) (any, error) { return logbook.ConfigSchema(c.Data) },
 	// cv.deprecated logs a WARNING, which check_config leaves out.
 	recorder.Domain: func(c *config.Config, _ *slog.Logger) (any, error) {
 		return recorder.ConfigSchema(func(string) {}, c.Near)(c.Data)
@@ -169,7 +171,7 @@ var frontendSchemas = map[string]func(c *config.Config, logErr func(string)) sch
 //
 // shortcut: of the integrations HA knows, hago validates group, person,
 // template, automation, script, scene, zone, frontend, lovelace, http,
-// logger, recorder, system_log, the helpers (input_*, counter, timer, schedule),
+// logger, logbook, recorder, system_log, the helpers (input_*, counter, timer, schedule),
 // the platform entries of the entity domains hago has (against
 // PLATFORM_SCHEMA_BASE only, see platforms.Check) and the ones without
 // options; every other section is reported as not supported (hago
