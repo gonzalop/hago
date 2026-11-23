@@ -137,6 +137,13 @@ func (e *Entry) Data() *pyval.Dict { e.m.mu.Lock(); defer e.m.mu.Unlock(); retur
 // Options returns a copy of the entry options.
 func (e *Entry) Options() *pyval.Dict { e.m.mu.Lock(); defer e.m.mu.Unlock(); return e.options.Copy() }
 
+// DiscoveryKeys returns a copy of the entry's discovery keys.
+func (e *Entry) DiscoveryKeys() *pyval.Dict {
+	e.m.mu.Lock()
+	defer e.m.mu.Unlock()
+	return e.discoveryKeys.Copy()
+}
+
 // UniqueID is the entry's unique id (a string or nil).
 func (e *Entry) UniqueID() any { e.m.mu.Lock(); defer e.m.mu.Unlock(); return e.uniqueID }
 

@@ -521,6 +521,7 @@ type NewEntry struct {
 	EntryID               string // generated when empty
 	Domain, Title, Source string
 	Data, Options         *pyval.Dict
+	DiscoveryKeys         *pyval.Dict
 	UniqueID              *string
 	Version, MinorVersion int
 	DisabledBy            *string
@@ -530,9 +531,15 @@ type NewEntry struct {
 // Add adds an entry and sets it up (async_add).
 func (m *Manager) Add(ctx context.Context, n NewEntry) (*Entry, error) {
 	now := m.hass.Now()
+	var dk *pyval.Dict
+	if n.DiscoveryKeys != nil {
+		dk = n.DiscoveryKeys.Copy()
+	} else {
+		dk = pyval.NewDict()
+	}
 	e := &Entry{m: m, EntryID: n.EntryID, Domain: n.Domain, title: n.Title, data: n.Data, options: n.Options,
 		version: n.Version, minorVersion: n.MinorVersion, source: n.Source, disabledBy: n.DisabledBy,
-		discoveryKeys: pyval.NewDict(), createdAt: now, modifiedAt: now, state: NotLoaded}
+		discoveryKeys: dk, createdAt: now, modifiedAt: now, state: NotLoaded}
 	if e.EntryID == "" {
 		e.EntryID = ulid.At(now)
 	}

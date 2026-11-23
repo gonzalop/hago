@@ -76,6 +76,12 @@ type Hooks interface {
 	Removed(f *Flow)
 }
 
+// ConfigureHooks is an optional interface on Hooks called before a flow step
+// is configured.
+type ConfigureHooks interface {
+	BeforeConfigure(f *Flow)
+}
+
 // Manager is a FlowManager.
 type Manager struct {
 	hass  *core.Hass
@@ -199,6 +205,9 @@ func (m *Manager) configure(id string, input *pyval.Dict) (*Result, error) {
 	}
 	if cur == nil {
 		return nil, errors.New("flow " + id + " has no current step")
+	}
+	if ch, ok := m.hooks.(ConfigureHooks); ok {
+		ch.BeforeConfigure(f)
 	}
 	if cur.Schema != nil && input != nil {
 		v, err := cur.Schema.Validate(input)

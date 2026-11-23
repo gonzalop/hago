@@ -84,3 +84,7 @@ device_automation
 
 # Stage 6 recorder
 energy
+
+# Stage 7 discovery
+zeroconf
+ssdp

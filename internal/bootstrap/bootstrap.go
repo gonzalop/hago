@@ -59,6 +59,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/schedule"
 	scriptcomp "github.com/gonzalop/hago/internal/components/script"
 	"github.com/gonzalop/hago/internal/components/sensor"
+	"github.com/gonzalop/hago/internal/components/ssdp"
 	"github.com/gonzalop/hago/internal/components/systemhealth"
 	"github.com/gonzalop/hago/internal/components/systemlog"
 	"github.com/gonzalop/hago/internal/components/tag"
@@ -67,6 +68,7 @@ import (
 	tracecomp "github.com/gonzalop/hago/internal/components/trace"
 	"github.com/gonzalop/hago/internal/components/vacuum"
 	"github.com/gonzalop/hago/internal/components/webhook"
+	"github.com/gonzalop/hago/internal/components/zeroconf"
 	"github.com/gonzalop/hago/internal/components/zone"
 	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/configentries"
@@ -93,6 +95,10 @@ const VersionFile = ".HA_VERSION"
 type Instance struct {
 	// MQTT is the mqtt integration (nil when Offline).
 	MQTT *mqtt.MQTT
+	// Zeroconf is the zeroconf discovery integration (nil unless HTTP and configured/default_config).
+	Zeroconf *zeroconf.Zeroconf
+	// SSDP is the ssdp discovery integration (nil unless HTTP and configured/default_config).
+	SSDP *ssdp.SSDP
 	// Recorder is the recorder (nil unless Options.Recorder and the
 	// config has recorder or default_config).
 	Recorder   *recorder.Recorder
@@ -332,6 +338,38 @@ func Start(o Options) (*Instance, error) {
 		health := systemhealth.Setup(h, cfg, in.WS)
 		netw := network.Setup(h, srv, in.WS)
 		health.Register("network", "/config/network", netw.SystemHealthInfo)
+		_, hasDefaultCfg := yamlCfg.Data.GetStr("default_config")
+		if _, hasZC := yamlCfg.Data.GetStr(zeroconf.Domain); hasDefaultCfg || hasZC {
+			zc := zeroconf.Setup(zeroconf.Options{
+				Hass: h, ConfigEntries: entries, WS: in.WS, Log: o.Log,
+				InstanceID: id, LocationName: cfg.LocationName(), HTTP: srv, Network: netw, Offline: o.Offline,
+			})
+			in.Zeroconf = zc
+			cfg.Components().Add(zeroconf.Domain)
+			if !o.Offline {
+				h.Bus.ListenOnce(core.EventHomeAssistantStarted, func(*core.Event) {
+					if err := zc.Start(); err != nil {
+						o.Log.Debug("zeroconf failed to start", "error", err)
+					}
+				})
+				h.Bus.ListenOnce(core.EventHomeAssistantClose, func(*core.Event) { zc.Stop() })
+			}
+		}
+		if _, hasSSDP := yamlCfg.Data.GetStr(ssdp.Domain); hasDefaultCfg || hasSSDP {
+			sd := ssdp.Setup(ssdp.Options{
+				Hass: h, ConfigEntries: entries, WS: in.WS, Log: o.Log, Offline: o.Offline,
+			})
+			in.SSDP = sd
+			cfg.Components().Add(ssdp.Domain)
+			if !o.Offline {
+				h.Bus.ListenOnce(core.EventHomeAssistantStarted, func(*core.Event) {
+					if err := sd.Start(); err != nil {
+						o.Log.Debug("ssdp failed to start", "error", err)
+					}
+				})
+				h.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) { _ = sd.Stop() })
+			}
+		}
 		if _, err := maptiles.Setup(h, srv, in.WS); err != nil {
 			in.Stop(context.Background())
 			return nil, err

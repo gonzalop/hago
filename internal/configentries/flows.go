@@ -21,6 +21,14 @@ const (
 	SourceDiscovery   = "discovery"
 )
 
+// EventFlowDiscovered is fired when a discovery flow stays in progress.
+const EventFlowDiscovered = "config_entry_discovered"
+
+// DiscoveryKey builds a DiscoveryKey dict for a discovery flow context.
+func DiscoveryKey(domain string, key any, version int) *pyval.Dict {
+	return pyval.DictOf("domain", domain, "key", key, "version", int64(version))
+}
+
 // DefaultDiscoveryUniqueID marks a discovery flow without a unique id.
 const DefaultDiscoveryUniqueID = "default_discovery_unique_id"
 
@@ -128,9 +136,6 @@ func (m *Manager) singleConfigEntry(domain string) bool {
 }
 
 // InitFlow is ConfigEntriesFlowManager.async_init: ctx needs a source.
-//
-// shortcut: discovery sources (stage 7): no discovery event, discovery
-// keys or dismiss protection.
 func (m *Manager) InitFlow(handler string, ctx, data *pyval.Dict) (*flow.Result, error) {
 	source, ok := "", false
 	if ctx != nil {
@@ -153,6 +158,9 @@ func (m *Manager) InitFlow(handler string, ctx, data *pyval.Dict) (*flow.Result,
 	r, err := m.fl.config.InitWith(flow.InitOptions{ID: flowID}, handler, ctx, data)
 	if err != nil {
 		return nil, err
+	}
+	if r.Type.NotComplete() && discoverySources[source] {
+		_ = m.hass.Bus.Fire(EventFlowDiscovered, nil, core.OriginLocal, nil)
 	}
 	if r.Type.NotComplete() && (discoverySources[source] || source == SourceReauth) {
 		m.notifyFlows("added", flowID)
@@ -208,8 +216,31 @@ func (m *Manager) hasMatchingDiscoveryFlow(domain string, ctx, data *pyval.Dict)
 	return false
 }
 
+// DismissDiscoveryFlows aborts in-progress discovery flows matching fn,
+// skipping flows marked dismiss_protected by user interaction.
+func (m *Manager) DismissDiscoveryFlows(fn func(*flow.Flow) bool) {
+	for _, info := range m.fl.config.Progress(false) {
+		f := m.fl.config.Flow(info.FlowID)
+		if f == nil || !discoverySources[f.Source()] {
+			continue
+		}
+		if prot, _ := f.ContextValue("dismiss_protected"); prot == true {
+			continue
+		}
+		if fn(f) {
+			_ = m.fl.config.Abort(f.ID)
+		}
+	}
+}
+
 // configHooks are ConfigEntriesFlowManager's.
 type configHooks struct{ m *Manager }
+
+func (h configHooks) BeforeConfigure(f *flow.Flow) {
+	if discoverySources[f.Source()] {
+		f.SetContext("dismiss_protected", true)
+	}
+}
 
 func (h configHooks) CreateFlow(f *flow.Flow, ctx, _ *pyval.Dict) (flow.Handler, error) {
 	m := h.m
@@ -293,7 +324,13 @@ func (h configHooks) FinishFlow(f *flow.Flow, r *flow.Result) (*flow.Result, err
 	cf := f.Owner.(*ConfigFlow)
 	domain := f.Handler.(string)
 	if r.Type != flow.CreateEntry {
-		// shortcut: no discovery keys to update (stage 7).
+		if dk, dkDomain, ok := flowDiscoveryKey(f); ok {
+			if uid, hasUID := cf.UniqueID(); hasUID {
+				if entry := m.EntryForUniqueID(domain, uid); entry != nil {
+					m.appendDiscoveryKey(entry, dkDomain, dk)
+				}
+			}
+		}
 		return r, m.validateNextFlow(r)
 	}
 	single := m.singleConfigEntry(domain)
@@ -336,6 +373,9 @@ func (h configHooks) FinishFlow(f *flow.Flow, r *flow.Result) (*flow.Result, err
 	}
 	n := NewEntry{Domain: domain, Title: pyval.Str(orEmpty(r.Title)), Source: f.Source(), Data: r.Data,
 		Options: pe.options, Subentries: pe.subentries, Version: cf.Version, MinorVersion: cf.MinorVersion}
+	if dk, dkDomain, ok := flowDiscoveryKey(f); ok {
+		n.DiscoveryKeys = pyval.DictOf(dkDomain, pyval.NewList(dk.Copy()))
+	}
 	if hasUID {
 		n.UniqueID = &uid
 	}
@@ -373,6 +413,43 @@ func orEmpty(s *string) string {
 		return ""
 	}
 	return *s
+}
+
+func flowDiscoveryKey(f *flow.Flow) (*pyval.Dict, string, bool) {
+	v, ok := f.ContextValue("discovery_key")
+	if !ok {
+		return nil, "", false
+	}
+	dk, ok := v.(*pyval.Dict)
+	if !ok {
+		return nil, "", false
+	}
+	domain, ok := ctxStr(dk, "domain")
+	if !ok || domain == "" {
+		return nil, "", false
+	}
+	return dk, domain, true
+}
+
+func (m *Manager) appendDiscoveryKey(e *Entry, dkDomain string, dk *pyval.Dict) {
+	cur := e.DiscoveryKeys()
+	var items []any
+	if v, ok := cur.GetStr(dkDomain); ok {
+		if l, ok := v.(*pyval.List); ok {
+			items = append(items, l.Items...)
+		}
+	}
+	for _, existing := range items {
+		if pyval.Equal(existing, dk) {
+			return
+		}
+	}
+	items = append(items, dk.Copy())
+	if len(items) > 10 {
+		items = items[len(items)-10:]
+	}
+	_ = cur.Set(dkDomain, pyval.NewList(items...))
+	_, _ = m.Update(e, Update{DiscoveryKeys: cur})
 }
 
 // configHandler adds ConfigFlow's default steps to an integration's.

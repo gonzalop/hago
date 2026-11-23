@@ -1,0 +1,197 @@
+package zeroconf
+
+import (
+	"context"
+	"net"
+	"net/netip"
+	"sync/atomic"
+	"testing"
+	"time"
+
+	"github.com/gonzalop/hago/internal/configentries"
+	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/flow"
+	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/storage"
+	"github.com/miekg/dns"
+)
+
+type testZCFlow struct {
+	cf  *configentries.ConfigFlow
+	got chan *pyval.Dict
+}
+
+func (f *testZCFlow) Step(id string) flow.StepFunc {
+	if id == "zeroconf" {
+		return func(data *pyval.Dict) (*flow.Result, error) {
+			f.got <- data
+			return f.cf.ShowForm(flow.FormOpts{StepID: "confirm"}), nil
+		}
+	}
+	return nil
+}
+
+func TestBrowserResolveUpdateRemoveAndWatchHost(t *testing.T) {
+	b := newBrowser(nil, []string{"_esphomelib._tcp"})
+
+	var updates []ServiceInfo
+	var removes []string
+	b.subscribe(
+		func(s ServiceInfo) { updates = append(updates, s) },
+		func(name string) { removes = append(removes, name) },
+	)
+
+	var hostWoke atomic.Int32
+	unwatch := b.watchHost("esp1.local.", func() { hostWoke.Add(1) })
+	defer unwatch()
+
+	now := time.Now()
+	resp := &dns.Msg{
+		Response: true, Authoritative: true,
+		Answer: []dns.RR{
+			&dns.PTR{
+				Hdr: dns.RR_Header{Name: "_esphomelib._tcp.local.", Rrtype: dns.TypePTR, Class: dns.ClassINET, Ttl: 120},
+				Ptr: "esp1._esphomelib._tcp.local.",
+			},
+			&dns.SRV{
+				Hdr:    dns.RR_Header{Name: "esp1._esphomelib._tcp.local.", Rrtype: dns.TypeSRV, Class: dns.ClassINET, Ttl: 120},
+				Port:   6053,
+				Target: "esp1.local.",
+			},
+			&dns.TXT{
+				Hdr: dns.RR_Header{Name: "esp1._esphomelib._tcp.local.", Rrtype: dns.TypeTXT, Class: dns.ClassINET, Ttl: 120},
+				Txt: []string{"version=2025.1.0", "mac=aabbccddeeff"},
+			},
+			&dns.A{
+				Hdr: dns.RR_Header{Name: "esp1.local.", Rrtype: dns.TypeA, Class: dns.ClassINET, Ttl: 120},
+				A:   net.IPv4(192, 168, 1, 50),
+			},
+		},
+	}
+
+	b.handleMessage(resp, now)
+	if len(updates) != 1 {
+		t.Fatalf("got %d updates, want 1", len(updates))
+	}
+	u := updates[0]
+	if u.Name != "esp1._esphomelib._tcp.local." || u.Port != 6053 || u.IPAddress != netip.MustParseAddr("192.168.1.50") {
+		t.Fatalf("unexpected service info: %+v", u)
+	}
+	if u.Properties["mac"] != "aabbccddeeff" {
+		t.Fatalf("unexpected properties: %+v", u.Properties)
+	}
+	if got := hostWoke.Load(); got != 1 {
+		t.Fatalf("hostWoke = %d, want 1", got)
+	}
+	if addrs := b.lookupHost("esp1.local."); len(addrs) != 1 || addrs[0] != netip.MustParseAddr("192.168.1.50") {
+		t.Fatalf("lookupHost = %v", addrs)
+	}
+
+	// Duplicate packet with no changes should not re-emit OnUpdate, but still wakes WatchHost.
+	b.handleMessage(resp, now.Add(time.Second))
+	if len(updates) != 1 {
+		t.Fatalf("duplicate packet emitted update: len = %d", len(updates))
+	}
+	if got := hostWoke.Load(); got != 2 {
+		t.Fatalf("hostWoke = %d, want 2", got)
+	}
+
+	// TXT change emits OnUpdate.
+	resp2 := resp.Copy()
+	resp2.Answer[2] = &dns.TXT{
+		Hdr: dns.RR_Header{Name: "esp1._esphomelib._tcp.local.", Rrtype: dns.TypeTXT, Class: dns.ClassINET, Ttl: 120},
+		Txt: []string{"version=2025.2.0", "mac=aabbccddeeff"},
+	}
+	b.handleMessage(resp2, now.Add(2*time.Second))
+	if len(updates) != 2 || updates[1].Properties["version"] != "2025.2.0" {
+		t.Fatalf("TXT update not emitted: %+v", updates)
+	}
+
+	// Goodbye (TTL 0) fires OnRemove.
+	bye := &dns.Msg{
+		Response: true,
+		Answer: []dns.RR{
+			&dns.PTR{
+				Hdr: dns.RR_Header{Name: "_esphomelib._tcp.local.", Rrtype: dns.TypePTR, Class: dns.ClassINET, Ttl: 0},
+				Ptr: "esp1._esphomelib._tcp.local.",
+			},
+		},
+	}
+	b.handleMessage(bye, now.Add(3*time.Second))
+	if len(removes) != 1 || removes[0] != "esp1._esphomelib._tcp.local." {
+		t.Fatalf("removes = %v", removes)
+	}
+}
+
+func TestLocalServiceQueryResponse(t *testing.T) {
+	b := newBrowser(nil, []string{"_esphomelib._tcp"})
+	b.setLocalService(&localService{
+		Instance:    "Home._home-assistant._tcp.local.",
+		ServiceType: "_home-assistant._tcp.local.",
+		Hostname:    "abc123.local.",
+		Port:        8123,
+		TXT:         []string{"location_name=Home", "uuid=abc123"},
+		Addrs:       []netip.Addr{netip.MustParseAddr("192.168.1.10")},
+	})
+
+	q := &dns.Msg{
+		Question: []dns.Question{
+			{Name: "_home-assistant._tcp.local.", Qtype: dns.TypePTR, Qclass: dns.ClassINET},
+		},
+	}
+	resp := b.handleQuery(q)
+	if resp == nil || !resp.Response || len(resp.Answer) != 1 || len(resp.Extra) != 3 {
+		t.Fatalf("unexpected query response: %+v", resp)
+	}
+}
+
+func TestZeroconfTriggersDiscoveryFlow(t *testing.T) {
+	clk := core.NewManualClock(time.Date(2026, 6, 15, 12, 0, 0, 0, time.UTC))
+	h := core.New(core.Options{ConfigDir: t.TempDir(), Clock: clk, Timers: clk})
+	entries := configentries.New(h, configentries.Options{
+		Store: storage.Options{AfterFunc: func(time.Duration, func()) func() bool { return func() bool { return true } }},
+	})
+	if err := entries.Load(); err != nil {
+		t.Fatal(err)
+	}
+	got := make(chan *pyval.Dict, 1)
+	entries.Register(&configentries.Integration{
+		Domain: "esphome",
+		Setup:  func(context.Context, *configentries.Entry) error { return nil },
+		Flow: &configentries.Flow{
+			New: func(cf *configentries.ConfigFlow) flow.Handler { return &testZCFlow{cf: cf, got: got} },
+		},
+	})
+	h.Start()
+	defer h.Stop(context.Background())
+
+	zc := Setup(Options{Hass: h, ConfigEntries: entries, Offline: true})
+	zc.b.handleMessage(&dns.Msg{
+		Response: true,
+		Answer: []dns.RR{
+			&dns.PTR{
+				Hdr: dns.RR_Header{Name: "_esphomelib._tcp.local.", Rrtype: dns.TypePTR, Class: dns.ClassINET, Ttl: 120},
+				Ptr: "esp._esphomelib._tcp.local.",
+			},
+			&dns.SRV{
+				Hdr:    dns.RR_Header{Name: "esp._esphomelib._tcp.local.", Rrtype: dns.TypeSRV, Class: dns.ClassINET, Ttl: 120},
+				Port:   6053,
+				Target: "esp.local.",
+			},
+			&dns.A{
+				Hdr: dns.RR_Header{Name: "esp.local.", Rrtype: dns.TypeA, Class: dns.ClassINET, Ttl: 120},
+				A:   net.IPv4(192, 168, 1, 77),
+			},
+		},
+	}, time.Now())
+
+	select {
+	case d := <-got:
+		host, _ := d.GetStr("host")
+		if host != "192.168.1.77" {
+			t.Fatalf("host = %v, want 192.168.1.77", host)
+		}
+	case <-time.After(2 * time.Second):
+		t.Fatal("timed out waiting for esphome zeroconf discovery flow")
+	}
+}

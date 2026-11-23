@@ -163,6 +163,42 @@ func (n *Network) configuredList() *pyval.List {
 	return l
 }
 
+// AnnounceAddresses returns the enabled non-loopback IP addresses, with the
+// default source IP first (matching async_get_announce_addresses).
+func (n *Network) AnnounceAddresses() []netip.Addr {
+	n.load()
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	var out []netip.Addr
+	var first4 netip.Addr
+	src := sourceIP(mdnsTarget)
+	hasSrc := false
+	for _, a := range n.adapters {
+		if !a.enabled {
+			continue
+		}
+		for _, ip := range a.addrs {
+			if ip.IsLoopback() || ip.IsLinkLocalMulticast() {
+				continue
+			}
+			if ip == src {
+				hasSrc = true
+				continue
+			}
+			if ip.Is4() && !first4.IsValid() {
+				first4 = ip
+			}
+			out = append(out, ip)
+		}
+	}
+	if hasSrc {
+		out = append([]netip.Addr{src}, out...)
+	} else if first4.IsValid() {
+		out = append([]netip.Addr{first4}, slices.DeleteFunc(out, func(ip netip.Addr) bool { return ip == first4 })...)
+	}
+	return out
+}
+
 // SystemHealthInfo is network's system_health_info.
 func (n *Network) SystemHealthInfo() (*pyval.Dict, error) {
 	n.load()
