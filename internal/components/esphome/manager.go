@@ -322,6 +322,7 @@ func (m *EntryManager) onDisconnect(err error) {
 	m.rd.Available = false
 	m.rd.ExpectedDisconnect = expected
 	m.rd.Conn = nil
+	clear(m.rd.cameraBuffers)
 	hasDeepSleep := m.rd.DeviceInfo != nil && m.rd.DeviceInfo.HasDeepSleep
 	m.rd.mu.Unlock()
 

@@ -52,19 +52,27 @@ func (e *ESPHome) platformSetups() map[string]configentries.PlatformSetup {
 		}
 	}
 	return map[string]configentries.PlatformSetup{
-		"binary_sensor": setupOne("binary_sensor", infoBinarySensor, newBinarySensor),
-		"button":        setupOne("button", infoButton, newButton),
-		"climate":       setupOne("climate", infoClimate, newClimate),
-		"cover":         setupOne("cover", infoCover, newCover),
-		"fan":           setupOne("fan", infoFan, newFan),
-		"light":         setupOne("light", infoLight, newLight),
-		"lock":          setupOne("lock", infoLock, newLock),
-		"number":        setupOne("number", infoNumber, newNumber),
-		"select":        setupOne("select", infoSelect, newSelect),
-		"switch":        setupOne("switch", infoSwitch, newSwitch),
-		"text":          setupOne("text", infoText, newText),
-		"valve":         setupOne("valve", infoValve, newValve),
-		"water_heater":  setupOne("water_heater", infoWaterHeater, newWaterHeater),
+		"alarm_control_panel": setupOne("alarm_control_panel", infoAlarmControlPanel, newAlarmControlPanel),
+		"binary_sensor":       setupOne("binary_sensor", infoBinarySensor, newBinarySensor),
+		"button":              setupOne("button", infoButton, newButton),
+		"camera":              setupOne("camera", infoCamera, newCamera),
+		"climate":             setupOne("climate", infoClimate, newClimate),
+		"cover":               setupOne("cover", infoCover, newCover),
+		"date":                setupOne("date", infoDate, newDate),
+		"datetime":            setupOne("datetime", infoDateTime, newDateTime),
+		"event":               setupOne("event", infoEvent, newEvent),
+		"fan":                 setupOne("fan", infoFan, newFan),
+		"light":               setupOne("light", infoLight, newLight),
+		"lock":                setupOne("lock", infoLock, newLock),
+		"number":              setupOne("number", infoNumber, newNumber),
+		"select":              setupOne("select", infoSelect, newSelect),
+		"siren":               setupOne("siren", infoSiren, newSiren),
+		"switch":              setupOne("switch", infoSwitch, newSwitch),
+		"text":                setupOne("text", infoText, newText),
+		"time":                setupOne("time", infoTime, newTime),
+		"update":              setupOne("update", infoUpdate, newUpdate),
+		"valve":               setupOne("valve", infoValve, newValve),
+		"water_heater":        setupOne("water_heater", infoWaterHeater, newWaterHeater),
 		"sensor": func(ctx context.Context, entry *configentries.Entry, p *entity.Platform) error {
 			rd := e.RuntimeData(entry.EntryID)
 			if rd == nil {
@@ -356,12 +364,22 @@ func (e *ESPHome) staticInfoUpdated(
 
 func slotMatchesInfoKind(sk stateKind, ik infoKind) bool {
 	switch ik {
+	case infoAlarmControlPanel:
+		return sk == stateKindAlarmControlPanel
 	case infoBinarySensor:
 		return sk == stateKindBinarySensor
+	case infoCamera:
+		return sk == stateKindCamera
 	case infoClimate:
 		return sk == stateKindClimate
 	case infoCover:
 		return sk == stateKindCover
+	case infoDate:
+		return sk == stateKindDate
+	case infoDateTime:
+		return sk == stateKindDateTime
+	case infoEvent:
+		return sk == stateKindEvent
 	case infoFan:
 		return sk == stateKindFan
 	case infoLight:
@@ -374,12 +392,18 @@ func slotMatchesInfoKind(sk stateKind, ik infoKind) bool {
 		return sk == stateKindSelect
 	case infoSensor:
 		return sk == stateKindSensor
+	case infoSiren:
+		return sk == stateKindSiren
 	case infoTextSensor:
 		return sk == stateKindTextSensor
 	case infoSwitch:
 		return sk == stateKindSwitch
 	case infoText:
 		return sk == stateKindText
+	case infoTime:
+		return sk == stateKindTime
+	case infoUpdate:
+		return sk == stateKindUpdate
 	case infoValve:
 		return sk == stateKindValve
 	case infoWaterHeater:
@@ -567,6 +591,9 @@ func (ee *esphomeEntity) onDeviceUpdate() {
 		ee.lastAvail = avail
 		ee.adapter.EntityBase().Attr.Available = entity.Set(avail)
 	})
+	if l, ok := ee.adapter.(interface{ onDeviceUpdated(bool) }); ok {
+		l.onDeviceUpdated(avail)
+	}
 	if !avail || changed || ee.adapter.writeOnDeviceUpdate() {
 		entity.WriteState(ee.adapter)
 	}

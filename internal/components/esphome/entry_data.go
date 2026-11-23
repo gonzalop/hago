@@ -18,41 +18,57 @@ import (
 type infoKind string
 
 const (
-	infoBinarySensor infoKind = "binary_sensor"
-	infoButton       infoKind = "button"
-	infoClimate      infoKind = "climate"
-	infoCover        infoKind = "cover"
-	infoFan          infoKind = "fan"
-	infoLight        infoKind = "light"
-	infoLock         infoKind = "lock"
-	infoNumber       infoKind = "number"
-	infoSelect       infoKind = "select"
-	infoSensor       infoKind = "sensor"
-	infoSwitch       infoKind = "switch"
-	infoText         infoKind = "text"
-	infoTextSensor   infoKind = "text_sensor"
-	infoValve        infoKind = "valve"
-	infoWaterHeater  infoKind = "water_heater"
+	infoAlarmControlPanel infoKind = "alarm_control_panel"
+	infoBinarySensor      infoKind = "binary_sensor"
+	infoButton            infoKind = "button"
+	infoCamera            infoKind = "camera"
+	infoClimate           infoKind = "climate"
+	infoCover             infoKind = "cover"
+	infoDate              infoKind = "date"
+	infoDateTime          infoKind = "datetime"
+	infoEvent             infoKind = "event"
+	infoFan               infoKind = "fan"
+	infoLight             infoKind = "light"
+	infoLock              infoKind = "lock"
+	infoNumber            infoKind = "number"
+	infoSelect            infoKind = "select"
+	infoSensor            infoKind = "sensor"
+	infoSiren             infoKind = "siren"
+	infoSwitch            infoKind = "switch"
+	infoText              infoKind = "text"
+	infoTextSensor        infoKind = "text_sensor"
+	infoTime              infoKind = "time"
+	infoUpdate            infoKind = "update"
+	infoValve             infoKind = "valve"
+	infoWaterHeater       infoKind = "water_heater"
 )
 
 type stateKind string
 
 const (
-	stateKindNone         stateKind = ""
-	stateKindBinarySensor stateKind = "binary_sensor"
-	stateKindClimate      stateKind = "climate"
-	stateKindCover        stateKind = "cover"
-	stateKindFan          stateKind = "fan"
-	stateKindLight        stateKind = "light"
-	stateKindLock         stateKind = "lock"
-	stateKindNumber       stateKind = "number"
-	stateKindSelect       stateKind = "select"
-	stateKindSensor       stateKind = "sensor"
-	stateKindSwitch       stateKind = "switch"
-	stateKindText         stateKind = "text"
-	stateKindTextSensor   stateKind = "text_sensor"
-	stateKindValve        stateKind = "valve"
-	stateKindWaterHeater  stateKind = "water_heater"
+	stateKindNone              stateKind = ""
+	stateKindAlarmControlPanel stateKind = "alarm_control_panel"
+	stateKindBinarySensor      stateKind = "binary_sensor"
+	stateKindCamera            stateKind = "camera"
+	stateKindClimate           stateKind = "climate"
+	stateKindCover             stateKind = "cover"
+	stateKindDate              stateKind = "date"
+	stateKindDateTime          stateKind = "datetime"
+	stateKindEvent             stateKind = "event"
+	stateKindFan               stateKind = "fan"
+	stateKindLight             stateKind = "light"
+	stateKindLock              stateKind = "lock"
+	stateKindNumber            stateKind = "number"
+	stateKindSelect            stateKind = "select"
+	stateKindSensor            stateKind = "sensor"
+	stateKindSiren             stateKind = "siren"
+	stateKindSwitch            stateKind = "switch"
+	stateKindText              stateKind = "text"
+	stateKindTextSensor        stateKind = "text_sensor"
+	stateKindTime              stateKind = "time"
+	stateKindUpdate            stateKind = "update"
+	stateKindValve             stateKind = "valve"
+	stateKindWaterHeater       stateKind = "water_heater"
 )
 
 type deviceEntityKey struct {
@@ -237,6 +253,54 @@ func extractCommonInfo(info proto.Message) (commonInfo, bool) {
 			objectID: m.ObjectId, key: m.Key, deviceID: m.DeviceId, name: m.Name,
 			icon: m.Icon, disabledByDefault: m.DisabledByDefault, entityCategory: m.EntityCategory,
 		}, true
+	case *pb.ListEntitiesDateResponse:
+		return commonInfo{
+			infoKind: infoDate, stateKind: stateKindDate, platformDomain: "date",
+			objectID: m.ObjectId, key: m.Key, deviceID: m.DeviceId, name: m.Name,
+			icon: m.Icon, disabledByDefault: m.DisabledByDefault, entityCategory: m.EntityCategory,
+		}, true
+	case *pb.ListEntitiesTimeResponse:
+		return commonInfo{
+			infoKind: infoTime, stateKind: stateKindTime, platformDomain: "time",
+			objectID: m.ObjectId, key: m.Key, deviceID: m.DeviceId, name: m.Name,
+			icon: m.Icon, disabledByDefault: m.DisabledByDefault, entityCategory: m.EntityCategory,
+		}, true
+	case *pb.ListEntitiesDateTimeResponse:
+		return commonInfo{
+			infoKind: infoDateTime, stateKind: stateKindDateTime, platformDomain: "datetime",
+			objectID: m.ObjectId, key: m.Key, deviceID: m.DeviceId, name: m.Name,
+			icon: m.Icon, disabledByDefault: m.DisabledByDefault, entityCategory: m.EntityCategory,
+		}, true
+	case *pb.ListEntitiesEventResponse:
+		return commonInfo{
+			infoKind: infoEvent, stateKind: stateKindEvent, platformDomain: "event",
+			objectID: m.ObjectId, key: m.Key, deviceID: m.DeviceId, name: m.Name,
+			icon: m.Icon, disabledByDefault: m.DisabledByDefault, entityCategory: m.EntityCategory,
+		}, true
+	case *pb.ListEntitiesUpdateResponse:
+		return commonInfo{
+			infoKind: infoUpdate, stateKind: stateKindUpdate, platformDomain: "update",
+			objectID: m.ObjectId, key: m.Key, deviceID: m.DeviceId, name: m.Name,
+			icon: m.Icon, disabledByDefault: m.DisabledByDefault, entityCategory: m.EntityCategory,
+		}, true
+	case *pb.ListEntitiesAlarmControlPanelResponse:
+		return commonInfo{
+			infoKind: infoAlarmControlPanel, stateKind: stateKindAlarmControlPanel, platformDomain: "alarm_control_panel",
+			objectID: m.ObjectId, key: m.Key, deviceID: m.DeviceId, name: m.Name,
+			icon: m.Icon, disabledByDefault: m.DisabledByDefault, entityCategory: m.EntityCategory,
+		}, true
+	case *pb.ListEntitiesSirenResponse:
+		return commonInfo{
+			infoKind: infoSiren, stateKind: stateKindSiren, platformDomain: "siren",
+			objectID: m.ObjectId, key: m.Key, deviceID: m.DeviceId, name: m.Name,
+			icon: m.Icon, disabledByDefault: m.DisabledByDefault, entityCategory: m.EntityCategory,
+		}, true
+	case *pb.ListEntitiesCameraResponse:
+		return commonInfo{
+			infoKind: infoCamera, stateKind: stateKindCamera, platformDomain: "camera",
+			objectID: m.ObjectId, key: m.Key, deviceID: m.DeviceId, name: m.Name,
+			icon: m.Icon, disabledByDefault: m.DisabledByDefault, entityCategory: m.EntityCategory,
+		}, true
 	default:
 		return commonInfo{}, false
 	}
@@ -272,6 +336,22 @@ func stateMeta(msg proto.Message) (stateSlot, bool) {
 		return stateSlot{kind: stateKindLock, deviceID: m.DeviceId, key: m.Key}, true
 	case *pb.WaterHeaterStateResponse:
 		return stateSlot{kind: stateKindWaterHeater, deviceID: m.DeviceId, key: m.Key}, true
+	case *pb.DateStateResponse:
+		return stateSlot{kind: stateKindDate, deviceID: m.DeviceId, key: m.Key}, true
+	case *pb.TimeStateResponse:
+		return stateSlot{kind: stateKindTime, deviceID: m.DeviceId, key: m.Key}, true
+	case *pb.DateTimeStateResponse:
+		return stateSlot{kind: stateKindDateTime, deviceID: m.DeviceId, key: m.Key}, true
+	case *pb.EventResponse:
+		return stateSlot{kind: stateKindEvent, deviceID: m.DeviceId, key: m.Key}, true
+	case *pb.UpdateStateResponse:
+		return stateSlot{kind: stateKindUpdate, deviceID: m.DeviceId, key: m.Key}, true
+	case *pb.AlarmControlPanelStateResponse:
+		return stateSlot{kind: stateKindAlarmControlPanel, deviceID: m.DeviceId, key: m.Key}, true
+	case *pb.SirenStateResponse:
+		return stateSlot{kind: stateKindSiren, deviceID: m.DeviceId, key: m.Key}, true
+	case *pb.CameraImageResponse:
+		return stateSlot{kind: stateKindCamera, deviceID: m.DeviceId, key: m.Key}, true
 	default:
 		return stateSlot{}, false
 	}
@@ -307,6 +387,22 @@ func withDeviceID(msg proto.Message, deviceID uint32) proto.Message {
 	case *pb.LockStateResponse:
 		m.DeviceId = deviceID
 	case *pb.WaterHeaterStateResponse:
+		m.DeviceId = deviceID
+	case *pb.DateStateResponse:
+		m.DeviceId = deviceID
+	case *pb.TimeStateResponse:
+		m.DeviceId = deviceID
+	case *pb.DateTimeStateResponse:
+		m.DeviceId = deviceID
+	case *pb.EventResponse:
+		m.DeviceId = deviceID
+	case *pb.UpdateStateResponse:
+		m.DeviceId = deviceID
+	case *pb.AlarmControlPanelStateResponse:
+		m.DeviceId = deviceID
+	case *pb.SirenStateResponse:
+		m.DeviceId = deviceID
+	case *pb.CameraImageResponse:
 		m.DeviceId = deviceID
 	}
 	return cloned
@@ -366,6 +462,7 @@ type RuntimeEntryData struct {
 	Conn               *api.Conn
 	Reconnect          *api.ReconnectClient
 	Store              *EntryStore
+	cameraBuffers      map[deviceEntityKey][]byte
 
 	platformMu      sync.Mutex
 	LoadedPlatforms map[string]struct{}
@@ -389,6 +486,7 @@ func newRuntimeEntryData(entryID, title string, store *EntryStore) *RuntimeEntry
 		SubDeviceIDs:     map[uint32]struct{}{},
 		ChildDeviceIDs:   map[uint32]struct{}{},
 		LoadedPlatforms:  map[string]struct{}{},
+		cameraBuffers:    map[deviceEntityKey][]byte{},
 		staticInfoSubs:   map[infoKind]map[uint64]func(context.Context, []proto.Message){},
 		keyInfoSubs:      map[infoSlot]map[uint64]func(proto.Message){},
 		removalSubs:      map[infoSlot]map[uint64]func(){},
@@ -437,7 +535,11 @@ func (d *RuntimeEntryData) snapshot() *EntrySnapshot {
 	}
 	if d.DeviceInfo != nil && d.DeviceInfo.HasDeepSleep {
 		snap.ExpectedDisconnect = d.ExpectedDisconnect
-		for _, st := range d.States {
+		for k, st := range d.States {
+			// Camera image bytes and momentary events are never persisted.
+			if k.kind == stateKindCamera || k.kind == stateKindEvent {
+				continue
+			}
 			snap.States = append(snap.States, st)
 		}
 	}
@@ -612,6 +714,72 @@ func (d *RuntimeEntryData) markStatesStale() {
 	}
 }
 
+const (
+	maxCameraFrameBytes   = 8 * 1024 * 1024
+	maxInflightCameraKeys = 4
+)
+
+func (d *RuntimeEntryData) reassembleCameraChunkLocked(cam *pb.CameraImageResponse, log *slog.Logger) (*pb.CameraImageResponse, bool) {
+	if d.cameraBuffers == nil {
+		d.cameraBuffers = map[deviceEntityKey][]byte{}
+	}
+	ck := deviceEntityKey{deviceID: cam.DeviceId, key: cam.Key}
+	buf, exists := d.cameraBuffers[ck]
+	if exists && buf == nil {
+		// Key was dropped earlier due to oversized frame; ignore chunks until Done.
+		if cam.Done {
+			delete(d.cameraBuffers, ck)
+		}
+		return nil, false
+	}
+	if !exists {
+		if len(d.cameraBuffers) >= maxInflightCameraKeys {
+			if log != nil {
+				log.Warn("dropping camera frame chunk: too many in-flight camera streams", "key", cam.Key, "count", len(d.cameraBuffers))
+			}
+			return nil, false
+		}
+		if len(cam.Data) > maxCameraFrameBytes {
+			if !cam.Done {
+				d.cameraBuffers[ck] = nil
+			}
+			if log != nil {
+				log.Warn("dropping oversized camera frame", "key", cam.Key, "limit", maxCameraFrameBytes)
+			}
+			return nil, false
+		}
+		if cam.Done {
+			return cam, true
+		}
+		buf = append([]byte(nil), cam.Data...)
+		d.cameraBuffers[ck] = buf
+		return nil, false
+	}
+	if len(buf)+len(cam.Data) > maxCameraFrameBytes {
+		if cam.Done {
+			delete(d.cameraBuffers, ck)
+		} else {
+			d.cameraBuffers[ck] = nil
+		}
+		if log != nil {
+			log.Warn("dropping oversized camera frame", "key", cam.Key, "limit", maxCameraFrameBytes)
+		}
+		return nil, false
+	}
+	buf = append(buf, cam.Data...)
+	if !cam.Done {
+		d.cameraBuffers[ck] = buf
+		return nil, false
+	}
+	delete(d.cameraBuffers, ck)
+	return &pb.CameraImageResponse{
+		Key:      cam.Key,
+		Data:     buf,
+		Done:     true,
+		DeviceId: cam.DeviceId,
+	}, true
+}
+
 func (d *RuntimeEntryData) updateState(msg proto.Message, log *slog.Logger) {
 	slot, ok := stateMeta(msg)
 	if !ok {
@@ -619,9 +787,17 @@ func (d *RuntimeEntryData) updateState(msg proto.Message, log *slog.Logger) {
 	}
 
 	d.mu.Lock()
+	if cam, isCam := msg.(*pb.CameraImageResponse); isCam {
+		assembled, ready := d.reassembleCameraChunkLocked(cam, log)
+		if !ready {
+			d.mu.Unlock()
+			return
+		}
+		msg = assembled
+	}
 	prev := d.States[slot]
 	_, stale := d.StaleStates[slot]
-	forceUpdate := false
+	forceUpdate := slot.kind == stateKindCamera || slot.kind == stateKindEvent
 	if slot.kind == stateKindSensor {
 		if sensorInfos := d.Info[infoSensor]; sensorInfos != nil {
 			if si, ok := sensorInfos[deviceEntityKey{deviceID: slot.deviceID, key: slot.key}].(*pb.ListEntitiesSensorResponse); ok && si.ForceUpdate {

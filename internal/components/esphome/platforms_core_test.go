@@ -6,19 +6,27 @@ import (
 	"testing"
 	"time"
 
+	"github.com/gonzalop/hago/internal/components/alarmcontrolpanel"
 	"github.com/gonzalop/hago/internal/components/binarysensor"
 	"github.com/gonzalop/hago/internal/components/button"
+	"github.com/gonzalop/hago/internal/components/camera"
 	"github.com/gonzalop/hago/internal/components/climate"
 	"github.com/gonzalop/hago/internal/components/cover"
+	"github.com/gonzalop/hago/internal/components/date"
+	"github.com/gonzalop/hago/internal/components/datetime"
 	"github.com/gonzalop/hago/internal/components/esphome/api/pb"
+	"github.com/gonzalop/hago/internal/components/event"
 	"github.com/gonzalop/hago/internal/components/fan"
 	"github.com/gonzalop/hago/internal/components/light"
 	"github.com/gonzalop/hago/internal/components/lock"
 	"github.com/gonzalop/hago/internal/components/number"
 	selectcomp "github.com/gonzalop/hago/internal/components/select"
 	"github.com/gonzalop/hago/internal/components/sensor"
+	"github.com/gonzalop/hago/internal/components/siren"
 	switchcomp "github.com/gonzalop/hago/internal/components/switch"
 	"github.com/gonzalop/hago/internal/components/text"
+	timecomp "github.com/gonzalop/hago/internal/components/time"
+	"github.com/gonzalop/hago/internal/components/update"
 	"github.com/gonzalop/hago/internal/components/valve"
 	"github.com/gonzalop/hago/internal/components/waterheater"
 	"github.com/gonzalop/hago/internal/configentries"
@@ -45,19 +53,27 @@ func newPlatformTestEnv(t *testing.T, dir string) *testEnv {
 	}
 	entMgr := entity.NewManager(h, reg, entity.Options{})
 	for _, setup := range []func(*entity.Manager) *entity.Component{
+		alarmcontrolpanel.Setup,
 		binarysensor.Setup,
-		sensor.Setup,
-		switchcomp.Setup,
 		button.Setup,
+		camera.Setup,
+		climate.Setup,
+		cover.Setup,
+		date.Setup,
+		datetime.Setup,
+		event.Setup,
+		fan.Setup,
+		light.Setup,
+		lock.Setup,
 		number.Setup,
 		selectcomp.Setup,
+		sensor.Setup,
+		siren.Setup,
+		switchcomp.Setup,
 		text.Setup,
-		light.Setup,
-		cover.Setup,
-		fan.Setup,
-		climate.Setup,
+		timecomp.Setup,
+		update.Setup,
 		valve.Setup,
-		lock.Setup,
 		waterheater.Setup,
 	} {
 		setup(entMgr)
