@@ -144,8 +144,8 @@ func (r *Recorder) stopListeners() {
 // _async_setup_periodic_tasks.
 //
 // shortcut: the timers run on the wall clock (HA: the event loop's), the
-// nightly purge and the statistics tasks come with stages 6c and 6f, and
-// lock_database (backups) is not implemented.
+// statistics tasks come with stage 6f, and lock_database (backups) is not
+// implemented.
 func (r *Recorder) loop() {
 	stop := make(chan struct{})
 	defer close(stop)
@@ -170,6 +170,9 @@ func (r *Recorder) loop() {
 		every(keepAliveTime, keepAliveTask{})
 	}
 	every(lruInterval, adjustLRUTask{})
+	if r.o.Nightly != nil {
+		defer r.o.Nightly(r.nightly)()
+	}
 	go r.watchQueue(stop)
 	r.adjustLRU()
 	for {
@@ -190,6 +193,15 @@ func (r *Recorder) loop() {
 				}
 			case adjustLRUTask:
 				r.adjustLRU()
+			case purgeTask:
+				r.w.commit()
+				r.runPurge(x)
+			case purgeEntitiesTask:
+				r.w.commit()
+				r.runPurgeEntities(x)
+			case cleanupTask:
+				r.w.commit()
+				r.periodicCleanups()
 			case stopTask:
 				return
 			}

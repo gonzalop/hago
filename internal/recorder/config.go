@@ -68,9 +68,6 @@ func ConfigSchema(logWarn func(string), near func(any) string) schema.Validator 
 
 // OptionsFromConfig fills the Options a validated section sets (o.Log
 // gets async_setup's error about excluding state_changed).
-//
-// shortcut: auto_purge, auto_repack and purge_keep_days are validated but
-// not used yet (stage 6c).
 func OptionsFromConfig(sec *pyval.Dict, o Options) Options {
 	num := func(k string) int {
 		v, _ := sec.GetStr(k)
@@ -81,6 +78,13 @@ func OptionsFromConfig(sec *pyval.Dict, o Options) Options {
 		o.URL, _ = v.(string)
 	}
 	o.CommitInterval = num("commit_interval")
+	o.KeepDays = num("purge_keep_days")
+	b := func(k string) bool {
+		v, _ := sec.GetStr(k)
+		x, _ := v.(bool)
+		return x
+	}
+	o.AutoPurge, o.AutoRepack = b("auto_purge"), b("auto_repack")
 	o.MaxRetries = num("db_max_retries")
 	o.RetryWait = time.Duration(num("db_retry_wait")) * time.Second
 	if f := entityfilter.FromIncludeExclude(sec); !f.Empty() {

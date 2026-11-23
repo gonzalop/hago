@@ -17,6 +17,7 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/gonzalop/hago/internal/compat"
@@ -32,6 +33,8 @@ const DefaultDBFile = "home-assistant_v2.db"
 const (
 	loggerCore           = "homeassistant.components.recorder.core"
 	loggerUtil           = "homeassistant.components.recorder.util"
+	loggerPurge          = "homeassistant.components.recorder.purge"
+	loggerRepack         = "homeassistant.components.recorder.repack"
 	loggerMigration      = "homeassistant.components.recorder.migration"
 	loggerDBSchema       = "homeassistant.components.recorder.db_schema"
 	loggerEntityRegistry = "homeassistant.components.recorder.entity_registry"
@@ -63,6 +66,13 @@ type Options struct {
 	ExcludeEventTypes []string
 	// EntityCount is the number of states; the caches grow with it.
 	EntityCount func() int
+	// AutoPurge, AutoRepack and KeepDays are auto_purge, auto_repack and
+	// purge_keep_days.
+	AutoPurge, AutoRepack bool
+	KeepDays              int
+	// Nightly runs fn every day at 04:12 local time until cancel
+	// (async_track_time_change); nil: never.
+	Nightly func(fn func(now time.Time)) (cancel func())
 }
 
 // Recorder is the recorder instance (core.Recorder).
@@ -87,6 +97,8 @@ type Recorder struct {
 	startedOnce sync.Once
 	stopping    chan struct{}
 	stopOnce    sync.Once
+	// disabled is the negation of Recorder.enabled (set_enable).
+	disabled atomic.Bool
 
 	ctx    context.Context
 	cancel context.CancelFunc

@@ -63,6 +63,11 @@ func TestRecorderSetup(t *testing.T) {
 	if runs, ended := recorderRuns(t, path); runs != 1 || ended != 0 {
 		t.Errorf("running: %d runs, %d ended", runs, ended)
 	}
+	for _, s := range []string{"purge", "purge_entities", "enable", "disable"} {
+		if !in.Hass.Services.Has("recorder", s) {
+			t.Errorf("no recorder.%s", s)
+		}
+	}
 	if err := in.Hass.States.Set("sensor.recorded", "1", nil, core.SetOptions{}); err != nil {
 		t.Fatal(err)
 	}

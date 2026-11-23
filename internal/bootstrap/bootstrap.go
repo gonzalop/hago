@@ -250,7 +250,7 @@ func Start(o Options) (*Instance, error) {
 		notifySetupError = notifications.NotifySetupError
 		yamlCfg.NotifySetupError = notifications.NotifySetupError
 		if o.Recorder {
-			in.Recorder = setupRecorder(h, yamlCfg, o.Log, notifications)
+			in.Recorder = setupRecorder(h, yamlCfg, o.Log, notifications, am)
 		}
 		httpYAML, httpOK := yamlCfg.Process(o.Log, httpapi.Domain, httpapi.ConfigSchema(func(m string) { o.Log.Warn(m) }, yamlCfg.Near))
 		httpSection, _ := httpYAML.(*pyval.Dict)
@@ -575,7 +575,8 @@ func Start(o Options) (*Instance, error) {
 //
 // shortcut: "recorder" is not added to the loaded components: the
 // frontend would then call its WS commands, which come with stages 6d-6g.
-func setupRecorder(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notifications *persistentnotification.Notifications) *recorder.Recorder {
+func setupRecorder(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notifications *persistentnotification.Notifications,
+	am *auth.Manager) *recorder.Recorder {
 	_, rec := yamlCfg.Data.GetStr(recorder.Domain)
 	_, dc := yamlCfg.Data.GetStr("default_config")
 	if !rec && !dc {
@@ -588,9 +589,19 @@ func setupRecorder(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notif
 	}
 	r := recorder.New(recorder.OptionsFromConfig(sec, recorder.Options{ConfigDir: h.ConfigDir, Log: log, Now: h.Now,
 		Notify: func(message, title string) { notifications.Create(message, &title, "") },
-		Bus:    h.Bus, EntityCount: func() int { return h.States.Count() }}))
+		Bus:    h.Bus, EntityCount: func() int { return h.States.Count() },
+		Nightly: func(fn func(time.Time)) func() {
+			cancel, err := h.TrackTimeChange(4, 12, 0, true, fn)
+			if err != nil {
+				return func() {}
+			}
+			return cancel
+		}}))
 	r.Start()
 	h.OnFinalWrite(r.Stop)
+	r.SetupServices(func(service string, sch core.ServiceSchema, fn func(*core.ServiceCall) error) {
+		am.RegisterAdminService(recorder.Domain, service, sch, fn)
+	})
 	if !r.WaitReady(context.Background()) {
 		log.Error("Setup failed for 'recorder': Integration failed to initialize.", "logger", "homeassistant.setup")
 		notifications.NotifySetupError(recorder.Domain, metadata.Documentation(recorder.Domain))

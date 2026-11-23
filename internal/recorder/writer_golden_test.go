@@ -10,6 +10,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 	"time"
 
@@ -46,6 +47,10 @@ type writerOp struct {
 	Origin      string              `json:"origin"`
 	Old         string              `json:"old"`
 	New         string              `json:"new"`
+	Config      json.RawMessage     `json:"config"`
+	Service     string              `json:"service"`
+	Error       *string             `json:"error"`
+	At          string              `json:"at"`
 }
 
 func jsonDict(t *testing.T, raw json.RawMessage) *pyval.Dict {
@@ -89,14 +94,39 @@ type writerHarness struct {
 	states  *core.StateMachine
 	r       *Recorder
 	capture *captureLog
+	svc     *core.ServiceRegistry
+}
+
+// writerOptions is the recorder's Options for a case's config.
+func writerOptions(t *testing.T, b backend, raw json.RawMessage, capture *captureLog) Options {
+	t.Helper()
+	conf := jsonDict(t, raw)
+	if conf == nil {
+		conf = pyval.NewDict()
+	}
+	_ = conf.Set("db_url", b.url())
+	sec, err := ConfigSchema(func(string) {}, func(any) string { return "" })(pyval.DictOf(Domain, conf))
+	if err != nil {
+		t.Fatal(err)
+	}
+	o := OptionsFromConfig(sec.(*pyval.Dict), Options{RetryWait: time.Second, Log: slog.New(capture)})
+	if o.URL == "" {
+		t.Fatal("no db_url")
+	}
+	return o
 }
 
 func (h *writerHarness) start() {
 	h.t.Helper()
 	o := h.o
-	o.Bus, o.Log = h.bus, slog.New(h.capture)
+	o.Bus, o.Log, o.Now = h.bus, slog.New(h.capture), h.clock.Now
 	h.r = New(o)
 	h.r.Start()
+	h.svc = core.NewServiceRegistry(h.bus, slog.New(h.capture))
+	h.r.SetupServices(func(service string, sch core.ServiceSchema, fn func(*core.ServiceCall) error) {
+		h.svc.Register(Domain, service, &core.Service{Schema: sch,
+			Handler: func(_ context.Context, call *core.ServiceCall) (*pyval.Dict, error) { return nil, fn(call) }})
+	})
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 	if !h.r.WaitReady(ctx) {
@@ -164,7 +194,36 @@ func (h *writerHarness) run(op writerOp) {
 	case "restart":
 		h.flush()
 		h.stop()
+		if len(op.Config) > 0 {
+			h.o = writerOptions(h.t, h.b, op.Config, h.capture)
+		}
 		h.start()
+	case "call", "nightly":
+		h.flush()
+		h.at(op.Time)
+		if op.Op == "nightly" {
+			at, err := time.Parse("2006-01-02T15:04:05", op.At)
+			if err != nil {
+				h.t.Fatal(err)
+			}
+			h.r.nightly(at)
+		} else {
+			_, err := h.svc.Call(context.Background(), Domain, op.Service, jsonDict(h.t, op.Data), core.CallOptions{Blocking: true})
+			got, want := "", ""
+			if err != nil {
+				got = err.Error()
+			}
+			if op.Error != nil {
+				want = *op.Error
+			}
+			if got != want {
+				h.t.Errorf("%s %s: error %q, want %q", op.Service, op.Data, got, want)
+			}
+		}
+		// A purge that is not done queues itself again.
+		for range 5 {
+			h.flush()
+		}
 	default:
 		h.t.Fatalf("op %s", op.Op)
 	}
@@ -355,6 +414,37 @@ func dumpWriter(t *testing.T, b backend, ops []writerOp) map[string]any {
 		}
 		out[tb.name] = rs
 	}
+	// present: the operations' entity ids and event types still in
+	// states_meta and event_types.
+	present := map[string]any{}
+	for key, q := range map[string]string{"entity_ids": "SELECT entity_id FROM states_meta",
+		"event_types": "SELECT event_type FROM event_types"} {
+		in := map[string]bool{}
+		rows, err := db.Query(q)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for rows.Next() {
+			var s sql.NullString
+			if err := rows.Scan(&s); err != nil {
+				t.Fatal(err)
+			}
+			in[s.String] = true
+		}
+		_ = rows.Close()
+		names := map[string]bool{}
+		for _, op := range ops {
+			n := op.EntityID
+			if key == "event_types" {
+				n = op.EventType
+			}
+			if n != "" && in[n] {
+				names[n] = true
+			}
+		}
+		present[key] = append([]string{}, slices.Sorted(maps.Keys(names))...)
+	}
+	out["present"] = present
 	return out
 }
 
@@ -370,20 +460,8 @@ func replayWriter(t *testing.T, b backend, name string) {
 	for cname, c := range g.Cases {
 		t.Run(cname, func(t *testing.T) {
 			b.reset(t)
-			conf := jsonDict(t, c.Config)
-			if conf == nil {
-				conf = pyval.NewDict()
-			}
-			_ = conf.Set("db_url", b.url())
 			capture := &captureLog{}
-			sec, err := ConfigSchema(func(string) {}, func(any) string { return "" })(pyval.DictOf(Domain, conf))
-			if err != nil {
-				t.Fatal(err)
-			}
-			o := OptionsFromConfig(sec.(*pyval.Dict), Options{RetryWait: time.Second, Log: slog.New(capture)})
-			if o.URL == "" {
-				t.Fatal("no db_url")
-			}
+			o := writerOptions(t, b, c.Config, capture)
 			clock := core.NewManualClock(time.Date(2001, 1, 1, 0, 0, 0, 0, time.UTC))
 			bus := core.NewBus(clock, slog.New(capture))
 			h := &writerHarness{t: t, b: b, o: o, clock: clock, bus: bus, states: core.NewStateMachine(bus, clock, slog.New(capture)),

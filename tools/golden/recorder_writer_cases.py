@@ -12,15 +12,22 @@ operations on hago and compares.
 The rows are the ones the operations caused (by context; the event types and
 data they reference), with every id renumbered by its order in its table, so
 that the events HA fires at startup do not count. Times the operations do
-not set (a removal's) read "<now>".
+not set (a removal's) read "<now>". A case with "relative": true gives its
+times as "ago" seconds before the time it is recorded at, so that the purge
+sees them as old or recent; the golden has them resolved, and "now".
+"present" lists which of the operations' entity ids and event types still
+have a states_meta / event_types row.
 
 Operations:
   set     entity_id state [attributes] [time] [context] [force_update] [unrecorded]
   remove  entity_id [context]
   fire    event_type [data] [origin] [time] [context]
   commit  wait until what is queued is committed
-  restart stop Home Assistant and start it again on the database
+  restart stop Home Assistant and start it again on the database [config]
   rename  fire entity_registry_updated for entity_id old -> new
+  call    call a recorder service with data and wait for its tasks; the
+          golden has the time of the call and the error it raised
+  nightly run the nightly tasks as at the local time "at"
 
 Writes <out dir>/writer_<backend>.json.
 """
@@ -32,9 +39,12 @@ import os
 import re
 import sys
 import tempfile
+import time
+from datetime import datetime
 from typing import Any
 
 from pytest_homeassistant.common import async_test_home_assistant  # noqa: E402
+from pytest_homeassistant.components.recorder.common import async_recorder_block_till_done  # noqa: E402
 
 from homeassistant.components.recorder import get_instance  # noqa: E402
 from homeassistant.core import Context, EventOrigin  # noqa: E402
@@ -193,6 +203,124 @@ CASES: dict[str, dict[str, Any]] = {
     },
 }
 
+DAY = 86400
+
+PURGE_CASES: dict[str, dict[str, Any]] = {
+    "purge": {
+        "config": {},
+        "ops": [
+            {"op": "set", "entity_id": "sensor.old", "state": "1", "attributes": {"friendly_name": "Old"},
+             "ago": 5 * DAY, "context": ctx(1)},
+            {"op": "set", "entity_id": "sensor.old", "state": "2", "attributes": {"friendly_name": "Old"},
+             "ago": 4 * DAY, "context": ctx(2)},
+            {"op": "set", "entity_id": "sensor.keep", "state": "1", "attributes": {"friendly_name": "Keep"},
+             "ago": 5 * DAY, "context": ctx(3)},
+            {"op": "set", "entity_id": "sensor.keep", "state": "2", "attributes": {"friendly_name": "Keep"},
+             "ago": 3600, "context": ctx(4)},
+            {"op": "fire", "event_type": "hago_old", "data": {"x": 1}, "ago": 5 * DAY, "context": ctx(5)},
+            {"op": "fire", "event_type": "hago_new", "data": {"x": 1}, "ago": 3600, "context": ctx(6)},
+            {"op": "fire", "event_type": "hago_gone", "data": {"y": 2}, "ago": 5 * DAY, "context": ctx(7)},
+            {"op": "commit"},
+            {"op": "call", "service": "purge", "data": {"keep_days": 2}},
+            # A purged entity starts over: new states_meta and attributes
+            # rows, no old state; a kept one links to its last state.
+            {"op": "set", "entity_id": "sensor.old", "state": "3", "attributes": {"friendly_name": "Old"},
+             "ago": 60, "context": ctx(8)},
+            {"op": "set", "entity_id": "sensor.keep", "state": "3", "attributes": {"friendly_name": "Keep"},
+             "ago": 50, "context": ctx(9)},
+            {"op": "fire", "event_type": "hago_gone", "data": {"y": 2}, "ago": 40, "context": ctx(10)},
+            {"op": "commit"},
+            # The purge commits first, then deletes the last state too: the
+            # next one has no old state.
+            {"op": "set", "entity_id": "sensor.keep", "state": "4", "attributes": {"friendly_name": "Keep"},
+             "ago": 30, "context": ctx(11)},
+            {"op": "call", "service": "purge", "data": {"keep_days": 0}},
+            {"op": "set", "entity_id": "sensor.keep", "state": "5", "attributes": {"friendly_name": "Keep"},
+             "ago": -60, "context": ctx(12)},
+            {"op": "call", "service": "purge", "data": {"keep_days": -1}},
+            {"op": "call", "service": "purge", "data": {"repack": True, "unknown": 1}},
+        ],
+    },
+    "purge_entities": {
+        "config": {},
+        "ops": [
+            {"op": "set", "entity_id": "sensor.a", "state": "1", "ago": 5 * DAY, "context": ctx(1)},
+            {"op": "set", "entity_id": "sensor.a", "state": "2", "ago": 3600, "context": ctx(2)},
+            {"op": "set", "entity_id": "sensor.b", "state": "1", "attributes": {"friendly_name": "B"},
+             "ago": 3600, "context": ctx(3)},
+            {"op": "set", "entity_id": "light.x", "state": "on", "attributes": {"friendly_name": "B"},
+             "ago": 3600, "context": ctx(4)},
+            {"op": "set", "entity_id": "switch.glob_1", "state": "on", "ago": 3600, "context": ctx(5)},
+            {"op": "set", "entity_id": "switch.other", "state": "on", "ago": 3600, "context": ctx(6)},
+            {"op": "commit"},
+            {"op": "call", "service": "purge_entities", "data": {}},
+            {"op": "call", "service": "purge_entities", "data": {"entity_id": [], "domains": []}},
+            {"op": "call", "service": "purge_entities",
+             "data": {"entity_id": "sensor.a", "domains": "light", "entity_globs": ["switch.glob_*"]}},
+            {"op": "call", "service": "purge_entities", "data": {"entity_id": "sensor.b", "keep_days": 1}},
+            {"op": "set", "entity_id": "sensor.a", "state": "3", "ago": 60, "context": ctx(7)},
+            {"op": "set", "entity_id": "sensor.b", "state": "2", "attributes": {"friendly_name": "B"},
+             "ago": 50, "context": ctx(8)},
+            {"op": "call", "service": "purge_entities", "data": {"entity_id": "bad id"}},
+        ],
+    },
+    "disable": {
+        "config": {},
+        "ops": [
+            {"op": "set", "entity_id": "sensor.a", "state": "1", "ago": 60, "context": ctx(1)},
+            {"op": "commit"},
+            {"op": "call", "service": "disable"},
+            {"op": "set", "entity_id": "sensor.a", "state": "2", "ago": 50, "context": ctx(2)},
+            {"op": "fire", "event_type": "hago_test", "ago": 50, "context": ctx(3)},
+            {"op": "commit"},
+            {"op": "call", "service": "disable"},
+            {"op": "call", "service": "enable", "data": {"x": 1}},
+            {"op": "call", "service": "enable"},
+            {"op": "set", "entity_id": "sensor.a", "state": "3", "ago": 40, "context": ctx(4)},
+            {"op": "fire", "event_type": "hago_test", "ago": 40, "context": ctx(5)},
+        ],
+    },
+    "apply_filter": {
+        "config": {},
+        "ops": [
+            {"op": "set", "entity_id": "sensor.keep", "state": "1", "ago": 60, "context": ctx(1)},
+            {"op": "set", "entity_id": "sensor.skip", "state": "1", "attributes": {"friendly_name": "S"},
+             "ago": 60, "context": ctx(2)},
+            {"op": "set", "entity_id": "sensor.skip", "state": "2", "attributes": {"friendly_name": "S"},
+             "ago": 50, "context": ctx(3)},
+            {"op": "fire", "event_type": "hago_skip", "data": {"z": 1}, "ago": 60, "context": ctx(4)},
+            {"op": "fire", "event_type": "hago_keep", "data": {"z": 1}, "ago": 60, "context": ctx(5)},
+            {"op": "restart", "config": {"exclude": {"entities": ["sensor.skip"], "event_types": ["hago_skip"]}}},
+            # Without apply_filter only the age counts.
+            {"op": "call", "service": "purge", "data": {"keep_days": 1}},
+            {"op": "call", "service": "purge", "data": {"keep_days": 1, "apply_filter": True}},
+        ],
+    },
+    "nightly": {
+        "config": {"purge_keep_days": 1},
+        "ops": [
+            {"op": "set", "entity_id": "sensor.a", "state": "1", "ago": 3 * DAY, "context": ctx(1)},
+            {"op": "set", "entity_id": "sensor.a", "state": "2", "ago": 3600, "context": ctx(2)},
+            {"op": "fire", "event_type": "hago_test", "ago": 3 * DAY, "context": ctx(3)},
+            {"op": "commit"},
+            # The second Sunday: purge and repack.
+            {"op": "nightly", "at": "2026-11-08T04:12:00"},
+            {"op": "set", "entity_id": "sensor.a", "state": "3", "ago": 60, "context": ctx(4)},
+        ],
+    },
+    "nightly_no_purge": {
+        "config": {"auto_purge": False, "purge_keep_days": 1},
+        "ops": [
+            {"op": "set", "entity_id": "sensor.a", "state": "1", "ago": 3 * DAY, "context": ctx(1)},
+            {"op": "commit"},
+            {"op": "nightly", "at": "2026-11-09T04:12:00"},
+        ],
+    },
+}
+for _c in PURGE_CASES.values():
+    _c["relative"] = True
+CASES.update(PURGE_CASES)
+
 TABLES = {
     "events": ["event_id", "event_type_id", "data_id", "origin_idx", "time_fired_ts", "context_id_bin",
                "context_user_id_bin", "context_parent_id_bin"],
@@ -287,6 +415,16 @@ def dump(backend, ops: list[dict[str, Any]]) -> dict[str, Any]:
                 if c in o:
                     o[c] = hexb(r[c])
             out[tb].append(o)
+    present = {"entity_ids": set(), "event_types": set()}
+    for op in ops:
+        if op.get("entity_id") and isinstance(op["entity_id"], str):
+            present["entity_ids"].add(op["entity_id"])
+        if op.get("event_type"):
+            present["event_types"].add(op["event_type"])
+    metas = {r[0] for r in backend.query("SELECT entity_id FROM states_meta")}
+    types = {r[0] for r in backend.query("SELECT event_type FROM event_types")}
+    out["present"] = {"entity_ids": sorted(present["entity_ids"] & metas),
+                      "event_types": sorted(present["event_types"] & types)}
     return out
 
 
@@ -296,6 +434,21 @@ def context(c: dict[str, Any] | None) -> Context | None:
     return Context(id=c["id"], user_id=c["user_id"], parent_id=c["parent_id"])
 
 
+async def settle(hass, instance) -> None:
+    """Wait until what is queued is processed and committed.
+
+    instance.async_block_till_done alone may miss an event the recorder
+    thread has taken but not processed yet, and HA tests'
+    async_wait_recording_done commits only what the loop already sees as
+    pending: wait on the thread first (WaitTask), then commit
+    (SynchronizeTask).
+    """
+    await hass.async_block_till_done()
+    await async_recorder_block_till_done(hass)
+    await instance.async_block_till_done()
+    await hass.async_block_till_done()
+
+
 async def run_case(backend, cfg: str, case: dict[str, Any]) -> dict[str, Any]:
     capture = Capture()
     capture.replace = [(cfg, "<config>")]
@@ -303,13 +456,20 @@ async def run_case(backend, cfg: str, case: dict[str, Any]) -> dict[str, Any]:
     for lg in loggers:
         lg.addHandler(capture)
     backend.reset()
-    ops = case["ops"]
+    now = round(time.time(), 6)
+    ops = []
+    for op in case["ops"]:
+        op = dict(op)
+        if "ago" in op:
+            op["time"] = round(now - op.pop("ago"), 6)
+        ops.append(op)
+    config = case["config"]
     try:
         i = 0
         while i < len(ops):
             async with async_test_home_assistant(config_dir=cfg) as hass:
                 recorder_helper.async_initialize_recorder(hass)
-                conf = {"db_url": backend.url(), **case["config"]}
+                conf = {"db_url": backend.url(), **config}
                 assert await async_setup_component(hass, "recorder", {"recorder": conf})
                 await hass.async_block_till_done()
                 instance = get_instance(hass)
@@ -320,6 +480,7 @@ async def run_case(backend, cfg: str, case: dict[str, Any]) -> dict[str, Any]:
                     i += 1
                     kind = op["op"]
                     if kind == "restart":
+                        config = op.get("config", config)
                         break
                     if kind == "set":
                         info = None
@@ -339,17 +500,32 @@ async def run_case(backend, cfg: str, case: dict[str, Any]) -> dict[str, Any]:
                                              "old_entity_id": op["old"]},
                                             EventOrigin.local, context(op.get("context")), op.get("time"))
                     elif kind == "commit":
-                        await hass.async_block_till_done()
-                        await instance.async_block_till_done()
+                        await settle(hass, instance)
+                    elif kind in ("call", "nightly"):
+                        await settle(hass, instance)
+                        op["time"] = round(time.time(), 6)
+                        if kind == "nightly":
+                            instance.async_nightly_tasks(datetime.fromisoformat(op["at"]))
+                        else:
+                            try:
+                                await hass.services.async_call("recorder", op["service"], op.get("data"),
+                                                               blocking=True)
+                            except Exception as err:  # noqa: BLE001
+                                op["error"] = str(err)
+                        # A purge that is not done queues itself again.
+                        for _ in range(3):
+                            await settle(hass, instance)
                     else:
                         raise ValueError(kind)
-                await hass.async_block_till_done()
-                await instance.async_block_till_done()
+                await settle(hass, instance)
                 await hass.async_stop()
     finally:
         for lg in loggers:
             lg.removeHandler(capture)
-    return {"rows": dump(backend, ops), "logs": capture.lines}
+    out = {"rows": dump(backend, ops), "logs": capture.lines}
+    if case.get("relative"):
+        out["ops"], out["now"] = ops, now
+    return out
 
 
 async def record(name: str, out_dir: str, server: str | None) -> None:

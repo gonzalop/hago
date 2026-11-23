@@ -544,7 +544,17 @@
       "hash": 1415952421,
       "shared_attrs": "{}"
      }
-    ]
+    ],
+    "present": {
+     "entity_ids": [
+      "binary_sensor.door",
+      "light.kitchen",
+      "sensor.temp",
+      "switch.big",
+      "switch.pump"
+     ],
+     "event_types": []
+    }
    },
    "logs": [
     [
@@ -772,7 +782,15 @@
      }
     ],
     "states_meta": [],
-    "state_attributes": []
+    "state_attributes": [],
+    "present": {
+     "entity_ids": [],
+     "event_types": [
+      "hago_big",
+      "hago_other",
+      "hago_test"
+     ]
+    }
    },
    "logs": [
     [
@@ -949,7 +967,15 @@
       "hash": 1989957427,
       "shared_attrs": "{\"friendly_name\":\"A\"}"
      }
-    ]
+    ],
+    "present": {
+     "entity_ids": [
+      "sensor.a"
+     ],
+     "event_types": [
+      "hago_test"
+     ]
+    }
    },
    "logs": []
   },
@@ -1202,7 +1228,16 @@
       "hash": 1415952421,
       "shared_attrs": "{}"
      }
-    ]
+    ],
+    "present": {
+     "entity_ids": [
+      "sensor.keep",
+      "switch.keep"
+     ],
+     "event_types": [
+      "hago_ids"
+     ]
+    }
    },
    "logs": [
     [
@@ -1378,7 +1413,14 @@
       "hash": 1415952421,
       "shared_attrs": "{}"
      }
-    ]
+    ],
+    "present": {
+     "entity_ids": [
+      "sensor.new",
+      "sensor.taken"
+     ],
+     "event_types": []
+    }
    },
    "logs": [
     [
@@ -1473,9 +1515,1035 @@
       "hash": 1415952421,
       "shared_attrs": "{}"
      }
-    ]
+    ],
+    "present": {
+     "entity_ids": [
+      "sensor.a"
+     ],
+     "event_types": []
+    }
    },
    "logs": []
+  },
+  "purge": {
+   "config": {},
+   "ops": [
+    {
+     "op": "set",
+     "entity_id": "sensor.old",
+     "state": "1",
+     "attributes": {
+      "friendly_name": "Old"
+     },
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70001",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1794933749.53773
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.old",
+     "state": "2",
+     "attributes": {
+      "friendly_name": "Old"
+     },
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70002",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795020149.53773
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.keep",
+     "state": "1",
+     "attributes": {
+      "friendly_name": "Keep"
+     },
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70003",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1794933749.53773
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.keep",
+     "state": "2",
+     "attributes": {
+      "friendly_name": "Keep"
+     },
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70004",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795362149.53773
+    },
+    {
+     "op": "fire",
+     "event_type": "hago_old",
+     "data": {
+      "x": 1
+     },
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70005",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1794933749.53773
+    },
+    {
+     "op": "fire",
+     "event_type": "hago_new",
+     "data": {
+      "x": 1
+     },
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70006",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795362149.53773
+    },
+    {
+     "op": "fire",
+     "event_type": "hago_gone",
+     "data": {
+      "y": 2
+     },
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70007",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1794933749.53773
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "call",
+     "service": "purge",
+     "data": {
+      "keep_days": 2
+     },
+     "time": 1795365749.567758
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.old",
+     "state": "3",
+     "attributes": {
+      "friendly_name": "Old"
+     },
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70008",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795365689.53773
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.keep",
+     "state": "3",
+     "attributes": {
+      "friendly_name": "Keep"
+     },
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70009",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795365699.53773
+    },
+    {
+     "op": "fire",
+     "event_type": "hago_gone",
+     "data": {
+      "y": 2
+     },
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70010",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795365709.53773
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.keep",
+     "state": "4",
+     "attributes": {
+      "friendly_name": "Keep"
+     },
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70011",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795365719.53773
+    },
+    {
+     "op": "call",
+     "service": "purge",
+     "data": {
+      "keep_days": 0
+     },
+     "time": 1795365749.594224
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.keep",
+     "state": "5",
+     "attributes": {
+      "friendly_name": "Keep"
+     },
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70012",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795365809.53773
+    },
+    {
+     "op": "call",
+     "service": "purge",
+     "data": {
+      "keep_days": -1
+     },
+     "time": 1795365749.600954,
+     "error": "value must be at least 0 at 'keep_days'"
+    },
+    {
+     "op": "call",
+     "service": "purge",
+     "data": {
+      "repack": true,
+      "unknown": 1
+     },
+     "time": 1795365749.602417,
+     "error": "not a valid option at 'unknown'"
+    }
+   ],
+   "relative": true,
+   "rows": {
+    "events": [],
+    "states": [
+     {
+      "state_id": 1,
+      "metadata_id": 1,
+      "state": "5",
+      "attributes_id": 1,
+      "old_state_id": null,
+      "last_updated_ts": 1795365809.53773,
+      "last_changed_ts": null,
+      "last_reported_ts": null,
+      "origin_idx": 0,
+      "context_id_bin": "019aae3d92a5ba7a0917e8e0a8700022",
+      "context_user_id_bin": null,
+      "context_parent_id_bin": null
+     }
+    ],
+    "event_types": [],
+    "event_data": [],
+    "states_meta": [
+     {
+      "metadata_id": 1,
+      "entity_id": "sensor.keep"
+     }
+    ],
+    "state_attributes": [
+     {
+      "attributes_id": 1,
+      "hash": 3189902775,
+      "shared_attrs": "{\"friendly_name\":\"Keep\"}"
+     }
+    ],
+    "present": {
+     "entity_ids": [
+      "sensor.keep"
+     ],
+     "event_types": []
+    }
+   },
+   "logs": [],
+   "now": 1795365749.53773
+  },
+  "purge_entities": {
+   "config": {},
+   "ops": [
+    {
+     "op": "set",
+     "entity_id": "sensor.a",
+     "state": "1",
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70001",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1794933749.606847
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.a",
+     "state": "2",
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70002",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795362149.606847
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.b",
+     "state": "1",
+     "attributes": {
+      "friendly_name": "B"
+     },
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70003",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795362149.606847
+    },
+    {
+     "op": "set",
+     "entity_id": "light.x",
+     "state": "on",
+     "attributes": {
+      "friendly_name": "B"
+     },
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70004",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795362149.606847
+    },
+    {
+     "op": "set",
+     "entity_id": "switch.glob_1",
+     "state": "on",
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70005",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795362149.606847
+    },
+    {
+     "op": "set",
+     "entity_id": "switch.other",
+     "state": "on",
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70006",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795362149.606847
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "call",
+     "service": "purge_entities",
+     "data": {},
+     "time": 1795365749.630333,
+     "error": "At least one of entity_id, domains, or entity_globs must have a value"
+    },
+    {
+     "op": "call",
+     "service": "purge_entities",
+     "data": {
+      "entity_id": [],
+      "domains": []
+     },
+     "time": 1795365749.631284,
+     "error": "At least one of entity_id, domains, or entity_globs must have a value"
+    },
+    {
+     "op": "call",
+     "service": "purge_entities",
+     "data": {
+      "entity_id": "sensor.a",
+      "domains": "light",
+      "entity_globs": [
+       "switch.glob_*"
+      ]
+     },
+     "time": 1795365749.631957
+    },
+    {
+     "op": "call",
+     "service": "purge_entities",
+     "data": {
+      "entity_id": "sensor.b",
+      "keep_days": 1
+     },
+     "time": 1795365749.637633
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.a",
+     "state": "3",
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70007",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795365689.606847
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.b",
+     "state": "2",
+     "attributes": {
+      "friendly_name": "B"
+     },
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70008",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795365699.606847
+    },
+    {
+     "op": "call",
+     "service": "purge_entities",
+     "data": {
+      "entity_id": "bad id"
+     },
+     "time": 1795365749.64227,
+     "error": "Entity ID bad id is an invalid entity ID at 'entity_id'"
+    }
+   ],
+   "relative": true,
+   "rows": {
+    "events": [],
+    "states": [
+     {
+      "state_id": 1,
+      "metadata_id": 1,
+      "state": "1",
+      "attributes_id": 2,
+      "old_state_id": null,
+      "last_updated_ts": 1795362149.606847,
+      "last_changed_ts": null,
+      "last_reported_ts": 1795362149.606847,
+      "origin_idx": 0,
+      "context_id_bin": "019aae3d92a5ba7a0917e8e0a8700003",
+      "context_user_id_bin": null,
+      "context_parent_id_bin": null
+     },
+     {
+      "state_id": 2,
+      "metadata_id": 2,
+      "state": "on",
+      "attributes_id": 1,
+      "old_state_id": null,
+      "last_updated_ts": 1795362149.606847,
+      "last_changed_ts": null,
+      "last_reported_ts": null,
+      "origin_idx": 0,
+      "context_id_bin": "019aae3d92a5ba7a0917e8e0a8700006",
+      "context_user_id_bin": null,
+      "context_parent_id_bin": null
+     },
+     {
+      "state_id": 3,
+      "metadata_id": 3,
+      "state": "3",
+      "attributes_id": 1,
+      "old_state_id": null,
+      "last_updated_ts": 1795365689.606847,
+      "last_changed_ts": null,
+      "last_reported_ts": null,
+      "origin_idx": 0,
+      "context_id_bin": "019aae3d92a5ba7a0917e8e0a8700007",
+      "context_user_id_bin": null,
+      "context_parent_id_bin": null
+     },
+     {
+      "state_id": 4,
+      "metadata_id": 1,
+      "state": "2",
+      "attributes_id": 2,
+      "old_state_id": 1,
+      "last_updated_ts": 1795365699.606847,
+      "last_changed_ts": null,
+      "last_reported_ts": null,
+      "origin_idx": 0,
+      "context_id_bin": "019aae3d92a5ba7a0917e8e0a8700008",
+      "context_user_id_bin": null,
+      "context_parent_id_bin": null
+     }
+    ],
+    "event_types": [],
+    "event_data": [],
+    "states_meta": [
+     {
+      "metadata_id": 1,
+      "entity_id": "sensor.b"
+     },
+     {
+      "metadata_id": 2,
+      "entity_id": "switch.other"
+     },
+     {
+      "metadata_id": 3,
+      "entity_id": "sensor.a"
+     }
+    ],
+    "state_attributes": [
+     {
+      "attributes_id": 1,
+      "hash": 1415952421,
+      "shared_attrs": "{}"
+     },
+     {
+      "attributes_id": 2,
+      "hash": 229990858,
+      "shared_attrs": "{\"friendly_name\":\"B\"}"
+     }
+    ],
+    "present": {
+     "entity_ids": [
+      "sensor.a",
+      "sensor.b",
+      "switch.other"
+     ],
+     "event_types": []
+    }
+   },
+   "logs": [],
+   "now": 1795365749.606847
+  },
+  "disable": {
+   "config": {},
+   "ops": [
+    {
+     "op": "set",
+     "entity_id": "sensor.a",
+     "state": "1",
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70001",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795365689.647432
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "call",
+     "service": "disable",
+     "time": 1795365749.668214
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.a",
+     "state": "2",
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70002",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795365699.647432
+    },
+    {
+     "op": "fire",
+     "event_type": "hago_test",
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70003",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795365699.647432
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "call",
+     "service": "disable",
+     "time": 1795365749.670405
+    },
+    {
+     "op": "call",
+     "service": "enable",
+     "data": {
+      "x": 1
+     },
+     "time": 1795365749.671122,
+     "error": "not a valid option at 'x'"
+    },
+    {
+     "op": "call",
+     "service": "enable",
+     "time": 1795365749.671897
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.a",
+     "state": "3",
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70004",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795365709.647432
+    },
+    {
+     "op": "fire",
+     "event_type": "hago_test",
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70005",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795365709.647432
+    }
+   ],
+   "relative": true,
+   "rows": {
+    "events": [
+     {
+      "event_id": 1,
+      "event_type_id": 1,
+      "data_id": null,
+      "origin_idx": 0,
+      "time_fired_ts": 1795365709.647432,
+      "context_id_bin": "019aae3d92a5ba7a0917e8e0a8700005",
+      "context_user_id_bin": null,
+      "context_parent_id_bin": null
+     }
+    ],
+    "states": [
+     {
+      "state_id": 1,
+      "metadata_id": 1,
+      "state": "1",
+      "attributes_id": 1,
+      "old_state_id": null,
+      "last_updated_ts": 1795365689.647432,
+      "last_changed_ts": null,
+      "last_reported_ts": 1795365699.647432,
+      "origin_idx": 0,
+      "context_id_bin": "019aae3d92a5ba7a0917e8e0a8700001",
+      "context_user_id_bin": null,
+      "context_parent_id_bin": null
+     },
+     {
+      "state_id": 2,
+      "metadata_id": 1,
+      "state": "3",
+      "attributes_id": 1,
+      "old_state_id": 1,
+      "last_updated_ts": 1795365709.647432,
+      "last_changed_ts": null,
+      "last_reported_ts": null,
+      "origin_idx": 0,
+      "context_id_bin": "019aae3d92a5ba7a0917e8e0a8700004",
+      "context_user_id_bin": null,
+      "context_parent_id_bin": null
+     }
+    ],
+    "event_types": [
+     {
+      "event_type_id": 1,
+      "event_type": "hago_test"
+     }
+    ],
+    "event_data": [],
+    "states_meta": [
+     {
+      "metadata_id": 1,
+      "entity_id": "sensor.a"
+     }
+    ],
+    "state_attributes": [
+     {
+      "attributes_id": 1,
+      "hash": 1415952421,
+      "shared_attrs": "{}"
+     }
+    ],
+    "present": {
+     "entity_ids": [
+      "sensor.a"
+     ],
+     "event_types": [
+      "hago_test"
+     ]
+    }
+   },
+   "logs": [],
+   "now": 1795365749.647432
+  },
+  "apply_filter": {
+   "config": {},
+   "ops": [
+    {
+     "op": "set",
+     "entity_id": "sensor.keep",
+     "state": "1",
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70001",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795365689.679266
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.skip",
+     "state": "1",
+     "attributes": {
+      "friendly_name": "S"
+     },
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70002",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795365689.679266
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.skip",
+     "state": "2",
+     "attributes": {
+      "friendly_name": "S"
+     },
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70003",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795365699.679266
+    },
+    {
+     "op": "fire",
+     "event_type": "hago_skip",
+     "data": {
+      "z": 1
+     },
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70004",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795365689.679266
+    },
+    {
+     "op": "fire",
+     "event_type": "hago_keep",
+     "data": {
+      "z": 1
+     },
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70005",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795365689.679266
+    },
+    {
+     "op": "restart",
+     "config": {
+      "exclude": {
+       "entities": [
+        "sensor.skip"
+       ],
+       "event_types": [
+        "hago_skip"
+       ]
+      }
+     }
+    },
+    {
+     "op": "call",
+     "service": "purge",
+     "data": {
+      "keep_days": 1
+     },
+     "time": 1795365749.727682
+    },
+    {
+     "op": "call",
+     "service": "purge",
+     "data": {
+      "keep_days": 1,
+      "apply_filter": true
+     },
+     "time": 1795365749.737687
+    }
+   ],
+   "relative": true,
+   "rows": {
+    "events": [
+     {
+      "event_id": 1,
+      "event_type_id": 1,
+      "data_id": 1,
+      "origin_idx": 0,
+      "time_fired_ts": 1795365689.679266,
+      "context_id_bin": "019aae3d92a5ba7a0917e8e0a8700005",
+      "context_user_id_bin": null,
+      "context_parent_id_bin": null
+     }
+    ],
+    "states": [
+     {
+      "state_id": 1,
+      "metadata_id": 1,
+      "state": "1",
+      "attributes_id": 1,
+      "old_state_id": null,
+      "last_updated_ts": 1795365689.679266,
+      "last_changed_ts": null,
+      "last_reported_ts": null,
+      "origin_idx": 0,
+      "context_id_bin": "019aae3d92a5ba7a0917e8e0a8700001",
+      "context_user_id_bin": null,
+      "context_parent_id_bin": null
+     }
+    ],
+    "event_types": [
+     {
+      "event_type_id": 1,
+      "event_type": "hago_keep"
+     }
+    ],
+    "event_data": [
+     {
+      "data_id": 1,
+      "hash": 2897658476,
+      "shared_data": "{\"z\":1}"
+     }
+    ],
+    "states_meta": [
+     {
+      "metadata_id": 1,
+      "entity_id": "sensor.keep"
+     }
+    ],
+    "state_attributes": [
+     {
+      "attributes_id": 1,
+      "hash": 1415952421,
+      "shared_attrs": "{}"
+     }
+    ],
+    "present": {
+     "entity_ids": [
+      "sensor.keep"
+     ],
+     "event_types": [
+      "hago_keep"
+     ]
+    }
+   },
+   "logs": [],
+   "now": 1795365749.679266
+  },
+  "nightly": {
+   "config": {
+    "purge_keep_days": 1
+   },
+   "ops": [
+    {
+     "op": "set",
+     "entity_id": "sensor.a",
+     "state": "1",
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70001",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795106549.751198
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.a",
+     "state": "2",
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70002",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795362149.751198
+    },
+    {
+     "op": "fire",
+     "event_type": "hago_test",
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70003",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795106549.751198
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "nightly",
+     "at": "2026-11-08T04:12:00",
+     "time": 1795365749.776368
+    },
+    {
+     "op": "set",
+     "entity_id": "sensor.a",
+     "state": "3",
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70004",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795365689.751198
+    }
+   ],
+   "relative": true,
+   "rows": {
+    "events": [],
+    "states": [
+     {
+      "state_id": 1,
+      "metadata_id": 1,
+      "state": "2",
+      "attributes_id": 1,
+      "old_state_id": null,
+      "last_updated_ts": 1795362149.751198,
+      "last_changed_ts": null,
+      "last_reported_ts": 1795362149.751198,
+      "origin_idx": 0,
+      "context_id_bin": "019aae3d92a5ba7a0917e8e0a8700002",
+      "context_user_id_bin": null,
+      "context_parent_id_bin": null
+     },
+     {
+      "state_id": 2,
+      "metadata_id": 1,
+      "state": "3",
+      "attributes_id": 1,
+      "old_state_id": 1,
+      "last_updated_ts": 1795365689.751198,
+      "last_changed_ts": null,
+      "last_reported_ts": null,
+      "origin_idx": 0,
+      "context_id_bin": "019aae3d92a5ba7a0917e8e0a8700004",
+      "context_user_id_bin": null,
+      "context_parent_id_bin": null
+     }
+    ],
+    "event_types": [],
+    "event_data": [],
+    "states_meta": [
+     {
+      "metadata_id": 1,
+      "entity_id": "sensor.a"
+     }
+    ],
+    "state_attributes": [
+     {
+      "attributes_id": 1,
+      "hash": 1415952421,
+      "shared_attrs": "{}"
+     }
+    ],
+    "present": {
+     "entity_ids": [
+      "sensor.a"
+     ],
+     "event_types": []
+    }
+   },
+   "logs": [],
+   "now": 1795365749.751198
+  },
+  "nightly_no_purge": {
+   "config": {
+    "auto_purge": false,
+    "purge_keep_days": 1
+   },
+   "ops": [
+    {
+     "op": "set",
+     "entity_id": "sensor.a",
+     "state": "1",
+     "context": {
+      "id": "01KAQ3V4N5Q9X0J5Z8W2M70001",
+      "user_id": null,
+      "parent_id": null
+     },
+     "time": 1795106549.795921
+    },
+    {
+     "op": "commit"
+    },
+    {
+     "op": "nightly",
+     "at": "2026-11-09T04:12:00",
+     "time": 1795365749.819957
+    }
+   ],
+   "relative": true,
+   "rows": {
+    "events": [],
+    "states": [
+     {
+      "state_id": 1,
+      "metadata_id": 1,
+      "state": "1",
+      "attributes_id": 1,
+      "old_state_id": null,
+      "last_updated_ts": 1795106549.795921,
+      "last_changed_ts": null,
+      "last_reported_ts": null,
+      "origin_idx": 0,
+      "context_id_bin": "019aae3d92a5ba7a0917e8e0a8700001",
+      "context_user_id_bin": null,
+      "context_parent_id_bin": null
+     }
+    ],
+    "event_types": [],
+    "event_data": [],
+    "states_meta": [
+     {
+      "metadata_id": 1,
+      "entity_id": "sensor.a"
+     }
+    ],
+    "state_attributes": [
+     {
+      "attributes_id": 1,
+      "hash": 1415952421,
+      "shared_attrs": "{}"
+     }
+    ],
+    "present": {
+     "entity_ids": [
+      "sensor.a"
+     ],
+     "event_types": []
+    }
+   },
+   "logs": [],
+   "now": 1795365749.795921
   }
  }
 }

@@ -152,8 +152,10 @@ func (w *writer) reset() {
 	w.attrIDs, w.dataIDs = newLRU(size), newLRU(size)
 }
 
-// ts is datetime.timestamp() (and time.time() for the event times).
-func ts(t time.Time) float64 { return float64(t.UnixNano()) / 1e9 }
+// ts is datetime.timestamp() (and time.time() for the event times):
+// whole microseconds divided once, as timedelta.total_seconds() does
+// (float64 of the nanoseconds would round twice).
+func ts(t time.Time) float64 { return float64(t.UnixMicro()) / 1e6 }
 
 func ulidBytes(s string) []byte {
 	if s == "" {
@@ -212,6 +214,9 @@ func fnv1a32(b []byte) uint32 {
 
 // process is _process_one_event.
 func (w *writer) process(ev *core.Event) {
+	if w.r.disabled.Load() {
+		return
+	}
 	if ev.Type == core.EventStateChanged {
 		w.processState(ev)
 	} else {
@@ -702,6 +707,16 @@ func (l *lru) put(k string, id int64) {
 		last := l.head.prev
 		l.unlink(last)
 		delete(l.items, last.key)
+	}
+}
+
+// evict is evict_purged: the entries of purged ids go.
+func (l *lru) evict(ids map[int64]bool) {
+	for k, it := range l.items {
+		if ids[it.id] {
+			l.unlink(it)
+			delete(l.items, k)
+		}
 	}
 }
 
