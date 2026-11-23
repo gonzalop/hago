@@ -143,9 +143,8 @@ func (r *Recorder) stopListeners() {
 // loop is _run_event_loop with the periodic tasks of
 // _async_setup_periodic_tasks.
 //
-// shortcut: the timers run on the wall clock (HA: the event loop's), the
-// statistics tasks come with stage 6f, and lock_database (backups) is not
-// implemented.
+// shortcut: the timers run on the wall clock (HA: the event loop's), and
+// lock_database (backups) is not implemented.
 func (r *Recorder) loop() {
 	stop := make(chan struct{})
 	defer close(stop)
@@ -169,7 +168,15 @@ func (r *Recorder) loop() {
 	if r.d.name() != "sqlite" {
 		every(keepAliveTime, keepAliveTask{})
 	}
-	every(lruInterval, adjustLRUTask{})
+	if r.o.FiveMinute != nil {
+		// _async_five_minute_tasks
+		defer r.o.FiveMinute(func(time.Time) {
+			r.q.put(adjustLRUTask{})
+			r.q.put(statisticsTask{start: statisticsStartTime(r.now()), fire: true})
+		})()
+	} else {
+		every(lruInterval, adjustLRUTask{})
+	}
 	if r.o.Nightly != nil {
 		defer r.o.Nightly(r.nightly)()
 	}
@@ -202,6 +209,16 @@ func (r *Recorder) loop() {
 			case cleanupTask:
 				r.w.commit()
 				r.periodicCleanups()
+			case statisticsTask:
+				r.w.commit()
+				if !r.compileStatistics(x.start, x.fire) {
+					r.q.put(x)
+				}
+			case compileMissingTask:
+				r.w.commit()
+				if !r.compileMissing() {
+					r.q.put(x)
+				}
 			case stopTask:
 				return
 			}

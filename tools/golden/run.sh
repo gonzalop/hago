@@ -27,9 +27,11 @@
 #   tools/golden/run.sh mqtt       # testdata/golden/mqtt/cases.json
 #   tools/golden/run.sh recorder [mariadb url]  # testdata/golden/recorder/{sqlite,mariadb}.json,
 #                                  # writer_{sqlite,mariadb}.json, history_{sqlite,mariadb}.json,
-#                                  # logbook_{sqlite,mariadb}.json, unrecorded.json
+#                                  # logbook_{sqlite,mariadb}.json, statistics_{sqlite,mariadb}.json,
+#                                  # unrecorded.json
 #                                  # and internal/recorder/schema_*.sql; the url names a
 #                                  # throwaway MariaDB server (mysql://root:pw@127.0.0.1:3306)
+#   tools/golden/run.sh statistics [mariadb url]  # only statistics_{sqlite,mariadb}.json
 #   tools/golden/run.sh recorder-interop [mariadb url]  # hago and HA take turns on one database
 #                                  # (internal/recorder TestInterop; MariaDB goldens too with a url)
 #   tools/golden/run.sh all
@@ -598,6 +600,7 @@ run_recorder() {
 		echo "logbook_cases failed; see $TMP/logbook.log" >&2
 		exit 1
 	}
+	record_statistics "$out" "${1:-}"
 	echo ">> recording unrecorded_cases" >&2
 	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/unrecorded_cases.py" "$REPO/internal/metadata/domains.txt" "$out/unrecorded.json") \
 		>"$TMP/unrecorded.log" 2>&1 || {
@@ -606,6 +609,31 @@ run_recorder() {
 		exit 1
 	}
 	echo ">> wrote $out" >&2
+}
+
+# record_statistics <out> [<mariadb server url>]: the statistics compiler
+# and queries (statistics_cases.py).
+record_statistics() {
+	echo ">> recording statistics_cases" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/statistics_cases.py" "$1" ${2:+"$2"}) \
+		>"$TMP/statistics.log" 2>&1 || {
+		tail -n 30 "$TMP/statistics.log" >&2
+		echo "statistics_cases failed; see $TMP/statistics.log" >&2
+		exit 1
+	}
+}
+
+# run_statistics [<mariadb server url>]: only the statistics goldens.
+run_statistics() {
+	local out="$REPO/testdata/golden/recorder"
+	common_env
+	mkdir -p "$out"
+	if [[ -n "${1:-}" ]] && ! "$VENV/bin/python" -c 'import pymysql' 2>/dev/null; then
+		echo ">> installing pymysql" >&2
+		"$VENV/bin/pip" install -q --disable-pip-version-check pymysql==1.1.2
+	fi
+	record_statistics "$out" "${1:-}"
+	echo ">> wrote $out/statistics_*.json" >&2
 }
 
 # run_recorder_interop [<mariadb server url>]: the recorder cross-open
@@ -617,7 +645,7 @@ run_recorder_interop() {
 		"$VENV/bin/pip" install -q --disable-pip-version-check pymysql==1.1.2
 	fi
 	(cd "$REPO" && HAGO_RECORDER_INTEROP=1 HAGO_MARIADB_URL="${1:-}" HA_CORE="$HA_CORE" VENV="$VENV" \
-		go test -count=1 -v -run 'TestInterop|TestGoldenMariaDB|TestGoldenWriterMariaDB' ./internal/recorder ./internal/components/history ./internal/components/logbook)
+		go test -count=1 -v -run 'TestInterop|TestGoldenMariaDB|TestGoldenWriterMariaDB|TestGoldenStatisticsMariaDB' ./internal/recorder ./internal/components/history ./internal/components/logbook ./internal/components/sensor)
 }
 
 run_mqtt_exitcheck() {
@@ -679,9 +707,10 @@ flow) ensure_venv && run_flow ;;
 mqtt) ensure_venv && run_mqtt ;;
 recorder) ensure_venv && run_recorder "${2:-}" ;;
 recorder-interop) ensure_venv && run_recorder_interop "${2:-}" ;;
+statistics) ensure_venv && run_statistics "${2:-}" ;;
 all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser && run_exitcheck && run_configentries && run_flow && run_mqtt && run_script && run_automation && run_blueprint && run_scene && run_trace && run_device_automation && run_recorder ;;
 *)
-	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|exitcheck [dir]|mqtt-exitcheck [dir snap broker]|configentries|flow|mqtt|recorder [mariadb url]|recorder-interop [mariadb url]|script|automation|blueprint|scene|trace|device_automation|all}" >&2
+	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|exitcheck [dir]|mqtt-exitcheck [dir snap broker]|configentries|flow|mqtt|recorder [mariadb url]|recorder-interop [mariadb url]|statistics [mariadb url]|script|automation|blueprint|scene|trace|device_automation|all}" >&2
 	exit 2
 	;;
 esac

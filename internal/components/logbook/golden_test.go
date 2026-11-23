@@ -95,13 +95,36 @@ func (c *captureLog) Handle(_ context.Context, r slog.Record) error {
 
 type backend interface {
 	url(t *testing.T) string
+	// exec runs a statement on a second connection to the case's
+	// database.
+	exec(t *testing.T, q string)
 }
 
-type sqliteBackend struct{}
+type sqliteBackend struct{ path string }
 
-func (sqliteBackend) url(t *testing.T) string {
-	return "sqlite:///" + filepath.Join(t.TempDir(), recorder.DefaultDBFile)
+func (b *sqliteBackend) url(t *testing.T) string {
+	b.path = filepath.Join(t.TempDir(), recorder.DefaultDBFile)
+	return "sqlite:///" + b.path
 }
+
+func (b *sqliteBackend) exec(t *testing.T, q string) { execOn(t, "sqlite", b.path, q) }
+
+func execOn(t *testing.T, driver, dsn, q string) {
+	t.Helper()
+	db, err := sql.Open(driver, dsn)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = db.Close() }()
+	if _, err := db.Exec(q); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// idGap is logbook_cases.ID_GAP: a blank states row that keeps the
+// state ids clear of the event ids (_rows_ids_match compares a state's
+// state_id with an event's event_id).
+const idGap = "INSERT INTO states (state_id) VALUES (1000000)"
 
 type mariadbBackend struct{ server string }
 
@@ -109,7 +132,7 @@ type mariadbBackend struct{ server string }
 // history and logbook packages at the same time on one server.
 const mariadbLogbookDB = "hago_golden_logbook"
 
-func (b mariadbBackend) url(t *testing.T) string {
+func (b mariadbBackend) cfg(t *testing.T) *mysql.Config {
 	t.Helper()
 	u, err := url.Parse(b.server)
 	if err != nil {
@@ -119,7 +142,18 @@ func (b mariadbBackend) url(t *testing.T) string {
 	cfg.User = u.User.Username()
 	cfg.Passwd, _ = u.User.Password()
 	cfg.Net, cfg.Addr = "tcp", u.Host
-	db, err := sql.Open("mysql", cfg.FormatDSN())
+	return cfg
+}
+
+func (b mariadbBackend) exec(t *testing.T, q string) {
+	cfg := b.cfg(t)
+	cfg.DBName = mariadbLogbookDB
+	execOn(t, "mysql", cfg.FormatDSN(), q)
+}
+
+func (b mariadbBackend) url(t *testing.T) string {
+	t.Helper()
+	db, err := sql.Open("mysql", b.cfg(t).FormatDSN())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -133,7 +167,7 @@ func (b mariadbBackend) url(t *testing.T) string {
 	return strings.TrimRight(b.server, "/") + "/" + mariadbLogbookDB + "?charset=utf8mb4"
 }
 
-func TestGoldenSQLite(t *testing.T) { replay(t, sqliteBackend{}, "sqlite") }
+func TestGoldenSQLite(t *testing.T) { replay(t, &sqliteBackend{}, "sqlite") }
 
 func TestGoldenMariaDB(t *testing.T) {
 	s := os.Getenv("HAGO_MARIADB_URL")
@@ -259,6 +293,7 @@ func runCase(t *testing.T, b backend, c goldenCase) (caseResult, []string) {
 	if !r.WaitReady(ctx) {
 		t.Fatalf("recorder not ready: %q", capture.lines)
 	}
+	b.exec(t, idGap)
 	_ = h.Bus.Fire(core.EventHomeAssistantStarted, nil, core.OriginLocal, nil)
 
 	am, err := auth.New(h, auth.Options{})

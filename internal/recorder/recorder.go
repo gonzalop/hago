@@ -5,7 +5,8 @@
 // Like HA's recorder thread, one goroutine owns the database: it connects
 // (retrying), creates or checks the schema, records the run in
 // recorder_runs, writes the events and states the bus listener queues
-// (writer.go), and closes the run at shutdown.
+// (writer.go), compiles the statistics (statistics.go), and closes the run
+// at shutdown.
 package recorder
 
 import (
@@ -77,6 +78,16 @@ type Options struct {
 	// Nightly runs fn every day at 04:12 local time until cancel
 	// (async_track_time_change); nil: never.
 	Nightly func(fn func(now time.Time)) (cancel func())
+	// FiveMinute runs fn at 10 s past every fifth minute (UTC) until
+	// cancel (async_track_utc_time_change); nil: never, and no
+	// statistics are compiled.
+	FiveMinute func(fn func(now time.Time)) (cancel func())
+	// State returns the current state of an entity (nil: none); the
+	// statistics are shown in the unit of their state.
+	State func(entityID string) *core.State
+	// TimeZone is the instance's time zone (nil: UTC), for the daily and
+	// longer statistics periods.
+	TimeZone func() *time.Location
 }
 
 // Recorder is the recorder instance (core.Recorder).
@@ -95,6 +106,7 @@ type Recorder struct {
 
 	q           *taskQueue
 	w           *writer
+	plat        platforms
 	unlisten    []func()
 	listenMu    sync.Mutex
 	hassStarted chan struct{}
@@ -190,6 +202,18 @@ func (r *Recorder) Stop(ctx context.Context) {
 	}
 }
 
+// AdhocStatistics is async_adhoc_statistics: the statistics of the
+// 5-minute period from start are compiled (no events fired).
+func (r *Recorder) AdhocStatistics(start time.Time) {
+	r.q.put(statisticsTask{start: start})
+}
+
+// CompileMissingStatistics queues CompileMissingStatisticsTask (as the
+// recorder does at start).
+func (r *Recorder) CompileMissingStatistics() {
+	r.q.put(compileMissingTask{})
+}
+
 // FilterConfig is the configured include/exclude lists.
 func (r *Recorder) FilterConfig() entityfilter.Config { return r.o.FilterConfig }
 
@@ -240,6 +264,9 @@ func (r *Recorder) run() {
 	case <-r.stopping:
 		return
 	}
+	// _schedule_compile_missing_statistics: catch up with missed
+	// statistics.
+	r.q.put(compileMissingTask{})
 	r.loop()
 }
 
@@ -344,9 +371,6 @@ func (r *Recorder) closeConnection() {
 // validateSchema is the schema part of _run (migration.validate_db_schema):
 // hago only runs on a database at the pinned schema with its data
 // migrations done; anything else is left alone.
-//
-// shortcut: _find_schema_errors (the MySQL charset and precision checks)
-// is not run.
 func (r *Recorder) validateSchema() bool {
 	current, err := currentSchemaVersion(r.ctx, r.db)
 	var initial *int
@@ -372,6 +396,7 @@ func (r *Recorder) validateSchema() bool {
 			compat.HAVersion), "logger", loggerCore)
 		return false
 	}
+	r.findSchemaErrors()
 	pending, err := pendingDataMigrations(r.ctx, r.db, *initial)
 	if err != nil {
 		r.log.Error("Failed to validate schema, recorder shutting down", "logger", loggerCore, "error", err)

@@ -59,6 +59,9 @@ from history_cases import normalize, resolve, resolve_path, settle  # noqa: E402
 from recorder_cases import Capture, MariaDB, SQLite  # noqa: E402
 
 U1 = "0123456789abcdef0123456789abcdef"
+
+# A blank states row: the case's state ids start after it.
+ID_GAP = "INSERT INTO states (state_id) VALUES (1000000)"
 U2 = "fedcba9876543210fedcba9876543210"
 
 
@@ -337,6 +340,10 @@ async def run_case(backend, cfg: str, case: dict[str, Any]) -> dict[str, Any]:
         instance = get_instance(hass)
         await instance.async_recorder_ready.wait()
         await instance.async_block_till_done()
+        # _rows_ids_match compares a state's state_id with an event's
+        # event_id: keep the state ids clear of the event ids, whose
+        # numbering depends on the startup events, which hago does not fire.
+        backend.exec(ID_GAP)
         described = sorted(hass.data["logbook"].external_events)
 
         contexts = {k: Context(**v) for k, v in CONTEXTS.items()}

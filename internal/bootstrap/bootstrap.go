@@ -57,6 +57,7 @@ import (
 	scenecomp "github.com/gonzalop/hago/internal/components/scene"
 	"github.com/gonzalop/hago/internal/components/schedule"
 	scriptcomp "github.com/gonzalop/hago/internal/components/script"
+	"github.com/gonzalop/hago/internal/components/sensor"
 	"github.com/gonzalop/hago/internal/components/systemhealth"
 	"github.com/gonzalop/hago/internal/components/systemlog"
 	"github.com/gonzalop/hago/internal/components/tag"
@@ -252,7 +253,7 @@ func Start(o Options) (*Instance, error) {
 		notifySetupError = notifications.NotifySetupError
 		yamlCfg.NotifySetupError = notifications.NotifySetupError
 		if o.Recorder {
-			in.Recorder = setupRecorder(h, yamlCfg, o.Log, notifications, am)
+			in.Recorder = setupRecorder(h, yamlCfg, o.Log, notifications, am, m)
 		}
 		httpYAML, httpOK := yamlCfg.Process(o.Log, httpapi.Domain, httpapi.ConfigSchema(func(m string) { o.Log.Warn(m) }, yamlCfg.Near))
 		httpSection, _ := httpYAML.(*pyval.Dict)
@@ -582,7 +583,7 @@ func Start(o Options) (*Instance, error) {
 // shortcut: "recorder" is not added to the loaded components: the
 // frontend would then call its WS commands, which come with stages 6d-6g.
 func setupRecorder(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notifications *persistentnotification.Notifications,
-	am *auth.Manager) *recorder.Recorder {
+	am *auth.Manager, m *entity.Manager) *recorder.Recorder {
 	_, rec := yamlCfg.Data.GetStr(recorder.Domain)
 	_, dc := yamlCfg.Data.GetStr("default_config")
 	// history and logbook depend on the recorder: they set it up without
@@ -606,7 +607,20 @@ func setupRecorder(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notif
 				return func() {}
 			}
 			return cancel
-		}}))
+		},
+		FiveMinute: func(fn func(time.Time)) func() {
+			cancel, err := h.TrackTimeChange(nil, "/5", 10, false, fn)
+			if err != nil {
+				return func() {}
+			}
+			return cancel
+		},
+		State: h.States.Get, TimeZone: h.TimeZone}))
+	// The sensor's recorder platform compiles the statistics.
+	r.RegisterPlatform(sensor.Domain, sensor.NewRecorderPlatform(h, r, log, func(id string) string {
+		src, _ := m.Source(id)
+		return src.Domain
+	}))
 	r.Start()
 	h.OnFinalWrite(r.Stop)
 	r.SetupServices(func(service string, sch core.ServiceSchema, fn func(*core.ServiceCall) error) {

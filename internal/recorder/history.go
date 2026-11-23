@@ -100,6 +100,13 @@ func (r *Recorder) oldestPossible(t time.Time) (float64, bool) {
 	return 0, false
 }
 
+// querier is a pool or a transaction.
+type querier interface {
+	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
+	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
+	ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error)
+}
+
 // reader returns the pool for a query outside the recorder goroutine.
 func (r *Recorder) reader() (*sql.DB, func(), error) {
 	r.dbMu.RLock()
@@ -119,7 +126,7 @@ func (r *Recorder) slowDependentSubquery() bool {
 // result is keyed by the entity ids asked for (none when unknown) and by
 // those the rows have, which differ in case on a case-insensitive
 // collation (MariaDB).
-func metadataIDs(ctx context.Context, db *sql.DB, entityIDs []string) (keys []string, ids map[string]int64, err error) {
+func metadataIDs(ctx context.Context, db querier, entityIDs []string) (keys []string, ids map[string]int64, err error) {
 	ids = map[string]int64{}
 	seen := map[string]bool{}
 	for _, e := range entityIDs {
@@ -307,7 +314,7 @@ func significantStmt(startTS, endTS float64, single int64, ids, sigIDs []int64, 
 }
 
 // queryRows runs q and scans the columns cols selects.
-func queryRows(ctx context.Context, db *sql.DB, q string, args []any, noAttributes, lastChanged, lastReported, stateID bool) ([]histRow, error) {
+func queryRows(ctx context.Context, db querier, q string, args []any, noAttributes, lastChanged, lastReported, stateID bool) ([]histRow, error) {
 	rows, err := db.QueryContext(ctx, q, args...)
 	if err != nil {
 		return nil, err
@@ -364,6 +371,27 @@ func (r *Recorder) SignificantStates(ctx context.Context, q HistoryQuery) (*pyva
 		return nil, err
 	}
 	defer done()
+	res, err := r.significantStates(ctx, db, q)
+	if err != nil {
+		return nil, err
+	}
+	out := pyval.NewDict()
+	for _, e := range res.order {
+		l := pyval.NewList()
+		for _, s := range res.states[e] {
+			if q.Compressed {
+				l.Items = append(l.Items, s.compressed())
+			} else {
+				l.Items = append(l.Items, s.asDict())
+			}
+		}
+		_ = out.Set(e, l)
+	}
+	return out, nil
+}
+
+// significantStates is get_significant_states_with_session.
+func (r *Recorder) significantStates(ctx context.Context, db querier, q HistoryQuery) (*sortedResult, error) {
 	keys, byEntity, err := metadataIDs(ctx, db, q.EntityIDs)
 	if err != nil {
 		return nil, err
@@ -380,7 +408,7 @@ func (r *Recorder) SignificantStates(ctx context.Context, q HistoryQuery) (*pyva
 		}
 	}
 	if len(ids) == 0 {
-		return pyval.NewDict(), nil
+		return &sortedResult{states: map[string][]*historyState{}}, nil
 	}
 	include := q.IncludeStartTimeState
 	if include {
@@ -419,23 +447,7 @@ func (r *Recorder) SignificantStates(ctx context.Context, q HistoryQuery) (*pyva
 	if include {
 		start = &startTS
 	}
-	res, err := r.sortedStates(rows, start, q.EntityIDs, byEntity, q.MinimalResponse, q.NoAttributes, false)
-	if err != nil {
-		return nil, err
-	}
-	out := pyval.NewDict()
-	for _, e := range res.order {
-		l := pyval.NewList()
-		for _, s := range res.states[e] {
-			if q.Compressed {
-				l.Items = append(l.Items, s.compressed())
-			} else {
-				l.Items = append(l.Items, s.asDict())
-			}
-		}
-		_ = out.Set(e, l)
-	}
-	return out, nil
+	return r.sortedStates(rows, start, q.EntityIDs, byEntity, q.MinimalResponse, q.NoAttributes, false)
 }
 
 func domainOf(entityID string) string {
