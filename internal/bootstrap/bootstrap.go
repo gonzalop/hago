@@ -518,6 +518,7 @@ func Start(o Options) (*Instance, error) {
 				Hass:          h,
 				ConfigEntries: entries,
 				Registries:    reg,
+				Entities:      m,
 				Templates:     templates,
 				Zeroconf:      in.Zeroconf,
 				MQTT:          in.MQTT,

@@ -76,14 +76,16 @@ func newTestEnv(t *testing.T) *testEnv {
 }
 
 type fakeNode struct {
-	t          *testing.T
-	ln         net.Listener
-	deviceInfo *pb.DeviceInfoResponse
-	entities   []proto.Message
-	services   []*pb.ListEntitiesServicesResponse
-	noisePSK   string
+	t             *testing.T
+	ln            net.Listener
+	deviceInfo    *pb.DeviceInfoResponse
+	entities      []proto.Message
+	services      []*pb.ListEntitiesServicesResponse
+	initialStates []proto.Message
+	noisePSK      string
 
 	mu       sync.Mutex
+	writeMu  sync.Mutex
 	conns    []net.Conn
 	received []proto.Message
 	onExec   func(*pb.ExecuteServiceRequest) *pb.ExecuteServiceResponse
@@ -166,7 +168,7 @@ func (fn *fakeNode) serveConn(c net.Conn) {
 		}
 		switch m := msg.(type) {
 		case *pb.HelloRequest:
-			_ = writePlaintext(c, &pb.HelloResponse{
+			fn.writeMsg(c, &pb.HelloResponse{
 				ApiVersionMajor: 1,
 				ApiVersionMinor: 10,
 				ServerInfo:      "fake-esphome",
@@ -175,27 +177,41 @@ func (fn *fakeNode) serveConn(c net.Conn) {
 		//lint:ignore SA1019 legacy ESPHome password support
 		case *pb.AuthenticationRequest:
 			//lint:ignore SA1019 legacy ESPHome password support
-			_ = writePlaintext(c, &pb.AuthenticationResponse{})
+			fn.writeMsg(c, &pb.AuthenticationResponse{})
 		case *pb.DeviceInfoRequest:
-			_ = writePlaintext(c, fn.deviceInfo)
+			fn.mu.Lock()
+			di := fn.deviceInfo
+			fn.mu.Unlock()
+			fn.writeMsg(c, di)
 		case *pb.ListEntitiesRequest:
-			for _, e := range fn.entities {
-				_ = writePlaintext(c, e)
+			fn.mu.Lock()
+			ents := append([]proto.Message(nil), fn.entities...)
+			svcs := append([]*pb.ListEntitiesServicesResponse(nil), fn.services...)
+			fn.mu.Unlock()
+			for _, e := range ents {
+				fn.writeMsg(c, e)
 			}
-			for _, s := range fn.services {
-				_ = writePlaintext(c, s)
+			for _, s := range svcs {
+				fn.writeMsg(c, s)
 			}
-			_ = writePlaintext(c, &pb.ListEntitiesDoneResponse{})
+			fn.writeMsg(c, &pb.ListEntitiesDoneResponse{})
+		case *pb.SubscribeStatesRequest:
+			fn.mu.Lock()
+			init := append([]proto.Message(nil), fn.initialStates...)
+			fn.mu.Unlock()
+			for _, st := range init {
+				fn.writeMsg(c, st)
+			}
 		case *pb.PingRequest:
-			_ = writePlaintext(c, &pb.PingResponse{})
+			fn.writeMsg(c, &pb.PingResponse{})
 		case *pb.ExecuteServiceRequest:
 			if fn.onExec != nil {
 				if resp := fn.onExec(m); resp != nil {
-					_ = writePlaintext(c, resp)
+					fn.writeMsg(c, resp)
 				}
 			}
 		case *pb.DisconnectRequest:
-			_ = writePlaintext(c, &pb.DisconnectResponse{})
+			fn.writeMsg(c, &pb.DisconnectResponse{})
 			return
 		}
 		// Read next preamble byte
@@ -208,6 +224,12 @@ func (fn *fakeNode) serveConn(c net.Conn) {
 	}
 }
 
+func (fn *fakeNode) writeMsg(c net.Conn, msg proto.Message) {
+	fn.writeMu.Lock()
+	defer fn.writeMu.Unlock()
+	_ = writePlaintext(c, msg)
+}
+
 func (fn *fakeNode) sendToLatest(msg proto.Message) {
 	fn.mu.Lock()
 	var c net.Conn
@@ -216,7 +238,7 @@ func (fn *fakeNode) sendToLatest(msg proto.Message) {
 	}
 	fn.mu.Unlock()
 	if c != nil {
-		_ = writePlaintext(c, msg)
+		fn.writeMsg(c, msg)
 	}
 }
 

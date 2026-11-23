@@ -75,23 +75,43 @@ func (m *EntryManager) start() error {
 		m.rd.Entities = snap.Entities
 		m.rd.Services = snap.Services
 		m.rd.setSubDevices(snap.DeviceInfo)
+		if snap.DeviceInfo != nil && snap.DeviceInfo.HasDeepSleep {
+			m.rd.ExpectedDisconnect = snap.ExpectedDisconnect
+			validSlots := make(map[stateSlot]struct{}, len(snap.Entities))
+			for _, info := range snap.Entities {
+				if ci, ok := extractCommonInfo(info); ok && ci.stateKind != stateKindNone {
+					validSlots[stateSlot{kind: ci.stateKind, deviceID: ci.deviceID, key: ci.key}] = struct{}{}
+				}
+			}
+			for _, st := range snap.States {
+				if slot, ok := stateMeta(st); ok {
+					if _, valid := validSlots[slot]; valid {
+						m.rd.States[slot] = st
+						m.rd.StaleStates[slot] = struct{}{}
+					}
+				}
+			}
+		}
 		m.rd.mu.Unlock()
 
 		uid := strAny(m.entry.UniqueID())
-		if uid != "" && len(snap.Entities) > 0 && m.e.o.Registries != nil {
+		if snap.DeviceInfo != nil {
+			if m.e.o.Registries != nil {
+				m.setupDeviceRegistry(snap.DeviceInfo)
+			}
+			m.setupUserServices(snap.DeviceInfo, snap.Services)
+			if uid == "" {
+				var mac any = FormatMAC(snap.DeviceInfo.MacAddress)
+				_, _ = m.e.o.ConfigEntries.Update(m.entry, configentries.Update{UniqueID: &mac})
+			}
+			m.rd.updateStaticInfos(m.ctx, m.e, m.entry, snap.Entities, FormatMAC(snap.DeviceInfo.MacAddress))
+		} else if uid != "" && len(snap.Entities) > 0 && m.e.o.Registries != nil {
 			if dev, err := m.e.o.Registries.Devices.GetOrCreate(m.entry.EntryID, registry.DeviceInfo{
 				Connections: [][2]string{{"mac", uid}},
 			}); err == nil {
 				m.rd.mu.Lock()
 				m.rd.MainDeviceEntryID = dev.ID
 				m.rd.mu.Unlock()
-			}
-		}
-		if snap.DeviceInfo != nil {
-			m.setupUserServices(snap.DeviceInfo, snap.Services)
-			if uid == "" {
-				var mac any = FormatMAC(snap.DeviceInfo.MacAddress)
-				_, _ = m.e.o.ConfigEntries.Update(m.entry, configentries.Update{UniqueID: &mac})
 			}
 		}
 	}
@@ -252,17 +272,23 @@ func (m *EntryManager) onConnect(ctx context.Context, conn *api.Conn) {
 		}
 	}
 
+	m.waitEntryLoaded(ctx)
+
 	m.rd.mu.Lock()
 	m.rd.DeviceInfo = di
 	m.rd.Entities = entities
 	m.rd.Services = services
 	m.rd.setSubDevices(di)
+	m.rd.Available = true
+	m.rd.ExpectedDisconnect = true
 	m.rd.mu.Unlock()
 
 	if m.e.o.Registries != nil {
 		m.setupDeviceRegistry(di)
 	}
 	m.setupUserServices(di, services)
+	m.rd.updateStaticInfos(ctx, m.e, m.entry, entities, deviceMAC)
+	m.rd.notifyDeviceUpdate()
 
 	if err := m.rd.Store.Save(m.rd.snapshot()); err != nil {
 		m.log.Debug("failed to save esphome store", "entry_id", m.entry.EntryID, "error", err)
@@ -271,17 +297,40 @@ func (m *EntryManager) onConnect(ctx context.Context, conn *api.Conn) {
 	_ = conn.Send(&pb.SubscribeStatesRequest{})
 	_ = conn.Send(&pb.SubscribeHomeassistantServicesRequest{})
 	_ = conn.Send(&pb.SubscribeHomeAssistantStatesRequest{})
+}
 
-	m.rd.mu.Lock()
-	m.rd.Available = true
-	m.rd.mu.Unlock()
+func (m *EntryManager) waitEntryLoaded(ctx context.Context) {
+	if m.entry == nil {
+		return
+	}
+	for range 50 {
+		if st, _ := m.entry.State(); st == configentries.Loaded {
+			return
+		}
+		select {
+		case <-ctx.Done():
+			return
+		case <-time.After(time.Millisecond):
+		}
+	}
 }
 
 func (m *EntryManager) onDisconnect(err error) {
+	expected := err == nil && m.ctx.Err() == nil
 	m.rd.mu.Lock()
 	m.rd.Available = false
+	m.rd.ExpectedDisconnect = expected
 	m.rd.Conn = nil
+	hasDeepSleep := m.rd.DeviceInfo != nil && m.rd.DeviceInfo.HasDeepSleep
 	m.rd.mu.Unlock()
+
+	m.rd.markStatesStale()
+	if hasDeepSleep && m.ctx.Err() == nil {
+		if saveErr := m.rd.Store.Save(m.rd.snapshot()); saveErr != nil {
+			m.log.Debug("failed to save deep sleep esphome store", "entry_id", m.entry.EntryID, "error", saveErr)
+		}
+	}
+	m.rd.notifyDeviceUpdate()
 
 	m.mu.Lock()
 	msgUnsub := m.msgUnsub
@@ -323,6 +372,8 @@ func (m *EntryManager) onMessage(conn *api.Conn, msg proto.Message) {
 		m.handleStateSubscription(conn, req)
 	case *pb.SubscribeLogsResponse:
 		m.log.Log(context.Background(), mapLogLevel(req.Level), "esphome device log", "entry", m.entry.Title(), "message", string(req.Message))
+	default:
+		m.rd.updateState(msg, m.log)
 	}
 }
 

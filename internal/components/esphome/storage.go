@@ -172,10 +172,11 @@ func decodeMsg(v any) (proto.Message, error) {
 // EntrySnapshot is the cached device/entity/service/state data persisted in
 // .storage/esphome.<entry_id> for offline/deep-sleep boot.
 type EntrySnapshot struct {
-	DeviceInfo *pb.DeviceInfoResponse
-	Entities   []proto.Message
-	Services   []*pb.ListEntitiesServicesResponse
-	States     []proto.Message
+	DeviceInfo         *pb.DeviceInfoResponse
+	Entities           []proto.Message
+	Services           []*pb.ListEntitiesServicesResponse
+	States             []proto.Message
+	ExpectedDisconnect bool
 }
 
 // EntryStore persists per-entry cached metadata in .storage/esphome.<entry_id>.
@@ -249,6 +250,9 @@ func (s *EntryStore) Load() (*EntrySnapshot, error) {
 			}
 		}
 	}
+	if ed, ok := d.GetStr("expected_disconnect"); ok {
+		snap.ExpectedDisconnect, _ = ed.(bool)
+	}
 	return snap, nil
 }
 
@@ -297,6 +301,9 @@ func (s *EntryStore) Save(snap *EntrySnapshot) error {
 			items = append(items, em)
 		}
 		_ = doc.Set("states", pyval.NewList(items...))
+	}
+	if snap.ExpectedDisconnect {
+		_ = doc.Set("expected_disconnect", true)
 	}
 	return s.store.Save(doc)
 }

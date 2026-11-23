@@ -12,6 +12,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/zeroconf"
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/flow"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
@@ -43,6 +44,7 @@ type Options struct {
 	Hass          *core.Hass
 	ConfigEntries *configentries.Manager
 	Registries    *registry.Registries
+	Entities      *entity.Manager
 	Templates     *template.Env
 	Store         storage.Options
 	Zeroconf      *zeroconf.Zeroconf
@@ -95,9 +97,10 @@ func Register(o Options) *ESPHome {
 				return &optionsFlow{of: of}
 			},
 		},
-		Setup:  e.setupEntry,
-		Unload: e.unloadEntry,
-		Remove: e.removeEntry,
+		Setup:     e.setupEntry,
+		Unload:    e.unloadEntry,
+		Remove:    e.removeEntry,
+		Platforms: e.platformSetups(),
 	})
 
 	return e
@@ -166,13 +169,19 @@ func (e *ESPHome) setupEntry(_ context.Context, entry *configentries.Entry) erro
 	return mgr.start()
 }
 
-func (e *ESPHome) unloadEntry(_ context.Context, entry *configentries.Entry) error {
+func (e *ESPHome) unloadEntry(ctx context.Context, entry *configentries.Entry) error {
 	e.mu.Lock()
 	mgr := e.managers[entry.EntryID]
+	rd := e.data[entry.EntryID]
 	delete(e.managers, entry.EntryID)
 	delete(e.data, entry.EntryID)
 	e.mu.Unlock()
 
+	if rd != nil && e.o.ConfigEntries != nil {
+		if loaded := rd.loadedPlatformsList(); len(loaded) > 0 {
+			e.o.ConfigEntries.UnloadPlatforms(ctx, entry, loaded)
+		}
+	}
 	if mgr != nil {
 		mgr.stop()
 	}
