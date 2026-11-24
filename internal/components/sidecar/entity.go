@@ -222,7 +222,8 @@ func (e *proxyEntity) syncDerivedAttrsLocked() {
 			}
 		case entity.AttrEntityPicture:
 			if s, ok := v.(string); ok && s != "" {
-				e.Attr.EntityPicture = new(s)
+				rewritten := e.rewriteEntityPicture(s)
+				e.Attr.EntityPicture = &rewritten
 				hasPic = true
 			}
 		case entity.AttrAttribution:
@@ -262,6 +263,27 @@ func (e *proxyEntity) syncDerivedAttrsLocked() {
 	if !hasAttr {
 		e.Attr.Attribution = nil
 	}
+}
+
+func (e *proxyEntity) rewriteEntityPicture(pic string) string {
+	sidecarID := e.SidecarID()
+	hagoID := e.EntityID()
+	if sidecarID == "" || hagoID == "" || sidecarID == hagoID {
+		return pic
+	}
+	for _, prefix := range []string{
+		"/api/camera_proxy/",
+		"/api/camera_proxy_stream/",
+		"/api/image_proxy/",
+		"/api/media_player_proxy/",
+	} {
+		if rest, ok := strings.CutPrefix(pic, prefix+sidecarID); ok {
+			if rest == "" || rest[0] == '?' || rest[0] == '/' {
+				return prefix + hagoID + rest
+			}
+		}
+	}
+	return pic
 }
 
 func regEffectiveName(reg *sidecarEntityReg) *string {

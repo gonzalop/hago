@@ -30,6 +30,9 @@ type Env struct {
 	Cond *condition.Env
 	// CV returns the validators templates compile with.
 	CV func() *cv.V
+	// OnEventListen is called when an event trigger attaches to a specific
+	// event type and returns an optional cleanup callback run on detach.
+	OnEventListen func(eventType string) func()
 
 	mu      sync.Mutex
 	schemas map[*cv.V]*schemas

@@ -24,17 +24,25 @@ import (
 // WebRTCDomain is the web_rtc integration, a dependency of camera.
 const WebRTCDomain = "web_rtc"
 
+// SidecarHTTPFallback handles requests targeting sidecar-proxied entities.
+type SidecarHTTPFallback func(http.ResponseWriter, *http.Request) (bool, error)
+
 // api serves the camera views and websocket commands of one component.
 type api struct {
-	m     *entity.Manager
-	c     *entity.Component
-	log   *slog.Logger
-	prefs *prefs
+	m        *entity.Manager
+	c        *entity.Component
+	log      *slog.Logger
+	prefs    *prefs
+	fallback SidecarHTTPFallback
 }
 
 // RegisterAPI registers the camera views and websocket commands when the
 // camera component is set up (async_setup).
-func RegisterAPI(m *entity.Manager, srv *httpapi.Server, ws *wsapi.API, log *slog.Logger) {
+func RegisterAPI(m *entity.Manager, srv *httpapi.Server, ws *wsapi.API, log *slog.Logger, fallback ...SidecarHTTPFallback) {
+	var fb SidecarHTTPFallback
+	if len(fallback) > 0 {
+		fb = fallback[0]
+	}
 	log = log.With("logger", "homeassistant.components."+Domain)
 	m.OnComponent(Domain, func(c *entity.Component) {
 		p, err := loadPrefs(m)
@@ -43,7 +51,7 @@ func RegisterAPI(m *entity.Manager, srv *httpapi.Server, ws *wsapi.API, log *slo
 			p = &prefs{m: m, store: storage.New(m.Hass(), 1, 1, Domain, storage.Options{}), preload: pyval.NewDict(),
 				cache: map[string]*streamSettings{}}
 		}
-		a := &api{m: m, c: c, log: log, prefs: p}
+		a := &api{m: m, c: c, log: log, prefs: p, fallback: fb}
 		if srv != nil {
 			for _, v := range []*httpapi.View{
 				a.view("/api/camera_proxy/{entity_id}", "api:camera:image", a.image),
@@ -68,6 +76,11 @@ func (a *api) view(url, name string, handle func(http.ResponseWriter, *http.Requ
 			authed := httpapi.Info(r).Authenticated
 			cam, ok := a.c.Entity(r.PathValue("entity_id")).(Camera)
 			if !ok {
+				if a.fallback != nil {
+					if handled, err := a.fallback(w, r); handled || err != nil {
+						return err
+					}
+				}
 				if authed {
 					return &httpapi.StatusError{Code: http.StatusNotFound}
 				}

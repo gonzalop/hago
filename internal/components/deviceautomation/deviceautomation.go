@@ -57,6 +57,16 @@ type ActionPlatformHooks struct {
 	Capabilities func(e *Env, config *pyval.Dict) (*form.Schema, error)
 }
 
+// SidecarProxy forwards device automation discovery and non-native device
+// actions to the active sidecar for sidecar-owned devices.
+type SidecarProxy interface {
+	CanProxyDevice(deviceID string) bool
+	ListDeviceAutomations(ctx context.Context, kind, deviceID string) (*pyval.List, bool, error)
+	DeviceAutomationCapabilities(ctx context.Context, kind string, cfg *pyval.Dict) (*pyval.Dict, bool, error)
+	ValidateDeviceAction(ctx context.Context, cfg *pyval.Dict) (*pyval.Dict, bool, error)
+	CallDeviceAction(ctx context.Context, cfg *pyval.Dict, vars map[string]any, hctx *core.Context) (bool, error)
+}
+
 // Env holds the instance dependencies for device automations.
 type Env struct {
 	Hass          *core.Hass
@@ -65,6 +75,7 @@ type Env struct {
 	Cond          *condition.Env
 	Trig          *trigger.Env
 	CV            func() *cv.V
+	Sidecar       SidecarProxy
 
 	mqttMu sync.Mutex
 	mqtt   *MQTTTriggerHooks
@@ -373,6 +384,10 @@ func (e *Env) ConditionFromConfig(ce *condition.Env, config *pyval.Dict) (condit
 
 // ValidateAction is device_automation.action.async_validate_action_config.
 func (e *Env) ValidateAction(config *pyval.Dict) (*pyval.Dict, error) {
+	resolved, handled, err := e.resolveSidecarAction(config)
+	if handled || err != nil {
+		return resolved, err
+	}
 	resolved, dom, err := e.validateBase(config, actionSchema, "action", func(d string) bool {
 		return e.getActionPlatform(d) != nil
 	})
@@ -383,12 +398,60 @@ func (e *Env) ValidateAction(config *pyval.Dict) (*pyval.Dict, error) {
 	return p.validate(e, resolved)
 }
 
+func (e *Env) resolveSidecarAction(config *pyval.Dict) (*pyval.Dict, bool, error) {
+	if e.Sidecar == nil {
+		return nil, false, nil
+	}
+	v, err := actionSchema(config)
+	if err != nil {
+		return nil, false, nil
+	}
+	vd := v.(*pyval.Dict)
+	devID := pyval.Str(mustGet(vd, "device_id"))
+	dom := pyval.Str(mustGet(vd, "domain"))
+	if devID == "" || dom == "" || e.getActionPlatform(dom) != nil {
+		return nil, false, nil
+	}
+	devs := e.devices()
+	if devs != nil {
+		resolved := devs.ResolveDomain(devID, dom)
+		if resolved != devID {
+			devID = resolved
+			config = config.Copy()
+			_ = config.Set("device_id", resolved)
+		}
+	}
+	if !e.Sidecar.CanProxyDevice(devID) {
+		return nil, false, nil
+	}
+	if devs == nil || devs.Resolve(devID) == nil {
+		return nil, true, &core.InvalidDeviceAutomationConfig{Msg: "Unknown device '" + devID + "'"}
+	}
+	if out, handled, err := e.Sidecar.ValidateDeviceAction(context.Background(), config); handled {
+		return out, true, err
+	}
+	return config, true, nil
+}
+
 // CallAction is device_automation.action.async_call_action_from_config.
 func (e *Env) CallAction(ctx context.Context, config *pyval.Dict, vars map[string]any, hctx *core.Context) error {
 	domVal, _ := config.GetStr("domain")
 	dom := pyval.Str(domVal)
 	p := e.getActionPlatform(dom)
 	if p == nil {
+		if e.Sidecar != nil {
+			devID := pyval.Str(mustGet(config, "device_id"))
+			if devs := e.devices(); devs != nil && devID != "" {
+				devID = devs.ResolveDomain(devID, dom)
+			}
+			if devID != "" && e.Sidecar.CanProxyDevice(devID) {
+				handled, err := e.Sidecar.CallDeviceAction(ctx, config, vars, hctx)
+				if handled {
+					return err
+				}
+				return &core.HomeAssistantError{Msg: "Sidecar is not connected"}
+			}
+		}
 		return checkDomain(dom, "action", false)
 	}
 	return p.call(ctx, e, config, vars, hctx)
@@ -513,6 +576,10 @@ func (e *Env) setEntityMetadata(automation *pyval.Dict) {
 // List returns the device automations of kind ("trigger", "condition",
 // "action") for deviceID (async_get_device_automations).
 func (e *Env) List(kind, deviceID string) (*pyval.List, error) {
+	return e.listContext(context.Background(), kind, deviceID)
+}
+
+func (e *Env) listContext(ctx context.Context, kind, deviceID string) (*pyval.List, error) {
 	devs := e.devices()
 	if devs == nil {
 		return nil, errDeviceNotFound
@@ -520,6 +587,20 @@ func (e *Env) List(kind, deviceID string) (*pyval.List, error) {
 	dev := devs.Resolve(deviceID)
 	if dev == nil {
 		return nil, errDeviceNotFound
+	}
+	if e.Sidecar != nil && e.Sidecar.CanProxyDevice(deviceID) {
+		out, handled, err := e.Sidecar.ListDeviceAutomations(ctx, kind, deviceID)
+		if err != nil {
+			return nil, err
+		}
+		if handled && out != nil {
+			for _, it := range out.Items {
+				if d, ok := it.(*pyval.Dict); ok {
+					e.setEntityMetadata(d)
+				}
+			}
+			return out, nil
+		}
 	}
 	domains := map[string]bool{}
 	if e.ConfigEntries != nil {
@@ -574,6 +655,22 @@ func (e *Env) List(kind, deviceID string) (*pyval.List, error) {
 func (e *Env) Capabilities(kind string, cfg *pyval.Dict) *pyval.Dict {
 	domVal, _ := cfg.GetStr("domain")
 	dom := pyval.Str(domVal)
+	if e.Sidecar != nil {
+		if devID := pyval.Str(mustGet(cfg, "device_id")); devID != "" {
+			if devs := e.devices(); devs != nil {
+				devID = devs.ResolveDomain(devID, dom)
+			}
+			if e.Sidecar.CanProxyDevice(devID) {
+				res, handled, err := e.Sidecar.DeviceAutomationCapabilities(context.Background(), kind, cfg)
+				if err != nil {
+					return pyval.NewDict()
+				}
+				if handled && res != nil {
+					return res
+				}
+			}
+		}
+	}
 	var fn func(e *Env, config *pyval.Dict) (*form.Schema, error)
 	switch kind {
 	case "trigger":

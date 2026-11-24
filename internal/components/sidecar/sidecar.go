@@ -44,11 +44,13 @@ type Sidecar struct {
 	o   Options
 	log *slog.Logger
 
-	mu        sync.RWMutex
-	entries   map[string]*EntryRuntime
-	cfgSubMu  sync.Mutex
-	entrySubs []*sidecarEntrySub
-	flowSubs  []*sidecarFlowSub
+	mu            sync.RWMutex
+	entries       map[string]*EntryRuntime
+	cfgSubMu      sync.Mutex
+	entrySubs     []*sidecarEntrySub
+	flowSubs      []*sidecarFlowSub
+	evMu          sync.Mutex
+	triggerEvents map[string]int
 }
 
 // Register registers the sidecar integration with ConfigEntries.
@@ -67,9 +69,10 @@ func Register(o Options) *Sidecar {
 	}
 
 	s := &Sidecar{
-		o:       o,
-		log:     log,
-		entries: make(map[string]*EntryRuntime),
+		o:             o,
+		log:           log,
+		entries:       make(map[string]*EntryRuntime),
+		triggerEvents: make(map[string]int),
 	}
 
 	o.ConfigEntries.Register(&configentries.Integration{

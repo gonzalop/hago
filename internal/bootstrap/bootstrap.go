@@ -351,8 +351,14 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		camera.RegisterAPI(m, srv, in.WS, o.Log)
-		image.RegisterAPI(m, srv, o.Log)
+		sidecarHTTPFallback := func(w http.ResponseWriter, r *http.Request) (bool, error) {
+			if in.Sidecar == nil {
+				return false, nil
+			}
+			return in.Sidecar.ServeHTTPProxy(w, r)
+		}
+		camera.RegisterAPI(m, srv, in.WS, o.Log, sidecarHTTPFallback)
+		image.RegisterAPI(m, srv, o.Log, image.SidecarHTTPFallback(sidecarHTTPFallback))
 		vacuum.RegisterAPI(m, in.WS)
 		ob, err := onboarding.Load(h, am)
 		if err != nil {
@@ -375,6 +381,12 @@ func Start(o Options) (*Instance, error) {
 			return nil, err
 		}
 		triggers := script.Shared(h).Trig
+		triggers.OnEventListen = func(eventType string) func() {
+			if in.Sidecar == nil {
+				return nil
+			}
+			return in.Sidecar.AcquireEventTrigger(eventType)
+		}
 		triggers.SetNotifications(notifications.Subscribe)
 		triggers.SetWebhooks(trigger.Webhooks{
 			Register: func(domain, name, id string, hd trigger.WebhookHandler, localOnly bool, methods []string) error {
@@ -632,6 +644,8 @@ func Start(o Options) (*Instance, error) {
 				AddComponent: cfg.Components().Add,
 				Log:          o.Log,
 			})
+			daEnv.Sidecar = in.Sidecar
+			in.Sidecar.RegisterHTTP(srv)
 			if sidecar.HasConfig(yamlCfg) {
 				if !in.Sidecar.SetupYAML(yamlCfg, func(comp, link string) {
 					notifications.NotifySetupError(comp, link)

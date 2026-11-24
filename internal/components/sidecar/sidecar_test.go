@@ -7,7 +7,9 @@ import (
 	"log/slog"
 	"maps"
 	"net/http"
+	"net/http/httptest"
 	"slices"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -20,6 +22,7 @@ import (
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
+	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/metadata"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
@@ -1222,4 +1225,339 @@ func anyToStrings(in []any) []string {
 		}
 	}
 	return out
+}
+
+func TestEventForwardingAndRewriting(t *testing.T) {
+	h := newTestHarness(t, "")
+	// Pre-populate a conflicting native entity so sidecar's entity gets renamed on hago.
+	_, _ = h.reg.Entities.GetOrCreate("light", "test", "native-1", registry.EntityCreate{SuggestedObjectID: registry.Str("sidecar_lamp")})
+
+	fs := client.NewFakeServer("ev-token")
+	t.Cleanup(fs.Close)
+
+	var subMu sync.Mutex
+	subbed := make(map[string]int)
+
+	fs.OnWS("config/area_registry/list", func(_ map[string]any) (any, *client.FakeWSError) { return []any{}, nil })
+	fs.OnWS("config/device_registry/list", func(_ map[string]any) (any, *client.FakeWSError) {
+		return []map[string]any{{"id": "sc_dev_hue", "name": "Hue Switch"}}, nil
+	})
+	fs.OnWS("config/entity_registry/list", func(_ map[string]any) (any, *client.FakeWSError) {
+		return []map[string]any{
+			{"entity_id": "light.sidecar_lamp", "unique_id": "hue-1", "platform": "hue", "device_id": "sc_dev_hue"},
+		}, nil
+	})
+	fs.OnWS("get_services", func(_ map[string]any) (any, *client.FakeWSError) { return map[string]any{}, nil })
+	fs.OnSubscribe("subscribe_events", func(_ int64, args map[string]any) ([]any, *client.FakeWSError) {
+		if et, _ := args["event_type"].(string); et != "" {
+			subMu.Lock()
+			subbed[et]++
+			subMu.Unlock()
+		}
+		return nil, nil
+	})
+	fs.OnSubscribe("subscribe_entities", func(_ int64, _ map[string]any) ([]any, *client.FakeWSError) {
+		return []any{map[string]any{
+			"a": map[string]any{
+				"light.sidecar_lamp": map[string]any{"s": "on", "a": map[string]any{}},
+			},
+		}}, nil
+	})
+
+	uid := "ev_uid"
+	entry, err := h.entries.Add(context.Background(), configentries.NewEntry{
+		Domain: sidecar.Domain, Title: "Events Sidecar", UniqueID: &uid,
+		Version: sidecar.ConfigFlowVersion, MinorVersion: sidecar.ConfigFlowMinorVersion,
+		Data: pyval.DictOf(
+			sidecar.ConfURL, fs.URL(),
+			sidecar.ConfToken, "ev-token",
+			sidecar.ConfVerifySSL, false,
+			sidecar.ConfForwardEvents, pyval.NewList("custom_forwarded"),
+		),
+	})
+	if err != nil {
+		t.Fatalf("Add: %v", err)
+	}
+	t.Cleanup(func() { _, _ = h.entries.Unload(context.Background(), entry.EntryID) })
+
+	waitFor(t, 2*time.Second, "hue_event and custom_forwarded subscribed", func() bool {
+		subMu.Lock()
+		defer subMu.Unlock()
+		return subbed["hue_event"] > 0 && subbed["custom_forwarded"] > 0
+	})
+
+	// Core/native events must never be subscribed via dynamic triggers.
+	unsubCore := h.sc.AcquireEventTrigger(core.EventStateChanged)
+	unsubMobile := h.sc.AcquireEventTrigger("mobile_app_notification_action")
+	unsubDyn1 := h.sc.AcquireEventTrigger("shelly.click")
+	unsubDyn2 := h.sc.AcquireEventTrigger("shelly.click")
+
+	waitFor(t, 2*time.Second, "shelly.click subscribed", func() bool {
+		subMu.Lock()
+		defer subMu.Unlock()
+		return subbed["shelly.click"] == 1
+	})
+	subMu.Lock()
+	if subbed[core.EventStateChanged] != 0 || subbed["mobile_app_notification_action"] != 0 {
+		subMu.Unlock()
+		t.Fatalf("unexpected core/native event subscription: %v", subbed)
+	}
+	subMu.Unlock()
+
+	rt := h.sc.ActiveRuntime()
+	hagoDevID, ok := rt.HagoDeviceID("sc_dev_hue")
+	if !ok {
+		t.Fatal("missing mapped hago device id")
+	}
+	hagoEntID := rt.HagoEntityID("light.sidecar_lamp")
+	if hagoEntID == "light.sidecar_lamp" {
+		t.Fatalf("expected renamed hago entity id due to native collision, got %s", hagoEntID)
+	}
+
+	gotEv := make(chan *core.Event, 4)
+	unsubBus, _ := h.hass.Bus.Listen("hue_event", func(ev *core.Event) { gotEv <- ev }, nil)
+	defer unsubBus()
+	unsubDynBus, _ := h.hass.Bus.Listen("shelly.click", func(ev *core.Event) { gotEv <- ev }, nil)
+	defer unsubDynBus()
+
+	fs.EmitEvent("subscribe_events", map[string]any{
+		"event_type": "hue_event",
+		"origin":     "LOCAL",
+		"time_fired": "2026-11-24T01:02:03+00:00",
+		"context":    map[string]any{"id": "ctx-hue-1", "parent_id": "p-1"},
+		"data": map[string]any{
+			"device_id": "sc_dev_hue",
+			"entity_id": "light.sidecar_lamp",
+			"nested":    map[string]any{"device_id": "sc_dev_hue"},
+			"type":      "initial_press",
+		},
+	})
+
+	select {
+	case ev := <-gotEv:
+		if ev.Origin != core.OriginRemote {
+			t.Fatalf("Origin = %s, want REMOTE", ev.Origin)
+		}
+		if ev.Context == nil || ev.Context.ID != "ctx-hue-1" || ev.Context.ParentID != "p-1" {
+			t.Fatalf("unexpected context: %+v", ev.Context)
+		}
+		if got := strOrEmpty(ev.Data, "device_id"); got != hagoDevID {
+			t.Fatalf("device_id = %q, want %q", got, hagoDevID)
+		}
+		if got := strOrEmpty(ev.Data, "entity_id"); got != hagoEntID {
+			t.Fatalf("entity_id = %q, want %q", got, hagoEntID)
+		}
+		nv, _ := ev.Data.GetStr("nested")
+		if got := strOrEmpty(nv.(*pyval.Dict), "device_id"); got != hagoDevID {
+			t.Fatalf("nested device_id = %q, want %q", got, hagoDevID)
+		}
+	case <-time.After(2 * time.Second):
+		t.Fatal("timed out waiting for forwarded hue_event")
+	}
+
+	unsubCore()
+	unsubMobile()
+	unsubDyn1()
+	unsubDyn2()
+}
+
+type fakeHTTPUser struct{}
+
+func (fakeHTTPUser) UserID() string  { return "u1" }
+func (fakeHTTPUser) IsActive() bool  { return true }
+func (fakeHTTPUser) IsAdmin() bool   { return true }
+func (fakeHTTPUser) LocalOnly() bool { return false }
+
+type fakeHTTPAuth struct{ tok string }
+
+func (a fakeHTTPAuth) ValidateAccessToken(tok string) (string, httpapi.User, bool) {
+	if tok == a.tok {
+		return "rt1", fakeHTTPUser{}, true
+	}
+	return "", nil, false
+}
+func (a fakeHTTPAuth) RefreshTokenUser(string) (httpapi.User, bool) { return nil, false }
+func (a fakeHTTPAuth) LogAccessTokenUsage(string, string)           {}
+
+func TestDeviceAutomationAndHTTPProxyUnit(t *testing.T) {
+	h := newTestHarness(t, "")
+	_, _ = h.reg.Entities.GetOrCreate("camera", "test", "native-cam", registry.EntityCreate{SuggestedObjectID: registry.Str("porch")})
+
+	fs := client.NewFakeServer("da-token")
+	t.Cleanup(fs.Close)
+
+	var seenLock sync.Mutex
+	var capReq, valReq, execReq map[string]any
+	var httpReqPaths []string
+
+	fs.OnWS("config/area_registry/list", func(_ map[string]any) (any, *client.FakeWSError) { return []any{}, nil })
+	fs.OnWS("config/device_registry/list", func(_ map[string]any) (any, *client.FakeWSError) {
+		return []map[string]any{{"id": "sc_dev_da", "name": "Hue Remote"}}, nil
+	})
+	fs.OnWS("config/entity_registry/list", func(_ map[string]any) (any, *client.FakeWSError) {
+		return []map[string]any{
+			{"entity_id": "camera.porch", "unique_id": "cam-1", "platform": "generic", "device_id": "sc_dev_da"},
+			{"entity_id": "sensor.hidden_diag", "unique_id": "diag-1", "platform": "hue", "device_id": "sc_dev_da", "disabled_by": "user"},
+			{"entity_id": "media_player.den", "unique_id": "mp-1", "platform": "sonos", "device_id": "sc_dev_da"},
+		}, nil
+	})
+	fs.OnWS("get_services", func(_ map[string]any) (any, *client.FakeWSError) { return map[string]any{}, nil })
+	fs.OnSubscribe("subscribe_events", func(_ int64, _ map[string]any) ([]any, *client.FakeWSError) { return nil, nil })
+	fs.OnSubscribe("subscribe_entities", func(_ int64, _ map[string]any) ([]any, *client.FakeWSError) {
+		return []any{map[string]any{
+			"a": map[string]any{
+				"camera.porch":     map[string]any{"s": "idle", "a": map[string]any{"access_token": "cam-signed-tok", "entity_picture": "/api/camera_proxy/camera.porch?token=cam-signed-tok"}},
+				"media_player.den": map[string]any{"s": "playing", "a": map[string]any{"access_token": "mp-signed-tok"}},
+			},
+		}}, nil
+	})
+
+	fs.OnWS("device_automation/action/list", func(args map[string]any) (any, *client.FakeWSError) {
+		return []map[string]any{
+			{"device_id": args["device_id"], "domain": "hue", "entity_id": "camera.porch", "type": "notify_cam"},
+			{"device_id": args["device_id"], "domain": "hue", "entity_id": "sensor.hidden_diag", "type": "disabled_act"},
+		}, nil
+	})
+	fs.OnWS("device_automation/action/capabilities", func(args map[string]any) (any, *client.FakeWSError) {
+		seenLock.Lock()
+		capReq, _ = args["action"].(map[string]any)
+		seenLock.Unlock()
+		return map[string]any{"extra_fields": []any{map[string]any{"name": "effect", "type": "string"}}}, nil
+	})
+	fs.OnWS("validate_config", func(args map[string]any) (any, *client.FakeWSError) {
+		seenLock.Lock()
+		if seq, _ := args["actions"].([]any); len(seq) > 0 {
+			valReq, _ = seq[0].(map[string]any)
+		}
+		seenLock.Unlock()
+		if valReq != nil && valReq["type"] == "bad" {
+			return map[string]any{"actions": map[string]any{"valid": false, "error": "bad action type"}}, nil
+		}
+		return map[string]any{"actions": map[string]any{"valid": true}}, nil
+	})
+	fs.OnWS("execute_script", func(args map[string]any) (any, *client.FakeWSError) {
+		seenLock.Lock()
+		execReq = args
+		seenLock.Unlock()
+		return map[string]any{"context": map[string]any{"id": "ctx-exec"}}, nil
+	})
+	fs.OnHTTP(http.MethodGet, "/api/camera_proxy/camera.porch", func(w http.ResponseWriter, r *http.Request) {
+		seenLock.Lock()
+		httpReqPaths = append(httpReqPaths, r.URL.RequestURI())
+		seenLock.Unlock()
+		w.Header().Set("Content-Type", "image/jpeg")
+		_, _ = w.Write([]byte("SC-JPEG-" + r.URL.Query().Get("width")))
+	})
+	fs.OnHTTP(http.MethodGet, "/api/media_player_proxy/media_player.den", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "image/png")
+		_, _ = w.Write([]byte("SC-MP-ART"))
+	})
+	fs.OnHTTP(http.MethodHead, "/api/media_player_proxy/media_player.den", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "image/png")
+		w.Header().Set("Content-Length", "9")
+		w.WriteHeader(http.StatusOK)
+	})
+
+	uid := "da_uid"
+	entry, err := h.entries.Add(context.Background(), configentries.NewEntry{
+		Domain: sidecar.Domain, Title: "DA Sidecar", UniqueID: &uid,
+		Version: sidecar.ConfigFlowVersion, MinorVersion: sidecar.ConfigFlowMinorVersion,
+		Data: pyval.DictOf(sidecar.ConfURL, fs.URL(), sidecar.ConfToken, "da-token", sidecar.ConfVerifySSL, false),
+	})
+	if err != nil {
+		t.Fatalf("Add: %v", err)
+	}
+	t.Cleanup(func() { _, _ = h.entries.Unload(context.Background(), entry.EntryID) })
+
+	rt := h.sc.ActiveRuntime()
+	hagoDevID, ok := rt.HagoDeviceID("sc_dev_da")
+	if !ok {
+		t.Fatal("missing hagoDevID")
+	}
+	hagoCamID := rt.HagoEntityID("camera.porch")
+	if hagoCamID == "camera.porch" {
+		t.Fatalf("expected renamed camera entity, got %s", hagoCamID)
+	}
+	if st := h.hass.States.Get(hagoCamID); st == nil || !strings.Contains(strOrEmpty(st.Attributes, entity.AttrEntityPicture), hagoCamID) {
+		t.Fatalf("expected rewritten entity_picture for renamed camera, got %v", st)
+	}
+
+	if !h.sc.CanProxyDevice(hagoDevID) {
+		t.Fatal("CanProxyDevice = false")
+	}
+	items, handled, err := h.sc.ListDeviceAutomations(context.Background(), "action", hagoDevID)
+	if !handled || err != nil || len(items.Items) != 1 {
+		t.Fatalf("ListDeviceAutomations = (%v, %v, %v), want 1 non-disabled item", items, handled, err)
+	}
+	first := items.Items[0].(*pyval.Dict)
+	if strOrEmpty(first, "device_id") != hagoDevID || strOrEmpty(first, "entity_id") != hagoCamID {
+		t.Fatalf("unexpected rewritten list item: %v", first)
+	}
+
+	caps, handled, err := h.sc.DeviceAutomationCapabilities(context.Background(), "action", first)
+	if !handled || err != nil || caps == nil {
+		t.Fatalf("DeviceAutomationCapabilities = (%v, %v, %v)", caps, handled, err)
+	}
+	seenLock.Lock()
+	if capReq["device_id"] != "sc_dev_da" || capReq["entity_id"] != "camera.porch" {
+		seenLock.Unlock()
+		t.Fatalf("outbound capabilities did not rewrite back to sidecar IDs: %v", capReq)
+	}
+	seenLock.Unlock()
+
+	if _, _, err := h.sc.ValidateDeviceAction(context.Background(), pyval.DictOf("device_id", hagoDevID, "domain", "hue", "type", "bad")); err == nil {
+		t.Fatal("expected ValidateDeviceAction error on invalid action")
+	}
+	if _, handled, err := h.sc.ValidateDeviceAction(context.Background(), first); !handled || err != nil {
+		t.Fatalf("ValidateDeviceAction valid = (%v, %v)", handled, err)
+	}
+	if handled, err := h.sc.CallDeviceAction(context.Background(), first, map[string]any{"x": "y"}, nil); !handled || err != nil {
+		t.Fatalf("CallDeviceAction = (%v, %v)", handled, err)
+	}
+	seenLock.Lock()
+	seq, _ := execReq["sequence"].([]any)
+	act, _ := seq[0].(map[string]any)
+	if act["device_id"] != "sc_dev_da" || act["entity_id"] != "camera.porch" || execReq["variables"].(map[string]any)["x"] != "y" {
+		seenLock.Unlock()
+		t.Fatalf("unexpected execute_script payload: %v", execReq)
+	}
+	seenLock.Unlock()
+
+	// HTTP proxy via httpapi.Server (testing media_player_proxy + camera_proxy fallback).
+	srv := httpapi.NewServer(h.hass, &httpapi.ServerConfig{}, httpapi.Options{Auth: fakeHTTPAuth{tok: "hago-tok"}})
+	h.sc.RegisterHTTP(srv)
+	_ = srv.RegisterView(&httpapi.View{
+		URL: "/api/camera_proxy/{entity_id}", Name: "test:cam", NoAuth: true,
+		Methods: map[string]httpapi.HandlerFunc{
+			http.MethodGet: func(w http.ResponseWriter, r *http.Request) error {
+				handled, err := h.sc.ServeHTTPProxy(w, r)
+				if handled || err != nil {
+					return err
+				}
+				return &httpapi.StatusError{Code: http.StatusNotFound}
+			},
+		},
+	})
+
+	req := httptest.NewRequest(http.MethodGet, "/api/camera_proxy/"+hagoCamID+"?width=320&token=cam-signed-tok", nil)
+	rec := httptest.NewRecorder()
+	srv.Handler().ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK || rec.Body.String() != "SC-JPEG-320" {
+		t.Fatalf("camera proxy = (%d, %q)", rec.Code, rec.Body.String())
+	}
+
+	reqBad := httptest.NewRequest(http.MethodGet, "/api/camera_proxy/"+hagoCamID+"?token=wrong", nil)
+	recBad := httptest.NewRecorder()
+	srv.Handler().ServeHTTP(recBad, reqBad)
+	if recBad.Code != http.StatusForbidden {
+		t.Fatalf("bad query token status = %d, want 403", recBad.Code)
+	}
+
+	reqMP := httptest.NewRequest(http.MethodHead, "/api/media_player_proxy/media_player.den", nil)
+	reqMP.Header.Set("Authorization", "Bearer hago-tok")
+	recMP := httptest.NewRecorder()
+	srv.Handler().ServeHTTP(recMP, reqMP)
+	if recMP.Code != http.StatusOK || recMP.Header().Get("Content-Type") != "image/png" {
+		t.Fatalf("media_player HEAD = (%d, %v)", recMP.Code, recMP.Header())
+	}
 }

@@ -283,6 +283,13 @@ func (rt *EntryRuntime) applyEntrySnapshot(entries []*pyval.Dict) {
 	for _, ev := range events {
 		rt.notifyEntrySubscribers(ev.change, ev.entry)
 	}
+	if len(events) > 0 {
+		go func() {
+			ctx, cancel := context.WithTimeout(rt.runCtx, flowValidateTimeout)
+			defer cancel()
+			_ = rt.reconcileForwardedEvents(ctx)
+		}()
+	}
 }
 
 func (rt *EntryRuntime) handleConfigEntryEvent(raw json.RawMessage) {
@@ -374,6 +381,13 @@ func (rt *EntryRuntime) handleConfigEntryEvent(raw json.RawMessage) {
 
 	for _, ev := range events {
 		rt.notifyEntrySubscribers(ev.change, ev.entry)
+	}
+	if len(events) > 0 {
+		go func() {
+			ctx, cancel := context.WithTimeout(rt.runCtx, flowValidateTimeout)
+			defer cancel()
+			_ = rt.reconcileForwardedEvents(ctx)
+		}()
 	}
 }
 

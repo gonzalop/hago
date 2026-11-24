@@ -227,21 +227,25 @@ func attachEvent(e *Env, config *pyval.Dict, action Action, info *Info) (func(),
 		}
 	}
 	var removes []func()
-	for _, t := range types {
-		r, err := e.Hass.Bus.Listen(t, handle, filter)
-		if err != nil {
-			for _, r := range removes {
-				r()
-			}
-			return nil, err
-		}
-		removes = append(removes, r)
-	}
-	return func() {
+	cleanup := func() {
 		for _, r := range removes {
 			r()
 		}
-	}, nil
+	}
+	for _, t := range types {
+		r, err := e.Hass.Bus.Listen(t, handle, filter)
+		if err != nil {
+			cleanup()
+			return nil, err
+		}
+		removes = append(removes, r)
+		if e.OnEventListen != nil && t != "" && t != core.MatchAll {
+			if unsub := e.OnEventListen(t); unsub != nil {
+				removes = append(removes, unsub)
+			}
+		}
+	}
+	return cleanup, nil
 }
 
 // matchSchema is probatio.Schema(want, extra=ALLOW_EXTRA, required=True)

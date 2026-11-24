@@ -718,3 +718,345 @@ func TestSidecarFlowsEntriesAndMetadataE2E(t *testing.T) {
 		t.Fatalf("unexpected live flow event: %v", evFlow)
 	}
 }
+
+func TestSidecarEventsDeviceAutomationAndMediaHTTPProxyE2E(t *testing.T) {
+	fs := client.NewFakeServer("secret-token")
+	t.Cleanup(fs.Close)
+
+	var (
+		mu              sync.Mutex
+		subbedEvents    = map[string]bool{}
+		capReqs         = map[string]map[string]any{}
+		execScriptCalls []map[string]any
+		camReqQuery     string
+		camReqPath      string
+	)
+
+	fs.OnWS("config/area_registry/list", func(_ map[string]any) (any, *client.FakeWSError) { return []any{}, nil })
+	fs.OnWS("config/device_registry/list", func(_ map[string]any) (any, *client.FakeWSError) {
+		return []map[string]any{
+			{"id": "sc_dev_hue", "name": "Hue Dimmer", "identifiers": [][]string{{"hue", "bridge-1"}}},
+		}, nil
+	})
+	fs.OnWS("config/entity_registry/list", func(_ map[string]any) (any, *client.FakeWSError) {
+		return []map[string]any{
+			{"entity_id": "sensor.dimmer_battery", "unique_id": "dim-bat", "platform": "hue", "device_id": "sc_dev_hue", "entity_category": "diagnostic"},
+			{"entity_id": "camera.front_door", "unique_id": "cam-front", "platform": "generic", "device_id": "sc_dev_hue"},
+			{"entity_id": "image.snapshot", "unique_id": "img-snap", "platform": "mqtt", "device_id": "sc_dev_hue"},
+			{"entity_id": "media_player.living_room", "unique_id": "mp-lr", "platform": "sonos", "device_id": "sc_dev_hue"},
+		}, nil
+	})
+	fs.OnWS("get_services", func(_ map[string]any) (any, *client.FakeWSError) { return map[string]any{}, nil })
+	fs.OnWS("config_entries/get", func(_ map[string]any) (any, *client.FakeWSError) {
+		return []map[string]any{{"entry_id": "sc_hue_entry", "domain": "hue", "title": "Hue", "source": "user", "state": "loaded"}}, nil
+	})
+	fs.OnWS("config_entries/flow/progress", func(_ map[string]any) (any, *client.FakeWSError) { return []any{}, nil })
+	fs.OnSubscribe("config_entries/subscribe", func(_ int64, _ map[string]any) ([]any, *client.FakeWSError) { return nil, nil })
+	fs.OnSubscribe("config_entries/flow/subscribe", func(_ int64, _ map[string]any) ([]any, *client.FakeWSError) { return []any{}, nil })
+
+	const customEvent = "custom_remote.button_press"
+	customSubReady := make(chan struct{})
+	var customReadyOnce sync.Once
+	fs.OnSubscribe("subscribe_events", func(_ int64, args map[string]any) ([]any, *client.FakeWSError) {
+		if et, _ := args["event_type"].(string); et != "" {
+			mu.Lock()
+			subbedEvents[et] = true
+			mu.Unlock()
+			if et == customEvent {
+				customReadyOnce.Do(func() { close(customSubReady) })
+			}
+		}
+		return nil, nil
+	})
+	fs.OnSubscribe("subscribe_entities", func(_ int64, _ map[string]any) ([]any, *client.FakeWSError) {
+		return []any{map[string]any{
+			"a": map[string]any{
+				"sensor.dimmer_battery":    map[string]any{"s": "88", "a": map[string]any{"unit_of_measurement": "%"}},
+				"camera.front_door":        map[string]any{"s": "idle", "a": map[string]any{"access_token": "cam-tok", "entity_picture": "/api/camera_proxy/camera.front_door?token=cam-tok"}},
+				"image.snapshot":           map[string]any{"s": "2026-11-24T00:00:00Z", "a": map[string]any{"access_token": "img-tok"}},
+				"media_player.living_room": map[string]any{"s": "playing", "a": map[string]any{"access_token": "mp-tok"}},
+			},
+		}}, nil
+	})
+
+	for _, kind := range []string{"trigger", "condition", "action"} {
+		k := kind
+		fs.OnWS("device_automation/"+k+"/list", func(args map[string]any) (any, *client.FakeWSError) {
+			return []map[string]any{
+				{"device_id": args["device_id"], "domain": "hue", "entity_id": "sensor.dimmer_battery", "type": "hue_" + k},
+			}, nil
+		})
+		fs.OnWS("device_automation/"+k+"/capabilities", func(args map[string]any) (any, *client.FakeWSError) {
+			reqMap, _ := args[k].(map[string]any)
+			mu.Lock()
+			capReqs[k] = reqMap
+			mu.Unlock()
+			return map[string]any{"extra_fields": []any{map[string]any{"name": "subtype", "type": "string"}}}, nil
+		})
+	}
+	fs.OnWS("validate_config", func(_ map[string]any) (any, *client.FakeWSError) {
+		return map[string]any{"actions": map[string]any{"valid": true}}, nil
+	})
+	fs.OnWS("execute_script", func(args map[string]any) (any, *client.FakeWSError) {
+		mu.Lock()
+		execScriptCalls = append(execScriptCalls, args)
+		mu.Unlock()
+		return map[string]any{"context": map[string]any{"id": "sc-exec-1"}}, nil
+	})
+
+	fs.OnHTTP(http.MethodGet, "/api/camera_proxy/camera.front_door", func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		camReqPath = r.URL.Path
+		camReqQuery = r.URL.RawQuery
+		mu.Unlock()
+		w.Header().Set("Content-Type", "image/jpeg")
+		_, _ = w.Write([]byte("JPEG-BYTES"))
+	})
+	fs.OnHTTP(http.MethodGet, "/api/image_proxy/image.snapshot", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "image/png")
+		_, _ = w.Write([]byte("PNG-BYTES"))
+	})
+	fs.OnHTTP(http.MethodHead, "/api/image_proxy/image.snapshot", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "image/png")
+		w.Header().Set("Content-Length", "9")
+		w.WriteHeader(http.StatusOK)
+	})
+	fs.OnHTTP(http.MethodGet, "/api/media_player_proxy/media_player.living_room", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "image/webp")
+		_, _ = w.Write([]byte("WEBP-ART"))
+	})
+
+	// Boot instance with sidecar, automation, and input_boolean; then create the automation
+	// live via /api/config/automation/config/{id} referencing the mirrored sidecar device ID.
+	yaml := fmt.Sprintf(`
+sidecar:
+  url: %s
+  token: secret-token
+  include_domains: [mqtt]
+input_boolean:
+  event_ran:
+    name: Event Ran
+automation: !include automations.yaml
+`, fs.URL())
+
+	d, base := httpInstance(t, wsStorageKeys, yaml, func(dir string) {
+		_ = os.WriteFile(filepath.Join(dir, "automations.yaml"), []byte("[]\n"), 0o600)
+	})
+	in := d.in
+	token := wsLogin(t, base, "https://hago.test/", "owner", "hago-golden-password")
+
+	rt := in.Sidecar.ActiveRuntime()
+	if rt == nil {
+		t.Fatal("expected active sidecar runtime")
+	}
+	hagoDevID, ok := rt.HagoDeviceID("sc_dev_hue")
+	if !ok {
+		t.Fatal("expected mapped hago device id for sc_dev_hue")
+	}
+
+	autoBody, _ := json.Marshal(map[string]any{
+		"alias": "Sidecar Event & Device Action Test",
+		"triggers": []any{
+			map[string]any{"trigger": "event", "event_type": customEvent},
+		},
+		"actions": []any{
+			map[string]any{"action": "input_boolean.turn_on", "target": map[string]any{"entity_id": "input_boolean.event_ran"}},
+			map[string]any{"device_id": hagoDevID, "domain": "hue", "type": "flash_scene"},
+		},
+	})
+	autoReq, _ := http.NewRequest(http.MethodPost, base+"/api/config/automation/config/sidecar_event_test", bytes.NewReader(autoBody))
+	autoReq.Header.Set("Authorization", "Bearer "+token)
+	autoReq.Header.Set("Content-Type", "application/json")
+	autoResp, err := http.DefaultClient.Do(autoReq)
+	if err != nil {
+		t.Fatal(err)
+	}
+	autoRespBody, _ := io.ReadAll(autoResp.Body)
+	_ = autoResp.Body.Close()
+	if autoResp.StatusCode != http.StatusOK {
+		t.Fatalf("create automation = (%d, %s)", autoResp.StatusCode, string(autoRespBody))
+	}
+
+	select {
+	case <-customSubReady:
+	case <-time.After(3 * time.Second):
+		t.Fatalf("timed out waiting for dynamic subscription to %s", customEvent)
+	}
+
+	// Verify automation triggers when sidecar fires dynamic event, and calls hue device action.
+	fs.EmitEvent("subscribe_events", map[string]any{
+		"event_type": customEvent,
+		"data":       map[string]any{"device_id": "sc_dev_hue", "button": 1},
+	})
+	deadline := time.Now().Add(3 * time.Second)
+	for time.Now().Before(deadline) {
+		mu.Lock()
+		execCount := len(execScriptCalls)
+		mu.Unlock()
+		st := in.Hass.States.Get("input_boolean.event_ran")
+		if st != nil && st.State == "on" && execCount > 0 {
+			break
+		}
+		time.Sleep(15 * time.Millisecond)
+	}
+	if st := in.Hass.States.Get("input_boolean.event_ran"); st == nil || st.State != "on" {
+		t.Fatalf("automation did not turn on input_boolean.event_ran (state=%v)", st)
+	}
+	mu.Lock()
+	if len(execScriptCalls) == 0 {
+		mu.Unlock()
+		t.Fatal("expected execute_script call for sidecar device action")
+	}
+	firstExecSeq, _ := execScriptCalls[0]["sequence"].([]any)
+	firstExecAct, _ := firstExecSeq[0].(map[string]any)
+	if firstExecAct["device_id"] != "sc_dev_hue" || firstExecAct["domain"] != "hue" {
+		mu.Unlock()
+		t.Fatalf("unexpected execute_script action: %v", firstExecAct)
+	}
+	mu.Unlock()
+
+	// WebSocket checks: subscribe_events for rewritten hue_event + device_automation/{list,capabilities}.
+	ctx := context.Background()
+	ws, _, err := websocket.Dial(ctx, "ws"+strings.TrimPrefix(base, "http")+"/api/websocket", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ws.CloseNow()
+	ws.SetReadLimit(-1)
+	readFrame := func() map[string]any {
+		t.Helper()
+		rctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+		defer cancel()
+		_, b, err := ws.Read(rctx)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var m map[string]any
+		if err := json.Unmarshal(b, &m); err != nil {
+			t.Fatal(err)
+		}
+		return m
+	}
+	_ = readFrame() // auth_required
+	authMsg, _ := json.Marshal(map[string]any{"type": "auth", "access_token": token})
+	_ = ws.Write(ctx, websocket.MessageText, authMsg)
+	if f := readFrame(); f["type"] != "auth_ok" {
+		t.Fatalf("auth_ok = %v", f)
+	}
+	msgID := 1
+	callWS := func(typ string, kv ...any) any {
+		t.Helper()
+		id := msgID
+		msgID++
+		m := map[string]any{"id": id, "type": typ}
+		for i := 0; i < len(kv); i += 2 {
+			m[kv[i].(string)] = kv[i+1]
+		}
+		b, _ := json.Marshal(m)
+		_ = ws.Write(ctx, websocket.MessageText, b)
+		for {
+			f := readFrame()
+			if fid, ok := f["id"].(float64); ok && int(fid) == id && f["type"] == "result" {
+				if f["success"] != true {
+					t.Fatalf("WS %s error: %v", typ, f)
+				}
+				return f["result"]
+			}
+		}
+	}
+
+	callWS("subscribe_events", "event_type", "hue_event")
+	hueSubID := msgID - 1
+	fs.EmitEvent("subscribe_events", map[string]any{
+		"event_type": "hue_event",
+		"data":       map[string]any{"device_id": "sc_dev_hue", "entity_id": "sensor.dimmer_battery", "type": "short_release"},
+	})
+	for {
+		f := readFrame()
+		if f["type"] == "event" && int(f["id"].(float64)) == hueSubID {
+			ev, _ := f["event"].(map[string]any)
+			data, _ := ev["data"].(map[string]any)
+			if ev["origin"] != "REMOTE" || data["device_id"] != hagoDevID || data["entity_id"] != "sensor.dimmer_battery" {
+				t.Fatalf("unexpected forwarded hue_event frame: %v", ev)
+			}
+			break
+		}
+	}
+
+	for _, kind := range []string{"trigger", "condition", "action"} {
+		listRes, _ := callWS("device_automation/"+kind+"/list", "device_id", hagoDevID).([]any)
+		if len(listRes) != 1 {
+			t.Fatalf("device_automation/%s/list = %v", kind, listRes)
+		}
+		item := listRes[0].(map[string]any)
+		meta, _ := item["metadata"].(map[string]any)
+		if item["device_id"] != hagoDevID || meta["secondary"] != true {
+			t.Fatalf("device_automation/%s/list item = %v (want device_id=%s, metadata.secondary=true)", kind, item, hagoDevID)
+		}
+		capArg := map[string]any{"device_id": hagoDevID, "domain": "hue", "entity_id": "sensor.dimmer_battery", "type": "hue_" + kind}
+		switch kind {
+		case "trigger":
+			capArg["platform"] = "device"
+		case "condition":
+			capArg["condition"] = "device"
+		}
+		capRes := callWS("device_automation/"+kind+"/capabilities", kind, capArg).(map[string]any)
+		if len(capRes["extra_fields"].([]any)) != 1 {
+			t.Fatalf("device_automation/%s/capabilities = %v", kind, capRes)
+		}
+		mu.Lock()
+		gotReq := capReqs[kind]
+		mu.Unlock()
+		if gotReq["device_id"] != "sc_dev_hue" {
+			t.Fatalf("capabilities[%s] sent device_id=%v, want sc_dev_hue", kind, gotReq)
+		}
+	}
+
+	// HTTP proxy checks: camera_proxy (signed query token + bad token 403/401), image_proxy (GET/HEAD), media_player_proxy.
+	httpGet := func(method, path string, headers map[string]string) (int, http.Header, string) {
+		t.Helper()
+		req, _ := http.NewRequest(method, base+path, nil)
+		for k, v := range headers {
+			req.Header.Set(k, v)
+		}
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		b, _ := io.ReadAll(resp.Body)
+		_ = resp.Body.Close()
+		return resp.StatusCode, resp.Header, string(b)
+	}
+
+	st, hdr, b := httpGet(http.MethodGet, "/api/camera_proxy/camera.front_door?width=640&token=cam-tok", nil)
+	if st != http.StatusOK || hdr.Get("Content-Type") != "image/jpeg" || b != "JPEG-BYTES" {
+		t.Fatalf("camera_proxy signed token = (%d, %q, %q)", st, hdr.Get("Content-Type"), b)
+	}
+	mu.Lock()
+	if camReqPath != "/api/camera_proxy/camera.front_door" || camReqQuery != "width=640" {
+		mu.Unlock()
+		t.Fatalf("camera upstream = (%q, %q)", camReqPath, camReqQuery)
+	}
+	mu.Unlock()
+
+	if st, _, _ := httpGet(http.MethodGet, "/api/camera_proxy/camera.front_door?token=wrong", nil); st != http.StatusForbidden {
+		t.Fatalf("camera_proxy bad token = %d, want 403", st)
+	}
+	if st, _, _ := httpGet(http.MethodGet, "/api/camera_proxy/camera.front_door", map[string]string{"Authorization": "Bearer nope"}); st != http.StatusUnauthorized {
+		t.Fatalf("camera_proxy bad bearer = %d, want 401", st)
+	}
+
+	bearer := map[string]string{"Authorization": "Bearer " + token}
+	if st, hdr, b := httpGet(http.MethodGet, "/api/image_proxy/image.snapshot", bearer); st != http.StatusOK || hdr.Get("Content-Type") != "image/png" || b != "PNG-BYTES" {
+		t.Fatalf("image_proxy GET = (%d, %q, %q)", st, hdr.Get("Content-Type"), b)
+	}
+	if st, hdr, b := httpGet(http.MethodHead, "/api/image_proxy/image.snapshot", bearer); st != http.StatusOK || hdr.Get("Content-Type") != "image/png" || b != "" {
+		t.Fatalf("image_proxy HEAD = (%d, %q, %q)", st, hdr.Get("Content-Type"), b)
+	}
+	if st, hdr, b := httpGet(http.MethodGet, "/api/media_player_proxy/media_player.living_room?token=mp-tok", nil); st != http.StatusOK || hdr.Get("Content-Type") != "image/webp" || b != "WEBP-ART" {
+		t.Fatalf("media_player_proxy GET = (%d, %q, %q)", st, hdr.Get("Content-Type"), b)
+	}
+	if st, _, _ := httpGet(http.MethodGet, "/api/media_player_proxy/media_player.missing", bearer); st != http.StatusNotFound {
+		t.Fatalf("media_player_proxy missing = %d, want 404", st)
+	}
+}

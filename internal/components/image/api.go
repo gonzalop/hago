@@ -20,12 +20,19 @@ const (
 	streamKeepalive = 55 * time.Second
 )
 
+// SidecarHTTPFallback handles requests targeting sidecar-proxied entities.
+type SidecarHTTPFallback func(http.ResponseWriter, *http.Request) (bool, error)
+
 // RegisterAPI registers the image HTTP proxy views when the image component is
 // set up (async_setup).
-func RegisterAPI(m *entity.Manager, srv *httpapi.Server, log *slog.Logger) {
+func RegisterAPI(m *entity.Manager, srv *httpapi.Server, log *slog.Logger, fallback ...SidecarHTTPFallback) {
+	var fb SidecarHTTPFallback
+	if len(fallback) > 0 {
+		fb = fallback[0]
+	}
 	log = log.With("logger", "homeassistant.components."+Domain)
 	m.OnComponent(Domain, func(c *entity.Component) {
-		a := &api{m: m, c: c, log: log}
+		a := &api{m: m, c: c, log: log, fallback: fb}
 		if srv == nil {
 			return
 		}
@@ -41,9 +48,10 @@ func RegisterAPI(m *entity.Manager, srv *httpapi.Server, log *slog.Logger) {
 }
 
 type api struct {
-	m   *entity.Manager
-	c   *entity.Component
-	log *slog.Logger
+	m        *entity.Manager
+	c        *entity.Component
+	log      *slog.Logger
+	fallback SidecarHTTPFallback
 }
 
 func (a *api) authenticate(r *http.Request) (Provider, error) {
@@ -65,7 +73,16 @@ func (a *api) authenticate(r *http.Request) (Provider, error) {
 }
 
 func (a *api) view(url, name string, stream bool) *httpapi.View {
+	handleFallback := func(w http.ResponseWriter, r *http.Request) (bool, error) {
+		if _, ok := a.c.Entity(r.PathValue("entity_id")).(Provider); ok || a.fallback == nil {
+			return false, nil
+		}
+		return a.fallback(w, r)
+	}
 	getHandler := func(w http.ResponseWriter, r *http.Request) error {
+		if handled, err := handleFallback(w, r); handled || err != nil {
+			return err
+		}
 		imgEnt, err := a.authenticate(r)
 		if err != nil {
 			return err
@@ -77,6 +94,9 @@ func (a *api) view(url, name string, stream bool) *httpapi.View {
 		return serveImage(w, r, imgEnt)
 	}
 	headHandler := func(w http.ResponseWriter, r *http.Request) error {
+		if handled, err := handleFallback(w, r); handled || err != nil {
+			return err
+		}
 		imgEnt, err := a.authenticate(r)
 		if err != nil {
 			return err

@@ -153,6 +153,10 @@ type EntryRuntime struct {
 	flowOwners      map[string]string
 	subs            []*client.Subscription
 
+	eventReconcileMu sync.Mutex
+	forwardedSubsMu  sync.Mutex
+	forwardedSubs    map[string]*client.Subscription
+
 	mapMu         sync.RWMutex
 	sidecarToHago map[string]string // sidecar entity_id -> hago entity_id
 	hagoToSidecar map[string]string // hago entity_id -> sidecar entity_id
@@ -325,6 +329,7 @@ func (rt *EntryRuntime) unsubscribeLocked(ctx context.Context) {
 		_ = sub.Unsubscribe(ctx)
 	}
 	rt.subs = nil
+	rt.clearForwardedEventSubs(ctx)
 }
 
 func (rt *EntryRuntime) onDisconnected(_ error) {
@@ -519,6 +524,9 @@ func (rt *EntryRuntime) syncAndSubscribe(ctx context.Context) error {
 	}
 	rt.clearMetadataCache()
 	if err := rt.syncConfigEntriesAndFlows(syncCtx); err != nil {
+		return err
+	}
+	if err := rt.reconcileForwardedEvents(syncCtx); err != nil {
 		return err
 	}
 	return nil
@@ -943,6 +951,7 @@ func (rt *EntryRuntime) handleEntityRegistryEvent(ev *registryUpdatedEvent) {
 			})
 		}
 	}
+	go rt.reconcileForwardedEvents(rt.runCtx)
 }
 
 func (rt *EntryRuntime) pruneOrphansLocked(ctx context.Context, regSidecarIDs, snapshotIDs map[string]bool) {

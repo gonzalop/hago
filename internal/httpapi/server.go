@@ -12,6 +12,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/gonzalop/hago/internal/core"
@@ -58,7 +59,9 @@ type Server struct {
 
 	corsOrigins []string
 	signSecret  string
-	mux         *http.ServeMux
+	muxMu       sync.Mutex
+	mux         atomic.Pointer[http.ServeMux]
+	routes      []muxRoute
 	preflights  map[string]bool
 	handler     http.Handler
 	tlsConfig   *tls.Config
@@ -78,9 +81,10 @@ func NewServer(h *core.Hass, conf *ServerConfig, o Options) *Server {
 	}
 	s := &Server{
 		hass: h, log: o.Log, conf: conf, auth: o.Auth, notify: o.Notify, coreConf: o.Config,
-		corsOrigins: conf.CORSOrigins, signSecret: newSignSecret(), mux: http.NewServeMux(),
+		corsOrigins: conf.CORSOrigins, signSecret: newSignSecret(),
 		preflights: map[string]bool{}, lookupAddr: net.DefaultResolver.LookupAddr,
 	}
+	s.mux.Store(http.NewServeMux())
 	// Outermost first, as HA's middleware list.
 	var next http.Handler = http.HandlerFunc(s.dispatch)
 	next = securityHeaders(conf.UseXFrameOptions, next)
@@ -111,11 +115,12 @@ func (s *Server) UseSSL() bool { return s.conf.SSLCertificate != "" }
 // dispatch routes to the registered handlers; unknown paths are 404 and
 // known paths with another method 405, with aiohttp's bodies.
 func (s *Server) dispatch(w http.ResponseWriter, r *http.Request) {
-	if _, pattern := s.mux.Handler(r); pattern != "" {
+	mux := s.mux.Load()
+	if _, pattern := mux.Handler(r); pattern != "" {
 		// ServeMux answers non-canonical paths and missing trailing
 		// slashes with a redirect of its own; aiohttp has no such
 		// redirects, the route simply does not match.
-		s.mux.ServeHTTP(&muxRedirectGuard{ResponseWriter: w, ri: Info(r)}, r)
+		mux.ServeHTTP(&muxRedirectGuard{ResponseWriter: w, ri: Info(r)}, r)
 		return
 	}
 	var allow []string
@@ -125,7 +130,7 @@ func (s *Server) dispatch(w http.ResponseWriter, r *http.Request) {
 		}
 		r2 := r.Clone(r.Context())
 		r2.Method = m
-		if _, p := s.mux.Handler(r2); p != "" {
+		if _, p := mux.Handler(r2); p != "" {
 			allow = append(allow, m)
 		}
 	}
@@ -136,24 +141,46 @@ func (s *Server) dispatch(w http.ResponseWriter, r *http.Request) {
 	(&StatusError{Code: http.StatusMethodNotAllowed, Headers: http.Header{"Allow": {strings.Join(allow, ",")}}}).write(w)
 }
 
+type muxRoute struct {
+	pattern string
+	handler http.Handler
+}
+
 // handle registers h for method on url with CORS handling; a CORS route
 // also answers OPTIONS preflights.
 func (s *Server) handle(method, url string, mode corsMode, h http.Handler) (err error) {
 	if strings.HasSuffix(url, "/") {
 		url += "{$}"
 	}
+	s.muxMu.Lock()
+	defer s.muxMu.Unlock()
+
 	defer func() {
 		if p := recover(); p != nil {
 			err = fmt.Errorf("registering %s %s: %v", method, url, p)
 		}
 	}()
-	s.mux.Handle(method+" "+url, routed(s.cors(mode, h)))
+
+	next := http.NewServeMux()
+	for _, rt := range s.routes {
+		next.Handle(rt.pattern, rt.handler)
+	}
+	added := []muxRoute{{pattern: method + " " + url, handler: routed(s.cors(mode, h))}}
+	next.Handle(added[0].pattern, added[0].handler)
+	addPreflight := ""
 	if mode != corsNone && (mode == corsAll || len(s.corsOrigins) > 0) {
 		if pattern := "OPTIONS " + url; !s.preflights[pattern] {
-			s.preflights[pattern] = true
-			s.mux.Handle(pattern, routed(s.preflight(mode)))
+			addPreflight = pattern
+			pf := muxRoute{pattern: pattern, handler: routed(s.preflight(mode))}
+			next.Handle(pf.pattern, pf.handler)
+			added = append(added, pf)
 		}
 	}
+	if addPreflight != "" {
+		s.preflights[addPreflight] = true
+	}
+	s.routes = append(s.routes, added...)
+	s.mux.Store(next)
 	return nil
 }
 
