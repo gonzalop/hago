@@ -23,7 +23,9 @@ commands:
   demo <dir>      run a demo instance on config dir <dir> and stop
   check <dir>     check that hago reads and rewrites <dir>/.storage unchanged
   check-config [-json] [-fail-on-warnings] <dir>
-                  validate <dir>/configuration.yaml`
+                  validate <dir>/configuration.yaml
+  migrate-check [-json] [-ha-python <venv>] <dir>
+                  audit <dir> for migration readiness to hago`
 
 func main() {
 	os.Exit(run(os.Args[1:]))
@@ -46,6 +48,8 @@ func run(args []string) int {
 		return 0
 	case "check-config":
 		return runCheckConfig(args[1:], os.Stdout)
+	case "migrate-check":
+		return runMigrateCheck(args[1:], os.Stdout)
 	case "demo", "check":
 		if len(args) != 2 {
 			fmt.Fprintln(os.Stderr, usage)
