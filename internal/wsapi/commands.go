@@ -350,6 +350,11 @@ func handleGetServices(c *Conn, m *Msg) error {
 // files never change. Values are read-only.
 var servicesYAMLCache sync.Map
 
+// ServicesYAML returns the parsed and validated services.yaml dictionary for domain.
+func ServicesYAML(domain string) *pyval.Dict {
+	return servicesYAML(domain)
+}
+
 func servicesYAML(domain string) *pyval.Dict {
 	if v, ok := servicesYAMLCache.Load(domain); ok {
 		return v.(*pyval.Dict)

@@ -6,12 +6,18 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
+	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
 	"github.com/coder/websocket"
 
+	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/components/mobileapp"
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
@@ -682,5 +688,338 @@ func TestMobileAppUserRemovalAndEdgeCases(t *testing.T) {
 	}
 	if code410, _, _ := httpPostJSON(t, base+"/api/webhook/"+wh1, map[string]any{"type": "get_config"}, ""); code410 != 410 {
 		t.Errorf("retired webhook after user removal = %d, want 410", code410)
+	}
+}
+
+func TestMobileAppPushAndNotify(t *testing.T) {
+	var cloudHits atomic.Int32
+	var cloudMu sync.Mutex
+	var cloudBodies []map[string]any
+	cloudRelay := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		cloudHits.Add(1)
+		b, _ := io.ReadAll(r.Body)
+		var decoded map[string]any
+		_ = json.Unmarshal(b, &decoded)
+		cloudMu.Lock()
+		cloudBodies = append(cloudBodies, decoded)
+		cloudMu.Unlock()
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write([]byte(`{"rateLimits":{"successful":1,"maximum":500,"errors":0,"resetsAt":"2026-11-24T00:00:00Z"}}`))
+	}))
+	defer cloudRelay.Close()
+
+	yamlCfg := "" +
+		"mobile_app:\n" +
+		"script: !include scripts.yaml\n"
+
+	d, base := httpInstance(t, wsStorageKeys, yamlCfg, func(dir string) {
+		if err := os.WriteFile(filepath.Join(dir, "scripts.yaml"), []byte("{}\n"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	})
+	in := d.in
+	token := wsLogin(t, base, "https://hago.test/", "owner", "hago-golden-password")
+	u2, err := in.Auth.CreateUser("Other User", nil, nil)
+	if err != nil {
+		t.Fatalf("CreateUser: %v", err)
+	}
+	rt2, err := in.Auth.CreateRefreshToken(u2, auth.RefreshTokenCreate{ClientID: new("https://hago.test/")})
+	if err != nil {
+		t.Fatalf("CreateRefreshToken: %v", err)
+	}
+	otherToken, err := in.Auth.CreateAccessToken(rt2, nil)
+	if err != nil {
+		t.Fatalf("CreateAccessToken: %v", err)
+	}
+
+	// Verify notify.persistent_notification is available when mobile_app is active.
+	if !in.Hass.Services.Has("notify", "persistent_notification") {
+		t.Fatal("notify.persistent_notification not registered")
+	}
+	if _, err := in.Hass.Services.Call(context.Background(), "notify", "persistent_notification", pyval.DictOf(
+		"message", "Backup ready",
+		"title", "System",
+		"data", pyval.DictOf("notification_id", "pn-9b"),
+	), core.CallOptions{Blocking: true}); err != nil {
+		t.Fatalf("notify.persistent_notification call failed: %v", err)
+	}
+
+	// Register device with both WS push channel and cloud push_url.
+	code, regResp, rawResp := httpPostJSON(t, base+"/api/mobile_app/registrations", map[string]any{
+		"app_id":       "io.homeassistant.companion.android",
+		"app_name":     "Home Assistant",
+		"app_version":  "2025.6.0",
+		"device_name":  "Pixel 8",
+		"device_id":    "pixel-8-dev",
+		"manufacturer": "Google",
+		"model":        "Pixel 8",
+		"os_name":      "Android",
+		"os_version":   "15",
+		"app_data": map[string]any{
+			"push_websocket_channel": true,
+			"push_url":               cloudRelay.URL,
+			"push_token":             "fcm-token-9b",
+		},
+	}, token)
+	if code != 201 {
+		t.Fatalf("registration = %d (%s)", code, rawResp)
+	}
+	whID := regResp["webhook_id"].(string)
+
+	// Verify notify.pixel_8 entity and legacy notify.mobile_app_pixel_8 service exist.
+	notifyEntID := "notify.pixel_8"
+	if st := in.Hass.States.Get(notifyEntID); st == nil || st.State != "unknown" {
+		t.Fatalf("notify entity state = %v, want unknown", st)
+	}
+	if !in.Hass.Services.Has("notify", "mobile_app_pixel_8") {
+		t.Fatal("legacy notify.mobile_app_pixel_8 service not registered")
+	}
+	if desc := in.Hass.Services.Description("notify", "mobile_app_pixel_8"); desc == nil {
+		t.Fatal("missing service description for notify.mobile_app_pixel_8")
+	}
+
+	// Connect WS client helper.
+	ctx := context.Background()
+	dialWS := func(tok string) (*websocket.Conn, func() map[string]any, func(string, ...any) map[string]any, int64) {
+		ws, _, err := websocket.Dial(ctx, "ws"+strings.TrimPrefix(base, "http")+"/api/websocket", nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		ws.SetReadLimit(-1)
+		readMsg := func() map[string]any {
+			frame, _, ok := recvFrame(ws, 5*time.Second)
+			if !ok {
+				t.Fatal("no ws frame")
+			}
+			var m map[string]any
+			if err := json.Unmarshal([]byte(frame), &m); err != nil {
+				t.Fatalf("%v: %s", err, frame)
+			}
+			return m
+		}
+		wsSend := func(m map[string]any) {
+			b, _ := json.Marshal(m)
+			if err := ws.Write(ctx, websocket.MessageText, b); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if m := readMsg(); m["type"] != "auth_required" {
+			t.Fatalf("got %v, want auth_required", m)
+		}
+		wsSend(map[string]any{"type": "auth", "access_token": tok})
+		if m := readMsg(); m["type"] != "auth_ok" {
+			t.Fatalf("got %v, want auth_ok", m)
+		}
+		var nextID int64 = 1
+		call := func(typ string, kv ...any) map[string]any {
+			id := nextID
+			nextID++
+			req := map[string]any{"id": id, "type": typ}
+			for i := 0; i < len(kv); i += 2 {
+				req[kv[i].(string)] = kv[i+1]
+			}
+			wsSend(req)
+			for {
+				m := readMsg()
+				if mid, ok := m["id"].(float64); ok && int64(mid) == id {
+					return m
+				}
+			}
+		}
+		return ws, readMsg, call, nextID
+	}
+
+	wsOwner, readOwner, callOwner, _ := dialWS(token)
+	defer wsOwner.CloseNow()
+
+	if pnRes := callOwner("persistent_notification/get"); pnRes["success"] != true {
+		t.Fatalf("persistent_notification/get failed: %v", pnRes)
+	} else {
+		pns, _ := pnRes["result"].([]any)
+		if len(pns) != 1 || pns[0].(map[string]any)["notification_id"] != "pn-9b" {
+			t.Fatalf("persistent_notification/get = %#v, want notification_id pn-9b", pns)
+		}
+	}
+
+	// Access control checks on push_notification_channel.
+	if res := callOwner("mobile_app/push_notification_channel", "webhook_id", "missing-wh"); res["success"] != false || res["error"].(map[string]any)["code"] != "not_found" {
+		t.Fatalf("expected not_found for missing webhook, got %v", res)
+	}
+	if otherToken != "" {
+		wsOther, _, callOther, _ := dialWS(otherToken)
+		if res := callOther("mobile_app/push_notification_channel", "webhook_id", whID); res["success"] != false || res["error"].(map[string]any)["code"] != "unauthorized" {
+			t.Fatalf("expected unauthorized for non-owner user, got %v", res)
+		}
+		_ = wsOther.CloseNow()
+	}
+
+	// Open push_notification_channel with support_confirm=true.
+	subRes := callOwner("mobile_app/push_notification_channel", "webhook_id", whID, "support_confirm", true)
+	if subRes["success"] != true {
+		t.Fatalf("push_notification_channel failed: %v", subRes)
+	}
+	subID := int64(subRes["id"].(float64))
+
+	waitPushEvent := func() map[string]any {
+		deadline := time.Now().Add(5 * time.Second)
+		for time.Now().Before(deadline) {
+			m := readOwner()
+			if m["type"] == "event" && int64(m["id"].(float64)) == subID {
+				return m["event"].(map[string]any)
+			}
+		}
+		t.Fatal("timed out waiting for push notification event")
+		return nil
+	}
+
+	// 1. Call legacy notify.mobile_app_pixel_8 with message, title, data.
+	if _, err := in.Hass.Services.Call(ctx, "notify", "mobile_app_pixel_8", pyval.DictOf(
+		"message", "Motion detected",
+		"title", "Front Door",
+		"data", pyval.DictOf("channel", "security", "importance", "high"),
+	), core.CallOptions{Blocking: true}); err != nil {
+		t.Fatalf("notify.mobile_app_pixel_8 failed: %v", err)
+	}
+
+	ev1 := waitPushEvent()
+	if ev1["message"] != "Motion detected" || ev1["title"] != "Front Door" {
+		t.Fatalf("unexpected push event payload: %#v", ev1)
+	}
+	evData, _ := ev1["data"].(map[string]any)
+	if evData == nil || evData["channel"] != "security" {
+		t.Fatalf("missing push event data: %#v", ev1)
+	}
+	cid1, _ := ev1["hass_confirm_id"].(string)
+	if cid1 == "" {
+		t.Fatal("missing hass_confirm_id in push event")
+	}
+
+	// Confirm receipt via WS.
+	if cRes := callOwner("mobile_app/push_notification_confirm", "webhook_id", whID, "confirm_id", cid1); cRes["success"] != true {
+		t.Fatalf("push_notification_confirm failed: %v", cRes)
+	}
+	if badConfirm := callOwner("mobile_app/push_notification_confirm", "webhook_id", whID, "confirm_id", "nonexistent"); badConfirm["success"] != false || badConfirm["error"].(map[string]any)["code"] != "not_found" {
+		t.Fatalf("expected not_found on bad confirm_id, got %v", badConfirm)
+	}
+
+	// Confirm MobileAppNotifyEntity recorded a timestamp state.
+	stAfterLegacy := in.Hass.States.Get(notifyEntID)
+	if stAfterLegacy == nil || stAfterLegacy.State == "unknown" {
+		t.Fatalf("notify entity state not updated: %v", stAfterLegacy)
+	}
+
+	// 2. Legacy service strips ATTR_TITLE_DEFAULT ("Home Assistant").
+	if _, err := in.Hass.Services.Call(ctx, "notify", "mobile_app_pixel_8", pyval.DictOf(
+		"message", "Default title stripped",
+		"title", "Home Assistant",
+	), core.CallOptions{Blocking: true}); err != nil {
+		t.Fatalf("notify default title failed: %v", err)
+	}
+	ev2 := waitPushEvent()
+	if _, hasTitle := ev2["title"]; hasTitle {
+		t.Fatalf("expected default title stripped, got %#v", ev2)
+	}
+	_ = callOwner("mobile_app/push_notification_confirm", "webhook_id", whID, "confirm_id", ev2["hass_confirm_id"])
+
+	// 3. Call notify.send_message on notify.pixel_8 entity.
+	if _, err := in.Hass.Services.Call(ctx, "notify", "send_message", pyval.DictOf(
+		"entity_id", notifyEntID,
+		"message", "Entity notify msg",
+		"title", "Entity Title",
+	), core.CallOptions{Blocking: true}); err != nil {
+		t.Fatalf("notify.send_message failed: %v", err)
+	}
+	ev3 := waitPushEvent()
+	if ev3["message"] != "Entity notify msg" || ev3["title"] != "Entity Title" {
+		t.Fatalf("notify.send_message payload mismatch: %#v", ev3)
+	}
+	_ = callOwner("mobile_app/push_notification_confirm", "webhook_id", whID, "confirm_id", ev3["hass_confirm_id"])
+
+	// 4. Device action notify Call via script editor + script service.
+	devs := in.Registries.Devices.ForConfigEntry(in.ConfigEntries.Entries(mobileapp.Domain, false, false)[0].EntryID)
+	devID := devs[0].ID
+	scCode, _, scRaw := httpPostJSON(t, base+"/api/config/script/config/mobileapp_dev_action", map[string]any{
+		"alias": "Mobile Dev Notify",
+		"sequence": []any{
+			map[string]any{
+				"device_id": devID,
+				"domain":    "mobile_app",
+				"type":      "notify",
+				"message":   "From device action {{ 1 + 2 }}",
+				"title":     "DevAct",
+			},
+		},
+	}, token)
+	if scCode != 200 {
+		t.Fatalf("script create = %d (%s)", scCode, scRaw)
+	}
+	scDeadline := time.Now().Add(2 * time.Second)
+	for time.Now().Before(scDeadline) && !in.Hass.Services.Has("script", "mobileapp_dev_action") {
+		time.Sleep(10 * time.Millisecond)
+	}
+	if _, err := in.Hass.Services.Call(ctx, "script", "mobileapp_dev_action", nil, core.CallOptions{Blocking: true}); err != nil {
+		t.Fatalf("script.mobileapp_dev_action failed: %v", err)
+	}
+	ev4 := waitPushEvent()
+	if ev4["message"] != "From device action 3" || ev4["title"] != "DevAct" {
+		t.Fatalf("device_action notify event mismatch: %#v", ev4)
+	}
+	_ = callOwner("mobile_app/push_notification_confirm", "webhook_id", whID, "confirm_id", ev4["hass_confirm_id"])
+
+	// Verify local WS channel never contacted cloud push relay.
+	if cloudHits.Load() != 0 {
+		t.Fatalf("expected 0 cloud hits when WS channel confirmed, got %d", cloudHits.Load())
+	}
+
+	// Unsubscribe WS channel so next send falls back to cloud push path.
+	unsub := callOwner("unsubscribe_events", "subscription", subID)
+	if unsub["success"] != true {
+		t.Fatalf("unsubscribe failed: %v", unsub)
+	}
+
+	// With default AllowCloudPush=false, calling notify.send_message must NOT contact cloudRelay and must error.
+	if _, err := in.Hass.Services.Call(ctx, "notify", "send_message", pyval.DictOf(
+		"entity_id", notifyEntID,
+		"message", "Blocked cloud push",
+	), core.CallOptions{Blocking: true}); err == nil {
+		t.Fatal("expected error when cloud push disabled and no WS channel connected")
+	}
+	if cloudHits.Load() != 0 {
+		t.Fatalf("cloud relay called while AllowCloudPush=false (%d hits)", cloudHits.Load())
+	}
+
+	// Save last timestamp before restart, then restart with MobileAppPush: true.
+	savedTS := in.Hass.States.Get(notifyEntID).State
+	in.Stop(context.Background())
+
+	in2, err := Start(Options{ConfigDir: d.dir, HTTP: true, MobileAppPush: true})
+	if err != nil {
+		t.Fatalf("Start restart with MobileAppPush: %v", err)
+	}
+	defer in2.Stop(context.Background())
+
+	if restored := in2.Hass.States.Get(notifyEntID); restored == nil || restored.State != savedTS {
+		t.Fatalf("restored notify state = %v, want %s", restored, savedTS)
+	}
+	if !in2.Hass.Services.Has("notify", "mobile_app_pixel_8") {
+		t.Fatal("notify.mobile_app_pixel_8 missing after restart")
+	}
+
+	// Now with MobileAppPush=true, notify.mobile_app_pixel_8 delivers to cloudRelay.
+	if _, err := in2.Hass.Services.Call(ctx, "notify", "mobile_app_pixel_8", pyval.DictOf(
+		"message", "Cloud push works",
+		"title", "Relay",
+	), core.CallOptions{Blocking: true}); err != nil {
+		t.Fatalf("cloud push notify.mobile_app_pixel_8 failed: %v", err)
+	}
+	if cloudHits.Load() != 1 {
+		t.Fatalf("cloudHits = %d, want 1", cloudHits.Load())
+	}
+	cloudMu.Lock()
+	cb := cloudBodies[0]
+	cloudMu.Unlock()
+	ri, _ := cb["registration_info"].(map[string]any)
+	if cb["push_token"] != "fcm-token-9b" || cb["message"] != "Cloud push works" || ri["webhook_id"] != whID {
+		t.Fatalf("unexpected cloud relay payload: %#v", cb)
 	}
 }

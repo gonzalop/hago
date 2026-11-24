@@ -3,6 +3,7 @@ package mobileapp
 import (
 	"context"
 	"log/slog"
+	"net/http"
 	"slices"
 	"strings"
 	"sync"
@@ -11,6 +12,7 @@ import (
 	"github.com/gonzalop/hago/internal/collection"
 	"github.com/gonzalop/hago/internal/components/deviceautomation"
 	"github.com/gonzalop/hago/internal/components/devicetracker"
+	"github.com/gonzalop/hago/internal/components/notify"
 	"github.com/gonzalop/hago/internal/components/person"
 	"github.com/gonzalop/hago/internal/components/webhook"
 	"github.com/gonzalop/hago/internal/configentries"
@@ -23,6 +25,7 @@ import (
 	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/storage"
 	"github.com/gonzalop/hago/internal/template"
+	"github.com/gonzalop/hago/internal/wsapi"
 )
 
 // Options configures the mobile_app integration.
@@ -33,12 +36,15 @@ type Options struct {
 	Entities         *entity.Manager
 	Webhooks         *webhook.Webhooks
 	HTTP             *httpapi.Server
+	WS               *wsapi.API
 	Persons          *collection.Collection
 	Templates        *template.Env
 	DeviceAutomation *deviceautomation.Env
 	Config           *coreconfig.Config
 	InstanceID       string
 	ThemeColor       func() string
+	AllowCloudPush   bool
+	PushHTTPClient   *http.Client
 	Log              *slog.Logger
 }
 
@@ -56,6 +62,7 @@ type entryRuntime struct {
 	platforms map[string]*entity.Platform
 	entities  map[string]map[string]sensorUpdatable
 	tracker   *mobileTracker
+	notifyEnt *mobileNotifyEntity
 }
 
 func newEntryRuntime(m *MobileApp, entry *configentries.Entry, dev *registry.DeviceEntry, webhookID string) *entryRuntime {
@@ -96,6 +103,27 @@ func (rt *entryRuntime) getTracker() *mobileTracker {
 	t := rt.tracker
 	rt.mu.Unlock()
 	return t
+}
+
+func (rt *entryRuntime) setNotifyEntity(n *mobileNotifyEntity) {
+	rt.mu.Lock()
+	rt.notifyEnt = n
+	rt.mu.Unlock()
+}
+
+func (rt *entryRuntime) clearNotifyEntity(n *mobileNotifyEntity) {
+	rt.mu.Lock()
+	if rt.notifyEnt == n {
+		rt.notifyEnt = nil
+	}
+	rt.mu.Unlock()
+}
+
+func (rt *entryRuntime) getNotifyEntity() *mobileNotifyEntity {
+	rt.mu.Lock()
+	n := rt.notifyEnt
+	rt.mu.Unlock()
+	return n
 }
 
 func (rt *entryRuntime) registerEntity(typ, uniqueID string, e sensorUpdatable) {
@@ -139,6 +167,12 @@ type MobileApp struct {
 	deletedIDs         []string
 	liveActivityTokens map[string]any
 	pendingUpdates     map[string]map[string]*pyval.Dict
+
+	pushMu       sync.Mutex
+	pushChannels map[string]*pushChannel
+
+	notifyMu          sync.Mutex
+	registeredTargets map[string]string
 }
 
 // Setup registers the mobile_app integration, HTTP registration view, logbook describers,
@@ -163,7 +197,11 @@ func Setup(o Options) (*MobileApp, error) {
 			attrSensorTypeSensor: make(map[string]*pyval.Dict),
 			attrSensorTypeBinary: make(map[string]*pyval.Dict),
 		},
+		pushChannels:      make(map[string]*pushChannel),
+		registeredTargets: make(map[string]string),
 	}
+	m.NotifyReload = m.reloadNotifyServices
+	m.NotifyServiceForWebhook = m.serviceForWebhook
 
 	if o.Hass != nil {
 		m.store = storage.New(o.Hass, storageVersion, storageMinorVersion, storageKey, storage.Options{})
@@ -215,6 +253,7 @@ func Setup(o Options) (*MobileApp, error) {
 					return m.setupSensorPlatform(ctx, entry, p, attrSensorTypeBinary)
 				},
 				devicetracker.Domain: m.setupDeviceTrackerPlatform,
+				notify.Domain:        m.setupNotifyPlatform,
 				attrSensorTypeSensor: func(ctx context.Context, entry *configentries.Entry, p *entity.Platform) error {
 					return m.setupSensorPlatform(ctx, entry, p, attrSensorTypeSensor)
 				},
@@ -225,6 +264,7 @@ func Setup(o Options) (*MobileApp, error) {
 	if err := m.registerHTTPViews(o.HTTP); err != nil {
 		return nil, err
 	}
+	m.registerWSCommands(o.WS)
 	registerLogbook(o.Hass)
 	m.registerDeviceActions(o.DeviceAutomation)
 
@@ -280,6 +320,7 @@ func (m *MobileApp) setupEntry(ctx context.Context, entry *configentries.Entry) 
 		if err := m.o.ConfigEntries.ForwardSetups(ctx, entry, []string{
 			attrSensorTypeBinary,
 			devicetracker.Domain,
+			notify.Domain,
 			attrSensorTypeSensor,
 		}); err != nil {
 			return err
@@ -297,10 +338,14 @@ func (m *MobileApp) unloadEntry(ctx context.Context, entry *configentries.Entry)
 		_ = m.o.ConfigEntries.UnloadPlatforms(ctx, entry, []string{
 			attrSensorTypeBinary,
 			devicetracker.Domain,
+			notify.Domain,
 			attrSensorTypeSensor,
 		})
 	}
 	webhookID := strField(entry.Data(), confWebhook)
+	if ch := m.pushChannelForWebhook(webhookID); ch != nil {
+		ch.teardown()
+	}
 	if m.o.Webhooks != nil && webhookID != "" {
 		m.o.Webhooks.Unregister(webhookID)
 	}
@@ -525,18 +570,7 @@ func (m *MobileApp) supportsPush(webhookID string) bool {
 	if rt == nil {
 		return false
 	}
-	appDataVal, ok := rt.entry.Data().GetStr(attrAppData)
-	if !ok {
-		return false
-	}
-	appData, ok := appDataVal.(*pyval.Dict)
-	if !ok || appData == nil {
-		return false
-	}
-	_, hasToken := appData.GetStr(attrPushToken)
-	_, hasURL := appData.GetStr(attrPushURL)
-	_, hasWS := appData.GetStr(attrPushWSChannel)
-	return (hasToken && hasURL) || hasWS
+	return appDataSupportsPush(dictField(rt.entry.Data(), attrAppData))
 }
 
 func genSensorUniqueID(webhookID, sensorUniqueID string) string {

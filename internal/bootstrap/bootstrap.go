@@ -52,6 +52,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/mobileapp"
 	"github.com/gonzalop/hago/internal/components/mqtt"
 	"github.com/gonzalop/hago/internal/components/network"
+	"github.com/gonzalop/hago/internal/components/notify"
 	"github.com/gonzalop/hago/internal/components/onboarding"
 	"github.com/gonzalop/hago/internal/components/persistentnotification"
 	"github.com/gonzalop/hago/internal/components/person"
@@ -170,6 +171,9 @@ type Options struct {
 	// Recorder sets up the recorder when the config has recorder or
 	// default_config (needs HTTP, for its notifications).
 	Recorder bool
+	// MobileAppPush enables outbound HTTP requests to mobile_app cloud push
+	// relays (disabled by default; local WS push still works when false).
+	MobileAppPush bool
 }
 
 // Start loads the config dir and starts the instance. The config dir is
@@ -557,12 +561,14 @@ func Start(o Options) (*Instance, error) {
 			Entities:         m,
 			Webhooks:         in.Webhooks,
 			HTTP:             srv,
+			WS:               in.WS,
 			Persons:          persons,
 			Templates:        templates,
 			DeviceAutomation: daEnv,
 			Config:           cfg,
 			InstanceID:       id,
 			ThemeColor:       func() string { return in.Frontend.ThemeColor() },
+			AllowCloudPush:   o.MobileAppPush && !o.Offline,
 			Log:              o.Log,
 		}); err != nil {
 			in.Stop(context.Background())
@@ -570,6 +576,10 @@ func Start(o Options) (*Instance, error) {
 		}
 		if _, hasMA := yamlCfg.Data.GetStr(mobileapp.Domain); hasDefaultCfg || hasMA || len(entries.Entries(mobileapp.Domain, false, false)) > 0 {
 			extra = append(extra, mobileapp.Domain)
+			if m.Component(notify.Domain) == nil {
+				notify.Setup(m)
+				extra = append(extra, notify.Domain)
+			}
 		}
 		// The entity domains with a section, and their platform entries
 		// (a platform's integration, such as template, is set up first).
