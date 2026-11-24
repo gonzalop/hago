@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -175,13 +176,7 @@ func (s *service) authenticate(w http.ResponseWriter, r *http.Request) bool {
 	}
 	if q := r.URL.Query().Get("token"); q != "" {
 		s.mu.RLock()
-		ok := false
-		for _, t := range s.tokens {
-			if q == t {
-				ok = true
-				break
-			}
-		}
+		ok := slices.Contains(s.tokens, q)
 		s.mu.RUnlock()
 		if ok {
 			return true
