@@ -112,3 +112,47 @@ func TestSubscribeTriggerAndConditionPlatforms(t *testing.T) {
 		}
 	}
 }
+
+func TestIntegrationDescriptionsShape(t *testing.T) {
+	v, err := integrationDescriptions()
+	if err != nil {
+		t.Fatalf("integrationDescriptions: %v", err)
+	}
+	d, ok := v.(*pyval.Dict)
+	if !ok {
+		t.Fatalf("got %T, want *pyval.Dict", v)
+	}
+	coreVal, ok := d.GetStr("core")
+	if !ok {
+		t.Fatal("missing core key")
+	}
+	coreDict, ok := coreVal.(*pyval.Dict)
+	if !ok {
+		t.Fatalf("core = %T, want *pyval.Dict", coreVal)
+	}
+	intVal, _ := coreDict.GetStr("integration")
+	intDict, ok := intVal.(*pyval.Dict)
+	if !ok {
+		t.Fatalf("core.integration = %T, want *pyval.Dict", intVal)
+	}
+	for _, dom := range []string{"mqtt", "zwave_js"} {
+		if _, ok := intDict.GetStr(dom); !ok {
+			t.Errorf("core.integration missing %q", dom)
+		}
+	}
+	customVal, ok := d.GetStr("custom")
+	if !ok {
+		t.Fatal("missing custom key")
+	}
+	customDict, ok := customVal.(*pyval.Dict)
+	if !ok {
+		t.Fatalf("custom = %T, want *pyval.Dict", customVal)
+	}
+	for _, k := range []string{"integration", "helper"} {
+		if sub, ok := customDict.GetStr(k); !ok {
+			t.Errorf("custom missing %q", k)
+		} else if _, ok := sub.(*pyval.Dict); !ok {
+			t.Errorf("custom.%s = %T, want *pyval.Dict", k, sub)
+		}
+	}
+}

@@ -535,9 +535,20 @@ func handleSetupInfo(c *Conn, m *Msg) error {
 	return nil
 }
 
-// integrationDescriptions is the parsed generated/integrations.json.
+// integrationDescriptions is async_get_integration_descriptions:
+// {"core": generated/integrations.json, "custom": {"integration": {}, "helper": {}}}.
 var integrationDescriptions = sync.OnceValues(func() (any, error) {
-	return pyval.FromJSON(metadata.IntegrationDescriptions())
+	coreFlows, err := pyval.FromJSON(metadata.IntegrationDescriptions())
+	if err != nil {
+		return nil, err
+	}
+	return pyval.DictOf(
+		"core", coreFlows,
+		"custom", pyval.DictOf(
+			"integration", pyval.NewDict(),
+			"helper", pyval.NewDict(),
+		),
+	), nil
 })
 
 // handleIntegrationDescriptions is handle_integration_descriptions;
