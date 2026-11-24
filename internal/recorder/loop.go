@@ -2,6 +2,7 @@ package recorder
 
 import (
 	"bufio"
+	"context"
 	"fmt"
 	"os"
 	"strconv"
@@ -143,8 +144,7 @@ func (r *Recorder) stopListeners() {
 // loop is _run_event_loop with the periodic tasks of
 // _async_setup_periodic_tasks.
 //
-// shortcut: the timers run on the wall clock (HA: the event loop's), and
-// lock_database (backups) is not implemented.
+// shortcut: the timers run on the wall clock (HA: the event loop's).
 func (r *Recorder) loop() {
 	stop := make(chan struct{})
 	defer close(stop)
@@ -192,6 +192,9 @@ func (r *Recorder) loop() {
 			case syncTask:
 				r.w.commit()
 				close(x.done)
+			case databaseLockTask:
+				r.w.commit()
+				r.runLockDatabase(x)
 			case renameTask:
 				r.w.rename(x.old, x.new)
 			case keepAliveTask:
@@ -252,6 +255,52 @@ func (r *Recorder) adjustLRU() {
 	}
 	if n := r.o.EntityCount() * 2; n > 0 {
 		r.w.attrIDs.grow(n)
+	}
+}
+
+func (r *Recorder) runLockDatabase(t databaseLockTask) {
+	conn, err := r.db.Conn(r.ctx)
+	if err != nil {
+		t.locked <- err
+		return
+	}
+	defer func() { _ = conn.Close() }()
+
+	if _, err := conn.ExecContext(r.ctx, "PRAGMA wal_checkpoint(TRUNCATE);"); err != nil {
+		t.locked <- err
+		return
+	}
+	if _, err := conn.ExecContext(r.ctx, "BEGIN IMMEDIATE;"); err != nil {
+		t.locked <- err
+		return
+	}
+	defer func() {
+		endCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		_, _ = conn.ExecContext(endCtx, "END;")
+		cancel()
+	}()
+
+	r.log.Debug("Lock database", "logger", loggerUtil)
+	t.locked <- nil
+
+	tick := time.NewTicker(dbLockQueueCheckInterval)
+	defer tick.Stop()
+	for {
+		select {
+		case <-t.unlock:
+			r.log.Debug("Unlock database", "logger", loggerUtil)
+			return
+		case <-r.stopping:
+			r.log.Debug("Unlock database on shutdown", "logger", loggerUtil)
+			return
+		case <-tick.C:
+			if n := r.q.len(); n >= maxQueueBacklog {
+				r.log.Warn("Database queue backlog exceeded limit while locked for backup; releasing lock",
+					"logger", loggerCore, "backlog", n)
+				t.queueOverflow.Store(true)
+				return
+			}
+		}
 	}
 }
 

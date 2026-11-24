@@ -8,6 +8,7 @@ import (
 	"maps"
 	"slices"
 	"strings"
+	"sync/atomic"
 	"time"
 
 	"github.com/gonzalop/hago/internal/core"
@@ -57,6 +58,13 @@ type (
 	syncTask struct{ done chan struct{} }
 	// renameTask is UpdateStatesMetadataTask.
 	renameTask struct{ old, new string }
+	// databaseLockTask checkpoints the WAL and holds BEGIN IMMEDIATE until
+	// unlock is closed (DatabaseLockTask).
+	databaseLockTask struct {
+		locked        chan error
+		unlock        chan struct{}
+		queueOverflow *atomic.Bool
+	}
 )
 
 // Rows of the session. id is set when the row is flushed.

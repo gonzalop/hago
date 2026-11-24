@@ -12,6 +12,8 @@ import (
 	"time"
 
 	"github.com/gonzalop/hago/internal/bootstrap"
+	"github.com/gonzalop/hago/internal/compat"
+	"github.com/gonzalop/hago/internal/components/backup"
 )
 
 func envBool(name string) bool {
@@ -33,6 +35,11 @@ func runServe(args []string) error {
 	}
 	level := new(slog.LevelVar) // INFO
 	log := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: level}))
+	if restored, err := backup.ApplyPendingRestore(fs.Arg(0), compat.HAVersion); err != nil {
+		log.Error("Pending backup restore failed", "error", err)
+	} else if restored {
+		log.Info("Restored pending backup before startup", "config_dir", fs.Arg(0))
+	}
 	o := bootstrap.Options{ConfigDir: fs.Arg(0), Log: log, LogLevel: level, HTTP: true, FrontendDir: *frontendDir, Recorder: true, MobileAppPush: *mobileAppPush}
 	if *demo {
 		o.Setup = setupDemo

@@ -121,6 +121,9 @@ type Recorder struct {
 	// dbMu guards db for the readers outside the recorder goroutine (the
 	// history queries); the recorder goroutine is the only writer.
 	dbMu sync.RWMutex
+	// lockMu guards lockTask for backup database write locking.
+	lockMu   sync.Mutex
+	lockTask *databaseLockTask
 	// oldest is StatesManager.oldest_ts (nil: none).
 	oldestMu sync.Mutex
 	oldest   *float64
@@ -235,6 +238,82 @@ func (r *Recorder) Flush(ctx context.Context) bool {
 	case <-ctx.Done():
 	}
 	return false
+}
+
+const dbLockQueueCheckInterval = 1 * time.Second
+
+// LockDatabase flushes pending writes, checkpoints the SQLite WAL, and holds
+// a SQLite write lock (BEGIN IMMEDIATE) until UnlockDatabase is called. Non-SQLite
+// dialects are no-ops returning nil.
+func (r *Recorder) LockDatabase(ctx context.Context) error {
+	if !r.WaitReady(ctx) {
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
+		return errors.New("recorder database not ready")
+	}
+	if r.DialectName() != "sqlite" {
+		return nil
+	}
+
+	r.lockMu.Lock()
+	if r.lockTask != nil {
+		r.lockMu.Unlock()
+		return errors.New("database already locked")
+	}
+	task := &databaseLockTask{
+		locked:        make(chan error, 1),
+		unlock:        make(chan struct{}),
+		queueOverflow: &atomic.Bool{},
+	}
+	r.lockTask = task
+	r.lockMu.Unlock()
+
+	r.q.put(*task)
+
+	select {
+	case err := <-task.locked:
+		if err != nil {
+			r.lockMu.Lock()
+			if r.lockTask == task {
+				r.lockTask = nil
+			}
+			r.lockMu.Unlock()
+		}
+		return err
+	case <-r.done:
+		r.lockMu.Lock()
+		if r.lockTask == task {
+			r.lockTask = nil
+		}
+		r.lockMu.Unlock()
+		return errors.New("recorder stopped while locking database")
+	case <-ctx.Done():
+		close(task.unlock)
+		r.lockMu.Lock()
+		if r.lockTask == task {
+			r.lockTask = nil
+		}
+		r.lockMu.Unlock()
+		return fmt.Errorf("could not lock database: %w", ctx.Err())
+	}
+}
+
+// UnlockDatabase releases the backup write lock held by LockDatabase. It
+// reports whether the lock remained intact throughout without queue overflow.
+func (r *Recorder) UnlockDatabase() bool {
+	if r.DialectName() != "sqlite" {
+		return true
+	}
+	r.lockMu.Lock()
+	task := r.lockTask
+	r.lockTask = nil
+	r.lockMu.Unlock()
+	if task == nil {
+		return false
+	}
+	close(task.unlock)
+	return !task.queueOverflow.Load()
 }
 
 func (r *Recorder) setReady(ok bool) {
