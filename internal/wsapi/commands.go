@@ -64,7 +64,7 @@ func (a *API) registerCore() {
 		{Type: "manifest/list", Async: true, Fields: []schema.Field{
 			schema.F(schema.Optional("integrations"), schema.ListOf(str))}, Handler: a.handleManifestList},
 		{Type: "manifest/get", Async: true, Fields: []schema.Field{
-			schema.F(schema.Required("integration"), str)}, Handler: handleManifestGet},
+			schema.F(schema.Required("integration"), str)}, Handler: a.handleManifestGet},
 		{Type: "integration/setup_info", Handler: handleSetupInfo},
 		{Type: "integration/descriptions", Admin: true, Async: true, Handler: handleIntegrationDescriptions},
 		{Type: "integration/wait", Async: true, Fields: []schema.Field{
@@ -496,17 +496,32 @@ func (a *API) handleManifestList(c *Conn, m *Msg) error {
 	for _, d := range domains {
 		if mf, ok := manifest(d); ok {
 			out.Items = append(out.Items, mf)
-		} else {
-			c.Log.Error("Unable to get manifest for integration " + d + ": Integration '" + d + "' not found.")
+			continue
 		}
+		if a.manifestFallback != nil {
+			if mf, ok, err := a.manifestFallback(context.Background(), d); err == nil && ok && mf != nil {
+				out.Items = append(out.Items, mf)
+				continue
+			}
+		}
+		c.Log.Error("Unable to get manifest for integration " + d + ": Integration '" + d + "' not found.")
 	}
 	c.SendResult(m.ID, out)
 	return nil
 }
 
-func handleManifestGet(c *Conn, m *Msg) error {
-	mf, ok := manifest(m.Str("integration"))
-	if !ok {
+func (a *API) handleManifestGet(c *Conn, m *Msg) error {
+	domain := m.Str("integration")
+	mf, ok := manifest(domain)
+	if !ok && a.manifestFallback != nil {
+		var err error
+		mf, ok, err = a.manifestFallback(context.Background(), domain)
+		if err != nil {
+			c.Log.Debug("Sidecar manifest fallback failed", "domain", domain, "error", err)
+			ok = false
+		}
+	}
+	if !ok || mf == nil {
 		c.SendError(m.ID, ErrNotFound, "Integration not found")
 		return nil
 	}

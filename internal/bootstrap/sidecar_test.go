@@ -1,15 +1,24 @@
 package bootstrap
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"fmt"
 	"io"
 	"log/slog"
+	"maps"
 	"net"
+	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
+	"strings"
+	"sync"
 	"testing"
 	"time"
+
+	"github.com/coder/websocket"
 
 	"github.com/gonzalop/hago/internal/checkconfig"
 	"github.com/gonzalop/hago/internal/components/sidecar"
@@ -223,5 +232,489 @@ func TestSidecarCheckConfigBootstrapAndRestartPersistence(t *testing.T) {
 	}()
 	if st := in3.Hass.States.Get("light.dining_lamp"); st == nil || st.State != "unavailable" {
 		t.Fatalf("light.dining_lamp while sidecar down = %+v, want unavailable", st)
+	}
+}
+
+func TestSidecarFlowsEntriesAndMetadataE2E(t *testing.T) {
+	fs := client.NewFakeServer("secret-token")
+	t.Cleanup(fs.Close)
+	fs.OnWS("config/area_registry/list", func(_ map[string]any) (any, *client.FakeWSError) { return []any{}, nil })
+	fs.OnWS("config/device_registry/list", func(_ map[string]any) (any, *client.FakeWSError) { return []any{}, nil })
+	fs.OnWS("config/entity_registry/list", func(_ map[string]any) (any, *client.FakeWSError) { return []any{}, nil })
+	fs.OnWS("get_services", func(_ map[string]any) (any, *client.FakeWSError) { return map[string]any{}, nil })
+	fs.OnSubscribe("subscribe_events", func(_ int64, _ map[string]any) ([]any, *client.FakeWSError) { return nil, nil })
+	fs.OnSubscribe("subscribe_entities", func(_ int64, _ map[string]any) ([]any, *client.FakeWSError) {
+		return []any{map[string]any{"a": map[string]any{}}}, nil
+	})
+	fs.OnSubscribe("config_entries/subscribe", func(_ int64, _ map[string]any) ([]any, *client.FakeWSError) { return nil, nil })
+	fs.OnSubscribe("config_entries/flow/subscribe", func(_ int64, _ map[string]any) ([]any, *client.FakeWSError) { return nil, nil })
+
+	var mu sync.Mutex
+	var manifestHits, transHits, iconHits int
+	fs.OnWS("manifest/get", func(args map[string]any) (any, *client.FakeWSError) {
+		integ, _ := args["integration"].(string)
+		mu.Lock()
+		manifestHits++
+		mu.Unlock()
+		if integ == "custom_hub" {
+			return map[string]any{
+				"domain":           "custom_hub",
+				"name":             "Custom Hub",
+				"integration_type": "hub",
+				"config_flow":      true,
+				"is_built_in":      false,
+			}, nil
+		}
+		return nil, &client.FakeWSError{Code: "not_found", Message: "Integration not found"}
+	})
+	fs.OnWS("frontend/get_translations", func(args map[string]any) (any, *client.FakeWSError) {
+		cat, _ := args["category"].(string)
+		integs, _ := args["integration"].([]any)
+		mu.Lock()
+		transHits++
+		mu.Unlock()
+		res := map[string]any{}
+		for _, v := range integs {
+			d, _ := v.(string)
+			if d == "custom_hub" && cat == "title" {
+				res["component.custom_hub.title"] = "Custom Hub"
+			}
+			if d == "custom_hub" && cat == "config" {
+				res["component.custom_hub.config.step.user.title"] = "Configure Custom Hub"
+			}
+		}
+		return map[string]any{"resources": res}, nil
+	})
+	fs.OnWS("frontend/get_icons", func(args map[string]any) (any, *client.FakeWSError) {
+		cat, _ := args["category"].(string)
+		integs, _ := args["integration"].([]any)
+		mu.Lock()
+		iconHits++
+		mu.Unlock()
+		res := map[string]any{}
+		for _, v := range integs {
+			d, _ := v.(string)
+			if d == "custom_hub" && cat == "services" {
+				res["custom_hub"] = map[string]any{"sync": map[string]any{"service": "mdi:sync"}}
+			}
+		}
+		return map[string]any{"resources": res}, nil
+	})
+
+	scEntry := map[string]any{
+		"entry_id":             "sc_hub_1",
+		"domain":               "custom_hub",
+		"title":                "Main Hub",
+		"source":               "user",
+		"state":                "loaded",
+		"supports_options":     true,
+		"supports_unload":      true,
+		"supports_reconfigure": true,
+		"disabled_by":          nil,
+		"num_subentries":       float64(1),
+	}
+	discFlow := map[string]any{
+		"flow_id":     "sc_disc_1",
+		"handler":     "custom_hub",
+		"type":        "form",
+		"step_id":     "confirm",
+		"data_schema": []any{},
+		"context":     map[string]any{"source": "zeroconf", "unique_id": "hub_uid_1"},
+	}
+
+	fs.OnWS("config_entries/get", func(_ map[string]any) (any, *client.FakeWSError) {
+		mu.Lock()
+		defer mu.Unlock()
+		return []any{scEntry}, nil
+	})
+	fs.OnWS("config_entries/get_single", func(args map[string]any) (any, *client.FakeWSError) {
+		if args["entry_id"] == "sc_hub_1" {
+			mu.Lock()
+			defer mu.Unlock()
+			return map[string]any{"config_entry": scEntry}, nil
+		}
+		return nil, &client.FakeWSError{Code: "not_found", Message: "Config entry not found"}
+	})
+	fs.OnWS("config_entries/update", func(args map[string]any) (any, *client.FakeWSError) {
+		mu.Lock()
+		if t, ok := args["title"].(string); ok {
+			scEntry["title"] = t
+		}
+		cp := make(map[string]any, len(scEntry))
+		maps.Copy(cp, scEntry)
+		mu.Unlock()
+		return map[string]any{"config_entry": cp, "require_restart": false}, nil
+	})
+	fs.OnWS("config_entries/disable", func(args map[string]any) (any, *client.FakeWSError) {
+		mu.Lock()
+		scEntry["disabled_by"] = args["disabled_by"]
+		mu.Unlock()
+		return map[string]any{"require_restart": false}, nil
+	})
+	fs.OnWS("config_entries/subentries/list", func(_ map[string]any) (any, *client.FakeWSError) {
+		return []any{map[string]any{
+			"subentry_id":   "sub_1",
+			"subentry_type": "device",
+			"title":         "Sub A",
+			"unique_id":     "sub_uid_1",
+		}}, nil
+	})
+	var subUpdated string
+	var subDeleted string
+	fs.OnWS("config_entries/subentries/update", func(args map[string]any) (any, *client.FakeWSError) {
+		subID, _ := args["subentry_id"].(string)
+		title, _ := args["title"].(string)
+		mu.Lock()
+		subUpdated = subID + ":" + title
+		mu.Unlock()
+		return nil, nil
+	})
+	fs.OnWS("config_entries/subentries/delete", func(args map[string]any) (any, *client.FakeWSError) {
+		subID, _ := args["subentry_id"].(string)
+		mu.Lock()
+		subDeleted = subID
+		mu.Unlock()
+		return nil, nil
+	})
+	fs.OnWS("config_entries/flow/progress", func(_ map[string]any) (any, *client.FakeWSError) {
+		return []any{discFlow}, nil
+	})
+	var ignoredFlow string
+	fs.OnWS("config_entries/ignore_flow", func(args map[string]any) (any, *client.FakeWSError) {
+		fid, _ := args["flow_id"].(string)
+		mu.Lock()
+		ignoredFlow = fid
+		mu.Unlock()
+		return nil, nil
+	})
+
+	fs.OnHTTP("GET", "/api/config/config_entries/flow_handlers", func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Query().Get("type") == "helper" {
+			_ = json.NewEncoder(w).Encode([]string{})
+			return
+		}
+		_ = json.NewEncoder(w).Encode([]string{"custom_hub", "sun"})
+	})
+	fs.OnHTTP("POST", "/api/config/config_entries/flow", func(w http.ResponseWriter, r *http.Request) {
+		var p map[string]any
+		_ = json.NewDecoder(r.Body).Decode(&p)
+		if p["entry_id"] == "sc_hub_1" {
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"flow_id": "sc_reconf_1",
+				"handler": "custom_hub",
+				"type":    "form",
+				"step_id": "reconfigure",
+			})
+			return
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"flow_id": "sc_cfg_1",
+			"handler": p["handler"],
+			"type":    "form",
+			"step_id": "user",
+		})
+	})
+	fs.OnHTTP("POST", "/api/config/config_entries/flow/sc_cfg_1", func(w http.ResponseWriter, r *http.Request) {
+		var p map[string]any
+		_ = json.NewDecoder(r.Body).Decode(&p)
+		if p["host"] == "bad" {
+			w.WriteHeader(http.StatusBadRequest)
+			_ = json.NewEncoder(w).Encode(map[string]any{"errors": map[string]any{"host": "cannot_connect"}})
+			return
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"flow_id": "sc_cfg_1",
+			"handler": "custom_hub",
+			"type":    "create_entry",
+			"title":   "Hub Two",
+			"result": map[string]any{
+				"entry_id": "sc_hub_2",
+				"domain":   "custom_hub",
+				"title":    "Hub Two",
+				"source":   "user",
+				"state":    "loaded",
+			},
+		})
+	})
+	fs.OnHTTP("POST", "/api/config/config_entries/options/flow", func(w http.ResponseWriter, _ *http.Request) {
+		_ = json.NewEncoder(w).Encode(map[string]any{"flow_id": "sc_opt_1", "handler": "sc_hub_1", "type": "form", "step_id": "init"})
+	})
+	fs.OnHTTP("POST", "/api/config/config_entries/options/flow/sc_opt_1", func(w http.ResponseWriter, _ *http.Request) {
+		_ = json.NewEncoder(w).Encode(map[string]any{"flow_id": "sc_opt_1", "handler": "sc_hub_1", "type": "create_entry"})
+	})
+	var subHandlerSeen []any
+	fs.OnHTTP("POST", "/api/config/config_entries/subentries/flow", func(w http.ResponseWriter, r *http.Request) {
+		var p map[string]any
+		_ = json.NewDecoder(r.Body).Decode(&p)
+		mu.Lock()
+		subHandlerSeen, _ = p["handler"].([]any)
+		mu.Unlock()
+		_ = json.NewEncoder(w).Encode(map[string]any{"flow_id": "sc_subflow_1", "type": "form", "step_id": "user"})
+	})
+	fs.OnHTTP("POST", "/api/config/config_entries/entry/sc_hub_1/reload", func(w http.ResponseWriter, _ *http.Request) {
+		_ = json.NewEncoder(w).Encode(map[string]any{"require_restart": false})
+	})
+	fs.OnHTTP("DELETE", "/api/config/config_entries/entry/sc_hub_2", func(w http.ResponseWriter, _ *http.Request) {
+		_ = json.NewEncoder(w).Encode(map[string]any{"require_restart": false})
+	})
+
+	yaml := fmt.Sprintf("sidecar:\n  url: %s\n  token: secret-token\n", fs.URL())
+	_, base := httpInstance(t, wsStorageKeys, yaml)
+	token := wsLogin(t, base, "https://hago.test/", "owner", "hago-golden-password")
+
+	httpJSON := func(method, path string, body any) (int, map[string]any, []any) {
+		t.Helper()
+		var rd io.Reader
+		if body != nil {
+			b, _ := json.Marshal(body)
+			rd = bytes.NewReader(b)
+		}
+		req, _ := http.NewRequest(method, base+path, rd)
+		req.Header.Set("Authorization", "Bearer "+token)
+		if body != nil {
+			req.Header.Set("Content-Type", "application/json")
+		}
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		raw, _ := io.ReadAll(resp.Body)
+		_ = resp.Body.Close()
+		var m map[string]any
+		var l []any
+		_ = json.Unmarshal(raw, &m)
+		_ = json.Unmarshal(raw, &l)
+		return resp.StatusCode, m, l
+	}
+
+	// 1. flow_handlers union includes custom_hub (and keeps sun out).
+	st, _, handlers := httpJSON(http.MethodGet, "/api/config/config_entries/flow_handlers", nil)
+	if st != http.StatusOK {
+		t.Fatalf("flow_handlers status = %d", st)
+	}
+	var handlerStrs []string
+	for _, h := range handlers {
+		handlerStrs = append(handlerStrs, h.(string))
+	}
+	if !slices.Contains(handlerStrs, "custom_hub") || slices.Contains(handlerStrs, "sun") {
+		t.Fatalf("flow_handlers = %v", handlerStrs)
+	}
+
+	// 2. Proxied config flow (400 validation error + create_entry), reconfigure, options, subentries.
+	st, body, _ := httpJSON(http.MethodPost, "/api/config/config_entries/flow", map[string]any{"handler": "custom_hub"})
+	if st != http.StatusOK || body["flow_id"] != "sc_cfg_1" {
+		t.Fatalf("init config flow = (%d, %v)", st, body)
+	}
+	st, body, _ = httpJSON(http.MethodPost, "/api/config/config_entries/flow/sc_cfg_1", map[string]any{"host": "bad"})
+	if st != http.StatusBadRequest {
+		t.Fatalf("bad step status = %d, want 400 (%v)", st, body)
+	}
+	st, body, _ = httpJSON(http.MethodPost, "/api/config/config_entries/flow/sc_cfg_1", map[string]any{"host": "good"})
+	if st != http.StatusOK || body["type"] != "create_entry" {
+		t.Fatalf("finish config flow = (%d, %v)", st, body)
+	}
+	st, body, _ = httpJSON(http.MethodPost, "/api/config/config_entries/flow", map[string]any{"handler": "custom_hub", "entry_id": "sc_hub_1"})
+	if st != http.StatusOK || body["flow_id"] != "sc_reconf_1" {
+		t.Fatalf("reconfigure flow = (%d, %v)", st, body)
+	}
+	st, body, _ = httpJSON(http.MethodPost, "/api/config/config_entries/options/flow", map[string]any{"handler": "sc_hub_1"})
+	if st != http.StatusOK || body["flow_id"] != "sc_opt_1" {
+		t.Fatalf("options flow init = (%d, %v)", st, body)
+	}
+	st, body, _ = httpJSON(http.MethodPost, "/api/config/config_entries/options/flow/sc_opt_1", map[string]any{})
+	if st != http.StatusOK || body["type"] != "create_entry" {
+		t.Fatalf("options flow step = (%d, %v)", st, body)
+	}
+	st, body, _ = httpJSON(http.MethodPost, "/api/config/config_entries/subentries/flow", map[string]any{"handler": []string{"sc_hub_1", "device"}})
+	if st != http.StatusOK || body["flow_id"] != "sc_subflow_1" {
+		t.Fatalf("subentry flow init = (%d, %v)", st, body)
+	}
+	mu.Lock()
+	if len(subHandlerSeen) != 2 || subHandlerSeen[0] != "sc_hub_1" || subHandlerSeen[1] != "device" {
+		mu.Unlock()
+		t.Fatalf("subentry handler forwarded as %#v", subHandlerSeen)
+	}
+	mu.Unlock()
+
+	// 3. REST entry list + reload + delete.
+	st, _, listEntries := httpJSON(http.MethodGet, "/api/config/config_entries/entry?domain=custom_hub", nil)
+	if st != http.StatusOK || len(listEntries) != 2 {
+		t.Fatalf("GET entries?domain=custom_hub = (%d, %v)", st, listEntries)
+	}
+	st, body, _ = httpJSON(http.MethodPost, "/api/config/config_entries/entry/sc_hub_1/reload", nil)
+	if st != http.StatusOK || body["require_restart"] != false {
+		t.Fatalf("reload sidecar entry = (%d, %v)", st, body)
+	}
+	st, body, _ = httpJSON(http.MethodDelete, "/api/config/config_entries/entry/sc_hub_2", nil)
+	if st != http.StatusOK || body["require_restart"] != false {
+		t.Fatalf("delete sidecar entry = (%d, %v)", st, body)
+	}
+
+	// 4. WebSocket commands: entries, subentries, discovery flows, manifest & frontend fallback + caching.
+	ctx := context.Background()
+	ws, _, err := websocket.Dial(ctx, "ws"+strings.TrimPrefix(base, "http")+"/api/websocket", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ws.CloseNow()
+	ws.SetReadLimit(-1)
+	readFrame := func() map[string]any {
+		t.Helper()
+		frame, _, ok := recvFrame(ws, 5*time.Second)
+		if !ok {
+			t.Fatal("no frame")
+		}
+		var m map[string]any
+		_ = json.Unmarshal([]byte(frame), &m)
+		return m
+	}
+	sendMsg := func(m map[string]any) {
+		b, _ := json.Marshal(m)
+		if err := ws.Write(ctx, websocket.MessageText, b); err != nil {
+			t.Fatal(err)
+		}
+	}
+	readFrame() // auth_required
+	sendMsg(map[string]any{"type": "auth", "access_token": token})
+	if m := readFrame(); m["type"] != "auth_ok" {
+		t.Fatalf("ws auth: %v", m)
+	}
+	id := 0
+	callWS := func(typ string, kv ...any) map[string]any {
+		t.Helper()
+		id++
+		msg := map[string]any{"id": id, "type": typ}
+		for i := 0; i < len(kv); i += 2 {
+			msg[kv[i].(string)] = kv[i+1]
+		}
+		sendMsg(msg)
+		for {
+			resp := readFrame()
+			if resp["type"] == "result" && int(resp["id"].(float64)) == id {
+				return resp
+			}
+		}
+	}
+
+	r := callWS("config_entries/get", "domain", "custom_hub")
+	if res, _ := r["result"].([]any); len(res) != 1 {
+		t.Fatalf("ws config_entries/get = %v", r)
+	}
+	r = callWS("config_entries/get_single", "entry_id", "sc_hub_1")
+	if ce, _ := r["result"].(map[string]any)["config_entry"].(map[string]any); ce["title"] != "Main Hub" {
+		t.Fatalf("ws get_single = %v", r)
+	}
+	r = callWS("config_entries/update", "entry_id", "sc_hub_1", "title", "Renamed Hub")
+	if ce, _ := r["result"].(map[string]any)["config_entry"].(map[string]any); ce["title"] != "Renamed Hub" {
+		t.Fatalf("ws update = %v", r)
+	}
+	r = callWS("config_entries/disable", "entry_id", "sc_hub_1", "disabled_by", "user")
+	if rr := r["result"].(map[string]any); rr["require_restart"] != false {
+		t.Fatalf("ws disable = %v", r)
+	}
+	r = callWS("config_entries/subentries/list", "entry_id", "sc_hub_1")
+	if subs, _ := r["result"].([]any); len(subs) != 1 {
+		t.Fatalf("ws subentries/list = %v", r)
+	}
+	callWS("config_entries/subentries/update", "entry_id", "sc_hub_1", "subentry_id", "sub_1", "title", "New Sub")
+	callWS("config_entries/subentries/delete", "entry_id", "sc_hub_1", "subentry_id", "sub_1")
+	mu.Lock()
+	if subUpdated != "sub_1:New Sub" || subDeleted != "sub_1" {
+		mu.Unlock()
+		t.Fatalf("subentry updates got (%q, %q)", subUpdated, subDeleted)
+	}
+	mu.Unlock()
+
+	r = callWS("config_entries/flow/progress")
+	if pf, _ := r["result"].([]any); len(pf) != 1 || pf[0].(map[string]any)["flow_id"] != "sc_disc_1" {
+		t.Fatalf("ws flow/progress = %v", r)
+	}
+	callWS("config_entries/ignore_flow", "flow_id", "sc_disc_1", "title", "Ignored Hub")
+	mu.Lock()
+	if ignoredFlow != "sc_disc_1" {
+		mu.Unlock()
+		t.Fatalf("ignoredFlow = %q", ignoredFlow)
+	}
+	mu.Unlock()
+
+	// Metadata fallback + caching through wsapi and frontend commands.
+	r1 := callWS("manifest/get", "integration", "custom_hub")
+	r2 := callWS("manifest/get", "integration", "custom_hub")
+	if r1["success"] != true || r2["success"] != true {
+		t.Fatalf("manifest/get failed: %v / %v", r1, r2)
+	}
+	callWS("manifest/list", "integrations", []string{"custom_hub", "light"})
+	tr := callWS("frontend/get_translations", "language", "en", "category", "title", "config_flow", true)
+	resMap, _ := tr["result"].(map[string]any)["resources"].(map[string]any)
+	if resMap["component.custom_hub.title"] != "Custom Hub" {
+		t.Fatalf("config_flow translations missing custom_hub: %v", resMap["component.custom_hub.title"])
+	}
+	callWS("frontend/get_translations", "language", "en", "category", "title", "integration", []string{"custom_hub"})
+	ic := callWS("frontend/get_icons", "category", "services", "integration", []string{"custom_hub"})
+	if icMap, _ := ic["result"].(map[string]any)["resources"].(map[string]any); icMap["custom_hub"] == nil {
+		t.Fatalf("get_icons missing custom_hub: %v", ic)
+	}
+	callWS("frontend/get_icons", "category", "services", "integration", []string{"custom_hub"})
+	mu.Lock()
+	if manifestHits != 1 || transHits != 1 || iconHits != 1 {
+		mu.Unlock()
+		t.Fatalf("cache hits expected 1/1/1, got manifest=%d trans=%d icon=%d", manifestHits, transHits, iconHits)
+	}
+	mu.Unlock()
+
+	// Live config_entries/subscribe + config_entries/flow/subscribe pushes from sidecar.
+	// Wait for each subscription's result ack before emitting live events so the
+	// server has registered both listeners before EmitEvent runs.
+	callWS("config_entries/subscribe", "type_filter", []string{"hub"})
+	entrySubID := id
+	callWS("config_entries/flow/subscribe")
+	flowSubID := id
+
+	waitSubEvent := func(subID int, wantType string) map[string]any {
+		t.Helper()
+		for {
+			f := readFrame()
+			if f["type"] != "event" || int(f["id"].(float64)) != subID {
+				continue
+			}
+			evs, _ := f["event"].([]any)
+			for _, item := range evs {
+				m, _ := item.(map[string]any)
+				if m != nil && m["type"] == wantType {
+					return m
+				}
+			}
+		}
+	}
+
+	fs.EmitEvent("config_entries/subscribe", []any{map[string]any{
+		"type": "added",
+		"entry": map[string]any{
+			"entry_id": "sc_hub_live",
+			"domain":   "custom_hub",
+			"title":    "Live Hub",
+			"source":   "user",
+			"state":    "loaded",
+		},
+	}})
+	evEntry := waitSubEvent(entrySubID, "added")
+	if evEntry["entry"].(map[string]any)["entry_id"] != "sc_hub_live" {
+		t.Fatalf("unexpected live entry event: %v", evEntry)
+	}
+
+	fs.EmitEvent("config_entries/flow/subscribe", []any{map[string]any{
+		"type":    "added",
+		"flow_id": "sc_disc_live",
+		"flow": map[string]any{
+			"flow_id": "sc_disc_live",
+			"handler": "custom_hub",
+			"type":    "form",
+			"step_id": "confirm",
+			"context": map[string]any{"source": "zeroconf", "unique_id": "live_uid"},
+		},
+	}})
+	evFlow := waitSubEvent(flowSubID, "added")
+	if evFlow["flow_id"] != "sc_disc_live" {
+		t.Fatalf("unexpected live flow event: %v", evFlow)
 	}
 }

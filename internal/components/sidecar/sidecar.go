@@ -44,8 +44,11 @@ type Sidecar struct {
 	o   Options
 	log *slog.Logger
 
-	mu      sync.RWMutex
-	entries map[string]*EntryRuntime
+	mu        sync.RWMutex
+	entries   map[string]*EntryRuntime
+	cfgSubMu  sync.Mutex
+	entrySubs []*sidecarEntrySub
+	flowSubs  []*sidecarFlowSub
 }
 
 // Register registers the sidecar integration with ConfigEntries.

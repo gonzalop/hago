@@ -31,6 +31,8 @@ type Options struct {
 	CheckConfig func() (errors, warnings string)
 	// ConfigEntries are the instance's config entries.
 	ConfigEntries *configentries.Manager
+	// Sidecar proxies remote config entries and flows from active sidecars.
+	Sidecar SidecarProxy
 }
 
 // Component is the set-up config component.
@@ -86,7 +88,7 @@ func Setup(o Options) (*Component, error) {
 	}
 	c.registerRegistries(o.WS)
 	c.registerDeviceEntity(o.WS)
-	if err := registerConfigEntries(o.WS, o.HTTP, o.ConfigEntries); err != nil {
+	if err := registerConfigEntries(o.WS, o.HTTP, o.ConfigEntries, o.Sidecar); err != nil {
 		return nil, err
 	}
 	c.registerCore(o.WS, o.Config)

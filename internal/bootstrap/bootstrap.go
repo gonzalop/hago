@@ -340,7 +340,13 @@ func Start(o Options) (*Instance, error) {
 				return v, err
 			}})
 		in.WS, err = wsapi.Setup(h, wsapi.Options{Auth: am, HTTP: srv, Config: cfg, Entities: m, Log: o.Log, Templates: templates,
-			Progress: func() *pyval.Dict { return runningProgress(cfg, started, in.running) }})
+			Progress: func() *pyval.Dict { return runningProgress(cfg, started, in.running) },
+			ManifestFallback: func(ctx context.Context, domain string) (*pyval.Dict, bool, error) {
+				if in.Sidecar == nil {
+					return nil, false, nil
+				}
+				return in.Sidecar.Manifest(ctx, domain)
+			}})
 		if err != nil {
 			in.Stop(context.Background())
 			return nil, err
@@ -722,8 +728,12 @@ func Start(o Options) (*Instance, error) {
 			setupLogbook(h, yamlCfg, o.Log, notifications, in, srv, reg, entries)
 			setupEnergy(h, yamlCfg, o.Log, notifications, in, reg, cfg)
 		}
+		var sidecarProxy configcomp.SidecarProxy
+		if in.Sidecar != nil {
+			sidecarProxy = in.Sidecar
+		}
 		if _, err := configcomp.Setup(configcomp.Options{Auth: am, Registries: reg, WS: in.WS, Frontend: in.Frontend,
-			Config: cfg, HTTP: srv, ConfigEntries: entries, CheckConfig: func() (string, string) {
+			Config: cfg, HTTP: srv, ConfigEntries: entries, Sidecar: sidecarProxy, CheckConfig: func() (string, string) {
 				r := checkConfig()
 				return r.ErrorStr(), r.WarningStr()
 			}}); err != nil {
@@ -824,7 +834,36 @@ func Start(o Options) (*Instance, error) {
 		}
 		booted = true
 		if err := in.Frontend.Setup(frontend.Options{HTTP: srv, WS: in.WS, Auth: am, Config: cfg, Log: o.Log,
-			Dir: o.FrontendDir, Onboarded: ob.IsOnboarded, LoadYAML: loadYAML, FlowDomains: entries.FlowDomains,
+			Dir: o.FrontendDir, Onboarded: ob.IsOnboarded, LoadYAML: loadYAML,
+			FlowDomains: func() []string {
+				domains := entries.FlowDomains()
+				if in.Sidecar == nil {
+					return domains
+				}
+				seen := make(map[string]bool, len(domains))
+				for _, d := range domains {
+					seen[d] = true
+				}
+				for _, d := range in.Sidecar.FlowDomains(context.Background(), "") {
+					if !seen[d] {
+						seen[d] = true
+						domains = append(domains, d)
+					}
+				}
+				return domains
+			},
+			TranslationsFallback: func(ctx context.Context, language, category string, domains []string) (*pyval.Dict, error) {
+				if in.Sidecar == nil {
+					return nil, nil
+				}
+				return in.Sidecar.Translations(ctx, language, category, domains)
+			},
+			IconsFallback: func(ctx context.Context, category string, domains []string) (*pyval.Dict, error) {
+				if in.Sidecar == nil {
+					return nil, nil
+				}
+				return in.Sidecar.Icons(ctx, category, domains)
+			},
 			YAML: section(yamlCfg, o.Log, frontend.Domain, frontend.ConfigSchema(logErr))}); err != nil {
 			in.Stop(context.Background())
 			return nil, err

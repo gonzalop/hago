@@ -1,6 +1,7 @@
 package frontend
 
 import (
+	"context"
 	"sort"
 	"sync"
 	"time"
@@ -190,9 +191,24 @@ func (f *Frontend) wsGetTranslations(c *wsapi.Conn, m *wsapi.Msg) error {
 	// shortcut: only English strings are embedded; every language gets them
 	// (HA falls back to English per key).
 	out := pyval.NewDict()
+	var missing []string
 	for _, d := range comps {
+		if !metadata.Integration(d) {
+			missing = append(missing, d)
+			continue
+		}
 		for _, kv := range translations(d, category) {
 			_ = out.Set(kv[0], kv[1])
+		}
+	}
+	if len(missing) > 0 && f.translationsFallback != nil {
+		if extra, err := f.translationsFallback(context.Background(), m.Str("language"), category, missing); err != nil {
+			f.log.Debug("Sidecar translations fallback failed", "category", category, "error", err)
+		} else if extra != nil {
+			for i := range extra.Len() {
+				k, v := extra.At(i)
+				_ = out.Set(k, v)
+			}
 		}
 	}
 	c.SendResult(m.ID, pyval.DictOf("resources", out))
@@ -251,7 +267,12 @@ func (f *Frontend) wsGetIcons(c *wsapi.Conn, m *wsapi.Msg) error {
 	}
 	sort.Strings(comps)
 	out := pyval.NewDict()
+	var missing []string
 	for _, d := range comps {
+		if !metadata.Integration(d) {
+			missing = append(missing, d)
+			continue
+		}
 		b, ok := metadata.File(d, "icons.json")
 		if !ok {
 			continue
@@ -269,6 +290,16 @@ func (f *Frontend) wsGetIcons(c *wsapi.Conn, m *wsapi.Msg) error {
 			res = shorthandServiceIcons(res)
 		}
 		_ = out.Set(d, res)
+	}
+	if len(missing) > 0 && f.iconsFallback != nil {
+		if extra, err := f.iconsFallback(context.Background(), category, missing); err != nil {
+			f.log.Debug("Sidecar icons fallback failed", "category", category, "error", err)
+		} else if extra != nil {
+			for i := range extra.Len() {
+				k, v := extra.At(i)
+				_ = out.Set(k, v)
+			}
+		}
 	}
 	c.SendResult(m.ID, pyval.DictOf("resources", out))
 	return nil

@@ -6,6 +6,7 @@ import (
 	"errors"
 	"log/slog"
 	"maps"
+	"net/http"
 	"slices"
 	"sync"
 	"testing"
@@ -902,6 +903,315 @@ func TestServiceForwardingAndDynamicDescriptions(t *testing.T) {
 		t.Fatal("native light.turn_on removed during sidecar unload")
 	}
 	_ = json.RawMessage(nil)
+}
+
+func setupFakeSidecarRuntime(t *testing.T, h *testHarness, fs *client.FakeServer, token string) *configentries.Entry {
+	t.Helper()
+	fs.OnWS("config/area_registry/list", func(_ map[string]any) (any, *client.FakeWSError) { return []any{}, nil })
+	fs.OnWS("config/device_registry/list", func(_ map[string]any) (any, *client.FakeWSError) { return []any{}, nil })
+	fs.OnWS("config/entity_registry/list", func(_ map[string]any) (any, *client.FakeWSError) { return []any{}, nil })
+	fs.OnWS("get_services", func(_ map[string]any) (any, *client.FakeWSError) { return map[string]any{}, nil })
+	fs.OnSubscribe("subscribe_events", func(_ int64, _ map[string]any) ([]any, *client.FakeWSError) { return nil, nil })
+	fs.OnSubscribe("subscribe_entities", func(_ int64, _ map[string]any) ([]any, *client.FakeWSError) {
+		return []any{map[string]any{"a": map[string]any{}}}, nil
+	})
+	uid := "fake_sidecar_uid"
+	entry, err := h.entries.Add(context.Background(), configentries.NewEntry{
+		Domain:       sidecar.Domain,
+		Title:        "Fake Sidecar",
+		UniqueID:     &uid,
+		Version:      sidecar.ConfigFlowVersion,
+		MinorVersion: sidecar.ConfigFlowMinorVersion,
+		Data: pyval.DictOf(
+			sidecar.ConfURL, fs.URL(),
+			sidecar.ConfToken, token,
+			sidecar.ConfVerifySSL, false,
+		),
+	})
+	if err != nil {
+		t.Fatalf("entries.Add: %v", err)
+	}
+	return entry
+}
+
+func TestMetadataCachingAndProxyFallback(t *testing.T) {
+	fs := client.NewFakeServer("test-token")
+	t.Cleanup(fs.Close)
+
+	var mu sync.Mutex
+	var manifestHits, transHits, iconHits int
+	fs.OnWS("manifest/get", func(args map[string]any) (any, *client.FakeWSError) {
+		integ, _ := args["integration"].(string)
+		mu.Lock()
+		manifestHits++
+		mu.Unlock()
+		if integ == "custom_widget" {
+			return map[string]any{
+				"domain":           "custom_widget",
+				"name":             "Custom Widget",
+				"integration_type": "device",
+				"is_built_in":      false,
+			}, nil
+		}
+		return nil, &client.FakeWSError{Code: "not_found", Message: "Integration not found"}
+	})
+	fs.OnWS("frontend/get_translations", func(args map[string]any) (any, *client.FakeWSError) {
+		lang, _ := args["language"].(string)
+		cat, _ := args["category"].(string)
+		integs, _ := args["integration"].([]any)
+		mu.Lock()
+		transHits++
+		mu.Unlock()
+		res := map[string]any{}
+		for _, v := range integs {
+			d, _ := v.(string)
+			if d == "custom_widget" && cat == "config" {
+				res["component.custom_widget.config.step.user.title"] = "Connect Widget (" + lang + ")"
+			}
+			if d == "custom_widget" && cat == "title" {
+				res["component.custom_widget.title"] = "Custom Widget"
+			}
+		}
+		return map[string]any{"resources": res}, nil
+	})
+	fs.OnWS("frontend/get_icons", func(args map[string]any) (any, *client.FakeWSError) {
+		cat, _ := args["category"].(string)
+		integs, _ := args["integration"].([]any)
+		mu.Lock()
+		iconHits++
+		mu.Unlock()
+		res := map[string]any{}
+		for _, v := range integs {
+			d, _ := v.(string)
+			if d == "custom_widget" && cat == "services" {
+				res["custom_widget"] = map[string]any{"beep": map[string]any{"service": "mdi:bell"}}
+			}
+		}
+		return map[string]any{"resources": res}, nil
+	})
+
+	h := newTestHarness(t, "")
+	setupFakeSidecarRuntime(t, h, fs, "test-token")
+
+	ctx := context.Background()
+	// 1. Manifest lookup + hit cache + negative cache.
+	mf, ok, err := h.sc.Manifest(ctx, "custom_widget")
+	if err != nil || !ok || mf == nil {
+		t.Fatalf("Manifest(custom_widget) = (%v, %v, %v)", mf, ok, err)
+	}
+	if name, _ := mf.GetStr("name"); name != "Custom Widget" {
+		t.Fatalf("manifest name = %v", name)
+	}
+	if _, ok2, err2 := h.sc.Manifest(ctx, "custom_widget"); err2 != nil || !ok2 {
+		t.Fatalf("cached Manifest(custom_widget) = (%v, %v)", ok2, err2)
+	}
+	if _, ok3, err3 := h.sc.Manifest(ctx, "missing_custom"); err3 != nil || ok3 {
+		t.Fatalf("Manifest(missing_custom) = (%v, %v)", ok3, err3)
+	}
+	if _, ok4, err4 := h.sc.Manifest(ctx, "missing_custom"); err4 != nil || ok4 {
+		t.Fatalf("cached negative Manifest(missing_custom) = (%v, %v)", ok4, err4)
+	}
+	mu.Lock()
+	if manifestHits != 2 {
+		mu.Unlock()
+		t.Fatalf("manifestHits = %d, want 2 (hit + negative cached)", manifestHits)
+	}
+	mu.Unlock()
+
+	// 2. Translations lookup + batching + cache.
+	tr1, err := h.sc.Translations(ctx, "en", "config", []string{"custom_widget", "custom_other"})
+	if err != nil {
+		t.Fatalf("Translations #1: %v", err)
+	}
+	if v, _ := tr1.GetStr("component.custom_widget.config.step.user.title"); v != "Connect Widget (en)" {
+		t.Fatalf("tr1 = %v", tr1)
+	}
+	tr2, err := h.sc.Translations(ctx, "en", "config", []string{"custom_widget", "custom_other"})
+	if err != nil {
+		t.Fatalf("Translations #2: %v", err)
+	}
+	if v, _ := tr2.GetStr("component.custom_widget.config.step.user.title"); v != "Connect Widget (en)" {
+		t.Fatalf("tr2 = %v", tr2)
+	}
+	mu.Lock()
+	if transHits != 1 {
+		mu.Unlock()
+		t.Fatalf("transHits = %d, want 1 (cached)", transHits)
+	}
+	mu.Unlock()
+
+	// 3. Icons lookup + cache (including missing domain custom_other).
+	ic1, err := h.sc.Icons(ctx, "services", []string{"custom_widget", "custom_other"})
+	if err != nil {
+		t.Fatalf("Icons #1: %v", err)
+	}
+	if _, ok := ic1.GetStr("custom_widget"); !ok {
+		t.Fatalf("ic1 missing custom_widget: %v", ic1)
+	}
+	ic2, err := h.sc.Icons(ctx, "services", []string{"custom_widget", "custom_other"})
+	if err != nil {
+		t.Fatalf("Icons #2: %v", err)
+	}
+	if _, ok := ic2.GetStr("custom_widget"); !ok {
+		t.Fatalf("ic2 missing custom_widget: %v", ic2)
+	}
+	mu.Lock()
+	if iconHits != 1 {
+		mu.Unlock()
+		t.Fatalf("iconHits = %d, want 1 (cached)", iconHits)
+	}
+	mu.Unlock()
+}
+
+func TestConfigEntriesAndFlowProxying(t *testing.T) {
+	fs := client.NewFakeServer("test-token")
+	t.Cleanup(fs.Close)
+
+	hueEntry := map[string]any{
+		"entry_id":             "sc_entry_hue",
+		"domain":               "hue",
+		"title":                "Philips Hue",
+		"source":               "user",
+		"state":                "loaded",
+		"supports_options":     true,
+		"supports_unload":      true,
+		"supports_reconfigure": true,
+		"disabled_by":          nil,
+		"num_subentries":       float64(1),
+	}
+	sunEntry := map[string]any{
+		"entry_id": "sc_entry_sun",
+		"domain":   "sun",
+		"title":    "Sun",
+		"source":   "import",
+		"state":    "loaded",
+	}
+	discFlow := map[string]any{
+		"flow_id":     "disc_sonos_1",
+		"handler":     "sonos",
+		"type":        "form",
+		"step_id":     "confirm",
+		"data_schema": []any{},
+		"context":     map[string]any{"source": "zeroconf", "unique_id": "sonos_uid_1"},
+	}
+
+	fs.OnWS("config_entries/get", func(_ map[string]any) (any, *client.FakeWSError) {
+		return []any{hueEntry, sunEntry}, nil
+	})
+	fs.OnWS("config_entries/flow/progress", func(_ map[string]any) (any, *client.FakeWSError) {
+		return []any{discFlow}, nil
+	})
+	fs.OnSubscribe("config_entries/subscribe", func(_ int64, _ map[string]any) ([]any, *client.FakeWSError) {
+		return nil, nil
+	})
+	fs.OnSubscribe("config_entries/flow/subscribe", func(_ int64, _ map[string]any) ([]any, *client.FakeWSError) {
+		return nil, nil
+	})
+	fs.OnHTTP("GET", "/api/config/config_entries/flow_handlers", func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Query().Get("type") == "helper" {
+			_ = json.NewEncoder(w).Encode([]string{"sun"})
+			return
+		}
+		_ = json.NewEncoder(w).Encode([]string{"hue", "sonos", "sun", "mqtt"})
+	})
+	fs.OnHTTP("POST", "/api/config/config_entries/flow", func(w http.ResponseWriter, r *http.Request) {
+		var body map[string]any
+		_ = json.NewDecoder(r.Body).Decode(&body)
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"flow_id": "flow_hue_new",
+			"handler": body["handler"],
+			"type":    "form",
+			"step_id": "link",
+		})
+	})
+	fs.OnHTTP("POST", "/api/config/config_entries/flow/flow_hue_new", func(w http.ResponseWriter, _ *http.Request) {
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"flow_id": "flow_hue_new",
+			"handler": "hue",
+			"type":    "create_entry",
+			"title":   "Second Bridge",
+			"result": map[string]any{
+				"entry_id": "sc_entry_hue2",
+				"domain":   "hue",
+				"title":    "Second Bridge",
+				"source":   "user",
+				"state":    "loaded",
+			},
+		})
+	})
+
+	var gotEvents []string
+	var evMu sync.Mutex
+	h := newTestHarness(t, "")
+	unsubEntries := h.sc.SubscribeEntries(context.Background(), nil, func(ch configentries.Change, entry *pyval.Dict) {
+		evMu.Lock()
+		gotEvents = append(gotEvents, "entry:"+string(ch)+":"+strOrEmpty(entry, "entry_id"))
+		evMu.Unlock()
+	})
+	defer unsubEntries()
+	unsubFlows := h.sc.SubscribeFlows(func(ch, flowID string, _ *pyval.Dict) {
+		evMu.Lock()
+		gotEvents = append(gotEvents, "flow:"+ch+":"+flowID)
+		evMu.Unlock()
+	})
+	defer unsubFlows()
+
+	entry := setupFakeSidecarRuntime(t, h, fs, "test-token")
+
+	ctx := context.Background()
+	// Verify sun is filtered out while hue is mirrored.
+	entries, err := h.sc.MatchingEntries(ctx, nil, "")
+	if err != nil {
+		t.Fatalf("MatchingEntries: %v", err)
+	}
+	if len(entries.Items) != 1 {
+		t.Fatalf("MatchingEntries = %d, want 1 (hue only): %v", len(entries.Items), entries)
+	}
+	if !h.sc.HasEntry("sc_entry_hue") || h.sc.HasEntry("sc_entry_sun") {
+		t.Fatalf("HasEntry mismatch: hue=%v sun=%v", h.sc.HasEntry("sc_entry_hue"), h.sc.HasEntry("sc_entry_sun"))
+	}
+
+	// FlowHandlers filters out sun/mqtt.
+	handlers := h.sc.FlowDomains(ctx, "")
+	if !slices.Equal(handlers, []string{"hue", "sonos"}) {
+		t.Fatalf("FlowDomains = %v, want [hue sonos]", handlers)
+	}
+
+	// Flow init + step upserts sc_entry_hue2 immediately on create_entry.
+	st, _, err := h.sc.InitFlow(ctx, "flow", pyval.DictOf("handler", "hue"))
+	if err != nil || st != http.StatusOK || !h.sc.HasFlow("flow_hue_new") {
+		t.Fatalf("InitFlow = (%d, %v), HasFlow=%v", st, err, h.sc.HasFlow("flow_hue_new"))
+	}
+	st2, _, err := h.sc.StepFlow(ctx, "flow", "flow_hue_new", http.MethodPost, pyval.NewDict())
+	if err != nil || st2 != http.StatusOK || h.sc.HasFlow("flow_hue_new") || !h.sc.HasEntry("sc_entry_hue2") {
+		t.Fatalf("StepFlow = (%d, %v), HasFlow=%v HasEntry2=%v", st2, err, h.sc.HasFlow("flow_hue_new"), h.sc.HasEntry("sc_entry_hue2"))
+	}
+
+	// Live discovery flow removal on unload.
+	if pf := h.sc.ProgressFlows(ctx); len(pf) != 1 {
+		t.Fatalf("ProgressFlows = %d, want 1", len(pf))
+	}
+	if ok, err := h.entries.Unload(ctx, entry.EntryID); !ok || err != nil {
+		t.Fatalf("Unload = %v, %v", ok, err)
+	}
+	if h.sc.HasEntry("sc_entry_hue") || len(h.sc.ProgressFlows(ctx)) != 0 {
+		t.Fatal("expected virtual entries and flows cleared on unload")
+	}
+	evMu.Lock()
+	hasRemoved := slices.Contains(gotEvents, "entry:removed:sc_entry_hue") && slices.Contains(gotEvents, "flow:removed:disc_sonos_1")
+	evMu.Unlock()
+	if !hasRemoved {
+		t.Fatalf("missing unload removal events in %v", gotEvents)
+	}
+}
+
+func strOrEmpty(d *pyval.Dict, k string) string {
+	if d == nil {
+		return ""
+	}
+	v, _ := d.GetStr(k)
+	s, _ := v.(string)
+	return s
 }
 
 func anyToStrings(in []any) []string {

@@ -16,10 +16,52 @@ import (
 	"github.com/gonzalop/hago/internal/wsapi"
 )
 
+// SidecarProxy exposes remote config entries, flows, and discovery flows
+// hosted by active sidecar instances.
+type SidecarProxy interface {
+	FlowDomains(ctx context.Context, typ string) []string
+	HasEntry(entryID string) bool
+	HasFlow(flowID string) bool
+	CanProxyFlowDomain(domain string) bool
+
+	MatchingEntries(ctx context.Context, typeFilter []string, domain string) (*pyval.List, error)
+	SubscribeEntries(ctx context.Context, typeFilter []string, fn func(change configentries.Change, entry *pyval.Dict)) func()
+	GetEntry(ctx context.Context, entryID string) (*pyval.Dict, error)
+	UpdateEntry(ctx context.Context, args *pyval.Dict) (*pyval.Dict, error)
+	DisableEntry(ctx context.Context, entryID string, disabledBy any) (*pyval.Dict, error)
+	RemoveEntry(ctx context.Context, entryID string) (*pyval.Dict, error)
+	ReloadEntry(ctx context.Context, entryID string) (*pyval.Dict, error)
+
+	ListSubentries(ctx context.Context, entryID string) (*pyval.List, error)
+	UpdateSubentry(ctx context.Context, entryID, subentryID string, title *string) error
+	RemoveSubentry(ctx context.Context, entryID, subentryID string) error
+
+	ProgressFlows(ctx context.Context) []*pyval.Dict
+	SubscribeFlows(fn func(change, flowID string, flow *pyval.Dict)) func()
+	IgnoreFlow(ctx context.Context, flowID, title string) error
+
+	InitFlow(ctx context.Context, kind string, data *pyval.Dict) (status int, body []byte, err error)
+	StepFlow(ctx context.Context, kind, flowID, method string, data *pyval.Dict) (status int, body []byte, err error)
+}
+
+type proxyWSError interface {
+	error
+	HAError() (code, message string)
+}
+
+func sendProxyWSError(c *wsapi.Conn, m *wsapi.Msg, err error) error {
+	if pe, ok := errors.AsType[proxyWSError](err); ok {
+		code, msg := pe.HAError()
+		c.SendError(m.ID, code, msg)
+		return nil
+	}
+	return err
+}
+
 // registerConfigEntries registers the config entry commands and views of
 // components/config/config_entries.py.
-func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries.Manager) error {
-	if err := registerFlows(ws, srv, ce); err != nil {
+func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries.Manager, proxy SidecarProxy) error {
+	if err := registerFlows(ws, srv, ce, proxy); err != nil {
 		return err
 	}
 	typeFilter := schema.All(schema.EnsureList, schema.ListOf(schema.Str))
@@ -27,15 +69,16 @@ func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries
 	ws.Register(&wsapi.Command{Type: "config_entries/get", Async: true, Fields: []schema.Field{
 		schema.F(schema.Optional("type_filter"), typeFilter), schema.F(schema.Optional("domain"), schema.Str),
 	}, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
-		c.SendResult(m.ID, matchingEntries(ce, listOfStrings(m.Get("type_filter")), m.Str("domain")))
+		out := combinedMatchingEntries(context.Background(), ce, proxy, listOfStrings(m.Get("type_filter")), m.Str("domain"))
+		c.SendResult(m.ID, out)
 		return nil
 	}})
 	ws.Register(&wsapi.Command{Type: "config_entries/subscribe", Async: true, Fields: []schema.Field{
 		schema.F(schema.Optional("type_filter"), typeFilter),
 	}, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
 		filter := listOfStrings(m.Get("type_filter"))
-		current := matchingEntries(ce, filter, "")
-		c.Subscribe(m.ID, ce.Subscribe(func(change configentries.Change, e *configentries.Entry) {
+		current := combinedMatchingEntries(context.Background(), ce, proxy, filter, "")
+		unsubNative := ce.Subscribe(func(change configentries.Change, e *configentries.Entry) {
 			if len(filter) > 0 {
 				t, _ := metadata.IntegrationType(e.Domain)
 				if !slices.Contains(filter, t) {
@@ -43,7 +86,19 @@ func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries
 				}
 			}
 			c.SendEvent(m.ID, pyval.NewList(pyval.DictOf("type", string(change), "entry", e.JSON())))
-		}))
+		})
+		var unsubProxy func()
+		if proxy != nil {
+			unsubProxy = proxy.SubscribeEntries(context.Background(), filter, func(change configentries.Change, entry *pyval.Dict) {
+				c.SendEvent(m.ID, pyval.NewList(pyval.DictOf("type", string(change), "entry", entry)))
+			})
+		}
+		c.Subscribe(m.ID, func() {
+			unsubNative()
+			if unsubProxy != nil {
+				unsubProxy()
+			}
+		})
 		c.SendResult(m.ID, nil)
 		events := pyval.NewList()
 		for _, e := range current.Items {
@@ -61,9 +116,20 @@ func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries
 	}
 	ws.Register(&wsapi.Command{Type: "config_entries/get_single", Admin: true, Async: true, Fields: []schema.Field{entryID},
 		Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
-			if e := get(c, m); e != nil {
+			id := m.Str("entry_id")
+			if e := ce.Entry(id); e != nil {
 				c.SendResult(m.ID, pyval.DictOf("config_entry", e.JSON()))
+				return nil
 			}
+			if proxy != nil && proxy.HasEntry(id) {
+				res, err := proxy.GetEntry(context.Background(), id)
+				if err != nil {
+					return sendProxyWSError(c, m, err)
+				}
+				c.SendResult(m.ID, res)
+				return nil
+			}
+			c.SendError(m.ID, wsapi.ErrNotFound, "Config entry not found")
 			return nil
 		}})
 	ws.Register(&wsapi.Command{Type: "config_entries/update", Admin: true, Async: true, Fields: []schema.Field{
@@ -72,8 +138,24 @@ func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries
 		schema.F(schema.Optional("pref_disable_new_entities"), schema.Bool),
 		schema.F(schema.Optional("pref_disable_polling"), schema.Bool),
 	}, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
-		e := get(c, m)
+		id := m.Str("entry_id")
+		e := ce.Entry(id)
 		if e == nil {
+			if proxy != nil && proxy.HasEntry(id) {
+				args := pyval.DictOf("entry_id", id)
+				for _, k := range []string{"title", "pref_disable_new_entities", "pref_disable_polling"} {
+					if m.Has(k) {
+						_ = args.Set(k, m.Get(k))
+					}
+				}
+				res, err := proxy.UpdateEntry(context.Background(), args)
+				if err != nil {
+					return sendProxyWSError(c, m, err)
+				}
+				c.SendResult(m.ID, res)
+				return nil
+			}
+			c.SendError(m.ID, wsapi.ErrNotFound, "Config entry not found")
 			return nil
 		}
 		oldPolling := e.View().PrefDisablePolling
@@ -106,16 +188,25 @@ func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries
 		entryID,
 		schema.F(schema.Required("disabled_by"), schema.Any(schema.Literal(configentries.DisabledByUser), schema.Literal(nil))),
 	}, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
+		id := m.Str("entry_id")
+		if ce.Entry(id) == nil && proxy != nil && proxy.HasEntry(id) {
+			res, err := proxy.DisableEntry(context.Background(), id, m.Get("disabled_by"))
+			if err != nil {
+				return sendProxyWSError(c, m, err)
+			}
+			c.SendResult(m.ID, res)
+			return nil
+		}
 		var by *string
 		if s, ok := m.Get("disabled_by").(string); ok {
 			by = &s
 		}
-		ok, err := ce.SetDisabledBy(context.Background(), m.Str("entry_id"), by)
+		ok, err := ce.SetDisabledBy(context.Background(), id, by)
 		var e *configentries.Entry
 		if err == nil {
 			// The entry may have been removed while it was reloading.
-			if e = ce.Entry(m.Str("entry_id")); e == nil {
-				err = &configentries.UnknownEntryError{EntryID: m.Str("entry_id")}
+			if e = ce.Entry(id); e == nil {
+				err = &configentries.UnknownEntryError{EntryID: id}
 			}
 		}
 		if _, notAllowed := errors.AsType[*configentries.OperationNotAllowedError](err); notAllowed {
@@ -136,8 +227,18 @@ func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries
 	subentryID := schema.F(schema.Required("subentry_id"), schema.Str)
 	ws.Register(&wsapi.Command{Type: "config_entries/subentries/list", Admin: true, Async: true, Fields: []schema.Field{entryID},
 		Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
-			e := get(c, m)
+			id := m.Str("entry_id")
+			e := ce.Entry(id)
 			if e == nil {
+				if proxy != nil && proxy.HasEntry(id) {
+					out, err := proxy.ListSubentries(context.Background(), id)
+					if err != nil {
+						return sendProxyWSError(c, m, err)
+					}
+					c.SendResult(m.ID, out)
+					return nil
+				}
+				c.SendError(m.ID, wsapi.ErrNotFound, "Config entry not found")
 				return nil
 			}
 			out := pyval.NewList()
@@ -154,8 +255,21 @@ func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries
 	ws.Register(&wsapi.Command{Type: "config_entries/subentries/update", Admin: true, Async: true, Fields: []schema.Field{
 		entryID, subentryID, schema.F(schema.Optional("title"), schema.Str),
 	}, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
-		e := get(c, m)
+		id := m.Str("entry_id")
+		e := ce.Entry(id)
 		if e == nil {
+			if proxy != nil && proxy.HasEntry(id) {
+				var title *string
+				if m.Has("title") {
+					title = new(m.Str("title"))
+				}
+				if err := proxy.UpdateSubentry(context.Background(), id, m.Str("subentry_id"), title); err != nil {
+					return sendProxyWSError(c, m, err)
+				}
+				c.SendResult(m.ID, nil)
+				return nil
+			}
+			c.SendError(m.ID, wsapi.ErrNotFound, "Config entry not found")
 			return nil
 		}
 		var u configentries.SubentryUpdate
@@ -176,8 +290,17 @@ func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries
 	ws.Register(&wsapi.Command{Type: "config_entries/subentries/delete", Admin: true, Async: true, Fields: []schema.Field{
 		entryID, subentryID,
 	}, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
-		e := get(c, m)
+		id := m.Str("entry_id")
+		e := ce.Entry(id)
 		if e == nil {
+			if proxy != nil && proxy.HasEntry(id) {
+				if err := proxy.RemoveSubentry(context.Background(), id, m.Str("subentry_id")); err != nil {
+					return sendProxyWSError(c, m, err)
+				}
+				c.SendResult(m.ID, nil)
+				return nil
+			}
+			c.SendError(m.ID, wsapi.ErrNotFound, "Config entry not found")
 			return nil
 		}
 		_, err := ce.RemoveSubentry(e, m.Str("subentry_id"))
@@ -191,6 +314,7 @@ func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries
 		c.SendResult(m.ID, nil)
 		return nil
 	}})
+	_ = get
 	if srv == nil {
 		return nil
 	}
@@ -208,7 +332,7 @@ func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries
 				if q.Has("type") {
 					filter = []string{q.Get("type")}
 				}
-				return httpapi.JSON(w, r, http.StatusOK, matchingEntries(ce, filter, q.Get("domain")))
+				return httpapi.JSON(w, r, http.StatusOK, combinedMatchingEntries(r.Context(), ce, proxy, filter, q.Get("domain")))
 			}}},
 		{URL: "/api/config/config_entries/entry/{entry_id}", Name: "api:config:config_entries:entry:resource",
 			Methods: map[string]httpapi.HandlerFunc{"DELETE": func(w http.ResponseWriter, r *http.Request) error {
@@ -218,7 +342,15 @@ func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries
 				}
 				// Not cancelled when the client goes away: a half done
 				// removal would leave the entry unsaved.
-				restart, err := ce.Remove(context.WithoutCancel(r.Context()), id)
+				ctx := context.WithoutCancel(r.Context())
+				if ce.Entry(id) == nil && proxy != nil && proxy.HasEntry(id) {
+					res, err := proxy.RemoveEntry(ctx, id)
+					if err != nil {
+						return writeProxyRESTError(w, r, err)
+					}
+					return httpapi.JSON(w, r, http.StatusOK, res)
+				}
+				restart, err := ce.Remove(ctx, id)
 				if _, unknown := errors.AsType[*configentries.UnknownEntryError](err); unknown {
 					return httpapi.JSONMessage(w, r, http.StatusNotFound, "Invalid entry specified", "")
 				}
@@ -233,11 +365,19 @@ func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries
 				if err := admin(r, id); err != nil {
 					return err
 				}
+				ctx := context.WithoutCancel(r.Context())
 				e := ce.Entry(id)
 				if e == nil {
+					if proxy != nil && proxy.HasEntry(id) {
+						res, err := proxy.ReloadEntry(ctx, id)
+						if err != nil {
+							return writeProxyRESTError(w, r, err)
+						}
+						return httpapi.JSON(w, r, http.StatusOK, res)
+					}
 					return httpapi.JSONMessage(w, r, http.StatusNotFound, "Invalid entry specified", "")
 				}
-				_, err := ce.Reload(context.WithoutCancel(r.Context()), id)
+				_, err := ce.Reload(ctx, id)
 				if _, notAllowed := errors.AsType[*configentries.OperationNotAllowedError](err); notAllowed {
 					return httpapi.JSONMessage(w, r, http.StatusForbidden, "Entry cannot be reloaded", "")
 				}
@@ -265,6 +405,17 @@ func listOfStrings(v any) []string {
 		if s, ok := x.(string); ok {
 			out = append(out, s)
 		}
+	}
+	return out
+}
+
+func combinedMatchingEntries(ctx context.Context, ce *configentries.Manager, proxy SidecarProxy, filter []string, domain string) *pyval.List {
+	out := matchingEntries(ce, filter, domain)
+	if proxy == nil {
+		return out
+	}
+	if remote, err := proxy.MatchingEntries(ctx, filter, domain); err == nil && remote != nil {
+		out.Items = append(out.Items, remote.Items...)
 	}
 	return out
 }

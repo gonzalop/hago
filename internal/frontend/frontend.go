@@ -5,6 +5,7 @@
 package frontend
 
 import (
+	"context"
 	"errors"
 	"io/fs"
 	"log/slog"
@@ -67,6 +68,12 @@ type Options struct {
 	// FlowDomains are the domains with a config flow (get_translations
 	// with config_flow); nil is none.
 	FlowDomains func() []string
+	// TranslationsFallback resolves category translations for integration domains
+	// missing from hago's embedded metadata.
+	TranslationsFallback func(ctx context.Context, language, category string, domains []string) (*pyval.Dict, error)
+	// IconsFallback resolves category icons for integration domains missing from
+	// hago's embedded metadata.
+	IconsFallback func(ctx context.Context, category string, domains []string) (*pyval.Dict, error)
 }
 
 // Panel is a sidebar panel (Panel).
@@ -106,13 +113,15 @@ type Frontend struct {
 	userStores  map[string]*dataStore
 	systemStore *dataStore
 
-	fsys        fs.FS
-	dev         bool // serving Options.Dir: the index is re-read each time
-	config      *coreconfig.Config
-	flowDomains func() []string
-	onboarded   func() bool
-	index       []byte
-	indexColor  string // the theme color index was rendered with
+	fsys                 fs.FS
+	dev                  bool // serving Options.Dir: the index is re-read each time
+	config               *coreconfig.Config
+	flowDomains          func() []string
+	translationsFallback func(ctx context.Context, language, category string, domains []string) (*pyval.Dict, error)
+	iconsFallback        func(ctx context.Context, category string, domains []string) (*pyval.Dict, error)
+	onboarded            func() bool
+	index                []byte
+	indexColor           string // the theme color index was rendered with
 }
 
 // New returns the frontend with an empty panel registry and the system
@@ -230,6 +239,8 @@ func (f *Frontend) Setup(o Options) error {
 	}
 	f.onboarded = o.Onboarded
 	f.flowDomains = o.FlowDomains
+	f.translationsFallback = o.TranslationsFallback
+	f.iconsFallback = o.IconsFallback
 	f.config = o.Config
 	f.loadYAML = o.LoadYAML
 	conf := o.YAML

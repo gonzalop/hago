@@ -4,6 +4,7 @@
 package wsapi
 
 import (
+	"context"
 	"log/slog"
 	"maps"
 	"sync"
@@ -86,17 +87,21 @@ type Options struct {
 	Progress func() *pyval.Dict
 	// Templates is the environment templates render in; nil builds one.
 	Templates *template.Env
+	// ManifestFallback resolves manifests for integration domains missing from
+	// hago's embedded metadata (e.g. sidecar custom integrations).
+	ManifestFallback func(ctx context.Context, domain string) (*pyval.Dict, bool, error)
 }
 
 // API is the set-up websocket_api component.
 type API struct {
-	hass     *core.Hass
-	auth     *auth.Manager
-	http     *httpapi.Server
-	config   *coreconfig.Config
-	entities *entity.Manager
-	progress func() *pyval.Dict
-	log      *slog.Logger
+	hass             *core.Hass
+	auth             *auth.Manager
+	http             *httpapi.Server
+	config           *coreconfig.Config
+	entities         *entity.Manager
+	progress         func() *pyval.Dict
+	manifestFallback func(ctx context.Context, domain string) (*pyval.Dict, bool, error)
+	log              *slog.Logger
 
 	mu       sync.RWMutex
 	commands map[string]*Command
@@ -111,7 +116,8 @@ func Setup(h *core.Hass, o Options) (*API, error) {
 	if o.Log == nil {
 		o.Log = h.Log
 	}
-	a := &API{hass: h, auth: o.Auth, http: o.HTTP, config: o.Config, entities: o.Entities, progress: o.Progress, tpl: o.Templates,
+	a := &API{hass: h, auth: o.Auth, http: o.HTTP, config: o.Config, entities: o.Entities, progress: o.Progress,
+		manifestFallback: o.ManifestFallback, tpl: o.Templates,
 		log:      o.Log.With("component", Domain),
 		commands: map[string]*Command{}, unknown: map[string]int{}}
 	if err := o.HTTP.RegisterView(&httpapi.View{

@@ -139,7 +139,19 @@ type EntryRuntime struct {
 	entities         map[string]*proxyEntity      // sidecar entity_id -> live proxyEntity
 	skippedReg       map[string]bool              // sidecar entity_id disabled in hago registry
 	mirroredServices map[string]*mirroredService  // "domain.service" -> registered handle
-	subs             []*client.Subscription
+
+	metaMu        sync.Mutex
+	manifestCache map[string]*pyval.Dict
+	transCache    map[transKey]*pyval.Dict
+	iconCache     map[iconKey]any
+
+	cfgMu           sync.RWMutex
+	sidecarEntries  map[string]*pyval.Dict
+	sidecarEntrySig map[string]string
+	sidecarFlows    map[string]*pyval.Dict
+	sidecarFlowSig  map[string]string
+	flowOwners      map[string]string
+	subs            []*client.Subscription
 
 	mapMu         sync.RWMutex
 	sidecarToHago map[string]string // sidecar entity_id -> hago entity_id
@@ -177,6 +189,14 @@ func (s *Sidecar) setupEntry(ctx context.Context, entry *configentries.Entry) er
 		entities:         make(map[string]*proxyEntity),
 		skippedReg:       make(map[string]bool),
 		mirroredServices: make(map[string]*mirroredService),
+		manifestCache:    make(map[string]*pyval.Dict),
+		transCache:       make(map[transKey]*pyval.Dict),
+		iconCache:        make(map[iconKey]any),
+		sidecarEntries:   make(map[string]*pyval.Dict),
+		sidecarEntrySig:  make(map[string]string),
+		sidecarFlows:     make(map[string]*pyval.Dict),
+		sidecarFlowSig:   make(map[string]string),
+		flowOwners:       make(map[string]string),
 		sidecarToHago:    make(map[string]string),
 		hagoToSidecar:    make(map[string]string),
 		sidecarDevMap:    make(map[string]string),
@@ -287,6 +307,8 @@ func (rt *EntryRuntime) stop(ctx context.Context) {
 }
 
 func (rt *EntryRuntime) unloadPlatforms(ctx context.Context) {
+	rt.clearConfigEntriesAndFlows()
+	rt.clearMetadataCache()
 	rt.removeAllMirroredServicesLocked()
 	ev := rt.entry.View()
 	for domain := range rt.platforms {
@@ -493,6 +515,10 @@ func (rt *EntryRuntime) syncAndSubscribe(ctx context.Context) error {
 	// Sync non-native and integration-specific services after entity domains
 	// (which initialize native entity services first) are populated.
 	if err := rt.syncServices(syncCtx); err != nil {
+		return err
+	}
+	rt.clearMetadataCache()
+	if err := rt.syncConfigEntriesAndFlows(syncCtx); err != nil {
 		return err
 	}
 	return nil
