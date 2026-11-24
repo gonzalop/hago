@@ -60,6 +60,9 @@ const (
 	CCVersion                       CommandClass = 134
 	CCIndicator                     CommandClass = 135
 	CCMultiChannelAssociation       CommandClass = 142
+	CCEnergyProduction              CommandClass = 144
+	CCManufacturerProprietary       CommandClass = 145
+	CCSensorAlarm                   CommandClass = 156
 	CCUserCredential                CommandClass = 131
 )
 
@@ -132,6 +135,7 @@ const (
 	ConfigTypeManualEntry ConfigurationValueType = "manual_entry"
 	ConfigTypeEnumerated  ConfigurationValueType = "enumerated"
 	ConfigTypeRange       ConfigurationValueType = "range"
+	ConfigTypeBoolean     ConfigurationValueType = "boolean"
 	ConfigTypeUndefined   ConfigurationValueType = "undefined"
 )
 

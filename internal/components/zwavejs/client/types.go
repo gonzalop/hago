@@ -386,22 +386,23 @@ type ConfigurationValue struct {
 // ConfigurationValueType classifies a Configuration CC parameter's input type,
 // matching zwave_js_server.model.value.ConfigurationValue.configuration_value_type.
 func (cv ConfigurationValue) ConfigurationValueType() ConfigurationValueType {
-	if cv.Value == nil {
-		return ConfigTypeUndefined
+	minVal := cv.Metadata.Min
+	maxVal := cv.Metadata.Max
+	hasStates := len(cv.Metadata.States) > 0
+	allowManual := cv.Metadata.AllowManualEntry != nil && *cv.Metadata.AllowManualEntry
+	bothZero := minVal != nil && maxVal != nil && *minVal == 0 && *maxVal == 0
+
+	if ((maxVal != nil && minVal != nil && *maxVal == 1 && *minVal == 0) || cv.Metadata.Type == "boolean") && !hasStates {
+		return ConfigTypeBoolean
 	}
-	if cv.Metadata.Type == "number" {
-		hasStates := len(cv.Metadata.States) > 0
-		allowManual := cv.Metadata.AllowManualEntry == nil || *cv.Metadata.AllowManualEntry
-		if hasStates && !allowManual {
-			return ConfigTypeEnumerated
-		}
-		if hasStates && allowManual {
-			return ConfigTypeManualEntry
-		}
-		if cv.Metadata.Min != nil && cv.Metadata.Max != nil {
-			return ConfigTypeRange
-		}
+	if allowManual && !bothZero && !(maxVal == nil && minVal == nil) {
 		return ConfigTypeManualEntry
+	}
+	if hasStates {
+		return ConfigTypeEnumerated
+	}
+	if (maxVal != nil || minVal != nil) && !bothZero {
+		return ConfigTypeRange
 	}
 	return ConfigTypeUndefined
 }
@@ -482,41 +483,58 @@ type DeviceConfig struct {
 
 // NodeState is the wire representation of a Z-Wave node.
 type NodeState struct {
-	NodeID               int             `json:"nodeId"`
-	Index                int             `json:"index"`
-	InstallerIcon        int             `json:"installerIcon,omitempty"`
-	UserIcon             int             `json:"userIcon,omitempty"`
-	Status               NodeStatus      `json:"status"`
-	Ready                bool            `json:"ready"`
-	DeviceClass          *DeviceClass    `json:"deviceClass,omitempty"`
-	IsListening          *bool           `json:"isListening,omitempty"`
-	IsFrequentListening  FlexBool        `json:"isFrequentListening"`
-	IsRouting            *bool           `json:"isRouting,omitempty"`
-	MaxDataRate          int             `json:"maxDataRate,omitempty"`
-	SupportedDataRates   []int           `json:"supportedDataRates,omitempty"`
-	IsSecure             FlexBool        `json:"isSecure"`
-	ProtocolVersion      int             `json:"protocolVersion,omitempty"`
-	IsBeaming            *bool           `json:"isBeaming,omitempty"`
-	ManufacturerID       *int            `json:"manufacturerId,omitempty"`
-	ProductID            *int            `json:"productId,omitempty"`
-	ProductType          *int            `json:"productType,omitempty"`
-	FirmwareVersion      string          `json:"firmwareVersion,omitempty"`
-	ZWavePlusVersion     *int            `json:"zwavePlusVersion,omitempty"`
-	ZWavePlusNodeType    *int            `json:"zwavePlusNodeType,omitempty"`
-	ZWavePlusRoleType    *int            `json:"zwavePlusRoleType,omitempty"`
-	Name                 string          `json:"name,omitempty"`
-	Location             string          `json:"location,omitempty"`
-	Label                string          `json:"label,omitempty"`
-	DSK                  string          `json:"dsk,omitempty"`
-	DeviceDatabaseURL    string          `json:"deviceDatabaseUrl,omitempty"`
-	DeviceConfig         *DeviceConfig   `json:"deviceConfig,omitempty"`
-	InterviewAttempts    int             `json:"interviewAttempts,omitempty"`
-	InterviewStage       FlexString      `json:"interviewStage,omitempty"`
-	KeepAwake            bool            `json:"keepAwake,omitempty"`
-	Endpoints            []EndpointState `json:"endpoints,omitempty"`
-	Values               []ValueState    `json:"values,omitempty"`
-	Statistics           map[string]any  `json:"statistics,omitempty"`
-	HighestSecurityClass *int            `json:"highestSecurityClass,omitempty"`
+	NodeID               int                  `json:"nodeId"`
+	Index                int                  `json:"index"`
+	InstallerIcon        int                  `json:"installerIcon,omitempty"`
+	UserIcon             int                  `json:"userIcon,omitempty"`
+	Status               NodeStatus           `json:"status"`
+	Ready                bool                 `json:"ready"`
+	DeviceClass          *DeviceClass         `json:"deviceClass,omitempty"`
+	IsListening          *bool                `json:"isListening,omitempty"`
+	IsFrequentListening  FlexBool             `json:"isFrequentListening"`
+	IsRouting            *bool                `json:"isRouting,omitempty"`
+	MaxDataRate          int                  `json:"maxDataRate,omitempty"`
+	SupportedDataRates   []int                `json:"supportedDataRates,omitempty"`
+	IsSecure             FlexBool             `json:"isSecure"`
+	ProtocolVersion      int                  `json:"protocolVersion,omitempty"`
+	IsBeaming            *bool                `json:"isBeaming,omitempty"`
+	ManufacturerID       *int                 `json:"manufacturerId,omitempty"`
+	ProductID            *int                 `json:"productId,omitempty"`
+	ProductType          *int                 `json:"productType,omitempty"`
+	FirmwareVersion      string               `json:"firmwareVersion,omitempty"`
+	ZWavePlusVersion     *int                 `json:"zwavePlusVersion,omitempty"`
+	ZWavePlusNodeType    *int                 `json:"zwavePlusNodeType,omitempty"`
+	ZWavePlusRoleType    *int                 `json:"zwavePlusRoleType,omitempty"`
+	Name                 string               `json:"name,omitempty"`
+	Location             string               `json:"location,omitempty"`
+	Label                string               `json:"label,omitempty"`
+	DSK                  string               `json:"dsk,omitempty"`
+	DeviceDatabaseURL    string               `json:"deviceDatabaseUrl,omitempty"`
+	DeviceConfig         *DeviceConfig        `json:"deviceConfig,omitempty"`
+	InterviewAttempts    int                  `json:"interviewAttempts,omitempty"`
+	InterviewStage       FlexString           `json:"interviewStage,omitempty"`
+	KeepAwake            bool                 `json:"keepAwake,omitempty"`
+	Endpoints            []EndpointState      `json:"endpoints,omitempty"`
+	EndpointGroups       []EndpointGroupState `json:"endpointGroups,omitempty"`
+	Values               []ValueState         `json:"values,omitempty"`
+	Statistics           map[string]any       `json:"statistics,omitempty"`
+	HighestSecurityClass *int                 `json:"highestSecurityClass,omitempty"`
+}
+
+// EndpointGroupState is the wire representation of a node's endpoint group.
+type EndpointGroupState struct {
+	ID              int    `json:"id"`
+	Label           string `json:"label"`
+	IsMainDevice    bool   `json:"isMainDevice"`
+	EndpointIndices []int  `json:"endpointIndices"`
+}
+
+// EndpointGroup represents a semantic group of endpoints defined in the device config.
+type EndpointGroup struct {
+	ID              int
+	Label           string
+	IsMainDevice    bool
+	EndpointIndices []int
 }
 
 // Node represents a live Z-Wave node in the Driver state model.
@@ -548,16 +566,18 @@ type Node struct {
 	HighestSecurityClass *int
 	Statistics           map[string]any
 
-	Endpoints map[int]*Endpoint
-	Values    map[string]*Value
+	Endpoints      map[int]*Endpoint
+	EndpointGroups map[int]*EndpointGroup
+	Values         map[string]*Value
 }
 
 func newNode(driver *Driver, state NodeState) *Node {
 	n := &Node{
-		driver:    driver,
-		events:    newEventEmitter(),
-		Endpoints: make(map[int]*Endpoint),
-		Values:    make(map[string]*Value),
+		driver:         driver,
+		events:         newEventEmitter(),
+		Endpoints:      make(map[int]*Endpoint),
+		EndpointGroups: make(map[int]*EndpointGroup),
+		Values:         make(map[string]*Value),
 	}
 	n.applyStateLocked(state)
 	return n
@@ -600,6 +620,16 @@ func (n *Node) applyStateLocked(state NodeState) {
 			EndpointLabel:  ep.EndpointLabel,
 			DeviceClass:    ep.DeviceClass,
 			CommandClasses: slices.Clone(ep.CommandClasses),
+		}
+	}
+
+	n.EndpointGroups = make(map[int]*EndpointGroup, len(state.EndpointGroups))
+	for _, eg := range state.EndpointGroups {
+		n.EndpointGroups[eg.ID] = &EndpointGroup{
+			ID:              eg.ID,
+			Label:           eg.Label,
+			IsMainDevice:    eg.IsMainDevice,
+			EndpointIndices: slices.Clone(eg.EndpointIndices),
 		}
 	}
 
@@ -678,6 +708,23 @@ func (n *Node) ConfigurationValues() map[string]ConfigurationValue {
 		}
 	}
 	return out
+}
+
+// NewNodeFromState builds a standalone Node from a NodeState snapshot (useful for tests/fixtures).
+func NewNodeFromState(state NodeState) *Node {
+	return newNode(&Driver{}, state)
+}
+
+// GetEndpointGroup returns the endpoint group containing endpointIndex, or nil.
+func (n *Node) GetEndpointGroup(endpointIndex int) *EndpointGroup {
+	n.driver.mu.RLock()
+	defer n.driver.mu.RUnlock()
+	for _, g := range n.EndpointGroups {
+		if slices.Contains(g.EndpointIndices, endpointIndex) {
+			return g
+		}
+	}
+	return nil
 }
 
 // GetStatus returns the node's current status and ready flag safely.
