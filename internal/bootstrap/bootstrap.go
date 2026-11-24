@@ -62,6 +62,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/person"
 	"github.com/gonzalop/hago/internal/components/platforms"
 	"github.com/gonzalop/hago/internal/components/repairs"
+	"github.com/gonzalop/hago/internal/components/rest"
 	scenecomp "github.com/gonzalop/hago/internal/components/scene"
 	"github.com/gonzalop/hago/internal/components/schedule"
 	scriptcomp "github.com/gonzalop/hago/internal/components/script"
@@ -530,6 +531,39 @@ func Start(o Options) (*Instance, error) {
 				return nil, err
 			}
 		}
+		var restInt *rest.Integration
+		setupRest := func() error {
+			if restInt != nil {
+				return nil
+			}
+			ri, err := rest.Setup(context.Background(), rest.Options{
+				Entities:  m,
+				Templates: templates,
+				Config:    yamlCfg,
+				Load:      loadYAML,
+				Log:       o.Log,
+				Offline:   o.Offline,
+			})
+			if err != nil {
+				return err
+			}
+			restInt = ri
+			h.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) { ri.Stop() })
+			if booted {
+				for _, c := range append([]string{rest.Domain}, ri.Components...) {
+					cfg.Components().Add(c)
+				}
+			} else {
+				extra = append(append(extra, rest.Domain), ri.Components...)
+			}
+			return nil
+		}
+		if rest.HasConfig(yamlCfg) {
+			if err := setupRest(); err != nil {
+				in.Stop(context.Background())
+				return nil, err
+			}
+		}
 		if scriptcomp.HasConfig(yamlCfg) || automationcomp.HasConfig(yamlCfg) {
 			// trace is a dependency of both.
 			tracecomp.Setup(h, in.WS)
@@ -687,7 +721,13 @@ func Start(o Options) (*Instance, error) {
 		// The entity domains with a section, and their platform entries
 		// (a platform's integration, such as template, is set up first).
 		comps, err := platforms.Setup(platforms.Options{Entities: m, Auth: am, Config: yamlCfg, Load: loadYAML,
-			Issues: reg.Issues, Log: o.Log, NotifySetupError: notifications.NotifySetupError, Template: setupTemplate})
+			Issues: reg.Issues, Log: o.Log, NotifySetupError: notifications.NotifySetupError, Template: setupTemplate,
+			Rest: func(ctx context.Context, domain string, cfg *pyval.Dict) error {
+				if err := setupRest(); err != nil {
+					return err
+				}
+				return restInt.AddPlatform(ctx, domain, cfg)
+			}})
 		if err != nil {
 			in.Stop(context.Background())
 			return nil, err

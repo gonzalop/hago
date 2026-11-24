@@ -28,6 +28,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/lovelace"
 	"github.com/gonzalop/hago/internal/components/person"
 	"github.com/gonzalop/hago/internal/components/platforms"
+	"github.com/gonzalop/hago/internal/components/rest"
 	"github.com/gonzalop/hago/internal/components/schedule"
 	scriptcomp "github.com/gonzalop/hago/internal/components/script"
 	"github.com/gonzalop/hago/internal/components/sidecar"
@@ -251,6 +252,15 @@ func Check(dir string, log *slog.Logger) *Result {
 				l.Items = append(l.Items, s)
 			}
 			_ = r.Components.Set(d, l)
+		case d == rest.Domain:
+			v, err := rest.Check(env, c)
+			if err != nil {
+				r.addWarning(c.SchemaError(err, d, ""), d, c.Domain(d))
+				continue
+			}
+			if v != nil {
+				_ = r.Components.Set(d, v)
+			}
 		case d == automationcomp.Domain:
 			dlog := errCaptureLogger(log, func(m string) { r.addWarning(m, d, nil) })
 			_ = r.Components.Set(d, automationcomp.Check(getEngine(), c, dlog))

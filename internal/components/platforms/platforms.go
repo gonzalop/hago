@@ -34,6 +34,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/lock"
 	"github.com/gonzalop/hago/internal/components/notify"
 	"github.com/gonzalop/hago/internal/components/number"
+	"github.com/gonzalop/hago/internal/components/rest"
 	"github.com/gonzalop/hago/internal/components/scene"
 	selectcomp "github.com/gonzalop/hago/internal/components/select"
 	"github.com/gonzalop/hago/internal/components/sensor"
@@ -51,6 +52,7 @@ import (
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/schema"
+	"github.com/gonzalop/hago/internal/template"
 )
 
 // Domains are the entity domains hago has, with their component setup.
@@ -154,6 +156,16 @@ func Check(c *config.Config, domain string) []Entry {
 				e.Kind = Valid
 				e.Config = pv.(*pyval.Dict)
 			}
+		case e.Platform == rest.Domain && rest.HasPlatform(domain):
+			pv, err := rest.ValidatePlatform(template.NewHAEnv(), domain, e.Config)
+			if err != nil {
+				e.Kind, e.Err = Invalid, err
+			} else {
+				e.Kind = Valid
+				e.Config = pv
+			}
+		case e.Platform == rest.Domain:
+			e.Kind = NoModule
 		case e.Platform != templateDomain:
 			e.Kind = Unsupported
 		case !templatePlatforms[domain]:
@@ -190,6 +202,8 @@ type Options struct {
 	// Template sets the template integration up if it is not (a
 	// platform's integration is set up before its platforms).
 	Template func() error
+	// Rest adds a validated rest platform entry, setting up rest if needed.
+	Rest func(ctx context.Context, domain string, cfg *pyval.Dict) error
 }
 
 // Setup sets up the entity domains with a section in the config, in
@@ -265,6 +279,17 @@ func setupDomain(o Options, domain string) ([]string, error) {
 					return nil, err
 				}
 				if full := scene.HassDomain + "." + scene.Domain; !slices.Contains(comps, full) {
+					comps = append(comps, full)
+				}
+				continue
+			}
+			if e.Platform == rest.Domain {
+				if o.Rest != nil {
+					if err := o.Rest(context.Background(), domain, e.Config); err != nil {
+						return nil, err
+					}
+				}
+				if full := rest.Domain + "." + domain; !slices.Contains(comps, full) {
 					comps = append(comps, full)
 				}
 				continue

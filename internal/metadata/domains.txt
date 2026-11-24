@@ -97,3 +97,4 @@ zwave_js
 mobile_app
 backup
 hardware
+rest
