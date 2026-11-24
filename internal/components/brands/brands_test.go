@@ -1,0 +1,139 @@
+package brands
+
+import (
+	"io"
+	"log/slog"
+	"net/http"
+	"net/http/httptest"
+	"sync/atomic"
+	"testing"
+
+	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/httpapi"
+	"github.com/gonzalop/hago/internal/wsapi"
+)
+
+func TestBrandsProxyAndCache(t *testing.T) {
+	var hits atomic.Int32
+	fakePNG := []byte("\x89PNG\r\n\x1a\nbackup")
+	placeholderPNG := []byte("\x89PNG\r\n\x1a\nplaceholder")
+	hwPNG := []byte("\x89PNG\r\n\x1a\nhardware")
+
+	cdn := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		hits.Add(1)
+		switch r.URL.Path {
+		case "/brands/backup/icon.png":
+			w.Header().Set("Content-Type", "image/png")
+			_, _ = w.Write(fakePNG)
+		case "/_/_placeholder/icon.png":
+			w.Header().Set("Content-Type", "image/png")
+			_, _ = w.Write(placeholderPNG)
+		case "/hardware/usb/skyconnect.png":
+			w.Header().Set("Content-Type", "image/png")
+			_, _ = w.Write(hwPNG)
+		default:
+			w.WriteHeader(http.StatusNotFound)
+		}
+	}))
+	defer cdn.Close()
+
+	dir := t.TempDir()
+	h := core.New(core.Options{ConfigDir: dir, Log: slog.New(slog.DiscardHandler)})
+	srv := httpapi.NewServer(h, &httpapi.ServerConfig{}, httpapi.Options{Log: slog.New(slog.DiscardHandler)})
+	ws, err := wsapi.Setup(h, wsapi.Options{HTTP: srv, Log: slog.New(slog.DiscardHandler)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := setup(h, ws, Options{
+		HTTP:       srv,
+		ConfigDir:  dir,
+		CDNURL:     cdn.URL,
+		HTTPClient: cdn.Client(),
+	})
+
+	token := svc.currentToken()
+	if token == "" {
+		t.Fatal("empty access token")
+	}
+
+	ts := httptest.NewServer(srv.Handler())
+	defer ts.Close()
+
+	// Missing token -> 403; bad Authorization header -> 401.
+	resp, err := http.Get(ts.URL + "/api/brands/integration/backup/icon.png")
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = resp.Body.Close()
+	if resp.StatusCode != http.StatusForbidden {
+		t.Fatalf("missing token status = %d, want 403", resp.StatusCode)
+	}
+
+	req, _ := http.NewRequest(http.MethodGet, ts.URL+"/api/brands/integration/backup/icon.png", nil)
+	req.Header.Set("Authorization", "Bearer bogus")
+	resp, err = http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = resp.Body.Close()
+	if resp.StatusCode != http.StatusUnauthorized {
+		t.Fatalf("bad bearer status = %d, want 401", resp.StatusCode)
+	}
+
+	// Valid token -> 200 PNG from CDN, then cached on second request.
+	for i := range 2 {
+		resp, err := http.Get(ts.URL + "/api/brands/integration/backup/icon.png?token=" + token)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body, _ := io.ReadAll(resp.Body)
+		_ = resp.Body.Close()
+		if resp.StatusCode != http.StatusOK || string(body) != string(fakePNG) {
+			t.Fatalf("attempt %d: status=%d body=%q", i, resp.StatusCode, body)
+		}
+	}
+	if hits.Load() != 1 {
+		t.Fatalf("CDN hits for cached icon = %d, want 1", hits.Load())
+	}
+
+	// Missing integration falls back to placeholder unless placeholder=no.
+	resp, err = http.Get(ts.URL + "/api/brands/integration/unknown_dom/icon.png?token=" + token)
+	if err != nil {
+		t.Fatal(err)
+	}
+	body, _ := io.ReadAll(resp.Body)
+	_ = resp.Body.Close()
+	if resp.StatusCode != http.StatusOK || string(body) != string(placeholderPNG) {
+		t.Fatalf("placeholder fallback: status=%d body=%q", resp.StatusCode, body)
+	}
+
+	resp, err = http.Get(ts.URL + "/api/brands/integration/unknown_dom/icon.png?placeholder=no&token=" + token)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = resp.Body.Close()
+	if resp.StatusCode != http.StatusNotFound {
+		t.Fatalf("placeholder=no status = %d, want 404", resp.StatusCode)
+	}
+
+	// Hardware icon.
+	resp, err = http.Get(ts.URL + "/api/brands/hardware/usb/skyconnect.png?token=" + token)
+	if err != nil {
+		t.Fatal(err)
+	}
+	body, _ = io.ReadAll(resp.Body)
+	_ = resp.Body.Close()
+	if resp.StatusCode != http.StatusOK || string(body) != string(hwPNG) {
+		t.Fatalf("hardware icon: status=%d body=%q", resp.StatusCode, body)
+	}
+
+	// Invalid image name -> 404.
+	resp, err = http.Get(ts.URL + "/api/brands/integration/backup/evil.svg?token=" + token)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = resp.Body.Close()
+	if resp.StatusCode != http.StatusNotFound {
+		t.Fatalf("invalid image status = %d, want 404", resp.StatusCode)
+	}
+}

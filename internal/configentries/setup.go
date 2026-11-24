@@ -155,6 +155,9 @@ func (m *Manager) setupEntry(ctx context.Context, e *Entry) error {
 	}
 	e.cancelRetrySetup()
 	if err == nil {
+		if m.env.AddComponent != nil {
+			m.env.AddComponent(e.Domain)
+		}
 		m.setState(e, Loaded, nil, nil)
 	} else {
 		m.setState(e, SetupError, reason.reason, reason.translation)

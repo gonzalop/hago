@@ -97,6 +97,7 @@ var supportedYAMLIntegrations = map[string]bool{
 	"schedule":                true,
 	"script":                  true,
 	"ssdp":                    true,
+	"sun":                     true,
 	"system_health":           true,
 	"system_log":              true,
 	"tag":                     true,
@@ -116,6 +117,7 @@ var supportedConfigEntryDomains = map[string]bool{
 	"group":      true,
 	"mobile_app": true,
 	"mqtt":       true,
+	"sun":        true,
 	"template":   true,
 	"zwave_js":   true,
 }
@@ -142,7 +144,7 @@ var supportedGroupHelperTypes = map[string]bool{
 
 var missingDefaultConfigDeps = []string{
 	"assist_pipeline", "bluetooth", "cloud", "conversation", "dhcp", "file",
-	"go2rtc", "homeassistant_alerts", "media_source", "my", "stream", "sun",
+	"go2rtc", "homeassistant_alerts", "media_source", "my", "stream",
 	"usage_prediction", "usb",
 }
 

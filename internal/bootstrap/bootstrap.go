@@ -71,6 +71,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/sidecar"
 	"github.com/gonzalop/hago/internal/components/ssdp"
 	"github.com/gonzalop/hago/internal/components/statistics"
+	suncomp "github.com/gonzalop/hago/internal/components/sun"
 	"github.com/gonzalop/hago/internal/components/systemhealth"
 	"github.com/gonzalop/hago/internal/components/systemlog"
 	"github.com/gonzalop/hago/internal/components/tag"
@@ -777,7 +778,11 @@ func Start(o Options) (*Instance, error) {
 			return nil, err
 		}
 		repairs.Setup(reg.Issues, in.WS)
-		brands.Setup(h, in.WS)
+		brands.Setup(h, in.WS, brands.Options{
+			HTTP:      srv,
+			ConfigDir: o.ConfigDir,
+			Offline:   o.Offline,
+		})
 		if _, err := labs.Setup(h, cfg, in.WS); err != nil {
 			in.Stop(context.Background())
 			return nil, err
@@ -875,6 +880,17 @@ func Start(o Options) (*Instance, error) {
 		}
 		if registerBackupEntry {
 			extra = append(extra, backup.Domain)
+		}
+		_, hasSunYAML := yamlCfg.Data.GetStr(suncomp.Domain)
+		autoCreateSun := hasDefaultCfg || hasSunYAML
+		suncomp.Register(suncomp.Options{
+			Hass:          h,
+			Config:        cfg,
+			ConfigEntries: entries,
+			AutoCreate:    autoCreateSun,
+		})
+		if autoCreateSun || len(entries.Entries(suncomp.Domain, false, false)) > 0 {
+			extra = append(extra, suncomp.Domain)
 		}
 		if o.UpdateCheck || o.UpdateApply {
 			var backupFn func(context.Context) error
