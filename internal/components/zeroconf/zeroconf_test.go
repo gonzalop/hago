@@ -195,3 +195,14 @@ func TestZeroconfTriggersDiscoveryFlow(t *testing.T) {
 		t.Fatal("timed out waiting for esphome zeroconf discovery flow")
 	}
 }
+
+func TestMatchDomainsZWaveJS(t *testing.T) {
+	got := matchDomains(defaultMatchers, ServiceInfo{
+		Type:       "_zwave-js-server._tcp.local.",
+		Name:       "zwave-js._zwave-js-server._tcp.local.",
+		Properties: map[string]string{"homeId": "3536101667"},
+	})
+	if len(got) != 1 || got[0] != "zwave_js" {
+		t.Fatalf("matchDomains = %v, want [zwave_js]", got)
+	}
+}

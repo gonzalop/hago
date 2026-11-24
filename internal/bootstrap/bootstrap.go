@@ -71,6 +71,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/webhook"
 	"github.com/gonzalop/hago/internal/components/zeroconf"
 	"github.com/gonzalop/hago/internal/components/zone"
+	"github.com/gonzalop/hago/internal/components/zwavejs"
 	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
@@ -98,6 +99,8 @@ type Instance struct {
 	MQTT *mqtt.MQTT
 	// ESPHome is the esphome integration (nil when Offline).
 	ESPHome *esphome.ESPHome
+	// ZWaveJS is the zwave_js integration (nil when Offline).
+	ZWaveJS *zwavejs.ZWaveJS
 	// Zeroconf is the zeroconf discovery integration (nil unless HTTP and configured/default_config).
 	Zeroconf *zeroconf.Zeroconf
 	// SSDP is the ssdp discovery integration (nil unless HTTP and configured/default_config).
@@ -529,6 +532,16 @@ func Start(o Options) (*Instance, error) {
 				extra = append(extra, esphome.Domain)
 			}
 			esp.SetupMQTTDiscovery()
+			in.ZWaveJS = zwavejs.Register(zwavejs.Options{
+				Hass:          h,
+				ConfigEntries: entries,
+				Registries:    reg,
+				Entities:      m,
+				Log:           o.Log,
+			})
+			if len(entries.Entries(zwavejs.Domain, false, false)) > 0 {
+				extra = append(extra, zwavejs.Domain)
+			}
 		}
 		// The entity domains with a section, and their platform entries
 		// (a platform's integration, such as template, is set up first).

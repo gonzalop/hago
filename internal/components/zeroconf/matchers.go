@@ -16,6 +16,9 @@ var defaultMatchers = map[string][]Matcher{
 		{Domain: "esphome"},
 		{Domain: "zha", Name: "tube*"},
 	},
+	"_zwave-js-server._tcp.local.": {
+		{Domain: "zwave_js"},
+	},
 }
 
 func matchDomains(matchers map[string][]Matcher, info ServiceInfo) []string {

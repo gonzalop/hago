@@ -89,3 +89,6 @@ energy
 zeroconf
 ssdp
 esphome
+
+# Stage 8 Z-Wave JS
+zwave_js
