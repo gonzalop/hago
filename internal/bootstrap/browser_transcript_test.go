@@ -124,6 +124,8 @@ func browserComparable(typ, text string) string {
 				info[k] = "{host}"
 			}
 		}
+		// hago's own runtime info section does not exist in Python HA.
+		delete(data, "hago")
 	}
 	b, _ := json.Marshal(m) // sorted keys: dict order is not compared here
 	return string(b)

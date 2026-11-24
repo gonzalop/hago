@@ -20,6 +20,17 @@ func Docker() bool {
 	return err == nil
 }
 
+// Container reports whether hago runs inside a container (Docker, Podman, etc.).
+func Container() bool {
+	if Docker() {
+		return true
+	}
+	if _, err := os.Stat("/run/.containerenv"); err == nil {
+		return true
+	}
+	return os.Getenv("container") != ""
+}
+
 // InstallationType is how the instance is installed: a container or a
 // plain ("core") install, never Supervisor-managed.
 func InstallationType() string {

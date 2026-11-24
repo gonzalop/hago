@@ -7,9 +7,11 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"net/http"
 	"net/netip"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
 
@@ -36,6 +38,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/esphome"
 	"github.com/gonzalop/hago/internal/components/fileupload"
 	"github.com/gonzalop/hago/internal/components/group"
+	"github.com/gonzalop/hago/internal/components/hardware"
 	"github.com/gonzalop/hago/internal/components/history"
 	"github.com/gonzalop/hago/internal/components/homeassistant"
 	"github.com/gonzalop/hago/internal/components/image"
@@ -62,6 +65,7 @@ import (
 	scenecomp "github.com/gonzalop/hago/internal/components/scene"
 	"github.com/gonzalop/hago/internal/components/schedule"
 	scriptcomp "github.com/gonzalop/hago/internal/components/script"
+	"github.com/gonzalop/hago/internal/components/selfupdate"
 	"github.com/gonzalop/hago/internal/components/sensor"
 	"github.com/gonzalop/hago/internal/components/ssdp"
 	"github.com/gonzalop/hago/internal/components/systemhealth"
@@ -108,6 +112,10 @@ type Instance struct {
 	MobileApp *mobileapp.MobileApp
 	// Backup is the backup integration (nil without HTTP).
 	Backup *backup.Manager
+	// Hardware is the hardware integration (nil without HTTP).
+	Hardware *hardware.Hardware
+	// SelfUpdate is the opt-in hago self-update entity (nil unless enabled).
+	SelfUpdate *selfupdate.SelfUpdate
 	// Zeroconf is the zeroconf discovery integration (nil unless HTTP and configured/default_config).
 	Zeroconf *zeroconf.Zeroconf
 	// SSDP is the ssdp discovery integration (nil unless HTTP and configured/default_config).
@@ -180,6 +188,17 @@ type Options struct {
 	// DisableBackupScheduleJitter disables random startup jitter on scheduled
 	// automatic backups when schedule.time is unset (useful in tests).
 	DisableBackupScheduleJitter bool
+	// HagoVersion and BuildDate identify this hago build in system_health and update.hago.
+	HagoVersion string
+	BuildDate   string
+	// UpdateCheck enables opt-in release checking on update.hago (disabled by default).
+	UpdateCheck bool
+	// UpdateApply permits opt-in binary self-replacement when running writable under systemd.
+	UpdateApply bool
+	// UpdateReleaseURL, UpdateHTTPClient, and UpdateCheckInterval customize release checks (tests).
+	UpdateReleaseURL    string
+	UpdateHTTPClient    *http.Client
+	UpdateCheckInterval time.Duration
 }
 
 // Start loads the config dir and starts the instance. The config dir is
@@ -355,9 +374,30 @@ func Start(o Options) (*Instance, error) {
 			Unregister: in.Webhooks.Unregister})
 		systemlog.Setup(h, logStore, in.WS, section(yamlCfg, o.Log, systemlog.Domain, systemlog.ConfigSchema))
 		health := systemhealth.Setup(h, cfg, in.WS)
+		hagoVer := o.HagoVersion
+		if hagoVer == "" {
+			hagoVer = "dev"
+		}
+		buildDate := o.BuildDate
+		if buildDate == "" {
+			buildDate = "unknown"
+		}
+		health.Register("hago", "", func() (*pyval.Dict, error) {
+			return pyval.DictOf(
+				"version", hagoVer,
+				"build_date", buildDate,
+				"compat_version", compat.HAVersion,
+				"go_version", runtime.Version(),
+				"update_check", o.UpdateCheck || o.UpdateApply,
+			), nil
+		})
 		netw := network.Setup(h, srv, in.WS)
 		health.Register("network", "/config/network", netw.SystemHealthInfo)
+		in.Hardware = hardware.Setup(hardware.Options{Hass: h, WS: in.WS})
 		_, hasDefaultCfg := yamlCfg.Data.GetStr("default_config")
+		if _, hasHW := yamlCfg.Data.GetStr(hardware.Domain); hasDefaultCfg || hasHW {
+			cfg.Components().Add(hardware.Domain)
+		}
 		if _, hasZC := yamlCfg.Data.GetStr(zeroconf.Domain); hasDefaultCfg || hasZC {
 			zc := zeroconf.Setup(zeroconf.Options{
 				Hass: h, ConfigEntries: entries, WS: in.WS, Log: o.Log,
@@ -638,6 +678,7 @@ func Start(o Options) (*Instance, error) {
 		if o.Recorder {
 			if in.Recorder != nil {
 				recorderws.Setup(recorderws.Options{Hass: h, Recorder: in.Recorder, WS: in.WS, Log: o.Log})
+				health.RegisterContext(recorder.Domain, "", in.Recorder.SystemHealthInfo)
 				cfg.Components().Add(recorder.Domain)
 			}
 			setupHistory(h, yamlCfg, o.Log, notifications, in, srv)
@@ -672,6 +713,14 @@ func Start(o Options) (*Instance, error) {
 		if in.Recorder != nil {
 			recLocker = in.Recorder
 		}
+		requestRestart := func() {
+			time.AfterFunc(25*time.Millisecond, func() {
+				select {
+				case in.stopReq <- true:
+				default:
+				}
+			})
+		}
 		_, hasBackupYAML := yamlCfg.Data.GetStr(backup.Domain)
 		registerBackupEntry := hasDefaultCfg || hasBackupYAML || len(entries.Entries(backup.Domain, false, false)) > 0
 		if in.Backup, err = backup.Setup(backup.SetupOptions{
@@ -689,20 +738,44 @@ func Start(o Options) (*Instance, error) {
 			Log:                   o.Log,
 			DisableScheduleJitter: o.DisableBackupScheduleJitter,
 			RegisterConfigEntry:   registerBackupEntry,
-			OnRestart: func() {
-				time.AfterFunc(25*time.Millisecond, func() {
-					select {
-					case in.stopReq <- true:
-					default:
-					}
-				})
-			},
+			OnRestart:             requestRestart,
 		}); err != nil {
 			in.Stop(context.Background())
 			return nil, err
 		}
 		if registerBackupEntry {
 			extra = append(extra, backup.Domain)
+		}
+		if o.UpdateCheck || o.UpdateApply {
+			var backupFn func(context.Context) error
+			if in.Backup != nil {
+				bm := in.Backup
+				backupFn = func(ctx context.Context) error {
+					_, err := bm.CreateBackup(ctx, backup.CreateBackupParams{
+						AgentIDs:             []string{backup.LocalAgentID},
+						IncludeDatabase:      true,
+						IncludeHomeAssistant: true,
+					})
+					return err
+				}
+			}
+			in.SelfUpdate, err = selfupdate.Setup(selfupdate.Options{
+				Hass:             h,
+				Entities:         m,
+				Config:           cfg,
+				InstalledVersion: hagoVer,
+				AllowApply:       o.UpdateApply,
+				ReleaseURL:       o.UpdateReleaseURL,
+				HTTPClient:       o.UpdateHTTPClient,
+				CheckInterval:    o.UpdateCheckInterval,
+				Backup:           backupFn,
+				OnRestart:        requestRestart,
+				Log:              o.Log,
+			})
+			if err != nil {
+				in.Stop(context.Background())
+				return nil, err
+			}
 		}
 		for _, c := range []string{"homeassistant", "http", "auth", "websocket_api", "api", "webhook", "persistent_notification", "system_log",
 			"system_health", "network", "map_tiles", "logger", "blueprint", "device_automation", "zone", "person", "input_boolean", "input_button", "input_number", "input_text", "input_select", "input_datetime", "counter", "tag", "timer", "schedule", "group", "analytics", "onboarding", "repairs", "brands", "labs", "config", "lovelace",

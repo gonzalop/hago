@@ -96,3 +96,4 @@ zwave_js
 # Stage 9 Daily-driver gaps
 mobile_app
 backup
+hardware

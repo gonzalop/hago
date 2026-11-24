@@ -27,11 +27,13 @@ func runServe(args []string) error {
 	demo := fs.Bool("demo", false, "add the demo entities (platform hago_demo)")
 	frontendDir := fs.String("frontend-dir", "", "serve this hass_frontend directory instead of the embedded frontend")
 	mobileAppPush := fs.Bool("mobile-app-push", envBool("HAGO_MOBILE_APP_PUSH"), "allow outbound mobile_app cloud push relay HTTP requests (or HAGO_MOBILE_APP_PUSH=1)")
+	updateCheck := fs.Bool("update-check", envBool("HAGO_UPDATE_CHECK"), "check for new hago releases (or HAGO_UPDATE_CHECK=1)")
+	updateApply := fs.Bool("update-apply", envBool("HAGO_UPDATE_APPLY"), "allow self-update binary replacement when writable under systemd (or HAGO_UPDATE_APPLY=1)")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
 	if fs.NArg() != 1 {
-		return fmt.Errorf("usage: hago run [-demo] [-frontend-dir dir] [-mobile-app-push] <config dir>")
+		return fmt.Errorf("usage: hago run [-demo] [-frontend-dir dir] [-mobile-app-push] [-update-check] [-update-apply] <config dir>")
 	}
 	level := new(slog.LevelVar) // INFO
 	log := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: level}))
@@ -40,7 +42,19 @@ func runServe(args []string) error {
 	} else if restored {
 		log.Info("Restored pending backup before startup", "config_dir", fs.Arg(0))
 	}
-	o := bootstrap.Options{ConfigDir: fs.Arg(0), Log: log, LogLevel: level, HTTP: true, FrontendDir: *frontendDir, Recorder: true, MobileAppPush: *mobileAppPush}
+	o := bootstrap.Options{
+		ConfigDir:     fs.Arg(0),
+		Log:           log,
+		LogLevel:      level,
+		HTTP:          true,
+		FrontendDir:   *frontendDir,
+		Recorder:      true,
+		MobileAppPush: *mobileAppPush,
+		HagoVersion:   Version,
+		BuildDate:     BuildDate,
+		UpdateCheck:   *updateCheck,
+		UpdateApply:   *updateApply,
+	}
 	if *demo {
 		o.Setup = setupDemo
 	}
