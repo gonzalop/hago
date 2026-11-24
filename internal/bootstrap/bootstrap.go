@@ -533,11 +533,15 @@ func Start(o Options) (*Instance, error) {
 			}
 			esp.SetupMQTTDiscovery()
 			in.ZWaveJS = zwavejs.Register(zwavejs.Options{
-				Hass:          h,
-				ConfigEntries: entries,
-				Registries:    reg,
-				Entities:      m,
-				Log:           o.Log,
+				Hass:             h,
+				ConfigEntries:    entries,
+				Registries:       reg,
+				Entities:         m,
+				WS:               in.WS,
+				DeviceAutomation: daEnv,
+				Triggers:         triggers,
+				Conditions:       script.Shared(h).Cond,
+				Log:              o.Log,
 			})
 			if len(entries.Entries(zwavejs.Domain, false, false)) > 0 {
 				extra = append(extra, zwavejs.Domain)

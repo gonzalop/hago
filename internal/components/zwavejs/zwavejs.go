@@ -7,21 +7,29 @@ import (
 	"log/slog"
 	"sync"
 
+	"github.com/gonzalop/hago/internal/automation/condition"
+	"github.com/gonzalop/hago/internal/automation/trigger"
+	"github.com/gonzalop/hago/internal/components/deviceautomation"
 	"github.com/gonzalop/hago/internal/components/zwavejs/client"
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/flow"
 	"github.com/gonzalop/hago/internal/registry"
+	"github.com/gonzalop/hago/internal/wsapi"
 )
 
 // Options configures the Z-Wave JS integration.
 type Options struct {
-	Hass          *core.Hass
-	ConfigEntries *configentries.Manager
-	Registries    *registry.Registries
-	Entities      *entity.Manager
-	Log           *slog.Logger
+	Hass             *core.Hass
+	ConfigEntries    *configentries.Manager
+	Registries       *registry.Registries
+	Entities         *entity.Manager
+	WS               *wsapi.API
+	DeviceAutomation *deviceautomation.Env
+	Triggers         *trigger.Env
+	Conditions       *condition.Env
+	Log              *slog.Logger
 
 	// GetServerVersion optionally overrides client.GetServerVersion (for tests).
 	GetServerVersion func(ctx context.Context, url string) (*client.VersionInfo, error)
@@ -32,8 +40,30 @@ type ZWaveJS struct {
 	o   Options
 	log *slog.Logger
 
-	mu      sync.RWMutex
-	entries map[string]*EntryRuntime
+	setupOnce sync.Once
+	mu        sync.RWMutex
+	entries   map[string]*EntryRuntime
+}
+
+// ensureSetup registers integration-wide services, WS commands, triggers,
+// conditions, and device automations once when the first zwave_js entry sets up
+// (matching HA's async_setup, so unconfigured instances don't expose zwave_js services).
+func (z *ZWaveJS) ensureSetup() {
+	z.setupOnce.Do(func() {
+		z.RegisterServices()
+		if z.o.WS != nil {
+			z.RegisterWS(z.o.WS)
+		}
+		if z.o.Triggers != nil {
+			z.RegisterTriggers(z.o.Triggers)
+		}
+		if z.o.Conditions != nil {
+			z.RegisterConditions(z.o.Conditions)
+		}
+		if z.o.DeviceAutomation != nil {
+			z.RegisterDeviceAutomations(z.o.DeviceAutomation)
+		}
+	})
 }
 
 // Register registers the zwave_js integration with the config entries manager.

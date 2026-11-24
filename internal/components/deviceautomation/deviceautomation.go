@@ -32,6 +32,31 @@ type MQTTTriggerHooks struct {
 	List   func(deviceID string) []*pyval.Dict
 }
 
+// TriggerPlatformHooks lets an integration register dynamic device trigger
+// support on a deviceautomation.Env without creating a package cycle.
+type TriggerPlatformHooks struct {
+	Validate     func(v *cv.V, config *pyval.Dict) (*pyval.Dict, error)
+	Attach       func(e *Env, te *trigger.Env, config *pyval.Dict, action trigger.Action, info *trigger.Info) (func(), error)
+	List         func(e *Env, deviceID string) []*pyval.Dict
+	Capabilities func(e *Env, config *pyval.Dict) (*form.Schema, error)
+}
+
+// ConditionPlatformHooks lets an integration register dynamic device condition support.
+type ConditionPlatformHooks struct {
+	Validate     func(config *pyval.Dict) (*pyval.Dict, error)
+	FromConfig   func(e *Env, ce *condition.Env, config *pyval.Dict) (condition.Checker, error)
+	List         func(e *Env, deviceID string) []*pyval.Dict
+	Capabilities func(e *Env, config *pyval.Dict) (*form.Schema, error)
+}
+
+// ActionPlatformHooks lets an integration register dynamic device action support.
+type ActionPlatformHooks struct {
+	Validate     func(e *Env, config *pyval.Dict) (*pyval.Dict, error)
+	Call         func(ctx context.Context, e *Env, config *pyval.Dict, vars map[string]any, hctx *core.Context) error
+	List         func(e *Env, deviceID string) []*pyval.Dict
+	Capabilities func(e *Env, config *pyval.Dict) (*form.Schema, error)
+}
+
 // Env holds the instance dependencies for device automations.
 type Env struct {
 	Hass          *core.Hass
@@ -43,6 +68,103 @@ type Env struct {
 
 	mqttMu sync.Mutex
 	mqtt   *MQTTTriggerHooks
+
+	dynMu   sync.RWMutex
+	dynTrig map[string]*triggerPlatform
+	dynCond map[string]*conditionPlatform
+	dynAct  map[string]*actionPlatform
+}
+
+// RegisterIntegration registers dynamic device trigger, condition, and/or action
+// platforms for an integration domain on this Env.
+func (e *Env) RegisterIntegration(domain string, trig *TriggerPlatformHooks, cond *ConditionPlatformHooks, act *ActionPlatformHooks) {
+	e.dynMu.Lock()
+	defer e.dynMu.Unlock()
+	if trig != nil {
+		if e.dynTrig == nil {
+			e.dynTrig = make(map[string]*triggerPlatform)
+		}
+		tp := &triggerPlatform{
+			attach:       trig.Attach,
+			list:         trig.List,
+			capabilities: trig.Capabilities,
+		}
+		if trig.Validate != nil {
+			valFn := trig.Validate
+			tp.schema = func(v *cv.V) schema.Validator {
+				return func(x any) (any, error) {
+					d, ok := x.(*pyval.Dict)
+					if !ok {
+						return nil, schema.Errorf("expected a dictionary")
+					}
+					return valFn(v, d)
+				}
+			}
+		}
+		e.dynTrig[domain] = tp
+	}
+	if cond != nil {
+		if e.dynCond == nil {
+			e.dynCond = make(map[string]*conditionPlatform)
+		}
+		cp := &conditionPlatform{
+			fromConfig:   cond.FromConfig,
+			list:         cond.List,
+			capabilities: cond.Capabilities,
+		}
+		if cond.Validate != nil {
+			valFn := cond.Validate
+			cp.schema = func(x any) (any, error) {
+				d, ok := x.(*pyval.Dict)
+				if !ok {
+					return nil, schema.Errorf("expected a dictionary")
+				}
+				return valFn(d)
+			}
+		}
+		e.dynCond[domain] = cp
+	}
+	if act != nil {
+		if e.dynAct == nil {
+			e.dynAct = make(map[string]*actionPlatform)
+		}
+		e.dynAct[domain] = &actionPlatform{
+			validate:     act.Validate,
+			call:         act.Call,
+			list:         act.List,
+			capabilities: act.Capabilities,
+		}
+	}
+}
+
+func (e *Env) getTriggerPlatform(dom string) *triggerPlatform {
+	e.dynMu.RLock()
+	p := e.dynTrig[dom]
+	e.dynMu.RUnlock()
+	if p != nil {
+		return p
+	}
+	return triggerPlatforms[dom]
+}
+
+func (e *Env) getConditionPlatform(dom string) *conditionPlatform {
+	e.dynMu.RLock()
+	p := e.dynCond[dom]
+	e.dynMu.RUnlock()
+	if p != nil {
+		return p
+	}
+	return conditionPlatforms[dom]
+}
+
+func (e *Env) getActionPlatform(dom string) *actionPlatform {
+	e.dynMu.RLock()
+	p := e.dynAct[dom]
+	e.dynMu.RUnlock()
+	if p != nil {
+		return p
+	}
+	return actionPlatforms[dom]
 }
 
 // SetMQTTHooks attaches or clears mqtt's device trigger hooks.
@@ -186,12 +308,12 @@ func (e *Env) ValidateTrigger(config *pyval.Dict) (*pyval.Dict, error) {
 		return nil, &core.HomeAssistantError{Msg: "device triggers cannot be validated without template validators"}
 	}
 	resolved, dom, err := e.validateBase(config, triggerBaseSchema(v), "trigger", func(d string) bool {
-		return triggerPlatforms[d] != nil
+		return e.getTriggerPlatform(d) != nil
 	})
 	if err != nil {
 		return nil, err
 	}
-	p := triggerPlatforms[dom]
+	p := e.getTriggerPlatform(dom)
 	out, err := p.schema(v)(resolved)
 	if err != nil {
 		return nil, err
@@ -203,7 +325,7 @@ func (e *Env) ValidateTrigger(config *pyval.Dict) (*pyval.Dict, error) {
 func (e *Env) AttachTrigger(te *trigger.Env, config *pyval.Dict, action trigger.Action, info *trigger.Info) (func(), error) {
 	domVal, _ := config.GetStr("domain")
 	dom := pyval.Str(domVal)
-	p := triggerPlatforms[dom]
+	p := e.getTriggerPlatform(dom)
 	if p == nil {
 		if err := checkDomain(dom, "trigger", false); err != nil {
 			return nil, err
@@ -215,12 +337,12 @@ func (e *Env) AttachTrigger(te *trigger.Env, config *pyval.Dict, action trigger.
 // ValidateCondition is DeviceCondition.async_validate_complete_config.
 func (e *Env) ValidateCondition(config *pyval.Dict) (*pyval.Dict, error) {
 	resolved, dom, err := e.validateBase(config, conditionSchema, "condition", func(d string) bool {
-		return conditionPlatforms[d] != nil
+		return e.getConditionPlatform(d) != nil
 	})
 	if err != nil {
 		return nil, err
 	}
-	p := conditionPlatforms[dom]
+	p := e.getConditionPlatform(dom)
 	out, err := p.schema(resolved)
 	if err != nil {
 		return nil, err
@@ -240,7 +362,7 @@ func (e *Env) ConditionFromConfig(ce *condition.Env, config *pyval.Dict) (condit
 	}
 	domVal, _ := cfg.GetStr("domain")
 	dom := pyval.Str(domVal)
-	p := conditionPlatforms[dom]
+	p := e.getConditionPlatform(dom)
 	if p == nil {
 		if err := checkDomain(dom, "condition", false); err != nil {
 			return nil, err
@@ -252,12 +374,12 @@ func (e *Env) ConditionFromConfig(ce *condition.Env, config *pyval.Dict) (condit
 // ValidateAction is device_automation.action.async_validate_action_config.
 func (e *Env) ValidateAction(config *pyval.Dict) (*pyval.Dict, error) {
 	resolved, dom, err := e.validateBase(config, actionSchema, "action", func(d string) bool {
-		return actionPlatforms[d] != nil
+		return e.getActionPlatform(d) != nil
 	})
 	if err != nil {
 		return nil, err
 	}
-	p := actionPlatforms[dom]
+	p := e.getActionPlatform(dom)
 	return p.validate(e, resolved)
 }
 
@@ -265,7 +387,7 @@ func (e *Env) ValidateAction(config *pyval.Dict) (*pyval.Dict, error) {
 func (e *Env) CallAction(ctx context.Context, config *pyval.Dict, vars map[string]any, hctx *core.Context) error {
 	domVal, _ := config.GetStr("domain")
 	dom := pyval.Str(domVal)
-	p := actionPlatforms[dom]
+	p := e.getActionPlatform(dom)
 	if p == nil {
 		return checkDomain(dom, "action", false)
 	}
@@ -427,15 +549,15 @@ func (e *Env) List(kind, deviceID string) (*pyval.List, error) {
 		var items []*pyval.Dict
 		switch kind {
 		case "trigger":
-			if p := triggerPlatforms[dom]; p != nil && p.list != nil {
+			if p := e.getTriggerPlatform(dom); p != nil && p.list != nil {
 				items = p.list(e, deviceID)
 			}
 		case "condition":
-			if p := conditionPlatforms[dom]; p != nil && p.list != nil {
+			if p := e.getConditionPlatform(dom); p != nil && p.list != nil {
 				items = p.list(e, deviceID)
 			}
 		case "action":
-			if p := actionPlatforms[dom]; p != nil && p.list != nil {
+			if p := e.getActionPlatform(dom); p != nil && p.list != nil {
 				items = p.list(e, deviceID)
 			}
 		}
@@ -455,15 +577,15 @@ func (e *Env) Capabilities(kind string, cfg *pyval.Dict) *pyval.Dict {
 	var fn func(e *Env, config *pyval.Dict) (*form.Schema, error)
 	switch kind {
 	case "trigger":
-		if p := triggerPlatforms[dom]; p != nil {
+		if p := e.getTriggerPlatform(dom); p != nil {
 			fn = p.capabilities
 		}
 	case "condition":
-		if p := conditionPlatforms[dom]; p != nil {
+		if p := e.getConditionPlatform(dom); p != nil {
 			fn = p.capabilities
 		}
 	case "action":
-		if p := actionPlatforms[dom]; p != nil {
+		if p := e.getActionPlatform(dom); p != nil {
 			fn = p.capabilities
 		}
 	}

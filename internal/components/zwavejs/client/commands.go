@@ -374,3 +374,185 @@ func (c *Client) ManuallyIdleNotificationValue(ctx context.Context, nodeID int, 
 	})
 	return err
 }
+
+// BroadcastSetValue sets a value on all nodes via broadcast_node.set_value.
+func (c *Client) BroadcastSetValue(ctx context.Context, valueID ValueID, newValue any, options map[string]any) (*SetValueResult, error) {
+	args := map[string]any{
+		"valueId": valueID,
+		"value":   newValue,
+	}
+	if len(options) > 0 {
+		args["options"] = options
+	}
+	raw, err := c.SendCommand(ctx, "broadcast_node.set_value", args)
+	if err != nil {
+		return nil, err
+	}
+	return decodeSetValueResult(raw)
+}
+
+// SetConfigParameterEndpoint resolves a configuration parameter on a specific endpoint,
+// validates the new value, and sets it via node.set_value. Returns the matched value ID
+// and the SetValueResult.
+func (c *Client) SetConfigParameterEndpoint(ctx context.Context, nodeID, endpoint int, param any, newValue any, bitmask *int) (string, *SetValueResult, error) {
+	driver := c.Driver()
+	if driver == nil {
+		return "", nil, ErrNotConnected
+	}
+	node := driver.Controller.Node(nodeID)
+	if node == nil {
+		return "", nil, &NotFoundError{Message: fmt.Sprintf("node %d not found", nodeID)}
+	}
+
+	cv, err := findConfigValueEndpoint(node, endpoint, param, bitmask)
+	if err != nil {
+		return "", nil, err
+	}
+	resolved, err := validateConfigValue(cv, newValue)
+	if err != nil {
+		return "", nil, err
+	}
+	res, err := c.SetValue(ctx, nodeID, cv.ValueID(), resolved, nil)
+	if err != nil {
+		return "", nil, err
+	}
+	return cv.ID, res, nil
+}
+
+func findConfigValueEndpoint(node *Node, endpoint int, param any, bitmask *int) (ConfigurationValue, error) {
+	cfgValues := node.ConfigurationValues()
+	var matches []ConfigurationValue
+	for _, cv := range cfgValues {
+		if cv.Endpoint != endpoint {
+			continue
+		}
+		switch p := param.(type) {
+		case int:
+			if cv.Property.IsInt && cv.Property.Int == p {
+				if bitmask != nil {
+					if cv.PropertyKey != nil && cv.PropertyKey.IsInt && cv.PropertyKey.Int == *bitmask {
+						matches = append(matches, cv)
+					}
+				} else if cv.PropertyKey == nil {
+					matches = append(matches, cv)
+				}
+			}
+		case string:
+			if cv.Metadata.Label == p || cv.PropertyName == p || cv.PropertyKeyName == p {
+				matches = append(matches, cv)
+			}
+		}
+	}
+	if len(matches) == 0 {
+		return ConfigurationValue{}, &NotFoundError{Message: fmt.Sprintf("configuration parameter %v not found on node %d endpoint %d", param, node.NodeID, endpoint)}
+	}
+	return matches[0], nil
+}
+
+// SetRawConfigParameter invokes Configuration CC set with explicit valueSize and valueFormat.
+func (c *Client) SetRawConfigParameter(ctx context.Context, nodeID, endpoint, param, newValue, valueSize int, valueFormat ConfigurationValueFormat) error {
+	_, err := c.InvokeCCAPI(ctx, nodeID, endpoint, CCConfiguration, "set", []any{
+		map[string]any{
+			"parameter":   param,
+			"value":       newValue,
+			"valueSize":   valueSize,
+			"valueFormat": int(valueFormat),
+		},
+	})
+	return err
+}
+
+// BulkSetPartialConfigParameters combines partial parameter bitmask values into a single
+// integer (or uses an integer directly) and invokes Configuration CC set on the node endpoint.
+func (c *Client) BulkSetPartialConfigParameters(ctx context.Context, nodeID, endpoint, param int, rawValue any) error {
+	driver := c.Driver()
+	if driver == nil {
+		return ErrNotConnected
+	}
+	node := driver.Controller.Node(nodeID)
+	if node == nil {
+		return &NotFoundError{Message: fmt.Sprintf("node %d not found", nodeID)}
+	}
+	cfgValues := node.ConfigurationValues()
+	var partials []ConfigurationValue
+	for _, cv := range cfgValues {
+		if cv.Endpoint == endpoint && cv.Property.IsInt && cv.Property.Int == param && cv.PropertyKey != nil && cv.PropertyKey.IsInt {
+			partials = append(partials, cv)
+		}
+	}
+	if len(partials) == 0 {
+		return &NotFoundError{Message: fmt.Sprintf("partial configuration parameters for %d not found on node %d endpoint %d", param, nodeID, endpoint)}
+	}
+	var combined int
+	switch v := rawValue.(type) {
+	case int:
+		combined = v
+	case map[int]any:
+		// Start from current partial values, then overlay provided bitmasks.
+		for _, cv := range partials {
+			mask := cv.PropertyKey.Int
+			if mask == 0 {
+				continue
+			}
+			shift := trailingZeros(mask)
+			var val int
+			if override, ok := v[mask]; ok {
+				resolved, err := validateConfigValue(cv, override)
+				if err != nil {
+					return err
+				}
+				val = resolved
+			} else if cur, ok := asIntValue(cv.Value.Value); ok {
+				val = cur
+			}
+			combined |= (val << shift) & mask
+		}
+	default:
+		return &InvalidNewValueError{Message: fmt.Sprintf("unsupported bulk partial value type %T", rawValue)}
+	}
+	valueSize := 1
+	if partials[0].Metadata.ValueSize != nil && *partials[0].Metadata.ValueSize > 0 {
+		valueSize = *partials[0].Metadata.ValueSize
+	}
+	return c.SetRawConfigParameter(ctx, nodeID, endpoint, param, combined, valueSize, ConfigFormatUnsignedInteger)
+}
+
+func trailingZeros(mask int) int {
+	if mask == 0 {
+		return 0
+	}
+	n := 0
+	for (mask & 1) == 0 {
+		mask >>= 1
+		n++
+	}
+	return n
+}
+
+func asIntValue(v any) (int, bool) {
+	switch x := v.(type) {
+	case int:
+		return x, true
+	case int64:
+		return int(x), true
+	case float64:
+		return int(x), true
+	default:
+		return 0, false
+	}
+}
+
+// GetControllerState fetches fresh controller state via controller.get_state.
+func (c *Client) GetControllerState(ctx context.Context) (*ControllerState, error) {
+	raw, err := c.SendCommand(ctx, "controller.get_state", nil)
+	if err != nil {
+		return nil, err
+	}
+	var res struct {
+		State ControllerState `json:"state"`
+	}
+	if err := json.Unmarshal(raw, &res); err != nil {
+		return nil, fmt.Errorf("zwave_js: decode controller.get_state: %w", err)
+	}
+	return &res.State, nil
+}

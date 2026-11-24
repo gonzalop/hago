@@ -66,6 +66,7 @@ func (r *EntryRuntime) WatchValueUpdates(nodeID int, valueID, platform string) {
 }
 
 func (z *ZWaveJS) setupEntry(ctx context.Context, entry *configentries.Entry) error {
+	z.ensureSetup()
 	wsURL := strFromDict(entry.Data(), ConfURL)
 	if wsURL == "" {
 		return &core.ConfigEntryNotReady{Msg: "Missing Z-Wave JS server URL"}
