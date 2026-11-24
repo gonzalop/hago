@@ -655,10 +655,37 @@ func (rt *EntryRuntime) platformForDomainLocked(domain string) (*entity.Platform
 	return p, nil
 }
 
+func (rt *EntryRuntime) syncEntityDeviceLocked(hagoID string, reg *sidecarEntityReg) {
+	if hagoID == "" || reg == nil {
+		return
+	}
+	er := rt.s.o.Registries.Entities
+	cur := er.Get(hagoID)
+	if cur == nil {
+		return
+	}
+	if reg.DeviceID != nil && *reg.DeviceID != "" {
+		if hagoDevID, ok := rt.HagoDeviceID(*reg.DeviceID); ok {
+			if cur.DeviceID == nil || *cur.DeviceID != hagoDevID {
+				_, _ = er.UpdateEntity(hagoID, registry.EntityUpdate{
+					DeviceID: registry.Str(hagoDevID),
+				})
+			}
+		}
+		return
+	}
+	if cur.DeviceID != nil {
+		_, _ = er.UpdateEntity(hagoID, registry.EntityUpdate{
+			DeviceID: registry.Null(),
+		})
+	}
+}
+
 func (rt *EntryRuntime) ensureProxyEntityLocked(ctx context.Context, sidecarID string, reg *sidecarEntityReg) *proxyEntity {
 	if pe, ok := rt.entities[sidecarID]; ok {
 		if reg != nil {
 			pe.updateFromReg(reg)
+			rt.syncEntityDeviceLocked(pe.EntityID(), reg)
 		}
 		return pe
 	}
@@ -702,6 +729,7 @@ func (rt *EntryRuntime) ensureProxyEntityLocked(ctx context.Context, sidecarID s
 	hagoID := pe.EntityID()
 	rt.entities[sidecarID] = pe
 	rt.onHagoEntityRenamed(sidecarID, "", hagoID)
+	rt.syncEntityDeviceLocked(hagoID, reg)
 
 	// Name-matched area fallback for newly registered entity without clobbering hago areas.
 	if !existed && reg != nil && reg.AreaID != nil && *reg.AreaID != "" {
