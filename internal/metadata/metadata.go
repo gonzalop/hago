@@ -26,7 +26,10 @@ const CoreDomain = "_core"
 // domain. ok is false when the domain is not embedded or has no such file.
 func File(domain, name string) (b []byte, ok bool) {
 	b, err := data.ReadFile("data/" + domain + "/" + name)
-	return b, err == nil
+	if err == nil {
+		return b, true
+	}
+	return hagoFile(domain, name)
 }
 
 // Blueprints returns the built-in blueprint files (name -> YAML bytes)
@@ -81,8 +84,11 @@ func Documentation(domain string) string {
 }
 
 // Integration reports whether domain is an integration of the pinned Home
-// Assistant release.
+// Assistant release or a built-in hago integration.
 func Integration(domain string) bool {
+	if _, ok := hagoIntegrations[domain]; ok {
+		return true
+	}
 	_, ok := slices.BinarySearch(integrations, domain)
 	return ok
 }
@@ -90,6 +96,12 @@ func Integration(domain string) bool {
 // IntegrationType is the manifest's integration_type of an integration of
 // the pinned release ("hub" when unset); ok is false for other domains.
 func IntegrationType(domain string) (t string, ok bool) {
+	if m, has := hagoIntegrations[domain]; has {
+		if m.integrationType != "" {
+			return m.integrationType, true
+		}
+		return "hub", true
+	}
 	if !Integration(domain) {
 		return "", false
 	}

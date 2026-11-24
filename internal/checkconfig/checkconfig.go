@@ -30,6 +30,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/platforms"
 	"github.com/gonzalop/hago/internal/components/schedule"
 	scriptcomp "github.com/gonzalop/hago/internal/components/script"
+	"github.com/gonzalop/hago/internal/components/sidecar"
 	"github.com/gonzalop/hago/internal/components/systemlog"
 	templatecomp "github.com/gonzalop/hago/internal/components/template"
 	"github.com/gonzalop/hago/internal/components/timer"
@@ -135,6 +136,7 @@ var checkers = map[string]func(*config.Config, *slog.Logger) (any, error){
 	recorder.Domain: func(c *config.Config, _ *slog.Logger) (any, error) {
 		return recorder.ConfigSchema(func(string) {}, c.Near)(c.Data)
 	},
+	sidecar.Domain: func(c *config.Config, _ *slog.Logger) (any, error) { return sidecar.ConfigSchema(c.Data) },
 }
 
 func noLog(f func(*config.Config) (any, error)) func(*config.Config, *slog.Logger) (any, error) {

@@ -72,6 +72,7 @@ type FakeServer struct {
 	conns      map[*fakeConn]struct{}
 	connCount  int
 	closed     bool
+	rejectWS   bool
 }
 
 // NewFakeServer starts an in-process fake HTTP + WebSocket HA server requiring token.
@@ -223,6 +224,13 @@ func (fs *FakeServer) ConnectionCount() int {
 	return fs.connCount
 }
 
+// SetRejectWS causes FakeServer to reject new WS connections with 503 when true.
+func (fs *FakeServer) SetRejectWS(reject bool) {
+	fs.mu.Lock()
+	fs.rejectWS = reject
+	fs.mu.Unlock()
+}
+
 // DropConnections force-closes all active WS connections.
 func (fs *FakeServer) DropConnections() {
 	fs.mu.Lock()
@@ -277,6 +285,13 @@ func (fs *FakeServer) serveHTTP(w http.ResponseWriter, r *http.Request) {
 }
 
 func (fs *FakeServer) handleWS(w http.ResponseWriter, r *http.Request) {
+	fs.mu.Lock()
+	reject := fs.closed || fs.rejectWS
+	fs.mu.Unlock()
+	if reject {
+		http.Error(w, "503: Service Unavailable", http.StatusServiceUnavailable)
+		return
+	}
 	ws, err := websocket.Accept(w, r, &websocket.AcceptOptions{InsecureSkipVerify: true})
 	if err != nil {
 		return

@@ -1,0 +1,142 @@
+package sidecar
+
+import "strings"
+
+// defaultExcludedEntityDomains are entity-ID domains excluded by default
+// because hago owns them or they represent HA core internals.
+var defaultExcludedEntityDomains = map[string]bool{
+	"automation":              true,
+	"conversation":            true,
+	"counter":                 true,
+	"group":                   true,
+	"input_boolean":           true,
+	"input_button":            true,
+	"input_datetime":          true,
+	"input_number":            true,
+	"input_select":            true,
+	"input_text":              true,
+	"persistent_notification": true,
+	"person":                  true,
+	"scene":                   true,
+	"schedule":                true,
+	"script":                  true,
+	"sidecar":                 true,
+	"sun":                     true,
+	"timer":                   true,
+	"zone":                    true,
+}
+
+// defaultExcludedPlatforms are integration platforms excluded by default
+// ("native wins") because hago implements them natively or they are HA core
+// plumbing.
+var defaultExcludedPlatforms = map[string]bool{
+	"analytics":               true,
+	"api":                     true,
+	"assist_pipeline":         true,
+	"auth":                    true,
+	"automation":              true,
+	"backup":                  true,
+	"blueprint":               true,
+	"brands":                  true,
+	"cloud":                   true,
+	"config":                  true,
+	"conversation":            true,
+	"counter":                 true,
+	"default_config":          true,
+	"device_automation":       true,
+	"energy":                  true,
+	"esphome":                 true,
+	"file_upload":             true,
+	"frontend":                true,
+	"group":                   true,
+	"hardware":                true,
+	"hassio":                  true,
+	"history":                 true,
+	"homeassistant":           true,
+	"http":                    true,
+	"input_boolean":           true,
+	"input_button":            true,
+	"input_datetime":          true,
+	"input_number":            true,
+	"input_select":            true,
+	"input_text":              true,
+	"labs":                    true,
+	"logbook":                 true,
+	"logger":                  true,
+	"lovelace":                true,
+	"map_tiles":               true,
+	"mobile_app":              true,
+	"mqtt":                    true,
+	"network":                 true,
+	"onboarding":              true,
+	"persistent_notification": true,
+	"person":                  true,
+	"recorder":                true,
+	"repairs":                 true,
+	"scene":                   true,
+	"schedule":                true,
+	"script":                  true,
+	"sidecar":                 true,
+	"ssdp":                    true,
+	"sun":                     true,
+	"supervisor":              true,
+	"system_health":           true,
+	"system_log":              true,
+	"tag":                     true,
+	"template":                true,
+	"timer":                   true,
+	"trace":                   true,
+	"web_rtc":                 true,
+	"webhook":                 true,
+	"websocket_api":           true,
+	"zeroconf":                true,
+	"zone":                    true,
+	"zwave_js":                true,
+}
+
+// DomainFilter controls which sidecar entities are mirrored into hago.
+type DomainFilter struct {
+	include map[string]bool
+	exclude map[string]bool
+}
+
+// NewDomainFilter builds a DomainFilter from explicit include/exclude lists.
+func NewDomainFilter(includeDomains, excludeDomains []string) *DomainFilter {
+	f := &DomainFilter{
+		include: make(map[string]bool, len(includeDomains)),
+		exclude: make(map[string]bool, len(excludeDomains)),
+	}
+	for _, d := range includeDomains {
+		if d = strings.TrimSpace(strings.ToLower(d)); d != "" {
+			f.include[d] = true
+		}
+	}
+	for _, d := range excludeDomains {
+		if d = strings.TrimSpace(strings.ToLower(d)); d != "" {
+			f.exclude[d] = true
+		}
+	}
+	return f
+}
+
+// AllowEntity reports whether a sidecar entity with entityDomain (the prefix
+// before '.') and registry platform (empty for state-only entities) should be
+// proxied into hago.
+func (f *DomainFilter) AllowEntity(entityDomain, platform string) bool {
+	if entityDomain == "" || entityDomain == Domain || entityDomain == "persistent_notification" || platform == Domain {
+		return false
+	}
+	if f.exclude[entityDomain] || (platform != "" && f.exclude[platform]) {
+		return false
+	}
+	if f.include[entityDomain] || (platform != "" && f.include[platform]) {
+		return true
+	}
+	if platform != "" && defaultExcludedPlatforms[platform] {
+		return false
+	}
+	if defaultExcludedEntityDomains[entityDomain] {
+		return false
+	}
+	return true
+}

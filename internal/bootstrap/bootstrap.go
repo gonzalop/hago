@@ -67,6 +67,7 @@ import (
 	scriptcomp "github.com/gonzalop/hago/internal/components/script"
 	"github.com/gonzalop/hago/internal/components/selfupdate"
 	"github.com/gonzalop/hago/internal/components/sensor"
+	"github.com/gonzalop/hago/internal/components/sidecar"
 	"github.com/gonzalop/hago/internal/components/ssdp"
 	"github.com/gonzalop/hago/internal/components/systemhealth"
 	"github.com/gonzalop/hago/internal/components/systemlog"
@@ -108,6 +109,8 @@ type Instance struct {
 	ESPHome *esphome.ESPHome
 	// ZWaveJS is the zwave_js integration (nil when Offline).
 	ZWaveJS *zwavejs.ZWaveJS
+	// Sidecar is the sidecar integration (nil when Offline).
+	Sidecar *sidecar.Sidecar
 	// MobileApp is the mobile_app integration (nil without HTTP).
 	MobileApp *mobileapp.MobileApp
 	// Backup is the backup integration (nil without HTTP).
@@ -598,6 +601,40 @@ func Start(o Options) (*Instance, error) {
 			})
 			if len(entries.Entries(zwavejs.Domain, false, false)) > 0 {
 				extra = append(extra, zwavejs.Domain)
+			}
+			in.Sidecar = sidecar.Register(sidecar.Options{
+				Hass:          h,
+				ConfigEntries: entries,
+				Registries:    reg,
+				Entities:      m,
+				Config:        cfg,
+				EnsureComponent: func(domain string) *entity.Component {
+					if c := m.Component(domain); c != nil {
+						return c
+					}
+					setup := platforms.Domains[domain]
+					if setup == nil {
+						return nil
+					}
+					c := setup(m)
+					for _, d := range platforms.Dependencies[domain] {
+						cfg.Components().Add(d)
+					}
+					cfg.Components().Add(domain)
+					return c
+				},
+				AddComponent: cfg.Components().Add,
+				Log:          o.Log,
+			})
+			if sidecar.HasConfig(yamlCfg) {
+				if !in.Sidecar.SetupYAML(yamlCfg, func(comp, link string) {
+					notifications.NotifySetupError(comp, link)
+				}) {
+					entries.SkipDomain(sidecar.Domain)
+				}
+			}
+			if len(entries.Entries(sidecar.Domain, false, false)) > 0 {
+				extra = append(extra, sidecar.Domain)
 			}
 		}
 		if in.MobileApp, err = mobileapp.Setup(mobileapp.Options{
