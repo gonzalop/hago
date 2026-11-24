@@ -285,8 +285,28 @@ var tagInstances sync.Map // *core.Hass -> *tags
 // timestamp and firing EventTagScanned.
 func ScanTag(h *core.Hass, tagID, deviceID string) error {
 	now := h.Clock.Now().UTC().Format("2006-01-02T15:04:05.000000+00:00")
+	var tagName any
+	var t *tags
 	if v, ok := tagInstances.Load(h); ok {
-		t := v.(*tags)
+		t = v.(*tags)
+		if eid := t.reg.GetEntityID(Domain, Domain, tagID); eid != "" {
+			if ent := t.reg.Get(eid); ent != nil {
+				if ent.Name != nil && *ent.Name != "" {
+					tagName = *ent.Name
+				} else if ent.OriginalName != nil && *ent.OriginalName != "" {
+					tagName = *ent.OriginalName
+				}
+			}
+		}
+	}
+	data := pyval.DictOf("tag_id", tagID, "name", tagName)
+	if deviceID != "" {
+		_ = data.Set("device_id", deviceID)
+	}
+	if err := h.Bus.Fire(EventTagScanned, data, core.OriginLocal, nil); err != nil {
+		return err
+	}
+	if t != nil {
 		upd := pyval.DictOf(lastScanned, now)
 		if deviceID != "" {
 			_ = upd.Set("device_id", deviceID)
@@ -302,11 +322,7 @@ func ScanTag(h *core.Hass, tagID, deviceID string) error {
 			}
 		}
 	}
-	data := pyval.DictOf("tag_id", tagID)
-	if deviceID != "" {
-		_ = data.Set("device_id", deviceID)
-	}
-	return h.Bus.Fire(EventTagScanned, data, core.OriginLocal, nil)
+	return nil
 }
 
 // Setup sets up the component (async_setup).

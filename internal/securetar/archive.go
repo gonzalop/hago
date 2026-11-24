@@ -77,6 +77,9 @@ func (w *ArchiveWriter) CreateInnerTar(name string, compress bool) (*InnerTarWri
 	if w.closed {
 		return nil, errors.New("securetar: archive closed")
 	}
+	// Match Python securetar.create_tar(Path(name)): normalize leading "./" so
+	// HA's tarfile.extractfile("homeassistant.tar.gz") finds the member cleanly.
+	name = CleanMemberName(name)
 	tmp, err := os.CreateTemp("", "hago-securetar-*.tmp")
 	if err != nil {
 		return nil, err
@@ -174,6 +177,7 @@ func (w *ArchiveWriter) ImportTar(name string, r io.Reader, plaintextSize uint64
 	if w.closed {
 		return errors.New("securetar: archive closed")
 	}
+	name = CleanMemberName(name)
 	if w.keyCtx == nil {
 		hdr := &tar.Header{
 			Format:   tar.FormatPAX,

@@ -1,0 +1,416 @@
+{
+ "after_retention": {
+  "count": 3,
+  "event_entity_populated": true,
+  "final_entity_ids": [
+   "conversation.home_assistant",
+   "event.backup_automatic_backup",
+   "input_boolean.marker_toggle",
+   "person.golden_owner",
+   "sensor.backup_backup_manager_state",
+   "sensor.backup_last_attempted_automatic_backup",
+   "sensor.backup_last_successful_automatic_backup",
+   "sensor.backup_last_successful_automatic_backup_size",
+   "sensor.backup_next_scheduled_automatic_backup",
+   "zone.home"
+  ],
+  "has_last_attempted": true,
+  "has_last_completed": true,
+  "names": [
+   "Encrypted Golden",
+   "Nightly Auto",
+   "Plain Golden"
+  ],
+  "size_sensor_populated": true
+ },
+ "backup_details_enc": {
+  "addons": [],
+  "agents": {
+   "backup.local": {
+    "protected": true,
+    "size": "{size}"
+   }
+  },
+  "backup_id": "{backup_2}",
+  "database_included": false,
+  "date": "{date}",
+  "extra_metadata": {
+   "instance_id": "ce39272cfdad4732a51ee692b8e65fda",
+   "with_automatic_settings": false
+  },
+  "failed_addons": [],
+  "failed_agent_ids": [],
+  "failed_folders": [],
+  "folders": [],
+  "homeassistant_included": true,
+  "homeassistant_version": "{ha_version}",
+  "name": "Encrypted Golden",
+  "with_automatic_settings": false
+ },
+ "backup_details_missing": {
+  "id": 9,
+  "result": {
+   "agent_error_translations": {},
+   "agent_errors": {},
+   "backup": null
+  },
+  "success": true,
+  "type": "result"
+ },
+ "backup_info": {
+  "agent_errors": {},
+  "backups": [
+   {
+    "addons": [],
+    "agents": {
+     "backup.local": {
+      "protected": true,
+      "size": "{size}"
+     }
+    },
+    "backup_id": "{backup_2}",
+    "database_included": false,
+    "date": "{date}",
+    "extra_metadata": {
+     "instance_id": "ce39272cfdad4732a51ee692b8e65fda",
+     "with_automatic_settings": false
+    },
+    "failed_addons": [],
+    "failed_agent_ids": [],
+    "failed_folders": [],
+    "folders": [],
+    "homeassistant_included": true,
+    "homeassistant_version": "{ha_version}",
+    "name": "Encrypted Golden",
+    "with_automatic_settings": false
+   },
+   {
+    "addons": [],
+    "agents": {
+     "backup.local": {
+      "protected": false,
+      "size": "{size}"
+     }
+    },
+    "backup_id": "{backup_1}",
+    "database_included": false,
+    "date": "{date}",
+    "extra_metadata": {
+     "instance_id": "ce39272cfdad4732a51ee692b8e65fda",
+     "with_automatic_settings": false
+    },
+    "failed_addons": [],
+    "failed_agent_ids": [],
+    "failed_folders": [],
+    "folders": [],
+    "homeassistant_included": true,
+    "homeassistant_version": "{ha_version}",
+    "name": "Plain Golden",
+    "with_automatic_settings": false
+   }
+  ],
+  "state": "idle"
+ },
+ "can_decrypt_bad_pw": {
+  "error": {
+   "code": "password_incorrect",
+   "message": "Incorrect password"
+  },
+  "id": 11,
+  "success": false,
+  "type": "result"
+ },
+ "can_decrypt_missing": {
+  "error": {
+   "code": "home_assistant_error",
+   "message": "Backup missing-id not found in agent backup.local"
+  },
+  "id": 12,
+  "success": false,
+  "type": "result"
+ },
+ "can_decrypt_ok": {
+  "id": 10,
+  "result": null,
+  "success": true,
+  "type": "result"
+ },
+ "config_after_update": {
+  "automatic_backups_configured": true,
+  "create_backup": {
+   "agent_ids": [
+    "backup.local"
+   ],
+   "include_database": false,
+   "name": "Nightly Auto"
+  },
+  "has_next_automatic_backup": true,
+  "retention": {
+   "copies": 1,
+   "days": null
+  },
+  "schedule": {
+   "days": [],
+   "recurrence": "daily",
+   "time": "03:30:00"
+  }
+ },
+ "config_update": {
+  "id": 14,
+  "result": null,
+  "success": true,
+  "type": "result"
+ },
+ "delete_plain": {
+  "id": 19,
+  "result": {
+   "agent_error_translations": {},
+   "agent_errors": {}
+  },
+  "success": true,
+  "type": "result"
+ },
+ "generate_enc": {
+  "has_backup_job_id": true,
+  "states_seen": [
+   [
+    "create_backup",
+    "in_progress"
+   ],
+   [
+    "create_backup",
+    "in_progress"
+   ],
+   [
+    "create_backup",
+    "in_progress"
+   ],
+   [
+    "create_backup",
+    null
+   ],
+   [
+    "create_backup",
+    null
+   ],
+   [
+    "create_backup",
+    "in_progress"
+   ],
+   [
+    "create_backup",
+    "completed"
+   ],
+   [
+    "idle",
+    null
+   ]
+  ],
+  "success": true
+ },
+ "generate_plain": {
+  "has_backup_job_id": true,
+  "states_seen": [
+   [
+    "create_backup",
+    "in_progress"
+   ],
+   [
+    "create_backup",
+    "in_progress"
+   ],
+   [
+    "create_backup",
+    "in_progress"
+   ],
+   [
+    "create_backup",
+    null
+   ],
+   [
+    "create_backup",
+    null
+   ],
+   [
+    "create_backup",
+    "in_progress"
+   ],
+   [
+    "create_backup",
+    "completed"
+   ],
+   [
+    "idle",
+    null
+   ]
+  ],
+  "success": true
+ },
+ "http_download_bad_pw": 200,
+ "http_download_decrypted": {
+  "content_type": "application/x-tar",
+  "meta_protected": false,
+  "status": 200
+ },
+ "http_download_kid": 401,
+ "http_upload_kid": 401,
+ "http_upload_ok": {
+  "same_backup_id": true,
+  "status": 201
+ },
+ "initial_entities": {
+  "event.backup_automatic_backup": {
+   "attributes": {
+    "event_type": null,
+    "event_types": [
+     "completed",
+     "failed",
+     "in_progress"
+    ],
+    "friendly_name": "Backup Automatic backup"
+   },
+   "entity_id": "event.backup_automatic_backup",
+   "state": "unknown"
+  },
+  "sensor.backup_backup_manager_state": {
+   "attributes": {
+    "device_class": "enum",
+    "friendly_name": "Backup Backup Manager state",
+    "options": [
+     "idle",
+     "create_backup",
+     "blocked",
+     "receive_backup",
+     "restore_backup"
+    ]
+   },
+   "entity_id": "sensor.backup_backup_manager_state",
+   "state": "idle"
+  },
+  "sensor.backup_last_attempted_automatic_backup": {
+   "attributes": {
+    "device_class": "timestamp",
+    "friendly_name": "Backup Last attempted automatic backup"
+   },
+   "entity_id": "sensor.backup_last_attempted_automatic_backup",
+   "state": "unknown"
+  },
+  "sensor.backup_last_successful_automatic_backup": {
+   "attributes": {
+    "device_class": "timestamp",
+    "friendly_name": "Backup Last successful automatic backup"
+   },
+   "entity_id": "sensor.backup_last_successful_automatic_backup",
+   "state": "unknown"
+  },
+  "sensor.backup_last_successful_automatic_backup_size": {
+   "attributes": {
+    "device_class": "data_size",
+    "friendly_name": "Backup Last successful automatic backup size",
+    "state_class": "measurement",
+    "unit_of_measurement": "MiB"
+   },
+   "entity_id": "sensor.backup_last_successful_automatic_backup_size",
+   "state": "unknown"
+  },
+  "sensor.backup_next_scheduled_automatic_backup": {
+   "attributes": {
+    "device_class": "timestamp",
+    "friendly_name": "Backup Next scheduled automatic backup"
+   },
+   "entity_id": "sensor.backup_next_scheduled_automatic_backup",
+   "state": "unknown"
+  }
+ },
+ "initial_entity_ids": [
+  "conversation.home_assistant",
+  "event.backup_automatic_backup",
+  "input_boolean.marker_toggle",
+  "person.golden_owner",
+  "sensor.backup_backup_manager_state",
+  "sensor.backup_last_attempted_automatic_backup",
+  "sensor.backup_last_successful_automatic_backup",
+  "sensor.backup_last_successful_automatic_backup_size",
+  "sensor.backup_next_scheduled_automatic_backup",
+  "zone.home"
+ ],
+ "onboarding_fresh": {
+  "count": 1,
+  "names": [
+   "Plain Golden"
+  ],
+  "status": 200
+ },
+ "onboarding_info_after_done": 404,
+ "restore_bad_pw": {
+  "error": {
+   "code": "password_incorrect",
+   "message": "Incorrect password"
+  },
+  "id": 13,
+  "success": false,
+  "type": "result"
+ },
+ "ws_agents_info": {
+  "id": 2,
+  "result": {
+   "agents": [
+    {
+     "agent_id": "backup.local",
+     "name": "local"
+    }
+   ]
+  },
+  "success": true,
+  "type": "result"
+ },
+ "ws_config_info_initial": {
+  "id": 3,
+  "result": {
+   "config": {
+    "agents": {},
+    "automatic_backups_configured": false,
+    "create_backup": {
+     "agent_ids": [],
+     "include_addons": null,
+     "include_all_addons": false,
+     "include_database": true,
+     "include_folders": null,
+     "name": null,
+     "password": null
+    },
+    "last_attempted_automatic_backup": null,
+    "last_completed_automatic_backup": null,
+    "last_completed_automatic_backup_size": null,
+    "next_automatic_backup": null,
+    "next_automatic_backup_additional": false,
+    "retention": {
+     "copies": null,
+     "days": null
+    },
+    "schedule": {
+     "days": [],
+     "recurrence": "never",
+     "time": null
+    }
+   }
+  },
+  "success": true,
+  "type": "result"
+ },
+ "ws_kid_info": {
+  "error": {
+   "code": "unauthorized",
+   "message": "Unauthorized"
+  },
+  "id": 1,
+  "success": false,
+  "type": "result"
+ },
+ "ws_subscribe_events": {
+  "id": 4,
+  "result": null,
+  "success": true,
+  "type": "result"
+ }
+}

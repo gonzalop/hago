@@ -106,6 +106,8 @@ func TestBackupWebSocketHTTPServicesAndEntities(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	waitBackupEntities(t, in)
+
 	// Verify Backup config entry is loaded + 5 sensor entities + 1 event entity exist.
 	if ents := in.ConfigEntries.Entries(backup.Domain, false, false); len(ents) != 1 {
 		t.Fatalf("backup config entries = %d, want 1", len(ents))

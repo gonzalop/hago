@@ -370,7 +370,7 @@ func (m *MobileApp) whRenderTemplate(w http.ResponseWriter, entry *configentries
 			_ = resp.Set(key, pyval.DictOf("error", "template engine unavailable"))
 			continue
 		}
-		_, rendered, rerr := m.o.Templates.RenderHA(tplSrc, vars, template.RenderOptions{})
+		rendered, _, rerr := m.o.Templates.RenderHA(tplSrc, vars, template.RenderOptions{ParseResult: true})
 		if rerr != nil {
 			_ = resp.Set(key, pyval.DictOf("error", rerr.Error()))
 		} else {

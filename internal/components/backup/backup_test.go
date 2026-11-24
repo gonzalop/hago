@@ -381,8 +381,8 @@ with tarfile.open(p, "r:") as tf:
     assert meta["homeassistant"]["exclude_database"] is False
     assert meta["homeassistant"]["version"] == "2026.10.2"
 with SecureTarArchive(p, "r", password=pwd) as st:
-    assert st.validate_password(st.tar.getmember("./homeassistant.tar.gz"))
-    raw = st.tar.extractfile("./homeassistant.tar.gz")
+    assert st.validate_password(st.tar.getmember("homeassistant.tar.gz"))
+    raw = st.tar.extractfile("homeassistant.tar.gz")
     with SecureTarFile(p, gzip=True, password=pwd, fileobj=raw) as inner:
         names = [m.name for m in inner]
         assert "data/configuration.yaml" in names, names

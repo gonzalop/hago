@@ -1,0 +1,410 @@
+{
+ "binary_sensor_initial": {
+  "attributes": {
+   "device_class": "battery_charging",
+   "friendly_name": "Pixel Phone Is Charging",
+   "icon": "mdi:cellphone"
+  },
+  "entity_id": "binary_sensor.pixel_phone_is_charging",
+  "state": "on"
+ },
+ "binary_sensor_updated": {
+  "attributes": {
+   "device_class": "battery_charging",
+   "friendly_name": "Pixel Phone Is Charging",
+   "icon": "mdi:cellphone"
+  },
+  "entity_id": "binary_sensor.pixel_phone_is_charging",
+  "state": "off"
+ },
+ "device_after_update": {
+  "model": "Pixel 8 Pro",
+  "sw_version": "15"
+ },
+ "events_captured": [
+  {
+   "data": {
+    "hello": "world"
+   },
+   "event_type": "golden_mobile_event"
+  },
+  {
+   "data": {
+    "name": null,
+    "tag_id": "tag-42"
+   },
+   "event_type": "tag_scanned"
+  }
+ ],
+ "register_clear": {
+  "cloudhook_url": null,
+  "keys": [
+   "cloudhook_url",
+   "remote_ui_url",
+   "secret",
+   "webhook_id"
+  ],
+  "remote_ui_url": null,
+  "secret": null,
+  "status": 201,
+  "tracker_state": {
+   "attributes": {
+    "friendly_name": "Clear Phone",
+    "in_zones": [],
+    "source_type": "gps",
+    "tracking_type": "position"
+   },
+   "entity_id": "device_tracker.clear_phone",
+   "state": "unknown"
+  }
+ },
+ "register_enc": {
+  "cloudhook_url": null,
+  "device": {
+   "manufacturer": "Google",
+   "model": "Pixel 8",
+   "name": "Pixel Phone",
+   "sw_version": "14"
+  },
+  "keys": [
+   "cloudhook_url",
+   "remote_ui_url",
+   "secret",
+   "webhook_id"
+  ],
+  "notify_entity": {
+   "attributes": {
+    "friendly_name": "Pixel Phone",
+    "supported_features": 1
+   },
+   "entity_id": "notify.pixel_phone",
+   "state": "unknown"
+  },
+  "notify_service_registered": true,
+  "remote_ui_url": null,
+  "secret_len": 64,
+  "status": 201,
+  "tracker_state": {
+   "attributes": {
+    "friendly_name": "Pixel Phone",
+    "in_zones": [],
+    "source_type": "gps",
+    "tracking_type": "position"
+   },
+   "entity_id": "device_tracker.pixel_phone",
+   "state": "unknown"
+  }
+ },
+ "register_invalid": [
+  400,
+  {
+   "message": "Message format incorrect: required key not provided at 'app_name'"
+  }
+ ],
+ "register_unauth": [
+  401,
+  "401: Unauthorized"
+ ],
+ "reregister": {
+  "device_name_by_user": "My Phone",
+  "entity_name": "My Battery",
+  "entry_count": 2,
+  "status": 201,
+  "webhook_changed": true
+ },
+ "sensor_initial": {
+  "attributes": {
+   "charging": true,
+   "device_class": "battery",
+   "friendly_name": "Pixel Phone Battery Level",
+   "icon": "mdi:battery-80",
+   "state_class": "measurement",
+   "unit_of_measurement": "%"
+  },
+  "entity_id": "sensor.pixel_phone_battery_level",
+  "state": "85"
+ },
+ "sensor_updated": {
+  "attributes": {
+   "charging": false,
+   "device_class": "battery",
+   "friendly_name": "Pixel Phone Battery Level",
+   "icon": "mdi:battery-60",
+   "state_class": "measurement",
+   "unit_of_measurement": "%"
+  },
+  "entity_id": "sensor.pixel_phone_battery_level",
+  "state": "62"
+ },
+ "test_switch_after_call": {
+  "attributes": {
+   "editable": false,
+   "friendly_name": "Test Switch"
+  },
+  "entity_id": "input_boolean.test_switch",
+  "state": "on"
+ },
+ "tracker_away": {
+  "attributes": {
+   "friendly_name": "Pixel Phone",
+   "gps_accuracy": 15.0,
+   "in_zones": [],
+   "latitude": 37.7,
+   "longitude": -122.3,
+   "source_type": "gps",
+   "tracking_type": "position"
+  },
+  "entity_id": "device_tracker.pixel_phone",
+  "state": "not_home"
+ },
+ "tracker_work": {
+  "attributes": {
+   "battery_level": 87,
+   "friendly_name": "Pixel Phone",
+   "gps_accuracy": 10.0,
+   "in_zones": [
+    "zone.work"
+   ],
+   "latitude": 37.79,
+   "longitude": -122.4,
+   "source_type": "gps",
+   "tracking_type": "position"
+  },
+  "entity_id": "device_tracker.pixel_phone",
+  "state": "Work"
+ },
+ "wh_call_service": [
+  200,
+  {}
+ ],
+ "wh_enable_encryption_first": {
+  "has_secret": true,
+  "status": 200
+ },
+ "wh_enable_encryption_second": [
+  400,
+  {
+   "error": {
+    "code": "encryption_already_enabled",
+    "message": "Encryption already enabled"
+   },
+   "success": false
+  }
+ ],
+ "wh_fire_event": [
+  200,
+  {}
+ ],
+ "wh_get_config": [
+  200,
+  {
+   "elevation": 16,
+   "entities": {
+    "enc-dev-1": {
+     "disabled": false
+    }
+   },
+   "has_core_components": true,
+   "latitude": 37.7749,
+   "location_name": "Golden Mobile",
+   "longitude": -122.4194,
+   "theme_color": "#2980b9",
+   "time_zone": "UTC",
+   "unit_system": {
+    "accumulated_precipitation": "mm",
+    "area": "m²",
+    "length": "km",
+    "mass": "g",
+    "pressure": "Pa",
+    "temperature": "°C",
+    "volume": "L",
+    "wind_speed": "m/s"
+   }
+  }
+ ],
+ "wh_get_zones": [
+  200,
+  [
+   {
+    "attributes": {
+     "device_trackers": [],
+     "editable": true,
+     "friendly_name": "Golden Mobile",
+     "icon": "mdi:home",
+     "latitude": 37.7749,
+     "longitude": -122.4194,
+     "passive": false,
+     "persons": [],
+     "radius": 150
+    },
+    "entity_id": "zone.home",
+    "state": "0"
+   },
+   {
+    "attributes": {
+     "device_trackers": [],
+     "editable": false,
+     "friendly_name": "Work",
+     "latitude": 37.79,
+     "longitude": -122.4,
+     "passive": false,
+     "persons": [],
+     "radius": 150.0
+    },
+    "entity_id": "zone.work",
+    "state": "0"
+   }
+  ]
+ ],
+ "wh_location_away": [
+  200,
+  {}
+ ],
+ "wh_location_work": [
+  200,
+  {}
+ ],
+ "wh_register_binary_sensor": [
+  201,
+  {
+   "success": true
+  }
+ ],
+ "wh_register_sensor": [
+  201,
+  {
+   "success": true
+  }
+ ],
+ "wh_render_template": [
+  200,
+  {
+   "bad": {
+    "error": "TemplateSyntaxError: expected token 'end of print statement', got 'integer'"
+   },
+   "ok": "on",
+   "var": 5
+  }
+ ],
+ "wh_scan_tag": [
+  200,
+  {}
+ ],
+ "wh_unencrypted_rejected": [
+  400,
+  {
+   "error": {
+    "code": "encryption_required",
+    "message": "Encryption required"
+   },
+   "success": false
+  }
+ ],
+ "wh_update_registration": [
+  200,
+  {
+   "app_data": {
+    "push_websocket_channel": true
+   },
+   "app_id": "io.hago.mobile_golden",
+   "app_name": "Golden App",
+   "app_version": "2.0.0",
+   "device_name": "Pixel Phone",
+   "manufacturer": "Google",
+   "model": "Pixel 8 Pro",
+   "os_version": "15",
+   "supports_encryption": true
+  }
+ ],
+ "wh_update_sensors": [
+  200,
+  {
+   "bat_level": {
+    "success": true
+   },
+   "is_charging": {
+    "success": true
+   },
+   "nope": {
+    "error": {
+     "code": "not_registered",
+     "message": "sensor nope is not registered"
+    },
+    "success": false
+   }
+  }
+ ],
+ "ws_device_actions": {
+  "id": 2,
+  "result": [
+   {
+    "device_id": "{device_id}",
+    "domain": "mobile_app",
+    "metadata": {},
+    "type": "notify"
+   }
+  ],
+  "success": true,
+  "type": "result"
+ },
+ "ws_kid_push_unauth": {
+  "error": {
+   "code": "unauthorized",
+   "message": "User not linked to this webhook ID"
+  },
+  "id": 1,
+  "success": false,
+  "type": "result"
+ },
+ "ws_missing_push": {
+  "error": {
+   "code": "not_found",
+   "message": "Webhook ID not found"
+  },
+  "id": 1,
+  "success": false,
+  "type": "result"
+ },
+ "ws_push_confirm_missing": {
+  "error": {
+   "code": "not_found",
+   "message": "Push notification channel not found"
+  },
+  "id": 5,
+  "success": false,
+  "type": "result"
+ },
+ "ws_push_confirm_ok": {
+  "id": 4,
+  "result": null,
+  "success": true,
+  "type": "result"
+ },
+ "ws_push_event_entity": {
+  "event": {
+   "hass_confirm_id": "{confirm_id}",
+   "message": "Hello entity",
+   "title": "EntTitle"
+  },
+  "id": 3,
+  "type": "event"
+ },
+ "ws_push_event_legacy": {
+  "event": {
+   "data": {
+    "tag": "t1"
+   },
+   "hass_confirm_id": "{confirm_id}",
+   "message": "Hello mobile",
+   "title": "Alert"
+  },
+  "id": 3,
+  "type": "event"
+ },
+ "ws_push_sub": {
+  "id": 3,
+  "result": null,
+  "success": true,
+  "type": "result"
+ }
+}

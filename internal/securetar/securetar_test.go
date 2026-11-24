@@ -327,12 +327,12 @@ for fname, pwd in [("go_v3.tar", "V3-PASS-ABCD-1234"), ("go_v2.tar", "V2-PASS-WX
     p = work / fname
     with SecureTarArchive(p, "r", password=pwd) as st:
         if pwd is not None:
-            m = st.tar.getmember("./homeassistant.tar.gz")
+            m = st.tar.getmember("homeassistant.tar.gz")
             assert st.validate_password(m), f"validate_password failed for {fname}"
             with SecureTarArchive(p, "r", password=pwd) as st2:
-                assert st2.validate(st2.tar.getmember("./homeassistant.tar.gz")), f"validate failed for {fname}"
+                assert st2.validate(st2.tar.getmember("homeassistant.tar.gz")), f"validate failed for {fname}"
     with SecureTarArchive(p, "r", password=pwd) as st:
-        raw = st.tar.extractfile("./homeassistant.tar.gz")
+        raw = st.tar.extractfile("homeassistant.tar.gz")
         with SecureTarFile(p, gzip=True, password=pwd, fileobj=raw) as inner:
             entries = {}
             syms = set()

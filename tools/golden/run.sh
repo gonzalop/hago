@@ -28,6 +28,9 @@
 #   tools/golden/run.sh esphome    # testdata/golden/esphome/cases.json
 #   tools/golden/run.sh zwave_js   # testdata/golden/zwave_js/cases.json
 #   tools/golden/run.sh zwave_js_discovery  # testdata/golden/zwave_js/discovery.json
+#   tools/golden/run.sh mobile_app # testdata/golden/mobile_app/cases.json
+#   tools/golden/run.sh backup     # testdata/golden/backup/{cases.json,ha_plain.tar,ha_encrypted.tar}
+#   tools/golden/run.sh backup-interop  # two-way securetar & backup restore interop with real HA
 #   tools/golden/run.sh recorder [mariadb url]  # testdata/golden/recorder/{sqlite,mariadb}.json,
 #                                  # writer_{sqlite,mariadb}.json, history_{sqlite,mariadb}.json,
 #                                  # logbook_{sqlite,mariadb}.json, statistics_{sqlite,mariadb}.json,
@@ -315,6 +318,45 @@ run_automation() {
 		exit 1
 	}
 	echo ">> wrote $out" >&2
+}
+
+# run_mobile_app: mobile_app HTTP, webhook, entity & push goldens (mobile_app_cases.py).
+run_mobile_app() {
+	local out="$REPO/testdata/golden/mobile_app"
+	common_env
+	mkdir -p "$out"
+	echo ">> recording mobile_app_cases" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/mobile_app_cases.py" \
+		"$out/cases.json" "$REPO/testdata/golden/storage/pinned" "$TMP/mobile_app-work") \
+		>"$TMP/mobile_app.log" 2>&1 || {
+		tail -n 30 "$TMP/mobile_app.log" >&2
+		echo "mobile_app_cases failed; see $TMP/mobile_app.log" >&2
+		exit 1
+	}
+	echo ">> wrote $out" >&2
+}
+
+# run_backup: backup WS/HTTP/entities + HA .tar archive fixtures (backup_cases.py).
+run_backup() {
+	local out="$REPO/testdata/golden/backup"
+	common_env
+	mkdir -p "$out"
+	echo ">> recording backup_cases" >&2
+	(cd "$HA_CORE" && "$VENV/bin/python" "$HERE/backup_cases.py" \
+		"$out/cases.json" "$REPO/testdata/golden/storage/pinned" "$TMP/backup-work") \
+		>"$TMP/backup.log" 2>&1 || {
+		tail -n 30 "$TMP/backup.log" >&2
+		echo "backup_cases failed; see $TMP/backup.log" >&2
+		exit 1
+	}
+	echo ">> wrote $out" >&2
+}
+
+# run_backup_interop: two-way securetar & restore interop between hago and real HA.
+run_backup_interop() {
+	common_env
+	(cd "$REPO" && HAGO_BACKUP_INTEROP=1 HA_CORE="$HA_CORE" VENV="$VENV" \
+		go test -count=1 -v -run '^TestBackupInterop$' ./internal/bootstrap)
 }
 
 # run_scene: the scene integration and reproduce_state (scene_cases.py).
@@ -771,13 +813,16 @@ mqtt) ensure_venv && run_mqtt ;;
 esphome) ensure_venv && run_esphome ;;
 zwave_js) ensure_venv && run_zwave_js ;;
 zwave_js_discovery) ensure_venv && run_zwave_js_discovery ;;
+mobile_app) ensure_venv && run_mobile_app ;;
+backup) ensure_venv && run_backup ;;
+backup-interop) ensure_venv && run_backup_interop ;;
 recorder) ensure_venv && run_recorder "${2:-}" ;;
 recorder-interop) ensure_venv && run_recorder_interop "${2:-}" ;;
 statistics) ensure_venv && run_statistics "${2:-}" ;;
 energy) ensure_venv && run_energy "${2:-}" ;;
-all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser && run_exitcheck && run_configentries && run_flow && run_mqtt && run_esphome && run_zwave_js && run_zwave_js_discovery && run_script && run_automation && run_blueprint && run_scene && run_trace && run_device_automation && run_recorder ;;
+all) ensure_venv && run_template && run_storage && run_entity && run_schema && run_platform && run_core && run_config && run_templates && run_http && run_auth && run_ws && run_onboarding && run_rest && run_browser && run_exitcheck && run_configentries && run_flow && run_mqtt && run_esphome && run_zwave_js && run_zwave_js_discovery && run_mobile_app && run_backup && run_script && run_automation && run_blueprint && run_scene && run_trace && run_device_automation && run_recorder ;;
 *)
-	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|exitcheck [dir]|mqtt-exitcheck [dir snap broker]|configentries|flow|mqtt|esphome|zwave_js|zwave_js_discovery|recorder [mariadb url]|recorder-interop [mariadb url]|statistics [mariadb url]|energy [mariadb url]|script|automation|blueprint|scene|trace|device_automation|all}" >&2
+	echo "usage: $0 {template|storage|entity|schema|platform [domain]|core|config|templates|http|auth|ws|onboarding|rest|browser|browser-hago|exitcheck [dir]|mqtt-exitcheck [dir snap broker]|configentries|flow|mqtt|esphome|zwave_js|zwave_js_discovery|mobile_app|backup|backup-interop|recorder [mariadb url]|recorder-interop [mariadb url]|statistics [mariadb url]|energy [mariadb url]|script|automation|blueprint|scene|trace|device_automation|all}" >&2
 	exit 2
 	;;
 esac
