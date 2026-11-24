@@ -365,3 +365,12 @@ func (c *Client) AbortFirmwareUpdate(ctx context.Context, nodeID int) error {
 	})
 	return err
 }
+
+// ManuallyIdleNotificationValue calls node.manually_idle_notification_value.
+func (c *Client) ManuallyIdleNotificationValue(ctx context.Context, nodeID int, valueID ValueID) error {
+	_, err := c.SendCommand(ctx, "node.manually_idle_notification_value", map[string]any{
+		"nodeId":  nodeID,
+		"valueId": valueID,
+	})
+	return err
+}

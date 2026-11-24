@@ -56,6 +56,9 @@ const (
 	AttrStatus             = "status"
 	AttrAcknowledgedFrames = "acknowledged_frames"
 	AttrDirection          = "direction"
+	AttrMeterType          = "meter_type"
+	AttrMeterTypeName      = "meter_type_name"
+	AttrReservedValues     = "reserved_values"
 )
 
 // Platforms lists all 15 entity platforms supported by Z-Wave JS.

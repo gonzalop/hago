@@ -12,6 +12,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/zwavejs/client"
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
 )
@@ -32,11 +33,19 @@ type EntryRuntime struct {
 	cancel context.CancelFunc
 	done   chan struct{}
 
-	mu              sync.Mutex
-	unloading       bool
-	unsubs          []func()
-	nodeUnsubs      map[int][]func()
-	watchedValueIDs map[int]map[string]string // nodeID -> valueID -> platform
+	mu                    sync.Mutex
+	unloading             bool
+	unsubs                []func()
+	nodeUnsubs            map[int][]func()
+	watchedValueIDs       map[int]map[string]string // nodeID -> valueID -> platform
+	platforms             map[string]*entity.Platform
+	discoveredValueIDs    map[string]map[string]struct{} // deviceID -> set(valueID)
+	endpointDevicesByNode map[int]map[string]*EndpointDeviceRef
+	readyNodes            map[int]bool
+	nextCallbackID        uint64
+	nodeRemoveCbs         map[int]map[uint64]func()
+	nodeReinterviewCbs    map[int]map[uint64]func()
+	pollCallbacks         map[string]func(context.Context, bool)
 }
 
 // Client returns the underlying zwave-js-server WS client.
@@ -90,19 +99,34 @@ func (z *ZWaveJS) setupEntry(ctx context.Context, entry *configentries.Entry) er
 
 	runCtx, cancel := context.WithCancel(context.Background())
 	rt := &EntryRuntime{
-		z:               z,
-		entry:           entry,
-		client:          c,
-		driver:          drv,
-		cancel:          cancel,
-		done:            make(chan struct{}),
-		nodeUnsubs:      make(map[int][]func()),
-		watchedValueIDs: make(map[int]map[string]string),
+		z:                     z,
+		entry:                 entry,
+		client:                c,
+		driver:                drv,
+		cancel:                cancel,
+		done:                  make(chan struct{}),
+		nodeUnsubs:            make(map[int][]func()),
+		watchedValueIDs:       make(map[int]map[string]string),
+		platforms:             make(map[string]*entity.Platform),
+		discoveredValueIDs:    make(map[string]map[string]struct{}),
+		endpointDevicesByNode: make(map[int]map[string]*EndpointDeviceRef),
+		readyNodes:            make(map[int]bool),
+		nodeRemoveCbs:         make(map[int]map[uint64]func()),
+		nodeReinterviewCbs:    make(map[int]map[uint64]func()),
+		pollCallbacks:         make(map[string]func(context.Context, bool)),
 	}
 
 	z.mu.Lock()
 	z.entries[entry.EntryID] = rt
 	z.mu.Unlock()
+
+	if z.o.ConfigEntries != nil {
+		if err := z.o.ConfigEntries.ForwardSetups(ctx, entry, supportedPlatforms); err != nil {
+			close(rt.done)
+			_ = z.unloadEntry(ctx, entry)
+			return &core.ConfigEntryNotReady{Msg: err.Error()}
+		}
+	}
 
 	if err := rt.setupDriver(); err != nil {
 		close(rt.done)
@@ -119,7 +143,11 @@ func (z *ZWaveJS) setupEntry(ctx context.Context, entry *configentries.Entry) er
 	return nil
 }
 
-func (z *ZWaveJS) unloadEntry(_ context.Context, entry *configentries.Entry) error {
+func (z *ZWaveJS) unloadEntry(ctx context.Context, entry *configentries.Entry) error {
+	if z.o.ConfigEntries != nil {
+		_ = z.o.ConfigEntries.UnloadPlatforms(ctx, entry, supportedPlatforms)
+	}
+
 	z.mu.Lock()
 	rt := z.entries[entry.EntryID]
 	delete(z.entries, entry.EntryID)
@@ -264,10 +292,111 @@ func (r *EntryRuntime) clearNodeUnsubs(nodeID int) {
 	}
 }
 
+func (r *EntryRuntime) registerPlatform(domain string, p *entity.Platform) {
+	r.mu.Lock()
+	r.platforms[domain] = p
+	r.mu.Unlock()
+}
+
+func (r *EntryRuntime) addEntities(domain string, entities []entity.Entity) {
+	if len(entities) == 0 {
+		return
+	}
+	r.mu.Lock()
+	p := r.platforms[domain]
+	unloading := r.unloading
+	r.mu.Unlock()
+	if p == nil || unloading {
+		return
+	}
+	if err := p.AddEntities(context.Background(), entities, false, nil); err != nil {
+		r.z.log.Error("Failed to add Z-Wave entities", "platform", domain, "err", err)
+	}
+}
+
+func (r *EntryRuntime) onNodeRemove(nodeID int, fn func()) func() {
+	r.mu.Lock()
+	r.nextCallbackID++
+	id := r.nextCallbackID
+	if r.nodeRemoveCbs[nodeID] == nil {
+		r.nodeRemoveCbs[nodeID] = make(map[uint64]func())
+	}
+	r.nodeRemoveCbs[nodeID][id] = fn
+	r.mu.Unlock()
+	return func() {
+		r.mu.Lock()
+		delete(r.nodeRemoveCbs[nodeID], id)
+		r.mu.Unlock()
+	}
+}
+
+func (r *EntryRuntime) onNodeReinterview(nodeID int, fn func()) func() {
+	r.mu.Lock()
+	r.nextCallbackID++
+	id := r.nextCallbackID
+	if r.nodeReinterviewCbs[nodeID] == nil {
+		r.nodeReinterviewCbs[nodeID] = make(map[uint64]func())
+	}
+	r.nodeReinterviewCbs[nodeID][id] = fn
+	r.mu.Unlock()
+	return func() {
+		r.mu.Lock()
+		delete(r.nodeReinterviewCbs[nodeID], id)
+		r.mu.Unlock()
+	}
+}
+
+func (r *EntryRuntime) fireNodeRemove(nodeID int) {
+	r.mu.Lock()
+	cbs := make([]func(), 0, len(r.nodeRemoveCbs[nodeID]))
+	for _, fn := range r.nodeRemoveCbs[nodeID] {
+		cbs = append(cbs, fn)
+	}
+	delete(r.nodeRemoveCbs, nodeID)
+	delete(r.nodeReinterviewCbs, nodeID)
+	delete(r.readyNodes, nodeID)
+	delete(r.endpointDevicesByNode, nodeID)
+	r.mu.Unlock()
+	for _, fn := range cbs {
+		fn()
+	}
+}
+
+func (r *EntryRuntime) fireNodeReinterview(nodeID int) {
+	r.mu.Lock()
+	cbs := make([]func(), 0, len(r.nodeReinterviewCbs[nodeID]))
+	for _, fn := range r.nodeReinterviewCbs[nodeID] {
+		cbs = append(cbs, fn)
+	}
+	r.mu.Unlock()
+	for _, fn := range cbs {
+		fn()
+	}
+}
+
+func (r *EntryRuntime) registerPollCallback(uniqueID string, fn func(context.Context, bool)) func() {
+	r.mu.Lock()
+	r.pollCallbacks[uniqueID] = fn
+	r.mu.Unlock()
+	return func() {
+		r.mu.Lock()
+		delete(r.pollCallbacks, uniqueID)
+		r.mu.Unlock()
+	}
+}
+
 func (r *EntryRuntime) onNodeAdded(node *client.Node) {
+	r.addNodeUnsub(node.NodeID, node.On("interview started", func(_ client.Event) {
+		r.fireNodeReinterview(node.NodeID)
+	}))
 	r.addNodeUnsub(node.NodeID, node.On("ready", func(ev client.Event) {
 		if ev.Node != nil {
 			r.onNodeReady(ev.Node)
+		}
+	}))
+	r.addNodeUnsub(node.NodeID, node.On("value added", func(ev client.Event) {
+		if ev.Node != nil && ev.Value != nil {
+			r.onValueAdded(ev.Node, ev.Value)
 		}
 	}))
 	r.addNodeUnsub(node.NodeID, node.On("value notification", func(ev client.Event) {
@@ -286,16 +415,106 @@ func (r *EntryRuntime) onNodeAdded(node *client.Node) {
 		}
 	}))
 
+	_, _ = r.registerNodeDevice(node)
+
+	isController := r.driver.Controller.State.OwnNodeID == node.NodeID
+	if isController {
+		r.addEntities("sensor", []entity.Entity{newControllerStatusSensor(r, node)})
+	} else {
+		r.addEntities("sensor", []entity.Entity{newNodeStatusSensor(r, node)})
+		r.addEntities("button", []entity.Entity{newNodePingButton(r, node)})
+	}
+	r.addEntities("sensor", newStatisticsSensors(r, node, isController))
+
 	if node.Ready {
 		r.onNodeReady(node)
-		return
 	}
-	_, _ = r.registerNodeDevice(node)
 }
 
 func (r *EntryRuntime) onNodeReady(node *client.Node) {
-	_, _ = r.registerNodeDevice(node)
-	// Entity discovery and platform dispatch are added in Stages 8c-8e.
+	dev, _ := r.registerNodeDevice(node)
+	deviceID := ""
+	if dev != nil {
+		deviceID = dev.ID
+	} else {
+		deviceID = fmt.Sprintf("node-%d", node.NodeID)
+	}
+
+	r.mu.Lock()
+	delete(r.discoveredValueIDs, deviceID)
+	r.readyNodes[node.NodeID] = true
+	allDisc := DiscoverNodeValues(node, deviceID, r.discoveredValueIDs)
+	r.mu.Unlock()
+
+	var realInfos []*DiscoveryInfo
+	for _, info := range allDisc {
+		if !info.DiscoverySuppressed {
+			realInfos = append(realInfos, info)
+		}
+	}
+
+	epByVal := EndpointDevices(node, realInfos)
+	r.mu.Lock()
+	r.endpointDevicesByNode[node.NodeID] = epByVal
+	r.mu.Unlock()
+
+	for _, info := range realInfos {
+		info.EndpointDevice = epByVal[info.PrimaryValue.ID]
+		r.dispatchDiscoveryInfo(info)
+	}
+}
+
+func (r *EntryRuntime) onValueAdded(node *client.Node, val *client.Value) {
+	r.mu.Lock()
+	ready := r.readyNodes[node.NodeID]
+	r.mu.Unlock()
+	if !ready {
+		return
+	}
+
+	deviceID := r.deviceIDForNode(node.NodeID)
+	if deviceID == "" {
+		deviceID = fmt.Sprintf("node-%d", node.NodeID)
+	}
+
+	r.mu.Lock()
+	infos := DiscoverSingleValue(val, node, deviceID, r.discoveredValueIDs)
+	cached := r.endpointDevicesByNode[node.NodeID]
+	r.mu.Unlock()
+
+	for _, info := range infos {
+		if info.DiscoverySuppressed {
+			continue
+		}
+		info.EndpointDevice = EndpointDeviceForLateValue(node, cached, info.PrimaryValue)
+		r.dispatchDiscoveryInfo(info)
+	}
+}
+
+func (r *EntryRuntime) rediscoverValue(node *client.Node, val *client.Value) {
+	if val == nil || node == nil {
+		return
+	}
+	deviceID := r.deviceIDForNode(node.NodeID)
+	if deviceID == "" {
+		deviceID = fmt.Sprintf("node-%d", node.NodeID)
+	}
+	r.mu.Lock()
+	if set := r.discoveredValueIDs[deviceID]; set != nil {
+		delete(set, val.ID)
+	}
+	r.mu.Unlock()
+	r.onValueAdded(node, val)
+}
+
+func (r *EntryRuntime) dispatchDiscoveryInfo(info *DiscoveryInfo) {
+	if info.AssumedState {
+		r.WatchValueUpdates(info.Node.NodeID, info.PrimaryValue.ID, info.Platform)
+	}
+	entities := buildEntitiesForPlatform(r, info)
+	if len(entities) > 0 {
+		r.addEntities(info.Platform, entities)
+	}
 }
 
 func (r *EntryRuntime) onNodeRemoved(ev client.Event) {
@@ -306,6 +525,8 @@ func (r *EntryRuntime) onNodeRemoved(ev client.Event) {
 	if nodeID == 0 {
 		return
 	}
+
+	r.fireNodeRemove(nodeID)
 
 	reason, _ := ev.Raw["reason"].(string)
 	if reason == "replaced" || reason == "proxy_replaced" {

@@ -78,6 +78,71 @@ func GetEndpointDeviceIdentifier(homeID uint32, nodeID, endpoint int) [2]string 
 	return [2]string{Domain, fmt.Sprintf("%d-%d-%d", homeID, nodeID, endpoint)}
 }
 
+// GetEndpointDeviceRefIdentifier returns the child device registry identifier for an
+// EndpointDeviceRef: ("zwave_js", "{homeId}-{nodeId}-g{groupId}") for a group or
+// ("zwave_js", "{homeId}-{nodeId}-{endpoint}") for a single endpoint.
+func GetEndpointDeviceRefIdentifier(homeID uint32, nodeID int, ep *EndpointDeviceRef) [2]string {
+	if ep != nil && ep.Group != nil {
+		return [2]string{Domain, fmt.Sprintf("%d-%d-g%d", homeID, nodeID, ep.Group.ID)}
+	}
+	idx := 0
+	if ep != nil && ep.Endpoint != nil {
+		idx = ep.Endpoint.Index
+	}
+	return GetEndpointDeviceIdentifier(homeID, nodeID, idx)
+}
+
+// GetDeviceInfo returns a registry.DeviceInfo for a node or one of its endpoint child devices.
+func GetDeviceInfo(homeID uint32, node *client.Node, ep *EndpointDeviceRef, parentDeviceID string) *registry.DeviceInfo {
+	if ep == nil {
+		id := GetDeviceIdentifier(homeID, node.NodeID)
+		nodeName := node.Name
+		if nodeName == "" && node.DeviceConfig != nil {
+			nodeName = node.DeviceConfig.Description
+		}
+		if nodeName == "" {
+			nodeName = fmt.Sprintf("Node %d", node.NodeID)
+		}
+		info := &registry.DeviceInfo{
+			Identifiers: [][2]string{id},
+			Name:        registry.Str(nodeName),
+		}
+		if node.FirmwareVersion != "" {
+			info.SWVersion = registry.Str(node.FirmwareVersion)
+		}
+		if node.DeviceConfig != nil {
+			if node.DeviceConfig.Label != "" {
+				info.Model = registry.Str(node.DeviceConfig.Label)
+			}
+			if node.DeviceConfig.Manufacturer != "" {
+				info.Manufacturer = registry.Str(node.DeviceConfig.Manufacturer)
+			}
+		}
+		if node.Location != "" {
+			info.SuggestedArea = registry.Str(node.Location)
+		}
+		return info
+	}
+
+	childID := GetEndpointDeviceRefIdentifier(homeID, node.NodeID, ep)
+	var name string
+	if ep.Group != nil {
+		name = ep.Group.Label
+	} else if ep.Endpoint != nil {
+		name = ep.Endpoint.EndpointLabel
+	}
+	info := &registry.DeviceInfo{
+		Identifiers: [][2]string{childID},
+	}
+	if name != "" {
+		info.Name = registry.Str(name)
+	}
+	if parentDeviceID != "" {
+		info.ViaDeviceID = registry.Str(parentDeviceID)
+	}
+	return info
+}
+
 // GetHomeAndNodeIDFromDevice extracts (homeID, nodeID) from a zwave_js device registry entry.
 func GetHomeAndNodeIDFromDevice(dev *registry.DeviceEntry) (string, int, bool) {
 	if dev == nil {

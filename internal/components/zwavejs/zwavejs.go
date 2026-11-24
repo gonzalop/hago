@@ -64,9 +64,10 @@ func Register(o Options) *ZWaveJS {
 				return newConfigFlow(z, cf)
 			},
 		},
-		Setup:   z.setupEntry,
-		Unload:  z.unloadEntry,
-		Migrate: z.migrateEntry,
+		Setup:     z.setupEntry,
+		Unload:    z.unloadEntry,
+		Migrate:   z.migrateEntry,
+		Platforms: z.platformSetups(),
 	})
 
 	return z

@@ -149,6 +149,18 @@ const (
 	ControllerStatusUnresponsive ControllerStatus = 2
 )
 
+// String returns the canonical lowercase name matching HA / zwave-js-server.
+func (s ControllerStatus) String() string {
+	switch s {
+	case ControllerStatusAwake:
+		return "awake"
+	case ControllerStatusUnresponsive:
+		return "unresponsive"
+	default:
+		return "ready"
+	}
+}
+
 // InclusionState represents the controller's inclusion/exclusion state.
 type InclusionState int
 
