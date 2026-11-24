@@ -98,3 +98,22 @@ func TestLoadMissingInclude(t *testing.T) {
 		t.Fatalf("loaded %v, want the include error", c.Data)
 	}
 }
+
+func TestEnsureExists(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "fresh")
+	created, err := EnsureExists(dir, "2026.12.0.dev0")
+	if err != nil || !created {
+		t.Fatalf("EnsureExists(fresh) = (%v, %v), want (true, nil)", created, err)
+	}
+	c, err := Load(dir, slog.New(slog.DiscardHandler))
+	if err != nil {
+		t.Fatalf("Load default config: %v", err)
+	}
+	if _, ok := c.Data.GetStr("default_config"); !ok {
+		t.Fatalf("default_config missing from default configuration.yaml")
+	}
+	created2, err := EnsureExists(dir, "2026.12.0.dev0")
+	if err != nil || created2 {
+		t.Fatalf("second EnsureExists = (%v, %v), want (false, nil)", created2, err)
+	}
+}

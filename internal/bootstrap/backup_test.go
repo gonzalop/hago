@@ -466,3 +466,16 @@ func TestOnboardingBackupEndpoints(t *testing.T) {
 		t.Fatalf("GET /api/onboarding/backup/info after onboarding = %d, want 401", afterCode)
 	}
 }
+
+func TestOnboardingBackupIntegrationLoadedWithoutYAML(t *testing.T) {
+	_, base := httpInstance(t, nil, "")
+	code, resp, raw := httpPostJSON(t, base+"/api/onboarding/integration/wait", map[string]any{
+		"domain": "backup",
+	}, "")
+	if code != http.StatusOK {
+		t.Fatalf("POST /api/onboarding/integration/wait = %d %s", code, raw)
+	}
+	if loaded, _ := resp["integration_loaded"].(bool); !loaded {
+		t.Fatalf("integration_loaded = %v, want true (body=%s)", resp["integration_loaded"], raw)
+	}
+}

@@ -441,3 +441,63 @@ func (c *Config) ProcessReload(log *slog.Logger, domain string, sch schema.Valid
 func LoadError(err error) error {
 	return &core.ServiceValidationError{Message: "Failed to load configuration: " + err.Error()}
 }
+
+const defaultYAML = `
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+`
+
+const defaultSecretsYAML = `
+# Use this file to store secrets like usernames and passwords.
+# Learn more at https://www.home-assistant.io/docs/configuration/secrets/
+some_password: welcome
+`
+
+// EnsureExists creates a default configuration.yaml (and its included files)
+// in dir when configuration.yaml does not exist yet, matching HA's
+// async_ensure_config_exists. Existing files are never overwritten.
+func EnsureExists(dir, haVersion string) (bool, error) {
+	cfgPath := filepath.Join(dir, YAMLFile)
+	if _, err := os.Stat(cfgPath); err == nil {
+		return false, nil
+	} else if !errors.Is(err, fs.ErrNotExist) {
+		return false, err
+	}
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return false, err
+	}
+	if err := os.WriteFile(cfgPath, []byte(defaultYAML), 0o644); err != nil {
+		return false, err
+	}
+	writeIfMissing := func(name, content string) error {
+		p := filepath.Join(dir, name)
+		if _, err := os.Stat(p); err == nil {
+			return nil
+		}
+		return os.WriteFile(p, []byte(content), 0o644)
+	}
+	for _, f := range [][2]string{
+		{"secrets.yaml", defaultSecretsYAML},
+		{"automations.yaml", "[]\n"},
+		{"scripts.yaml", ""},
+		{"scenes.yaml", ""},
+	} {
+		if err := writeIfMissing(f[0], f[1]); err != nil {
+			return false, err
+		}
+	}
+	if haVersion != "" {
+		if err := writeIfMissing(".HA_VERSION", haVersion); err != nil {
+			return false, err
+		}
+	}
+	return true, nil
+}
