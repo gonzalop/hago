@@ -66,6 +66,7 @@ import (
 	scenecomp "github.com/gonzalop/hago/internal/components/scene"
 	"github.com/gonzalop/hago/internal/components/schedule"
 	scriptcomp "github.com/gonzalop/hago/internal/components/script"
+	"github.com/gonzalop/hago/internal/components/search"
 	"github.com/gonzalop/hago/internal/components/selfupdate"
 	"github.com/gonzalop/hago/internal/components/sensor"
 	"github.com/gonzalop/hago/internal/components/sidecar"
@@ -783,6 +784,11 @@ func Start(o Options) (*Instance, error) {
 			ConfigDir: o.ConfigDir,
 			Offline:   o.Offline,
 		})
+		search.Setup(search.Options{
+			Registries:    reg,
+			ConfigEntries: entries,
+			WS:            in.WS,
+		})
 		if _, err := labs.Setup(h, cfg, in.WS); err != nil {
 			in.Stop(context.Background())
 			return nil, err
@@ -924,7 +930,7 @@ func Start(o Options) (*Instance, error) {
 			}
 		}
 		for _, c := range []string{"homeassistant", "http", "auth", "websocket_api", "api", "webhook", "persistent_notification", "system_log",
-			"system_health", "network", "map_tiles", "logger", "blueprint", "device_automation", "zone", "person", "input_boolean", "input_button", "input_number", "input_text", "input_select", "input_datetime", "counter", "tag", "timer", "schedule", "group", "analytics", "onboarding", "repairs", "brands", "labs", "config", "lovelace",
+			"system_health", "network", "map_tiles", "logger", "blueprint", "device_automation", "zone", "person", "input_boolean", "input_button", "input_number", "input_text", "input_select", "input_datetime", "counter", "tag", "timer", "schedule", "group", "analytics", "onboarding", "repairs", "search", "brands", "labs", "config", "lovelace",
 			"frontend"} {
 			cfg.Components().Add(c)
 		}

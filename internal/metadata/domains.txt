@@ -24,6 +24,7 @@ onboarding
 person
 recorder
 repairs
+search
 system_health
 system_log
 websocket_api

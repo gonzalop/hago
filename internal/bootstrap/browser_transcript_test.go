@@ -46,7 +46,7 @@ var browserGaps = map[string]string{
 // browserMissing are integrations HA loads as frontend or person
 // dependencies that hago does not have yet; they are left out of HA's
 // replies listing integrations.
-var browserMissing = []string{"diagnostics", "file_upload", "image_upload", "search"}
+var browserMissing = []string{"diagnostics", "file_upload", "image_upload"}
 
 // browserComparable is a normalized reply text made comparable: values
 // that depend on the run are replaced and, for replies listing
