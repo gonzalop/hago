@@ -64,6 +64,17 @@ var configSchema = func() schema.Validator {
 		schema.All(schema.EnsureList, schema.RemoveFalsy, schema.ListOf(schema.NewDict(schema.PreventExtra, fields...).Validate)))).Validate
 }()
 
+// Check validates the top-level mqtt: section for check_config.
+func Check(c *config.Config) (any, error) {
+	v, err := configSchema(c.Data)
+	if err != nil {
+		return nil, err
+	}
+	d := v.(*pyval.Dict)
+	mv, _ := d.GetStr(Domain)
+	return mv, nil
+}
+
 // Options are the integration's links to the rest of hago.
 type Options struct {
 	Entities      *entity.Manager

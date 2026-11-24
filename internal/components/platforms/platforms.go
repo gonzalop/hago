@@ -39,6 +39,7 @@ import (
 	selectcomp "github.com/gonzalop/hago/internal/components/select"
 	"github.com/gonzalop/hago/internal/components/sensor"
 	"github.com/gonzalop/hago/internal/components/siren"
+	"github.com/gonzalop/hago/internal/components/statistics"
 	switchcomp "github.com/gonzalop/hago/internal/components/switch"
 	"github.com/gonzalop/hago/internal/components/text"
 	timecomp "github.com/gonzalop/hago/internal/components/time"
@@ -166,6 +167,16 @@ func Check(c *config.Config, domain string) []Entry {
 			}
 		case e.Platform == rest.Domain:
 			e.Kind = NoModule
+		case e.Platform == statistics.Domain && statistics.HasPlatform(domain):
+			pv, err := statistics.ValidatePlatform(e.Config)
+			if err != nil {
+				e.Kind, e.Err = Invalid, err
+			} else {
+				e.Kind = Valid
+				e.Config = pv
+			}
+		case e.Platform == statistics.Domain:
+			e.Kind = NoModule
 		case e.Platform != templateDomain:
 			e.Kind = Unsupported
 		case !templatePlatforms[domain]:
@@ -204,6 +215,8 @@ type Options struct {
 	Template func() error
 	// Rest adds a validated rest platform entry, setting up rest if needed.
 	Rest func(ctx context.Context, domain string, cfg *pyval.Dict) error
+	// Statistics adds a validated statistics platform entry, setting up statistics if needed.
+	Statistics func(ctx context.Context, cfg *pyval.Dict) error
 }
 
 // Setup sets up the entity domains with a section in the config, in
@@ -290,6 +303,17 @@ func setupDomain(o Options, domain string) ([]string, error) {
 					}
 				}
 				if full := rest.Domain + "." + domain; !slices.Contains(comps, full) {
+					comps = append(comps, full)
+				}
+				continue
+			}
+			if e.Platform == statistics.Domain {
+				if o.Statistics != nil {
+					if err := o.Statistics(context.Background(), e.Config); err != nil {
+						return nil, err
+					}
+				}
+				if full := statistics.Domain + "." + domain; !slices.Contains(comps, full) {
 					comps = append(comps, full)
 				}
 				continue

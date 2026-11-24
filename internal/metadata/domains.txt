@@ -98,3 +98,4 @@ mobile_app
 backup
 hardware
 rest
+statistics

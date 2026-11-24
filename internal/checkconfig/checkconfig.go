@@ -26,6 +26,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/logbook"
 	"github.com/gonzalop/hago/internal/components/logger"
 	"github.com/gonzalop/hago/internal/components/lovelace"
+	"github.com/gonzalop/hago/internal/components/mqtt"
 	"github.com/gonzalop/hago/internal/components/person"
 	"github.com/gonzalop/hago/internal/components/platforms"
 	"github.com/gonzalop/hago/internal/components/rest"
@@ -137,6 +138,7 @@ var checkers = map[string]func(*config.Config, *slog.Logger) (any, error){
 	recorder.Domain: func(c *config.Config, _ *slog.Logger) (any, error) {
 		return recorder.ConfigSchema(func(string) {}, c.Near)(c.Data)
 	},
+	mqtt.Domain:    noLog(mqtt.Check),
 	sidecar.Domain: func(c *config.Config, _ *slog.Logger) (any, error) { return sidecar.ConfigSchema(c.Data) },
 }
 

@@ -70,6 +70,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/sensor"
 	"github.com/gonzalop/hago/internal/components/sidecar"
 	"github.com/gonzalop/hago/internal/components/ssdp"
+	"github.com/gonzalop/hago/internal/components/statistics"
 	"github.com/gonzalop/hago/internal/components/systemhealth"
 	"github.com/gonzalop/hago/internal/components/systemlog"
 	"github.com/gonzalop/hago/internal/components/tag"
@@ -720,6 +721,31 @@ func Start(o Options) (*Instance, error) {
 		}
 		// The entity domains with a section, and their platform entries
 		// (a platform's integration, such as template, is set up first).
+		var statsInt *statistics.Integration
+		setupStatistics := func() *statistics.Integration {
+			if statsInt != nil {
+				return statsInt
+			}
+			var nowFn func() time.Time
+			if o.Clock != nil {
+				nowFn = o.Clock.Now
+			}
+			si := statistics.Setup(statistics.Options{
+				Entities: m,
+				Recorder: func() *recorder.Recorder { return in.Recorder },
+				Load:     loadYAML,
+				Log:      o.Log,
+				Now:      nowFn,
+			})
+			statsInt = si
+			h.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) { si.Stop() })
+			if booted {
+				cfg.Components().Add(statistics.Domain)
+			} else {
+				extra = append(extra, statistics.Domain)
+			}
+			return si
+		}
 		comps, err := platforms.Setup(platforms.Options{Entities: m, Auth: am, Config: yamlCfg, Load: loadYAML,
 			Issues: reg.Issues, Log: o.Log, NotifySetupError: notifications.NotifySetupError, Template: setupTemplate,
 			Rest: func(ctx context.Context, domain string, cfg *pyval.Dict) error {
@@ -727,6 +753,9 @@ func Start(o Options) (*Instance, error) {
 					return err
 				}
 				return restInt.AddPlatform(ctx, domain, cfg)
+			},
+			Statistics: func(ctx context.Context, cfg *pyval.Dict) error {
+				return setupStatistics().AddPlatform(ctx, cfg)
 			}})
 		if err != nil {
 			in.Stop(context.Background())
