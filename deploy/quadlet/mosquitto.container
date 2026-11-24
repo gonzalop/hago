@@ -12,6 +12,17 @@ PublishPort=1883:1883
 Volume=%h/.local/share/hago/mosquitto/config:/mosquitto/config:ro,Z
 Volume=%h/.local/share/hago/mosquitto/data:/mosquitto/data:Z
 
+# Signal systemd READY=1 only once Mosquitto is listening on port 1883.
+# Uses a TCP check so it works with both authenticated and anonymous configs.
+HealthCmd=nc -z 127.0.0.1 1883
+HealthInterval=30s
+HealthTimeout=5s
+HealthRetries=3
+HealthStartupCmd=nc -z 127.0.0.1 1883
+HealthStartupInterval=1s
+HealthStartupRetries=30
+Notify=healthy
+
 [Service]
 Restart=on-failure
 RestartSec=5s
