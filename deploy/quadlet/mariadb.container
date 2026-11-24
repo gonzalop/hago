@@ -20,6 +20,17 @@ EnvironmentFile=%h/.config/hago/mariadb.env
 
 Exec=--character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
 
+# Signal systemd READY=1 only once MariaDB accepts connections, so hago.service
+# (Ordered with After=mariadb.service) starts against a live database.
+HealthCmd=healthcheck.sh --connect --innodb_initialized
+HealthInterval=30s
+HealthTimeout=5s
+HealthRetries=3
+HealthStartupCmd=healthcheck.sh --connect --innodb_initialized
+HealthStartupInterval=2s
+HealthStartupRetries=30
+Notify=healthy
+
 [Service]
 Restart=on-failure
 RestartSec=5s
