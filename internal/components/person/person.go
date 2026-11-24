@@ -488,6 +488,32 @@ func Setup(o Options) (*collection.Collection, error) {
 	return coll, nil
 }
 
+// AddUserDeviceTracker adds deviceTrackerEntityID to the stored person
+// linked to userID, if one exists and does not already include it.
+func AddUserDeviceTracker(coll *collection.Collection, userID, deviceTrackerEntityID string) error {
+	if coll == nil || userID == "" || deviceTrackerEntityID == "" {
+		return nil
+	}
+	for _, p := range coll.Items() {
+		if get(p, "user_id") != userID {
+			continue
+		}
+		var items []any
+		if l, ok := get(p, "device_trackers").(*pyval.List); ok && l != nil {
+			for _, it := range l.Items {
+				if pyval.Str(it) == deviceTrackerEntityID {
+					return nil
+				}
+				items = append(items, it)
+			}
+		}
+		items = append(items, deviceTrackerEntityID)
+		_, err := coll.Update(pyval.Str(get(p, "id")), pyval.DictOf("device_trackers", pyval.NewList(items...)))
+		return err
+	}
+	return nil
+}
+
 // ownError is a person HomeAssistantError; without cached exception
 // translations its message is the key, as in HA.
 type ownError struct{ key string }

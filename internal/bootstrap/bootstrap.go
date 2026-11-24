@@ -49,6 +49,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/logger"
 	"github.com/gonzalop/hago/internal/components/lovelace"
 	"github.com/gonzalop/hago/internal/components/maptiles"
+	"github.com/gonzalop/hago/internal/components/mobileapp"
 	"github.com/gonzalop/hago/internal/components/mqtt"
 	"github.com/gonzalop/hago/internal/components/network"
 	"github.com/gonzalop/hago/internal/components/onboarding"
@@ -101,6 +102,8 @@ type Instance struct {
 	ESPHome *esphome.ESPHome
 	// ZWaveJS is the zwave_js integration (nil when Offline).
 	ZWaveJS *zwavejs.ZWaveJS
+	// MobileApp is the mobile_app integration (nil without HTTP).
+	MobileApp *mobileapp.MobileApp
 	// Zeroconf is the zeroconf discovery integration (nil unless HTTP and configured/default_config).
 	Zeroconf *zeroconf.Zeroconf
 	// SSDP is the ssdp discovery integration (nil unless HTTP and configured/default_config).
@@ -546,6 +549,27 @@ func Start(o Options) (*Instance, error) {
 			if len(entries.Entries(zwavejs.Domain, false, false)) > 0 {
 				extra = append(extra, zwavejs.Domain)
 			}
+		}
+		if in.MobileApp, err = mobileapp.Setup(mobileapp.Options{
+			Hass:             h,
+			ConfigEntries:    entries,
+			Registries:       reg,
+			Entities:         m,
+			Webhooks:         in.Webhooks,
+			HTTP:             srv,
+			Persons:          persons,
+			Templates:        templates,
+			DeviceAutomation: daEnv,
+			Config:           cfg,
+			InstanceID:       id,
+			ThemeColor:       func() string { return in.Frontend.ThemeColor() },
+			Log:              o.Log,
+		}); err != nil {
+			in.Stop(context.Background())
+			return nil, err
+		}
+		if _, hasMA := yamlCfg.Data.GetStr(mobileapp.Domain); hasDefaultCfg || hasMA || len(entries.Entries(mobileapp.Domain, false, false)) > 0 {
+			extra = append(extra, mobileapp.Domain)
 		}
 		// The entity domains with a section, and their platform entries
 		// (a platform's integration, such as template, is set up first).

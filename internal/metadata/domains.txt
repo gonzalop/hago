@@ -92,3 +92,6 @@ esphome
 
 # Stage 8 Z-Wave JS
 zwave_js
+
+# Stage 9 Daily-driver gaps
+mobile_app

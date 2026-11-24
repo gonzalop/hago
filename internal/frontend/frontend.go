@@ -125,6 +125,19 @@ func New(h *core.Hass) (*Frontend, error) {
 	return f, f.systemStore.load()
 }
 
+// ThemeColor returns the active manifest theme_color.
+func (f *Frontend) ThemeColor() string {
+	if f == nil {
+		return defaultThemeColor
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if f.themeColor == "" {
+		return defaultThemeColor
+	}
+	return f.themeColor
+}
+
 // RegisterPanel is async_register_built_in_panel; an empty URLPath is the
 // component name. A panel cannot replace another unless update.
 func (f *Frontend) RegisterPanel(p Panel, update bool) error {
