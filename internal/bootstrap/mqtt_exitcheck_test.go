@@ -736,6 +736,11 @@ func hostBrokerAddr(t *testing.T) string {
 		t.Skipf("no MQTT broker at %s: %v", addr, err)
 	}
 	_ = c.Close()
+	p, err := mq.Dial("tcp://"+addr, mq.WithAutoReconnect(false), mq.WithClientID(fmt.Sprintf("hago-probe-%d", time.Now().UnixNano())))
+	if err != nil {
+		t.Skipf("no anonymous MQTT broker at %s: %v", addr, err)
+	}
+	_ = p.Disconnect(context.Background())
 	return addr
 }
 

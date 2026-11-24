@@ -40,9 +40,14 @@ func brokerAddr(t *testing.T) (string, int) {
 		t.Skipf("no MQTT broker at %s: %v", addr, err)
 	}
 	_ = c.Close()
+	p, err := mq.Dial("tcp://"+addr, mq.WithAutoReconnect(false), mq.WithClientID(randomClientID()))
+	if err != nil {
+		t.Skipf("no anonymous MQTT broker at %s: %v", addr, err)
+	}
+	_ = p.Disconnect(context.Background())
 	host, port, _ := net.SplitHostPort(addr)
-	p, _ := strconv.Atoi(port)
-	return host, p
+	portNum, _ := strconv.Atoi(port)
+	return host, portNum
 }
 
 func prefix() string {

@@ -393,7 +393,7 @@ func TestSidecarFlowsEntriesAndMetadataE2E(t *testing.T) {
 			_ = json.NewEncoder(w).Encode([]string{})
 			return
 		}
-		_ = json.NewEncoder(w).Encode([]string{"custom_hub", "sun"})
+		_ = json.NewEncoder(w).Encode([]string{"custom_hub", "cloud"})
 	})
 	fs.OnHTTP("POST", "/api/config/config_entries/flow", func(w http.ResponseWriter, r *http.Request) {
 		var p map[string]any
@@ -487,7 +487,7 @@ func TestSidecarFlowsEntriesAndMetadataE2E(t *testing.T) {
 		return resp.StatusCode, m, l
 	}
 
-	// 1. flow_handlers union includes custom_hub (and keeps sun out).
+	// 1. flow_handlers union includes custom_hub (and keeps excluded cloud out).
 	st, _, handlers := httpJSON(http.MethodGet, "/api/config/config_entries/flow_handlers", nil)
 	if st != http.StatusOK {
 		t.Fatalf("flow_handlers status = %d", st)
@@ -496,7 +496,7 @@ func TestSidecarFlowsEntriesAndMetadataE2E(t *testing.T) {
 	for _, h := range handlers {
 		handlerStrs = append(handlerStrs, h.(string))
 	}
-	if !slices.Contains(handlerStrs, "custom_hub") || slices.Contains(handlerStrs, "sun") {
+	if !slices.Contains(handlerStrs, "custom_hub") || slices.Contains(handlerStrs, "cloud") {
 		t.Fatalf("flow_handlers = %v", handlerStrs)
 	}
 

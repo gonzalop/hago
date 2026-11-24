@@ -116,15 +116,7 @@ func TestMQTTYAMLWithoutEntry(t *testing.T) {
 // 5, and mqtt/subscribe, publish, dump and reload work end to end. Birth,
 // will and discovery are off and the topics are under a random prefix.
 func TestMQTTBroker(t *testing.T) {
-	addr := os.Getenv("HAGO_MQTT_BROKER")
-	if addr == "" {
-		addr = "127.0.0.1:1883"
-	}
-	if c, err := net.DialTimeout("tcp", addr, time.Second); err != nil {
-		t.Skipf("no MQTT broker at %s: %v", addr, err)
-	} else {
-		_ = c.Close()
-	}
+	addr := hostBrokerAddr(t)
 	host, portStr, _ := net.SplitHostPort(addr)
 	port, _ := strconv.Atoi(portStr)
 	b := make([]byte, 8)
