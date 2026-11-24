@@ -1,10 +1,12 @@
 package sidecar
 
 import (
+	"context"
 	"fmt"
 	"strings"
 	"sync"
 
+	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
@@ -98,6 +100,18 @@ func (e *proxyEntity) ExtraStateAttributes() *pyval.Dict { return e.extra }
 // registry keep the bidirectional entity ID map in sync.
 func (e *proxyEntity) EntityIDChanged(oldEntityID string) {
 	e.rt.onHagoEntityRenamed(e.SidecarID(), oldEntityID, e.EntityID())
+}
+
+// ProxyEntityService implements entity.ServiceProxy so native entity service
+// calls targeting sidecar entities forward seamlessly to the sidecar.
+func (e *proxyEntity) ProxyEntityService(ctx context.Context, targets []entity.Entity, call *core.ServiceCall) (*pyval.Dict, error) {
+	sidecarIDs := make([]string, 0, len(targets))
+	for _, t := range targets {
+		if pe, ok := t.(*proxyEntity); ok {
+			sidecarIDs = append(sidecarIDs, pe.SidecarID())
+		}
+	}
+	return e.rt.callSidecarEntityService(ctx, call.Domain, call.Service, call.Data, sidecarIDs, call.ReturnResponse)
 }
 
 func (e *proxyEntity) setDisconnected() {

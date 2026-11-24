@@ -203,3 +203,84 @@ func TestEntityServiceUsers(t *testing.T) {
 		t.Fatalf("calls %v", l.calls)
 	}
 }
+
+type proxyLamp struct {
+	lamp
+	mu       sync.Mutex
+	proxied  []string
+	lastData *pyval.Dict
+	reply    map[string]any
+}
+
+func (p *proxyLamp) ProxyEntityService(_ context.Context, targets []Entity, call *core.ServiceCall) (*pyval.Dict, error) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	p.proxied = nil
+	out := pyval.NewDict()
+	for _, t := range targets {
+		id := t.EntityBase().EntityID()
+		p.proxied = append(p.proxied, id)
+		if call.ReturnResponse {
+			if v, ok := p.reply[id]; ok {
+				_ = out.Set(id, v)
+			}
+		}
+	}
+	p.lastData = call.Data
+	if !call.ReturnResponse {
+		return nil, nil
+	}
+	return out, nil
+}
+
+func TestEntityServiceProxyTargetSplitting(t *testing.T) {
+	e := newEnv(t, nil)
+	c := e.m.NewComponent("light", 0)
+	native := newLamp("Native", 0)
+	proxied := &proxyLamp{
+		reply: map[string]any{"light.remote": pyval.DictOf("source", "sidecar")},
+	}
+	proxied.Attr.Name = Str("Remote")
+	if err := c.AddEntities(context.Background(), []Entity{native, proxied}, false); err != nil {
+		t.Fatal(err)
+	}
+
+	c.RegisterEntityService("split_ping", Service{
+		Fields:           []schema.Field{schema.F(schema.Optional("msg"), schema.Str)},
+		SupportsResponse: core.ResponseOptional,
+		RawData:          true,
+		Func: func(_ context.Context, ent Entity, call *core.ServiceCall) (any, error) {
+			msg, _ := call.Data.GetStr("msg")
+			ent.(*lamp).record(msg.(string))
+			return pyval.DictOf("source", "native", "msg", msg), nil
+		},
+	})
+
+	resp, err := e.hass.Services.Call(
+		context.Background(),
+		"light",
+		"split_ping",
+		pyval.DictOf("entity_id", MatchAll, "msg", "hello"),
+		core.CallOptions{Blocking: true, ReturnResponse: true},
+	)
+	if err != nil {
+		t.Fatalf("Services.Call failed: %v", err)
+	}
+	if !slices.Equal(native.calls, []string{"hello"}) {
+		t.Fatalf("native calls = %v, want [hello]", native.calls)
+	}
+	if !slices.Equal(proxied.proxied, []string{"light.remote"}) {
+		t.Fatalf("proxied targets = %v, want [light.remote]", proxied.proxied)
+	}
+	if _, hasEntityField := proxied.lastData.GetStr(KeyEntityID); hasEntityField {
+		t.Fatal("proxy received unstripped entity_id field")
+	}
+	nVal, _ := resp.GetStr("light.native")
+	pVal, _ := resp.GetStr("light.remote")
+	if nSrc, _ := nVal.(*pyval.Dict).GetStr("source"); nSrc != "native" {
+		t.Fatalf("native response = %v", nVal)
+	}
+	if pSrc, _ := pVal.(*pyval.Dict).GetStr("source"); pSrc != "sidecar" {
+		t.Fatalf("proxy response = %v", pVal)
+	}
+}

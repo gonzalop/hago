@@ -140,3 +140,20 @@ func (f *DomainFilter) AllowEntity(entityDomain, platform string) bool {
 	}
 	return true
 }
+
+// AllowServiceDomain reports whether services under domain from the sidecar's
+// get_services response may be mirrored into hago (without overwriting
+// natively registered services).
+func (f *DomainFilter) AllowServiceDomain(domain string) bool {
+	domain = strings.TrimSpace(strings.ToLower(domain))
+	if domain == "" || domain == Domain || domain == "persistent_notification" {
+		return false
+	}
+	if f.exclude[domain] {
+		return false
+	}
+	if f.include[domain] {
+		return true
+	}
+	return !defaultExcludedPlatforms[domain] && !defaultExcludedEntityDomains[domain]
+}

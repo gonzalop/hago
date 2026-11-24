@@ -14,7 +14,10 @@ import (
 	"github.com/gonzalop/hago/internal/checkconfig"
 	"github.com/gonzalop/hago/internal/components/sidecar"
 	"github.com/gonzalop/hago/internal/components/sidecar/client"
+	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
+	"github.com/gonzalop/hago/internal/wsapi"
 )
 
 func TestSidecarCheckConfigBootstrapAndRestartPersistence(t *testing.T) {
@@ -62,6 +65,28 @@ func TestSidecarCheckConfigBootstrapAndRestartPersistence(t *testing.T) {
 				},
 			},
 		}}, nil
+	})
+	fs.OnWS("get_services", func(_ map[string]any) (any, *client.FakeWSError) {
+		return map[string]any{
+			"weather": map[string]any{
+				"get_forecasts": map[string]any{
+					"name":        "Get forecasts",
+					"description": "Get forecast data.",
+					"fields":      map[string]any{"type": map[string]any{}},
+					"target":      map[string]any{"entity": []any{map[string]any{"domain": []string{"weather"}}}},
+					"response":    map[string]any{"optional": false},
+				},
+			},
+		}, nil
+	})
+	fs.OnWS("call_service", func(args map[string]any) (any, *client.FakeWSError) {
+		if args["domain"] == "weather" && args["service"] == "get_forecasts" {
+			return map[string]any{
+				"context":  map[string]any{"id": "ctx-sc"},
+				"response": map[string]any{"weather.local": map[string]any{"forecast": []any{map[string]any{"condition": "rainy"}}}},
+			}, nil
+		}
+		return map[string]any{"context": map[string]any{"id": "ctx-sc"}}, nil
 	})
 
 	ln, err := net.Listen("tcp4", "127.0.0.1:0")
@@ -118,6 +143,28 @@ func TestSidecarCheckConfigBootstrapAndRestartPersistence(t *testing.T) {
 	}
 	if !in1.Config.Components().Has(sidecar.Domain) {
 		t.Fatal("sidecar not in Config.Components")
+	}
+	if !in1.Config.Components().Has("weather") || !in1.Config.Components().Has("light") {
+		t.Fatalf("expected active proxied domains in Config.Components, got %v", in1.Config.Components().List())
+	}
+	if !in1.Hass.Services.Has("weather", "get_forecasts") {
+		t.Fatal("missing mirrored weather.get_forecasts service")
+	}
+	if ds := wsapi.ServiceDescriptions(in1.Hass); ds == nil {
+		t.Fatal("ServiceDescriptions returned nil")
+	} else if wDesc, ok := ds.GetStr("weather"); !ok || wDesc == nil {
+		t.Fatalf("ServiceDescriptions missing weather: %v", ds)
+	}
+	if resp, err := in1.Hass.Services.Call(
+		context.Background(),
+		"weather",
+		"get_forecasts",
+		pyval.DictOf("entity_id", "weather.local", "type", "hourly"),
+		core.CallOptions{Blocking: true, ReturnResponse: true},
+	); err != nil {
+		t.Fatalf("weather.get_forecasts failed: %v", err)
+	} else if _, ok := resp.GetStr("weather.local"); !ok {
+		t.Fatalf("weather.get_forecasts response = %v, want weather.local key", resp)
 	}
 
 	customArea, err := in1.Registries.Areas.Create("Custom Dining", registry.AreaCreate{})

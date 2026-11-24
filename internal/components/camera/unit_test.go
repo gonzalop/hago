@@ -110,6 +110,7 @@ func TestSnapshot(t *testing.T) {
 // drops that of a removed one.
 func TestPrefsMove(t *testing.T) {
 	env := platformtest.NewEnv(t)
+	t.Cleanup(func() { env.Hass.Stop(context.Background()) })
 	Setup(env.M)
 	p, err := loadPrefs(env.M)
 	if err != nil {

@@ -170,6 +170,9 @@ func (s *Sidecar) ActiveRuntime() *EntryRuntime {
 
 func (s *Sidecar) ensureComponent(domain string) *entity.Component {
 	if c := s.o.Entities.Component(domain); c != nil {
+		if s.o.AddComponent != nil {
+			s.o.AddComponent(domain)
+		}
 		return c
 	}
 	if s.o.EnsureComponent != nil {

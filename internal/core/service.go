@@ -84,6 +84,8 @@ func (r *ServiceRegistry) Register(domain, service string, s *Service) {
 	if _, ok := r.services[domain][service]; !ok {
 		r.seq++
 		r.order[domain+"."+service] = r.seq
+	} else {
+		delete(r.descriptions, domain+"."+service)
 	}
 	r.services[domain][service] = s
 	r.mu.Unlock()
@@ -99,21 +101,44 @@ func (r *ServiceRegistry) Remove(domain, service string) {
 		r.log.Warn("Unable to remove unknown service", "domain", domain, "service", service)
 		return
 	}
-	delete(r.services[domain], service)
-	delete(r.order, domain+"."+service)
-	if len(r.services[domain]) == 0 {
-		delete(r.services, domain)
-		delete(r.order, domain)
-	}
+	r.removeLocked(domain, service)
 	r.mu.Unlock()
 	_ = r.bus.Fire(EventServiceRemoved, pyval.DictOf("domain", domain, "service", service), OriginLocal, nil)
 }
 
+// RemoveIfMatch removes the service only if it is still registered with target.
+// Returns true if the service was removed.
+func (r *ServiceRegistry) RemoveIfMatch(domain, service string, target *Service) bool {
+	domain, service = strings.ToLower(domain), strings.ToLower(service)
+	r.mu.Lock()
+	if r.services[domain][service] != target {
+		r.mu.Unlock()
+		return false
+	}
+	r.removeLocked(domain, service)
+	r.mu.Unlock()
+	_ = r.bus.Fire(EventServiceRemoved, pyval.DictOf("domain", domain, "service", service), OriginLocal, nil)
+	return true
+}
+
+func (r *ServiceRegistry) removeLocked(domain, service string) {
+	delete(r.services[domain], service)
+	delete(r.order, domain+"."+service)
+	delete(r.descriptions, domain+"."+service)
+	if len(r.services[domain]) == 0 {
+		delete(r.services, domain)
+		delete(r.order, domain)
+	}
+}
+
 // SetDescription is async_set_service_schema: desc (name, description,
-// fields) replaces the services.yaml description of the service. The
+// fields, target) replaces the services.yaml description of the service. The
 // response key comes from the registered service.
 func (r *ServiceRegistry) SetDescription(domain, service string, desc *pyval.Dict) {
 	domain, service = strings.ToLower(domain), strings.ToLower(service)
+	if desc == nil {
+		desc = pyval.NewDict()
+	}
 	out := pyval.NewDict()
 	for _, k := range []string{"name", "description"} {
 		v, ok := desc.GetStr(k)
@@ -127,6 +152,9 @@ func (r *ServiceRegistry) SetDescription(domain, service string, desc *pyval.Dic
 		fields = pyval.NewDict()
 	}
 	_ = out.Set("fields", fields)
+	if target, ok := desc.GetStr("target"); ok && target != nil {
+		_ = out.Set("target", target)
+	}
 	if resp := r.SupportsResponseOf(domain, service); resp != ResponseNone {
 		_ = out.Set("response", pyval.DictOf("optional", resp == ResponseOptional))
 	}

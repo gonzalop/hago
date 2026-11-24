@@ -132,13 +132,14 @@ type EntryRuntime struct {
 
 	syncMu sync.Mutex // serializes sync passes & WS event application
 
-	areas       map[string]string            // sidecar area_id -> name
-	sidecarDevs map[string]*sidecarDevice    // sidecar device_id -> device
-	sidecarReg  map[string]*sidecarEntityReg // sidecar entity_id -> reg entry
-	platforms   map[string]*entity.Platform  // domain -> hago EntryPlatform
-	entities    map[string]*proxyEntity      // sidecar entity_id -> live proxyEntity
-	skippedReg  map[string]bool              // sidecar entity_id disabled in hago registry
-	subs        []*client.Subscription
+	areas            map[string]string            // sidecar area_id -> name
+	sidecarDevs      map[string]*sidecarDevice    // sidecar device_id -> device
+	sidecarReg       map[string]*sidecarEntityReg // sidecar entity_id -> reg entry
+	platforms        map[string]*entity.Platform  // domain -> hago EntryPlatform
+	entities         map[string]*proxyEntity      // sidecar entity_id -> live proxyEntity
+	skippedReg       map[string]bool              // sidecar entity_id disabled in hago registry
+	mirroredServices map[string]*mirroredService  // "domain.service" -> registered handle
+	subs             []*client.Subscription
 
 	mapMu         sync.RWMutex
 	sidecarToHago map[string]string // sidecar entity_id -> hago entity_id
@@ -162,23 +163,24 @@ func (s *Sidecar) setupEntry(ctx context.Context, entry *configentries.Entry) er
 
 	runCtx, cancel := context.WithCancel(context.Background())
 	rt := &EntryRuntime{
-		s:             s,
-		entry:         entry,
-		filter:        NewDomainFilter(inc, exc),
-		forwardEvents: fwd,
-		runCtx:        runCtx,
-		cancel:        cancel,
-		done:          make(chan struct{}),
-		areas:         make(map[string]string),
-		sidecarDevs:   make(map[string]*sidecarDevice),
-		sidecarReg:    make(map[string]*sidecarEntityReg),
-		platforms:     make(map[string]*entity.Platform),
-		entities:      make(map[string]*proxyEntity),
-		skippedReg:    make(map[string]bool),
-		sidecarToHago: make(map[string]string),
-		hagoToSidecar: make(map[string]string),
-		sidecarDevMap: make(map[string]string),
-		hagoDevMap:    make(map[string]string),
+		s:                s,
+		entry:            entry,
+		filter:           NewDomainFilter(inc, exc),
+		forwardEvents:    fwd,
+		runCtx:           runCtx,
+		cancel:           cancel,
+		done:             make(chan struct{}),
+		areas:            make(map[string]string),
+		sidecarDevs:      make(map[string]*sidecarDevice),
+		sidecarReg:       make(map[string]*sidecarEntityReg),
+		platforms:        make(map[string]*entity.Platform),
+		entities:         make(map[string]*proxyEntity),
+		skippedReg:       make(map[string]bool),
+		mirroredServices: make(map[string]*mirroredService),
+		sidecarToHago:    make(map[string]string),
+		hagoToSidecar:    make(map[string]string),
+		sidecarDevMap:    make(map[string]string),
+		hagoDevMap:       make(map[string]string),
 	}
 
 	c, err := s.newClient(rawURL, token, client.Options{
@@ -285,6 +287,7 @@ func (rt *EntryRuntime) stop(ctx context.Context) {
 }
 
 func (rt *EntryRuntime) unloadPlatforms(ctx context.Context) {
+	rt.removeAllMirroredServicesLocked()
 	ev := rt.entry.View()
 	for domain := range rt.platforms {
 		if c := rt.s.o.Entities.Component(domain); c != nil {
@@ -422,11 +425,22 @@ func (rt *EntryRuntime) syncAndSubscribe(ctx context.Context) error {
 		rt.ensureProxyEntityLocked(syncCtx, sidecarID, r)
 	}
 
-	// Subscribe to registry update events and entity state diffs.
+	// Subscribe to registry update events, service changes, and entity state diffs.
 	for _, evType := range []string{"area_registry_updated", "device_registry_updated", "entity_registry_updated"} {
 		et := evType
 		sub, err := rt.client.Subscribe(syncCtx, "subscribe_events", map[string]any{"event_type": et}, func(raw json.RawMessage) {
 			rt.handleRegistryEvent(et, raw)
+		})
+		if err != nil {
+			rt.syncMu.Unlock()
+			return fmt.Errorf("subscribe %s: %w", et, err)
+		}
+		rt.subs = append(rt.subs, sub)
+	}
+	for _, evType := range []string{core.EventServiceRegistered, core.EventServiceRemoved} {
+		et := evType
+		sub, err := rt.client.Subscribe(syncCtx, "subscribe_events", map[string]any{"event_type": et}, func(raw json.RawMessage) {
+			rt.handleServiceEvent(et, raw)
 		})
 		if err != nil {
 			rt.syncMu.Unlock()
@@ -475,6 +489,12 @@ func (rt *EntryRuntime) syncAndSubscribe(ctx context.Context) error {
 	rt.syncMu.Lock()
 	rt.pruneOrphansLocked(syncCtx, seenRegistrySidecarIDs, snapshotIDs)
 	rt.syncMu.Unlock()
+
+	// Sync non-native and integration-specific services after entity domains
+	// (which initialize native entity services first) are populated.
+	if err := rt.syncServices(syncCtx); err != nil {
+		return err
+	}
 	return nil
 }
 
@@ -755,8 +775,12 @@ func (rt *EntryRuntime) handleRegistryEvent(evType string, raw json.RawMessage) 
 	if rt.runCtx.Err() != nil {
 		return
 	}
+	payload, ok := unwrapSubscribedEvent(evType, raw)
+	if !ok {
+		return
+	}
 	var ev registryUpdatedEvent
-	if err := json.Unmarshal(raw, &ev); err != nil {
+	if err := json.Unmarshal(payload, &ev); err != nil {
 		return
 	}
 	switch evType {

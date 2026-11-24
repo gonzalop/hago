@@ -64,6 +64,9 @@ func isConfigurationError(err error) bool {
 
 // isHomeAssistantError reports a HomeAssistantError (or subclass).
 func isHomeAssistantError(err error) bool {
+	if _, ok := err.(interface{ Translation() *core.Translation }); ok {
+		return true
+	}
 	switch err.(type) {
 	case *core.HomeAssistantError, *core.InvalidDeviceAutomationConfig, *core.TranslatedError, *core.ServiceValidationError, *core.ServiceNotFound,
 		*core.Unauthorized, *core.MaxLengthExceeded, *template.Error, condition.Error:

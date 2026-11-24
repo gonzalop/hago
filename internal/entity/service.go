@@ -20,6 +20,13 @@ type ServiceFunc func(ctx context.Context, e Entity, call *core.ServiceCall) (an
 // entities.
 type BatchedServiceFunc func(ctx context.Context, entities []Entity, call *core.ServiceCall) (*pyval.Dict, error)
 
+// ServiceProxy may be implemented by entities (such as sidecar proxy entities)
+// whose entity service calls are forwarded remotely instead of running the
+// local ServiceFunc/Batched handler.
+type ServiceProxy interface {
+	ProxyEntityService(ctx context.Context, targets []Entity, call *core.ServiceCall) (*pyval.Dict, error)
+}
+
 // Service describes an entity service (async_register_entity_service).
 type Service struct {
 	// Fields are the service's own fields; Extra is the policy for
@@ -266,22 +273,103 @@ func (m *Manager) entityServiceCall(ctx context.Context, entities func() []Entit
 	if err != nil || targets == nil {
 		return nil, err
 	}
+	var native, proxied []Entity
+	for _, e := range targets {
+		if _, ok := e.(ServiceProxy); ok {
+			proxied = append(proxied, e)
+		} else {
+			native = append(native, e)
+		}
+	}
+
 	stripped := *call
 	if !s.RawData {
 		stripped.Data = removeEntityServiceFields(call.Data)
 	}
-	if s.Batched != nil {
-		resp, err := s.Batched(ctx, targets, &stripped)
-		if !call.ReturnResponse {
+	runNative := func() (*pyval.Dict, error) {
+		if s.Batched != nil {
+			resp, err := s.Batched(ctx, native, &stripped)
+			if !call.ReturnResponse {
+				return nil, err
+			}
+			return resp, err
+		}
+		resp, err := handleEntityCalls(ctx, native, s.Func, &stripped)
+		if err != nil || !call.ReturnResponse {
 			return nil, err
 		}
-		return resp, err
+		return resp, nil
 	}
-	resp, err := handleEntityCalls(ctx, targets, s.Func, &stripped)
-	if err != nil || !call.ReturnResponse {
-		return nil, err
+	if len(proxied) == 0 {
+		return runNative()
 	}
-	return resp, nil
+
+	proxyCall := *call
+	proxyCall.Data = removeEntityServiceFields(call.Data)
+	proxy := proxied[0].(ServiceProxy)
+	if len(native) == 0 {
+		resp, err := proxy.ProxyEntityService(ctx, proxied, &proxyCall)
+		if err != nil || !call.ReturnResponse {
+			return nil, err
+		}
+		return resp, nil
+	}
+
+	var (
+		nativeResp, proxyResp *pyval.Dict
+		nativeErr, proxyErr   error
+		wg                    sync.WaitGroup
+	)
+	wg.Go(func() { nativeResp, nativeErr = runNative() })
+	wg.Go(func() { proxyResp, proxyErr = proxy.ProxyEntityService(ctx, proxied, &proxyCall) })
+	wg.Wait()
+	if nativeErr != nil {
+		return nil, nativeErr
+	}
+	if proxyErr != nil {
+		return nil, proxyErr
+	}
+	if !call.ReturnResponse {
+		return nil, nil
+	}
+	return mergeEntityServiceResponses(targets, nativeResp, proxyResp), nil
+}
+
+func mergeEntityServiceResponses(targets []Entity, nativeResp, proxyResp *pyval.Dict) *pyval.Dict {
+	out := pyval.NewDict()
+	seen := make(map[string]bool, len(targets))
+	for _, e := range targets {
+		id := e.EntityBase().EntityID()
+		if seen[id] {
+			continue
+		}
+		if proxyResp != nil {
+			if v, ok := proxyResp.GetStr(id); ok {
+				_ = out.Set(id, v)
+				seen[id] = true
+				continue
+			}
+		}
+		if nativeResp != nil {
+			if v, ok := nativeResp.GetStr(id); ok {
+				_ = out.Set(id, v)
+				seen[id] = true
+			}
+		}
+	}
+	for _, src := range []*pyval.Dict{nativeResp, proxyResp} {
+		if src == nil {
+			continue
+		}
+		for i := range src.Len() {
+			k, v := src.At(i)
+			if ks, ok := k.(string); ok && !seen[ks] {
+				_ = out.Set(ks, v)
+				seen[ks] = true
+			}
+		}
+	}
+	return out
 }
 
 // requestCall runs fn under the entity's parallel-updates limit

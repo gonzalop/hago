@@ -2,7 +2,11 @@ package sidecar_test
 
 import (
 	"context"
+	"encoding/json"
+	"errors"
 	"log/slog"
+	"maps"
+	"slices"
 	"sync"
 	"testing"
 	"time"
@@ -19,6 +23,7 @@ import (
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/storage"
+	"github.com/gonzalop/hago/internal/wsapi"
 )
 
 type testHarness struct {
@@ -130,6 +135,24 @@ func TestMetadataAndDomainFilter(t *testing.T) {
 	for _, tc := range cases {
 		if got := f.AllowEntity(tc.domain, tc.platform); got != tc.want {
 			t.Errorf("AllowEntity(%q, %q) = %v, want %v", tc.domain, tc.platform, got, tc.want)
+		}
+	}
+	svcCases := []struct {
+		domain string
+		want   bool
+	}{
+		{"sonos", true},
+		{"media_player", true},
+		{"mqtt", true},
+		{"hue", false},
+		{"weather", false},
+		{"homeassistant", false},
+		{"recorder", false},
+		{"sidecar", false},
+	}
+	for _, tc := range svcCases {
+		if got := f.AllowServiceDomain(tc.domain); got != tc.want {
+			t.Errorf("AllowServiceDomain(%q) = %v, want %v", tc.domain, got, tc.want)
 		}
 	}
 }
@@ -527,4 +550,366 @@ func TestConfigLoadedYAMLSchema(t *testing.T) {
 	if vs, _ := d.GetStr(sidecar.ConfVerifySSL); vs != true {
 		t.Fatalf("verify_ssl default = %v, want true", vs)
 	}
+}
+
+type nativeTestLight struct {
+	light.Entity
+	mu         sync.Mutex
+	on         bool
+	brightness int64
+}
+
+func (l *nativeTestLight) TurnOn(_ context.Context, params *pyval.Dict) error {
+	l.mu.Lock()
+	l.on = true
+	l.AttrIsOn = new(true)
+	if params != nil {
+		if b, ok := params.GetStr(light.AttrBrightness); ok {
+			if bi, ok := b.(int64); ok {
+				l.brightness = bi
+				l.AttrBrightness = new(bi)
+			}
+		}
+	}
+	l.mu.Unlock()
+	return nil
+}
+
+func (l *nativeTestLight) TurnOff(context.Context) error {
+	l.mu.Lock()
+	l.on = false
+	l.AttrIsOn = new(false)
+	l.mu.Unlock()
+	return nil
+}
+
+func TestServiceForwardingAndDynamicDescriptions(t *testing.T) {
+	h := newTestHarness(t, "")
+	fs := client.NewFakeServer("svc-token")
+	t.Cleanup(fs.Close)
+
+	var (
+		mu              sync.Mutex
+		servicesPayload = map[string]any{
+			"light": map[string]any{
+				"turn_on": map[string]any{
+					"name":   "Turn on",
+					"fields": map[string]any{"brightness": map[string]any{}},
+				},
+			},
+			"homeassistant": map[string]any{
+				"restart": map[string]any{"name": "Restart", "fields": map[string]any{}},
+			},
+			"weather": map[string]any{
+				"get_forecasts": map[string]any{
+					"name":        "Get forecasts",
+					"description": "Get weather forecasts.",
+					"fields":      map[string]any{"type": map[string]any{"required": true}},
+					"target":      map[string]any{"entity": []any{map[string]any{"domain": []string{"weather"}}}},
+					"response":    map[string]any{"optional": false},
+				},
+			},
+			"hue": map[string]any{
+				"activate_scene": map[string]any{
+					"name":   "Activate scene",
+					"fields": map[string]any{"scene": map[string]any{}},
+					"target": map[string]any{"device": []any{map[string]any{}}},
+				},
+			},
+			"sonos": map[string]any{
+				"snapshot": map[string]any{
+					"name":   "Snapshot",
+					"fields": map[string]any{},
+				},
+			},
+		}
+		sidecarCalls []map[string]any
+	)
+
+	fs.OnWS("config/area_registry/list", func(_ map[string]any) (any, *client.FakeWSError) {
+		return []map[string]any{{"area_id": "sc_living", "name": "Living Room"}}, nil
+	})
+	fs.OnWS("config/device_registry/list", func(_ map[string]any) (any, *client.FakeWSError) {
+		return []map[string]any{{
+			"id": "sc_dev_hue", "name": "Hue Hub", "manufacturer": "Signify", "area_id": "sc_living",
+		}}, nil
+	})
+	fs.OnWS("config/entity_registry/list", func(_ map[string]any) (any, *client.FakeWSError) {
+		return []map[string]any{
+			{"entity_id": "light.sidecar_bulb", "unique_id": "hue-1", "platform": "hue", "device_id": "sc_dev_hue", "original_name": "Bulb"},
+			{"entity_id": "weather.sidecar_home", "unique_id": "met-1", "platform": "met", "device_id": "sc_dev_hue", "original_name": "Home"},
+			{"entity_id": "sensor.sidecar_temp", "unique_id": "met-2", "platform": "met", "device_id": "sc_dev_hue", "original_name": "Temp"},
+		}, nil
+	})
+	fs.OnSubscribe("subscribe_events", func(_ int64, _ map[string]any) ([]any, *client.FakeWSError) {
+		return nil, nil
+	})
+	fs.OnSubscribe("subscribe_entities", func(_ int64, _ map[string]any) ([]any, *client.FakeWSError) {
+		return []any{map[string]any{
+			"a": map[string]any{
+				"light.sidecar_bulb":   map[string]any{"s": "off", "a": map[string]any{"friendly_name": "Bulb"}},
+				"weather.sidecar_home": map[string]any{"s": "sunny", "a": map[string]any{"friendly_name": "Home"}},
+				"sensor.sidecar_temp":  map[string]any{"s": "21", "a": map[string]any{"friendly_name": "Temp"}},
+			},
+		}}, nil
+	})
+	fs.OnWS("get_services", func(_ map[string]any) (any, *client.FakeWSError) {
+		mu.Lock()
+		defer mu.Unlock()
+		out := make(map[string]any, len(servicesPayload))
+		maps.Copy(out, servicesPayload)
+		return out, nil
+	})
+	fs.OnWS("call_service", func(args map[string]any) (any, *client.FakeWSError) {
+		mu.Lock()
+		sidecarCalls = append(sidecarCalls, args)
+		mu.Unlock()
+		dom, _ := args["domain"].(string)
+		svc, _ := args["service"].(string)
+		if dom == "sonos" && svc == "snapshot" {
+			return nil, &client.FakeWSError{
+				Code:                    "service_validation_error",
+				Message:                 "bad sonos target",
+				TranslationDomain:       "sonos",
+				TranslationKey:          "invalid_target",
+				TranslationPlaceholders: map[string]any{"room": "study"},
+			}
+		}
+		if dom == "weather" && svc == "get_forecasts" {
+			return map[string]any{
+				"context": map[string]any{"id": "ctx-sc"},
+				"response": map[string]any{
+					"weather.sidecar_home": map[string]any{
+						"forecast": []any{map[string]any{"condition": "sunny"}},
+					},
+				},
+			}, nil
+		}
+		return map[string]any{"context": map[string]any{"id": "ctx-sc"}}, nil
+	})
+
+	// Add a native light entity and an explicit Living Room area before sidecar setup.
+	lightComp := light.Setup(h.ent)
+	nativeBulb := &nativeTestLight{
+		AttrSupportedColorModes: []string{light.ColorModeBrightness},
+	}
+	nativeBulb.Attr.Name = entity.Str("Native Lamp")
+	nativeBulb.Attr.UniqueID = new("native-lamp-1")
+	if err := lightComp.AddEntities(context.Background(), []entity.Entity{nativeBulb}, false); err != nil {
+		t.Fatal(err)
+	}
+	livingArea, err := h.reg.Areas.Create("Living Room", registry.AreaCreate{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := h.reg.Entities.UpdateEntity(nativeBulb.EntityID(), registry.EntityUpdate{AreaID: registry.Str(livingArea.ID)}); err != nil {
+		t.Fatal(err)
+	}
+
+	uid := sidecar.Domain
+	entry, err := h.entries.Add(context.Background(), configentries.NewEntry{
+		Domain:       sidecar.Domain,
+		Title:        sidecar.Title,
+		Source:       configentries.SourceUser,
+		UniqueID:     &uid,
+		Version:      sidecar.ConfigFlowVersion,
+		MinorVersion: sidecar.ConfigFlowMinorVersion,
+		Data: pyval.DictOf(
+			sidecar.ConfURL, fs.URL(),
+			sidecar.ConfToken, "svc-token",
+			sidecar.ConfVerifySSL, false,
+		),
+	})
+	if err != nil {
+		t.Fatalf("entries.Add: %v", err)
+	}
+	rt := h.sc.Runtime(entry.EntryID)
+	if rt == nil {
+		t.Fatal("Runtime is nil")
+	}
+
+	// Rename mirrored entities and put weather in its own custom floor+area in hago.
+	if _, err := h.reg.Entities.UpdateEntity("light.sidecar_bulb", registry.EntityUpdate{NewEntityID: registry.Set("light.ceiling_bulb")}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := h.reg.Entities.UpdateEntity("weather.sidecar_home", registry.EntityUpdate{NewEntityID: registry.Set("weather.backyard")}); err != nil {
+		t.Fatal(err)
+	}
+	patioArea, err := h.reg.Areas.Create("Patio", registry.AreaCreate{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	groundFloor, err := h.reg.Floors.Create("Ground", registry.FloorCreate{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := h.reg.Areas.Update(patioArea.ID, registry.AreaUpdate{FloorID: registry.Str(groundFloor.FloorID)}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := h.reg.Entities.UpdateEntity("weather.backyard", registry.EntityUpdate{AreaID: registry.Str(patioArea.ID)}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := h.reg.Entities.UpdateEntity("sensor.sidecar_temp", registry.EntityUpdate{AreaID: registry.Str(patioArea.ID)}); err != nil {
+		t.Fatal(err)
+	}
+
+	// 1. Domain filtering & native service preservation.
+	if h.hass.Services.Has("homeassistant", "restart") {
+		t.Fatal("filtered service homeassistant.restart should not be mirrored")
+	}
+	for _, want := range [][2]string{{"weather", "get_forecasts"}, {"hue", "activate_scene"}, {"sonos", "snapshot"}} {
+		if !h.hass.Services.Has(want[0], want[1]) {
+			t.Fatalf("missing mirrored service %s.%s", want[0], want[1])
+		}
+	}
+	if got := h.hass.Services.SupportsResponseOf("weather", "get_forecasts"); got != core.ResponseOnly {
+		t.Fatalf("weather.get_forecasts SupportsResponse = %q, want only", got)
+	}
+	desc := wsapi.ServiceDescriptions(h.hass)
+	wDescs, _ := desc.GetStr("weather")
+	gfDesc, _ := wDescs.(*pyval.Dict).GetStr("get_forecasts")
+	if _, hasTarget := gfDesc.(*pyval.Dict).GetStr("target"); !hasTarget {
+		t.Fatalf("weather.get_forecasts description missing target: %v", gfDesc)
+	}
+
+	// 2. Mixed native + sidecar light.turn_on by area_id splits targets and remaps sidecar ID.
+	if _, err := h.hass.Services.Call(
+		context.Background(),
+		"light",
+		"turn_on",
+		pyval.DictOf("area_id", livingArea.ID, "brightness", int64(200)),
+		core.CallOptions{Blocking: true},
+	); err != nil {
+		t.Fatalf("mixed light.turn_on failed: %v", err)
+	}
+	nativeBulb.mu.Lock()
+	nOn, nBri := nativeBulb.on, nativeBulb.brightness
+	nativeBulb.mu.Unlock()
+	if !nOn || nBri != 200 {
+		t.Fatalf("native bulb not updated: on=%v bri=%d", nOn, nBri)
+	}
+	mu.Lock()
+	if len(sidecarCalls) != 1 {
+		mu.Unlock()
+		t.Fatalf("sidecarCalls len = %d, want 1", len(sidecarCalls))
+	}
+	c0 := sidecarCalls[0]
+	mu.Unlock()
+	t0, _ := c0["target"].(map[string]any)
+	ids0, _ := t0["entity_id"].([]any)
+	if len(ids0) != 1 || ids0[0] != "light.sidecar_bulb" {
+		t.Fatalf("sidecar light.turn_on target = %#v, want [light.sidecar_bulb]", t0)
+	}
+	sd0, _ := c0["service_data"].(map[string]any)
+	if sd0["brightness"] != float64(200) {
+		t.Fatalf("sidecar light.turn_on service_data = %#v", sd0)
+	}
+	if _, leaked := sd0["area_id"]; leaked {
+		t.Fatalf("hago area_id leaked into sidecar service_data: %#v", sd0)
+	}
+
+	// 3. Non-native domain service with floor_id expansion + return_response + key remapping.
+	wResp, err := h.hass.Services.Call(
+		context.Background(),
+		"weather",
+		"get_forecasts",
+		pyval.DictOf("floor_id", groundFloor.FloorID, "type", "daily"),
+		core.CallOptions{Blocking: true, ReturnResponse: true},
+	)
+	if err != nil {
+		t.Fatalf("weather.get_forecasts failed: %v", err)
+	}
+	mu.Lock()
+	c1 := sidecarCalls[len(sidecarCalls)-1]
+	mu.Unlock()
+	t1, _ := c1["target"].(map[string]any)
+	ids1, _ := t1["entity_id"].([]any)
+	if !slices.Equal(anyToStrings(ids1), []string{"weather.sidecar_home"}) {
+		t.Fatalf("weather floor expansion sent %#v, want [weather.sidecar_home]", ids1)
+	}
+	if _, ok := wResp.GetStr("weather.backyard"); !ok {
+		t.Fatalf("weather response missing remapped key weather.backyard: %v", wResp)
+	}
+
+	// 4. Device target remapping on integration service.
+	hagoDevID, ok := rt.HagoDeviceID("sc_dev_hue")
+	if !ok {
+		t.Fatal("missing HagoDeviceID for sc_dev_hue")
+	}
+	if _, err := h.hass.Services.Call(
+		context.Background(),
+		"hue",
+		"activate_scene",
+		pyval.DictOf("device_id", hagoDevID, "scene", "relax"),
+		core.CallOptions{Blocking: true},
+	); err != nil {
+		t.Fatalf("hue.activate_scene failed: %v", err)
+	}
+	mu.Lock()
+	c2 := sidecarCalls[len(sidecarCalls)-1]
+	mu.Unlock()
+	t2, _ := c2["target"].(map[string]any)
+	if devIDs := anyToStrings(t2["device_id"].([]any)); !slices.Equal(devIDs, []string{"sc_dev_hue"}) {
+		t.Fatalf("hue device_id target = %v, want [sc_dev_hue]", devIDs)
+	}
+
+	// 5. Dynamic service_registered & service_removed (and refusal to remove native light.turn_on).
+	mu.Lock()
+	servicesPayload["sonos"] = map[string]any{
+		"snapshot": map[string]any{"name": "Snapshot", "fields": map[string]any{}},
+		"join":     map[string]any{"name": "Join", "fields": map[string]any{}},
+	}
+	mu.Unlock()
+	fs.EmitEvent("subscribe_events", map[string]any{
+		"event_type": core.EventServiceRegistered,
+		"data":       map[string]any{"domain": "sonos", "service": "join"},
+	})
+	waitFor(t, 2*time.Second, "sonos.join registered", func() bool {
+		return h.hass.Services.Has("sonos", "join")
+	})
+
+	fs.EmitEvent("subscribe_events", map[string]any{
+		"event_type": core.EventServiceRemoved,
+		"data":       map[string]any{"domain": "sonos", "service": "join"},
+	})
+	waitFor(t, 2*time.Second, "sonos.join removed", func() bool {
+		return !h.hass.Services.Has("sonos", "join")
+	})
+	fs.EmitEvent("subscribe_events", map[string]any{
+		"event_type": core.EventServiceRemoved,
+		"data":       map[string]any{"domain": "light", "service": "turn_on"},
+	})
+	time.Sleep(40 * time.Millisecond)
+	if !h.hass.Services.Has("light", "turn_on") {
+		t.Fatal("native light.turn_on should never be removed by sidecar service_removed")
+	}
+
+	// 6. Error propagation (service_validation_error translation + disconnect).
+	_, err = h.hass.Services.Call(context.Background(), "sonos", "snapshot", nil, core.CallOptions{Blocking: true})
+	var sv *core.ServiceValidationError
+	if !errors.As(err, &sv) || sv.TranslationDomain != "sonos" || sv.TranslationKey != "invalid_target" {
+		t.Fatalf("err = %T %v, want ServiceValidationError(sonos.invalid_target)", err, err)
+	}
+
+	// 7. Unload cleans up mirrored services while keeping native services.
+	if ok, err := h.entries.Unload(context.Background(), entry.EntryID); !ok || err != nil {
+		t.Fatalf("Unload = %v, %v", ok, err)
+	}
+	if h.hass.Services.Has("weather", "get_forecasts") || h.hass.Services.Has("hue", "activate_scene") {
+		t.Fatal("mirrored services still registered after sidecar unload")
+	}
+	if !h.hass.Services.Has("light", "turn_on") {
+		t.Fatal("native light.turn_on removed during sidecar unload")
+	}
+	_ = json.RawMessage(nil)
+}
+
+func anyToStrings(in []any) []string {
+	out := make([]string, 0, len(in))
+	for _, v := range in {
+		if s, ok := v.(string); ok {
+			out = append(out, s)
+		}
+	}
+	return out
 }
