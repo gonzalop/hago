@@ -17,9 +17,11 @@ COPY internal internal
 RUN test -f internal/frontend/dist/index.html || { echo "no frontend: run make frontend" >&2; exit 1; }
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath \
 	-ldflags "-s -w -X main.Version=$VERSION -X main.BuildDate=$BUILD_DATE" -o /hago ./cmd/hago
+RUN mkdir -m 1777 /empty-tmp
 
 FROM scratch
 COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+COPY --from=build /empty-tmp /tmp
 COPY --from=build /hago /hago
 VOLUME /config
 EXPOSE 8123

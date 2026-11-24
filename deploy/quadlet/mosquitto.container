@@ -1,0 +1,21 @@
+[Unit]
+Description=Eclipse Mosquitto MQTT broker for hago
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=docker.io/library/eclipse-mosquitto:2
+ContainerName=hago-mosquitto
+# Exposed on all interfaces so LAN MQTT devices can connect; hago uses 127.0.0.1:1883.
+PublishPort=1883:1883
+
+Volume=%h/.local/share/hago/mosquitto/config:/mosquitto/config:ro,Z
+Volume=%h/.local/share/hago/mosquitto/data:/mosquitto/data:Z
+
+[Service]
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

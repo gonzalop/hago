@@ -1,0 +1,41 @@
+[Unit]
+Description=hago (Home Assistant compatible core)
+After=network-online.target
+Wants=network-online.target
+# Uncomment any companion Quadlets you run on this host:
+# Wants=mariadb.service mosquitto.service
+# After=mariadb.service mosquitto.service
+# Wants=ha-sidecar.service
+# After=ha-sidecar.service
+
+[Container]
+Image=localhost/hago:latest
+ContainerName=hago
+# Host networking enables mDNS/zeroconf (ESPHome, local discovery) and lets
+# hago reach companion services published on 127.0.0.1.
+Network=host
+
+# Hardening: immutable scratch rootfs, writable /tmp for backup/restore staging.
+ReadOnly=true
+Tmpfs=/tmp:rw,noexec,nosuid
+NoNewPrivileges=true
+DropCapability=ALL
+
+# Point this at your Home Assistant config directory (create it first).
+# Drop :Z if SELinux is disabled or the directory is shared with other tools.
+Volume=%h/.local/share/hago/config:/config:Z
+
+# Set your local timezone (or rely on time_zone in configuration.yaml).
+Environment=TZ=UTC
+# Optional feature flags:
+# Environment=HAGO_MOBILE_APP_PUSH=1
+# Environment=HAGO_UPDATE_CHECK=1
+
+[Service]
+Restart=on-failure
+RestartSec=5s
+# hago allows up to 30s for graceful shutdown on SIGTERM.
+TimeoutStopSec=35
+
+[Install]
+WantedBy=default.target

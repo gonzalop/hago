@@ -1,0 +1,29 @@
+[Unit]
+Description=MariaDB for hago recorder
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=docker.io/library/mariadb:11
+ContainerName=hago-mariadb
+# Bind to loopback only; hago reaches it at 127.0.0.1:3306 via Network=host.
+PublishPort=127.0.0.1:3306:3306
+
+Volume=%h/.local/share/hago/mariadb:/var/lib/mysql:Z
+
+# Create %h/.config/hago/mariadb.env (chmod 600) with:
+#   MARIADB_RANDOM_ROOT_PASSWORD=1
+#   MARIADB_DATABASE=homeassistant
+#   MARIADB_USER=homeassistant
+#   MARIADB_PASSWORD=replace-me
+EnvironmentFile=%h/.config/hago/mariadb.env
+
+Exec=--character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+[Service]
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target

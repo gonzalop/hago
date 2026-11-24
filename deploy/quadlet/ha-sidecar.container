@@ -1,0 +1,22 @@
+[Unit]
+Description=Home Assistant Core sidecar for hago
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=ghcr.io/home-assistant/home-assistant:stable
+ContainerName=ha-sidecar
+# Loopback-only: configure hago's sidecar integration with http://127.0.0.1:8124
+# and a long-lived access token created in this sidecar instance.
+PublishPort=127.0.0.1:8124:8123
+
+Volume=%h/.local/share/hago/ha-sidecar:/config:Z
+Environment=TZ=UTC
+
+[Service]
+Restart=on-failure
+RestartSec=10s
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target
