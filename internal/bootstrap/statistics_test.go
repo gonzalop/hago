@@ -2,8 +2,6 @@ package bootstrap
 
 import (
 	"context"
-	"os"
-	"path/filepath"
 	"testing"
 
 	"github.com/gonzalop/hago/internal/checkconfig"
@@ -12,7 +10,6 @@ import (
 )
 
 func TestStatisticsAndMQTTCheckConfigBootstrap(t *testing.T) {
-	dir := t.TempDir()
 	yamlCfg := `
 recorder:
   commit_interval: 0
@@ -30,9 +27,7 @@ sensor:
       minutes: 30
     precision: 1
 `
-	if err := os.WriteFile(filepath.Join(dir, "configuration.yaml"), []byte(yamlCfg), 0o600); err != nil {
-		t.Fatal(err)
-	}
+	dir := recorderConfigDir(t, yamlCfg)
 
 	res := checkconfig.Check(dir, nil)
 	if len(res.Errors) > 0 || len(res.Warnings) > 0 {

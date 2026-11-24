@@ -873,7 +873,7 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		if registerBackupEntry || !ob.IsOnboarded() {
+		if registerBackupEntry {
 			extra = append(extra, backup.Domain)
 		}
 		if o.UpdateCheck || o.UpdateApply {

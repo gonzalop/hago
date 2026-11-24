@@ -5,8 +5,6 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
-	"os"
-	"path/filepath"
 	"sync/atomic"
 	"testing"
 
@@ -44,7 +42,6 @@ func TestRestBootstrapAndCheckConfig(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	dir := t.TempDir()
 	yamlCfg := `
 rest:
   - resource: "` + srv.URL + `/coord"
@@ -78,9 +75,7 @@ notify:
     resource: "` + srv.URL + `/notify"
     method: POST_JSON
 `
-	if err := os.WriteFile(filepath.Join(dir, "configuration.yaml"), []byte(yamlCfg), 0o600); err != nil {
-		t.Fatal(err)
-	}
+	dir := recorderConfigDir(t, yamlCfg)
 
 	res := checkconfig.Check(dir, nil)
 	if len(res.Errors) > 0 || len(res.Warnings) > 0 {

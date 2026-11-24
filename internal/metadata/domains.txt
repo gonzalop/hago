@@ -81,9 +81,11 @@ web_rtc
 script
 automation
 device_automation
+trace
 
 # Stage 6 recorder
 energy
+history
 
 # Stage 7 discovery
 zeroconf

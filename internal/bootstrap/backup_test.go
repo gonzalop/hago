@@ -467,8 +467,8 @@ func TestOnboardingBackupEndpoints(t *testing.T) {
 	}
 }
 
-func TestOnboardingBackupIntegrationLoadedWithoutYAML(t *testing.T) {
-	_, base := httpInstance(t, nil, "")
+func TestOnboardingBackupIntegrationLoadedDefaultConfig(t *testing.T) {
+	_, base := httpInstance(t, nil, "default_config:\n")
 	code, resp, raw := httpPostJSON(t, base+"/api/onboarding/integration/wait", map[string]any{
 		"domain": "backup",
 	}, "")
