@@ -144,7 +144,7 @@ func noLog(f func(*config.Config) (any, error)) func(*config.Config, *slog.Logge
 // emptySchema are the integrations hago sets up whose CONFIG_SCHEMA is
 // cv.empty_config_schema: they take no options.
 var emptySchema = map[string]bool{
-	"api": true, "auth": true, "blueprint": true, "brands": true, "config": true, "default_config": true,
+	"api": true, "auth": true, "backup": true, "blueprint": true, "brands": true, "config": true, "default_config": true,
 	"device_automation": true, "map_tiles": true, "mobile_app": true, "network": true, "onboarding": true,
 	"persistent_notification": true, "repairs": true, "ssdp": true, "system_health": true, "tag": true,
 	"trace": true, "webhook": true, "websocket_api": true, "zeroconf": true,

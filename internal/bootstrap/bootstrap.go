@@ -25,6 +25,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/api"
 	authcomp "github.com/gonzalop/hago/internal/components/auth"
 	automationcomp "github.com/gonzalop/hago/internal/components/automation"
+	"github.com/gonzalop/hago/internal/components/backup"
 	"github.com/gonzalop/hago/internal/components/blueprint"
 	"github.com/gonzalop/hago/internal/components/brands"
 	"github.com/gonzalop/hago/internal/components/camera"
@@ -105,6 +106,8 @@ type Instance struct {
 	ZWaveJS *zwavejs.ZWaveJS
 	// MobileApp is the mobile_app integration (nil without HTTP).
 	MobileApp *mobileapp.MobileApp
+	// Backup is the backup integration (nil without HTTP).
+	Backup *backup.Manager
 	// Zeroconf is the zeroconf discovery integration (nil unless HTTP and configured/default_config).
 	Zeroconf *zeroconf.Zeroconf
 	// SSDP is the ssdp discovery integration (nil unless HTTP and configured/default_config).
@@ -174,6 +177,9 @@ type Options struct {
 	// MobileAppPush enables outbound HTTP requests to mobile_app cloud push
 	// relays (disabled by default; local WS push still works when false).
 	MobileAppPush bool
+	// DisableBackupScheduleJitter disables random startup jitter on scheduled
+	// automatic backups when schedule.time is unset (useful in tests).
+	DisableBackupScheduleJitter bool
 }
 
 // Start loads the config dir and starts the instance. The config dir is
@@ -661,6 +667,42 @@ func Start(o Options) (*Instance, error) {
 			Areas: reg.Areas, Persons: persons}); err != nil {
 			in.Stop(context.Background())
 			return nil, err
+		}
+		var recLocker backup.RecorderLocker
+		if in.Recorder != nil {
+			recLocker = in.Recorder
+		}
+		_, hasBackupYAML := yamlCfg.Data.GetStr(backup.Domain)
+		registerBackupEntry := hasDefaultCfg || hasBackupYAML || len(entries.Entries(backup.Domain, false, false)) > 0
+		if in.Backup, err = backup.Setup(backup.SetupOptions{
+			Hass:                  h,
+			ConfigDir:             o.ConfigDir,
+			HAVersion:             compat.HAVersion,
+			InstanceID:            id,
+			Recorder:              recLocker,
+			Registries:            reg,
+			ConfigEntries:         entries,
+			Auth:                  am,
+			HTTP:                  srv,
+			WS:                    in.WS,
+			IsOnboarded:           ob.IsOnboarded,
+			Log:                   o.Log,
+			DisableScheduleJitter: o.DisableBackupScheduleJitter,
+			RegisterConfigEntry:   registerBackupEntry,
+			OnRestart: func() {
+				time.AfterFunc(25*time.Millisecond, func() {
+					select {
+					case in.stopReq <- true:
+					default:
+					}
+				})
+			},
+		}); err != nil {
+			in.Stop(context.Background())
+			return nil, err
+		}
+		if registerBackupEntry {
+			extra = append(extra, backup.Domain)
 		}
 		for _, c := range []string{"homeassistant", "http", "auth", "websocket_api", "api", "webhook", "persistent_notification", "system_log",
 			"system_health", "network", "map_tiles", "logger", "blueprint", "device_automation", "zone", "person", "input_boolean", "input_button", "input_number", "input_text", "input_select", "input_datetime", "counter", "tag", "timer", "schedule", "group", "analytics", "onboarding", "repairs", "brands", "labs", "config", "lovelace",

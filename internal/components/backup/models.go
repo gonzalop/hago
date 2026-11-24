@@ -134,6 +134,11 @@ const (
 	CreateStageUploadToAgents CreateStage = "upload_to_agents"
 )
 
+// NewBackup is returned by InitiateBackup / backup/generate.
+type NewBackup struct {
+	BackupJobID string `json:"backup_job_id"`
+}
+
 // CreateState matches CreateBackupState.
 type CreateState string
 
@@ -142,6 +147,25 @@ const (
 	CreateStateCompleted  CreateState = "completed"
 	CreateStateFailed     CreateState = "failed"
 	CreateStateInProgress CreateState = "in_progress"
+)
+
+// ReceiveStage matches ReceiveBackupStage.
+type ReceiveStage string
+
+// Receive backup stage values.
+const (
+	ReceiveStageReceiveFile    ReceiveStage = "receive_file"
+	ReceiveStageUploadToAgents ReceiveStage = "upload_to_agents"
+)
+
+// ReceiveState matches ReceiveBackupState.
+type ReceiveState string
+
+// Receive backup state values.
+const (
+	ReceiveStateCompleted  ReceiveState = "completed"
+	ReceiveStateFailed     ReceiveState = "failed"
+	ReceiveStateInProgress ReceiveState = "in_progress"
 )
 
 // RestoreStage matches RestoreBackupStage.
@@ -167,24 +191,28 @@ const (
 
 // ManagerEvent represents a state transition broadcast to backup listeners.
 type ManagerEvent struct {
-	ManagerState ManagerState `json:"manager_state"`
-	Reason       *string      `json:"reason,omitempty"`
-	Stage        *string      `json:"stage,omitempty"`
-	State        *string      `json:"state,omitempty"`
+	ManagerState  ManagerState `json:"manager_state"`
+	Reason        *string      `json:"reason,omitempty"`
+	Stage         *string      `json:"stage,omitempty"`
+	State         *string      `json:"state,omitempty"`
+	AgentID       *string      `json:"agent_id,omitempty"`
+	UploadedBytes *int64       `json:"uploaded_bytes,omitempty"`
+	TotalBytes    *int64       `json:"total_bytes,omitempty"`
 }
 
 // Sentinel backup error values matching Home Assistant's backup exception hierarchy.
 var (
-	ErrBackup                = errors.New("backup error")
-	ErrBackupAgent           = errors.New("backup agent error")
-	ErrBackupManager         = errors.New("backup manager error")
-	ErrBackupReaderWriter    = errors.New("backup reader/writer error")
-	ErrInvalidBackupFilename = errors.New("invalid backup filename")
-	ErrBackupNotFound        = errors.New("backup not found")
-	ErrIncorrectPassword     = errors.New("incorrect password")
-	ErrUnsupportedVersion    = errors.New("unsupported backup version")
-	ErrPreBackupFailed       = errors.New("pre-backup actions failed")
-	ErrPostBackupFailed      = errors.New("post-backup actions failed")
+	ErrBackup                        = errors.New("backup error")
+	ErrBackupAgent                   = errors.New("backup agent error")
+	ErrBackupManager                 = errors.New("backup manager error")
+	ErrBackupReaderWriter            = errors.New("backup reader/writer error")
+	ErrInvalidBackupFilename         = errors.New("invalid backup filename")
+	ErrBackupNotFound                = errors.New("backup not found")
+	ErrIncorrectPassword             = errors.New("incorrect password")
+	ErrDecryptOnDownloadNotSupported = errors.New("decrypt on download not supported")
+	ErrUnsupportedVersion            = errors.New("unsupported backup version")
+	ErrPreBackupFailed               = errors.New("pre-backup actions failed")
+	ErrPostBackupFailed              = errors.New("post-backup actions failed")
 )
 
 // IsExcluded reports whether arcPath (rooted at "data", e.g. "data/backups/a.tar")

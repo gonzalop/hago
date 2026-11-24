@@ -281,6 +281,125 @@ func ValidateStream(r io.Reader, password string, basic bool) error {
 	return nil
 }
 
+// ValidatePasswordStream validates whether password decrypts the backup stream r
+// and supports streaming decrypt-on-download (SecureTar v2/v3 with plaintext size).
+func ValidatePasswordStream(r io.Reader, password string) error {
+	tr := tar.NewReader(r)
+	keyCtx := securetar.NewRootKeyContext(password)
+	for {
+		hdr, err := tr.Next()
+		if err != nil {
+			if errors.Is(err, io.EOF) {
+				break
+			}
+			return err
+		}
+		name := securetar.CleanMemberName(hdr.Name)
+		if !strings.HasSuffix(name, ".tar") && !strings.HasSuffix(name, ".tgz") && !strings.HasSuffix(name, ".tar.gz") {
+			continue
+		}
+		dr, stHdr, err := securetar.OpenDecryptReader(tr, hdr.Size, keyCtx)
+		if err != nil {
+			if errors.Is(err, securetar.ErrInvalidPassword) || errors.Is(err, securetar.ErrRead) {
+				return ErrIncorrectPassword
+			}
+			return err
+		}
+		if stHdr.Version < 2 {
+			return ErrDecryptOnDownloadNotSupported
+		}
+		var one [1]byte
+		if _, err := io.ReadFull(dr, one[:]); err != nil && !errors.Is(err, io.EOF) {
+			if errors.Is(err, securetar.ErrInvalidPassword) || errors.Is(err, securetar.ErrRead) {
+				return ErrIncorrectPassword
+			}
+			return err
+		}
+		return nil
+	}
+	return fmt.Errorf("%w: no inner tar files found in backup", ErrBackupReaderWriter)
+}
+
+// DecryptBackup streams an encrypted backup from r, decrypts inner tar archives
+// (v2/v3), rewrites backup.json with protected=false, and writes the resulting
+// unencrypted backup tar to w.
+func DecryptBackup(r io.Reader, w io.Writer, password string) error {
+	tr := tar.NewReader(r)
+	tw := tar.NewWriter(w)
+	keyCtx := securetar.NewRootKeyContext(password)
+
+	for {
+		hdr, err := tr.Next()
+		if err != nil {
+			if errors.Is(err, io.EOF) {
+				break
+			}
+			return err
+		}
+		cleaned := securetar.CleanMemberName(hdr.Name)
+		if cleaned == "backup.json" {
+			raw, err := io.ReadAll(io.LimitReader(tr, 4<<20))
+			if err != nil {
+				return err
+			}
+			var meta map[string]any
+			if err := json.Unmarshal(raw, &meta); err != nil {
+				return err
+			}
+			meta["protected"] = false
+			updated, err := json.Marshal(meta)
+			if err != nil {
+				return err
+			}
+			outHdr := *hdr
+			outHdr.Size = int64(len(updated))
+			outHdr.Format = tar.FormatPAX
+			if err := tw.WriteHeader(&outHdr); err != nil {
+				return err
+			}
+			if _, err := tw.Write(updated); err != nil {
+				return err
+			}
+			continue
+		}
+		if !strings.HasSuffix(cleaned, ".tar") && !strings.HasSuffix(cleaned, ".tgz") && !strings.HasSuffix(cleaned, ".tar.gz") {
+			outHdr := *hdr
+			if err := tw.WriteHeader(&outHdr); err != nil {
+				return err
+			}
+			if hdr.Size > 0 {
+				if _, err := io.Copy(tw, tr); err != nil {
+					return err
+				}
+			}
+			continue
+		}
+		dr, stHdr, err := securetar.OpenDecryptReader(tr, hdr.Size, keyCtx)
+		if err != nil {
+			if errors.Is(err, securetar.ErrInvalidPassword) || errors.Is(err, securetar.ErrRead) {
+				return ErrIncorrectPassword
+			}
+			return err
+		}
+		if stHdr.Version < 2 {
+			return ErrDecryptOnDownloadNotSupported
+		}
+		outHdr := *hdr
+		outHdr.Size = int64(stHdr.PlaintextSize)
+		outHdr.Format = tar.FormatPAX
+		if err := tw.WriteHeader(&outHdr); err != nil {
+			return err
+		}
+		if _, err := io.Copy(tw, dr); err != nil {
+			if errors.Is(err, securetar.ErrInvalidPassword) || errors.Is(err, securetar.ErrRead) {
+				return ErrIncorrectPassword
+			}
+			return err
+		}
+	}
+	return tw.Close()
+}
+
 // cleanSafeJoin joins root and tarMember safely, rejecting absolute paths and
 // path traversal ("..").
 func cleanSafeJoin(root, tarMember string) (string, error) {

@@ -333,13 +333,11 @@ func replayESPHomeFlowsGolden(t *testing.T, wantFlows map[string]json.RawMessage
 	})
 	noiseNode := newESPFakeNode(t, "", &pb.DeviceInfoResponse{
 		Name: "noise_node", FriendlyName: "Noise Node", MacAddress: "AA:BB:CC:00:00:02", EsphomeVersion: "2026.2.0",
-	})
-	noiseNode.noisePSK = espPSKValid1
+	}, func(n *espFakeNode) { n.noisePSK = espPSKValid1 })
 	pwdNode := newESPFakeNode(t, "", &pb.DeviceInfoResponse{
 		//lint:ignore SA1019 legacy ESPHome password support
 		UsesPassword: true, Name: "pwd_node", FriendlyName: "Pwd Node", MacAddress: "AA:BB:CC:00:00:03", EsphomeVersion: "2026.2.0",
-	})
-	pwdNode.password = "secret"
+	}, func(n *espFakeNode) { n.password = "secret" })
 	zcPlain1 := newESPFakeNode(t, "", &pb.DeviceInfoResponse{
 		Name: "zc_plain", FriendlyName: "ZC Plain", MacAddress: "AA:BB:CC:00:00:04", EsphomeVersion: "2026.2.0",
 	})
@@ -348,8 +346,7 @@ func replayESPHomeFlowsGolden(t *testing.T, wantFlows map[string]json.RawMessage
 	})
 	zcNoise := newESPFakeNode(t, "", &pb.DeviceInfoResponse{
 		Name: "zc_noise", FriendlyName: "ZC Noise", MacAddress: "AA:BB:CC:00:00:05", EsphomeVersion: "2026.2.0",
-	})
-	zcNoise.noisePSK = espPSKValid1
+	}, func(n *espFakeNode) { n.noisePSK = espPSKValid1 })
 	conflictNode := newESPFakeNode(t, "", &pb.DeviceInfoResponse{
 		Name: "plain_node", FriendlyName: "Plain Node Replaced", MacAddress: "AA:BB:CC:00:00:99", EsphomeVersion: "2026.2.0",
 	})

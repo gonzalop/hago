@@ -11,11 +11,14 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"sync"
 	"time"
 
 	"github.com/gonzalop/hago/internal/compat"
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/securetar"
 )
 
@@ -37,13 +40,17 @@ type Hook struct {
 
 // ManagerOptions configures a BackupManager.
 type ManagerOptions struct {
-	Hass             *core.Hass
-	ConfigDir        string
-	HAVersion        string
-	Recorder         RecorderLocker
-	Log              *slog.Logger
-	Now              func() time.Time
-	SecureTarVersion int // 0 defaults to securetar.DefaultVersion (3)
+	Hass                  *core.Hass
+	ConfigDir             string
+	HAVersion             string
+	InstanceID            string
+	Recorder              RecorderLocker
+	Issues                *registry.IssueRegistry
+	Log                   *slog.Logger
+	Now                   func() time.Time
+	OnRestart             func()
+	SecureTarVersion      int // 0 defaults to securetar.DefaultVersion (3)
+	DisableScheduleJitter bool
 }
 
 // CreateBackupParams configures BackupManager.CreateBackup.
@@ -67,16 +74,22 @@ type Manager struct {
 	configDir        string
 	tempDir          string
 	haVersion        string
+	instanceID       string
+	issues           *registry.IssueRegistry
 	log              *slog.Logger
 	now              func() time.Time
+	onRestart        func()
 	secureTarVersion int
 
 	Store  *Store
 	Config *ConfigManager
 	Known  *KnownBackups
 
-	stateMu sync.Mutex
-	state   ManagerState
+	stateMu          sync.Mutex
+	state            ManagerState
+	lastEvent        ManagerEvent
+	lastActionEvent  *ManagerEvent
+	lastUploadEvents map[string]ManagerEvent
 
 	agentsMu    sync.RWMutex
 	agents      map[string]Agent
@@ -88,6 +101,20 @@ type Manager struct {
 	subsMu  sync.Mutex
 	nextSub int
 	subs    map[int]func(ManagerEvent)
+
+	platformSubsMu  sync.Mutex
+	nextPlatformSub int
+	platformSubs    map[int]func()
+
+	schedMu                  sync.Mutex
+	scheduleJitterMax        time.Duration
+	cancelSchedule           func()
+	cancelDelete             func()
+	cronSeed                 *time.Time
+	nextAutoBackup           *time.Time
+	nextAutoBackupAdditional bool
+
+	bgWG sync.WaitGroup
 }
 
 // NewManager creates a BackupManager with CoreLocalBackupAgent and optional
@@ -114,22 +141,34 @@ func NewManager(o ManagerOptions) *Manager {
 		stVer = securetar.DefaultVersion
 	}
 
+	jitterMax := defaultBackupStartTimeJitter
+	if o.DisableScheduleJitter {
+		jitterMax = 0
+	}
+
 	store, cfg, known := NewStore(o.Hass)
 	m := &Manager{
-		hass:             o.Hass,
-		configDir:        configDir,
-		tempDir:          filepath.Join(configDir, TempBackupDirName),
-		haVersion:        haVersion,
-		log:              log,
-		now:              nowFn,
-		secureTarVersion: stVer,
-		Store:            store,
-		Config:           cfg,
-		Known:            known,
-		state:            StateIdle,
-		agents:           map[string]Agent{},
-		localAgents:      map[string]LocalAgent{},
-		subs:             map[int]func(ManagerEvent){},
+		hass:              o.Hass,
+		configDir:         configDir,
+		tempDir:           filepath.Join(configDir, TempBackupDirName),
+		haVersion:         haVersion,
+		instanceID:        o.InstanceID,
+		issues:            o.Issues,
+		log:               log,
+		now:               nowFn,
+		onRestart:         o.OnRestart,
+		secureTarVersion:  stVer,
+		Store:             store,
+		Config:            cfg,
+		Known:             known,
+		state:             StateIdle,
+		lastEvent:         ManagerEvent{ManagerState: StateIdle},
+		lastUploadEvents:  map[string]ManagerEvent{},
+		agents:            map[string]Agent{},
+		localAgents:       map[string]LocalAgent{},
+		subs:              map[int]func(ManagerEvent){},
+		platformSubs:      map[int]func(){},
+		scheduleJitterMax: jitterMax,
 	}
 
 	local := NewCoreLocalBackupAgent(configDir, log)
@@ -159,9 +198,41 @@ func NewManager(o ManagerOptions) *Manager {
 	return m
 }
 
-// Load reads persisted backup config and known backup metadata from .storage/backup.
+// Load reads persisted backup config and known backup metadata from .storage/backup,
+// consumes any .HA_RESTORE_RESULT marker left by pre-startup restore, and applies
+// retention and schedule timers.
 func (m *Manager) Load() error {
-	return m.Store.Load()
+	if err := m.Store.Load(); err != nil {
+		return err
+	}
+	if res, err := ReadRestoreResult(m.configDir); err == nil && res != nil {
+		_ = os.Remove(filepath.Join(m.configDir, RestoreResultFile))
+		m.stateMu.Lock()
+		if res.Success {
+			st := string(RestoreStateCompleted)
+			ev := ManagerEvent{ManagerState: StateRestoreBackup, State: &st}
+			m.lastActionEvent = &ev
+		} else {
+			st := string(RestoreStateFailed)
+			reason := "unknown_error"
+			if res.ErrorType != nil && *res.ErrorType != "" {
+				reason = *res.ErrorType
+			}
+			ev := ManagerEvent{ManagerState: StateRestoreBackup, Reason: &reason, State: &st}
+			m.lastActionEvent = &ev
+		}
+		m.stateMu.Unlock()
+	}
+	m.applyRetention()
+	m.applySchedule()
+	m.CheckUnavailableAgents()
+	return nil
+}
+
+// Stop stops background schedule/retention timers and waits for in-flight backup tasks.
+func (m *Manager) Stop() {
+	m.StopTimers()
+	m.bgWG.Wait()
 }
 
 // State returns the current manager state.
@@ -169,6 +240,68 @@ func (m *Manager) State() ManagerState {
 	m.stateMu.Lock()
 	defer m.stateMu.Unlock()
 	return m.state
+}
+
+// LastEvent returns the most recent non-upload manager state event.
+func (m *Manager) LastEvent() ManagerEvent {
+	m.stateMu.Lock()
+	defer m.stateMu.Unlock()
+	return m.lastEvent
+}
+
+// LastActionEvent returns the most recent non-idle backup action event, if any.
+func (m *Manager) LastActionEvent() *ManagerEvent {
+	m.stateMu.Lock()
+	defer m.stateMu.Unlock()
+	if m.lastActionEvent == nil {
+		return nil
+	}
+	cp := *m.lastActionEvent
+	return &cp
+}
+
+// LastUploadEvents returns a copy of current per-agent upload progress events.
+func (m *Manager) LastUploadEvents() map[string]ManagerEvent {
+	m.stateMu.Lock()
+	defer m.stateMu.Unlock()
+	return maps.Clone(m.lastUploadEvents)
+}
+
+// SubscribePlatformEvents registers a callback invoked whenever coordinator/entity
+// data derived from backup manager state/config may have changed.
+func (m *Manager) SubscribePlatformEvents(fn func()) (cancel func()) {
+	m.platformSubsMu.Lock()
+	m.nextPlatformSub++
+	id := m.nextPlatformSub
+	m.platformSubs[id] = fn
+	m.platformSubsMu.Unlock()
+	return func() {
+		m.platformSubsMu.Lock()
+		delete(m.platformSubs, id)
+		m.platformSubsMu.Unlock()
+	}
+}
+
+func (m *Manager) notifyPlatformSubscribers() {
+	m.platformSubsMu.Lock()
+	fns := make([]func(), 0, len(m.platformSubs))
+	for _, fn := range m.platformSubs {
+		fns = append(fns, fn)
+	}
+	m.platformSubsMu.Unlock()
+	for _, fn := range fns {
+		fn()
+	}
+}
+
+// UpdateConfig mutates persistent backup config, re-applies retention and schedule
+// rules, refreshes agent availability issues, and notifies entity subscribers.
+func (m *Manager) UpdateConfig(fn func(*ConfigData)) {
+	m.Config.Update(fn)
+	m.applyRetention()
+	m.applySchedule()
+	m.CheckUnavailableAgents()
+	m.notifyPlatformSubscribers()
 }
 
 // SubscribeEvents registers a listener notified of state/stage transitions.
@@ -187,7 +320,18 @@ func (m *Manager) SubscribeEvents(fn func(ManagerEvent)) (cancel func()) {
 
 func (m *Manager) emitEvent(ev ManagerEvent) {
 	m.stateMu.Lock()
-	m.state = ev.ManagerState
+	if ev.AgentID != nil {
+		m.lastUploadEvents[*ev.AgentID] = ev
+	} else {
+		m.state = ev.ManagerState
+		m.lastEvent = ev
+		if ev.ManagerState == StateIdle || ev.ManagerState == StateBlocked {
+			clear(m.lastUploadEvents)
+		} else {
+			cp := ev
+			m.lastActionEvent = &cp
+		}
+	}
 	m.stateMu.Unlock()
 
 	m.subsMu.Lock()
@@ -199,6 +343,9 @@ func (m *Manager) emitEvent(ev ManagerEvent) {
 
 	for _, fn := range fns {
 		fn(ev)
+	}
+	if ev.AgentID == nil {
+		m.notifyPlatformSubscribers()
 	}
 }
 
@@ -272,9 +419,16 @@ func (m *Manager) PostBackupActions(ctx context.Context) error {
 	return nil
 }
 
-// CreateBackup generates a Core backup, stores/uploads it to agentIDs (defaulting
-// to backup.local when empty), updates KnownBackups, and returns the result.
-func (m *Manager) CreateBackup(ctx context.Context, p CreateBackupParams) (*ManagerBackup, error) {
+type preparedCreate struct {
+	params            CreateBackupParams
+	now               time.Time
+	availableAgents   []string
+	unavailableAgents []string
+	agentBackup       AgentBackup
+	password          string
+}
+
+func (m *Manager) prepareCreateBackup(p CreateBackupParams) (*preparedCreate, error) {
 	if len(p.IncludeAddons) > 0 || p.IncludeAllAddons || len(p.IncludeFolders) > 0 {
 		return nil, fmt.Errorf("%w: addons and folders are not supported by core backup", ErrBackupReaderWriter)
 	}
@@ -282,9 +436,25 @@ func (m *Manager) CreateBackup(ctx context.Context, p CreateBackupParams) (*Mana
 		return nil, fmt.Errorf("%w: Home Assistant must be included in backup", ErrBackupReaderWriter)
 	}
 
-	agentIDs := p.AgentIDs
-	if len(agentIDs) == 0 {
-		agentIDs = []string{LocalAgentID}
+	reqAgents := p.AgentIDs
+	if len(reqAgents) == 0 {
+		reqAgents = []string{LocalAgentID}
+	}
+
+	m.agentsMu.RLock()
+	agentsSnap := maps.Clone(m.agents)
+	m.agentsMu.RUnlock()
+
+	var available, unavailable []string
+	for _, id := range reqAgents {
+		if _, ok := agentsSnap[id]; ok {
+			available = append(available, id)
+		} else {
+			unavailable = append(unavailable, id)
+		}
+	}
+	if len(available) == 0 {
+		return nil, fmt.Errorf("%w: at least one available backup agent must be selected, got %v", ErrBackupManager, reqAgents)
 	}
 
 	m.stateMu.Lock()
@@ -296,6 +466,80 @@ func (m *Manager) CreateBackup(ctx context.Context, p CreateBackupParams) (*Mana
 	m.state = StateCreateBackup
 	m.stateMu.Unlock()
 
+	now := m.now()
+	if p.WithAutomaticSettings {
+		attempted := now.Format(time.RFC3339Nano)
+		m.Config.Update(func(d *ConfigData) {
+			d.LastAttemptedAutomaticBackup = &attempted
+		})
+	}
+
+	inProg := string(CreateStateInProgress)
+	m.emitEvent(ManagerEvent{ManagerState: StateCreateBackup, State: &inProg})
+
+	failBeforeRun := func(reason string) {
+		failState := string(CreateStateFailed)
+		m.emitEvent(ManagerEvent{ManagerState: StateCreateBackup, Reason: &reason, State: &failState})
+		m.emitEvent(ManagerEvent{ManagerState: StateIdle})
+		if p.WithAutomaticSettings {
+			m.createAutomaticBackupFailedIssue("automatic_backup_failed_create", nil)
+		}
+	}
+
+	name := strings.TrimSpace(p.Name)
+	if name == "" {
+		kind := "Custom"
+		if p.WithAutomaticSettings {
+			kind = "Automatic"
+		}
+		name = kind + " backup " + m.haVersion
+	}
+	if err := ValidateSafeName(name); err != nil {
+		failBeforeRun("invalid_backup_filename")
+		return nil, err
+	}
+
+	dateStr := now.Format(time.RFC3339Nano)
+	backupID := GenerateBackupID(dateStr, name)
+
+	password := p.Password
+	if slices.Contains(available, LocalAgentID) && !m.Config.AgentProtected(LocalAgentID) {
+		password = ""
+	}
+	isProtected := password != ""
+
+	extra := map[string]any{}
+	maps.Copy(extra, p.ExtraMetadata)
+	if m.instanceID != "" {
+		extra["instance_id"] = m.instanceID
+	}
+	extra["with_automatic_settings"] = p.WithAutomaticSettings
+
+	haVer := m.haVersion
+	return &preparedCreate{
+		params:            p,
+		now:               now,
+		availableAgents:   available,
+		unavailableAgents: unavailable,
+		password:          password,
+		agentBackup: AgentBackup{
+			BaseBackup: BaseBackup{
+				Addons:                []AddonInfo{},
+				BackupID:              backupID,
+				Date:                  dateStr,
+				DatabaseIncluded:      p.IncludeDatabase,
+				ExtraMetadata:         extra,
+				Folders:               []Folder{},
+				HomeAssistantIncluded: true,
+				HomeAssistantVersion:  &haVer,
+				Name:                  name,
+			},
+			Protected: isProtected,
+		},
+	}, nil
+}
+
+func (m *Manager) finishCreateBackup(ctx context.Context, prep *preparedCreate) (*ManagerBackup, error) {
 	inProg := string(CreateStateInProgress)
 	stageHA := string(CreateStageHomeAssistant)
 	stageFinish := string(CreateStageFinishingFile)
@@ -303,7 +547,6 @@ func (m *Manager) CreateBackup(ctx context.Context, p CreateBackupParams) (*Mana
 	doneState := string(CreateStateCompleted)
 	failState := string(CreateStateFailed)
 
-	m.emitEvent(ManagerEvent{ManagerState: StateCreateBackup, State: &inProg})
 	defer m.emitEvent(ManagerEvent{ManagerState: StateIdle})
 
 	failEvent := func(reason string) {
@@ -314,65 +557,36 @@ func (m *Manager) CreateBackup(ctx context.Context, p CreateBackupParams) (*Mana
 		})
 	}
 
-	now := m.now()
-	dateStr := now.Format(time.RFC3339Nano)
-	name := p.Name
-	if name == "" {
-		name = "Automatic backup " + m.haVersion
-	}
-	if err := ValidateSafeName(name); err != nil {
-		failEvent("invalid_backup_filename")
-		return nil, err
-	}
-	backupID := GenerateBackupID(dateStr, name)
-
-	// Respect per-agent protected=false for backup.local when matching HA
-	// CoreBackupReaderWriter.
-	password := p.Password
-	if slices.Contains(agentIDs, LocalAgentID) && !m.Config.AgentProtected(LocalAgentID) {
-		password = ""
-	}
-	isProtected := password != ""
-
-	extra := p.ExtraMetadata
-	if extra == nil {
-		extra = map[string]any{}
-	}
-	haVer := m.haVersion
-	agentBackup := AgentBackup{
-		Addons:                []AddonInfo{},
-		BackupID:              backupID,
-		Date:                  dateStr,
-		DatabaseIncluded:      p.IncludeDatabase,
-		ExtraMetadata:         extra,
-		Folders:               []Folder{},
-		HomeAssistantIncluded: true,
-		HomeAssistantVersion:  &haVer,
-		Name:                  name,
-		Protected:             isProtected,
-	}
+	agentBackup := prep.agentBackup
+	backupID := agentBackup.BackupID
 
 	m.agentsMu.RLock()
 	localAgent, hasLocalAgent := m.localAgents[LocalAgentID]
 	agentsSnap := maps.Clone(m.agents)
 	m.agentsMu.RUnlock()
 
-	wantLocal := slices.Contains(agentIDs, LocalAgentID)
+	wantLocal := slices.Contains(prep.availableAgents, LocalAgentID)
 	var localPath string
 	if wantLocal && hasLocalAgent {
 		var err error
 		localPath, err = localAgent.NewBackupPath(agentBackup)
 		if err != nil {
 			failEvent("invalid_backup_filename")
+			if prep.params.WithAutomaticSettings {
+				m.createAutomaticBackupFailedIssue("automatic_backup_failed_create", nil)
+			}
 			return nil, err
 		}
 	}
 
 	m.emitEvent(ManagerEvent{ManagerState: StateCreateBackup, Stage: &stageHA, State: &inProg})
 
-	tmpPath, size, err := m.writeBackupTar(ctx, &agentBackup, localPath, password, now)
+	tmpPath, size, err := m.writeBackupTar(ctx, &agentBackup, localPath, prep.password, prep.now)
 	if err != nil {
 		failEvent("backup_reader_writer_error")
+		if prep.params.WithAutomaticSettings {
+			m.createAutomaticBackupFailedIssue("automatic_backup_failed_create", nil)
+		}
 		return nil, err
 	}
 	agentBackup.Size = size
@@ -388,10 +602,10 @@ func (m *Manager) CreateBackup(ctx context.Context, p CreateBackupParams) (*Mana
 	m.emitEvent(ManagerEvent{ManagerState: StateCreateBackup, Stage: &stageUpload, State: &inProg})
 
 	agentStatus := map[string]AgentBackupStatus{}
-	var failedAgents []string
+	failedAgents := append([]string(nil), prep.unavailableAgents...)
 	var uploadErrs []error
 
-	for _, id := range agentIDs {
+	for _, id := range prep.availableAgents {
 		ag, ok := agentsSnap[id]
 		if !ok {
 			failedAgents = append(failedAgents, id)
@@ -418,6 +632,9 @@ func (m *Manager) CreateBackup(ctx context.Context, p CreateBackupParams) (*Mana
 
 	if len(agentStatus) == 0 && len(uploadErrs) > 0 {
 		failEvent("upload_failed")
+		if prep.params.WithAutomaticSettings {
+			m.createAutomaticBackupFailedIssue("automatic_backup_failed_upload_agents", pyval.DictOf("failed_agents", strings.Join(failedAgents, ", ")))
+		}
 		return nil, errors.Join(uploadErrs...)
 	}
 
@@ -428,7 +645,20 @@ func (m *Manager) CreateBackup(ctx context.Context, p CreateBackupParams) (*Mana
 		FailedFolders:  []Folder{},
 	})
 
-	autoFlag := p.WithAutomaticSettings
+	if len(uploadErrs) == 0 && prep.params.WithAutomaticSettings {
+		completedAt := m.now().Format(time.RFC3339Nano)
+		sz := size
+		m.Config.Update(func(d *ConfigData) {
+			d.LastCompletedAutomaticBackup = &completedAt
+			d.LastCompletedAutomaticBackupSize = &sz
+		})
+	} else if len(failedAgents) > 0 && prep.params.WithAutomaticSettings {
+		m.createAutomaticBackupFailedIssue("automatic_backup_failed_upload_agents", pyval.DictOf("failed_agents", strings.Join(failedAgents, ", ")))
+	}
+
+	_ = m.DeleteBackupsExceedingConfiguredCount(ctx)
+
+	autoFlag := prep.params.WithAutomaticSettings
 	mb := &ManagerBackup{
 		BaseBackup:            agentBackup.BaseBackup,
 		Agents:                agentStatus,
@@ -440,6 +670,79 @@ func (m *Manager) CreateBackup(ctx context.Context, p CreateBackupParams) (*Mana
 
 	m.emitEvent(ManagerEvent{ManagerState: StateCreateBackup, State: &doneState})
 	return mb, nil
+}
+
+// CreateBackup generates a Core backup, stores/uploads it to agentIDs (defaulting
+// to backup.local when empty), updates KnownBackups, and returns the result.
+func (m *Manager) CreateBackup(ctx context.Context, p CreateBackupParams) (*ManagerBackup, error) {
+	prep, err := m.prepareCreateBackup(p)
+	if err != nil {
+		return nil, err
+	}
+	return m.finishCreateBackup(ctx, prep)
+}
+
+// InitiateBackup starts asynchronous backup generation (for backup/generate) and
+// returns the NewBackup job identifier immediately while progress streams via events.
+func (m *Manager) InitiateBackup(p CreateBackupParams) (*NewBackup, error) {
+	prep, err := m.prepareCreateBackup(p)
+	if err != nil {
+		return nil, err
+	}
+	m.bgWG.Go(func() {
+		if _, err := m.finishCreateBackup(context.Background(), prep); err != nil {
+			m.log.Error("Error creating backup", "error", err)
+		}
+	})
+	return &NewBackup{BackupJobID: prep.agentBackup.BackupID}, nil
+}
+
+// CreateAutomaticBackup creates a backup using stored CreateBackup configuration.
+func (m *Manager) CreateAutomaticBackup(ctx context.Context) (*ManagerBackup, error) {
+	cfg := m.Config.Data().CreateBackup
+	name := ""
+	if cfg.Name != nil {
+		name = *cfg.Name
+	}
+	pw := ""
+	if cfg.Password != nil {
+		pw = *cfg.Password
+	}
+	return m.CreateBackup(ctx, CreateBackupParams{
+		AgentIDs:              cfg.AgentIDs,
+		IncludeAddons:         cfg.IncludeAddons,
+		IncludeAllAddons:      cfg.IncludeAllAddons,
+		IncludeDatabase:       cfg.IncludeDatabase,
+		IncludeFolders:        cfg.IncludeFolders,
+		IncludeHomeAssistant:  true,
+		Name:                  name,
+		Password:              pw,
+		WithAutomaticSettings: true,
+	})
+}
+
+// InitiateAutomaticBackup starts asynchronous backup generation using stored CreateBackup configuration.
+func (m *Manager) InitiateAutomaticBackup() (*NewBackup, error) {
+	cfg := m.Config.Data().CreateBackup
+	name := ""
+	if cfg.Name != nil {
+		name = *cfg.Name
+	}
+	pw := ""
+	if cfg.Password != nil {
+		pw = *cfg.Password
+	}
+	return m.InitiateBackup(CreateBackupParams{
+		AgentIDs:              cfg.AgentIDs,
+		IncludeAddons:         cfg.IncludeAddons,
+		IncludeAllAddons:      cfg.IncludeAllAddons,
+		IncludeDatabase:       cfg.IncludeDatabase,
+		IncludeFolders:        cfg.IncludeFolders,
+		IncludeHomeAssistant:  true,
+		Name:                  name,
+		Password:              pw,
+		WithAutomaticSettings: true,
+	})
 }
 
 func (m *Manager) writeBackupTar(ctx context.Context, backup *AgentBackup, localDest, password string, modTime time.Time) (tmpOrDest string, size int64, retErr error) {
@@ -567,12 +870,26 @@ func (m *Manager) ListBackups(ctx context.Context) (backups map[string]*ManagerB
 			mb, exists := backups[ab.BackupID]
 			if !exists {
 				kb, hasKnown := m.Known.Get(ab.BackupID)
+				var autoPtr *bool
+				instMatch := m.instanceID == ""
+				if m.instanceID != "" {
+					if inst, ok := ab.ExtraMetadata["instance_id"].(string); ok && inst == m.instanceID {
+						instMatch = true
+					}
+				}
+				if instMatch {
+					if bVal, ok := ab.ExtraMetadata["with_automatic_settings"].(bool); ok {
+						v := bVal
+						autoPtr = &v
+					}
+				}
 				mb = &ManagerBackup{
-					BaseBackup:     ab.BaseBackup,
-					Agents:         map[string]AgentBackupStatus{},
-					FailedAddons:   []AddonInfo{},
-					FailedAgentIDs: []string{},
-					FailedFolders:  []Folder{},
+					BaseBackup:            ab.BaseBackup,
+					Agents:                map[string]AgentBackupStatus{},
+					FailedAddons:          []AddonInfo{},
+					FailedAgentIDs:        []string{},
+					FailedFolders:         []Folder{},
+					WithAutomaticSettings: autoPtr,
 				}
 				if hasKnown {
 					mb.FailedAddons = kb.FailedAddons
@@ -598,6 +915,45 @@ func (m *Manager) GetBackup(ctx context.Context, backupID string) (*ManagerBacku
 		return nil, fmt.Errorf("%w: %s", ErrBackupNotFound, backupID)
 	}
 	return mb, nil
+}
+
+// GetBackupWithErrors matches HA's async_get_backup, returning (nil, agentErrors)
+// if backupID is missing rather than returning BackupNotFound.
+func (m *Manager) GetBackupWithErrors(ctx context.Context, backupID string) (*ManagerBackup, map[string]error) {
+	all, agentErrors := m.ListBackups(ctx)
+	return all[backupID], agentErrors
+}
+
+// DeleteBackupWithErrors deletes backupID across agents and returns per-agent
+// errors (ignoring ErrBackupNotFound) matching HA's async_delete_backup.
+func (m *Manager) DeleteBackupWithErrors(ctx context.Context, backupID string, agentIDs []string) map[string]error {
+	m.agentsMu.RLock()
+	agents := maps.Clone(m.agents)
+	m.agentsMu.RUnlock()
+
+	targets := agentIDs
+	if len(targets) == 0 {
+		for id := range agents {
+			targets = append(targets, id)
+		}
+	}
+	slices.Sort(targets)
+
+	agentErrors := map[string]error{}
+	for _, id := range targets {
+		ag, ok := agents[id]
+		if !ok {
+			continue
+		}
+		if err := ag.DeleteBackup(ctx, backupID); err != nil && !errors.Is(err, ErrBackupNotFound) {
+			agentErrors[id] = err
+		}
+	}
+	remaining, _ := m.ListBackups(ctx)
+	if _, stillExists := remaining[backupID]; !stillExists {
+		m.Known.Remove(backupID)
+	}
+	return agentErrors
 }
 
 // DeleteBackup deletes backupID from the specified agents (or all agents if empty),
@@ -748,5 +1104,191 @@ func (m *Manager) RestoreBackup(ctx context.Context, backupID, agentID, password
 	}
 	restarting := string(RestoreStateCoreRestart)
 	m.emitEvent(ManagerEvent{ManagerState: StateRestoreBackup, State: &restarting})
+	if m.onRestart != nil {
+		m.onRestart()
+	}
 	return nil
+}
+
+// CanDecryptOnDownload checks whether password decrypts backupID on agentID and
+// supports streaming decryption (SecureTar v2/v3).
+func (m *Manager) CanDecryptOnDownload(ctx context.Context, backupID, agentID, password string) error {
+	m.agentsMu.RLock()
+	ag, hasAgent := m.agents[agentID]
+	la, isLocal := m.localAgents[agentID]
+	m.agentsMu.RUnlock()
+	if !hasAgent {
+		return fmt.Errorf("%w: invalid agent selected: %s", ErrBackupManager, agentID)
+	}
+	if _, err := ag.GetBackup(ctx, backupID); err != nil {
+		return err
+	}
+	var r io.ReadCloser
+	var err error
+	if isLocal {
+		p, err := la.BackupPath(backupID)
+		if err != nil {
+			return err
+		}
+		r, err = os.Open(p)
+		if err != nil {
+			if errors.Is(err, os.ErrNotExist) {
+				return fmt.Errorf("%w: %s", ErrBackupNotFound, backupID)
+			}
+			return err
+		}
+	} else {
+		r, err = ag.DownloadBackup(ctx, backupID)
+		if err != nil {
+			return err
+		}
+	}
+	defer func() { _ = r.Close() }()
+	return ValidatePasswordStream(r, password)
+}
+
+// OpenBackupDownload returns metadata and either a local file path or streaming reader
+// for downloading backupID from agentID.
+func (m *Manager) OpenBackupDownload(ctx context.Context, backupID, agentID string) (AgentBackup, io.ReadCloser, bool, string, error) {
+	m.agentsMu.RLock()
+	ag, hasAgent := m.agents[agentID]
+	la, isLocal := m.localAgents[agentID]
+	m.agentsMu.RUnlock()
+	if !hasAgent {
+		return AgentBackup{}, nil, false, "", fmt.Errorf("%w: invalid agent selected: %s", ErrBackupManager, agentID)
+	}
+	meta, err := ag.GetBackup(ctx, backupID)
+	if err != nil {
+		return AgentBackup{}, nil, false, "", err
+	}
+	if isLocal {
+		p, err := la.BackupPath(backupID)
+		if err != nil {
+			return AgentBackup{}, nil, false, "", err
+		}
+		return meta, nil, true, p, nil
+	}
+	rc, err := ag.DownloadBackup(ctx, backupID)
+	if err != nil {
+		return AgentBackup{}, nil, false, "", err
+	}
+	return meta, rc, false, "", nil
+}
+
+// ReceiveBackup validates and stores an uploaded backup archive across agentIDs.
+func (m *Manager) ReceiveBackup(ctx context.Context, agentIDs []string, filename string, r io.Reader) (string, error) {
+	if len(agentIDs) == 0 {
+		return "", fmt.Errorf("%w: at least one agent_id is required", ErrBackupManager)
+	}
+	if filename == "" {
+		filename = "backup.tar"
+	}
+	if strings.ContainsAny(filename, `/\`) || filename == ".." || filename == "." {
+		return "", fmt.Errorf("%w: %s", ErrInvalidBackupFilename, filename)
+	}
+
+	m.stateMu.Lock()
+	if m.state != StateIdle {
+		cur := m.state
+		m.stateMu.Unlock()
+		return "", fmt.Errorf("%w: backup manager busy (%s)", ErrBackupManager, cur)
+	}
+	m.state = StateReceiveBackup
+	m.stateMu.Unlock()
+
+	inProg := string(ReceiveStateInProgress)
+	stageRecv := string(ReceiveStageReceiveFile)
+	stageUpload := string(ReceiveStageUploadToAgents)
+	doneState := string(ReceiveStateCompleted)
+	failState := string(ReceiveStateFailed)
+
+	m.emitEvent(ManagerEvent{ManagerState: StateReceiveBackup, State: &inProg})
+	defer m.emitEvent(ManagerEvent{ManagerState: StateIdle})
+
+	fail := func(reason string, err error) (string, error) {
+		m.emitEvent(ManagerEvent{ManagerState: StateReceiveBackup, Reason: &reason, State: &failState})
+		return "", err
+	}
+
+	m.emitEvent(ManagerEvent{ManagerState: StateReceiveBackup, Stage: &stageRecv, State: &inProg})
+
+	if err := os.MkdirAll(m.tempDir, 0o755); err != nil {
+		return fail("unknown_error", err)
+	}
+	tmp, err := os.CreateTemp(m.tempDir, ".upload-*.tar")
+	if err != nil {
+		return fail("unknown_error", err)
+	}
+	tmpPath := tmp.Name()
+	keepTmp := false
+	defer func() {
+		_ = tmp.Close()
+		if !keepTmp {
+			_ = os.Remove(tmpPath)
+		}
+	}()
+
+	if _, err := io.Copy(tmp, r); err != nil {
+		return fail("unknown_error", err)
+	}
+	if err := tmp.Close(); err != nil {
+		return fail("unknown_error", err)
+	}
+
+	ab, err := ReadBackup(tmpPath)
+	if err != nil {
+		return fail("invalid_backup_filename", err)
+	}
+
+	m.emitEvent(ManagerEvent{ManagerState: StateReceiveBackup, Stage: &stageUpload, State: &inProg})
+
+	m.agentsMu.RLock()
+	agentsSnap := maps.Clone(m.agents)
+	localAgent, hasLocalAgent := m.localAgents[LocalAgentID]
+	m.agentsMu.RUnlock()
+
+	var failedAgents []string
+	var finalPath = tmpPath
+	wantLocal := slices.Contains(agentIDs, LocalAgentID)
+	if wantLocal && hasLocalAgent {
+		dest, err := localAgent.NewBackupPath(ab)
+		if err != nil {
+			return fail("invalid_backup_filename", err)
+		}
+		if err := os.MkdirAll(filepath.Dir(dest), 0o755); err != nil {
+			return fail("unknown_error", err)
+		}
+		if err := os.Rename(tmpPath, dest); err != nil {
+			return fail("unknown_error", err)
+		}
+		localAgent.RegisterExisting(ab, dest)
+		finalPath = dest
+		keepTmp = true
+	}
+
+	for _, id := range agentIDs {
+		if id == LocalAgentID && wantLocal && hasLocalAgent {
+			continue
+		}
+		ag, ok := agentsSnap[id]
+		if !ok {
+			failedAgents = append(failedAgents, id)
+			continue
+		}
+		if err := ag.UploadBackup(ctx, ab, func(context.Context) (io.ReadCloser, error) {
+			return os.Open(finalPath)
+		}, nil); err != nil {
+			failedAgents = append(failedAgents, id)
+		}
+	}
+
+	m.Known.Add(KnownBackup{
+		BackupID:       ab.BackupID,
+		FailedAddons:   []AddonInfo{},
+		FailedAgentIDs: failedAgents,
+		FailedFolders:  []Folder{},
+	})
+
+	m.emitEvent(ManagerEvent{ManagerState: StateReceiveBackup, State: &doneState})
+	return ab.BackupID, nil
 }

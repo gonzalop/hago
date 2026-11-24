@@ -79,8 +79,12 @@ func TestConfigEntriesAPI(t *testing.T) {
 		t.Errorf("entry %v", first)
 	}
 	backup := call("config_entries/get", "domain", "backup")["result"].([]any)[0].(map[string]any)
-	if backup["state"] != "not_loaded" || backup["supports_unload"] != false {
+	if backup["state"] != "loaded" || backup["supports_unload"] != true {
 		t.Errorf("backup entry %v", backup)
+	}
+	marketplace := call("config_entries/get", "domain", "marketplace")["result"].([]any)[0].(map[string]any)
+	if marketplace["state"] != "not_loaded" || marketplace["supports_unload"] != false {
+		t.Errorf("marketplace entry %v", marketplace)
 	}
 	// The helper filter drops entries of integrations HA does not have;
 	// others keep them.
@@ -125,12 +129,20 @@ func TestConfigEntriesAPI(t *testing.T) {
 
 	// Disabling an entry that does not load: the reload fails, so a
 	// restart is required.
-	r = call("config_entries/disable", "entry_id", backup["entry_id"], "disabled_by", "user")
+	r = call("config_entries/disable", "entry_id", marketplace["entry_id"], "disabled_by", "user")
 	for r["type"] == "event" {
 		r = read()
 	}
 	if r["result"].(map[string]any)["require_restart"] != true {
 		t.Errorf("disable: %v", r)
+	}
+	// Disabling backup unloads cleanly without restart.
+	r = call("config_entries/disable", "entry_id", backup["entry_id"], "disabled_by", "user")
+	for r["type"] == "event" {
+		r = read()
+	}
+	if r["result"].(map[string]any)["require_restart"] != false {
+		t.Errorf("disable backup: %v", r)
 	}
 	if r := call("config_entries/disable", "entry_id", eid, "disabled_by", "integration"); r["success"] != false {
 		t.Errorf("disable by integration: %v", r)
