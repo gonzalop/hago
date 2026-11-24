@@ -34,14 +34,15 @@ type recordedCommand struct {
 }
 
 type fakeZWaveServer struct {
-	t      *testing.T
-	srv    *httptest.Server
-	state  client.ServerState
-	mu     sync.Mutex
-	conn   *websocket.Conn
-	cmds   []recordedCommand
-	cmdCh  chan recordedCommand
-	closed chan struct{}
+	t             *testing.T
+	srv           *httptest.Server
+	state         client.ServerState
+	mu            sync.Mutex
+	conn          *websocket.Conn
+	cmds          []recordedCommand
+	cmdCh         chan recordedCommand
+	closed        chan struct{}
+	customHandler func(cmd string, req map[string]any) (any, bool)
 }
 
 func startFakeZWaveServer(t *testing.T, state client.ServerState) *fakeZWaveServer {
@@ -120,6 +121,13 @@ func (f *fakeZWaveServer) handleWS(w http.ResponseWriter, r *http.Request) {
 			default:
 			}
 			var res any = map[string]any{}
+			if f.customHandler != nil {
+				if customRes, ok := f.customHandler(cmd, req); ok {
+					res = customRes
+					f.writeJSON(ctx, conn, map[string]any{"type": "result", "messageId": msgID, "success": true, "result": res})
+					continue
+				}
+			}
 			if cmd == "node.set_value" {
 				res = map[string]any{"result": map[string]any{"status": 255}}
 			} else if cmd == "node.ping" {

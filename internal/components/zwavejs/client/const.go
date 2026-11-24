@@ -53,6 +53,7 @@ const (
 	CCLock                          CommandClass = 118
 	CCNodeNaming                    CommandClass = 119
 	CCSoundSwitch                   CommandClass = 121
+	CCFirmwareUpdateMD              CommandClass = 122
 	CCBattery                       CommandClass = 128
 	CCClock                         CommandClass = 129
 	CCWakeUp                        CommandClass = 132

@@ -7,16 +7,23 @@ import (
 	"github.com/gonzalop/hago/internal/entity"
 )
 
-// supportedPlatforms lists the entity platforms implemented by zwave_js.
-// Stage 8e adds climate, cover, fan, humidifier, light, lock, siren, and update.
+// supportedPlatforms lists all 15 entity platforms implemented by zwave_js.
 var supportedPlatforms = []string{
 	"binary_sensor",
 	"button",
+	"climate",
+	"cover",
 	"event",
+	"fan",
+	"humidifier",
+	"light",
+	"lock",
 	"number",
 	"select",
 	"sensor",
+	"siren",
 	"switch",
+	"update",
 }
 
 func (z *ZWaveJS) platformSetups() map[string]configentries.PlatformSetup {
@@ -41,14 +48,28 @@ func buildEntitiesForPlatform(rt *EntryRuntime, info *DiscoveryInfo) []entity.En
 		return buildBinarySensorEntities(rt, info)
 	case "button":
 		return buildButtonEntities(rt, info)
+	case "climate":
+		return buildClimateEntities(rt, info)
+	case "cover":
+		return buildCoverEntities(rt, info)
 	case "event":
 		return buildEventEntities(rt, info)
+	case "fan":
+		return buildFanEntities(rt, info)
+	case "humidifier":
+		return buildHumidifierEntities(rt, info)
+	case "light":
+		return buildLightEntities(rt, info)
+	case "lock":
+		return buildLockEntities(rt, info)
 	case "number":
 		return buildNumberEntities(rt, info)
 	case "select":
 		return buildSelectEntities(rt, info)
 	case "sensor":
 		return buildSensorEntities(rt, info)
+	case "siren":
+		return buildSirenEntities(rt, info)
 	case "switch":
 		return buildSwitchEntities(rt, info)
 	default:

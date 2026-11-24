@@ -747,6 +747,7 @@ type ControllerState struct {
 	IsStaticUpdateController      bool             `json:"isStaticUpdateController,omitempty"`
 	IsSlave                       bool             `json:"isSlave,omitempty"`
 	SerialAPIVersion              string           `json:"serialApiVersion,omitempty"`
+	SDKVersion                    string           `json:"sdkVersion,omitempty"`
 	ManufacturerID                int              `json:"manufacturerId,omitempty"`
 	ProductType                   int              `json:"productType,omitempty"`
 	ProductID                     int              `json:"productId,omitempty"`

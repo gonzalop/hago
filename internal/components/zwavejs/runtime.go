@@ -462,6 +462,10 @@ func (r *EntryRuntime) onNodeReady(node *client.Node) {
 		info.EndpointDevice = epByVal[info.PrimaryValue.ID]
 		r.dispatchDiscoveryInfo(info)
 	}
+
+	if nodeSupportsFirmwareUpdate(r, node) {
+		r.addEntities("update", []entity.Entity{newZWaveFirmwareUpdateEntity(r, node)})
+	}
 }
 
 func (r *EntryRuntime) onValueAdded(node *client.Node, val *client.Value) {

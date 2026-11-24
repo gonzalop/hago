@@ -184,6 +184,18 @@ func (z *zwaveBase) primaryValue() *client.Value {
 	return pv
 }
 
+// freshValue returns the latest snapshot of v from the node's value map,
+// falling back to v itself if not found.
+func (z *zwaveBase) freshValue(v *client.Value) *client.Value {
+	if v == nil {
+		return nil
+	}
+	if cur, ok := z.info.Node.GetValue(v.ID); ok && cur != nil {
+		return cur
+	}
+	return v
+}
+
 func (z *zwaveBase) available() bool {
 	z.mu.Lock()
 	removed := z.primaryValueRemoved
@@ -234,14 +246,19 @@ func (z *zwaveBase) getZWaveValue(
 }
 
 func (z *zwaveBase) setValue(ctx context.Context, val *client.Value, newVal any, opts map[string]any) error {
+	_, err := z.setValueResult(ctx, val, newVal, opts)
+	return err
+}
+
+func (z *zwaveBase) setValueResult(ctx context.Context, val *client.Value, newVal any, opts map[string]any) (*client.SetValueResult, error) {
 	if val == nil {
-		return &core.HomeAssistantError{Msg: "Missing target value on device"}
+		return nil, &core.HomeAssistantError{Msg: "Missing target value on device"}
 	}
-	_, err := z.rt.client.SetValue(ctx, z.info.Node.NodeID, val.ValueID(), newVal, opts)
+	res, err := z.rt.client.SetValue(ctx, z.info.Node.NodeID, val.ValueID(), newVal, opts)
 	if err != nil {
-		return &core.HomeAssistantError{Msg: fmt.Sprintf("Unable to set value %s: %v", val.ID, err)}
+		return res, &core.HomeAssistantError{Msg: fmt.Sprintf("Unable to set value %s: %v", val.ID, err)}
 	}
-	return nil
+	return res, nil
 }
 
 func (z *zwaveBase) addedToHass(self entity.Entity) {

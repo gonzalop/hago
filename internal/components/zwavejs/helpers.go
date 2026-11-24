@@ -2,6 +2,7 @@ package zwavejs
 
 import (
 	"fmt"
+	"sort"
 	"strconv"
 	"strings"
 
@@ -166,4 +167,27 @@ func GetHomeAndNodeIDFromDevice(dev *registry.DeviceEntry) (string, int, bool) {
 		return parts[0], nodeID, true
 	}
 	return "", 0, false
+}
+
+func sortedNumericStateKeys(states map[string]string) []string {
+	keys := make([]string, 0, len(states))
+	for k := range states {
+		keys = append(keys, k)
+	}
+	sort.Slice(keys, func(i, j int) bool {
+		ni, ei := strconv.Atoi(keys[i])
+		nj, ej := strconv.Atoi(keys[j])
+		if ei == nil && ej == nil {
+			return ni < nj
+		}
+		return keys[i] < keys[j]
+	})
+	return keys
+}
+
+func formatStateKey(v any) string {
+	if i, ok := toInt(v); ok {
+		return strconv.Itoa(i)
+	}
+	return fmt.Sprint(v)
 }
