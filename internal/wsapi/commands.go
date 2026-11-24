@@ -542,6 +542,19 @@ var integrationDescriptions = sync.OnceValues(func() (any, error) {
 	if err != nil {
 		return nil, err
 	}
+	if coreDict, ok := coreFlows.(*pyval.Dict); ok {
+		if intVal, ok := coreDict.GetStr("integration"); ok {
+			if intDict, ok := intVal.(*pyval.Dict); ok {
+				_ = intDict.Set("sidecar", pyval.DictOf(
+					"name", "Home Assistant Sidecar",
+					"integration_type", "hub",
+					"config_flow", true,
+					"iot_class", "local_push",
+					"single_config_entry", true,
+				))
+			}
+		}
+	}
 	return pyval.DictOf(
 		"core", coreFlows,
 		"custom", pyval.DictOf(

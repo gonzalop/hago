@@ -135,7 +135,7 @@ func TestIntegrationDescriptionsShape(t *testing.T) {
 	if !ok {
 		t.Fatalf("core.integration = %T, want *pyval.Dict", intVal)
 	}
-	for _, dom := range []string{"mqtt", "zwave_js"} {
+	for _, dom := range []string{"mqtt", "zwave_js", "sidecar"} {
 		if _, ok := intDict.GetStr(dom); !ok {
 			t.Errorf("core.integration missing %q", dom)
 		}

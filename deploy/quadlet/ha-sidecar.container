@@ -13,6 +13,14 @@ PublishPort=127.0.0.1:8124:8123
 Volume=%h/.local/share/hago/ha-sidecar:/config:Z
 Environment=TZ=UTC
 
+# Expose container health in `podman ps` without Notify=healthy so HA Core's
+# ~30s Python boot does not delay hago.service (hago's sidecar client retries).
+HealthCmd=curl -fsS http://127.0.0.1:8123/manifest.json
+HealthInterval=30s
+HealthTimeout=5s
+HealthRetries=3
+HealthStartPeriod=60s
+
 [Service]
 Restart=on-failure
 RestartSec=10s
