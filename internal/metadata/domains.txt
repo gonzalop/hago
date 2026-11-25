@@ -105,3 +105,4 @@ rest
 statistics
 sun
 nws
+tasmota

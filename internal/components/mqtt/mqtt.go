@@ -247,6 +247,12 @@ func (m *MQTT) Connected() bool {
 	return c != nil && c.Connected()
 }
 
+// OnConnectionChange registers a callback invoked whenever MQTT connection
+// status changes, returning a function that removes the callback.
+func (m *MQTT) OnConnectionChange(fn func(bool)) (remove func()) {
+	return m.onConnection(fn)
+}
+
 // PendingSubscribes reports how many topic filters are still queued for
 // debounced subscription dispatch.
 func (m *MQTT) PendingSubscribes() int {

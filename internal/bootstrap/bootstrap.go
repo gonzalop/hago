@@ -77,6 +77,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/systemhealth"
 	"github.com/gonzalop/hago/internal/components/systemlog"
 	"github.com/gonzalop/hago/internal/components/tag"
+	"github.com/gonzalop/hago/internal/components/tasmota"
 	templatecomp "github.com/gonzalop/hago/internal/components/template"
 	"github.com/gonzalop/hago/internal/components/timer"
 	tracecomp "github.com/gonzalop/hago/internal/components/trace"
@@ -908,6 +909,13 @@ func Start(o Options) (*Instance, error) {
 			ConfigEntries: entries,
 			Log:           o.Log,
 			Offline:       o.Offline,
+		})
+		tasmota.Register(tasmota.Options{
+			Hass:          h,
+			MQTT:          in.MQTT,
+			Registries:    reg,
+			ConfigEntries: entries,
+			Log:           o.Log,
 		})
 		if o.UpdateCheck || o.UpdateApply {
 			var backupFn func(context.Context) error

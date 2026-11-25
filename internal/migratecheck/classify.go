@@ -119,6 +119,7 @@ var supportedConfigEntryDomains = map[string]bool{
 	"mqtt":       true,
 	"nws":        true,
 	"sun":        true,
+	"tasmota":    true,
 	"template":   true,
 	"zwave_js":   true,
 }

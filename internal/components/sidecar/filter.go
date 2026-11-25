@@ -84,6 +84,7 @@ var defaultExcludedPlatforms = map[string]bool{
 	"system_health":           true,
 	"system_log":              true,
 	"tag":                     true,
+	"tasmota":                 true,
 	"template":                true,
 	"timer":                   true,
 	"trace":                   true,
