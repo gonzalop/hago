@@ -121,6 +121,7 @@ var supportedConfigEntryDomains = map[string]bool{
 	"sun":        true,
 	"tasmota":    true,
 	"template":   true,
+	"tuya_local": true,
 	"zwave_js":   true,
 }
 

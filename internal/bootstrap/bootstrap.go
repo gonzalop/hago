@@ -81,6 +81,7 @@ import (
 	templatecomp "github.com/gonzalop/hago/internal/components/template"
 	"github.com/gonzalop/hago/internal/components/timer"
 	tracecomp "github.com/gonzalop/hago/internal/components/trace"
+	"github.com/gonzalop/hago/internal/components/tuyalocal"
 	"github.com/gonzalop/hago/internal/components/vacuum"
 	"github.com/gonzalop/hago/internal/components/weather"
 	"github.com/gonzalop/hago/internal/components/webhook"
@@ -915,6 +916,12 @@ func Start(o Options) (*Instance, error) {
 			MQTT:          in.MQTT,
 			Registries:    reg,
 			ConfigEntries: entries,
+			Log:           o.Log,
+		})
+		tuyalocal.Register(tuyalocal.Options{
+			Hass:          h,
+			ConfigEntries: entries,
+			ConfigDir:     o.ConfigDir,
 			Log:           o.Log,
 		})
 		if o.UpdateCheck || o.UpdateApply {

@@ -66,6 +66,52 @@ var hagoIntegrations = map[string]hagoMeta{
 }`),
 		},
 	},
+	"tuya_local": {
+		integrationType: "device",
+		files: map[string][]byte{
+			"manifest.json": []byte(`{
+  "domain": "tuya_local",
+  "name": "Tuya Local",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/make-all/tuya-local",
+  "integration_type": "device",
+  "iot_class": "local_push"
+}`),
+			"strings.json": []byte(`{
+  "title": "Tuya Local",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add Tuya Local device",
+        "description": "Connect to a Tuya device directly over your local network (protocol v3.5).",
+        "data": {
+          "host": "Host / IP address",
+          "device_id": "Device ID",
+          "local_key": "Local key",
+          "protocol_version": "Protocol version",
+          "type": "Device profile",
+          "name": "Name"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Host is required",
+      "invalid_device_id": "Device ID is required",
+      "invalid_local_key": "Local key must be 16 characters",
+      "unknown_type": "Unknown device profile"
+    },
+    "abort": {
+      "already_configured": "Device is already configured"
+    }
+  }
+}`),
+			"icons.json": []byte(`{
+  "services": {},
+  "entity_component": {}
+}`),
+		},
+	},
 }
 
 func hagoFile(domain, name string) ([]byte, bool) {

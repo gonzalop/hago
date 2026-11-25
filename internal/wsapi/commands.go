@@ -552,6 +552,12 @@ var integrationDescriptions = sync.OnceValues(func() (any, error) {
 					"iot_class", "local_push",
 					"single_config_entry", true,
 				))
+				_ = intDict.Set("tuya_local", pyval.DictOf(
+					"name", "Tuya Local",
+					"integration_type", "device",
+					"config_flow", true,
+					"iot_class", "local_push",
+				))
 			}
 		}
 	}

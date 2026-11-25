@@ -88,6 +88,7 @@ var defaultExcludedPlatforms = map[string]bool{
 	"template":                true,
 	"timer":                   true,
 	"trace":                   true,
+	"tuya_local":              true,
 	"web_rtc":                 true,
 	"webhook":                 true,
 	"websocket_api":           true,
