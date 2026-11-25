@@ -412,10 +412,7 @@ func (l *tasmotaLight) handleState(msg mqtt.Message) {
 }
 
 func scaleBrightnessToTasmota(haBrightness int64) int64 {
-	v := max(int64(math.Round((float64(haBrightness)/haBrightnessMax)*tasmotaBrightnessMax)), 1)
-	if v > tasmotaBrightnessMax {
-		v = tasmotaBrightnessMax
-	}
+	v := min(max(int64(math.Round((float64(haBrightness)/haBrightnessMax)*tasmotaBrightnessMax)), 1), tasmotaBrightnessMax)
 	return v
 }
 

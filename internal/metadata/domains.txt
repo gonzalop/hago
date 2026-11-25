@@ -106,3 +106,4 @@ statistics
 sun
 nws
 tasmota
+homekit_controller

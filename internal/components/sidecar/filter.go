@@ -89,6 +89,7 @@ var defaultExcludedPlatforms = map[string]bool{
 	"timer":                   true,
 	"trace":                   true,
 	"tuya_local":              true,
+	"homekit_controller":      true,
 	"web_rtc":                 true,
 	"webhook":                 true,
 	"websocket_api":           true,

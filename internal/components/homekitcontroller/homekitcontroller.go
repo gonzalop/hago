@@ -1,0 +1,568 @@
+package homekitcontroller
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"log/slog"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/gonzalop/hago/internal/components/binarysensor"
+	"github.com/gonzalop/hago/internal/components/button"
+	"github.com/gonzalop/hago/internal/components/climate"
+	selectent "github.com/gonzalop/hago/internal/components/select"
+	"github.com/gonzalop/hago/internal/components/sensor"
+	"github.com/gonzalop/hago/internal/components/zeroconf"
+	"github.com/gonzalop/hago/internal/configentries"
+	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/entity"
+	"github.com/gonzalop/hago/internal/flow"
+	"github.com/gonzalop/hago/internal/form"
+	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/registry"
+	"github.com/gonzalop/hago/internal/schema"
+)
+
+var platforms = []string{
+	climate.Domain,
+	sensor.Domain,
+	binarysensor.Domain,
+	selectent.Domain,
+	button.Domain,
+}
+
+const (
+	defaultPollInterval = 60 * time.Second
+	minReconnectBackoff = 2 * time.Second
+	maxReconnectBackoff = 60 * time.Second
+)
+
+// Options configures the homekit_controller integration.
+type Options struct {
+	Hass     *core.Hass
+	Entries  *configentries.Manager
+	Entities *entity.Manager
+	Reg      *registry.Registries
+	Zeroconf *zeroconf.Zeroconf
+	Log      *slog.Logger
+
+	// Optional timing overrides for tests.
+	PollInterval     time.Duration
+	ReconnectBackoff time.Duration
+}
+
+// Integration manages active HomeKit IP pairings.
+type Integration struct {
+	o   Options
+	log *slog.Logger
+
+	mu      sync.Mutex
+	devices map[string]*hkDevice // keyed by entry.EntryID
+}
+
+// Setup registers the homekit_controller integration with configentries.
+func Setup(o Options) *Integration {
+	if o.Log == nil {
+		o.Log = slog.Default()
+	}
+	in := &Integration{
+		o:       o,
+		log:     o.Log.With("component", Domain),
+		devices: make(map[string]*hkDevice),
+	}
+
+	platMap := make(map[string]configentries.PlatformSetup, len(platforms))
+	for _, plat := range platforms {
+		p := plat
+		platMap[p] = func(ctx context.Context, entry *configentries.Entry, ep *entity.Platform) error {
+			return in.setupPlatform(ctx, entry, ep, p)
+		}
+	}
+	o.Entries.Register(&configentries.Integration{
+		Domain:    Domain,
+		Setup:     in.setupEntry,
+		Unload:    in.unloadEntry,
+		Platforms: platMap,
+		Flow: &configentries.Flow{
+			Version: 1,
+			New: func(cf *configentries.ConfigFlow) flow.Handler {
+				return &configFlow{in: in, cf: cf}
+			},
+		},
+	})
+
+	if o.Zeroconf != nil {
+		o.Zeroconf.Subscribe(in.onZeroconfUpdate, nil)
+	}
+	return in
+}
+
+func (in *Integration) onZeroconfUpdate(info zeroconf.ServiceInfo) {
+	if info.Type != "_hap._tcp.local." || !info.IPAddress.IsValid() || info.Port <= 0 {
+		return
+	}
+	id := normalizeHKID(info.Properties["id"])
+	if id == "" {
+		return
+	}
+	ip := info.IPAddress.String()
+	in.mu.Lock()
+	defer in.mu.Unlock()
+	for _, dev := range in.devices {
+		if dev.uniqueID == id {
+			dev.updateEndpoint(ip, info.Port)
+		}
+	}
+}
+
+func dictStr(d *pyval.Dict, key string) string {
+	if d == nil {
+		return ""
+	}
+	v, ok := d.GetStr(key)
+	if !ok {
+		return ""
+	}
+	s, _ := v.(string)
+	return s
+}
+
+func pairingFromEntry(entry *configentries.Entry) (PairingData, error) {
+	d := entry.Data()
+	if d == nil {
+		return PairingData{}, errors.New("homekit_controller: empty config entry data")
+	}
+	if connType := dictStr(d, KeyConnection); connType != "" && connType != ConnectionIP {
+		return PairingData{}, fmt.Errorf("homekit_controller: unsupported transport %q (only IP is supported)", connType)
+	}
+	p := PairingData{
+		AccessoryPairingID: dictStr(d, KeyAccessoryPairingID),
+		AccessoryIP:        dictStr(d, KeyAccessoryIP),
+		AccessoryLTPK:      dictStr(d, KeyAccessoryLTPK),
+		IOSPairingID:       dictStr(d, KeyIOSPairingID),
+		IOSDeviceLTSK:      dictStr(d, KeyIOSDeviceLTSK),
+		IOSDeviceLTPK:      dictStr(d, KeyIOSDeviceLTPK),
+	}
+	if v, ok := d.GetStr(KeyAccessoryPort); ok {
+		if port, ok := toInt(v); ok {
+			p.AccessoryPort = port
+		}
+	}
+	if p.AccessoryIP == "" {
+		if v, ok := d.GetStr(KeyAccessoryIPs); ok {
+			switch list := v.(type) {
+			case *pyval.List:
+				if len(list.Items) > 0 {
+					if s, ok := list.Items[0].(string); ok {
+						p.AccessoryIP = s
+					}
+				}
+			case []any:
+				if len(list) > 0 {
+					if s, ok := list[0].(string); ok {
+						p.AccessoryIP = s
+					}
+				}
+			}
+		}
+	}
+	if p.AccessoryPairingID == "" || p.AccessoryIP == "" || p.AccessoryPort <= 0 || p.AccessoryLTPK == "" || p.IOSPairingID == "" || p.IOSDeviceLTSK == "" {
+		return PairingData{}, errors.New("homekit_controller: incomplete IP pairing data in config entry")
+	}
+	return p, nil
+}
+
+func pairingToDict(p PairingData) *pyval.Dict {
+	var rawIPs []any
+	for _, ip := range p.AccessoryIPs {
+		rawIPs = append(rawIPs, ip)
+	}
+	if len(rawIPs) == 0 && p.AccessoryIP != "" {
+		rawIPs = append(rawIPs, p.AccessoryIP)
+	}
+	ips := pyval.NewList(rawIPs...)
+	return pyval.DictOf(
+		KeyConnection, ConnectionIP,
+		KeyAccessoryPairingID, p.AccessoryPairingID,
+		KeyAccessoryIP, p.AccessoryIP,
+		KeyAccessoryIPs, ips,
+		KeyAccessoryPort, int64(p.AccessoryPort),
+		KeyAccessoryLTPK, p.AccessoryLTPK,
+		KeyIOSPairingID, p.IOSPairingID,
+		KeyIOSDeviceLTSK, p.IOSDeviceLTSK,
+		KeyIOSDeviceLTPK, p.IOSDeviceLTPK,
+	)
+}
+
+func (in *Integration) setupEntry(ctx context.Context, entry *configentries.Entry) error {
+	pairing, err := pairingFromEntry(entry)
+	if err != nil {
+		return err
+	}
+
+	devCtx, cancel := context.WithCancel(context.Background())
+	pollInt := in.o.PollInterval
+	if pollInt <= 0 {
+		pollInt = defaultPollInterval
+	}
+	dev := &hkDevice{
+		in:           in,
+		entry:        entry,
+		uniqueID:     normalizeHKID(pairing.AccessoryPairingID),
+		pairing:      pairing,
+		pollInterval: pollInt,
+		ctx:          devCtx,
+		cancel:       cancel,
+		done:         make(chan struct{}),
+		endpointCh:   make(chan struct{}, 1),
+	}
+
+	// Perform initial Pair-Verify + GET /accessories before forwarding platforms
+	// so all entities are ready immediately.
+	dialCtx, dialCancel := context.WithTimeout(ctx, 15*time.Second)
+	defer dialCancel()
+	client, err := dialHAP(dialCtx, pairing, dev.onEvent)
+	if err != nil {
+		cancel()
+		return fmt.Errorf("homekit_controller: connect %s:%d: %w", pairing.AccessoryIP, pairing.AccessoryPort, err)
+	}
+	accessories, err := client.GetAccessories(dialCtx)
+	if err != nil {
+		_ = client.Close()
+		cancel()
+		return fmt.Errorf("homekit_controller: GET /accessories: %w", err)
+	}
+
+	dev.client = client
+	dev.entities = buildEntities(dev, accessories)
+	dev.collectIDs()
+
+	// Subscribe to push events on the initial connection (best-effort).
+	if len(dev.watchIDs) > 0 {
+		if err := client.Subscribe(dialCtx, dev.watchIDs); err != nil {
+			in.log.Warn("initial event subscribe failed", "hkid", dev.uniqueID, "err", err)
+		}
+	}
+
+	in.mu.Lock()
+	in.devices[entry.EntryID] = dev
+	in.mu.Unlock()
+
+	if err := in.o.Entries.ForwardSetups(ctx, entry, platforms); err != nil {
+		in.mu.Lock()
+		delete(in.devices, entry.EntryID)
+		in.mu.Unlock()
+		_ = client.Close()
+		cancel()
+		return err
+	}
+
+	go dev.runLoop()
+	return nil
+}
+
+func (in *Integration) setupPlatform(ctx context.Context, entry *configentries.Entry, plat *entity.Platform, domain string) error {
+	in.mu.Lock()
+	dev := in.devices[entry.EntryID]
+	in.mu.Unlock()
+	if dev == nil {
+		return fmt.Errorf("homekit_controller: device for entry %s not found", entry.EntryID)
+	}
+	var toAdd []entity.Entity
+	for _, e := range dev.entities {
+		if e.platform() == domain {
+			toAdd = append(toAdd, e)
+		}
+	}
+	if len(toAdd) == 0 {
+		return nil
+	}
+	return plat.AddEntities(ctx, toAdd, false, nil)
+}
+
+func (in *Integration) unloadEntry(ctx context.Context, entry *configentries.Entry) error {
+	in.mu.Lock()
+	dev := in.devices[entry.EntryID]
+	delete(in.devices, entry.EntryID)
+	in.mu.Unlock()
+
+	if dev != nil {
+		dev.stop()
+	}
+	if !in.o.Entries.UnloadPlatforms(ctx, entry, platforms) {
+		return fmt.Errorf("homekit_controller: failed to unload platforms for %s", entry.EntryID)
+	}
+	return nil
+}
+
+// hkDevice manages a single paired HAP IP accessory/bridge connection.
+type hkDevice struct {
+	in           *Integration
+	entry        *configentries.Entry
+	uniqueID     string
+	pollInterval time.Duration
+
+	mu       sync.Mutex
+	pairing  PairingData
+	client   *hapClient
+	entities []hkEntity
+	watchIDs []CharID
+	pollIDs  []CharID
+
+	ctx        context.Context
+	cancel     context.CancelFunc
+	done       chan struct{}
+	endpointCh chan struct{}
+}
+
+func (d *hkDevice) collectIDs() {
+	watchSeen := make(map[CharID]bool)
+	pollSeen := make(map[CharID]bool)
+	for _, e := range d.entities {
+		for _, id := range e.watchIDs() {
+			if !watchSeen[id] {
+				watchSeen[id] = true
+				d.watchIDs = append(d.watchIDs, id)
+			}
+		}
+		for _, id := range e.pollIDs() {
+			if !pollSeen[id] {
+				pollSeen[id] = true
+				d.pollIDs = append(d.pollIDs, id)
+			}
+		}
+	}
+}
+
+func (d *hkDevice) updateEndpoint(ip string, port int) {
+	d.mu.Lock()
+	changed := d.pairing.AccessoryIP != ip || d.pairing.AccessoryPort != port
+	if changed {
+		d.pairing.AccessoryIP = ip
+		d.pairing.AccessoryPort = port
+	}
+	d.mu.Unlock()
+	if changed {
+		d.in.log.Info("updated accessory endpoint via zeroconf", "hkid", d.uniqueID, "ip", ip, "port", port)
+		select {
+		case d.endpointCh <- struct{}{}:
+		default:
+		}
+	}
+}
+
+func (d *hkDevice) onEvent(vals []CharValue) {
+	m := make(map[CharID]any, len(vals))
+	for _, v := range vals {
+		m[CharID{AID: v.AID, IID: v.IID}] = v.Value
+	}
+	for _, e := range d.entities {
+		e.applyValues(m)
+	}
+}
+
+func (d *hkDevice) setAllAvailable(avail bool) {
+	for _, e := range d.entities {
+		e.setAvailable(avail)
+	}
+}
+
+func (d *hkDevice) putCharacteristics(ctx context.Context, updates []CharValue) error {
+	d.mu.Lock()
+	c := d.client
+	d.mu.Unlock()
+	if c == nil {
+		return errors.New("homekit_controller: accessory not connected")
+	}
+	return c.PutCharacteristics(ctx, updates)
+}
+
+func (d *hkDevice) pollOnce(ctx context.Context, c *hapClient) error {
+	if len(d.pollIDs) == 0 {
+		return nil
+	}
+	pollCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
+	vals, err := c.GetCharacteristics(pollCtx, d.pollIDs)
+	if err != nil {
+		return err
+	}
+	d.onEvent(vals)
+	return nil
+}
+
+func (d *hkDevice) runLoop() {
+	defer close(d.done)
+	baseBackoff := d.in.o.ReconnectBackoff
+	if baseBackoff <= 0 {
+		baseBackoff = minReconnectBackoff
+	}
+	backoff := baseBackoff
+
+	for {
+		d.mu.Lock()
+		c := d.client
+		d.mu.Unlock()
+
+		if c != nil {
+			backoff = baseBackoff
+			ticker := time.NewTicker(d.pollInterval)
+			disconnected := false
+			for !disconnected {
+				select {
+				case <-d.ctx.Done():
+					ticker.Stop()
+					_ = c.Close()
+					return
+				case <-c.Closed():
+					disconnected = true
+				case <-ticker.C:
+					if err := d.pollOnce(d.ctx, c); err != nil {
+						d.in.log.Warn("poll failed, reconnecting", "hkid", d.uniqueID, "err", err)
+						_ = c.Close()
+						disconnected = true
+					}
+				}
+			}
+			ticker.Stop()
+			d.mu.Lock()
+			if d.client == c {
+				d.client = nil
+			}
+			d.mu.Unlock()
+			d.setAllAvailable(false)
+		}
+
+		// Wait backoff (or early wakeup on zeroconf IP change) before reconnecting.
+		timer := time.NewTimer(backoff)
+		select {
+		case <-d.ctx.Done():
+			timer.Stop()
+			return
+		case <-d.endpointCh:
+			timer.Stop()
+		case <-timer.C:
+		}
+
+		d.mu.Lock()
+		p := d.pairing
+		d.mu.Unlock()
+
+		dialCtx, dialCancel := context.WithTimeout(d.ctx, 15*time.Second)
+		nc, err := dialHAP(dialCtx, p, d.onEvent)
+		if err != nil {
+			dialCancel()
+			d.in.log.Debug("reconnect failed", "hkid", d.uniqueID, "err", err)
+			backoff *= 2
+			if backoff > maxReconnectBackoff {
+				backoff = maxReconnectBackoff
+			}
+			continue
+		}
+		if len(d.watchIDs) > 0 {
+			if err := nc.Subscribe(dialCtx, d.watchIDs); err != nil {
+				d.in.log.Warn("resubscribe failed", "hkid", d.uniqueID, "err", err)
+			}
+		}
+		_ = d.pollOnce(dialCtx, nc)
+		dialCancel()
+
+		d.mu.Lock()
+		d.client = nc
+		d.mu.Unlock()
+		d.setAllAvailable(true)
+	}
+}
+
+func (d *hkDevice) stop() {
+	d.cancel()
+	d.mu.Lock()
+	c := d.client
+	d.client = nil
+	d.mu.Unlock()
+	if c != nil {
+		_ = c.Close()
+	}
+	<-d.done
+}
+
+// --- Config Flow (manual IP pairing) ---
+
+type configFlow struct {
+	in *Integration
+	cf *configentries.ConfigFlow
+}
+
+func (f *configFlow) Step(name string) flow.StepFunc {
+	switch name {
+	case "user":
+		return f.stepUser
+	default:
+		return nil
+	}
+}
+
+func (f *configFlow) stepUser(input *pyval.Dict) (*flow.Result, error) {
+	s := form.New(
+		form.Field{Key: schema.Required("host"), Value: form.Str},
+		form.Field{Key: schema.Required("port"), Value: form.Str},
+		form.Field{Key: schema.Required("pairing_code"), Value: form.Str},
+	)
+	errs := pyval.NewDict()
+	if input == nil {
+		return f.cf.ShowForm(flow.FormOpts{StepID: "user", Schema: s, Errors: errs}), nil
+	}
+
+	host := strings.TrimSpace(dictStr(input, "host"))
+	portStr := strings.TrimSpace(dictStr(input, "port"))
+	code := strings.TrimSpace(dictStr(input, "pairing_code"))
+	port, err := strconv.Atoi(portStr)
+
+	if host == "" {
+		_ = errs.Set("host", "invalid_host")
+	}
+	if err != nil || port <= 0 || port > 65535 {
+		_ = errs.Set("port", "invalid_port")
+	}
+	if len(code) != 10 || code[3] != '-' || code[6] != '-' {
+		_ = errs.Set("pairing_code", "invalid_pairing_code")
+	}
+	if errs.Len() > 0 {
+		return f.cf.ShowForm(flow.FormOpts{StepID: "user", Schema: s, Errors: errs}), nil
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	pairing, err := PairSetup(ctx, host, port, code)
+	if err != nil {
+		f.in.log.Warn("pair-setup failed", "host", host, "port", port, "err", err)
+		_ = errs.Set("base", "pairing_failed")
+		return f.cf.ShowForm(flow.FormOpts{StepID: "user", Schema: s, Errors: errs}), nil
+	}
+
+	uid := normalizeHKID(pairing.AccessoryPairingID)
+	if _, err := f.cf.SetUniqueID(&uid, false); err != nil {
+		return nil, err
+	}
+	if abort := f.cf.AbortIfUniqueIDConfigured(nil, false); abort != nil {
+		return nil, abort
+	}
+
+	title := pairing.AccessoryPairingID
+	if c, err := dialHAP(ctx, pairing, nil); err == nil {
+		if accs, err := c.GetAccessories(ctx); err == nil && len(accs) > 0 {
+			if name := accs[0].infoString(CharName); name != "" {
+				title = name
+			}
+		}
+		_ = c.Close()
+	}
+
+	return f.cf.CreateEntry(configentries.ConfigEntryOpts{
+		Title: title,
+		Data:  pairingToDict(pairing),
+	})
+}

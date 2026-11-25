@@ -41,6 +41,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/hardware"
 	"github.com/gonzalop/hago/internal/components/history"
 	"github.com/gonzalop/hago/internal/components/homeassistant"
+	"github.com/gonzalop/hago/internal/components/homekitcontroller"
 	"github.com/gonzalop/hago/internal/components/image"
 	"github.com/gonzalop/hago/internal/components/inputboolean"
 	"github.com/gonzalop/hago/internal/components/inputbutton"
@@ -923,6 +924,14 @@ func Start(o Options) (*Instance, error) {
 			ConfigEntries: entries,
 			ConfigDir:     o.ConfigDir,
 			Log:           o.Log,
+		})
+		homekitcontroller.Setup(homekitcontroller.Options{
+			Hass:     h,
+			Entries:  entries,
+			Entities: m,
+			Reg:      reg,
+			Zeroconf: in.Zeroconf,
+			Log:      o.Log,
 		})
 		if o.UpdateCheck || o.UpdateApply {
 			var backupFn func(context.Context) error

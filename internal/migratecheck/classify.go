@@ -111,18 +111,19 @@ var supportedYAMLIntegrations = map[string]bool{
 }
 
 var supportedConfigEntryDomains = map[string]bool{
-	"analytics":  true,
-	"backup":     true,
-	"esphome":    true,
-	"group":      true,
-	"mobile_app": true,
-	"mqtt":       true,
-	"nws":        true,
-	"sun":        true,
-	"tasmota":    true,
-	"template":   true,
-	"tuya_local": true,
-	"zwave_js":   true,
+	"analytics":          true,
+	"backup":             true,
+	"esphome":            true,
+	"group":              true,
+	"mobile_app":         true,
+	"mqtt":               true,
+	"nws":                true,
+	"sun":                true,
+	"tasmota":            true,
+	"template":           true,
+	"tuya_local":         true,
+	"homekit_controller": true,
+	"zwave_js":           true,
 }
 
 var supportedTemplatePlatforms = map[string]bool{
