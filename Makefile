@@ -138,6 +138,7 @@ dist: image ## Build release tarball (image + Quadlets + install.sh) in dist/
 			deploy/quadlet/*.service deploy/quadlet/*.timer deploy/quadlet/README.md \
 			"$$root/quadlet/" && \
 		mkdir -p "$(DIST_DIR)" && \
+		rm -f "$(DIST_DIR)"/hago-*.tar.gz && \
 		tar -czf "$(DIST_DIR)/$(DIST_NAME).tar.gz" -C "$$stage" "$(DIST_NAME)"
 	@ls -lh "$(DIST_DIR)/$(DIST_NAME).tar.gz"
 
@@ -146,4 +147,5 @@ version: ## Print build version
 
 clean: ## Remove build and test artifacts
 	@echo "Cleaning..."
-	$Q rm -rf $(BINARY) $(DIST_DIR) coverage.out coverage.html coverage.txt *.test
+	$Q rm -rf $(BINARY) coverage.out coverage.html coverage.txt *.test
+	$Q rm -f "$(DIST_DIR)"/hago-*.tar.gz && rmdir "$(DIST_DIR)" 2>/dev/null || true
