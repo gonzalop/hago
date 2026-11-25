@@ -35,6 +35,7 @@ var defaultExcludedPlatforms = map[string]bool{
 	"assist_pipeline":         true,
 	"auth":                    true,
 	"automation":              true,
+	"aws":                     true,
 	"backup":                  true,
 	"blueprint":               true,
 	"brands":                  true,

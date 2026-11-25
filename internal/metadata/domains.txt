@@ -108,3 +108,4 @@ sun
 nws
 tasmota
 homekit_controller
+aws

@@ -58,6 +58,7 @@ var supportedYAMLIntegrations = map[string]bool{
 	"api":                     true,
 	"auth":                    true,
 	"automation":              true,
+	"aws":                     true,
 	"backup":                  true,
 	"blueprint":               true,
 	"brands":                  true,
@@ -113,6 +114,7 @@ var supportedYAMLIntegrations = map[string]bool{
 
 var supportedConfigEntryDomains = map[string]bool{
 	"analytics":          true,
+	"aws":                true,
 	"backup":             true,
 	"esphome":            true,
 	"group":              true,

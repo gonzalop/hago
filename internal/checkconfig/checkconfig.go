@@ -14,6 +14,7 @@ import (
 	acv "github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/automation/script"
 	automationcomp "github.com/gonzalop/hago/internal/components/automation"
+	awscomp "github.com/gonzalop/hago/internal/components/aws"
 	"github.com/gonzalop/hago/internal/components/counter"
 	"github.com/gonzalop/hago/internal/components/deviceautomation"
 	"github.com/gonzalop/hago/internal/components/group"
@@ -139,6 +140,7 @@ var checkers = map[string]func(*config.Config, *slog.Logger) (any, error){
 		return recorder.ConfigSchema(func(string) {}, c.Near)(c.Data)
 	},
 	mqtt.Domain:    noLog(mqtt.Check),
+	awscomp.Domain: noLog(awscomp.Check),
 	sidecar.Domain: func(c *config.Config, _ *slog.Logger) (any, error) { return sidecar.ConfigSchema(c.Data) },
 }
 

@@ -27,6 +27,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/api"
 	authcomp "github.com/gonzalop/hago/internal/components/auth"
 	automationcomp "github.com/gonzalop/hago/internal/components/automation"
+	awscomp "github.com/gonzalop/hago/internal/components/aws"
 	"github.com/gonzalop/hago/internal/components/backup"
 	"github.com/gonzalop/hago/internal/components/blueprint"
 	"github.com/gonzalop/hago/internal/components/brands"
@@ -733,6 +734,29 @@ func Start(o Options) (*Instance, error) {
 			if m.Component(notify.Domain) == nil {
 				notify.Setup(m)
 				extra = append(extra, notify.Domain)
+			}
+		}
+		if awscomp.HasConfig(yamlCfg) {
+			if m.Component(notify.Domain) == nil {
+				notify.Setup(m)
+				extra = append(extra, notify.Domain)
+			}
+			var nowFn func() time.Time
+			if o.Clock != nil {
+				nowFn = o.Clock.Now
+			}
+			if awsInt, err := awscomp.Setup(awscomp.Options{
+				Hass:    h,
+				Config:  yamlCfg,
+				Now:     nowFn,
+				Offline: o.Offline,
+				Log:     o.Log,
+			}); err != nil {
+				o.Log.Error("aws setup failed", "err", err)
+				notifications.NotifySetupError(awscomp.Domain, "")
+			} else {
+				h.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) { awsInt.Stop() })
+				extra = append(extra, awscomp.Domain)
 			}
 		}
 		// The entity domains with a section, and their platform entries
