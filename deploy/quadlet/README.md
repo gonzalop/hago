@@ -82,6 +82,28 @@ recorder:
   db_url: mysql+pymysql://homeassistant:change-me@127.0.0.1/homeassistant?charset=utf8mb4
 ```
 
+#### Scheduled MariaDB backups (`mariadb-backup.service` + `mariadb-backup.timer`)
+
+`hago`'s built-in backup snapshots `/config` (and SQLite if used), not an external
+MariaDB instance. To dump MariaDB daily at 03:30 into
+`~/.local/share/hago/backups/mariadb/` (keeping the newest 7 `.sql.gz` files):
+
+```sh
+mkdir -p ~/.config/systemd/user
+cp deploy/quadlet/mariadb-backup.service deploy/quadlet/mariadb-backup.timer ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now mariadb-backup.timer
+```
+
+Run a dump immediately or restore one:
+
+```sh
+systemctl --user start mariadb-backup.service
+# Restore:
+# gunzip -c ~/.local/share/hago/backups/mariadb/homeassistant-*.sql.gz | \
+#   podman exec -i hago-mariadb sh -c 'MYSQL_PWD="$MARIADB_PASSWORD" exec mariadb -u "$MARIADB_USER" "$MARIADB_DATABASE"'
+```
+
 ### Mosquitto (`mosquitto.container`)
 
 Create `~/.local/share/hago/mosquitto/config/mosquitto.conf` (and `data/`), copy

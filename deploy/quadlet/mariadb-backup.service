@@ -1,0 +1,12 @@
+[Unit]
+Description=Dump hago MariaDB database
+Requires=mariadb.service
+After=mariadb.service
+
+[Service]
+Type=oneshot
+UMask=0077
+EnvironmentFile=%h/.config/hago/mariadb.env
+Environment=BACKUP_DIR=%h/.local/share/hago/backups/mariadb
+Environment=KEEP=7
+ExecStart=/bin/bash -euo pipefail -c 'mkdir -p "$BACKUP_DIR"; ts=$(date +%%Y%%m%%d-%%H%%M%%S); out="$BACKUP_DIR/$MARIADB_DATABASE-$ts.sql.gz"; tmp="$out.tmp"; cleanup() { rm -f "$tmp"; }; trap cleanup EXIT; MYSQL_PWD="$MARIADB_PASSWORD" podman exec -e MYSQL_PWD hago-mariadb mariadb-dump --single-transaction --quick --routines --triggers -u "$MARIADB_USER" "$MARIADB_DATABASE" | gzip -c > "$tmp"; mv "$tmp" "$out"; trap - EXIT; ls -1t "$BACKUP_DIR/$MARIADB_DATABASE"-*.sql.gz | tail -n +$((KEEP + 1)) | while IFS= read -r f; do rm -f "$f"; done'
