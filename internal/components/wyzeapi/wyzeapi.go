@@ -11,8 +11,12 @@ import (
 	"sync"
 	"time"
 
+	"github.com/gonzalop/hago/internal/components/alarmcontrolpanel"
+	"github.com/gonzalop/hago/internal/components/binarysensor"
 	"github.com/gonzalop/hago/internal/components/button"
 	"github.com/gonzalop/hago/internal/components/camera"
+	"github.com/gonzalop/hago/internal/components/climate"
+	"github.com/gonzalop/hago/internal/components/cover"
 	"github.com/gonzalop/hago/internal/components/fan"
 	"github.com/gonzalop/hago/internal/components/light"
 	"github.com/gonzalop/hago/internal/components/lock"
@@ -66,18 +70,24 @@ type hub struct {
 	locks        []wyze.Lock
 	airPurifiers []wyze.AirPurifier
 	irrigations  []wyze.Irrigation
+	thermostats  []wyze.Thermostat
+	sensors      []wyze.Sensor
+	hmsID        string
 
 	// Registered entity listeners keyed by device MAC.
-	notifSwitch  *wyzeNotificationsSwitch
-	bulbEnts     map[string]*wyzeBulbLight
-	bulbMusicEnt map[string]*wyzeLightstripMusicSwitch
-	plugEnts     map[string]*wyzePlugSwitch
-	wallEnts     map[string]*wyzeWallSwitch
-	camListeners map[string][]func(wyze.Camera)
-	lockListener map[string][]func(wyze.Lock)
-	apListeners  map[string][]func(wyze.AirPurifier)
-	irrListeners map[string][]func(wyze.Irrigation)
-	irrNumbers   map[string]*wyzeIrrigationDurationNumber // key: "<mac>-<zoneNum>"
+	notifSwitch    *wyzeNotificationsSwitch
+	bulbEnts       map[string]*wyzeBulbLight
+	bulbMusicEnt   map[string]*wyzeLightstripMusicSwitch
+	plugEnts       map[string]*wyzePlugSwitch
+	wallEnts       map[string]*wyzeWallSwitch
+	thermostatEnts map[string]*wyzeThermostat
+	sensorEnts     map[string]*wyzeSensorBinary
+	hmsEnt         *wyzeHomeMonitoring
+	camListeners   map[string][]func(wyze.Camera)
+	lockListener   map[string][]func(wyze.Lock)
+	apListeners    map[string][]func(wyze.AirPurifier)
+	irrListeners   map[string][]func(wyze.Irrigation)
+	irrNumbers     map[string]*wyzeIrrigationDurationNumber // key: "<mac>-<zoneNum>"
 
 	cancel context.CancelFunc
 	done   chan struct{}
@@ -96,6 +106,8 @@ func newHub(o Options, entry *configentries.Entry, cli *wyze.Client) *hub {
 		bulbMusicEnt:     map[string]*wyzeLightstripMusicSwitch{},
 		plugEnts:         map[string]*wyzePlugSwitch{},
 		wallEnts:         map[string]*wyzeWallSwitch{},
+		thermostatEnts:   map[string]*wyzeThermostat{},
+		sensorEnts:       map[string]*wyzeSensorBinary{},
 		camListeners:     map[string][]func(wyze.Camera){},
 		lockListener:     map[string][]func(wyze.Lock){},
 		apListeners:      map[string][]func(wyze.AirPurifier){},
@@ -224,6 +236,10 @@ func (h *hub) pollGeneral(ctx context.Context) {
 	cams := append([]wyze.Camera(nil), h.cameras...)
 	aps := append([]wyze.AirPurifier(nil), h.airPurifiers...)
 	irrs := append([]wyze.Irrigation(nil), h.irrigations...)
+	therms := append([]wyze.Thermostat(nil), h.thermostats...)
+	sensors := append([]wyze.Sensor(nil), h.sensors...)
+	hmsID := h.hmsID
+	hmsEnt := h.hmsEnt
 	h.mu.Unlock()
 
 	if notif != nil {
@@ -355,6 +371,54 @@ func (h *hub) pollGeneral(ctx context.Context) {
 		h.dispatchIrrigation(updated)
 	}
 
+	for i, th := range therms {
+		if ctx.Err() != nil {
+			return
+		}
+		updated, err := h.client.UpdateThermostat(ctx, th)
+		if err != nil {
+			if ctx.Err() == nil {
+				h.log.Debug("wyzeapi thermostat poll failed", "mac", th.MAC, "err", err)
+			}
+			continue
+		}
+		therms[i] = updated
+		h.mu.Lock()
+		ent := h.thermostatEnts[updated.MAC]
+		h.mu.Unlock()
+		if ent != nil {
+			ent.applyThermostat(updated)
+		}
+	}
+
+	for i, s := range sensors {
+		if ctx.Err() != nil {
+			return
+		}
+		updated, err := h.client.UpdateSensor(ctx, s)
+		if err != nil {
+			if ctx.Err() == nil {
+				h.log.Debug("wyzeapi sensor poll failed", "mac", s.MAC, "err", err)
+			}
+			continue
+		}
+		sensors[i] = updated
+		h.mu.Lock()
+		ent := h.sensorEnts[updated.MAC]
+		h.mu.Unlock()
+		if ent != nil {
+			ent.applySensor(updated)
+		}
+	}
+
+	if hmsID != "" && hmsEnt != nil && ctx.Err() == nil {
+		if mode, err := h.client.GetHMSMode(ctx, hmsID); err == nil {
+			hmsEnt.applyMode(mode)
+		} else if ctx.Err() == nil {
+			h.log.Debug("wyzeapi HMS poll failed", "hms_id", hmsID, "err", err)
+		}
+	}
+
 	h.mu.Lock()
 	h.bulbs = bulbs
 	h.switches = plugs
@@ -362,6 +426,8 @@ func (h *hub) pollGeneral(ctx context.Context) {
 	h.cameras = cams
 	h.airPurifiers = aps
 	h.irrigations = irrs
+	h.thermostats = therms
+	h.sensors = sensors
 	h.mu.Unlock()
 }
 
@@ -428,6 +494,19 @@ func (h *hub) loadInitialDevices(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
+	therms, err := h.client.GetThermostats(ctx)
+	if err != nil {
+		return err
+	}
+	sensors, err := h.client.GetSensors(ctx)
+	if err != nil {
+		return err
+	}
+	hmsID, err := h.client.GetHMSID(ctx)
+	if err != nil {
+		h.log.Debug("wyzeapi: HMS subscription check failed", "err", err)
+		hmsID = ""
+	}
 	// Populate irrigation zones during setup so button/number entities are created for each enabled zone.
 	for i, irr := range irrs {
 		updated, err := h.client.UpdateIrrigation(ctx, irr)
@@ -446,6 +525,9 @@ func (h *hub) loadInitialDevices(ctx context.Context) error {
 	h.locks = locks
 	h.airPurifiers = aps
 	h.irrigations = irrs
+	h.thermostats = therms
+	h.sensors = sensors
+	h.hmsID = hmsID
 	h.mu.Unlock()
 	return nil
 }
@@ -470,6 +552,14 @@ func (h *hub) setupPlatform(ctx context.Context, domain string, p *entity.Platfo
 		return h.setupNumbers(ctx, p)
 	case sensor.Domain:
 		return h.setupSensors(ctx, p)
+	case climate.Domain:
+		return h.setupClimates(ctx, p)
+	case cover.Domain:
+		return h.setupCovers(ctx, p)
+	case alarmcontrolpanel.Domain:
+		return h.setupAlarmControlPanels(ctx, p)
+	case binarysensor.Domain:
+		return h.setupBinarySensors(ctx, p)
 	default:
 		return nil
 	}
@@ -566,6 +656,8 @@ func Register(o Options) {
 				}
 				return &core.ConfigEntryNotReady{Err: fmt.Errorf("wyzeapi: unable to connect: %w", err)}
 			}
+
+			cli.SetLocalBulbControl(dataBool(entry.Options(), ConfBulbLocalControl, DefaultBulbLocalControl))
 
 			h := newHub(o, entry, cli)
 			if err := h.loadInitialDevices(ctx); err != nil {

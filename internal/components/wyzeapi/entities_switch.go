@@ -328,7 +328,7 @@ func (s *wyzeCameraPowerSwitch) applyCamera(cam wyze.Camera) {
 		}
 		tags := pyval.NewList()
 		tags.Items = append(tags.Items, ev.TagList...)
-		s.hub.hass.Bus.Fire(WyzeCameraEvent, pyval.DictOf(
+		_ = s.hub.hass.Bus.Fire(WyzeCameraEvent, pyval.DictOf(
 			"device_name", cam.Nickname,
 			"device_mac", cam.MAC,
 			"ai_tag_list", aiTags,

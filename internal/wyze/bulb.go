@@ -1,8 +1,14 @@
 package wyze
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
 	"strconv"
+	"strings"
 )
 
 // Bulb represents a Wyze bulb, mesh bulb, or lightstrip.
@@ -26,6 +32,7 @@ func NewBulb(dev Device) Bulb {
 	b := Bulb{
 		Device:    dev,
 		IP:        strVal(dev.DeviceParams["ip"]),
+		ENR:       strVal(dev.Raw["enr"]),
 		ColorTemp: 1800,
 	}
 	if dev.Type() == DeviceTypeMeshLight || dev.Type() == DeviceTypeLightStrip {
@@ -100,8 +107,71 @@ func (c *Client) UpdateBulb(ctx context.Context, b Bulb) (Bulb, error) {
 	return b, nil
 }
 
+func (c *Client) useLocalBulb(b Bulb) bool {
+	if b.IP == "" || b.ENR == "" || b.CloudFallback {
+		return false
+	}
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.localBulbControl && !c.bulbCloudFallback[b.MAC]
+}
+
+func (c *Client) localBulbCommand(ctx context.Context, b Bulb, plist []PIDPair) error {
+	characteristics := map[string]any{
+		"mac":   strings.ToUpper(b.MAC),
+		"index": "1",
+		"ts":    strconv.FormatInt(c.auth.nowMillis(), 10),
+		"plist": plist,
+	}
+	charJSON, err := json.Marshal(characteristics)
+	if err != nil {
+		return err
+	}
+	enc, err := Encrypt(b.ENR, string(charJSON))
+	if err != nil {
+		return err
+	}
+	payload := map[string]any{
+		"request":         "set_status",
+		"isSendQueue":     0,
+		"characteristics": enc,
+	}
+	raw, err := json.Marshal(payload)
+	if err != nil {
+		return err
+	}
+	body := strings.ReplaceAll(string(raw), `\\`, `\`)
+
+	c.mu.Lock()
+	urlFn := c.localBulbURL
+	httpClient := c.localHTTPClient
+	c.mu.Unlock()
+
+	var target string
+	if urlFn != nil {
+		target = urlFn(b.IP)
+	} else {
+		target = fmt.Sprintf("http://%s:88/device_request", b.IP)
+	}
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, target, bytes.NewBufferString(body))
+	if err != nil {
+		return err
+	}
+	resp, err := httpClient.Do(req)
+	if err != nil {
+		// Mirror wyzeapy: fall back to cloud and remember fallback for this bulb.
+		c.mu.Lock()
+		c.bulbCloudFallback[b.MAC] = true
+		c.mu.Unlock()
+		return c.RunActionList(ctx, b.Device, plist)
+	}
+	_, _ = io.Copy(io.Discard, resp.Body)
+	_ = resp.Body.Close()
+	return nil
+}
+
 // TurnOnBulb powers on a bulb with optional extra property pairs (brightness, color_temp, color, etc.).
-// shortcut: local bulb UDP control is not implemented; commands always use Wyze cloud endpoints.
 func (c *Client) TurnOnBulb(ctx context.Context, b Bulb, options ...PIDPair) error {
 	plist := make([]PIDPair, 0, 1+len(options))
 	plist = append(plist, CreatePIDPair(PropOn, "1"))
@@ -112,6 +182,9 @@ func (c *Client) TurnOnBulb(ctx context.Context, b Bulb, options ...PIDPair) err
 		// Power (P3) is only honored via the bulk device_list endpoint on current firmware.
 		return c.SetDeviceListPropertyList(ctx, b.Device, plist)
 	case DeviceTypeMeshLight:
+		if c.useLocalBulb(b) {
+			return c.localBulbCommand(ctx, b, plist)
+		}
 		// Sun match for mesh bulbs needs to be set via SetPropertyList.
 		rest := make([]PIDPair, 0, len(plist))
 		for _, item := range plist {
@@ -125,19 +198,24 @@ func (c *Client) TurnOnBulb(ctx context.Context, b Bulb, options ...PIDPair) err
 		}
 		return c.RunActionList(ctx, b.Device, rest)
 	case DeviceTypeLightStrip:
+		if c.useLocalBulb(b) {
+			return c.localBulbCommand(ctx, b, plist)
+		}
 		return c.RunActionList(ctx, b.Device, plist)
 	}
 	return nil
 }
 
 // TurnOffBulb powers off a bulb.
-// shortcut: local bulb UDP control is not implemented; commands always use Wyze cloud endpoints.
 func (c *Client) TurnOffBulb(ctx context.Context, b Bulb) error {
 	plist := []PIDPair{CreatePIDPair(PropOn, "0")}
 	switch b.Type() {
 	case DeviceTypeLight:
 		return c.SetDeviceListPropertyList(ctx, b.Device, plist)
 	case DeviceTypeMeshLight, DeviceTypeLightStrip:
+		if c.useLocalBulb(b) {
+			return c.localBulbCommand(ctx, b, plist)
+		}
 		return c.RunActionList(ctx, b.Device, plist)
 	}
 	return nil
@@ -150,6 +228,9 @@ func (c *Client) SetBulbColorTemp(ctx context.Context, b Bulb, colorTemp int) er
 	case DeviceTypeLight:
 		return c.SetPropertyList(ctx, b.Device, plist)
 	case DeviceTypeMeshLight, DeviceTypeLightStrip:
+		if c.useLocalBulb(b) {
+			return c.localBulbCommand(ctx, b, plist)
+		}
 		return c.RunActionList(ctx, b.Device, plist)
 	}
 	return nil
@@ -160,6 +241,9 @@ func (c *Client) SetBulbColor(ctx context.Context, b Bulb, hexColor string) erro
 	plist := []PIDPair{CreatePIDPair(PropColor, hexColor)}
 	switch b.Type() {
 	case DeviceTypeMeshLight, DeviceTypeLightStrip:
+		if c.useLocalBulb(b) {
+			return c.localBulbCommand(ctx, b, plist)
+		}
 		return c.RunActionList(ctx, b.Device, plist)
 	}
 	return nil
@@ -172,6 +256,9 @@ func (c *Client) SetBulbBrightness(ctx context.Context, b Bulb, brightness int) 
 	case DeviceTypeLight:
 		return c.SetPropertyList(ctx, b.Device, plist)
 	case DeviceTypeMeshLight, DeviceTypeLightStrip:
+		if c.useLocalBulb(b) {
+			return c.localBulbCommand(ctx, b, plist)
+		}
 		return c.RunActionList(ctx, b.Device, plist)
 	}
 	return nil

@@ -4,8 +4,12 @@
 package wyzeapi
 
 import (
+	"github.com/gonzalop/hago/internal/components/alarmcontrolpanel"
+	"github.com/gonzalop/hago/internal/components/binarysensor"
 	"github.com/gonzalop/hago/internal/components/button"
 	"github.com/gonzalop/hago/internal/components/camera"
+	"github.com/gonzalop/hago/internal/components/climate"
+	"github.com/gonzalop/hago/internal/components/cover"
 	"github.com/gonzalop/hago/internal/components/fan"
 	"github.com/gonzalop/hago/internal/components/light"
 	"github.com/gonzalop/hago/internal/components/lock"
@@ -43,14 +47,17 @@ const (
 )
 
 // supportedPlatforms are the entity platforms forwarded by wyzeapi.
-// shortcut: climate, cover, alarm_control_panel, and binary_sensor are deferred to Phase 3.
 var supportedPlatforms = []string{
 	light.Domain,
 	switchcomp.Domain,
 	fan.Domain,
 	lock.Domain,
+	climate.Domain,
+	alarmcontrolpanel.Domain,
 	sensor.Domain,
+	binarysensor.Domain,
 	siren.Domain,
+	cover.Domain,
 	number.Domain,
 	button.Domain,
 	camera.Domain,

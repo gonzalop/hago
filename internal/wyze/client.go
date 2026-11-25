@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"maps"
+	"net/http"
 	"strings"
 	"sync"
 	"time"
@@ -20,6 +21,10 @@ type Client struct {
 	devices           []Device
 	lastUpdated       time.Time
 	minUpdateInterval time.Duration
+	localBulbControl  bool
+	bulbCloudFallback map[string]bool
+	localBulbURL      func(ip string) string
+	localHTTPClient   *http.Client
 
 	// Endpoint base URLs (overridable in tests).
 	apiURL          string
@@ -39,6 +44,8 @@ func NewClient(auth *AuthLib) *Client {
 	return &Client{
 		auth:              auth,
 		minUpdateInterval: defaultMinUpdateInterval,
+		bulbCloudFallback: make(map[string]bool),
+		localHTTPClient:   &http.Client{Timeout: 3 * time.Second},
 		apiURL:            auth.apiURL,
 		platformURL:       DefaultPlatformURL,
 		deviceMgmtURL:     DefaultDeviceMgmtURL,
@@ -55,6 +62,22 @@ func NewClient(auth *AuthLib) *Client {
 // Auth returns the underlying AuthLib.
 func (c *Client) Auth() *AuthLib {
 	return c.auth
+}
+
+// SetLocalBulbControl enables or disables LAN HTTP (:88) control for mesh
+// bulbs and lightstrips, resetting any per-bulb cloud fallback state.
+func (c *Client) SetLocalBulbControl(enabled bool) {
+	c.mu.Lock()
+	c.localBulbControl = enabled
+	c.bulbCloudFallback = make(map[string]bool)
+	c.mu.Unlock()
+}
+
+// SetLocalBulbURL overrides the LAN bulb endpoint URL builder (useful in tests).
+func (c *Client) SetLocalBulbURL(fn func(ip string) string) {
+	c.mu.Lock()
+	c.localBulbURL = fn
+	c.mu.Unlock()
 }
 
 // SetAllBaseURLs overrides every Wyze API base URL on c (useful in tests).

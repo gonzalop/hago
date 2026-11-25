@@ -24,13 +24,7 @@ func newServicesTestClient(t *testing.T, handler http.HandlerFunc) (*Client, *ht
 		t.Fatal(err)
 	}
 	c := NewClient(auth)
-	c.platformURL = srv.URL
-	c.deviceMgmtURL = srv.URL
-	c.subscriptionURL = srv.URL
-	c.lockURL = srv.URL
-	c.siriusURL = srv.URL
-	c.earthURL = srv.URL
-	c.lockwoodURL = srv.URL
+	c.SetAllBaseURLs(srv.URL)
 	return c, srv
 }
 
@@ -357,5 +351,209 @@ func TestLockAirPurifierAndIrrigationServices(t *testing.T) {
 	irr, err := c.UpdateIrrigation(ctx, irrs[0])
 	if err != nil || !irr.Available || irr.RSSI != -55 || irr.IP != "10.0.0.5" || len(irr.Zones) != 1 || irr.Zones[0].Name != "Front Yard" {
 		t.Fatalf("UpdateIrrigation: %+v err=%v", irr, err)
+	}
+}
+
+func TestThermostatHMSSensorServices(t *testing.T) {
+	var setProps []string
+	var hmsActions []string
+
+	c, _ := newServicesTestClient(t, func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/app/v2/home_page/get_object_list":
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"code": "1",
+				"data": map[string]any{
+					"device_list": []map[string]any{
+						{
+							"product_type":  "Thermostat",
+							"product_model": "CO_EA1",
+							"mac":           "THERMO01",
+							"nickname":      "Hallway",
+							"device_params": map[string]any{},
+						},
+						{
+							"product_type":  "ContactSensor",
+							"product_model": "DWS3U",
+							"mac":           "CONTACT01",
+							"nickname":      "Back Door",
+							"device_params": map[string]any{"open_close_state": 1},
+						},
+						{
+							"product_type":  "MotionSensor",
+							"product_model": "PIR3U",
+							"mac":           "MOTION01",
+							"nickname":      "Entry Motion",
+							"device_params": map[string]any{"motion_state": 0},
+						},
+					},
+				},
+			})
+		case "/plugin/earth/get_iot_prop":
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"code": 1,
+				"data": map[string]any{
+					"props": map[string]any{
+						"temp_unit":        "F",
+						"cool_sp":          "73",
+						"heat_sp":          "67",
+						"fan_mode":         "on",
+						"mode_sys":         "heat",
+						"current_scenario": "sleep",
+						"temperature":      "69.5",
+						"humidity":         "44",
+						"iot_state":        "connected",
+						"working_state":    "heating",
+					},
+				},
+			})
+		case "/plugin/earth/set_iot_prop_by_topic":
+			var body map[string]any
+			_ = json.NewDecoder(r.Body).Decode(&body)
+			setProps = append(setProps, strVal(body["props"]))
+			_ = json.NewEncoder(w).Encode(map[string]any{"code": 1})
+		case "/platform/v2/membership/get_plan_binding_list_by_user":
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"message": "ok",
+				"data": []map[string]any{
+					{"deviceList": []map[string]any{{"device_id": "hms-123"}}},
+				},
+			})
+		case "/api/v1/monitoring/v1/profile/state-status":
+			_ = json.NewEncoder(w).Encode(map[string]any{"message": "home"})
+		case "/api/v1/reme-alarm":
+			hmsActions = append(hmsActions, "disable_reme")
+			_ = json.NewEncoder(w).Encode(map[string]any{"message": "ok"})
+		case "/api/v1/monitoring/v1/profile/active":
+			hmsActions = append(hmsActions, "active")
+			_ = json.NewEncoder(w).Encode(map[string]any{"message": "ok"})
+		default:
+			_ = json.NewEncoder(w).Encode(map[string]any{"code": "1"})
+		}
+	})
+
+	ctx := context.Background()
+
+	therms, err := c.GetThermostats(ctx)
+	if err != nil || len(therms) != 1 {
+		t.Fatalf("GetThermostats: len=%d err=%v", len(therms), err)
+	}
+	th, err := c.UpdateThermostat(ctx, therms[0])
+	if err != nil || !th.Available || th.CoolSetPoint != 73 || th.HeatSetPoint != 67 ||
+		th.HVACMode != ThermostatHVACHeat || th.FanMode != ThermostatFanOn ||
+		th.Preset != ThermostatPresetSleep || th.Temperature != 69.5 || th.Humidity != 44 ||
+		th.HVACState != ThermostatStateHeating {
+		t.Fatalf("UpdateThermostat: %+v err=%v", th, err)
+	}
+	if err := c.SetThermostatHeatPoint(ctx, th.Device, 70); err != nil {
+		t.Fatalf("SetThermostatHeatPoint: %v", err)
+	}
+	if err := c.SetThermostatCoolPoint(ctx, th.Device, 76); err != nil {
+		t.Fatalf("SetThermostatCoolPoint: %v", err)
+	}
+	if err := c.SetThermostatHVACMode(ctx, th.Device, ThermostatHVACAuto); err != nil {
+		t.Fatalf("SetThermostatHVACMode: %v", err)
+	}
+	if err := c.SetThermostatFanMode(ctx, th.Device, ThermostatFanAuto); err != nil {
+		t.Fatalf("SetThermostatFanMode: %v", err)
+	}
+	if err := c.SetThermostatPreset(ctx, th.Device, ThermostatPresetAway); err != nil {
+		t.Fatalf("SetThermostatPreset: %v", err)
+	}
+	if len(setProps) != 5 {
+		t.Fatalf("expected 5 set_iot_prop calls, got %d", len(setProps))
+	}
+
+	hmsID, err := c.GetHMSID(ctx)
+	if err != nil || hmsID != "hms-123" {
+		t.Fatalf("GetHMSID: %q err=%v", hmsID, err)
+	}
+	mode, err := c.GetHMSMode(ctx, hmsID)
+	if err != nil || mode != HMSModeHome {
+		t.Fatalf("GetHMSMode: %q err=%v", mode, err)
+	}
+	if err := c.SetHMSMode(ctx, hmsID, HMSModeDisarmed); err != nil {
+		t.Fatalf("SetHMSMode(disarm): %v", err)
+	}
+	if err := c.SetHMSMode(ctx, hmsID, HMSModeAway); err != nil {
+		t.Fatalf("SetHMSMode(away): %v", err)
+	}
+	if len(hmsActions) != 3 || hmsActions[0] != "disable_reme" {
+		t.Fatalf("hmsActions = %v", hmsActions)
+	}
+
+	sensors, err := c.GetSensors(ctx)
+	if err != nil || len(sensors) != 2 {
+		t.Fatalf("GetSensors: len=%d err=%v", len(sensors), err)
+	}
+	s0, err := c.UpdateSensor(ctx, sensors[0])
+	if err != nil || !s0.Detected {
+		t.Fatalf("UpdateSensor(contact): %+v err=%v", s0, err)
+	}
+	s1, err := c.UpdateSensor(ctx, sensors[1])
+	if err != nil || s1.Detected {
+		t.Fatalf("UpdateSensor(motion): %+v err=%v", s1, err)
+	}
+}
+
+func TestLocalBulbControlAndFallback(t *testing.T) {
+	var localHits, cloudHits int
+	localSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		localHits++
+		var body map[string]any
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			t.Errorf("decode local bulb body: %v", err)
+		}
+		if body["request"] != "set_status" {
+			t.Errorf("request = %v, want set_status", body["request"])
+		}
+		enc, _ := body["characteristics"].(string)
+		plain, err := Decrypt("0123456789abcdef", enc)
+		if err != nil || !strings.Contains(plain, `"mac":"MESH01"`) {
+			t.Errorf("decrypted characteristics = %q err=%v", plain, err)
+		}
+		_, _ = w.Write([]byte(`{"result":1}`))
+	}))
+	defer localSrv.Close()
+
+	c, _ := newServicesTestClient(t, func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/app/v2/auto/run_action_list" {
+			cloudHits++
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{"code": "1"})
+	})
+	c.SetLocalBulbControl(true)
+	c.SetLocalBulbURL(func(string) string { return localSrv.URL })
+
+	bulb := NewBulb(Device{
+		ProductType:  string(DeviceTypeMeshLight),
+		ProductModel: "WLPA19C",
+		MAC:          "mesh01",
+		Nickname:     "Color Bulb",
+		DeviceParams: map[string]any{"ip": "192.168.1.50"},
+		Raw:          map[string]any{"enr": "0123456789abcdef"},
+	})
+
+	ctx := context.Background()
+	if err := c.TurnOnBulb(ctx, bulb); err != nil {
+		t.Fatalf("TurnOnBulb local: %v", err)
+	}
+	if localHits != 1 || cloudHits != 0 {
+		t.Fatalf("hits after local on: local=%d cloud=%d", localHits, cloudHits)
+	}
+
+	// Shut down local server to verify automatic cloud fallback and sticky fallback.
+	localSrv.Close()
+	if err := c.TurnOffBulb(ctx, bulb); err != nil {
+		t.Fatalf("TurnOffBulb fallback: %v", err)
+	}
+	if cloudHits != 1 {
+		t.Fatalf("expected 1 cloud fallback hit, got %d", cloudHits)
+	}
+	if err := c.SetBulbBrightness(ctx, bulb, 50); err != nil {
+		t.Fatalf("SetBulbBrightness after fallback: %v", err)
+	}
+	if cloudHits != 2 {
+		t.Fatalf("expected 2 cloud hits after sticky fallback, got %d", cloudHits)
 	}
 }

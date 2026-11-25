@@ -9,8 +9,12 @@ import (
 	"testing"
 	"time"
 
+	"github.com/gonzalop/hago/internal/components/alarmcontrolpanel"
+	"github.com/gonzalop/hago/internal/components/binarysensor"
 	"github.com/gonzalop/hago/internal/components/button"
 	"github.com/gonzalop/hago/internal/components/camera"
+	"github.com/gonzalop/hago/internal/components/climate"
+	"github.com/gonzalop/hago/internal/components/cover"
 	"github.com/gonzalop/hago/internal/components/fan"
 	"github.com/gonzalop/hago/internal/components/light"
 	"github.com/gonzalop/hago/internal/components/lock"
@@ -35,6 +39,9 @@ type fakeWyzeServer struct {
 	lockActions   []string
 	fanModes      []string
 	bulbCalls     int
+	thermoCalls   int
+	garageCalls   int
+	hmsCalls      int
 }
 
 func newFakeWyzeServer(t *testing.T) *fakeWyzeServer {
@@ -117,6 +124,40 @@ func newFakeWyzeServer(t *testing.T) *fakeWyzeServer {
 							"mac":           "IRR1",
 							"nickname":      "Sprinkler",
 						},
+						{
+							"product_type":  "Camera",
+							"product_model": "WYZE_CAKP2JFUS",
+							"mac":           "GARAGECAM1",
+							"nickname":      "Garage Cam",
+							"device_params": map[string]any{"dongle_product_model": "HL_CGDC"},
+						},
+						{
+							"product_type":  "Thermostat",
+							"product_model": "CO_EA1",
+							"mac":           "THERMO1",
+							"nickname":      "Hallway Thermostat",
+						},
+						{
+							"product_type":  "MotionSensor",
+							"product_model": "PIR3U",
+							"mac":           "MOTION1",
+							"nickname":      "Entry Motion",
+							"device_params": map[string]any{"motion_state": 1},
+						},
+						{
+							"product_type":  "ContactSensor",
+							"product_model": "DWS3U",
+							"mac":           "CONTACT1",
+							"nickname":      "Back Door",
+							"device_params": map[string]any{"open_close_state": 0},
+						},
+						{
+							"product_type":  "LeakSensor",
+							"product_model": "WS3U",
+							"mac":           "LEAK1",
+							"nickname":      "Basement Leak",
+							"device_params": map[string]any{"ws_detect_state": 1},
+						},
 					},
 				},
 			})
@@ -141,6 +182,29 @@ func newFakeWyzeServer(t *testing.T) *fakeWyzeServer {
 				"code": "1",
 				"data": map[string]any{"event_list": []any{}},
 			})
+		case "/app/v2/auto/run_action":
+			var body map[string]any
+			_ = json.NewDecoder(r.Body).Decode(&body)
+			if body["action_key"] == "garage_door_trigger" {
+				f.mu.Lock()
+				f.garageCalls++
+				f.mu.Unlock()
+			}
+			_ = json.NewEncoder(w).Encode(map[string]any{"code": "1"})
+		case "/platform/v2/membership/get_plan_binding_list_by_user":
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"message": "ok",
+				"data": []map[string]any{
+					{"deviceList": []map[string]any{{"device_id": "hms-999"}}},
+				},
+			})
+		case "/api/v1/monitoring/v1/profile/state-status":
+			_ = json.NewEncoder(w).Encode(map[string]any{"message": "home"})
+		case "/api/v1/reme-alarm", "/api/v1/monitoring/v1/profile/active":
+			f.mu.Lock()
+			f.hmsCalls++
+			f.mu.Unlock()
+			_ = json.NewEncoder(w).Encode(map[string]any{"message": "ok"})
 		case "/app/v2/device_list/set_property_list":
 			f.mu.Lock()
 			f.bulbCalls++
@@ -177,6 +241,26 @@ func newFakeWyzeServer(t *testing.T) *fakeWyzeServer {
 			f.mu.Unlock()
 			_ = json.NewEncoder(w).Encode(map[string]any{"ErrNo": 0})
 		case "/plugin/earth/get_iot_prop":
+			if r.URL.Query().Get("did") == "THERMO1" {
+				_ = json.NewEncoder(w).Encode(map[string]any{
+					"code": 1,
+					"data": map[string]any{
+						"props": map[string]any{
+							"temp_unit":        "F",
+							"cool_sp":          "74",
+							"heat_sp":          "66",
+							"fan_mode":         "auto",
+							"mode_sys":         "heat",
+							"current_scenario": "home",
+							"temperature":      "68.5",
+							"humidity":         "42",
+							"iot_state":        "connected",
+							"working_state":    "heating",
+						},
+					},
+				})
+				return
+			}
 			_ = json.NewEncoder(w).Encode(map[string]any{
 				"code": 1,
 				"data": map[string]any{
@@ -189,7 +273,11 @@ func newFakeWyzeServer(t *testing.T) *fakeWyzeServer {
 		case "/plugin/earth/set_iot_prop_by_topic":
 			var body map[string]any
 			_ = json.NewDecoder(r.Body).Decode(&body)
-			if props, ok := body["props"].(map[string]any); ok {
+			if body["did"] == "THERMO1" {
+				f.mu.Lock()
+				f.thermoCalls++
+				f.mu.Unlock()
+			} else if props, ok := body["props"].(map[string]any); ok {
 				if m, ok := props["fan_mode"].(string); ok {
 					f.mu.Lock()
 					f.fanModes = append(f.fanModes, m)
@@ -266,6 +354,10 @@ func setupWyzeTestEnv(t *testing.T, srv *fakeWyzeServer) (*core.Hass, *configent
 	button.Setup(em)
 	number.Setup(em)
 	sensor.Setup(em)
+	climate.Setup(em)
+	cover.Setup(em)
+	alarmcontrolpanel.Setup(em)
+	binarysensor.Setup(em)
 
 	ce.Attach(configentries.Env{
 		Registries: reg,
@@ -490,5 +582,118 @@ func TestWyzeAPIConfigAndOptionsFlow(t *testing.T) {
 	}
 	if optRes.Type != flow.CreateEntry {
 		t.Fatalf("got options result %+v, want create_entry", optRes)
+	}
+}
+
+func TestWyzeAPIPhase3PlatformsAndServices(t *testing.T) {
+	srv := newFakeWyzeServer(t)
+	h, ce, reg := setupWyzeTestEnv(t, srv)
+
+	res, err := ce.Flows().Init(Domain, pyval.DictOf("source", configentries.SourceUser), nil)
+	if err != nil {
+		t.Fatalf("Flows.Init: %v", err)
+	}
+	res, err = ce.Flows().Configure(res.FlowID, pyval.DictOf(
+		ConfUsername, "user@example.com",
+		ConfPassword, "secret",
+		ConfKeyID, "key-1",
+		ConfAPIKey, "api-1",
+	))
+	if err != nil || res.Type != flow.CreateEntry {
+		t.Fatalf("Configure: res=%+v err=%v", res, err)
+	}
+	ce.Wait()
+	entries := ce.Entries(Domain, false, false)
+	if len(entries) != 1 {
+		t.Fatalf("expected 1 entry, got %d", len(entries))
+	}
+	t.Cleanup(func() { _, _ = ce.Unload(context.Background(), entries[0].EntryID) })
+
+	findByUID := func(platform, uid string) string {
+		t.Helper()
+		eid := reg.Entities.GetEntityID(platform, Domain, uid)
+		if eid == "" {
+			t.Fatalf("entity not found: platform=%s unique_id=%s", platform, uid)
+		}
+		return eid
+	}
+
+	// Verify unique IDs and initial states for Phase 3 platforms.
+	thermoID := findByUID(climate.Domain, "THERMO1")
+	coverID := findByUID(cover.Domain, "GARAGECAM1_GarageDoor")
+	alarmID := findByUID(alarmcontrolpanel.Domain, "hms-999")
+	motionID := findByUID(binarysensor.Domain, "MOTION1-motion")
+	contactID := findByUID(binarysensor.Domain, "CONTACT1-motion")
+	leakID := findByUID(binarysensor.Domain, "LEAK1-motion")
+
+	waitForState(t, h, thermoID, climate.HVACHeat)
+	waitForState(t, h, coverID, "open")
+	waitForState(t, h, alarmID, alarmcontrolpanel.StateArmedHome)
+	waitForState(t, h, motionID, "on")
+	waitForState(t, h, contactID, "off")
+	waitForState(t, h, leakID, "on")
+
+	// Climate services (Hass test instance uses °C, entity converts to native °F).
+	ctx := context.Background()
+	if _, err := h.Services.Call(ctx, climate.Domain, climate.ServiceSetTemperature, pyval.DictOf(
+		"entity_id", thermoID,
+		climate.AttrTemperature, float64(21),
+	), core.CallOptions{Blocking: true}); err != nil {
+		t.Fatalf("climate.set_temperature: %v", err)
+	}
+	if _, err := h.Services.Call(ctx, climate.Domain, climate.ServiceSetHVACMode, pyval.DictOf(
+		"entity_id", thermoID,
+		climate.AttrHVACMode, climate.HVACAuto,
+	), core.CallOptions{Blocking: true}); err != nil {
+		t.Fatalf("climate.set_hvac_mode: %v", err)
+	}
+	if _, err := h.Services.Call(ctx, climate.Domain, climate.ServiceSetFanMode, pyval.DictOf(
+		"entity_id", thermoID,
+		climate.AttrFanMode, climateFanOn,
+	), core.CallOptions{Blocking: true}); err != nil {
+		t.Fatalf("climate.set_fan_mode: %v", err)
+	}
+	if _, err := h.Services.Call(ctx, climate.Domain, climate.ServiceSetPresetMode, pyval.DictOf(
+		"entity_id", thermoID,
+		climate.AttrPresetMode, climatePresetAway,
+	), core.CallOptions{Blocking: true}); err != nil {
+		t.Fatalf("climate.set_preset_mode: %v", err)
+	}
+
+	// Cover services.
+	if _, err := h.Services.Call(ctx, cover.Domain, "open_cover", pyval.DictOf(
+		"entity_id", coverID,
+	), core.CallOptions{Blocking: true}); err != nil {
+		t.Fatalf("cover.open_cover: %v", err)
+	}
+	if _, err := h.Services.Call(ctx, cover.Domain, "close_cover", pyval.DictOf(
+		"entity_id", coverID,
+	), core.CallOptions{Blocking: true}); err != nil {
+		t.Fatalf("cover.close_cover: %v", err)
+	}
+
+	// Alarm control panel services.
+	if _, err := h.Services.Call(ctx, alarmcontrolpanel.Domain, alarmcontrolpanel.ServiceAlarmArmAway, pyval.DictOf(
+		"entity_id", alarmID,
+	), core.CallOptions{Blocking: true}); err != nil {
+		t.Fatalf("alarm_arm_away: %v", err)
+	}
+	if _, err := h.Services.Call(ctx, alarmcontrolpanel.Domain, alarmcontrolpanel.ServiceAlarmDisarm, pyval.DictOf(
+		"entity_id", alarmID,
+	), core.CallOptions{Blocking: true}); err != nil {
+		t.Fatalf("alarm_disarm: %v", err)
+	}
+
+	srv.mu.Lock()
+	thermoCalls, garageCalls, hmsCalls := srv.thermoCalls, srv.garageCalls, srv.hmsCalls
+	srv.mu.Unlock()
+	if thermoCalls != 4 {
+		t.Fatalf("thermoCalls = %d, want 4", thermoCalls)
+	}
+	if garageCalls != 2 {
+		t.Fatalf("garageCalls = %d, want 2", garageCalls)
+	}
+	if hmsCalls != 3 { // arm_away (1) + disarm (disable_reme + active = 2)
+		t.Fatalf("hmsCalls = %d, want 3", hmsCalls)
 	}
 }
