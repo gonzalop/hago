@@ -60,6 +60,7 @@ notify
 water_heater
 image
 vacuum
+weather
 
 # Stage 3 helpers
 input_boolean
@@ -103,3 +104,4 @@ hardware
 rest
 statistics
 sun
+nws

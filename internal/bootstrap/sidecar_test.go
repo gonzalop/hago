@@ -70,7 +70,7 @@ func TestSidecarCheckConfigBootstrapAndRestartPersistence(t *testing.T) {
 				},
 				"weather.local": map[string]any{
 					"s": "cloudy",
-					"a": map[string]any{"friendly_name": "Local Weather", "temperature": 19},
+					"a": map[string]any{"friendly_name": "Local Weather", "temperature": 19, "supported_features": 2},
 				},
 			},
 		}}, nil

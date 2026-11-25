@@ -117,6 +117,7 @@ var supportedConfigEntryDomains = map[string]bool{
 	"group":      true,
 	"mobile_app": true,
 	"mqtt":       true,
+	"nws":        true,
 	"sun":        true,
 	"template":   true,
 	"zwave_js":   true,

@@ -68,6 +68,7 @@ var defaultExcludedPlatforms = map[string]bool{
 	"mobile_app":              true,
 	"mqtt":                    true,
 	"network":                 true,
+	"nws":                     true,
 	"onboarding":              true,
 	"persistent_notification": true,
 	"person":                  true,

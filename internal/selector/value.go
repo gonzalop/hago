@@ -358,6 +358,13 @@ var values = map[string]func(cfg *pyval.Dict) schema.Validator{
 		}
 	},
 	"text": func(cfg *pyval.Dict) schema.Validator { return single(flag(cfg, "multiple"), schema.Str) },
+	"location": func(*pyval.Dict) schema.Validator {
+		return schema.NewDict(schema.PreventExtra,
+			schema.F(schema.Required("latitude"), schema.CoerceFloat),
+			schema.F(schema.Required("longitude"), schema.CoerceFloat),
+			schema.F(schema.Optional("radius"), schema.CoerceFloat),
+		).Validate
+	},
 	"unit_of_measurement": func(cfg *pyval.Dict) schema.Validator {
 		var valid []any
 		limited := false

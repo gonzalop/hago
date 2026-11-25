@@ -135,6 +135,12 @@ var enums = map[string]map[string]any{
 		"AWAY_MODE":          waterheater.FeatureAwayMode,
 		"ON_OFF":             waterheater.FeatureOnOff,
 	},
+	// weather features (weather imports wsapi, which imports this package).
+	"weather.WeatherEntityFeature": {
+		"FORECAST_DAILY":       int64(1),
+		"FORECAST_HOURLY":      int64(2),
+		"FORECAST_TWICE_DAILY": int64(4),
+	},
 	"light.ColorMode": func() map[string]any {
 		m := map[string]any{}
 		for v, name := range light.ColorModeNames {
@@ -368,6 +374,9 @@ func init() {
 	selectors["action"] = configSchema()
 	selectors["template"] = configSchema()
 	selectors["file"] = configSchema(f(schema.Required("accept"), schema.Str))
+	selectors["location"] = configSchema(
+		f(opt("radius"), schema.Boolean),
+		f(opt("icon"), schema.Str))
 	selectors["device"] = configSchema(
 		f(opt("integration"), schema.Str), f(opt("manufacturer"), schema.Str), f(opt("model"), schema.Str),
 		f(opt("entity"), schema.All(schema.EnsureList, schema.ListOf(schema.NewDict(schema.PreventExtra, entityFilter...).Validate))),

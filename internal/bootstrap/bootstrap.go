@@ -57,6 +57,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/mqtt"
 	"github.com/gonzalop/hago/internal/components/network"
 	"github.com/gonzalop/hago/internal/components/notify"
+	"github.com/gonzalop/hago/internal/components/nws"
 	"github.com/gonzalop/hago/internal/components/onboarding"
 	"github.com/gonzalop/hago/internal/components/persistentnotification"
 	"github.com/gonzalop/hago/internal/components/person"
@@ -80,6 +81,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/timer"
 	tracecomp "github.com/gonzalop/hago/internal/components/trace"
 	"github.com/gonzalop/hago/internal/components/vacuum"
+	"github.com/gonzalop/hago/internal/components/weather"
 	"github.com/gonzalop/hago/internal/components/webhook"
 	"github.com/gonzalop/hago/internal/components/zeroconf"
 	"github.com/gonzalop/hago/internal/components/zone"
@@ -364,6 +366,7 @@ func Start(o Options) (*Instance, error) {
 		camera.RegisterAPI(m, srv, in.WS, o.Log, sidecarHTTPFallback)
 		image.RegisterAPI(m, srv, o.Log, image.SidecarHTTPFallback(sidecarHTTPFallback))
 		vacuum.RegisterAPI(m, in.WS)
+		weather.RegisterAPI(m, in.WS)
 		ob, err := onboarding.Load(h, am)
 		if err != nil {
 			in.Stop(context.Background())
@@ -898,6 +901,14 @@ func Start(o Options) (*Instance, error) {
 		if autoCreateSun || len(entries.Entries(suncomp.Domain, false, false)) > 0 {
 			extra = append(extra, suncomp.Domain)
 		}
+		nws.Register(nws.Options{
+			Hass:          h,
+			Config:        cfg,
+			Registries:    reg,
+			ConfigEntries: entries,
+			Log:           o.Log,
+			Offline:       o.Offline,
+		})
 		if o.UpdateCheck || o.UpdateApply {
 			var backupFn func(context.Context) error
 			if in.Backup != nil {

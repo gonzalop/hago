@@ -47,6 +47,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/vacuum"
 	"github.com/gonzalop/hago/internal/components/valve"
 	"github.com/gonzalop/hago/internal/components/waterheater"
+	"github.com/gonzalop/hago/internal/components/weather"
 	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/metadata"
@@ -87,6 +88,7 @@ var Domains = map[string]func(*entity.Manager) *entity.Component{
 	vacuum.Domain:            vacuum.Setup,
 	valve.Domain:             valve.Setup,
 	waterheater.Domain:       waterheater.Setup,
+	weather.Domain:           weather.Setup,
 }
 
 // Dependencies are the integrations a domain in Domains sets up first
