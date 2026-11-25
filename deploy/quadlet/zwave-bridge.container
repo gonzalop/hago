@@ -1,0 +1,30 @@
+[Unit]
+Description=UNIX socket bridge for hago-zwave-js-ui
+BindsTo=zwave-js-ui.service
+PartOf=zwave-js-ui.service
+After=zwave-js-ui.service
+
+[Container]
+Image=localhost/hago:latest
+ContainerName=hago-zwave-bridge
+Exec=bridge -mode 0600 unix:///run/zwave/zwave.sock 127.0.0.1:3000
+
+# Share hago-zwave-js-ui's Network=none namespace so we can reach its loopback
+# :3000 without giving either container external network access or host TCP ports.
+Network=container:hago-zwave-js-ui
+
+ReadOnly=true
+NoNewPrivileges=true
+DropCapability=ALL
+
+# Shared with hago.container (lowercase :z for shared SELinux label).
+# Keep the host directory 0700 owned by the hago user so only hago can connect.
+Volume=%h/.local/share/hago/zwave-run:/run/zwave:z
+
+[Service]
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=15
+
+[Install]
+WantedBy=default.target

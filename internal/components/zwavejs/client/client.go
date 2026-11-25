@@ -7,7 +7,10 @@ import (
 	"fmt"
 	"log/slog"
 	"maps"
+	"net"
+	"net/http"
 	"strconv"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -145,10 +148,54 @@ func (c *Client) Connected() bool {
 	return c.connected
 }
 
+// IsValidURL reports whether rawURL has a supported WebSocket scheme
+// (ws://, wss://, or ws+unix:///path).
+func IsValidURL(rawURL string) bool {
+	if strings.HasPrefix(rawURL, "ws://") || strings.HasPrefix(rawURL, "wss://") {
+		return true
+	}
+	_, ok := unixSocketPath(rawURL)
+	return ok
+}
+
+func unixSocketPath(rawURL string) (string, bool) {
+	var p string
+	switch {
+	case strings.HasPrefix(rawURL, "ws+unix://"):
+		p = strings.TrimPrefix(rawURL, "ws+unix://")
+	case strings.HasPrefix(rawURL, "ws+unix:"):
+		p = strings.TrimPrefix(rawURL, "ws+unix:")
+	default:
+		return "", false
+	}
+	if p == "" || !strings.HasPrefix(p, "/") {
+		return "", false
+	}
+	return p, true
+}
+
+func dialWS(ctx context.Context, rawURL string) (*websocket.Conn, error) {
+	if sockPath, ok := unixSocketPath(rawURL); ok {
+		tr := &http.Transport{
+			DisableKeepAlives: true,
+			DialContext: func(ctx context.Context, _, _ string) (net.Conn, error) {
+				var d net.Dialer
+				return d.DialContext(ctx, "unix", sockPath)
+			},
+		}
+		conn, _, err := websocket.Dial(ctx, "ws://localhost/", &websocket.DialOptions{
+			HTTPClient: &http.Client{Transport: tr},
+		})
+		return conn, err
+	}
+	conn, _, err := websocket.Dial(ctx, rawURL, nil)
+	return conn, err
+}
+
 // GetServerVersion connects to url, reads the initial version frame, closes the
 // connection, and returns the server's VersionInfo.
 func GetServerVersion(ctx context.Context, url string) (*VersionInfo, error) {
-	conn, _, err := websocket.Dial(ctx, url, nil)
+	conn, err := dialWS(ctx, url)
 	if err != nil {
 		return nil, fmt.Errorf("%w: %w", ErrCannotConnect, err)
 	}
@@ -177,7 +224,7 @@ func (c *Client) Connect(ctx context.Context) error {
 	dialCtx, cancel := context.WithTimeout(ctx, c.opts.ConnectTimeout)
 	defer cancel()
 
-	conn, _, err := websocket.Dial(dialCtx, c.url, nil)
+	conn, err := dialWS(dialCtx, c.url)
 	if err != nil {
 		return fmt.Errorf("%w: %w", ErrCannotConnect, err)
 	}

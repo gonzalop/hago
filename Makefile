@@ -134,7 +134,7 @@ dist: image ## Build release tarball (image + Quadlets + install.sh) in dist/
 		$(ENGINE) image inspect --format '{{.Id}}' "$(IMAGE)" | sed 's/^sha256://' > "$$root/IMAGE_ID" && \
 		$(ENGINE) save -o "$$root/hago-image.tar" "$(IMAGE)" && \
 		install -m 0755 deploy/install.sh "$$root/install.sh" && \
-		install -m 0644 deploy/quadlet/*.container deploy/quadlet/*.network \
+		install -m 0644 deploy/quadlet/*.container \
 			deploy/quadlet/*.service deploy/quadlet/*.timer deploy/quadlet/README.md \
 			"$$root/quadlet/" && \
 		mkdir -p "$(DIST_DIR)" && \

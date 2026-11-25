@@ -1,7 +1,0 @@
-[Unit]
-Description=Private internal network between hago and hago-zwave-js-ui
-
-[Network]
-NetworkName=hago-zwave
-# Air-gapped: no default gateway, no LAN, no internet access.
-Internal=true

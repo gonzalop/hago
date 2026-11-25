@@ -5,19 +5,17 @@ Wants=network-online.target
 # Uncomment any companion Quadlets you run on this host:
 # Wants=mariadb.service mosquitto.service
 # After=mariadb.service mosquitto.service
-# Wants=zwave-js-ui.service
-# After=zwave-js-ui.service
+# Wants=zwave-js-ui.service zwave-bridge.service
+# After=zwave-js-ui.service zwave-bridge.service
 # Wants=ha-sidecar.service
 # After=ha-sidecar.service
 
 [Container]
 Image=localhost/hago:latest
 ContainerName=hago
-# Outbound LAN/internet via hago-egress, plus private air-gapped link to
-# hago-zwave-js-ui (ws://hago-zwave-js-ui:3000). No host TCP ports published.
-# Switch to Network=host instead if you need mDNS/zeroconf auto-discovery.
-Network=hago-egress.network
-Network=hago-zwave.network
+# Host networking gives hago full mDNS/zeroconf and LAN discovery while HTTP
+# stays locked to the UNIX domain socket below (zero listening host TCP ports).
+Network=host
 
 # Hardening: immutable rootfs, writable /tmp for backup/restore staging.
 ReadOnly=true
@@ -33,6 +31,10 @@ Volume=%h/.local/share/hago/config:/config:Z
 # Ensure Caddy's user can traverse the host path (e.g. add caddy to the ha
 # group and chmod 0750, or mount a /run/hago dir created via tmpfiles.d).
 Volume=%h/.local/share/hago/run:/run/hago:Z
+
+# Private UNIX socket directory shared with hago-zwave-bridge (keep 0700).
+# Configure zwave_js with ws+unix:///run/zwave/zwave.sock.
+Volume=%h/.local/share/hago/zwave-run:/run/zwave:z
 
 # Serve HTTP over a UNIX domain socket instead of TCP :8123.
 Environment=HAGO_LISTEN=unix:///run/hago/hago.sock

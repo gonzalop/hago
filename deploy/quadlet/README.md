@@ -16,17 +16,16 @@ Home Assistant Core sidecar.
    `hago.container` to point at an existing Home Assistant config directory):
 
    ```sh
-   mkdir -p ~/.local/share/hago/config ~/.local/share/hago/run
+   mkdir -p ~/.local/share/hago/config ~/.local/share/hago/run ~/.local/share/hago/zwave-run
    chmod 0750 ~/.local/share/hago/run
+   chmod 0700 ~/.local/share/hago/zwave-run
    ```
 
-3. Install the network and container Quadlet units (copy only the companion
-   units you need):
+3. Install the container Quadlet units (copy only the companion units you need):
 
    ```sh
    mkdir -p ~/.config/containers/systemd
-   cp deploy/quadlet/hago-egress.network deploy/quadlet/hago-zwave.network \
-      deploy/quadlet/hago.container ~/.config/containers/systemd/
+   cp deploy/quadlet/hago.container ~/.config/containers/systemd/
    ```
 
 4. Reload systemd and start `hago`:
@@ -153,28 +152,32 @@ Create `~/.local/share/hago/mosquitto/config/mosquitto.conf` (and `data/`), copy
 `mosquitto.container` into `~/.config/containers/systemd/`, reload, and start
 `mosquitto`. Configure MQTT in `hago` using host `127.0.0.1`, port `1883`.
 
-### Z-Wave JS UI (`zwave-js-ui.container`)
+### Z-Wave JS UI (`zwave-js-ui.container` + `zwave-bridge.container`)
 
-Runs `zwave-js-server` on the private `hago-zwave` (`Internal=true`) network as
-`User=1000:1000` (mapped to an unprivileged host subuid, isolated from `ha`) with
-no LAN/internet access and no host TCP ports published by default:
+Runs `zwave-js-server` completely air-gapped (`Network=none`, zero interfaces
+other than loopback) as `User=1000:1000` (mapped to an unprivileged host subuid,
+isolated from `ha`), with `zwave-bridge.container` (using `localhost/hago:latest`)
+sharing its network namespace to expose `127.0.0.1:3000` over a `0600` UNIX
+socket in `~/.local/share/hago/zwave-run`:
 
 ```sh
-mkdir -p ~/.local/share/hago/zwave-js-ui
+mkdir -p ~/.local/share/hago/zwave-js-ui ~/.local/share/hago/zwave-run
+chmod 0700 ~/.local/share/hago/zwave-run
 ls -l /dev/serial/by-id/
-cp deploy/quadlet/zwave-js-ui.container ~/.config/containers/systemd/
+cp deploy/quadlet/zwave-js-ui.container deploy/quadlet/zwave-bridge.container \
+   ~/.config/containers/systemd/
 # Edit AddDevice= in ~/.config/containers/systemd/zwave-js-ui.container to match your stick.
 systemctl --user daemon-reload
-systemctl --user start zwave-js-ui
+systemctl --user start zwave-js-ui zwave-bridge
 ```
 
 To perform initial setup (set Serial Port to `/dev/zwave`, enable **Settings →
 Home Assistant → WS Server** on port `3000`, and import **S0 / S2 security keys**
-if migrating from HAOS), temporarily uncomment `PublishPort=127.0.0.1:8091:8091`,
-reload/restart `zwave-js-ui`, configure at `http://127.0.0.1:8091`, then comment
-it back out. Configure `zwave_js` in `hago` with `ws://hago-zwave-js-ui:3000`.
-For rootless Podman, ensure the `ha` user is in the stick's device group
-(typically `dialout`).
+if migrating from HAOS), temporarily comment out `Network=none` and uncomment
+`PublishPort=127.0.0.1:8091:8091`, reload/restart `zwave-js-ui`, configure at
+`http://127.0.0.1:8091`, then restore `Network=none`. Configure `zwave_js` in
+`hago` with `ws+unix:///run/zwave/zwave.sock`. For rootless Podman, ensure the
+`ha` user is in the stick's device group (typically `dialout`).
 
 ### Home Assistant Core sidecar (`ha-sidecar.container`)
 

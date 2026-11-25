@@ -225,7 +225,7 @@ func (f *configFlow) showManualForm(stepID, defaultURL, errCode string) *flow.Re
 }
 
 func (f *configFlow) validateURL(wsURL string) (*client.VersionInfo, string) {
-	if !strings.HasPrefix(wsURL, "ws://") && !strings.HasPrefix(wsURL, "wss://") {
+	if !client.IsValidURL(wsURL) {
 		return nil, "invalid_ws_url"
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), serverVersionTimeout)

@@ -7,10 +7,12 @@ Wants=network-online.target
 Image=docker.io/zwavejs/zwave-js-ui:latest
 ContainerName=hago-zwave-js-ui
 
-# Air-gapped private network shared only with hago (ws://hago-zwave-js-ui:3000).
-# No LAN/internet access and no host TCP ports exposed by default.
-Network=hago-zwave.network
-# Uncomment temporarily if you need the Z-Wave JS UI web console on the host:
+# Completely air-gapped: no network interfaces other than loopback (lo).
+# hago reaches zwave-js-server via hago-zwave-bridge over a 0600 UNIX socket
+# (ws+unix:///run/zwave/zwave.sock).
+Network=none
+# To temporarily open the Z-Wave JS UI web console on the host, comment out
+# Network=none above and uncomment PublishPort below:
 # PublishPort=127.0.0.1:8091:8091
 
 # Run as a non-zero container UID so rootless Podman maps it to an unprivileged

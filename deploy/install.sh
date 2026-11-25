@@ -8,9 +8,9 @@
 #   ./install.sh --image-only                             load image only (leave Quadlets alone)
 #   ./install.sh --quadlets-only [--with LIST] [--force]  install Quadlets only (skip image load)
 #
-# By default, manages core + Z-Wave Quadlets (hago, hago-egress, hago-zwave,
-# zwave-js-ui). Existing Quadlets are kept unless --force is passed (which
-# saves a .bak backup before replacing).
+# By default, manages core + Z-Wave Quadlets (hago, zwave-js-ui, zwave-bridge).
+# Existing Quadlets are kept unless --force is passed (which saves a .bak
+# backup before replacing).
 #
 # --with LIST adds optional companion Quadlets (comma-separated, repeatable):
 #   mariadb, mosquitto, sidecar, all
@@ -79,9 +79,8 @@ fi
 # Build the list of Quadlet files to manage.
 quadlets=(
 	hago.container
-	hago-egress.network
-	hago-zwave.network
 	zwave-js-ui.container
+	zwave-bridge.container
 )
 add_unique() {
 	local item existing
@@ -240,8 +239,9 @@ echo
 echo "Next steps:"
 if [ "$do_quadlets" = 1 ] && [ "$quadlets_changed" = 0 ]; then
 	echo "  systemctl --user restart hago.service"
+	echo "  systemctl --user restart zwave-bridge.service  # if hago image updated"
 else
 	echo "  systemctl --user restart hago.service"
-	echo "  systemctl --user restart zwave-js-ui.service   # if Z-Wave unit changed or first install"
+	echo "  systemctl --user restart zwave-js-ui.service zwave-bridge.service"
 fi
-echo "  systemctl --user status hago.service zwave-js-ui.service"
+echo "  systemctl --user status hago.service zwave-js-ui.service zwave-bridge.service"

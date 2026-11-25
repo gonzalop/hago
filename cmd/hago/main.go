@@ -25,7 +25,9 @@ commands:
   check-config [-json] [-fail-on-warnings] <dir>
                   validate <dir>/configuration.yaml
   migrate-check [-json] [-ha-python <venv>] <dir>
-                  audit <dir> for migration readiness to hago`
+                  audit <dir> for migration readiness to hago
+  bridge [-mode 0600] unix:///path.sock host:port
+                  bridge a UNIX domain socket to a local TCP target`
 
 func main() {
 	os.Exit(run(os.Args[1:]))
@@ -50,6 +52,12 @@ func run(args []string) int {
 		return runCheckConfig(args[1:], os.Stdout)
 	case "migrate-check":
 		return runMigrateCheck(args[1:], os.Stdout)
+	case "bridge":
+		if err := runBridge(args[1:]); err != nil {
+			fmt.Fprintln(os.Stderr, "hago:", err)
+			return 1
+		}
+		return 0
 	case "demo", "check":
 		if len(args) != 2 {
 			fmt.Fprintln(os.Stderr, usage)

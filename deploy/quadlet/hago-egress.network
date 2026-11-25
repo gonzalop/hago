@@ -1,5 +1,0 @@
-[Unit]
-Description=Outbound bridge network for hago
-
-[Network]
-NetworkName=hago-egress
