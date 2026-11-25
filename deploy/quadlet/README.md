@@ -58,6 +58,31 @@ the parent directories (or use `/run/hago` created via `systemd-tmpfiles` with
 under `http:` in `configuration.yaml` so `hago` reads `X-Forwarded-For` from Caddy
 over the UNIX socket.
 
+## Deploying to another host (`make dist`)
+
+Build a self-contained release tarball (container image, Quadlets, and
+`install.sh`) on your dev machine:
+
+```sh
+make dist
+scp dist/hago-*.tar.gz ha@server:
+```
+
+On the server (as the rootless `ha` user, not root):
+
+```sh
+tar -xzf hago-*.tar.gz
+cd hago-*/
+./install.sh --diff        # review image + Quadlet diffs; changes nothing
+./install.sh               # load image + install missing Quadlets (keeps edited ones)
+systemctl --user restart hago.service
+```
+
+Useful `install.sh` flags:
+- `--with mariadb,mosquitto,sidecar` (or `--with all`): include optional companion Quadlets
+- `--force`: overwrite edited Quadlets (saves a `.bak` copy first)
+- `--image-only` / `--quadlets-only`: update only one side
+
 ## Updating hago
 
 ```sh

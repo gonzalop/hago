@@ -1,6 +1,7 @@
 scratch/
 
 /hago
+/dist/
 coverage.out
 coverage.html
 .venv/

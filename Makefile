@@ -1,5 +1,5 @@
 .PHONY: all full help fmt fix lint vuln frontend build test test-host coverage coverage-html \
-        install-tools version clean image
+        install-tools version clean image dist
 
 GO       ?= go
 BINARY   := hago
@@ -115,17 +115,35 @@ install-tools: ## Install revive, staticcheck, and govulncheck
 	$(call RUN,$(GO) install honnef.co/go/tools/cmd/staticcheck@latest)
 	$(call RUN,$(GO) install golang.org/x/vuln/cmd/govulncheck@latest)
 
-IMAGE    ?= hago
-ENGINE   ?= $(or $(shell command -v podman 2>/dev/null),docker)
+IMAGE     ?= localhost/hago:latest
+ENGINE    ?= $(or $(shell command -v podman 2>/dev/null),docker)
+DIST_DIR  ?= dist
+DIST_NAME := hago-$(VERSION)
 
 image: ## Build the container image (fetches the frontend when missing)
 	@test -f internal/frontend/dist/index.html || $(MAKE) frontend
 	@echo "Building image $(IMAGE)..."
 	$(call RUN,$(ENGINE) build --build-arg VERSION=$(VERSION) --build-arg BUILD_DATE=$(DATE) -t $(IMAGE) .)
 
+dist: image ## Build release tarball (image + Quadlets + install.sh) in dist/
+	@echo "Packaging $(DIST_DIR)/$(DIST_NAME).tar.gz..."
+	@stage=$$(mktemp -d) && trap 'rm -rf "$$stage"' EXIT && \
+		root="$$stage/$(DIST_NAME)" && \
+		mkdir -p "$$root/quadlet" && \
+		printf '%s\n' "$(VERSION)" > "$$root/VERSION" && \
+		$(ENGINE) image inspect --format '{{.Id}}' "$(IMAGE)" | sed 's/^sha256://' > "$$root/IMAGE_ID" && \
+		$(ENGINE) save -o "$$root/hago-image.tar" "$(IMAGE)" && \
+		install -m 0755 deploy/install.sh "$$root/install.sh" && \
+		install -m 0644 deploy/quadlet/*.container deploy/quadlet/*.network \
+			deploy/quadlet/*.service deploy/quadlet/*.timer deploy/quadlet/README.md \
+			"$$root/quadlet/" && \
+		mkdir -p "$(DIST_DIR)" && \
+		tar -czf "$(DIST_DIR)/$(DIST_NAME).tar.gz" -C "$$stage" "$(DIST_NAME)"
+	@ls -lh "$(DIST_DIR)/$(DIST_NAME).tar.gz"
+
 version: ## Print build version
 	@echo "$(VERSION)"
 
 clean: ## Remove build and test artifacts
 	@echo "Cleaning..."
-	$Q rm -rf $(BINARY) coverage.out coverage.html coverage.txt *.test
+	$Q rm -rf $(BINARY) $(DIST_DIR) coverage.out coverage.html coverage.txt *.test
