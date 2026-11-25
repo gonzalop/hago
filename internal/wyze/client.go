@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"strings"
 	"sync"
 	"time"
@@ -28,6 +29,9 @@ type Client struct {
 	hmsURL          string
 	membershipURL   string
 	lockURL         string
+	siriusURL       string
+	earthURL        string
+	lockwoodURL     string
 }
 
 // NewClient creates a Wyze API Client backed by auth.
@@ -42,12 +46,29 @@ func NewClient(auth *AuthLib) *Client {
 		hmsURL:            DefaultHMSURL,
 		membershipURL:     DefaultMembershipURL,
 		lockURL:           DefaultLockURL,
+		siriusURL:         "https://wyze-sirius-service.wyzecam.com",
+		earthURL:          "https://wyze-earth-service.wyzecam.com",
+		lockwoodURL:       "https://wyze-lockwood-service.wyzecam.com",
 	}
 }
 
 // Auth returns the underlying AuthLib.
 func (c *Client) Auth() *AuthLib {
 	return c.auth
+}
+
+// SetAllBaseURLs overrides every Wyze API base URL on c (useful in tests).
+func (c *Client) SetAllBaseURLs(baseURL string) {
+	c.apiURL = baseURL
+	c.platformURL = baseURL
+	c.deviceMgmtURL = baseURL
+	c.subscriptionURL = baseURL
+	c.hmsURL = baseURL
+	c.membershipURL = baseURL
+	c.lockURL = baseURL
+	c.siriusURL = baseURL
+	c.earthURL = baseURL
+	c.lockwoodURL = baseURL
 }
 
 func (c *Client) standardPayload(extra map[string]any) map[string]any {
@@ -62,9 +83,7 @@ func (c *Client) standardPayload(extra map[string]any) map[string]any {
 		"phone_id":          c.auth.PhoneID(),
 		"app_name":          AppName,
 	}
-	for k, v := range extra {
-		p[k] = v
-	}
+	maps.Copy(p, extra)
 	return p
 }
 
@@ -114,6 +133,30 @@ func (c *Client) GetUserProfile(ctx context.Context) (map[string]any, error) {
 	sig := OliveCreateSignature(payload, c.auth.AccessToken())
 	params := stringMapToAny(payload)
 	return c.auth.Get(ctx, c.platformURL+"/app/v2/platform/get_user_profile", c.oliveHeaders(sig), params)
+}
+
+// NotificationsAreOn reports whether account-wide push notifications are enabled.
+func (c *Client) NotificationsAreOn(ctx context.Context) (bool, error) {
+	resp, err := c.GetUserProfile(ctx)
+	if err != nil {
+		return false, err
+	}
+	data, _ := resp["data"].(map[string]any)
+	if data == nil {
+		return false, nil
+	}
+	on, _ := data["notification"].(bool)
+	return on, nil
+}
+
+// EnableNotifications turns on account-wide push notifications.
+func (c *Client) EnableNotifications(ctx context.Context) error {
+	return c.SetPushInfo(ctx, true)
+}
+
+// DisableNotifications turns off account-wide push notifications.
+func (c *Client) DisableNotifications(ctx context.Context) error {
+	return c.SetPushInfo(ctx, false)
 }
 
 // GetObjectList fetches all devices associated with the Wyze account and caches them.

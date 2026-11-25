@@ -87,6 +87,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/vacuum"
 	"github.com/gonzalop/hago/internal/components/weather"
 	"github.com/gonzalop/hago/internal/components/webhook"
+	"github.com/gonzalop/hago/internal/components/wyzeapi"
 	"github.com/gonzalop/hago/internal/components/zeroconf"
 	"github.com/gonzalop/hago/internal/components/zone"
 	"github.com/gonzalop/hago/internal/components/zwavejs"
@@ -936,6 +937,11 @@ func Start(o Options) (*Instance, error) {
 			Hass:          h,
 			ConfigEntries: entries,
 			ConfigDir:     o.ConfigDir,
+			Log:           o.Log,
+		})
+		wyzeapi.Register(wyzeapi.Options{
+			Hass:          h,
+			ConfigEntries: entries,
 			Log:           o.Log,
 		})
 		homekitcontroller.Setup(homekitcontroller.Options{

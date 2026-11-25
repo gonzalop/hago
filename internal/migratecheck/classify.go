@@ -124,6 +124,7 @@ var supportedConfigEntryDomains = map[string]bool{
 	"template":           true,
 	"tuya_local":         true,
 	"homekit_controller": true,
+	"wyzeapi":            true,
 	"zwave_js":           true,
 }
 

@@ -112,6 +112,70 @@ var hagoIntegrations = map[string]hagoMeta{
 }`),
 		},
 	},
+	"wyzeapi": {
+		integrationType: "hub",
+		files: map[string][]byte{
+			"manifest.json": []byte(`{
+  "domain": "wyzeapi",
+  "name": "Wyze",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/SecKatie/ha-wyzeapi#readme",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling"
+}`),
+			"strings.json": []byte(`{
+  "title": "Wyze",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Wyze",
+        "data": {
+          "username": "Username",
+          "password": "Password",
+          "key_id": "Key ID",
+          "api_key": "API Key"
+        },
+        "data_description": {
+          "username": "Wyze account email address",
+          "password": "Wyze account password"
+        }
+      },
+      "2fa": {
+        "title": "Two-factor authentication",
+        "data": {
+          "access_token": "Verification code"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid authentication",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "Already configured",
+      "reauth_entry_missing": "The entry being reauthenticated no longer exists.",
+      "wrong_account": "Sign in with the same username stored in this entry.",
+      "reauth_successful": "Re-authentication was successful"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "bulb_local_control": "Use Local Control for Color Bulbs and Light Strips"
+        }
+      }
+    }
+  }
+}`),
+			"icons.json": []byte(`{
+  "services": {},
+  "entity_component": {}
+}`),
+		},
+	},
 }
 
 func hagoFile(domain, name string) ([]byte, bool) {

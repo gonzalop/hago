@@ -94,6 +94,7 @@ var defaultExcludedPlatforms = map[string]bool{
 	"web_rtc":                 true,
 	"webhook":                 true,
 	"websocket_api":           true,
+	"wyzeapi":                 true,
 	"zeroconf":                true,
 	"zone":                    true,
 	"zwave_js":                true,

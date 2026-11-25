@@ -558,6 +558,12 @@ var integrationDescriptions = sync.OnceValues(func() (any, error) {
 					"config_flow", true,
 					"iot_class", "local_push",
 				))
+				_ = intDict.Set("wyzeapi", pyval.DictOf(
+					"name", "Wyze",
+					"integration_type", "hub",
+					"config_flow", true,
+					"iot_class", "cloud_polling",
+				))
 			}
 		}
 	}
