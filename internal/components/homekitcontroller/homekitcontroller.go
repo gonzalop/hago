@@ -112,7 +112,7 @@ func (in *Integration) onZeroconfUpdate(info zeroconf.ServiceInfo) {
 	in.mu.Lock()
 	defer in.mu.Unlock()
 	for _, dev := range in.devices {
-		if dev.uniqueID == id {
+		if normalizeHKID(dev.uniqueID) == id {
 			dev.updateEndpoint(ip, info.Port)
 		}
 	}
@@ -209,9 +209,12 @@ func (in *Integration) setupEntry(ctx context.Context, entry *configentries.Entr
 		pollInt = defaultPollInterval
 	}
 	dev := &hkDevice{
-		in:           in,
-		entry:        entry,
-		uniqueID:     normalizeHKID(pairing.AccessoryPairingID),
+		in:    in,
+		entry: entry,
+		// Preserve exact AccessoryPairingID case to match HA's HKDevice.unique_id
+		// (used in device identifiers and entity unique_ids; only the config
+		// entry unique_id is lowercased via normalizeHKID).
+		uniqueID:     pairing.AccessoryPairingID,
 		pairing:      pairing,
 		pollInterval: pollInt,
 		ctx:          devCtx,

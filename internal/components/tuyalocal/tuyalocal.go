@@ -364,13 +364,24 @@ func Register(o Options) {
 	ce.Register(&configentries.Integration{
 		Domain: Domain,
 		Flow: &configentries.Flow{
-			Version: 1,
+			// Match make-all/tuya-local ConfigFlow VERSION / MINOR_VERSION so
+			// imported HA entries load without failing migration.
+			Version:      13,
+			MinorVersion: 25,
 			New: func(cf *configentries.ConfigFlow) flow.Handler {
 				return &tuyaLocalFlow{
 					cf:        cf,
 					configDir: o.ConfigDir,
 				}
 			},
+		},
+		Migrate: func(_ context.Context, entry *configentries.Entry) error {
+			ver, minor := 13, 25
+			_, err := ce.Update(entry, configentries.Update{
+				Version:      &ver,
+				MinorVersion: &minor,
+			})
+			return err
 		},
 		Setup: func(ctx context.Context, entry *configentries.Entry) error {
 			data := entry.Data()

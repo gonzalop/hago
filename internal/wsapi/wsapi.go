@@ -90,18 +90,22 @@ type Options struct {
 	// ManifestFallback resolves manifests for integration domains missing from
 	// hago's embedded metadata (e.g. sidecar custom integrations).
 	ManifestFallback func(ctx context.Context, domain string) (*pyval.Dict, bool, error)
+	// CustomIntegrationDescriptions returns custom integration/helper
+	// descriptions (e.g. from sidecar) merged into integration/descriptions.
+	CustomIntegrationDescriptions func(ctx context.Context) (*pyval.Dict, error)
 }
 
 // API is the set-up websocket_api component.
 type API struct {
-	hass             *core.Hass
-	auth             *auth.Manager
-	http             *httpapi.Server
-	config           *coreconfig.Config
-	entities         *entity.Manager
-	progress         func() *pyval.Dict
-	manifestFallback func(ctx context.Context, domain string) (*pyval.Dict, bool, error)
-	log              *slog.Logger
+	hass                          *core.Hass
+	auth                          *auth.Manager
+	http                          *httpapi.Server
+	config                        *coreconfig.Config
+	entities                      *entity.Manager
+	progress                      func() *pyval.Dict
+	manifestFallback              func(ctx context.Context, domain string) (*pyval.Dict, bool, error)
+	customIntegrationDescriptions func(ctx context.Context) (*pyval.Dict, error)
+	log                           *slog.Logger
 
 	mu       sync.RWMutex
 	commands map[string]*Command
@@ -117,7 +121,7 @@ func Setup(h *core.Hass, o Options) (*API, error) {
 		o.Log = h.Log
 	}
 	a := &API{hass: h, auth: o.Auth, http: o.HTTP, config: o.Config, entities: o.Entities, progress: o.Progress,
-		manifestFallback: o.ManifestFallback, tpl: o.Templates,
+		manifestFallback: o.ManifestFallback, customIntegrationDescriptions: o.CustomIntegrationDescriptions, tpl: o.Templates,
 		log:      o.Log.With("component", Domain),
 		commands: map[string]*Command{}, unknown: map[string]int{}}
 	if err := o.HTTP.RegisterView(&httpapi.View{

@@ -4,6 +4,7 @@ import (
 	"context"
 	"strings"
 
+	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -538,11 +539,16 @@ func (c *Component) updateEntity(conn *wsapi.Conn, m *wsapi.Msg) error {
 	}
 	res := pyval.DictOf("entity_entry", entityExtended(e))
 	if wasDisabled && e.DisabledBy == nil {
-		// shortcut: config entries arrive in stage 4; an entity with one
-		// gets the reload delay, as for an entry that is not loaded.
 		if e.ConfigEntryID == nil {
 			_ = res.Set("require_restart", true)
 		} else {
+			if c.entries != nil {
+				if entry := c.entries.Entry(*e.ConfigEntryID); entry != nil {
+					if st, _ := entry.State(); st == configentries.Loaded {
+						_ = c.entries.ScheduleReload(*e.ConfigEntryID)
+					}
+				}
+			}
 			_ = res.Set("reload_delay", int64(reloadAfterUpdateDelay))
 		}
 	}

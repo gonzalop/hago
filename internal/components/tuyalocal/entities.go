@@ -20,9 +20,9 @@ type tuyaEntity interface {
 func entityUniqueID(deviceID string, spec *EntitySpec) string {
 	slug := slugify(spec.Name)
 	if slug == "" {
-		slug = spec.Entity
+		return deviceID + "-" + spec.Entity
 	}
-	return deviceID + "-" + slug
+	return deviceID + "-" + spec.Entity + "_" + slug
 }
 
 func applyCommonAttrs(base *entity.Base, dev *deviceRunner, spec *EntitySpec) {

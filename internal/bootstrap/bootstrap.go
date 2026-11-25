@@ -34,6 +34,7 @@ import (
 	configcomp "github.com/gonzalop/hago/internal/components/config"
 	"github.com/gonzalop/hago/internal/components/counter"
 	"github.com/gonzalop/hago/internal/components/deviceautomation"
+	"github.com/gonzalop/hago/internal/components/diagnostics"
 	"github.com/gonzalop/hago/internal/components/energy"
 	"github.com/gonzalop/hago/internal/components/esphome"
 	"github.com/gonzalop/hago/internal/components/fileupload"
@@ -355,6 +356,12 @@ func Start(o Options) (*Instance, error) {
 					return nil, false, nil
 				}
 				return in.Sidecar.Manifest(ctx, domain)
+			},
+			CustomIntegrationDescriptions: func(ctx context.Context) (*pyval.Dict, error) {
+				if in.Sidecar == nil {
+					return nil, nil
+				}
+				return in.Sidecar.CustomIntegrationDescriptions(ctx)
 			}})
 		if err != nil {
 			in.Stop(context.Background())
@@ -795,6 +802,12 @@ func Start(o Options) (*Instance, error) {
 			ConfigEntries: entries,
 			WS:            in.WS,
 		})
+		diagnostics.Setup(diagnostics.Options{
+			Registries:    reg,
+			ConfigEntries: entries,
+			WS:            in.WS,
+			HTTP:          srv,
+		})
 		if _, err := labs.Setup(h, cfg, in.WS); err != nil {
 			in.Stop(context.Background())
 			return nil, err
@@ -965,7 +978,7 @@ func Start(o Options) (*Instance, error) {
 			}
 		}
 		for _, c := range []string{"homeassistant", "http", "auth", "websocket_api", "api", "webhook", "persistent_notification", "system_log",
-			"system_health", "network", "map_tiles", "logger", "blueprint", "device_automation", "zone", "person", "input_boolean", "input_button", "input_number", "input_text", "input_select", "input_datetime", "counter", "tag", "timer", "schedule", "group", "analytics", "onboarding", "repairs", "search", "brands", "labs", "config", "lovelace",
+			"system_health", "network", "map_tiles", "logger", "blueprint", "device_automation", "diagnostics", "zone", "person", "input_boolean", "input_button", "input_number", "input_text", "input_select", "input_datetime", "counter", "tag", "timer", "schedule", "group", "analytics", "onboarding", "repairs", "search", "brands", "labs", "config", "lovelace",
 			"frontend"} {
 			cfg.Components().Add(c)
 		}

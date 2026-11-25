@@ -66,7 +66,7 @@ func (a *API) registerCore() {
 		{Type: "manifest/get", Async: true, Fields: []schema.Field{
 			schema.F(schema.Required("integration"), str)}, Handler: a.handleManifestGet},
 		{Type: "integration/setup_info", Handler: handleSetupInfo},
-		{Type: "integration/descriptions", Admin: true, Async: true, Handler: handleIntegrationDescriptions},
+		{Type: "integration/descriptions", Admin: true, Async: true, Handler: a.handleIntegrationDescriptions},
 		{Type: "integration/wait", Async: true, Fields: []schema.Field{
 			schema.F(schema.Required("domain"), str)}, Handler: a.handleIntegrationWait},
 		{Type: "subscribe_bootstrap_integrations", Handler: handleSubscribeBootstrapIntegrations},
@@ -570,12 +570,19 @@ var integrationDescriptions = sync.OnceValues(func() (any, error) {
 	), nil
 })
 
-// handleIntegrationDescriptions is handle_integration_descriptions;
-// hago has no custom integrations to merge in.
-func handleIntegrationDescriptions(c *Conn, m *Msg) error {
+// handleIntegrationDescriptions is handle_integration_descriptions.
+func (a *API) handleIntegrationDescriptions(c *Conn, m *Msg) error {
 	v, err := integrationDescriptions()
 	if err != nil {
 		return err
+	}
+	if a.customIntegrationDescriptions != nil {
+		if custom, cerr := a.customIntegrationDescriptions(context.Background()); cerr == nil && custom != nil {
+			if base, ok := v.(*pyval.Dict); ok {
+				coreFlows, _ := base.GetStr("core")
+				v = pyval.DictOf("core", coreFlows, "custom", custom)
+			}
+		}
 	}
 	c.SendResult(m.ID, v)
 	return nil

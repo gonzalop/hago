@@ -313,6 +313,59 @@ func (rt *EntryRuntime) icons(ctx context.Context, category string, domains []st
 	return out, nil
 }
 
+// CustomIntegrationDescriptions queries active sidecars for their custom
+// integration and helper descriptions, filtering out domains excluded by the
+// sidecar's domain filter (e.g. native hago integrations).
+func (s *Sidecar) CustomIntegrationDescriptions(ctx context.Context) (*pyval.Dict, error) {
+	integrations := pyval.NewDict()
+	helpers := pyval.NewDict()
+	for _, rt := range s.activeRuntimes() {
+		raw, err := rt.client.Call(ctx, "integration/descriptions", nil)
+		if err != nil {
+			continue
+		}
+		val, err := pyval.FromJSON(raw)
+		if err != nil {
+			continue
+		}
+		root, ok := val.(*pyval.Dict)
+		if !ok {
+			continue
+		}
+		customVal, ok := root.GetStr("custom")
+		if !ok {
+			continue
+		}
+		custom, ok := customVal.(*pyval.Dict)
+		if !ok {
+			continue
+		}
+		mergeAllowed := func(dst *pyval.Dict, key string) {
+			subVal, ok := custom.GetStr(key)
+			if !ok {
+				return
+			}
+			sub, ok := subVal.(*pyval.Dict)
+			if !ok {
+				return
+			}
+			for i := range sub.Len() {
+				k, v := sub.At(i)
+				dom, ok := k.(string)
+				if !ok || !rt.filter.AllowDomain(dom) {
+					continue
+				}
+				if _, exists := dst.GetStr(dom); !exists {
+					_ = dst.Set(dom, copyPyVal(v))
+				}
+			}
+		}
+		mergeAllowed(integrations, "integration")
+		mergeAllowed(helpers, "helper")
+	}
+	return pyval.DictOf("integration", integrations, "helper", helpers), nil
+}
+
 func copyDictInto(dst, src *pyval.Dict) {
 	if dst == nil || src == nil {
 		return

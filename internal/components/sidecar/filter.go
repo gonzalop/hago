@@ -44,6 +44,7 @@ var defaultExcludedPlatforms = map[string]bool{
 	"counter":                 true,
 	"default_config":          true,
 	"device_automation":       true,
+	"diagnostics":             true,
 	"energy":                  true,
 	"esphome":                 true,
 	"file_upload":             true,

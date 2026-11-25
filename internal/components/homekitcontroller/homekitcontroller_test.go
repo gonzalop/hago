@@ -637,7 +637,7 @@ func TestThermostatAndBridgedSensorEndToEnd(t *testing.T) {
 		t.Fatalf("expected 1 entry, got %d", len(entries))
 	}
 	entryID := entries[0].EntryID
-	hkid := normalizeHKID(srv.accessoryID)
+	hkid := srv.accessoryID
 	d1 := reg.Devices.GetDeviceByIdentifier([2]string{IdentifierAccessoryID, hkid + ":aid:1"}, entryID)
 	d2 := reg.Devices.GetDeviceByIdentifier([2]string{IdentifierAccessoryID, hkid + ":aid:2"}, entryID)
 	if d1 == nil || d2 == nil {
