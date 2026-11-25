@@ -79,6 +79,7 @@ var defaultExcludedPlatforms = map[string]bool{
 	"scene":                   true,
 	"schedule":                true,
 	"script":                  true,
+	"shell_command":           true,
 	"sidecar":                 true,
 	"ssdp":                    true,
 	"sun":                     true,

@@ -73,6 +73,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/search"
 	"github.com/gonzalop/hago/internal/components/selfupdate"
 	"github.com/gonzalop/hago/internal/components/sensor"
+	"github.com/gonzalop/hago/internal/components/shellcommand"
 	"github.com/gonzalop/hago/internal/components/sidecar"
 	"github.com/gonzalop/hago/internal/components/ssdp"
 	"github.com/gonzalop/hago/internal/components/statistics"
@@ -757,6 +758,23 @@ func Start(o Options) (*Instance, error) {
 			} else {
 				h.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) { awsInt.Stop() })
 				extra = append(extra, awscomp.Domain)
+			}
+		}
+		if shellcommand.HasConfig(yamlCfg) {
+			if scInt, err := shellcommand.Setup(shellcommand.Options{
+				Hass:      h,
+				Config:    yamlCfg,
+				Templates: templates,
+				Issues:    reg.Issues,
+				Load:      loadYAML,
+				Offline:   o.Offline,
+				Log:       o.Log,
+			}); err != nil {
+				o.Log.Error("shell_command setup failed", "err", err)
+				notifications.NotifySetupError(shellcommand.Domain, "")
+			} else {
+				h.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) { scInt.Stop() })
+				extra = append(extra, shellcommand.Domain)
 			}
 		}
 		// The entity domains with a section, and their platform entries

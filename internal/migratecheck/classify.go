@@ -98,6 +98,7 @@ var supportedYAMLIntegrations = map[string]bool{
 	"scene":                   true,
 	"schedule":                true,
 	"script":                  true,
+	"shell_command":           true,
 	"ssdp":                    true,
 	"sun":                     true,
 	"system_health":           true,

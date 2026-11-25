@@ -111,7 +111,7 @@ automation:
               - condition: template
                 value_template: "{{ trigger.entity_id == 'calendar.home' }}"
             sequence:
-              - action: shell_command.reboot
+              - action: rest_command.reboot
               - device_id: dev1
                 domain: media_player
                 type: turn_on
@@ -171,7 +171,7 @@ script:
 		t.Fatalf("unexpected unsupported conditions: %+v", rep.Validation.UnsupportedConditions)
 	}
 	if len(rep.Validation.UnsupportedActions) != 3 {
-		t.Fatalf("expected 3 unsupported actions (shell_command, device:media_player, notify.smtp_alerts), got %+v", rep.Validation.UnsupportedActions)
+		t.Fatalf("expected 3 unsupported actions (rest_command, device:media_player, notify.smtp_alerts), got %+v", rep.Validation.UnsupportedActions)
 	}
 	if rep.Templates.CompileErrors != 1 {
 		t.Fatalf("expected 1 template compile error, got %+v", rep.Templates)

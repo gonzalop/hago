@@ -109,3 +109,4 @@ nws
 tasmota
 homekit_controller
 aws
+shell_command
