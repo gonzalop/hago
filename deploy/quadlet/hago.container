@@ -5,6 +5,8 @@ Wants=network-online.target
 # Uncomment any companion Quadlets you run on this host:
 # Wants=mariadb.service mosquitto.service
 # After=mariadb.service mosquitto.service
+# Wants=zwave-js-ui.service
+# After=zwave-js-ui.service
 # Wants=ha-sidecar.service
 # After=ha-sidecar.service
 

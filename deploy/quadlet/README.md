@@ -99,9 +99,12 @@ Run a dump immediately or restore one:
 
 ```sh
 systemctl --user start mariadb-backup.service
-# Restore:
+# Restore (connects over loopback TCP to avoid rootless `podman exec` RLIMIT_NOFILE mismatches):
+# source ~/.config/hago/mariadb.env
 # gunzip -c ~/.local/share/hago/backups/mariadb/homeassistant-*.sql.gz | \
-#   podman exec -i hago-mariadb sh -c 'MYSQL_PWD="$MARIADB_PASSWORD" exec mariadb -u "$MARIADB_USER" "$MARIADB_DATABASE"'
+#   podman run --rm -i --network=host -e MYSQL_PWD="$MARIADB_PASSWORD" \
+#   docker.io/library/mariadb:11 \
+#   mariadb -h 127.0.0.1 -P 3306 -u "$MARIADB_USER" "$MARIADB_DATABASE"
 ```
 
 ### Mosquitto (`mosquitto.container`)
@@ -109,6 +112,27 @@ systemctl --user start mariadb-backup.service
 Create `~/.local/share/hago/mosquitto/config/mosquitto.conf` (and `data/`), copy
 `mosquitto.container` into `~/.config/containers/systemd/`, reload, and start
 `mosquitto`. Configure MQTT in `hago` using host `127.0.0.1`, port `1883`.
+
+### Z-Wave JS UI (`zwave-js-ui.container`)
+
+Runs `zwave-js-server` on `ws://127.0.0.1:3000` (plus the management UI on
+`http://127.0.0.1:8091`) with your USB Z-Wave stick passed through:
+
+```sh
+mkdir -p ~/.local/share/hago/zwave-js-ui
+ls -l /dev/serial/by-id/
+cp deploy/quadlet/zwave-js-ui.container ~/.config/containers/systemd/
+# Edit AddDevice= in ~/.config/containers/systemd/zwave-js-ui.container to match your stick.
+systemctl --user daemon-reload
+systemctl --user start zwave-js-ui
+```
+
+Open `http://127.0.0.1:8091`, set the Serial Port to `/dev/zwave`, enable
+**Settings → Home Assistant → WS Server** (port `3000`), and configure `zwave_js`
+in `hago` with `ws://127.0.0.1:3000`. If migrating from HAOS, copy your existing
+**S0 / S2 security keys** from the HAOS Z-Wave JS add-on configuration so paired
+devices come online without re-inclusion. For rootless Podman, ensure your user
+is in the stick's device group (typically `dialout`).
 
 ### Home Assistant Core sidecar (`ha-sidecar.container`)
 

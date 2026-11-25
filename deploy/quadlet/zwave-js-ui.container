@@ -1,0 +1,40 @@
+[Unit]
+Description=Z-Wave JS UI (zwave-js-server) for hago
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=docker.io/zwavejs/zwave-js-ui:latest
+ContainerName=hago-zwave-js-ui
+
+# Loopback-only: hago connects to ws://127.0.0.1:3000; manage Z-Wave at http://127.0.0.1:8091.
+PublishPort=127.0.0.1:3000:3000
+PublishPort=127.0.0.1:8091:8091
+
+# Replace with your USB controller's stable by-id path (`ls -l /dev/serial/by-id/`).
+# For rootless Podman, ensure your user is in the device's group (typically `dialout`).
+AddDevice=/dev/serial/by-id/REPLACE-WITH-YOUR-ZWAVE-STICK:/dev/zwave
+GroupAdd=keep-groups
+
+# Persistent store for settings.json, S0/S2 security keys, and node cache.
+Volume=%h/.local/share/hago/zwave-js-ui:/usr/src/app/store:Z
+
+Environment=TZ=UTC
+# Optional env file (e.g. SESSION_SECRET=... if you enable web UI auth).
+EnvironmentFile=-%h/.config/hago/zwave-js-ui.env
+
+# Expose container health in `podman ps` without Notify=healthy so hago starts
+# even if the stick is unplugged or still interviewing (hago reconnects).
+HealthCmd=wget -qO- http://127.0.0.1:8091/health
+HealthInterval=30s
+HealthTimeout=5s
+HealthRetries=3
+HealthStartPeriod=30s
+
+[Service]
+Restart=on-failure
+RestartSec=10s
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target
