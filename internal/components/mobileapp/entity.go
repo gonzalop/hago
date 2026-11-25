@@ -110,9 +110,13 @@ func (c *sensorCommon) restoreBaseState(last *core.State) {
 }
 
 func configFromRegistryEntry(e *registry.EntityEntry) *pyval.Dict {
+	var origName any
+	if e.OriginalName != nil {
+		origName = *e.OriginalName
+	}
 	cfg := pyval.DictOf(
 		attrSensorAttributes, pyval.NewDict(),
-		attrSensorName, e.OriginalName,
+		attrSensorName, origName,
 		attrSensorState, nil,
 		attrSensorType, e.Domain(),
 		attrSensorUniqueID, e.UniqueID,
