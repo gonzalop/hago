@@ -1,8 +1,8 @@
 # Podman Quadlets for hago
 
-Rootless Podman Quadlet units for running `hago` (`FROM scratch` container image)
-with optional companion containers for MariaDB, Mosquitto, and a Home Assistant
-Core sidecar.
+Rootless Podman Quadlet units for running `hago` (`alpine:3.24` container image)
+with optional companion containers for Z-Wave JS UI, MariaDB, Mosquitto, and a
+Home Assistant Core sidecar.
 
 ## Quick start (rootless)
 
@@ -12,18 +12,21 @@ Core sidecar.
    make image
    ```
 
-2. Create the config directory (or edit `Volume=` in `hago.container` to point
-   at an existing Home Assistant config directory):
+2. Create the config and runtime socket directories (or edit `Volume=` in
+   `hago.container` to point at an existing Home Assistant config directory):
 
    ```sh
-   mkdir -p ~/.local/share/hago/config
+   mkdir -p ~/.local/share/hago/config ~/.local/share/hago/run
+   chmod 0750 ~/.local/share/hago/run
    ```
 
-3. Install the Quadlet unit (copy only the companion units you need):
+3. Install the network and container Quadlet units (copy only the companion
+   units you need):
 
    ```sh
    mkdir -p ~/.config/containers/systemd
-   cp deploy/quadlet/hago.container ~/.config/containers/systemd/
+   cp deploy/quadlet/hago-egress.network deploy/quadlet/hago-zwave.network \
+      deploy/quadlet/hago.container ~/.config/containers/systemd/
    ```
 
 4. Reload systemd and start `hago`:
@@ -40,8 +43,20 @@ Core sidecar.
    loginctl enable-linger "$USER"
    ```
 
-`hago` listens on `http://<host>:8123` (via `Network=host`, which also enables
-mDNS/zeroconf discovery for ESPHome and local devices).
+By default `hago` listens on a UNIX domain socket (`~/.local/share/hago/run/hago.sock`,
+mode `0660`) with zero TCP ports exposed on the host. Point Caddy at it:
+
+```caddyfile
+ha.example.com {
+    reverse_proxy unix//home/ha/.local/share/hago/run/hago.sock
+}
+```
+
+Ensure `caddy` is in the `ha` group (`sudo usermod -aG ha caddy`) and can traverse
+the parent directories (or use `/run/hago` created via `systemd-tmpfiles` with
+`d /run/hago 0750 ha ha -` if `$HOME` is `0700`). Enable `use_x_forwarded_for: true`
+under `http:` in `configuration.yaml` so `hago` reads `X-Forwarded-For` from Caddy
+over the UNIX socket.
 
 ## Updating hago
 
@@ -115,8 +130,9 @@ Create `~/.local/share/hago/mosquitto/config/mosquitto.conf` (and `data/`), copy
 
 ### Z-Wave JS UI (`zwave-js-ui.container`)
 
-Runs `zwave-js-server` on `ws://127.0.0.1:3000` (plus the management UI on
-`http://127.0.0.1:8091`) with your USB Z-Wave stick passed through:
+Runs `zwave-js-server` on the private `hago-zwave` (`Internal=true`) network as
+`User=1000:1000` (mapped to an unprivileged host subuid, isolated from `ha`) with
+no LAN/internet access and no host TCP ports published by default:
 
 ```sh
 mkdir -p ~/.local/share/hago/zwave-js-ui
@@ -127,12 +143,13 @@ systemctl --user daemon-reload
 systemctl --user start zwave-js-ui
 ```
 
-Open `http://127.0.0.1:8091`, set the Serial Port to `/dev/zwave`, enable
-**Settings → Home Assistant → WS Server** (port `3000`), and configure `zwave_js`
-in `hago` with `ws://127.0.0.1:3000`. If migrating from HAOS, copy your existing
-**S0 / S2 security keys** from the HAOS Z-Wave JS add-on configuration so paired
-devices come online without re-inclusion. For rootless Podman, ensure your user
-is in the stick's device group (typically `dialout`).
+To perform initial setup (set Serial Port to `/dev/zwave`, enable **Settings →
+Home Assistant → WS Server** on port `3000`, and import **S0 / S2 security keys**
+if migrating from HAOS), temporarily uncomment `PublishPort=127.0.0.1:8091:8091`,
+reload/restart `zwave-js-ui`, configure at `http://127.0.0.1:8091`, then comment
+it back out. Configure `zwave_js` in `hago` with `ws://hago-zwave-js-ui:3000`.
+For rootless Podman, ensure the `ha` user is in the stick's device group
+(typically `dialout`).
 
 ### Home Assistant Core sidecar (`ha-sidecar.container`)
 

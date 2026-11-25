@@ -128,11 +128,15 @@ func forwarded(log *slog.Logger, use bool, trusted []netip.Prefix, next http.Han
 			WriteError(w, http.StatusBadRequest)
 		}
 		if !use {
-			bad("A request from a reverse proxy was received from " + connected.String() +
+			peer := connected.String()
+			if ri.UnixPeer {
+				peer = "unix"
+			}
+			bad("A request from a reverse proxy was received from " + peer +
 				", but your HTTP integration is not set-up for reverse proxies")
 			return
 		}
-		if !inAny(connected, trusted) {
+		if !ri.UnixPeer && !inAny(connected, trusted) {
 			bad("Received X-Forwarded-For header from an untrusted proxy " + connected.String())
 			return
 		}

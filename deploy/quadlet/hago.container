@@ -13,11 +13,13 @@ Wants=network-online.target
 [Container]
 Image=localhost/hago:latest
 ContainerName=hago
-# Host networking enables mDNS/zeroconf (ESPHome, local discovery) and lets
-# hago reach companion services published on 127.0.0.1.
-Network=host
+# Outbound LAN/internet via hago-egress, plus private air-gapped link to
+# hago-zwave-js-ui (ws://hago-zwave-js-ui:3000). No host TCP ports published.
+# Switch to Network=host instead if you need mDNS/zeroconf auto-discovery.
+Network=hago-egress.network
+Network=hago-zwave.network
 
-# Hardening: immutable scratch rootfs, writable /tmp for backup/restore staging.
+# Hardening: immutable rootfs, writable /tmp for backup/restore staging.
 ReadOnly=true
 Tmpfs=/tmp:rw,noexec,nosuid
 NoNewPrivileges=true
@@ -26,6 +28,15 @@ DropCapability=ALL
 # Point this at your Home Assistant config directory (create it first).
 # Drop :Z if SELinux is disabled or the directory is shared with other tools.
 Volume=%h/.local/share/hago/config:/config:Z
+
+# UNIX socket directory shared with Caddy (reverse_proxy unix//.../hago.sock).
+# Ensure Caddy's user can traverse the host path (e.g. add caddy to the ha
+# group and chmod 0750, or mount a /run/hago dir created via tmpfiles.d).
+Volume=%h/.local/share/hago/run:/run/hago:Z
+
+# Serve HTTP over a UNIX domain socket instead of TCP :8123.
+Environment=HAGO_LISTEN=unix:///run/hago/hago.sock
+Environment=HAGO_LISTEN_MODE=0660
 
 # Set your local timezone (or rely on time_zone in configuration.yaml).
 Environment=TZ=UTC

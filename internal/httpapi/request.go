@@ -8,6 +8,7 @@ import (
 	"net"
 	"net/http"
 	"net/netip"
+	"strings"
 
 	"github.com/gonzalop/hago/internal/core"
 )
@@ -36,6 +37,8 @@ type Auth interface {
 type RequestInfo struct {
 	// Remote is the client address, after X-Forwarded-For processing.
 	Remote netip.Addr
+	// UnixPeer is true when the request arrived over a UNIX domain socket.
+	UnixPeer bool
 	// Scheme and Host after X-Forwarded-Proto/-Host processing.
 	Scheme string
 	Host   string
@@ -72,6 +75,8 @@ func withInfo(r *http.Request) (*http.Request, *RequestInfo) {
 	}
 	if a, err := netip.ParseAddr(host); err == nil {
 		ri.Remote = a
+	} else if r.RemoteAddr == "@" || strings.HasPrefix(r.RemoteAddr, "/") {
+		ri.UnixPeer = true
 	}
 	return WithInfo(r, ri), ri
 }

@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io/fs"
 	"log/slog"
 	"net/http"
 	"net/netip"
@@ -184,6 +185,11 @@ type Options struct {
 	// HTTP binds the HTTP server before Setup (so components can register
 	// views) and serves once the instance has started.
 	HTTP bool
+	// HTTPListen overrides http.server_host/server_port when non-empty
+	// (e.g. "unix:///run/hago/hago.sock", "tcp://127.0.0.1:8123", ":8123").
+	HTTPListen string
+	// HTTPListenMode sets the chmod mode for a unix:// socket (default 0660).
+	HTTPListenMode fs.FileMode
 	// FrontendDir serves a hass_frontend directory instead of the
 	// embedded frontend.
 	FrontendDir string
@@ -322,7 +328,8 @@ func Start(o Options) (*Instance, error) {
 		httpYAML, httpOK := yamlCfg.Process(o.Log, httpapi.Domain, httpapi.ConfigSchema(func(m string) { o.Log.Warn(m) }, yamlCfg.Near))
 		httpSection, _ := httpYAML.(*pyval.Dict)
 		srv, store, err := httpapi.Setup(h, httpapi.Options{Log: o.Log, Issues: reg.Issues, Config: cfg, Auth: am.HTTPAuth(),
-			Notify: notifications.Notify, YAML: httpSection, InvalidYAML: !httpOK})
+			Notify: notifications.Notify, YAML: httpSection, InvalidYAML: !httpOK,
+			Listen: o.HTTPListen, ListenMode: o.HTTPListenMode})
 		if err != nil {
 			return nil, err
 		}

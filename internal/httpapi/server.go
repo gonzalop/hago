@@ -5,10 +5,12 @@ import (
 	"crypto/tls"
 	"errors"
 	"fmt"
+	"io/fs"
 	"log/slog"
 	"net"
 	"net/http"
 	"net/netip"
+	"os"
 	"strconv"
 	"strings"
 	"sync"
@@ -42,16 +44,24 @@ type Options struct {
 	// InvalidYAML is set when the http: section failed validation: the
 	// store is used and nothing is migrated.
 	InvalidYAML bool
+	// Listen overrides server_host/server_port when non-empty. Accepts
+	// "unix:///path", "unix:/path", "tcp://host:port", or "host:port".
+	Listen string
+	// ListenMode is the chmod mode applied to a unix:// socket (defaults
+	// to 0660 when zero).
+	ListenMode fs.FileMode
 }
 
 // Server is HomeAssistantHTTP.
 type Server struct {
-	hass   *core.Hass
-	log    *slog.Logger
-	conf   *ServerConfig
-	auth   Auth
-	notify Notifier
-	bans   *banManager
+	hass       *core.Hass
+	log        *slog.Logger
+	conf       *ServerConfig
+	listen     string
+	listenMode fs.FileMode
+	auth       Auth
+	notify     Notifier
+	bans       *banManager
 	// coreConf gives get_url the internal and external URLs (optional).
 	coreConf *coreconfig.Config
 	// lookupAddr is the reverse DNS lookup of failed-login logs.
@@ -80,7 +90,8 @@ func NewServer(h *core.Hass, conf *ServerConfig, o Options) *Server {
 		o.Log = h.Log
 	}
 	s := &Server{
-		hass: h, log: o.Log, conf: conf, auth: o.Auth, notify: o.Notify, coreConf: o.Config,
+		hass: h, log: o.Log, conf: conf, listen: o.Listen, listenMode: o.ListenMode,
+		auth: o.Auth, notify: o.Notify, coreConf: o.Config,
 		corsOrigins: conf.CORSOrigins, signSecret: newSignSecret(),
 		preflights: map[string]bool{}, lookupAddr: net.DefaultResolver.LookupAddr,
 	}
@@ -255,6 +266,36 @@ func (s *Server) RegisterRedirect(url, target string, code int) error {
 	}))
 }
 
+// ParseListenAddr parses a --listen value into a net.Listen network ("unix"
+// or "tcp") and address. Accepted forms: "unix:///path", "unix:/path",
+// "tcp://host:port", or plain "host:port".
+func ParseListenAddr(addr string) (network, target string, err error) {
+	switch {
+	case strings.HasPrefix(addr, "unix://"):
+		target = strings.TrimPrefix(addr, "unix://")
+		if target == "" {
+			return "", "", fmt.Errorf("invalid listen address %q: empty unix socket path", addr)
+		}
+		return "unix", target, nil
+	case strings.HasPrefix(addr, "unix:"):
+		target = strings.TrimPrefix(addr, "unix:")
+		if target == "" {
+			return "", "", fmt.Errorf("invalid listen address %q: empty unix socket path", addr)
+		}
+		return "unix", target, nil
+	case strings.HasPrefix(addr, "tcp://"):
+		target = strings.TrimPrefix(addr, "tcp://")
+	case strings.Contains(addr, "://"):
+		return "", "", fmt.Errorf("invalid listen address %q: unsupported scheme (use unix:// or tcp://)", addr)
+	default:
+		target = addr
+	}
+	if _, _, err := net.SplitHostPort(target); err != nil {
+		return "", "", fmt.Errorf("invalid listen address %q: %w", addr, err)
+	}
+	return "tcp", target, nil
+}
+
 // Bind creates the TLS config and binds every listen address, so an
 // unusable config fails before it is applied (async_bind). TLS errors are
 // HomeAssistantErrors, bind errors plain errors.
@@ -265,6 +306,45 @@ func (s *Server) Bind() error {
 			return &core.HomeAssistantError{Msg: err.Error()}
 		}
 		s.tlsConfig = cfg
+	}
+	var lc net.ListenConfig
+	if s.listen != "" {
+		network, target, err := ParseListenAddr(s.listen)
+		if err != nil {
+			return err
+		}
+		if network == "unix" {
+			if fi, err := os.Lstat(target); err == nil {
+				if fi.Mode().Type() != fs.ModeSocket {
+					return fmt.Errorf("listen path %q exists and is not a socket", target)
+				}
+				if err := os.Remove(target); err != nil {
+					return err
+				}
+			} else if !errors.Is(err, os.ErrNotExist) {
+				return err
+			}
+			l, err := lc.Listen(context.Background(), "unix", target)
+			if err != nil {
+				return err
+			}
+			mode := s.listenMode
+			if mode == 0 {
+				mode = 0o660
+			}
+			if err := os.Chmod(target, mode); err != nil {
+				_ = l.Close()
+				return err
+			}
+			s.listeners = append(s.listeners, l)
+			return nil
+		}
+		l, err := lc.Listen(context.Background(), network, target)
+		if err != nil {
+			return err
+		}
+		s.listeners = append(s.listeners, l)
+		return nil
 	}
 	hosts := s.conf.ServerHost
 	if hosts == nil {
@@ -282,7 +362,6 @@ func (s *Server) Bind() error {
 		}
 		addrs = append(addrs, ips...)
 	}
-	var lc net.ListenConfig
 	for _, a := range addrs {
 		network := "tcp6" // with IPV6_V6ONLY, as asyncio binds several hosts
 		if a.Is4() || a.Is4In6() {
@@ -328,7 +407,16 @@ func (s *Server) Start() {
 			}
 		})
 	}
-	s.log.Info("Now listening on port " + strconv.Itoa(s.conf.ServerPort))
+	if s.listen != "" && len(s.listeners) > 0 {
+		addr := s.listeners[0].Addr()
+		if addr.Network() == "unix" {
+			s.log.Info("Now listening on unix://" + addr.String())
+		} else {
+			s.log.Info("Now listening on " + addr.String())
+		}
+	} else {
+		s.log.Info("Now listening on port " + strconv.Itoa(s.conf.ServerPort))
+	}
 }
 
 // Addrs returns the bound addresses.
@@ -361,6 +449,11 @@ func (s *Server) Stop(ctx context.Context) error {
 // bind with fallback from pending to stable, raise the SSL issues and stop
 // with the instance. The caller registers views, then calls Start.
 func Setup(h *core.Hass, o Options) (*Server, *ConfigStore, error) {
+	if o.Listen != "" {
+		if _, _, err := ParseListenAddr(o.Listen); err != nil {
+			return nil, nil, err
+		}
+	}
 	store, err := LoadConfigStore(h)
 	if err != nil {
 		return nil, nil, err
@@ -374,6 +467,9 @@ func Setup(h *core.Hass, o Options) (*Server, *ConfigStore, error) {
 			err = srv.Bind()
 			if err == nil {
 				break
+			}
+			if o.Listen != "" {
+				return nil, nil, err
 			}
 		}
 		if conf, err = store.Fallback(err); err != nil {
