@@ -661,3 +661,66 @@ func TestUnmarshalUpstreamFixtures(t *testing.T) {
 	}
 	t.Logf("unmarshaled %d upstream node state fixtures cleanly", count)
 }
+
+// TestSendCommandInsideEventCallbackNoDeadlock verifies that synchronously
+// calling SendCommand (e.g. an automation triggered via Hass.GoEager calling
+// switch.turn_on on a Z-Wave switch) inside a Z-Wave event callback does not
+// deadlock readLoop.
+func TestSendCommandInsideEventCallbackNoDeadlock(t *testing.T) {
+	t.Parallel()
+
+	srv := NewFakeServer(VersionInfo{HomeID: 3245146787}, sampleServerState())
+	defer srv.Close()
+
+	srv.OnCommand("node.set_value", func(_ map[string]any) (any, *FakeCommandError) {
+		return map[string]any{"result": map[string]any{"status": 1}}, nil
+	})
+
+	c := New(srv.URL(), Options{})
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	if err := c.Connect(ctx); err != nil {
+		t.Fatalf("Connect: %v", err)
+	}
+	defer func() { _ = c.Disconnect() }()
+
+	driver, err := c.StartListening(ctx)
+	if err != nil {
+		t.Fatalf("StartListening: %v", err)
+	}
+	node := driver.Controller.Node(2)
+	if node == nil {
+		t.Fatal("node 2 missing")
+	}
+
+	done := make(chan error, 1)
+	node.On("value updated", func(_ Event) {
+		_, err := c.SetValue(ctx, 2, ValueID{CommandClass: 37, Endpoint: 0, Property: StringKey("targetValue")}, true, nil)
+		done <- err
+	})
+
+	if err := srv.PushEvent(map[string]any{
+		"source": "node",
+		"event":  "value updated",
+		"nodeId": 2,
+		"args": map[string]any{
+			"commandClass": 37,
+			"endpoint":     0,
+			"property":     "currentValue",
+			"prevValue":    false,
+			"newValue":     true,
+		},
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	select {
+	case err := <-done:
+		if err != nil {
+			t.Fatalf("SetValue inside event callback failed: %v", err)
+		}
+	case <-ctx.Done():
+		t.Fatal("deadlock: SetValue inside event callback timed out")
+	}
+}

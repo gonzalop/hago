@@ -459,7 +459,75 @@ func (c *Client) SendCommand(ctx context.Context, command string, args map[strin
 	}
 }
 
+type eventQueue struct {
+	mu     sync.Mutex
+	cond   *sync.Cond
+	items  []json.RawMessage
+	closed bool
+}
+
+func newEventQueue() *eventQueue {
+	q := &eventQueue{}
+	q.cond = sync.NewCond(&q.mu)
+	return q
+}
+
+func (q *eventQueue) push(ev json.RawMessage) {
+	q.mu.Lock()
+	if !q.closed {
+		q.items = append(q.items, ev)
+		q.cond.Signal()
+	}
+	q.mu.Unlock()
+}
+
+func (q *eventQueue) pop() (json.RawMessage, bool) {
+	q.mu.Lock()
+	defer q.mu.Unlock()
+	for len(q.items) == 0 && !q.closed {
+		q.cond.Wait()
+	}
+	if len(q.items) == 0 {
+		return nil, false
+	}
+	ev := q.items[0]
+	q.items[0] = nil
+	q.items = q.items[1:]
+	if len(q.items) == 0 {
+		q.items = nil
+	}
+	return ev, true
+}
+
+func (q *eventQueue) close() {
+	q.mu.Lock()
+	q.closed = true
+	q.items = nil
+	q.cond.Broadcast()
+	q.mu.Unlock()
+}
+
 func (c *Client) readLoop(ctx context.Context, conn *websocket.Conn, done chan struct{}) {
+	eq := newEventQueue()
+	eventDone := make(chan struct{})
+	go func() {
+		defer close(eventDone)
+		for {
+			ev, ok := eq.pop()
+			if !ok {
+				return
+			}
+			c.mu.RLock()
+			driver := c.driver
+			c.mu.RUnlock()
+			if driver != nil {
+				if err := driver.ReceiveEvent(ev); err != nil {
+					c.opts.Logger.Warn("zwave_js: event dispatch failed", "err", err)
+				}
+			}
+		}
+	}()
+
 	defer func() {
 		c.mu.Lock()
 		if c.conn == conn {
@@ -467,6 +535,8 @@ func (c *Client) readLoop(ctx context.Context, conn *websocket.Conn, done chan s
 		}
 		c.mu.Unlock()
 		c.failAllPending(ErrConnectionClosed)
+		eq.close()
+		<-eventDone
 		close(done)
 	}()
 
@@ -489,13 +559,8 @@ func (c *Client) readLoop(ctx context.Context, conn *websocket.Conn, done chan s
 		case "result":
 			c.resolvePending(msg)
 		case "event":
-			c.mu.RLock()
-			driver := c.driver
-			c.mu.RUnlock()
-			if driver != nil && len(msg.Event) > 0 {
-				if err := driver.ReceiveEvent(msg.Event); err != nil {
-					c.opts.Logger.Warn("zwave_js: event dispatch failed", "err", err)
-				}
+			if len(msg.Event) > 0 {
+				eq.push(msg.Event)
 			}
 		}
 	}
