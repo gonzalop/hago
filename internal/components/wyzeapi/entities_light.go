@@ -131,7 +131,8 @@ func (l *wyzeBulbLight) syncLocked(b wyze.Bulb) {
 
 	extras := deviceParamsExtraAttrs(b.DeviceParams)
 	_ = extras.Set("Sun Match", b.SunMatch)
-	_ = extras.Set("local_control", false)
+	localCtrl := l.hub != nil && l.hub.client != nil && l.hub.client.UsesLocalBulbControl(b)
+	_ = extras.Set("local_control", localCtrl)
 	if dt == wyze.DeviceTypeLightStrip && b.ColorMode == "3" {
 		switch b.Effects {
 		case "1":

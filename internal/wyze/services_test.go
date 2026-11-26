@@ -535,6 +535,9 @@ func TestLocalBulbControlAndFallback(t *testing.T) {
 	})
 
 	ctx := context.Background()
+	if !c.UsesLocalBulbControl(bulb) {
+		t.Fatal("expected UsesLocalBulbControl = true before fallback")
+	}
 	if err := c.TurnOnBulb(ctx, bulb); err != nil {
 		t.Fatalf("TurnOnBulb local: %v", err)
 	}
@@ -546,6 +549,9 @@ func TestLocalBulbControlAndFallback(t *testing.T) {
 	localSrv.Close()
 	if err := c.TurnOffBulb(ctx, bulb); err != nil {
 		t.Fatalf("TurnOffBulb fallback: %v", err)
+	}
+	if c.UsesLocalBulbControl(bulb) {
+		t.Fatal("expected UsesLocalBulbControl = false after fallback")
 	}
 	if cloudHits != 1 {
 		t.Fatalf("expected 1 cloud fallback hit, got %d", cloudHits)

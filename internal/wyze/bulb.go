@@ -107,6 +107,14 @@ func (c *Client) UpdateBulb(ctx context.Context, b Bulb) (Bulb, error) {
 	return b, nil
 }
 
+// UsesLocalBulbControl reports whether commands for b currently go over LAN HTTP (:88).
+func (c *Client) UsesLocalBulbControl(b Bulb) bool {
+	if b.Type() != DeviceTypeMeshLight && b.Type() != DeviceTypeLightStrip {
+		return false
+	}
+	return c.useLocalBulb(b)
+}
+
 func (c *Client) useLocalBulb(b Bulb) bool {
 	if b.IP == "" || b.ENR == "" || b.CloudFallback {
 		return false
