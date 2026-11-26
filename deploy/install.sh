@@ -235,6 +235,12 @@ echo "Installed hago ($version). Nothing was started or restarted."
 if [ -f "$quadletdir/zwave-js-ui.container" ] && grep -q 'REPLACE-WITH-YOUR-ZWAVE-STICK' "$quadletdir/zwave-js-ui.container"; then
 	echo "Note: edit $quadletdir/zwave-js-ui.container to set your Z-Wave stick's /dev/serial/by-id/... path."
 fi
+if [ -z "$ROOT" ] && command -v podman >/dev/null 2>&1; then
+	oci_runtime=$(podman info --format '{{.Host.OCIRuntime.Name}}' 2>/dev/null || true)
+	if [ -n "$oci_runtime" ] && [ "$oci_runtime" != "crun" ]; then
+		echo "Warning: podman is using '$oci_runtime' instead of 'crun'; zwave-js-ui's GroupAdd=keep-groups requires crun (install crun so /dev/zwave is readable)." >&2
+	fi
+fi
 echo
 echo "Next steps:"
 if [ "$do_quadlets" = 1 ] && [ "$quadlets_changed" = 0 ]; then

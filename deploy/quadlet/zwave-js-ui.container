@@ -22,7 +22,11 @@ User=1000:1000
 NoNewPrivileges=true
 
 # Replace with your USB controller's stable by-id path (`ls -l /dev/serial/by-id/`).
-# For rootless Podman, ensure your user is in the device's group (typically `dialout`).
+# For rootless Podman:
+# - Ensure your user is in the device's group (typically `dialout`), and restart
+#   the lingering user session (`sudo systemctl restart user@$(id -u).service`)
+#   after adding the group.
+# - `GroupAdd=keep-groups` requires the `crun` OCI runtime (`runc` ignores it).
 AddDevice=/dev/serial/by-id/REPLACE-WITH-YOUR-ZWAVE-STICK:/dev/zwave
 GroupAdd=keep-groups
 

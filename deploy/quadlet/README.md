@@ -176,8 +176,12 @@ Home Assistant → WS Server** on port `3000`, and import **S0 / S2 security key
 if migrating from HAOS), temporarily comment out `Network=none` and uncomment
 `PublishPort=127.0.0.1:8091:8091`, reload/restart `zwave-js-ui`, configure at
 `http://127.0.0.1:8091`, then restore `Network=none`. Configure `zwave_js` in
-`hago` with `ws+unix:///run/zwave/zwave.sock`. For rootless Podman, ensure the
-`ha` user is in the stick's device group (typically `dialout`).
+`hago` with `ws+unix:///run/zwave/zwave.sock`. For rootless Podman, ensure `crun`
+is installed (`GroupAdd=keep-groups` is a `crun`-only feature; `runc` silently
+ignores it) and that the `ha` user is in the stick's device group (typically
+`dialout`). If you add `ha` to `dialout` after enabling lingering, restart its
+user session (`sudo systemctl restart user@$(id -u ha).service`) so `systemd --user`
+picks up the new group.
 
 ### Home Assistant Core sidecar (`ha-sidecar.container`)
 
