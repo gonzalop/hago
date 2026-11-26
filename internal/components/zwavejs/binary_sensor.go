@@ -151,6 +151,9 @@ func buildBinarySensorEntities(rt *EntryRuntime, info *DiscoveryInfo) []entity.E
 				if err != nil || n == 0 {
 					continue
 				}
+				if slices.Contains(info.EntityDescription.NotStates, n) {
+					continue
+				}
 				if len(info.EntityDescription.States) > 0 && !slices.Contains(info.EntityDescription.States, n) {
 					continue
 				}

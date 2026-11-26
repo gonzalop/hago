@@ -767,6 +767,18 @@ func Start(o Options) (*Instance, error) {
 				extra = append(extra, awscomp.Domain)
 			}
 		}
+		// Upstream Home Assistant auto-creates a source=import config entry for
+		// YAML aws: configurations, whereas hago sets up aws notify services
+		// directly from configuration.yaml above. Register a no-op handler so
+		// migrated aws entries show as Loaded (and can be removed in the UI)
+		// instead of logging "hago does not support the aws integration yet".
+		if awscomp.HasConfig(yamlCfg) || len(entries.Entries(awscomp.Domain, false, false)) > 0 {
+			entries.Register(&configentries.Integration{
+				Domain: awscomp.Domain,
+				Setup:  func(context.Context, *configentries.Entry) error { return nil },
+				Unload: func(context.Context, *configentries.Entry) error { return nil },
+			})
+		}
 		if shellcommand.HasConfig(yamlCfg) {
 			if scInt, err := shellcommand.Setup(shellcommand.Options{
 				Hass:      h,

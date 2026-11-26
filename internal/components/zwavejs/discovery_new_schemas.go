@@ -348,7 +348,8 @@ var newDiscoverySchemas = []DiscoverySchema{
 		Platform:    "binary_sensor",
 		EntityClass: "ZWaveNotificationBinarySensor",
 		EntityDescription: &EntityDescription{
-			Key: "6",
+			Key:       "6",
+			NotStates: []int{22},
 		},
 		PrimaryValue: ValueDiscoverySchema{
 			CommandClass:           []client.CommandClass{client.CCNotification},
@@ -401,7 +402,8 @@ var newDiscoverySchemas = []DiscoverySchema{
 		Platform:    "binary_sensor",
 		EntityClass: "ZWaveNotificationBinarySensor",
 		EntityDescription: &EntityDescription{
-			Key: "6",
+			Key:       "6",
+			NotStates: []int{22},
 		},
 		PrimaryValue: ValueDiscoverySchema{
 			CommandClass:           []client.CommandClass{client.CCNotification},
@@ -454,6 +456,7 @@ var newDiscoverySchemas = []DiscoverySchema{
 		EntityDescription: &EntityDescription{
 			Key:            "6",
 			EntityCategory: "diagnostic",
+			NotStates:      []int{1, 2, 3, 4, 11, 22, 23, 5632, 5633},
 		},
 		PrimaryValue: ValueDiscoverySchema{
 			CommandClass:           []client.CommandClass{client.CCNotification},
@@ -541,6 +544,7 @@ var newDiscoverySchemas = []DiscoverySchema{
 		EntityDescription: &EntityDescription{
 			Key:            "1",
 			EntityCategory: "diagnostic",
+			NotStates:      []int{1, 2, 4, 5, 7, 8},
 		},
 		PrimaryValue: ValueDiscoverySchema{
 			CommandClass:           []client.CommandClass{client.CCNotification},
@@ -628,6 +632,7 @@ var newDiscoverySchemas = []DiscoverySchema{
 		EntityDescription: &EntityDescription{
 			Key:            "8",
 			EntityCategory: "diagnostic",
+			NotStates:      []int{3, 6, 7, 8, 9, 10, 11, 12, 14, 15, 17},
 		},
 		PrimaryValue: ValueDiscoverySchema{
 			CommandClass:           []client.CommandClass{client.CCNotification},
@@ -698,6 +703,7 @@ var newDiscoverySchemas = []DiscoverySchema{
 		EntityDescription: &EntityDescription{
 			Key:            "4",
 			EntityCategory: "diagnostic",
+			NotStates:      []int{1, 2, 5, 6, 8, 10, 11},
 		},
 		PrimaryValue: ValueDiscoverySchema{
 			CommandClass:           []client.CommandClass{client.CCNotification},

@@ -116,6 +116,7 @@ type EntityDescription struct {
 	EntityRegistryEnabledDefault *bool // nil means true
 	// Notification / OpeningState binary sensor specifics:
 	States           []int  // NotificationZWaveJSEntityDescription.states
+	NotStates        []int  // NotificationZWaveJSEntityDescription.not_states
 	StateKey         *int   // OpeningStateZWaveJSEntityDescription.state_key
 	OpeningStateMode string // "open_or_tilted", "tilted", "closed", "open"
 	OnStates         []string
