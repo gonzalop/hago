@@ -27,7 +27,9 @@ commands:
   migrate-check [-json] [-ha-python <venv>] <dir>
                   audit <dir> for migration readiness to hago
   bridge [-mode 0600] unix:///path.sock host:port
-                  bridge a UNIX domain socket to a local TCP target`
+                  bridge a UNIX domain socket to a local TCP target
+  zwave-seed [-port /dev/zwave] [-force] <config-dir> <zwave-store-dir>
+                  seed zwave-js-ui settings.json from HA config entries`
 
 func main() {
 	os.Exit(run(os.Args[1:]))
@@ -54,6 +56,12 @@ func run(args []string) int {
 		return runMigrateCheck(args[1:], os.Stdout)
 	case "bridge":
 		if err := runBridge(args[1:]); err != nil {
+			fmt.Fprintln(os.Stderr, "hago:", err)
+			return 1
+		}
+		return 0
+	case "zwave-seed":
+		if err := runZwaveSeed(args[1:], os.Stdout); err != nil {
 			fmt.Fprintln(os.Stderr, "hago:", err)
 			return 1
 		}

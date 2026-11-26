@@ -171,12 +171,27 @@ systemctl --user daemon-reload
 systemctl --user start zwave-js-ui zwave-bridge
 ```
 
-To perform initial setup (set Serial Port to `/dev/zwave`, enable **Settings →
-Home Assistant → WS Server** on port `3000`, and import **S0 / S2 security keys**
-if migrating from HAOS), temporarily comment out `Network=none` and uncomment
-`PublishPort=127.0.0.1:8091:8091`, reload/restart `zwave-js-ui`, configure at
-`http://127.0.0.1:8091`, then restore `Network=none`. Configure `zwave_js` in
-`hago` with `ws+unix:///run/zwave/zwave.sock`. For rootless Podman, ensure `crun`
+If you are migrating an existing Home Assistant config (or backup), you can seed
+`zwave-js-ui/settings.json` directly from `.storage/core.config_entries` before
+first start — enabling `/dev/zwave`, WS Server on `:3000`, and importing all
+S0/S2 security keys without ever disabling `Network=none`:
+
+```sh
+podman run --rm \
+  -v ~/.local/share/hago/config:/config:ro \
+  -v ~/.local/share/hago/zwave-js-ui:/store \
+  localhost/hago:latest zwave-seed /config /store
+```
+
+(`deploy/install.sh` runs this automatically when `~/.local/share/hago/config/.storage/core.config_entries`
+exists and `settings.json` does not.)
+
+To configure or inspect Z-Wave JS UI via its web console instead, temporarily
+comment out `Network=none` and uncomment `PublishPort=127.0.0.1:8091:8091`,
+reload/restart `zwave-js-ui`, configure at `http://127.0.0.1:8091` (Serial Port
+`/dev/zwave`, **Settings → Home Assistant → WS Server** on port `3000`, and
+S0/S2 keys), then restore `Network=none`. Configure `zwave_js` in `hago` with
+`ws+unix:///run/zwave/zwave.sock`. For rootless Podman, ensure `crun`
 is installed (`GroupAdd=keep-groups` is a `crun`-only feature; `runc` silently
 ignores it) and that the `ha` user is in the stick's device group (typically
 `dialout`). If you add `ha` to `dialout` after enabling lingering, restart its

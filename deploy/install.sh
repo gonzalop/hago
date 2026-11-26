@@ -230,6 +230,14 @@ if [ "$do_quadlets" = 1 ]; then
 	fi
 fi
 
+if [ -z "$ROOT" ] && [ -f "$quadletdir/zwave-js-ui.container" ] && command -v podman >/dev/null 2>&1; then
+	data_dir=${XDG_DATA_HOME:-$HOME/.local/share}/hago
+	if [ -f "$data_dir/config/.storage/core.config_entries" ] && [ ! -e "$data_dir/zwave-js-ui/settings.json" ] && podman image exists "$image_ref"; then
+		mkdir -p "$data_dir/zwave-js-ui"
+		run_podman run --rm -v "$data_dir/config:/config:ro" -v "$data_dir/zwave-js-ui:/store" "$image_ref" zwave-seed /config /store
+	fi
+fi
+
 echo
 echo "Installed hago ($version). Nothing was started or restarted."
 if [ -f "$quadletdir/zwave-js-ui.container" ] && grep -q 'REPLACE-WITH-YOUR-ZWAVE-STICK' "$quadletdir/zwave-js-ui.container"; then
