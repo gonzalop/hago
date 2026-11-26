@@ -110,3 +110,19 @@ tasmota
 homekit_controller
 aws
 shell_command
+
+# Purpose-specific trigger/condition domains
+battery
+door
+doorbell
+garage_door
+gate
+humidity
+illuminance
+moisture
+motion
+occupancy
+power
+temperature
+vibration
+window

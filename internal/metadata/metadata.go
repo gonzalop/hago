@@ -22,6 +22,15 @@ var data embed.FS
 // CoreDomain is the pseudo-domain holding strings shared by all integrations.
 const CoreDomain = "_core"
 
+// VirtualAutomationDomains are purpose-specific trigger/condition domains
+// (battery, door, window, etc.) that provide triggers.yaml / conditions.yaml
+// without being loaded as standalone components in hass.config.components.
+var VirtualAutomationDomains = []string{
+	"battery", "door", "doorbell", "garage_door", "gate",
+	"humidity", "illuminance", "moisture", "motion", "occupancy",
+	"power", "temperature", "vibration", "window",
+}
+
 // File returns the named metadata file (for example "services.yaml") of a
 // domain. ok is false when the domain is not embedded or has no such file.
 func File(domain, name string) (b []byte, ok bool) {

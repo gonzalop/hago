@@ -186,6 +186,9 @@ func (f *Frontend) wsGetTranslations(c *wsapi.Conn, m *wsapi.Msg) error {
 		}
 	default:
 		comps = f.topLevel()
+		if category == "triggers" || category == "conditions" {
+			comps = append(comps, metadata.VirtualAutomationDomains...)
+		}
 	}
 	sort.Strings(comps)
 	// shortcut: only English strings are embedded; every language gets them
@@ -264,6 +267,9 @@ func (f *Frontend) wsGetIcons(c *wsapi.Conn, m *wsapi.Msg) error {
 	comps := strs(m.Get("integration"))
 	if len(comps) == 0 {
 		comps = f.topLevel()
+		if category == "triggers" || category == "conditions" {
+			comps = append(comps, metadata.VirtualAutomationDomains...)
+		}
 	}
 	sort.Strings(comps)
 	out := pyval.NewDict()

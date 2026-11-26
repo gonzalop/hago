@@ -59,6 +59,15 @@ func (a *API) registerCore() {
 			schema.F(schema.Required("target"), entity.TargetFields),
 			schema.F(schema.Default("expand_group", false), schema.Bool),
 			schema.F(schema.Default("primary_entities_only", true), schema.Bool)}, Handler: a.handleExtractFromTarget},
+		{Type: "get_triggers_for_target", Async: true, Fields: []schema.Field{
+			schema.F(schema.Required("target"), entity.TargetFields),
+			schema.F(schema.Default("expand_group", true), schema.Bool)}, Handler: a.handleGetTriggersForTarget},
+		{Type: "get_conditions_for_target", Async: true, Fields: []schema.Field{
+			schema.F(schema.Required("target"), entity.TargetFields),
+			schema.F(schema.Default("expand_group", true), schema.Bool)}, Handler: a.handleGetConditionsForTarget},
+		{Type: "get_services_for_target", Async: true, Fields: []schema.Field{
+			schema.F(schema.Required("target"), entity.TargetFields),
+			schema.F(schema.Default("expand_group", true), schema.Bool)}, Handler: a.handleGetServicesForTarget},
 		{Type: "render_template", Async: true, Fields: renderTemplateCommand, Handler: a.handleRenderTemplate},
 		{Type: "slugify", Fields: []schema.Field{schema.F(schema.Required("text"), str)}, Handler: handleSlugify},
 		{Type: "manifest/list", Async: true, Fields: []schema.Field{
@@ -669,7 +678,17 @@ func (a *API) collectDescriptions(cache *sync.Map, file string) *pyval.Dict {
 	if a.config == nil {
 		return out
 	}
+	seen := map[string]bool{}
 	domains := a.config.Components().All()
+	for _, d := range domains {
+		seen[d] = true
+	}
+	for _, d := range metadata.VirtualAutomationDomains {
+		if !seen[d] {
+			seen[d] = true
+			domains = append(domains, d)
+		}
+	}
 	sort.Strings(domains)
 	for _, dom := range domains {
 		d := platformDescriptionsYAML(cache, dom, file)
