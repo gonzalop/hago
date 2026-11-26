@@ -625,7 +625,7 @@ func (s *tasmotaSensor) handlePayload(payload []byte, path []string) {
 			return
 		}
 		restart := time.Now().UTC().Add(-time.Duration(sec * float64(time.Second))).Truncate(time.Second)
-		val = restart.Format(time.RFC3339)
+		val = pyval.NewDateTime(restart, pyval.UTC)
 	}
 	s.stateMu.Lock()
 	s.val = val

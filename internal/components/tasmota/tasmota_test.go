@@ -4,6 +4,7 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/gonzalop/hago/internal/auth"
@@ -411,5 +412,45 @@ func TestSwitchLightBinarySensorFanCover(t *testing.T) {
 	// Clean unload.
 	if _, err := env.entries.Unload(ctx, entry.EntryID); err != nil {
 		t.Fatalf("Unload: %v", err)
+	}
+}
+
+func TestTasmotaLastRestartTimeTimestamp(t *testing.T) {
+	env := setupTasmotaTest(t)
+	cfg := &tasmotaConfig{
+		MAC:        "AABBCCDDEEFF",
+		Topic:      "tasmota_ts",
+		FullTopic:  "%topic%/%prefix%/",
+		Prefix:     []string{"cmnd", "stat", "tele"},
+		Online:     "Online",
+		Offline:    "Offline",
+		DeviceName: "Water Meter",
+	}
+	spec := tasmotaSensorSpec{
+		uniqueID:      "AABBCCDDEEFF_sensor_last_restart_time",
+		name:          "Last restart time",
+		deviceClass:   "timestamp",
+		path:          []string{"UptimeSec"},
+		isRestartTime: true,
+	}
+	s := newTasmotaSensor(env.mq, cfg, spec)
+	plat := env.em.NewPlatform(sensor.Domain, Domain, entity.PlatformOptions{})
+	if err := plat.AddEntities(context.Background(), []entity.Entity{s}, false, nil); err != nil {
+		t.Fatalf("AddEntities: %v", err)
+	}
+	env.fake.Fire("tasmota_ts/tele/LWT", []byte("Online"), 0, false)
+
+	s.handlePayload([]byte(`{"UptimeSec":3600}`), []string{"UptimeSec"})
+
+	dt, ok := s.NativeValue().(pyval.DateTime)
+	if !ok {
+		t.Fatalf("NativeValue() = %T (%v), want pyval.DateTime", s.NativeValue(), s.NativeValue())
+	}
+	if dt.Naive() {
+		t.Fatalf("NativeValue() returned naive DateTime: %v", dt)
+	}
+	st := env.h.States.Get(s.EntityID())
+	if st == nil || !strings.HasSuffix(st.State, "+00:00") {
+		t.Fatalf("state = %+v, want UTC ISO8601 timestamp ending in +00:00", st)
 	}
 }
