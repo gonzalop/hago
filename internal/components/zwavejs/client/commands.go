@@ -285,7 +285,7 @@ func (c *Client) InvokeCCAPI(ctx context.Context, nodeID, endpoint int, cc Comma
 	}
 	raw, err := c.SendCommand(ctx, "endpoint.invoke_cc_api", map[string]any{
 		"nodeId":       nodeID,
-		"index":        endpoint,
+		"endpoint":     endpoint,
 		"commandClass": int(cc),
 		"methodName":   methodName,
 		"args":         args,

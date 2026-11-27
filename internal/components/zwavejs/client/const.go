@@ -1,6 +1,11 @@
 // Package client implements a WebSocket client for zwave-js-server.
 package client
 
+import (
+	"maps"
+	"slices"
+)
+
 // API schema version bounds supported by this client.
 const (
 	DefaultMinSchemaVersion = 34
@@ -191,3 +196,6 @@ func init() {
 // KnownCommandClass reports whether id is a CommandClass of the Python
 // client (CommandClass(id) does not raise).
 func KnownCommandClass(id int) bool { return knownCommandClasses[id] }
+
+// KnownCommandClasses are the CommandClass values, sorted.
+func KnownCommandClasses() []int { return slices.Sorted(maps.Keys(knownCommandClasses)) }

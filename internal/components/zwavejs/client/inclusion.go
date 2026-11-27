@@ -83,3 +83,12 @@ func (c *Client) GetProvisioningEntry(ctx context.Context, dskOrNodeID any) (jso
 	}
 	return res.Entry, nil
 }
+
+// BackupNVMRaw is controller.backup_nvm_raw: the NVM as base64.
+func (c *Client) BackupNVMRaw(ctx context.Context) (string, error) {
+	var res struct {
+		NVMData string `json:"nvmData"`
+	}
+	err := c.sendDecode(ctx, "controller.backup_nvm_raw", nil, &res)
+	return res.NVMData, err
+}
