@@ -101,11 +101,11 @@ type Platform interface {
 	CompileStatistics(s *Session, start, end time.Time) (*PlatformCompiledStatistics, error)
 }
 
-// Session is the database session a platform compiles in: it sees the
-// rows the compile has written so far.
+// Session is the database session a platform compiles or validates in: when
+// backed by a compile transaction it sees the rows written so far.
 type Session struct {
 	r   *Recorder
-	tx  *sql.Tx
+	db  querier
 	ctx context.Context
 }
 
@@ -113,7 +113,7 @@ type Session struct {
 // states of the entities in the period, with the one at its start.
 func (s *Session) FullSignificantStates(start, end time.Time, entityIDs []string, significantChangesOnly bool) (
 	map[string][]*core.State, error) {
-	res, err := s.r.significantStates(s.ctx, s.tx, HistoryQuery{Start: start, End: end, EntityIDs: entityIDs,
+	res, err := s.r.significantStates(s.ctx, s.db, HistoryQuery{Start: start, End: end, EntityIDs: entityIDs,
 		IncludeStartTimeState: true, SignificantChangesOnly: significantChangesOnly})
 	if err != nil {
 		return nil, err
@@ -126,13 +126,18 @@ func (s *Session) Metadata(statisticIDs []string) (map[string]MetaEntry, error) 
 	if len(statisticIDs) == 0 {
 		return map[string]MetaEntry{}, nil
 	}
-	return s.r.metadata(s.ctx, s.tx, metaFilter{ids: statisticIDs})
+	return s.r.metadata(s.ctx, s.db, metaFilter{ids: statisticIDs})
+}
+
+// MetadataBySource is get_metadata_with_session(statistic_source=…).
+func (s *Session) MetadataBySource(source string) (map[string]MetaEntry, error) {
+	return s.r.metadata(s.ctx, s.db, metaFilter{source: &source})
 }
 
 // LatestShortTermStatistics is get_latest_short_term_statistics_with_session.
 func (s *Session) LatestShortTermStatistics(statisticIDs []string, types Types, metadata map[string]MetaEntry) (
 	map[string][]StatisticsRow, error) {
-	return s.r.latestShortTerm(s.ctx, s.tx, statisticIDs, types, metadata)
+	return s.r.latestShortTerm(s.ctx, s.db, statisticIDs, types, metadata)
 }
 
 // EntityFilter is the recorder's entity filter (nil: every entity).
@@ -416,7 +421,7 @@ type compileMissingTask struct{}
 // run again.
 func (r *Recorder) compileStatistics(start time.Time, fire bool) bool {
 	var fired []string
-	done := r.retryableJob("compile statistics", func(tx *sql.Tx) (bool, error) {
+	done := r.retryableJobFiltered("compile statistics", "statistic", func(tx *sql.Tx) (bool, error) {
 		var err error
 		fired, _, err = r.compilePeriod(tx, start, fire)
 		return true, err
@@ -445,7 +450,7 @@ func (r *Recorder) compileMissing() bool {
 	for {
 		more := false
 		var fired []string
-		done := r.retryableJob("compile missing statistics", func(tx *sql.Tx) (bool, error) {
+		done := r.retryableJobFiltered("compile missing statistics", "statistic", func(tx *sql.Tx) (bool, error) {
 			fired = nil
 			start := now.AddDate(0, 0, -r.o.KeepDays).Truncate(time.Hour)
 			var last any
@@ -465,6 +470,8 @@ func (r *Recorder) compileMissing() bool {
 					"logger", loggerStatistics)
 				ev, modified, err := r.compilePeriod(tx, start, !end.Before(lastPeriod))
 				if err != nil {
+					fired = nil
+					more = false
 					return false, err
 				}
 				fired = append(fired, ev...)
@@ -494,11 +501,8 @@ func pyDatetime(t time.Time) string {
 // compilePeriod is _compile_statistics: the events to fire once
 // committed, and whether metadata was added or changed.
 //
-// shortcut: no platform supplies custom equivalent units, the statistics
-// issues of minute 50 (update_statistics_issues) are not refreshed, a
-// duplicate row is an error (HA's filter_unique_constraint_integrity_error
-// logs and drops it), and the latest short-term rows are looked up each
-// time (no run cache).
+// shortcut: no platform supplies custom equivalent units, and the latest
+// short-term rows are looked up each time (no run cache).
 func (r *Recorder) compilePeriod(tx *sql.Tx, start time.Time, fire bool) ([]string, bool, error) {
 	start = start.UTC()
 	end := start.Add(shortTermDuration)
@@ -515,7 +519,7 @@ func (r *Recorder) compilePeriod(tx *sql.Tx, start time.Time, fire bool) ([]stri
 		return nil, false, err
 	}
 	r.log.Debug(fmt.Sprintf("Compiling statistics for %s-%s", pyDatetime(start), pyDatetime(end)), "logger", loggerStatistics)
-	s := &Session{r: r, tx: tx, ctx: ctx}
+	s := &Session{r: r, db: tx, ctx: ctx}
 	var stats []StatisticResult
 	current := map[string]MetaEntry{}
 	for _, e := range r.platformList() {
@@ -536,6 +540,15 @@ func (r *Recorder) compilePeriod(tx *sql.Tx, start time.Time, fire bool) ([]stri
 		modified = modified || changed
 		if err := insertStatistics(ctx, tx, "statistics_short_term", id, st.Stat, now); err != nil {
 			return nil, false, err
+		}
+	}
+	if start.Minute() == 50 {
+		for _, e := range r.platformList() {
+			if v, ok := e.p.(StatisticsValidator); ok {
+				if err := v.UpdateStatisticsIssues(s); err != nil {
+					return nil, false, err
+				}
+			}
 		}
 	}
 	if start.Minute() == 55 {

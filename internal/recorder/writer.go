@@ -666,7 +666,9 @@ func (w *writer) rename(old, renamed string) {
 		return
 	}
 	if _, err := w.r.db.ExecContext(w.r.ctx, "UPDATE states_meta SET entity_id = ? WHERE entity_id = ?", renamed, old); err != nil {
-		w.r.log.Error("Error executing query", "logger", loggerCore, "error", err)
+		if !w.r.filterUniqueConstraintError(err, "state") {
+			w.r.log.Error("Error executing query", "logger", loggerCore, "error", err)
+		}
 	}
 	delete(w.metaIDs, old)
 }

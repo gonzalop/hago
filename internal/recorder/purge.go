@@ -88,6 +88,38 @@ func isSecondSunday(t time.Time) bool {
 // retryableMySQLErrors is RETRYABLE_MYSQL_ERRORS.
 var retryableMySQLErrors = []uint16{1205, 1206, 1213}
 
+// recorderIssuesURL is the issue tracker URL logged by
+// filter_unique_constraint_integrity_error.
+const recorderIssuesURL = "https://github.com/home-assistant/core/issues?q=is%3Aopen+is%3Aissue+label%3A%22integration%3A+recorder%22"
+
+// isUniqueConstraintError reports whether err is a UNIQUE constraint violation
+// for the active database dialect.
+func (r *Recorder) isUniqueConstraintError(err error) bool {
+	if err == nil || r.d == nil {
+		return false
+	}
+	switch r.d.name() {
+	case "sqlite":
+		return strings.Contains(err.Error(), "UNIQUE constraint failed")
+	case "mysql":
+		var me *mysql.MySQLError
+		return errors.As(err, &me) && me.Number == 1062
+	}
+	return false
+}
+
+// filterUniqueConstraintError is filter_unique_constraint_integrity_error:
+// logs a warning and returns true when err is a UNIQUE constraint violation
+// for rowType ("statistic", "state").
+func (r *Recorder) filterUniqueConstraintError(err error, rowType string) bool {
+	if !r.isUniqueConstraintError(err) {
+		return false
+	}
+	r.log.Warn(fmt.Sprintf("Blocked attempt to insert duplicated %s rows, please report at %s", rowType, recorderIssuesURL),
+		"logger", loggerUtil, "error", err)
+	return true
+}
+
 // retryableJob is retryable_database_job: a job that fails with a
 // retryable MySQL error is tried again after db_retry_wait, any other
 // failure ends it.
@@ -96,9 +128,18 @@ var retryableMySQLErrors = []uint16{1205, 1206, 1213}
 // logs an OperationalError (HA lets the others reach the task loop, which
 // logs them with a traceback and reopens the session).
 func (r *Recorder) retryableJob(description string, job func(tx *sql.Tx) (bool, error)) bool {
+	return r.retryableJobFiltered(description, "", job)
+}
+
+// retryableJobFiltered is retryableJob with HA's
+// filter_unique_constraint_integrity_error applied when uniqueRowType != "".
+func (r *Recorder) retryableJobFiltered(description, uniqueRowType string, job func(tx *sql.Tx) (bool, error)) bool {
 	done, err := r.inTx(job)
 	if err == nil {
 		return done
+	}
+	if uniqueRowType != "" && r.filterUniqueConstraintError(err, uniqueRowType) {
+		return true
 	}
 	if r.handleDatabaseError(err) {
 		return true

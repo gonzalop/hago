@@ -32,7 +32,7 @@ type StatisticIDsLister interface {
 // update_statistics_issues.
 type StatisticsValidator interface {
 	ValidateStatistics(ctx context.Context) (*pyval.Dict, error)
-	UpdateStatisticsIssues(ctx context.Context) error
+	UpdateStatisticsIssues(s *Session) error
 }
 
 // ValidStatisticID is valid_statistic_id: <domain>:<object id>, both slugs.
@@ -139,9 +139,15 @@ func (r *Recorder) ValidateStatistics(ctx context.Context) (*pyval.Dict, error) 
 
 // UpdateStatisticsIssues is update_statistics_issues.
 func (r *Recorder) UpdateStatisticsIssues(ctx context.Context) error {
+	db, done, err := r.reader()
+	if err != nil {
+		return err
+	}
+	defer done()
+	s := &Session{r: r, db: db, ctx: ctx}
 	for _, pe := range r.platformList() {
 		if v, ok := pe.p.(StatisticsValidator); ok {
-			if err := v.UpdateStatisticsIssues(ctx); err != nil {
+			if err := v.UpdateStatisticsIssues(s); err != nil {
 				return err
 			}
 		}
@@ -685,7 +691,7 @@ func (r *Recorder) runUpdateStatisticsMetadata(t updateStatisticsMetadataTask) {
 				t.newID, t.id, Domain)
 			return true, err
 		})
-		if err != nil {
+		if err != nil && !r.filterUniqueConstraintError(err, "statistic") {
 			r.log.Error(fmt.Sprintf("Error executing update statistics metadata: %s", err), "logger", loggerCore)
 		}
 	}
@@ -754,11 +760,9 @@ func (r *Recorder) ImportStatistics(meta StatisticMetaData, unitClassSet bool, s
 
 // runImportStatistics is import_statistics (_import_statistics_with_session):
 // false when it is to be run again.
-//
-// shortcut: a duplicate row is an error (HA: filter_unique_constraint_integrity_error).
 func (r *Recorder) runImportStatistics(t importStatisticsTask) bool {
 	const table = "statistics"
-	return r.retryableJob("statistics", func(tx *sql.Tx) (bool, error) {
+	return r.retryableJobFiltered("statistics", "statistic", func(tx *sql.Tx) (bool, error) {
 		old, err := r.metadata(r.ctx, tx, metaFilter{ids: []string{t.meta.StatisticID}})
 		if err != nil {
 			return false, err

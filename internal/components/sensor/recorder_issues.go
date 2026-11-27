@@ -163,8 +163,8 @@ func (p *RecorderPlatform) recorderMetadata(ctx context.Context) (map[string]rec
 
 // UpdateStatisticsIssues is update_statistics_issues: the issues are
 // refreshed in the issue registry.
-func (p *RecorderPlatform) UpdateStatisticsIssues(ctx context.Context) error {
-	metadatas, err := p.recorderMetadata(ctx)
+func (p *RecorderPlatform) UpdateStatisticsIssues(s *recorder.Session) error {
+	metadatas, err := s.MetadataBySource(recorder.Domain)
 	if err != nil {
 		return err
 	}
