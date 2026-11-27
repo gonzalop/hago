@@ -21,9 +21,10 @@ import (
 // parameters, log and data collection settings, config DB updates and
 // firmware update status.
 //
-// shortcut: inclusion/exclusion, S2/SmartStart provisioning, NVM backup
-// and restore, firmware upload, hard reset and invoke_cc_api are not
-// ported.
+// Inclusion and exclusion are in api_inclusion.go.
+//
+// shortcut: SmartStart provisioning, replace_failed_node, NVM backup and
+// restore, firmware upload, hard reset and invoke_cc_api are not ported.
 
 const (
 	wsErrRFToggleFailed = "rf_toggle_failed"
@@ -103,6 +104,8 @@ func (z *ZWaveJS) registerAdminWS(ws *wsapi.API) {
 		schema.F(schema.Optional("application_version"), schema.Str))
 	reg("zwave_js/supports_feature", true, z.wsSupportsFeature, entryIDField,
 		schema.F(schema.Required("feature"), intEnum("ZwaveFeature", 0)))
+
+	z.registerInclusionWS(reg)
 
 	reg("zwave_js/remove_failed_node", true, z.wsRemoveFailedNode, deviceIDField)
 	reg("zwave_js/begin_rebuilding_routes", true, z.wsBeginRebuildingRoutes, entryIDField)

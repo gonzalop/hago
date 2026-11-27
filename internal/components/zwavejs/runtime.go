@@ -631,7 +631,11 @@ func (r *EntryRuntime) registerNodeDevice(node *client.Node) (*registry.DeviceEn
 		info.ViaDeviceID = registry.Str(*viaDeviceID)
 	}
 
-	return devReg.GetOrCreate(r.entry.EntryID, info)
+	dev, err := devReg.GetOrCreate(r.entry.EntryID, info)
+	if err == nil && dev != nil {
+		r.z.deviceAdded.dispatch(dev)
+	}
+	return dev, err
 }
 
 func (r *EntryRuntime) onValueNotification(node *client.Node, vn *client.ValueNotificationEvent) {

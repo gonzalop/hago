@@ -811,6 +811,14 @@ func (c *Controller) StatisticsSnapshot() map[string]any {
 	return maps.Clone(c.State.Statistics)
 }
 
+// InclusionStateSnapshot is the controller's inclusion state, kept by the
+// "inclusion state changed" events.
+func (c *Controller) InclusionStateSnapshot() InclusionState {
+	c.driver.mu.RLock()
+	defer c.driver.mu.RUnlock()
+	return c.State.InclusionState
+}
+
 // RebuildRoutesStatus returns a copy of RebuildRoutesProgress.
 func (c *Controller) RebuildRoutesStatus() map[int]string {
 	c.driver.mu.RLock()

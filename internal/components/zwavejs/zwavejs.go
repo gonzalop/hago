@@ -43,6 +43,9 @@ type ZWaveJS struct {
 	setupOnce sync.Once
 	mu        sync.RWMutex
 	entries   map[string]*EntryRuntime
+
+	// deviceAdded are the EVENT_DEVICE_ADDED_TO_REGISTRY listeners.
+	deviceAdded deviceAddedListeners
 }
 
 // ensureSetup registers integration-wide services, WS commands, triggers,

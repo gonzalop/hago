@@ -250,6 +250,12 @@ func (d *Driver) handleControllerEvent(env rawEventEnvelope, rawMap map[string]a
 		d.Controller.RebuildRoutesProgress = rebuildRoutesStatus(p)
 		d.Controller.State.IsRebuildingRoutes = true
 		d.mu.Unlock()
+	case "inclusion state changed":
+		if s, ok := rawMap["state"].(float64); ok {
+			d.mu.Lock()
+			d.Controller.State.InclusionState = InclusionState(s)
+			d.mu.Unlock()
+		}
 	case "rebuild routes done":
 		d.mu.Lock()
 		d.Controller.RebuildRoutesProgress = nil
