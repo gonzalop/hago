@@ -188,11 +188,17 @@ type mqttEntity struct {
 	subMu sync.Mutex
 	subs  map[string]map[string]*entitySub // group -> key -> subscription
 
-	removedFromHass bool
-	added           bool
-	migrate         string
-	unsubUpdated    func()
-	unsubConn       func()
+	removedFromHass        bool
+	added                  bool
+	migrate                string
+	unsubUpdated           func()
+	unsubConn              func()
+	devSpecs               *pyval.Dict
+	parentDeviceID         *string
+	registeredDeviceID     *string
+	mainDeviceID           *string
+	previousDeviceID       *string
+	updateRegistryEntityID *string
 }
 
 type availTopic struct {
@@ -221,28 +227,76 @@ func (e *mqttEntity) init(pe platformEntity, m *MQTT, domain, defaultName string
 	e.initRegistry()
 	e.setupAvailability(conf)
 	e.setupAttributes(conf)
-	e.ensureViaDevice(e.deviceSpecs(conf))
+	e.devSpecs = e.deviceSpecs(conf)
+	e.ensureViaDevice(e.devSpecs)
 }
 
 // initRegistry is _init_entity_registry.
-//
-// shortcut: deleted registry entries are not re-enabled or unhidden, and
-// discovered disabled entities are not tracked (they cannot be removed by
-// an empty discovery payload).
 func (e *mqttEntity) initRegistry() {
-	v, ok := e.conf.GetStr("default_entity_id")
-	if !ok || pyval.Str(v) == "" {
+	b := e.pe.EntityBase()
+	if v, ok := e.conf.GetStr("default_entity_id"); ok && pyval.Str(v) != "" {
+		domain, objectID, _ := strings.Cut(pyval.Str(v), ".")
+		if objectID != "" && domain != e.domain {
+			e.m.log.Warn(fmt.Sprintf("The default_entity_id %s of a %s entity has the %s domain; using %s.%s as the default instead",
+				pyval.Str(v), e.domain, domain, e.domain, objectID))
+		}
+		if objectID == "" {
+			objectID = domain
+		}
+		b.SetEntityID(e.generateEntityID(objectID))
+	}
+	if b.Attr.UniqueID == nil {
 		return
 	}
-	domain, objectID, _ := strings.Cut(pyval.Str(v), ".")
-	if objectID != "" && domain != e.domain {
-		e.m.log.Warn(fmt.Sprintf("The default_entity_id %s of a %s entity has the %s domain; using %s.%s as the default instead",
-			pyval.Str(v), e.domain, domain, e.domain, objectID))
+	uid := *b.Attr.UniqueID
+	er := e.m.o.Entities.Registries().Entities
+	if regID := er.GetEntityID(e.domain, Domain, uid); regID != "" {
+		if existing := er.Get(regID); existing != nil {
+			e.previousDeviceID = existing.DeviceID
+		}
 	}
-	if objectID == "" {
-		objectID = domain
+	del := er.GetDeleted(e.domain, Domain, uid)
+	if del != nil && b.EntityID() != "" && del.EntityID != b.EntityID() {
+		id := b.EntityID()
+		e.updateRegistryEntityID = &id
 	}
-	e.pe.EntityBase().SetEntityID(e.generateEntityID(objectID))
+	enabledDef := boolOr(e.conf, "enabled_by_default", true)
+	visibleDef := boolOr(e.conf, "visible_by_default", true)
+	reenable := del != nil && enabledDef && del.DisabledBy != nil && *del.DisabledBy == registry.EntityDisabledIntegration
+	unhide := del != nil && visibleDef && del.HiddenBy != nil
+	if reenable || unhide {
+		userHidden := del.HiddenBy != nil && *del.HiddenBy == registry.EntityHiddenUser
+		if userHidden && visibleDef {
+			e.m.log.Info(fmt.Sprintf("Restored entity %s was configured as visible by default, but was hidden by the user before, and will remain hidden",
+				b.EntityID()))
+		}
+		var hiddenBy *string
+		if userHidden {
+			s := registry.EntityHiddenUser
+			hiddenBy = &s
+		} else if !visibleDef {
+			s := registry.EntityHiddenIntegration
+			hiddenBy = &s
+		}
+		if recreated, err := er.GetOrCreate(e.domain, Domain, uid, registry.EntityCreate{}); err == nil {
+			u := registry.EntityUpdate{HiddenBy: registry.Set(hiddenBy)}
+			if reenable {
+				u.DisabledBy = registry.Set[*string](nil)
+			}
+			_, _ = er.UpdateEntity(recreated.EntityID, u)
+		}
+	}
+	if e.disc == nil {
+		return
+	}
+	existingID := er.GetEntityID(e.domain, Domain, uid)
+	var existing *registry.EntityEntry
+	if existingID != "" {
+		existing = er.Get(existingID)
+	}
+	if (existingID == "" && !enabledDef) || (existing != nil && existing.Disabled()) {
+		e.m.disc.setDisabled(e.disc.hash, registryKey{e.domain, Domain, uid}, e.disc)
+	}
 }
 
 // generateEntityID is async_generate_entity_id without a current id.
@@ -657,9 +711,6 @@ func (e *mqttEntity) deviceSpecs(conf *pyval.Dict) *pyval.Dict {
 }
 
 // deviceInfoFrom is device_info_from_specifications.
-//
-// shortcut: a child_device is not registered; the entity is linked to the
-// parent device (hago's device registry cannot create child devices yet).
 func deviceInfoFrom(spec *pyval.Dict) *registry.DeviceInfo {
 	if spec == nil || spec.Len() == 0 {
 		return nil
@@ -739,6 +790,85 @@ func (e *mqttEntity) mainDeviceInfo(spec *pyval.Dict) *registry.DeviceInfo {
 	return info
 }
 
+// childDeviceInfo is _child_device_info.
+func childDeviceInfo(spec *pyval.Dict, parentDeviceID string) registry.ChildDeviceInfo {
+	v, _ := spec.GetStr("child_device")
+	cd := v.(*pyval.Dict)
+	info := registry.ChildDeviceInfo{
+		Identifiers:    [][2]string{},
+		ParentDeviceID: parentDeviceID,
+	}
+	for _, id := range strList(cd, "identifiers") {
+		info.Identifiers = append(info.Identifiers, [2]string{Domain, id})
+	}
+	if name, ok := cd.GetStr("name"); ok {
+		s := pyval.Str(name)
+		info.Name = registry.Set(&s)
+	}
+	return info
+}
+
+// registerDevice is async_register_device. It registers the main device and,
+// when child_device is configured, the child device under it.
+func (e *mqttEntity) registerDevice(spec *pyval.Dict, configEntryID string, subentry *string) (*registry.DeviceEntry, error) {
+	info := e.mainDeviceInfo(spec)
+	if info == nil {
+		e.pe.EntityBase().Mutate(func() {
+			e.devSpecs = spec
+			e.parentDeviceID = nil
+			e.registeredDeviceID = nil
+		})
+		return nil, nil
+	}
+	i := *info
+	if !i.ConfigSubentryID.IsSet() {
+		i.ConfigSubentryID = registry.Set(subentry)
+	}
+	devices := e.m.o.Entities.Registries().Devices
+	dev, err := devices.GetOrCreate(configEntryID, i)
+	if err != nil {
+		return nil, err
+	}
+	if _, hasChild := spec.GetStr("child_device"); !hasChild {
+		id := dev.ID
+		e.pe.EntityBase().Mutate(func() {
+			e.devSpecs = spec
+			e.parentDeviceID = nil
+			e.registeredDeviceID = &id
+			e.mainDeviceID = &id
+		})
+		return dev, nil
+	}
+	cinfo := childDeviceInfo(spec, dev.ID)
+	if !cinfo.ConfigSubentryID.IsSet() {
+		cinfo.ConfigSubentryID = registry.Set(subentry)
+	}
+	childDev, err := devices.GetOrCreateChild(configEntryID, cinfo)
+	if err != nil {
+		parentID := dev.ID
+		cleanupDevice(e.m, &parentID, configEntryID, true)
+		return nil, err
+	}
+	parentID := dev.ID
+	childID := childDev.ID
+	e.pe.EntityBase().Mutate(func() {
+		e.devSpecs = spec
+		e.parentDeviceID = &parentID
+		e.mainDeviceID = &parentID
+		e.registeredDeviceID = &childID
+	})
+	return childDev, nil
+}
+
+// RegisterDevice implements entity.DeviceRegistrar.
+func (e *mqttEntity) RegisterDevice(configEntryID string, subentry *string) (*registry.DeviceEntry, error) {
+	var spec *pyval.Dict
+	e.pe.EntityBase().Mutate(func() {
+		spec = e.devSpecs
+	})
+	return e.registerDevice(spec, configEntryID, subentry)
+}
+
 // DeviceInfo implements entity.Entity.
 func (e *mqttEntity) DeviceInfo() *registry.DeviceInfo {
 	return e.mainDeviceInfo(e.deviceSpecs(e.conf))
@@ -755,40 +885,124 @@ func cleanupDevice(m *MQTT, deviceID *string, entryID string, includeDisabled bo
 		return
 	}
 	for _, en := range reg.Entities.ForDevice(d.ID, true) {
-		if !en.Disabled() || includeDisabled {
+		if !en.Disabled() || includeDisabled || m.disc.isDeviceDiscoveredDisabled(registryKey{en.Domain(), en.Platform, en.UniqueID}) {
 			return
 		}
 	}
 	_ = reg.Devices.RemoveDevice(d.ID)
+	if d.ParentDeviceID != "" {
+		parentID := d.ParentDeviceID
+		cleanupDevice(m, &parentID, entryID, includeDisabled)
+	}
 }
 
 // Lifecycle.
 
 // prepareToAdd is async_prepare_to_add_to_hass: the discovery is torn
-// down if the add is aborted.
+// down and unused devices are cleaned up if the add is aborted.
 func (e *mqttEntity) prepareToAdd() {
-	if e.disc == nil {
-		return
-	}
 	b := e.pe.EntityBase()
 	b.OnRemove(func() {
-		b.Mutate(func() { e.cleanupDiscovery() })
+		var (
+			disc      *discoveryPayload
+			added     bool
+			mainDevID *string
+			regDevID  *string
+			prevDevID *string
+			entryID   string
+			regEntry  = b.RegistryEntry()
+			entityID  = b.EntityID()
+		)
+		b.Mutate(func() {
+			added = e.added
+			mainDevID = e.mainDeviceID
+			regDevID = e.registeredDeviceID
+			prevDevID = e.previousDeviceID
+			if e.entry != nil {
+				entryID = e.entry.EntryID
+			}
+			if e.disc != nil {
+				disc = e.disc
+				e.cleanupDiscovery()
+			}
+		})
+		if disc != nil && regEntry != nil && (!added || regEntry.Disabled()) {
+			if regEntry.Disabled() {
+				e.m.disc.setDisabled(disc.hash, registryKey{regEntry.Domain(), Domain, regEntry.UniqueID}, disc)
+			}
+			hookMain := mainDevID
+			if hookMain == nil {
+				hookMain = regEntry.DeviceID
+			}
+			targetID := entityID
+			unsub, err := e.m.hass.Bus.Listen(registry.EventEntityRegistryUpdated, func(ev *core.Event) {
+				if a, _ := ev.Data.GetStr("action"); a != "remove" {
+					return
+				}
+				removedID, _ := ev.Data.GetStr("entity_id")
+				e.m.goTask(func() {
+					removeEntityDiscoveryPayload(context.Background(), e.m, pyval.Str(removedID), disc, regEntry, hookMain)
+				})
+			}, func(d *pyval.Dict) bool {
+				a, _ := d.GetStr("action")
+				id, _ := d.GetStr("entity_id")
+				return a == "remove" && id == targetID
+			})
+			if err == nil {
+				e.m.disc.setRegistryHook(disc.hash, unsub)
+			}
+		}
+		if !added && entryID != "" {
+			var unused *string
+			if regEntry == nil {
+				unused = regDevID
+			} else if !ptrEq(prevDevID, regEntry.DeviceID) {
+				unused = prevDevID
+			}
+			if unused != nil {
+				e.m.goTask(func() { cleanupDevice(e.m, unused, entryID, true) })
+			}
+		}
 	})
 }
 
 // addedToHass is MqttEntity.async_added_to_hass.
 func (e *mqttEntity) addedToHass() {
+	b := e.pe.EntityBase()
+	var (
+		newEntityID *string
+		prevDevID   *string
+	)
+	b.Mutate(func() {
+		newEntityID = e.updateRegistryEntityID
+		e.updateRegistryEntityID = nil
+		prevDevID = e.previousDeviceID
+		e.previousDeviceID = nil
+	})
+	if newEntityID != nil {
+		er := e.m.o.Entities.Registries().Entities
+		_, _ = er.UpdateEntity(b.EntityID(), registry.EntityUpdate{NewEntityID: registry.Set(*newEntityID)})
+	}
+	if prevDevID != nil {
+		if en := b.RegistryEntry(); en != nil && !ptrEq(prevDevID, en.DeviceID) && en.ConfigEntryID != nil {
+			cleanupDevice(e.m, prevDevID, *en.ConfigEntryID, false)
+		}
+	}
 	e.unsubConn = e.m.onConnection(func(bool) {
 		if !stopping(e.m.hass) {
 			entity.WriteState(e.pe)
 		}
 	})
-	e.pe.EntityBase().OnRemove(e.unsubConn)
+	b.OnRemove(e.unsubConn)
 	if e.disc != nil {
 		h := e.disc.hash
 		e.m.disc.setHash(h)
-		e.m.debug.setEntityDiscovery(e.pe.EntityBase().EntityID(), e.disc.topic, e.disc.d)
-		e.pe.EntityBase().Mutate(func() {
+		e.m.disc.deleteDisabled(h)
+		if unsub := e.m.disc.popRegistryHook(h); unsub != nil {
+			unsub()
+		}
+		e.m.debug.setEntityDiscovery(b.EntityID(), e.disc.topic, e.disc.d)
+		b.Mutate(func() {
 			e.removedFromHass = false
 			e.unsubUpdated = e.m.disc.listen(h, e.discoveryCallback)
 		})
@@ -797,7 +1011,7 @@ func (e *mqttEntity) addedToHass() {
 		f.finishUpdateConfig()
 	}
 	e.subscribeAll()
-	e.pe.EntityBase().Mutate(func() { e.added = true })
+	b.Mutate(func() { e.added = true })
 }
 
 // willRemove is async_will_remove_from_hass of the mixins.
@@ -823,11 +1037,15 @@ func (e *mqttEntity) cleanupDiscovery() {
 
 // removedFromRegistry is async_removed_from_registry.
 func (e *mqttEntity) removedFromRegistry(ctx context.Context) {
-	var disc *discoveryPayload
+	var (
+		disc      *discoveryPayload
+		mainDevID *string
+	)
 	b := e.pe.EntityBase()
 	b.Mutate(func() {
 		if !e.removedFromHass && e.disc != nil {
 			disc = e.disc
+			mainDevID = e.mainDeviceID
 			e.cleanupDiscovery()
 		}
 	})
@@ -835,29 +1053,32 @@ func (e *mqttEntity) removedFromRegistry(ctx context.Context) {
 		return
 	}
 	entry := b.RegistryEntry()
-	var mainDevice *string
-	if entry != nil {
-		mainDevice = entry.DeviceID
+	if mainDevID == nil && entry != nil {
+		mainDevID = entry.DeviceID
 	}
-	devices := e.m.o.Entities.Registries().Devices
+	removeEntityDiscoveryPayload(ctx, e.m, b.EntityID(), disc, entry, mainDevID)
+}
+
+// removeEntityDiscoveryPayload is async_remove_entity_discovery_payload.
+func removeEntityDiscoveryPayload(ctx context.Context, m *MQTT, entityID string, disc *discoveryPayload, entry *registry.EntityEntry, mainDevice *string) {
+	devices := m.o.Entities.Registries().Devices
 	if disc.deviceDiscovery && entry != nil && entry.ConfigEntryID != nil && mainDevice != nil && devices.Get(*mainDevice) != nil {
 		app := ""
 		if o, ok := disc.d.GetStr("origin"); ok {
 			app = pyval.Str(must(o.(*pyval.Dict).GetStr("name")))
 		}
-		e.m.log.Warn(fmt.Sprintf("Although entity %s was removed from Home Assistant, it will be added again when a new MQTT discovery "+
+		m.log.Warn(fmt.Sprintf("Although entity %s was removed from Home Assistant, it will be added again when a new MQTT discovery "+
 			"config is received from %s on topic %s. To prevent this, disable the entity instead, or configure %s to no longer send this entity",
-			b.EntityID(), app, disc.topic, app))
-		cleanupDevice(e.m, entry.DeviceID, *entry.ConfigEntryID, false)
+			entityID, app, disc.topic, app))
+		cleanupDevice(m, entry.DeviceID, *entry.ConfigEntryID, false)
+		cleanupDevice(m, mainDevice, *entry.ConfigEntryID, false)
 		return
 	}
-	e.removeDiscoveryPayload(ctx, disc)
-}
-
-// removeDiscoveryPayload is async_remove_discovery_payload.
-func (e *mqttEntity) removeDiscoveryPayload(ctx context.Context, disc *discoveryPayload) {
-	if err := e.m.Publish(ctx, disc.topic, nil, 0, true, nil); err != nil {
-		e.m.log.Warn(err.Error())
+	if err := m.Publish(ctx, disc.topic, nil, 0, true, nil); err != nil {
+		m.log.Warn(err.Error())
+	}
+	if entry != nil && mainDevice != nil && !ptrEq(mainDevice, entry.DeviceID) && entry.ConfigEntryID != nil {
+		cleanupDevice(m, mainDevice, *entry.ConfigEntryID, false)
 	}
 }
 
@@ -1002,14 +1223,15 @@ func (e *mqttEntity) deviceInfoUpdate(conf *pyval.Dict) {
 		spec, _ = v.(*pyval.Dict)
 	}
 	e.ensureViaDevice(spec)
+	dev, err := e.registerDevice(spec, e.entry.EntryID, nil)
+	if err != nil {
+		e.m.log.Warn("Unable to register MQTT device: " + err.Error())
+		return
+	}
 	var newID *string
-	if info := e.mainDeviceInfo(spec); info != nil {
-		dev, err := e.m.o.Entities.Registries().Devices.GetOrCreate(e.entry.EntryID, *info)
-		if err != nil {
-			e.m.log.Warn("Unable to register MQTT device: " + err.Error())
-			return
-		}
-		newID = &dev.ID
+	if dev != nil {
+		id := dev.ID
+		newID = &id
 	}
 	entry := b.RegistryEntry()
 	if entry == nil || ptrEq(entry.DeviceID, newID) {
@@ -1078,10 +1300,36 @@ type platformHelper struct {
 	newEntity       func(conf *pyval.Dict, disc *discoveryPayload) platformEntity
 }
 
+// isUniqueIDOfOtherDisabledEntity is _async_is_unique_id_of_other_disabled_entity.
+func isUniqueIDOfOtherDisabledEntity(m *MQTT, domain string, conf *pyval.Dict, p *discoveryPayload) bool {
+	uidVal, ok := conf.GetStr("unique_id")
+	if !ok || uidVal == nil {
+		return false
+	}
+	uid := pyval.Str(uidVal)
+	key := registryKey{domain, Domain, uid}
+	otherHash, other, ok := m.disc.disabledByRegistryKey(key)
+	if !ok || otherHash == p.hash {
+		return false
+	}
+	er := m.o.Entities.Registries().Entities
+	entityID := er.GetEntityID(domain, Domain, uid)
+	if entityID == "" {
+		return false
+	}
+	en := er.Get(entityID)
+	if en == nil || !en.Disabled() {
+		return false
+	}
+	m.log.Error(fmt.Sprintf("Ignoring discovered %s on topic %s%s, unique ID '%s' is already used by disabled entity %s which was discovered on topic %s%s; "+
+		"to resolve the duplicate unique ID, publish an empty retained payload to at least one of these discovery topics",
+		domain, p.topic, originLog(p.d, false), uid, entityID, other.payload.topic, originLog(other.payload.d, false)))
+	return true
+}
+
 // discovered is _async_setup_entity_entry_from_discovery.
 //
-// shortcut: no subentry migration repair and no check for a unique id
-// used by a discovered disabled entity.
+// shortcut: no subentry migration repair.
 func (h *platformHelper) discovered(p *discoveryPayload) {
 	if !h.m.enabled() {
 		h.m.log.Warn(fmt.Sprintf("MQTT integration is disabled, skipping setup of discovered item MQTT %s, payload %s", h.domain, pyval.Repr(p.d)))
@@ -1098,7 +1346,13 @@ func (h *platformHelper) discovered(p *discoveryPayload) {
 			err.Error(), p.topic, pyval.Repr(p.d)))
 		return
 	}
-	e := h.newEntity(out.(*pyval.Dict), p)
+	conf := out.(*pyval.Dict)
+	if isUniqueIDOfOtherDisabledEntity(h.m, h.domain, conf, p) {
+		h.m.disc.clearHash(p.hash)
+		h.m.disc.done(p.hash, h.entry)
+		return
+	}
+	e := h.newEntity(conf, p)
 	h.m.goTask(func() {
 		defer h.m.disc.done(p.hash, h.entry)
 		_ = h.p.AddEntities(context.Background(), []entity.Entity{e}, false, nil)

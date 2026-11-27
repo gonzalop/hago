@@ -90,8 +90,8 @@ func TestMQTTTimers(t *testing.T) {
 	}
 }
 
-// TestMQTTDiscoveryShortcuts covers the platforms hago lacks and child
-// devices (reported, not set up) and a discovery migration.
+// TestMQTTDiscoveryShortcuts covers the platforms hago lacks, child
+// devices, and a discovery migration.
 func TestMQTTDiscoveryShortcuts(t *testing.T) {
 	in, fake, logs, _ := startMQTT(t, "", nil)
 	fire := func(topic, payload string) {
@@ -112,11 +112,19 @@ func TestMQTTDiscoveryShortcuts(t *testing.T) {
 	fire("homeassistant/device/hub/config", `{"dev": {"ids": "hub", "name": "Hub"}, "o": {"name": "app"},
 		"cmps": {"t": {"p": "sensor", "uniq_id": "hub_t", "stat_t": "hub/t"}},
 		"child_devices": [{"ids": "kid", "cmps": {"k": {"p": "sensor", "uniq_id": "kid_t", "stat_t": "kid/t"}}}]}`)
-	if !hasLog(logs, "hago does not support MQTT child devices yet") {
-		t.Error("child device not reported")
+	if hasLog(logs, "hago does not support MQTT child devices yet") {
+		t.Error("unexpected child device shortcut warning")
 	}
 	if got := mqttState(in, "sensor.hub_mqtt_sensor"); got != "unknown" {
 		t.Errorf("hub sensor: %s", got)
+	}
+	kidID := in.Registries.Entities.GetEntityID("sensor", "mqtt", "kid_t")
+	if kidID == "" {
+		t.Fatal("child device sensor not registered")
+	}
+	fire("kid/t", "42")
+	if got := mqttState(in, kidID); got != "42" {
+		t.Errorf("child sensor: %s", got)
 	}
 
 	// Migration from a single component topic to a device topic.

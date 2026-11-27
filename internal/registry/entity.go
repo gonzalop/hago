@@ -349,6 +349,19 @@ func (er *EntityRegistry) ListDeleted() []*DeletedEntityEntry {
 	return out
 }
 
+// GetDeleted returns a copy of the deleted entity for (domain, platform,
+// uniqueID), or nil if none exists.
+func (er *EntityRegistry) GetDeleted(domain, platform, uniqueID string) *DeletedEntityEntry {
+	er.mu.RLock()
+	defer er.mu.RUnlock()
+	d := er.deleted[entityKey{domain, platform, uniqueID}]
+	if d == nil {
+		return nil
+	}
+	c := *d
+	return &c
+}
+
 // ForDevice is async_entries_for_device.
 func (er *EntityRegistry) ForDevice(deviceID string, includeDisabled bool) []*EntityEntry {
 	er.mu.RLock()

@@ -177,6 +177,11 @@ type (
 	// UnrecordedAttributes lists attributes the recorder must not store
 	// (_entity_component_unrecorded_attributes | _unrecorded_attributes).
 	UnrecordedAttributes interface{ UnrecordedAttributes() []string }
+	// DeviceRegistrar registers the entity's device itself (for entities
+	// that manage both a parent and child device, like MQTT).
+	DeviceRegistrar interface {
+		RegisterDevice(configEntryID string, subentry *string) (*registry.DeviceEntry, error)
+	}
 )
 
 type platformState uint8

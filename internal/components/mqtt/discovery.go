@@ -22,6 +22,15 @@ var topicMatcher = regexp.MustCompile(`^(\w+)/(?:([a-zA-Z0-9_-]+)/)?([a-zA-Z0-9_
 // discoveryHash is a discovery hash: the component and discovery id.
 type discoveryHash struct{ component, id string }
 
+// registryKey identifies an entity in the entity registry.
+type registryKey struct{ domain, platform, uniqueID string }
+
+// discoveredDisabled is DiscoveredDisabledEntity.
+type discoveredDisabled struct {
+	key     registryKey
+	payload *discoveryPayload
+}
+
 // discoveryPayload is MQTTDiscoveryPayload with its discovery_data.
 type discoveryPayload struct {
 	d               *pyval.Dict
@@ -40,6 +49,13 @@ type discovery struct {
 
 	mu      sync.Mutex
 	already map[discoveryHash]bool
+	// disabled is discovery_discovered_and_disabled, with a reverse index
+	// by registryKey for duplicate unique_id checks.
+	disabled      map[discoveryHash]*discoveredDisabled
+	disabledByKey map[registryKey]discoveryHash
+	// registryHooks is discovery_registry_hooks: entity registry removal
+	// listeners for disabled/aborted discovered entities.
+	registryHooks map[discoveryHash]func()
 	// pending are the hashes being processed with their queued payloads
 	// (oldest first).
 	pending map[discoveryHash][]*discoveryPayload
@@ -53,9 +69,17 @@ type discovery struct {
 }
 
 func newDiscovery(m *MQTT) *discovery {
-	return &discovery{m: m, already: map[discoveryHash]bool{}, pending: map[discoveryHash][]*discoveryPayload{},
-		updated: map[discoveryHash]*listener{}, setupLocks: map[string]*sync.Mutex{},
-		unsupported: map[string]bool{}}
+	return &discovery{
+		m:             m,
+		already:       map[discoveryHash]bool{},
+		disabled:      map[discoveryHash]*discoveredDisabled{},
+		disabledByKey: map[registryKey]discoveryHash{},
+		registryHooks: map[discoveryHash]func(){},
+		pending:       map[discoveryHash][]*discoveryPayload{},
+		updated:       map[discoveryHash]*listener{},
+		setupLocks:    map[string]*sync.Mutex{},
+		unsupported:   map[string]bool{},
+	}
 }
 
 // start is async_start.
@@ -106,6 +130,78 @@ func (d *discovery) setHash(h discoveryHash) {
 	d.mu.Lock()
 	defer d.mu.Unlock()
 	d.already[h] = true
+}
+
+func (d *discovery) setDisabled(h discoveryHash, key registryKey, p *discoveryPayload) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	if old, ok := d.disabled[h]; ok {
+		if cur, exists := d.disabledByKey[old.key]; exists && cur == h {
+			delete(d.disabledByKey, old.key)
+		}
+	}
+	d.disabled[h] = &discoveredDisabled{key: key, payload: p}
+	d.disabledByKey[key] = h
+}
+
+func (d *discovery) deleteDisabled(h discoveryHash) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	if old, ok := d.disabled[h]; ok {
+		if cur, exists := d.disabledByKey[old.key]; exists && cur == h {
+			delete(d.disabledByKey, old.key)
+		}
+		delete(d.disabled, h)
+	}
+}
+
+func (d *discovery) getDisabled(h discoveryHash) *discoveredDisabled {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	return d.disabled[h]
+}
+
+func (d *discovery) disabledByRegistryKey(key registryKey) (discoveryHash, *discoveredDisabled, bool) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	h, ok := d.disabledByKey[key]
+	if !ok {
+		return discoveryHash{}, nil, false
+	}
+	de := d.disabled[h]
+	if de == nil {
+		return discoveryHash{}, nil, false
+	}
+	return h, de, true
+}
+
+func (d *discovery) isDeviceDiscoveredDisabled(key registryKey) bool {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	h, ok := d.disabledByKey[key]
+	if !ok {
+		return false
+	}
+	de := d.disabled[h]
+	return de != nil && de.payload.deviceDiscovery
+}
+
+func (d *discovery) setRegistryHook(h discoveryHash, unsub func()) {
+	d.mu.Lock()
+	old := d.registryHooks[h]
+	d.registryHooks[h] = unsub
+	d.mu.Unlock()
+	if old != nil {
+		old()
+	}
+}
+
+func (d *discovery) popRegistryHook(h discoveryHash) func() {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	u := d.registryHooks[h]
+	delete(d.registryHooks, h)
+	return u
 }
 
 // listener is an MQTT_DISCOVERY_UPDATED listener.
@@ -333,9 +429,17 @@ func (d *discovery) generateDeviceConfig(objectID, nodeID string, migrate bool) 
 	}
 	comps := pyval.NewDict()
 	d.mu.Lock()
-	hashes := make([]discoveryHash, 0, len(d.already))
+	seen := make(map[discoveryHash]bool, len(d.already)+len(d.disabled))
+	hashes := make([]discoveryHash, 0, len(d.already)+len(d.disabled))
 	for h := range d.already {
+		seen[h] = true
 		hashes = append(hashes, h)
+	}
+	for h, de := range d.disabled {
+		if de.payload.deviceDiscovery && !seen[h] {
+			seen[h] = true
+			hashes = append(hashes, h)
+		}
 	}
 	d.mu.Unlock()
 	sort.Slice(hashes, func(i, j int) bool {
@@ -493,37 +597,68 @@ func (d *discovery) received(prefix string, e *configentries.Entry, msg Message)
 }
 
 // deviceComponents is the device branch of async_discovery_message_received.
-//
-// shortcut: the components of child devices are not set up (hago's device
-// registry cannot create child devices yet); they are reported.
 func (d *discovery) deviceComponents(dp *discoveryPayload, objectID, nodeID string) []component {
 	device, _ := dp.d.GetStr("device")
 	origin, _ := dp.d.GetStr("origin")
-	var out []component
+	type devComp struct {
+		compID   string
+		conf     *pyval.Dict
+		childDev *pyval.Dict
+	}
+	var items []devComp
+	if v, ok := dp.d.GetStr("components"); ok {
+		if comps, ok := v.(*pyval.Dict); ok {
+			for i := range comps.Len() {
+				k, cv := comps.At(i)
+				items = append(items, devComp{compID: k.(string), conf: cv.(*pyval.Dict)})
+			}
+		}
+	}
 	if v, ok := dp.d.GetStr("child_devices"); ok {
 		for _, c := range ensureList(v) {
 			cd := c.(*pyval.Dict)
-			d.m.log.Warn("hago does not support MQTT child devices yet; the components of child device " +
-				pyval.Repr(must(cd.GetStr("identifiers"))) + " are not set up")
+			childConf := pyval.DictOf("identifiers", must(cd.GetStr("identifiers")))
+			if name, ok := cd.GetStr("name"); ok {
+				_ = childConf.Set("name", name)
+			}
+			if cv, ok := cd.GetStr("components"); ok {
+				if comps, ok := cv.(*pyval.Dict); ok {
+					for i := range comps.Len() {
+						k, compVal := comps.At(i)
+						items = append(items, devComp{
+							compID:   k.(string),
+							conf:     compVal.(*pyval.Dict),
+							childDev: childConf,
+						})
+					}
+				}
+			}
 		}
 	}
-	v, _ := dp.d.GetStr("components")
-	comps, _ := v.(*pyval.Dict)
-	if comps == nil {
-		comps = pyval.NewDict()
-	}
-	for i := range comps.Len() {
-		k, cv := comps.At(i)
-		conf := cv.(*pyval.Dict)
+	out := make([]component, 0, len(items))
+	for _, it := range items {
+		conf := it.conf
 		plat, _ := conf.GetStr("platform")
 		conf.Delete("platform")
-		objID := k.(string)
+		objID := it.compID
 		if nodeID != "" {
 			objID = nodeID + " " + objID
 		}
 		p := &discoveryPayload{d: conf, deviceDiscovery: true, migrate: dp.migrate}
 		if conf.Len() > 0 {
-			_ = conf.Set("device", device)
+			if it.childDev == nil {
+				_ = conf.Set("device", device)
+			} else {
+				devCopy := pyval.NewDict()
+				if dd, ok := device.(*pyval.Dict); ok {
+					for i := range dd.Len() {
+						dk, dv := dd.At(i)
+						_ = devCopy.Set(dk, dv)
+					}
+				}
+				_ = devCopy.Set("child_device", it.childDev)
+				_ = conf.Set("device", devCopy)
+			}
 			_ = conf.Set("origin", origin)
 			for _, o := range sharedOptions {
 				if sv, ok := dp.d.GetStr(o); ok {
@@ -536,6 +671,64 @@ func (d *discovery) deviceComponents(dp *discoveryPayload, objectID, nodeID stri
 		out = append(out, component{pyval.Str(plat), objID, objectID, p})
 	}
 	return out
+}
+
+// isConflictingDisabled is _async_is_conflicting_disabled_entity.
+func (d *discovery) isConflictingDisabled(h discoveryHash, p *discoveryPayload) bool {
+	de := d.getDisabled(h)
+	if de == nil || de.payload.topic == p.topic {
+		return false
+	}
+	er := d.m.o.Entities.Registries().Entities
+	if er.GetEntityID(de.key.domain, de.key.platform, de.key.uniqueID) == "" {
+		d.deleteDisabled(h)
+		return false
+	}
+	d.m.log.Warn(fmt.Sprintf("Received a conflicting MQTT discovery message for disabled %s '%s' which was previously discovered on topic %s%s; "+
+		"the conflicting discovery message was received on topic %s%s; to move the component to another discovery topic, publish {\"migrate_discovery\": true} to %s first",
+		h.component, h.id, de.payload.topic, originLog(de.payload.d, false), p.topic, originLog(p.d, false), de.payload.topic))
+	return true
+}
+
+// untrackDisabledOnMigration is _async_untrack_disabled_entity_on_migration.
+func (d *discovery) untrackDisabledOnMigration(h discoveryHash, p *discoveryPayload) {
+	if de := d.getDisabled(h); de != nil && de.payload.topic == p.topic {
+		d.deleteDisabled(h)
+	}
+}
+
+// cleanupDisabledEntity is _async_cleanup_disabled_entity.
+func (d *discovery) cleanupDisabledEntity(h discoveryHash, de *discoveredDisabled, p *discoveryPayload) {
+	if de.payload.topic != p.topic {
+		var howToRemove string
+		if de.payload.deviceDiscovery {
+			howToRemove = "after migration to device discovery, a component cannot be removed by publishing an empty payload to its old single " +
+				"component discovery topic; to remove the component, publish the device discovery payload to " + de.payload.topic +
+				" with only the `platform` option for this component, then omit the component from the device discovery payload"
+		} else {
+			howToRemove = "to remove the component, publish an empty payload to " + de.payload.topic
+		}
+		d.m.log.Warn(fmt.Sprintf("Ignoring empty MQTT discovery payload for disabled %s '%s' received on topic %s, the component was discovered on topic %s%s; %s",
+			h.component, h.id, p.topic, de.payload.topic, originLog(de.payload.d, false), howToRemove))
+		return
+	}
+	d.deleteDisabled(h)
+	if de.payload.deviceDiscovery {
+		if unsub := d.popRegistryHook(h); unsub != nil {
+			unsub()
+		}
+	}
+	er := d.m.o.Entities.Registries().Entities
+	if entityID := er.GetEntityID(de.key.domain, de.key.platform, de.key.uniqueID); entityID != "" {
+		if en := er.Get(entityID); en != nil {
+			er.Remove(entityID)
+			if en.ConfigEntryID != nil {
+				devID := en.DeviceID
+				entryID := *en.ConfigEntryID
+				d.m.goTask(func() { cleanupDevice(d.m, devID, entryID, false) })
+			}
+		}
+	}
 }
 
 // process is async_process_discovery_payload.
@@ -558,6 +751,11 @@ func (d *discovery) process(h discoveryHash, p *discoveryPayload, e *configentri
 	case !p.empty():
 		d.addComponent(p, e)
 	default:
+		if p.migrate {
+			d.untrackDisabledOnMigration(h, p)
+		} else if de := d.getDisabled(h); de != nil {
+			d.cleanupDisabledEntity(h, de, p)
+		}
 		d.done(h, e)
 	}
 }
@@ -592,6 +790,10 @@ func (d *discovery) componentSetup(comp string, p *discoveryPayload, e *configen
 
 // addComponent is _async_add_component.
 func (d *discovery) addComponent(p *discoveryPayload, e *configentries.Entry) {
+	if d.isConflictingDisabled(p.hash, p) {
+		d.done(p.hash, e)
+		return
+	}
 	d.m.log.Debug(fmt.Sprintf("Found new component: %s %s%s", p.hash.component, p.hash.id, originLog(p.d, true)))
 	d.setHash(p.hash)
 	if p.hash.component == "device_automation" {

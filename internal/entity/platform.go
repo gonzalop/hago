@@ -290,6 +290,9 @@ func (p *Platform) entityIDAlreadyExists(entityID string) (exists, restored bool
 }
 
 func (p *Platform) getEntityDevice(e Entity, info *registry.DeviceInfo, configEntryID string, subentry *string) (*registry.DeviceEntry, error) {
+	if reg, ok := e.(DeviceRegistrar); ok {
+		return reg.RegisterDevice(configEntryID, subentry)
+	}
 	if info == nil || deviceInfoEmpty(info) {
 		return e.EntityBase().DeviceEntry(), nil
 	}
