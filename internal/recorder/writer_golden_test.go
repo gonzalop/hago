@@ -458,12 +458,18 @@ func replayWriter(t *testing.T, b backend, name string) {
 	}
 	for cname, c := range g.Cases {
 		t.Run(cname, func(t *testing.T) {
-			b.reset(t)
+			cb := b
+			if name == "sqlite" {
+				t.Parallel()
+				dir := t.TempDir()
+				cb = &sqliteBackend{dir: dir, path: filepath.Join(dir, DefaultDBFile)}
+			}
+			cb.reset(t)
 			capture := &captureLog{}
-			o := writerOptions(t, b, c.Config, capture)
+			o := writerOptions(t, cb, c.Config, capture)
 			clock := core.NewManualClock(time.Date(2001, 1, 1, 0, 0, 0, 0, time.UTC))
 			bus := core.NewBus(clock, slog.New(capture))
-			h := &writerHarness{t: t, b: b, o: o, clock: clock, bus: bus, states: core.NewStateMachine(bus, clock, slog.New(capture)),
+			h := &writerHarness{t: t, b: cb, o: o, clock: clock, bus: bus, states: core.NewStateMachine(bus, clock, slog.New(capture)),
 				capture: capture}
 			h.start()
 			var ops []writerOp
@@ -477,7 +483,7 @@ func replayWriter(t *testing.T, b backend, name string) {
 			}
 			h.flush()
 			h.stop()
-			if got, want := canon(t, dumpWriter(t, b, ops)), canon(t, c.Rows); got != want {
+			if got, want := canon(t, dumpWriter(t, cb, ops)), canon(t, c.Rows); got != want {
 				t.Errorf("rows:\n%s\nwant:\n%s", got, want)
 			}
 			logs := capture.lines

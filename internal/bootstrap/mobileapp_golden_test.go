@@ -96,6 +96,7 @@ func assertGoldenEqual(t *testing.T, name string, got, want any) {
 
 // TestMobileAppGolden replays tools/golden/mobile_app_cases.py against hago.
 func TestMobileAppGolden(t *testing.T) {
+	t.Parallel()
 	rawGolden, err := os.ReadFile(filepath.Join("..", "..", "testdata", "golden", "mobile_app", "cases.json"))
 	if err != nil {
 		t.Fatal(err)

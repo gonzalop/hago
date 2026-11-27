@@ -647,6 +647,7 @@ func waitSidecarReady(t *testing.T, in *Instance) {
 // API, and verifies automations, mixed service targets, return_response,
 // SQLite recorder history, and disconnect/reconnect customization preservation.
 func TestStage10ExitCheck(t *testing.T) {
+	t.Parallel()
 	env := locateStage10HAEnv(t)
 
 	// Simulated cloud HTTP endpoint polled by exitcheck_cloud running in HA Core.
@@ -980,6 +981,7 @@ func httpGetJSONList(t *testing.T, rawURL, token string) ([]string, error) {
 // Integrations UI in headless Chrome against hago + real HA Core sidecar
 // (skipped cleanly if Chrome or scratch HA Core is not present).
 func TestStage10ExitCheckBrowser(t *testing.T) {
+	t.Parallel()
 	chromeBin := findChromeBinary()
 	if chromeBin == "" {
 		t.Skip("no headless Chrome binary found")

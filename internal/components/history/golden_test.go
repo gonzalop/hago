@@ -156,6 +156,9 @@ func replay(t *testing.T, b backend, name string) {
 	}
 	for cname, c := range g.Cases {
 		t.Run(cname, func(t *testing.T) {
+			if name == "sqlite" {
+				t.Parallel()
+			}
 			got := runCase(t, b, c.Ops, c.Now, c.TZ)
 			if len(got.results) != len(c.Results) {
 				t.Fatalf("%d results, want %d", len(got.results), len(c.Results))

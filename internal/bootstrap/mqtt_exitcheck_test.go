@@ -591,6 +591,7 @@ func readMQTTExitResult(t *testing.T, path string) (mqttExitResult, time.Time) {
 // dir>:<result json>:<snapshot>:<broker>, checks another config dir and live
 // mosquitto replay (tools/golden/mqtt_exitcheck.sh).
 func TestMQTTExitCheck(t *testing.T) {
+	t.Parallel()
 	if env := os.Getenv("HAGO_MQTT_EXITCHECK"); env != "" {
 		parts := strings.SplitN(env, ":", 4)
 		if len(parts) != 4 {
@@ -654,6 +655,7 @@ func TestMQTTExitCheck(t *testing.T) {
 // multi-topic availability, entity/device registries, names and Lovelace cards
 // are always verified in `make test`.
 func TestMQTTExitCheckFixture(t *testing.T) {
+	t.Parallel()
 	msgs := loadMQTTSnapshot(t, mqttExitFixtureSnap, "")
 	dir := filepath.Join(t.TempDir(), "config")
 	prepareMQTTExitConfig(t, mqttExitFixtureDir, dir, "", "", false)
@@ -1209,6 +1211,7 @@ func findChromeBinary() string {
 // in headless Chrome against hago and a live local mosquitto broker, toggling
 // an entity from the UI before and after a simulated broker restart.
 func TestMQTTExitCheckBrowser(t *testing.T) {
+	t.Parallel()
 	chromeBin := findChromeBinary()
 	if chromeBin == "" {
 		t.Skip("no headless Chrome binary found")

@@ -269,7 +269,7 @@ func noResult(h Hooks, op Op) bool {
 }
 
 // Replay replays testdata/golden/recorder/<prefix>_<backend>.json.
-func Replay(t *testing.T, prefix, backendName string, h Hooks) {
+func Replay(t *testing.T, prefix, backendName string, newHooks func(*testing.T) Hooks) {
 	raw, err := os.ReadFile(filepath.Join(repoRoot(), "testdata", "golden", "recorder", prefix+"_"+backendName+".json"))
 	if err != nil {
 		t.Skipf("no golden: %v", err)
@@ -281,8 +281,14 @@ func Replay(t *testing.T, prefix, backendName string, h Hooks) {
 	}
 	for cname, c := range g.Cases {
 		t.Run(cname, func(t *testing.T) {
+			cb := b
+			if backendName == "sqlite" {
+				t.Parallel()
+				cb = &sqliteBackend{}
+			}
+			h := newHooks(t)
 			circ := circular(t, h, c.Ops, c.Results)
-			results, logs := run(t, b, h, c.Config, c.Ops, c.Now, c.TZ)
+			results, logs := run(t, cb, h, c.Config, c.Ops, c.Now, c.TZ)
 			if len(results) != len(c.Results) {
 				t.Fatalf("%d results, want %d", len(results), len(c.Results))
 			}

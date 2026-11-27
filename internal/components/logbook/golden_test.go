@@ -190,7 +190,12 @@ func replay(t *testing.T, b backend, name string) {
 	}
 	for cname, c := range g.Cases {
 		t.Run(cname, func(t *testing.T) {
-			got, described := runCase(t, b, c)
+			cb := b
+			if name == "sqlite" {
+				t.Parallel()
+				cb = &sqliteBackend{}
+			}
+			got, described := runCase(t, cb, c)
 			if !reflect.DeepEqual(described, c.Described) {
 				t.Errorf("described %q, want %q", described, c.Described)
 			}

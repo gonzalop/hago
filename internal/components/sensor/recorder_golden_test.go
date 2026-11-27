@@ -17,7 +17,9 @@ func TestGoldenStatisticsSQLite(t *testing.T) { replayStats(t, "sqlite") }
 func TestGoldenStatisticsMariaDB(t *testing.T) { replayStats(t, "mariadb") }
 
 func replayStats(t *testing.T, backend string) {
-	statstest.Replay(t, "statistics", backend, statstest.Hooks{Platforms: func(e *statstest.Env) {
-		e.R.RegisterPlatform(Domain, NewRecorderPlatform(e.H, e.R, e.Log, nil))
-	}})
+	statstest.Replay(t, "statistics", backend, func(*testing.T) statstest.Hooks {
+		return statstest.Hooks{Platforms: func(e *statstest.Env) {
+			e.R.RegisterPlatform(Domain, NewRecorderPlatform(e.H, e.R, e.Log, nil))
+		}}
+	})
 }

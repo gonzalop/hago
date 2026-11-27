@@ -97,6 +97,7 @@ func buildStage7SleepNode(t *testing.T, addr string) *espFakeNode {
 // Lovelace dashboard & WS control/live events, unexpected disconnect/reconnect,
 // and deep-sleep state preservation across full hago restart.
 func TestStage7ExitCheck(t *testing.T) {
+	t.Parallel()
 	d, base := httpInstance(t, wsStorageKeys, "zeroconf:\n")
 	in := d.in
 	token := wsLogin(t, base, "https://hago.test/", "owner", "hago-golden-password")
@@ -318,6 +319,7 @@ func TestStage7ExitCheck(t *testing.T) {
 // TestStage7ExitCheckBrowser drives the Lovelace UI in headless Chrome against a
 // Noise-encrypted ESPHome node (skipped when no Chrome binary is found).
 func TestStage7ExitCheckBrowser(t *testing.T) {
+	t.Parallel()
 	chromeBin := findChromeBinary()
 	if chromeBin == "" {
 		t.Skip("no headless Chrome binary found")

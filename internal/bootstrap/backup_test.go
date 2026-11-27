@@ -79,6 +79,7 @@ func httpUploadMultipart(t *testing.T, url, field, filename string, data []byte,
 }
 
 func TestBackupWebSocketHTTPServicesAndEntities(t *testing.T) {
+	t.Parallel()
 	yamlCfg := "default_config:\n" +
 		"homeassistant:\n" +
 		"  name: Backup House\n" +
@@ -404,6 +405,7 @@ func TestBackupWebSocketHTTPServicesAndEntities(t *testing.T) {
 }
 
 func TestOnboardingBackupEndpoints(t *testing.T) {
+	t.Parallel()
 	// Create a backup in a source dir, then upload & restore during un-onboarded state.
 	srcDir := t.TempDir()
 	if err := os.WriteFile(filepath.Join(srcDir, "configuration.yaml"), []byte("homeassistant:\n  name: Restored Home\n"), 0o644); err != nil {
@@ -468,6 +470,7 @@ func TestOnboardingBackupEndpoints(t *testing.T) {
 }
 
 func TestOnboardingBackupIntegrationLoadedDefaultConfig(t *testing.T) {
+	t.Parallel()
 	_, base := httpInstance(t, nil, "default_config:\n")
 	code, resp, raw := httpPostJSON(t, base+"/api/onboarding/integration/wait", map[string]any{
 		"domain": "backup",

@@ -204,6 +204,7 @@ type wsScenario struct {
 // TestGoldenWSTranscript replays testdata/golden/ws/transcript.json: the
 // websocket scenarios real Home Assistant answered, on the same storage.
 func TestGoldenWSTranscript(t *testing.T) {
+	t.Parallel()
 	b, err := os.ReadFile("../../testdata/golden/ws/transcript.json")
 	if err != nil {
 		t.Fatal(err)

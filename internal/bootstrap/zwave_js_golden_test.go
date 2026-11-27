@@ -343,6 +343,7 @@ type zwaveGoldenServiceCall struct {
 }
 
 func TestGoldenZWaveJS(t *testing.T) {
+	t.Parallel()
 	raw, err := os.ReadFile("../../testdata/golden/zwave_js/cases.json")
 	if err != nil {
 		t.Fatal(err)

@@ -133,6 +133,7 @@ func browserComparable(typ, text string) string {
 // recorded by tools/golden/browser_transcript.py on a fresh hago and
 // compares the replies with real HA's.
 func TestGoldenBrowserTranscript(t *testing.T) {
+	t.Parallel()
 	b, err := os.ReadFile("../../testdata/golden/browser/transcript.json")
 	if err != nil {
 		t.Fatal(err)

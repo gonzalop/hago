@@ -301,6 +301,7 @@ func espFlowHTTP(t *testing.T, base, token, method, path string, body any) (int,
 // TestESPHomeGolden replays testdata/golden/esphome/cases.json (tools/golden/esphome_cases.py)
 // against full hago with live TCP ESPHome nodes (plaintext and Noise).
 func TestESPHomeGolden(t *testing.T) {
+	t.Parallel()
 	raw, err := os.ReadFile("../../testdata/golden/esphome/cases.json")
 	if err != nil {
 		t.Fatalf("read golden: %v", err)

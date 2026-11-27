@@ -32,6 +32,7 @@ func hasLog(logs *mqttLogs, sub string) bool {
 // TestMQTTTimers covers expire_after and off_delay, which the golden
 // cannot (its time is real).
 func TestMQTTTimers(t *testing.T) {
+	t.Parallel()
 	clk := core.NewManualClock(time.Date(2026, 11, 19, 12, 0, 0, 0, time.UTC))
 	in, fake, _, _ := startMQTT(t, `mqtt:
   - sensor:
@@ -93,6 +94,7 @@ func TestMQTTTimers(t *testing.T) {
 // TestMQTTDiscoveryShortcuts covers the platforms hago lacks, child
 // devices, and a discovery migration.
 func TestMQTTDiscoveryShortcuts(t *testing.T) {
+	t.Parallel()
 	in, fake, logs, _ := startMQTT(t, "", nil)
 	fire := func(topic, payload string) {
 		fake.Fire(topic, []byte(payload), 0, false)
@@ -154,6 +156,7 @@ func TestMQTTDiscoveryShortcuts(t *testing.T) {
 // TestMQTTCommands covers the command platforms: published payloads,
 // optimistic mode and state topics.
 func TestMQTTCommands(t *testing.T) {
+	t.Parallel()
 	in, fake, logs, _ := startMQTT(t, `mqtt:
   - switch:
       - name: Opt
@@ -254,6 +257,7 @@ func TestMQTTCommands(t *testing.T) {
 // TestMQTTLightRestore covers the optimistic light attributes restored
 // after a restart, which the golden cannot.
 func TestMQTTLightRestore(t *testing.T) {
+	t.Parallel()
 	in, _, _, dir := startMQTT(t, `mqtt:
   - light:
       - name: Basic

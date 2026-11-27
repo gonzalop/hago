@@ -50,6 +50,7 @@ func httpPostJSON(t *testing.T, url string, body any, bearer string) (int, map[s
 }
 
 func TestMobileAppEndToEndAndPersistence(t *testing.T) {
+	t.Parallel()
 	yamlCfg := "" +
 		"homeassistant:\n" +
 		"  latitude: 37.7749\n" +
@@ -582,6 +583,7 @@ func TestMobileAppEndToEndAndPersistence(t *testing.T) {
 }
 
 func TestMobileAppUserRemovalAndEdgeCases(t *testing.T) {
+	t.Parallel()
 	yamlCfg := "" +
 		"mobile_app:\n" +
 		"zone:\n" +
@@ -692,6 +694,7 @@ func TestMobileAppUserRemovalAndEdgeCases(t *testing.T) {
 }
 
 func TestMobileAppPushAndNotify(t *testing.T) {
+	t.Parallel()
 	var cloudHits atomic.Int32
 	var cloudMu sync.Mutex
 	var cloudBodies []map[string]any

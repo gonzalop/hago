@@ -299,6 +299,7 @@ func mqttEntryID(t *testing.T, in *Instance) string {
 // TestMQTTGolden replays testdata/golden/mqtt/cases.json (tools/golden
 // mqtt_cases.py) on a fake broker.
 func TestMQTTGolden(t *testing.T) {
+	t.Parallel()
 	fixtures := mqttFixtures
 	raw, err := os.ReadFile(filepath.Join(fixtures, "cases.json"))
 	if err != nil {

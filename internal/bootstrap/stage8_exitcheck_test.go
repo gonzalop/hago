@@ -173,6 +173,7 @@ func buildStage8TestNetwork(homeID uint32) (map[string]any, map[string]any, map[
 // subscribe_entities / call_service control, live value & Central Scene
 // notification events, operate WS API commands, and disconnect/reconnect recovery.
 func TestStage8ExitCheck(t *testing.T) {
+	t.Parallel()
 	const homeID uint32 = 0xCAFE1234
 	ctrl, ctrlNode, node2 := buildStage8TestNetwork(homeID)
 	srv := newZWaveFakeServer(t, homeID, ctrl, ctrlNode, node2)
@@ -404,6 +405,7 @@ func TestStage8ExitCheck(t *testing.T) {
 // controlled in the real HA Lovelace frontend via headless Chrome when
 // HAGO_CHROME_TEST=1.
 func TestStage8ExitCheckChrome(t *testing.T) {
+	t.Parallel()
 	if os.Getenv("HAGO_CHROME_TEST") == "" {
 		t.Skip("set HAGO_CHROME_TEST=1 to run headless Chrome Stage 8 exit check")
 	}

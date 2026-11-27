@@ -23,6 +23,7 @@ import (
 
 // TestGoldenRESTTranscript replays tools/golden/rest_transcript.py.
 func TestGoldenRESTTranscript(t *testing.T) {
+	t.Parallel()
 	b, err := os.ReadFile("../../testdata/golden/rest/transcript.json")
 	if err != nil {
 		t.Fatal(err)

@@ -29,6 +29,7 @@ type obStep struct {
 // TestGoldenOnboardingTranscript replays tools/golden/onboarding_transcript.py
 // on an empty config dir.
 func TestGoldenOnboardingTranscript(t *testing.T) {
+	t.Parallel()
 	b, err := os.ReadFile("../../testdata/golden/onboarding/transcript.json")
 	if err != nil {
 		t.Fatal(err)

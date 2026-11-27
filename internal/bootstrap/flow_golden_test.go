@@ -705,6 +705,7 @@ func (s *flowSession) issues() *pyval.List {
 // TestFlowGolden replays testdata/golden/flow/cases.json: config, options
 // and subentry flows through the flow views and websocket commands.
 func TestFlowGolden(t *testing.T) {
+	t.Parallel()
 	raw, err := os.ReadFile("../../testdata/golden/flow/cases.json")
 	if err != nil {
 		t.Fatal(err)

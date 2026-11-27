@@ -75,6 +75,7 @@ func seedStage9Dir(t *testing.T, yamlCfg string) (dir string, port int) {
 //   - backup encrypted creation with active SQLite recorder lock + two-stage atomic
 //     restore and full hago restart survival.
 func TestStage9ExitCheck(t *testing.T) {
+	t.Parallel()
 	yamlCfg := `default_config:
 homeassistant:
   name: Stage 9 House
@@ -437,6 +438,7 @@ input_boolean:
 // in headless Chrome (skipped when no Chrome binary is found) and asserts zero
 // runtime JS errors.
 func TestStage9ExitCheckBrowser(t *testing.T) {
+	t.Parallel()
 	chromeBin := findChromeBinary()
 	if chromeBin == "" {
 		t.Skip("no headless Chrome binary found")

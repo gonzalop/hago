@@ -475,6 +475,9 @@ func seedLiveEnergySources(t *testing.T, in *Instance) {
 // history, logbook, statistics, energy) on a months-old (90-day)
 // schema-53 database on both SQLite and MariaDB (when HAGO_MARIADB_URL is set).
 func TestStage6ExitCheck(t *testing.T) {
+	if os.Getenv("HAGO_MARIADB_URL") == "" {
+		t.Parallel()
+	}
 	for _, b := range stage6Backends(t) {
 		t.Run(b.name, func(t *testing.T) {
 			dir, base, now := seedMonthsOldStage6(t, b)
@@ -715,6 +718,9 @@ func TestStage6ExitCheck(t *testing.T) {
 // logbook and energy views in headless Chrome against a months-old (90-day)
 // schema-53 database on both SQLite and MariaDB (when HAGO_MARIADB_URL is set).
 func TestStage6ExitCheckBrowser(t *testing.T) {
+	if os.Getenv("HAGO_MARIADB_URL") == "" {
+		t.Parallel()
+	}
 	chromeBin := findChromeBinary()
 	if chromeBin == "" {
 		t.Skip("no headless Chrome binary found")

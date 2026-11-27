@@ -110,6 +110,7 @@ func normGoldenBackupWant(want map[string]any) map[string]any {
 // TestBackupGolden replays tools/golden/backup_cases.py against hago and verifies
 // offline restore/decryption of real-HA-created SecureTar archives.
 func TestBackupGolden(t *testing.T) {
+	t.Parallel()
 	goldenDir := filepath.Join("..", "..", "testdata", "golden", "backup")
 	rawGolden, err := os.ReadFile(filepath.Join(goldenDir, "cases.json"))
 	if err != nil {

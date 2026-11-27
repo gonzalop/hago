@@ -487,6 +487,7 @@ func callEntityService(t *testing.T, in *Instance, domain, service, entityID str
 // blueprints, device automation, automations, scripts, scenes, traces,
 // trigger-based template entities, config editor REST API, and restart restore.
 func TestStage5ExitCheck(t *testing.T) {
+	t.Parallel()
 	d, base := httpInstance(t, wsStorageKeys, "", func(dir string) { writeStage5Fixture(t, dir) })
 	if _, err := d.in.Registries.Entities.UpdateEntity("switch.desk", registry.EntityUpdate{DeviceID: registry.Str("440b8df307128456f2530bc111acb63d")}); err != nil {
 		t.Fatal(err)
@@ -653,6 +654,7 @@ func TestStage5ExitCheck(t *testing.T) {
 // editor, trace, script, scene and blueprint views load in headless Chrome
 // with zero runtime exceptions (skipped when no Chrome binary is found).
 func TestStage5ExitCheckBrowser(t *testing.T) {
+	t.Parallel()
 	chromeBin := findChromeBinary()
 	if chromeBin == "" {
 		t.Skip("no headless Chrome binary found")

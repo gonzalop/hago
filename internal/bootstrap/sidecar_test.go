@@ -30,6 +30,7 @@ import (
 )
 
 func TestSidecarCheckConfigBootstrapAndRestartPersistence(t *testing.T) {
+	t.Parallel()
 	fs := client.NewFakeServer("yaml-secret-token")
 	t.Cleanup(fs.Close)
 
@@ -236,6 +237,7 @@ func TestSidecarCheckConfigBootstrapAndRestartPersistence(t *testing.T) {
 }
 
 func TestSidecarFlowsEntriesAndMetadataE2E(t *testing.T) {
+	t.Parallel()
 	fs := client.NewFakeServer("secret-token")
 	t.Cleanup(fs.Close)
 	fs.OnWS("config/area_registry/list", func(_ map[string]any) (any, *client.FakeWSError) { return []any{}, nil })
@@ -720,6 +722,7 @@ func TestSidecarFlowsEntriesAndMetadataE2E(t *testing.T) {
 }
 
 func TestSidecarEventsDeviceAutomationAndMediaHTTPProxyE2E(t *testing.T) {
+	t.Parallel()
 	fs := client.NewFakeServer("secret-token")
 	t.Cleanup(fs.Close)
 
