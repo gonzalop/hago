@@ -101,6 +101,36 @@ func (s *State) LastReported() time.Time {
 	return time.UnixMicro(s.lastReported.Load()).UTC()
 }
 
+// expire returns a shallow copy of s whose Context drops its origin_event
+// reference. StateMachine passes the expired copy as old_state in
+// state_changed events so the new state's Context.origin does not pin an
+// unbounded chain of every previous state and event (matching HA's State.expire,
+// without mutating s in place for concurrent readers).
+func (s *State) expire() *State {
+	if s == nil {
+		return nil
+	}
+	cp := &State{
+		EntityID:    s.EntityID,
+		Domain:      s.Domain,
+		ObjectID:    s.ObjectID,
+		State:       s.State,
+		Attributes:  s.Attributes,
+		LastChanged: s.LastChanged,
+		LastUpdated: s.LastUpdated,
+		Unrecorded:  s.Unrecorded,
+	}
+	if s.Context != nil {
+		cp.Context = &Context{
+			ID:       s.Context.ID,
+			UserID:   s.Context.UserID,
+			ParentID: s.Context.ParentID,
+		}
+	}
+	cp.lastReported.Store(s.lastReported.Load())
+	return cp
+}
+
 // Name returns the friendly name or the object id with spaces.
 func (s *State) Name() string {
 	if v, ok := s.Attributes.GetStr("friendly_name"); ok && pyval.Truthy(v) {

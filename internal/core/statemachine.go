@@ -146,7 +146,7 @@ func (sm *StateMachine) Remove(entityID string, ctx *Context) bool {
 	if len(sm.byDomain[old.Domain]) == 0 {
 		delete(sm.byDomain, old.Domain)
 	}
-	data := pyval.DictOf("entity_id", entityID, "old_state", old, "new_state", nil)
+	data := pyval.DictOf("entity_id", entityID, "old_state", old.expire(), "new_state", nil)
 	sm.enqueue(EventStateChanged, data, ctx)
 	sm.mu.Unlock()
 	sm.flush()
@@ -228,7 +228,7 @@ func (sm *StateMachine) setInternal(entityID, newState string, attrs *pyval.Dict
 	sm.byDomain[st.Domain][entityID] = st
 	var oldV any
 	if old != nil {
-		oldV = old
+		oldV = old.expire()
 	}
 	data := pyval.DictOf("entity_id", entityID, "old_state", oldV, "new_state", st)
 	sm.enqueueAt(EventStateChanged, data, ctx, now)

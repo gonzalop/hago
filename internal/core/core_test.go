@@ -4,10 +4,12 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"runtime"
 	"strings"
 	"sync"
 	"testing"
 	"time"
+	"weak"
 
 	"github.com/gonzalop/hago/internal/pyval"
 )
@@ -132,7 +134,7 @@ func TestStateMachineSemantics(t *testing.T) {
 	if len(changed) != 3 {
 		t.Fatalf("changed %d", len(changed))
 	}
-	if old, _ := changed[2].Data.GetStr("old_state"); old != s2 {
+	if old, _ := changed[2].Data.GetStr("old_state"); old == nil || old.(*State).State != s2.State || old.(*State).Context.ID != s2.Context.ID || old.(*State).Attributes != s2.Attributes {
 		t.Error("old_state")
 	}
 
@@ -245,7 +247,8 @@ func TestConcurrentWritesKeepEventOrder(t *testing.T) {
 		mu.Lock()
 		defer mu.Unlock()
 		prev := last[id.(string)]
-		if (prev == nil && oldV != nil) || (prev != nil && oldV != prev) {
+		oldSt, _ := oldV.(*State)
+		if (prev == nil && oldSt != nil) || (prev != nil && (oldSt == nil || oldSt.State != prev.State || oldSt.Context.ID != prev.Context.ID)) {
 			bad++
 		}
 		last[id.(string)] = newV.(*State)
@@ -267,5 +270,56 @@ func TestConcurrentWritesKeepEventOrder(t *testing.T) {
 		if h.States.Get(id) != s {
 			t.Errorf("%s: last event state is not the current state", id)
 		}
+	}
+}
+
+func TestStateExpireBreaksOriginChain(t *testing.T) {
+	h := New(Options{})
+	var firstState weak.Pointer[State]
+	var firstEvent weak.Pointer[Event]
+	unsub, _ := h.Bus.Listen(EventStateChanged, func(ev *Event) {
+		if firstEvent == (weak.Pointer[Event]{}) {
+			firstEvent = weak.Make(ev)
+		}
+	}, nil)
+	defer unsub()
+
+	ctx0 := NewContext("user-1", "parent-1")
+	_ = h.States.Set("sensor.x", "0", pyval.DictOf("k", 0), SetOptions{Context: ctx0})
+	firstState = weak.Make(h.States.Get("sensor.x"))
+
+	_ = h.States.Set("sensor.x", "1", pyval.DictOf("k", 1), SetOptions{})
+	cur := h.States.Get("sensor.x")
+	orig := cur.Context.OriginEvent()
+	if orig == nil {
+		t.Fatal("current state context has nil OriginEvent")
+	}
+	oldV, _ := orig.Data.GetStr("old_state")
+	oldSt, ok := oldV.(*State)
+	if !ok || oldSt == nil {
+		t.Fatalf("old_state = %T, want *State", oldV)
+	}
+	if oldSt.Context.ID != ctx0.ID || oldSt.Context.UserID != "user-1" || oldSt.Context.ParentID != "parent-1" {
+		t.Fatalf("expired old_state lost context metadata: %+v", oldSt.Context)
+	}
+	if oldSt.Context.OriginEvent() != nil {
+		t.Fatal("expired old_state.Context.OriginEvent() != nil; chains previous events")
+	}
+
+	// Write a few more states so neither cur nor orig references the first state/event.
+	for i := 2; i < 6; i++ {
+		_ = h.States.Set("sensor.x", fmt.Sprintf("%d", i), pyval.DictOf("k", i), SetOptions{})
+	}
+	// Drop local references to ctx0/cur/orig/oldSt before GC.
+	ctx0, cur, orig, oldSt = nil, nil, nil, nil
+	runtime.KeepAlive(ctx0)
+	for range 5 {
+		runtime.GC()
+	}
+	if firstState.Value() != nil {
+		t.Error("first state was not garbage collected; StateMachine is retaining old states")
+	}
+	if firstEvent.Value() != nil {
+		t.Error("first state_changed event was not garbage collected; Context.origin chain leaked")
 	}
 }
