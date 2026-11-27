@@ -31,13 +31,14 @@ func runServe(args []string) error {
 	listen := fs.String("listen", strings.TrimSpace(os.Getenv("HAGO_LISTEN")), "override HTTP listen address: unix:///path, tcp://host:port, or host:port (or HAGO_LISTEN)")
 	listenModeStr := fs.String("listen-mode", strings.TrimSpace(os.Getenv("HAGO_LISTEN_MODE")), "octal file mode for unix:// listen socket, default 0660 (or HAGO_LISTEN_MODE)")
 	mobileAppPush := fs.Bool("mobile-app-push", envBool("HAGO_MOBILE_APP_PUSH"), "allow outbound mobile_app cloud push relay HTTP requests (or HAGO_MOBILE_APP_PUSH=1)")
+	pprofAddr := fs.String("pprof", strings.TrimSpace(os.Getenv("HAGO_PPROF")), "serve net/http/pprof and expvar on host:port, tcp://host:port, or unix:///path (or HAGO_PPROF)")
 	updateCheck := fs.Bool("update-check", envBool("HAGO_UPDATE_CHECK"), "check for new hago releases (or HAGO_UPDATE_CHECK=1)")
 	updateApply := fs.Bool("update-apply", envBool("HAGO_UPDATE_APPLY"), "allow self-update binary replacement when writable under systemd (or HAGO_UPDATE_APPLY=1)")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
 	if fs.NArg() != 1 {
-		return fmt.Errorf("usage: hago run [-demo] [-frontend-dir dir] [-listen addr] [-listen-mode octal] [-mobile-app-push] [-update-check] [-update-apply] <config dir>")
+		return fmt.Errorf("usage: hago run [-demo] [-frontend-dir dir] [-listen addr] [-listen-mode octal] [-mobile-app-push] [-pprof addr] [-update-check] [-update-apply] <config dir>")
 	}
 	var listenMode os.FileMode
 	if *listenModeStr != "" {
@@ -49,6 +50,21 @@ func runServe(args []string) error {
 	}
 	level := new(slog.LevelVar) // INFO
 	log := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: level}))
+	var stopPprof func(context.Context)
+	if *pprofAddr != "" {
+		var err error
+		stopPprof, err = startPprof(*pprofAddr, log)
+		if err != nil {
+			return err
+		}
+		defer func() {
+			if stopPprof != nil {
+				c, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+				defer cancel()
+				stopPprof(c)
+			}
+		}()
+	}
 	if restored, err := backup.ApplyPendingRestore(fs.Arg(0), compat.HAVersion); err != nil {
 		log.Error("Pending backup restore failed", "error", err)
 	} else if restored {
@@ -95,6 +111,10 @@ func runServe(args []string) error {
 	stopCtx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 	in.Stop(stopCtx)
+	if stopPprof != nil {
+		stopPprof(stopCtx)
+		stopPprof = nil
+	}
 	if restart {
 		// Like HA's try_to_restart: run the same command again in this
 		// process.
