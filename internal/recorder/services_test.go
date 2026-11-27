@@ -81,3 +81,77 @@ func TestGetStatisticsService(t *testing.T) {
 		t.Errorf("mean = %v, want 21.5", got)
 	}
 }
+
+func TestRenameEntityRenamesStatistics(t *testing.T) {
+	dir := t.TempDir()
+	h := core.New(core.Options{ConfigDir: dir})
+	r := New(Options{
+		ConfigDir:      dir,
+		Bus:            h.Bus,
+		State:          h.States.Get,
+		TimeZone:       h.TimeZone,
+		CommitInterval: 3600,
+	})
+	r.Start()
+	defer func() { r.Stop(context.Background()) }()
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	if !r.WaitReady(ctx) {
+		t.Fatal("recorder not ready")
+	}
+	_ = h.Bus.Fire(core.EventHomeAssistantStarted, nil, core.OriginLocal, nil)
+
+	t0 := time.Date(2026, 1, 1, 10, 0, 0, 0, time.UTC)
+	mean := 19.5
+	for _, id := range []string{"sensor.old_temp", "sensor.occupied"} {
+		if err := r.ImportStatistics(StatisticMetaData{
+			StatisticID: id,
+			Source:      Domain,
+			Unit:        new("°C"),
+			MeanType:    MeanArithmetic,
+		}, false, []StatisticData{{Start: t0, Mean: &mean}}, nil); err != nil {
+			t.Fatalf("ImportStatistics(%s): %v", id, err)
+		}
+	}
+	r.Flush(ctx)
+
+	// Rename sensor.old_temp -> sensor.new_temp via entity_registry_updated.
+	_ = h.Bus.Fire("entity_registry_updated", pyval.DictOf(
+		"action", "update",
+		"entity_id", "sensor.new_temp",
+		"old_entity_id", "sensor.old_temp",
+	), core.OriginLocal, nil)
+	r.Flush(ctx)
+
+	_, res, err := r.StatisticsDuringPeriod(ctx, t0.Add(-time.Hour), t0.Add(time.Hour),
+		[]string{"sensor.old_temp", "sensor.new_temp"}, "hour", nil, ParseTypes([]string{"mean"}))
+	if err != nil {
+		t.Fatalf("StatisticsDuringPeriod: %v", err)
+	}
+	if len(res["sensor.old_temp"]) != 0 {
+		t.Errorf("expected no stats under sensor.old_temp, got %d", len(res["sensor.old_temp"]))
+	}
+	if len(res["sensor.new_temp"]) != 1 {
+		t.Fatalf("sensor.new_temp stats = %d rows, want 1", len(res["sensor.new_temp"]))
+	}
+	if got, ok := res["sensor.new_temp"][0].Get("mean"); !ok || got == nil || *got != 19.5 {
+		t.Errorf("sensor.new_temp mean = %v, want 19.5", got)
+	}
+
+	// Renaming into an already-in-use statistic_id must leave both intact.
+	_ = h.Bus.Fire("entity_registry_updated", pyval.DictOf(
+		"action", "update",
+		"entity_id", "sensor.occupied",
+		"old_entity_id", "sensor.new_temp",
+	), core.OriginLocal, nil)
+	r.Flush(ctx)
+
+	_, res, err = r.StatisticsDuringPeriod(ctx, t0.Add(-time.Hour), t0.Add(time.Hour),
+		[]string{"sensor.new_temp", "sensor.occupied"}, "hour", nil, ParseTypes([]string{"mean"}))
+	if err != nil {
+		t.Fatalf("StatisticsDuringPeriod after collision: %v", err)
+	}
+	if len(res["sensor.new_temp"]) != 1 || len(res["sensor.occupied"]) != 1 {
+		t.Errorf("collision should preserve both: new_temp=%d occupied=%d", len(res["sensor.new_temp"]), len(res["sensor.occupied"]))
+	}
+}

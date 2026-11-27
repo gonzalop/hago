@@ -108,12 +108,13 @@ func (r *Recorder) listen() {
 	}, nil); err == nil {
 		unlisten = append(unlisten, rm)
 	}
-	// entity_registry.async_setup: a renamed entity keeps its history.
+	// entity_registry.async_setup: a renamed entity keeps its history and statistics.
 	if rm, err := bus.Listen("entity_registry_updated", func(ev *core.Event) {
 		old, _ := ev.Data.GetStr("old_entity_id")
 		id, _ := ev.Data.GetStr("entity_id")
 		o, _ := old.(string)
 		n, _ := id.(string)
+		r.RenameStatistic(o, n, nil)
 		r.q.put(renameTask{old: o, new: n})
 	}, func(d *pyval.Dict) bool {
 		a, _ := d.GetStr("action")

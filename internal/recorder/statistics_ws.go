@@ -594,10 +594,12 @@ func (r *Recorder) runClearStatistics(t clearStatisticsTask) {
 	}
 }
 
-// updateStatisticsMetadataTask is UpdateStatisticsMetadataTask with a
-// new unit class and unit.
+// updateStatisticsMetadataTask is UpdateStatisticsMetadataTask: updates
+// unit_class/unit_of_measurement and/or renames statistic_id.
 type updateStatisticsMetadataTask struct {
 	id              string
+	newID           string
+	updateUnit      bool
 	unitClass, unit *string
 	done            func()
 }
@@ -605,9 +607,6 @@ type updateStatisticsMetadataTask struct {
 // UpdateStatisticsMetadata checks the unit (async_update_statistics_metadata)
 // and queues UpdateStatisticsMetadataTask; unitClassSet false is a
 // missing unit_class, which is taken from the unit.
-//
-// shortcut: no new_statistic_id (statistic renames, which HA also does
-// from its entity registry listener).
 func (r *Recorder) UpdateStatisticsMetadata(id string, unitClass *string, unitClassSet bool, unit *string,
 	done func()) error {
 	if !unitClassSet {
@@ -619,8 +618,15 @@ func (r *Recorder) UpdateStatisticsMetadata(id string, unitClass *string, unitCl
 	if err := checkUnitClass(unitClass, unit); err != nil {
 		return err
 	}
-	r.q.put(updateStatisticsMetadataTask{id: id, unitClass: unitClass, unit: unit, done: done})
+	r.q.put(updateStatisticsMetadataTask{id: id, updateUnit: true, unitClass: unitClass, unit: unit, done: done})
 	return nil
+}
+
+// RenameStatistic queues UpdateStatisticsMetadataTask to rename a recorder
+// statistic_id from oldID to newID (async_update_statistics_metadata with
+// new_statistic_id).
+func (r *Recorder) RenameStatistic(oldID, newID string, done func()) {
+	r.q.put(updateStatisticsMetadataTask{id: oldID, newID: newID, done: done})
 }
 
 // checkUnitClass is the unit class check of async_update_statistics_metadata
@@ -649,17 +655,39 @@ func pyStr(s *string) string {
 }
 
 // runUpdateStatisticsMetadata is update_statistics_metadata
-// (update_unit_of_measurement).
+// (update_unit_of_measurement and update_statistic_id).
 //
 // shortcut: a failure is logged, as in runClearStatistics.
 func (r *Recorder) runUpdateStatisticsMetadata(t updateStatisticsMetadataTask) {
-	_, err := r.inTx(func(tx *sql.Tx) (bool, error) {
-		_, err := tx.ExecContext(r.ctx, "UPDATE statistics_meta SET unit_of_measurement=?, unit_class=? WHERE "+
-			"statistics_meta.statistic_id = ?", strArg(t.unit), strArg(t.unitClass), t.id)
-		return true, err
-	})
-	if err != nil {
-		r.log.Error(fmt.Sprintf("Error executing update statistics metadata: %s", err), "logger", loggerCore)
+	if t.updateUnit {
+		_, err := r.inTx(func(tx *sql.Tx) (bool, error) {
+			_, err := tx.ExecContext(r.ctx, "UPDATE statistics_meta SET unit_of_measurement=?, unit_class=? WHERE "+
+				"statistics_meta.statistic_id = ?", strArg(t.unit), strArg(t.unitClass), t.id)
+			return true, err
+		})
+		if err != nil {
+			r.log.Error(fmt.Sprintf("Error executing update statistics metadata: %s", err), "logger", loggerCore)
+		}
+	}
+	if t.newID != "" {
+		_, err := r.inTx(func(tx *sql.Tx) (bool, error) {
+			var existing int
+			err := tx.QueryRowContext(r.ctx, "SELECT 1 FROM statistics_meta WHERE statistic_id = ?", t.newID).Scan(&existing)
+			if err == nil {
+				r.log.Error(fmt.Sprintf("Cannot rename statistic_id `%s` to `%s` because the new statistic_id is already in use",
+					t.id, t.newID), "logger", loggerStatisticsMeta)
+				return false, nil
+			}
+			if !errors.Is(err, sql.ErrNoRows) {
+				return false, err
+			}
+			_, err = tx.ExecContext(r.ctx, "UPDATE statistics_meta SET statistic_id = ? WHERE statistic_id = ? AND source = ?",
+				t.newID, t.id, Domain)
+			return true, err
+		})
+		if err != nil {
+			r.log.Error(fmt.Sprintf("Error executing update statistics metadata: %s", err), "logger", loggerCore)
+		}
 	}
 	if t.done != nil {
 		t.done()

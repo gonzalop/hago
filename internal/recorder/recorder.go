@@ -40,6 +40,7 @@ const (
 	loggerMigration      = "homeassistant.components.recorder.migration"
 	loggerDBSchema       = "homeassistant.components.recorder.db_schema"
 	loggerEntityRegistry = "homeassistant.components.recorder.entity_registry"
+	loggerStatisticsMeta = "homeassistant.components.recorder.table_managers.statistics_meta"
 	loggerInit           = "homeassistant.components.recorder"
 )
 
