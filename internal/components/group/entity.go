@@ -181,3 +181,13 @@ func (g *SensorGroup) UnrecordedAttributes() []string {
 func (g *CoverGroup) UnrecordedAttributes() []string {
 	return append(g.Entity.UnrecordedAttributes(), g.member.UnrecordedAttributes()...)
 }
+
+// UnrecordedAttributes implements entity.UnrecordedAttributes.
+func (g *EventGroup) UnrecordedAttributes() []string {
+	return append(g.Entity.UnrecordedAttributes(), g.member.UnrecordedAttributes()...)
+}
+
+// UnrecordedAttributes implements entity.UnrecordedAttributes.
+func (g *FanGroup) UnrecordedAttributes() []string {
+	return append(g.Entity.UnrecordedAttributes(), g.member.UnrecordedAttributes()...)
+}

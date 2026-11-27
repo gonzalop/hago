@@ -618,7 +618,7 @@ func groupMenuShortcut(v any) {
 		return
 	}
 	types := map[any][]any{
-		group.Domain:        {"binary_sensor", "button", "cover", "light", "sensor", "switch"},
+		group.Domain:        {"binary_sensor", "button", "cover", "event", "fan", "light", "lock", "notify", "sensor", "switch", "valve"},
 		templatecomp.Domain: {"binary_sensor", "button", "cover", "light", "number", "select", "sensor", "switch"},
 	}
 	h, _ := b.GetStr("handler")

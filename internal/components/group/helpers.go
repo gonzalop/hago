@@ -9,9 +9,14 @@ import (
 	"github.com/gonzalop/hago/internal/components/binarysensor"
 	"github.com/gonzalop/hago/internal/components/button"
 	"github.com/gonzalop/hago/internal/components/cover"
+	"github.com/gonzalop/hago/internal/components/event"
+	"github.com/gonzalop/hago/internal/components/fan"
 	"github.com/gonzalop/hago/internal/components/light"
+	"github.com/gonzalop/hago/internal/components/lock"
+	"github.com/gonzalop/hago/internal/components/notify"
 	"github.com/gonzalop/hago/internal/components/sensor"
 	switchcomp "github.com/gonzalop/hago/internal/components/switch"
+	"github.com/gonzalop/hago/internal/components/valve"
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
@@ -32,9 +37,12 @@ const (
 
 // helperTypes are the GROUP_TYPES hago has.
 //
-// shortcut: HA's menu also offers calendar, event, fan, lock,
-// media_player, notify and valve groups.
-var helperTypes = []string{binarysensor.Domain, button.Domain, cover.Domain, light.Domain, sensor.Domain, switchcomp.Domain}
+// shortcut: HA's menu also offers calendar and media_player groups
+// (hago does not have those base platforms yet).
+var helperTypes = []string{
+	binarysensor.Domain, button.Domain, cover.Domain, event.Domain, fan.Domain,
+	light.Domain, lock.Domain, notify.Domain, sensor.Domain, switchcomp.Domain, valve.Domain,
+}
 
 // withAll are the types with the all option.
 var withAll = map[string]bool{binarysensor.Domain: true, light.Domain: true, switchcomp.Domain: true}
@@ -276,8 +284,16 @@ func (h *Helpers) newEntity(typ string, uid *string, name string, ids []string, 
 		return newButtonGroup(hass, uid, name, ids)
 	case cover.Domain:
 		return newCoverGroup(hass, uid, name, ids)
+	case event.Domain:
+		return newEventGroup(hass, uid, name, ids)
+	case fan.Domain:
+		return newFanGroup(hass, uid, name, ids)
 	case light.Domain:
 		return newLightGroup(hass, uid, name, ids, isAll)
+	case lock.Domain:
+		return newLockGroup(hass, uid, name, ids)
+	case notify.Domain:
+		return newNotifyGroup(hass, uid, name, ids)
 	case sensor.Domain:
 		if v, ok := o.GetStr(confIgnoreNonNumeric); ok {
 			ignore = pyval.Truthy(v)
@@ -285,6 +301,8 @@ func (h *Helpers) newEntity(typ string, uid *string, name string, ids []string, 
 		t, _ := o.GetStr(confType)
 		st, _ := t.(string)
 		return newSensorGroup(hass, h.m.Registries().Issues, uid, name, ids, ignore, st)
+	case valve.Domain:
+		return newValveGroup(hass, uid, name, ids)
 	default:
 		return newSwitchGroup(hass, uid, name, ids, isAll)
 	}

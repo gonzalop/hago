@@ -191,3 +191,51 @@ func (c *counter) mostCommon() (string, bool) {
 	}
 	return best, true
 }
+
+// attributeEqual is group/util.py's attribute_equal: true if all non-nil
+// values of key across states are equal (and true when none are found).
+func attributeEqual(states []*core.State, key string) bool {
+	attrs := findAttrs(states, key)
+	if len(attrs) <= 1 {
+		return true
+	}
+	first := attrs[0]
+	for _, v := range attrs[1:] {
+		if !pyval.Equal(first, v) {
+			return false
+		}
+	}
+	return true
+}
+
+// mostFrequentAttr is group/util.py's most_frequent_attribute: the value of
+// key occurring most often across states, or nil when none are found.
+func mostFrequentAttr(states []*core.State, key string) any {
+	attrs := findAttrs(states, key)
+	if len(attrs) == 0 {
+		return nil
+	}
+	var uniq []any
+	var counts []int
+	for _, v := range attrs {
+		found := false
+		for i, u := range uniq {
+			if pyval.Equal(u, v) {
+				counts[i]++
+				found = true
+				break
+			}
+		}
+		if !found {
+			uniq = append(uniq, v)
+			counts = append(counts, 1)
+		}
+	}
+	bestIdx := 0
+	for i := 1; i < len(uniq); i++ {
+		if counts[i] > counts[bestIdx] {
+			bestIdx = i
+		}
+	}
+	return uniq[bestIdx]
+}

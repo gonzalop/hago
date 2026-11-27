@@ -145,11 +145,21 @@ func (m *Manager) expand(ids []string, includeGroups bool, found *[]string, seen
 	}
 }
 
+// GenericGroup is an entity backed by helpers/group.py's GenericGroup
+// (such as group.LockGroup): target expansion replaces its entity_id with
+// its member entity IDs.
+type GenericGroup interface {
+	GroupMemberEntityIDs() []string
+}
+
 func (m *Manager) groupMembers(id string) ([]string, bool) {
 	if m.opts.GroupMembers != nil {
 		if members, ok := m.opts.GroupMembers(id); ok {
 			return members, true
 		}
+	}
+	if g, ok := m.Entity(id).(GenericGroup); ok {
+		return g.GroupMemberEntityIDs(), true
 	}
 	if !strings.HasPrefix(id, "group.") {
 		return nil, false

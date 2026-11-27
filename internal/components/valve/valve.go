@@ -101,6 +101,14 @@ type (
 	Toggler interface {
 		ToggleValve(ctx context.Context) error
 	}
+	// OpenHandler overrides async_handle_open_valve (used by group.ValveGroup).
+	OpenHandler interface {
+		HandleOpenValve(ctx context.Context) error
+	}
+	// CloseHandler overrides async_handle_close_valve (used by group.ValveGroup).
+	CloseHandler interface {
+		HandleCloseValve(ctx context.Context) error
+	}
 )
 
 // Description is ValveEntityDescription.
@@ -266,6 +274,9 @@ func hasSetPosition(v Valve) bool {
 
 // Open is async_handle_open_valve: position 100 with SET_POSITION.
 func Open(ctx context.Context, v Valve) error {
+	if h, ok := v.(OpenHandler); ok {
+		return h.HandleOpenValve(ctx)
+	}
 	if hasSetPosition(v) {
 		return SetPosition(ctx, v, 100)
 	}
@@ -277,6 +288,9 @@ func Open(ctx context.Context, v Valve) error {
 
 // Close is async_handle_close_valve: position 0 with SET_POSITION.
 func Close(ctx context.Context, v Valve) error {
+	if h, ok := v.(CloseHandler); ok {
+		return h.HandleCloseValve(ctx)
+	}
 	if hasSetPosition(v) {
 		return SetPosition(ctx, v, 0)
 	}
