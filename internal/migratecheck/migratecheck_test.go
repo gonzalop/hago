@@ -38,6 +38,9 @@ func TestClassifyAndUnsupportedItems(t *testing.T) {
 	// custom_components/my_custom
 	mustWrite(t, filepath.Join(dir, "custom_components", "my_custom", "manifest.json"),
 		`{"domain":"my_custom","name":"My Custom","version":"1.2.3"}`)
+	// a custom component hago ports natively
+	mustWrite(t, filepath.Join(dir, "custom_components", "wyzeapi", "manifest.json"),
+		`{"domain":"wyzeapi","name":"Wyze","version":"0.1.41"}`)
 
 	// .storage/core.config_entries
 	mustWrite(t, filepath.Join(dir, ".storage", "core.config_entries"), `{
@@ -88,6 +91,10 @@ sensor:
     name: Flow Stats
     entity_id: sensor.flow
     state_characteristic: mean
+    sampling_size: 20
+  - platform: command_line
+    name: Uptime
+    command: uptime
 input_boolean:
   flag:
     name: Flag
@@ -139,8 +146,11 @@ script:
 	wantStatus := map[string]string{
 		"my_custom":      StatusCustomComponent,
 		"sonos":          StatusUnsupported,
-		"rest":           StatusUnsupported,
-		"statistics":     StatusUnsupported,
+		"wyzeapi":        StatusSupported,
+		"rest":           StatusSupported,
+		"statistics":     StatusSupported,
+		"command_line":   StatusUnsupported,
+		"sensor":         StatusPartial,
 		"default_config": StatusPartial,
 		"recorder":       StatusPartial,
 		"mqtt":           StatusPartial,

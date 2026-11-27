@@ -51,6 +51,8 @@ type IntegrationStatus struct {
 	CustomName    string   `json:"custom_name,omitempty"`
 	CustomVersion string   `json:"custom_version,omitempty"`
 	Details       []string `json:"details,omitempty"`
+	// platformOK is set when hago sets up this integration's YAML platforms.
+	platformOK bool
 }
 
 var supportedYAMLIntegrations = map[string]bool{
@@ -95,6 +97,7 @@ var supportedYAMLIntegrations = map[string]bool{
 	"person":                  true,
 	"recorder":                true,
 	"repairs":                 true,
+	"rest":                    true,
 	"scene":                   true,
 	"schedule":                true,
 	"script":                  true,
@@ -367,26 +370,21 @@ func classifyIntegrations(dir string, yamlCfg *config.Config) IntegrationsReport
 					}
 				}
 			case platforms.Domains[d] != nil:
-				for _, item := range yamlCfg.PerPlatform(d) {
-					m, ok := item.Config.(*pyval.Dict)
-					if !ok {
-						continue
-					}
-					pv, ok := m.GetStr("platform")
-					if !ok {
-						continue
-					}
-					plat := pyval.Str(pv)
-					if plat == "" {
-						continue
-					}
-					if d == "scene" && plat == "homeassistant" {
+				// platforms.Check is what bootstrap and check_config use, so
+				// the report follows the YAML platforms hago sets up.
+				for _, e := range platforms.Check(yamlCfg, d) {
+					plat := e.Platform
+					if plat == "" || (d == "scene" && plat == "homeassistant") {
 						continue
 					}
 					pit := get(plat)
 					addSource(pit, "yaml:"+d)
 					if !slices.Contains(pit.YAMLPlatforms, d) {
 						pit.YAMLPlatforms = append(pit.YAMLPlatforms, d)
+					}
+					if e.Kind == platforms.Valid && plat != "template" {
+						pit.platformOK = true
+						continue
 					}
 					addDetail(it, fmt.Sprintf("YAML platform %q on %s is not supported", plat, d))
 				}
@@ -426,8 +424,18 @@ func classifyIntegrations(dir string, yamlCfg *config.Config) IntegrationsReport
 }
 
 func classifyOne(it *IntegrationStatus, customs map[string]customInfo) {
-	if _, isCustom := customs[it.Domain]; isCustom {
-		it.Status = StatusCustomComponent
+	if ci, isCustom := customs[it.Domain]; isCustom {
+		if !supportedConfigEntryDomains[it.Domain] && !supportedYAMLIntegrations[it.Domain] {
+			it.Status = StatusCustomComponent
+			return
+		}
+		// A custom component hago ports natively (wyzeapi, tuya_local).
+		name := strings.TrimSpace(ci.name + " " + ci.version)
+		if name == "" {
+			name = it.Domain
+		}
+		it.Status = StatusSupported
+		it.Details = append(it.Details, "custom component "+name+" is replaced by hago's native port")
 		return
 	}
 	hasEntry := slices.Contains(it.Sources, "config_entries")
@@ -438,7 +446,7 @@ func classifyOne(it *IntegrationStatus, customs map[string]customInfo) {
 			hasPlatform = true
 		}
 	}
-	yamlOK := supportedYAMLIntegrations[it.Domain] || platforms.Domains[it.Domain] != nil
+	yamlOK := supportedYAMLIntegrations[it.Domain] || platforms.Domains[it.Domain] != nil || it.platformOK
 	entryOK := supportedConfigEntryDomains[it.Domain]
 
 	switch {

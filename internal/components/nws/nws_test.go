@@ -151,7 +151,7 @@ func TestNWSConfigFlowEntitiesAndServices(t *testing.T) {
 	var failObs atomic.Bool
 	srv := newFakeNWSServer(t, &failObs)
 
-	h := core.New(core.Options{})
+	h := core.New(core.Options{ConfigDir: t.TempDir()})
 	ce := configentries.New(h, configentries.Options{})
 	regs := registry.New(h, registry.Options{ConfigEntries: ce})
 	em := entity.NewManager(h, regs, entity.Options{})

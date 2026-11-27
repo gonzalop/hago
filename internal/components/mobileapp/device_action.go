@@ -84,6 +84,7 @@ func (m *MobileApp) callDeviceAction(ctx context.Context, _ *deviceautomation.En
 		_, err := m.o.Hass.Services.Call(ctx, notify.Domain, svcName, serviceData, core.CallOptions{Blocking: true, Context: hctx})
 		return err
 	}
-	// shortcut: notify.mobile_app_<slug> legacy service lands in Stage 9b.
+	// No notify service is registered for this webhook (the device is gone
+	// or its notify platform is not set up), as HA's ValueError.
 	return &core.InvalidDeviceAutomationConfig{Msg: "Unable to find notify service for webhook ID"}
 }
