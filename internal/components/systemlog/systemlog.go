@@ -236,9 +236,12 @@ func NewHandler(next slog.Handler, store *Store) *Handler { return &Handler{next
 func (h *Handler) Enabled(ctx context.Context, l slog.Level) bool {
 	if p := h.store.levels.Load(); p != nil {
 		if h.loggerName != "" {
-			return l >= (*p).Effective(h.loggerName)
+			if l < (*p).Effective(h.loggerName) {
+				return false
+			}
+		} else if l < (*p).Min() {
+			return false
 		}
-		return l >= (*p).Min()
 	}
 	return l >= slog.LevelWarn || h.next.Enabled(ctx, l)
 }
@@ -278,7 +281,7 @@ func (h *Handler) Handle(ctx context.Context, r slog.Record) error {
 		file, line := source(r.PC)
 		h.store.add(name, file, line, levelName(r.Level), msg, r.Time)
 	}
-	if p == nil && !h.next.Enabled(ctx, r.Level) {
+	if !h.next.Enabled(ctx, r.Level) {
 		return nil
 	}
 	return h.next.Handle(ctx, r)

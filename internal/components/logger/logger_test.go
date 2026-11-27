@@ -72,8 +72,8 @@ func TestServices(t *testing.T) {
 	if got := l.effective("other"); got != 30 {
 		t.Errorf("other level %d, want 30 (WARNING from the root)", got)
 	}
-	if level.Level() != slog.LevelWarn {
-		t.Errorf("log level %v, want WARN", level.Level())
+	if level.Level() != slog.LevelDebug {
+		t.Errorf("log level %v, want DEBUG (lowest override)", level.Level())
 	}
 	if err := call("set_default_level", pyval.DictOf("level", "loud"), nil); err == nil {
 		t.Error("set_default_level accepted level loud")
@@ -104,7 +104,7 @@ func TestYAML(t *testing.T) {
 	}
 	_, _, l := setup(t, Options{Level: level, YAML: conf.(*pyval.Dict), Issues: reg.Issues,
 		SetFilters: func(f map[string][]*pyre.Regexp) { got = f }})
-	if l.effective("a.b.c") != 10 || l.effective("c") != 50 || l.effective("other") != 30 || level.Level() != slog.LevelWarn {
+	if l.effective("a.b.c") != 10 || l.effective("c") != 50 || l.effective("other") != 30 || level.Level() != slog.LevelDebug {
 		t.Errorf("levels a.b.c %d c %d other %d, output %v", l.effective("a.b.c"), l.effective("c"), l.effective("other"), level.Level())
 	}
 	if len(got["httpcore.x"]) != 1 || len(got) != 1 {
@@ -127,12 +127,13 @@ func TestPerLoggerLevelFiltering(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	h, _, l := setup(t, Options{YAML: conf.(*pyval.Dict)})
+	level := new(slog.LevelVar)
+	h, _, l := setup(t, Options{Level: level, YAML: conf.(*pyval.Dict)})
 
 	var buf bytes.Buffer
 	store := systemlog.NewStore()
 	store.SetLevelPolicy(l)
-	log := slog.New(systemlog.NewHandler(slog.NewTextHandler(&buf, &slog.HandlerOptions{Level: slog.LevelInfo}), store))
+	log := slog.New(systemlog.NewHandler(slog.NewTextHandler(&buf, &slog.HandlerOptions{Level: level}), store))
 
 	// Default WARNING drops INFO, keeps WARN.
 	log.Info("default-info-drop")
@@ -169,5 +170,15 @@ func TestPerLoggerLevelFiltering(t *testing.T) {
 	log.With("logger", "homeassistant.components.noisy").Info("noisy-info-after-set-level")
 	if !strings.Contains(buf.String(), "noisy-info-after-set-level") {
 		t.Errorf("expected dynamic set_level to allow info, got:\n%s", buf.String())
+	}
+
+	// Inner handler's own Enabled threshold is always respected (e.g. a WARN-only sink).
+	var warnOnly bytes.Buffer
+	warnLog := slog.New(systemlog.NewHandler(slog.NewTextHandler(&warnOnly, &slog.HandlerOptions{Level: slog.LevelWarn}), store))
+	warnLog.With("logger", "homeassistant.components.mqtt").Debug("mqtt-debug-blocked-by-sink")
+	warnLog.With("logger", "homeassistant.components.mqtt").Info("mqtt-info-blocked-by-sink")
+	warnLog.With("logger", "homeassistant.components.mqtt").Warn("mqtt-warn-allowed-by-sink")
+	if strings.Contains(warnOnly.String(), "blocked-by-sink") || !strings.Contains(warnOnly.String(), "mqtt-warn-allowed-by-sink") {
+		t.Errorf("warn-only sink got unexpected output:\n%s", warnOnly.String())
 	}
 }

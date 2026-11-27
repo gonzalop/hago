@@ -36,8 +36,9 @@ var validLevel = schema.All(schema.Upper,
 type Options struct {
 	Auth *auth.Manager
 	WS   *wsapi.API
-	// Level is the level of hago's log output, which set_default_level
-	// changes; nil leaves it alone.
+	// Level is the level gate of hago's inner log handler, kept at the
+	// lowest enabled level across the root and per-logger overrides; nil
+	// leaves it alone.
 	Level *slog.LevelVar
 	// YAML is the validated logger section (ConfigSchema); nil for none.
 	YAML *pyval.Dict
@@ -83,6 +84,7 @@ func Setup(h *core.Hass, cfg *coreconfig.Config, o Options) *Logger {
 		k, v := logs.At(i)
 		l.overrides[k.(string)] = chattiest(levelCritical, v.(int64))
 	}
+	l.syncLevel()
 	_ = h.Bus.Fire(core.EventLoggingChanged, nil, core.OriginLocal, nil)
 	o.WS.Register(&wsapi.Command{Type: "logger/log_info", Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
 		out := pyval.NewList()
@@ -120,6 +122,7 @@ func Setup(h *core.Hass, cfg *coreconfig.Config, o Options) *Logger {
 			l.overrides[k.(string)] = v.(int64)
 			l.mu.Unlock()
 		}
+		l.syncLevel()
 	})
 	return l
 }
@@ -129,13 +132,17 @@ func pyLevelToSlog(level int64) slog.Level {
 	return slog.Level((level - levelInfo) * 4 / 10)
 }
 
+func (l *Logger) syncLevel() {
+	if l.level != nil {
+		l.level.Set(l.Min())
+	}
+}
+
 func (l *Logger) setDefault(level int64) {
 	l.mu.Lock()
 	l.root = level
 	l.mu.Unlock()
-	if l.level != nil {
-		l.level.Set(pyLevelToSlog(level))
-	}
+	l.syncLevel()
 }
 
 // Effective returns the minimum slog.Level enabled for the named logger
