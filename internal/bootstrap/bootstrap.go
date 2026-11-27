@@ -680,6 +680,7 @@ func Start(o Options) (*Instance, error) {
 				Registries:       reg,
 				Entities:         m,
 				WS:               in.WS,
+				HTTP:             in.HTTP,
 				DeviceAutomation: daEnv,
 				Triggers:         triggers,
 				Conditions:       script.Shared(h).Cond,

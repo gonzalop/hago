@@ -15,6 +15,7 @@ import (
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/flow"
+	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/wsapi"
 )
@@ -26,6 +27,7 @@ type Options struct {
 	Registries       *registry.Registries
 	Entities         *entity.Manager
 	WS               *wsapi.API
+	HTTP             *httpapi.Server
 	DeviceAutomation *deviceautomation.Env
 	Triggers         *trigger.Env
 	Conditions       *condition.Env
@@ -56,6 +58,11 @@ func (z *ZWaveJS) ensureSetup() {
 		z.RegisterServices()
 		if z.o.WS != nil {
 			z.RegisterWS(z.o.WS)
+		}
+		if z.o.HTTP != nil {
+			if err := z.registerFirmwareUploadView(z.o.HTTP); err != nil {
+				z.log.Error("Registering the firmware upload view failed", "err", err)
+			}
 		}
 		if z.o.Triggers != nil {
 			z.RegisterTriggers(z.o.Triggers)

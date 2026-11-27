@@ -23,10 +23,8 @@ import (
 //
 // Inclusion and exclusion are in api_inclusion.go, SmartStart and failed
 // node replacement in api_smartstart.go, NVM backup and invoke_cc_api in
-// api_tools.go.
-//
-// shortcut: NVM restore, firmware upload and hard reset are not ported
-// (they rewrite or wipe the controller; use Z-Wave JS UI).
+// api_tools.go, NVM restore, hard reset and firmware upload in
+// api_reset.go.
 
 const (
 	wsErrRFToggleFailed = "rf_toggle_failed"
@@ -110,6 +108,7 @@ func (z *ZWaveJS) registerAdminWS(ws *wsapi.API) {
 	z.registerInclusionWS(reg)
 	z.registerSmartStartWS(reg)
 	z.registerToolsWS(reg)
+	z.registerResetWS(reg)
 
 	reg("zwave_js/remove_failed_node", true, z.wsRemoveFailedNode, deviceIDField)
 	reg("zwave_js/begin_rebuilding_routes", true, z.wsBeginRebuildingRoutes, entryIDField)
