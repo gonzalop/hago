@@ -492,8 +492,9 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		logger.Setup(h, cfg, logger.Options{Auth: am, WS: in.WS, Level: o.LogLevel, Issues: reg.Issues,
+		lg := logger.Setup(h, cfg, logger.Options{Auth: am, WS: in.WS, Level: o.LogLevel, Issues: reg.Issues,
 			YAML: section(yamlCfg, o.Log, logger.Domain, logger.ConfigSchema), SetFilters: logStore.SetFilters})
+		logStore.SetLevelPolicy(lg)
 		blueprint.Setup(h, in.WS)
 		daEnv := &deviceautomation.Env{
 			Hass:          h,

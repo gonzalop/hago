@@ -60,12 +60,8 @@ type Logger struct {
 // Setup applies the logger: YAML and registers logger/log_info and the
 // set_default_level and set_level services.
 //
-// shortcut: most of hago's log records carry no logger names, so the
-// per-logger levels (set_level, the logs option) only change what
-// logger/log_info reports, and only the default level changes hago's log
-// output; the filters apply to the records that carry a logger name.
-// Per-integration levels from the frontend (logger/integration_log_level,
-// .storage/core.logger) are not supported.
+// shortcut: per-integration levels from the frontend
+// (logger/integration_log_level, .storage/core.logger) are not supported.
 func Setup(h *core.Hass, cfg *coreconfig.Config, o Options) *Logger {
 	l := &Logger{level: o.Level, root: levelInfo, overrides: map[string]int64{}}
 	conf := o.YAML
@@ -128,14 +124,38 @@ func Setup(h *core.Hass, cfg *coreconfig.Config, o Options) *Logger {
 	return l
 }
 
+func pyLevelToSlog(level int64) slog.Level {
+	// logging's 10 (DEBUG) to 50 (CRITICAL) are slog's -4 to 12.
+	return slog.Level((level - levelInfo) * 4 / 10)
+}
+
 func (l *Logger) setDefault(level int64) {
 	l.mu.Lock()
 	l.root = level
 	l.mu.Unlock()
 	if l.level != nil {
-		// logging's 10 (DEBUG) to 50 (CRITICAL) are slog's -4 to 12.
-		l.level.Set(slog.Level((level - levelInfo) * 4 / 10))
+		l.level.Set(pyLevelToSlog(level))
 	}
+}
+
+// Effective returns the minimum slog.Level enabled for the named logger
+// (implements systemlog.LevelPolicy).
+func (l *Logger) Effective(name string) slog.Level {
+	return pyLevelToSlog(l.effective(name))
+}
+
+// Min returns the lowest slog.Level enabled across the root and all overrides
+// (implements systemlog.LevelPolicy).
+func (l *Logger) Min() slog.Level {
+	l.mu.Lock()
+	minLv := l.root
+	for _, lv := range l.overrides {
+		if lv != 0 && lv < minLv {
+			minLv = lv
+		}
+	}
+	l.mu.Unlock()
+	return pyLevelToSlog(minLv)
 }
 
 // effective is Logger.getEffectiveLevel of the named logger: the level

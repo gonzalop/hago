@@ -1,12 +1,15 @@
 package logger
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"log/slog"
+	"strings"
 	"testing"
 
 	"github.com/gonzalop/hago/internal/auth"
+	"github.com/gonzalop/hago/internal/components/systemlog"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/coreconfig"
 	"github.com/gonzalop/hago/internal/httpapi"
@@ -110,5 +113,61 @@ func TestYAML(t *testing.T) {
 	i := reg.Issues.Get(Domain, "renamed_loggers")
 	if i == nil || pyval.Repr(i.TranslationPlaceholders) != "{'loggers': '- `httpcore.x` → `httpcore2.x`\\n- `httpx` → `httpx2`'}" {
 		t.Fatalf("issue %+v", i)
+	}
+}
+
+func TestPerLoggerLevelFiltering(t *testing.T) {
+	conf, err := ConfigSchema(pyval.DictOf(Domain, pyval.DictOf(
+		"default", "warning",
+		"logs", pyval.DictOf(
+			"homeassistant.components.mqtt", "debug",
+			"homeassistant.components.noisy", "error",
+		),
+	)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	h, _, l := setup(t, Options{YAML: conf.(*pyval.Dict)})
+
+	var buf bytes.Buffer
+	store := systemlog.NewStore()
+	store.SetLevelPolicy(l)
+	log := slog.New(systemlog.NewHandler(slog.NewTextHandler(&buf, &slog.HandlerOptions{Level: slog.LevelInfo}), store))
+
+	// Default WARNING drops INFO, keeps WARN.
+	log.Info("default-info-drop")
+	log.Warn("default-warn-keep")
+
+	// Per-logger DEBUG override emits DEBUG for exact logger and its child (via With and inline).
+	log.With("logger", "homeassistant.components.mqtt").Debug("mqtt-debug-keep")
+	log.Debug("mqtt-child-debug-keep", "logger", "homeassistant.components.mqtt.client")
+	log.With("component", "mqtt").Debug("mqtt-component-debug-keep")
+
+	// Per-logger ERROR override suppresses WARN, keeps ERROR.
+	log.With("logger", "homeassistant.components.noisy").Warn("noisy-warn-drop")
+	log.With("logger", "homeassistant.components.noisy").Error("noisy-error-keep")
+
+	out := buf.String()
+	for _, want := range []string{"default-warn-keep", "mqtt-debug-keep", "mqtt-child-debug-keep", "mqtt-component-debug-keep", "noisy-error-keep"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("expected %q in log output:\n%s", want, out)
+		}
+	}
+	for _, drop := range []string{"default-info-drop", "noisy-warn-drop"} {
+		if strings.Contains(out, drop) {
+			t.Errorf("did not expect %q in log output:\n%s", drop, out)
+		}
+	}
+
+	// Dynamic logger.set_level takes effect immediately.
+	if _, err := h.Services.Call(context.Background(), Domain, "set_level",
+		pyval.DictOf("homeassistant.components.noisy", "info"),
+		core.CallOptions{Blocking: true}); err != nil {
+		t.Fatal(err)
+	}
+	buf.Reset()
+	log.With("logger", "homeassistant.components.noisy").Info("noisy-info-after-set-level")
+	if !strings.Contains(buf.String(), "noisy-info-after-set-level") {
+		t.Errorf("expected dynamic set_level to allow info, got:\n%s", buf.String())
 	}
 }

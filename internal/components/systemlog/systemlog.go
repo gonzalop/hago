@@ -67,6 +67,14 @@ type entry struct {
 	count    int64
 }
 
+// LevelPolicy resolves per-logger minimum slog levels (from the logger component).
+type LevelPolicy interface {
+	// Effective returns the minimum slog.Level enabled for the named logger.
+	Effective(name string) slog.Level
+	// Min returns the lowest slog.Level enabled across the root and all overrides.
+	Min() slog.Level
+}
+
 // Store is DedupStore: entries by (logger, file, line), most recent last.
 type Store struct {
 	mu      sync.Mutex
@@ -77,6 +85,17 @@ type Store struct {
 	fire func(*pyval.Dict)
 	// filters are the logger: filters, by logger name.
 	filters atomic.Pointer[map[string][]*pyre.Regexp]
+	// levels is the optional per-logger level policy.
+	levels atomic.Pointer[LevelPolicy]
+}
+
+// SetLevelPolicy installs a per-logger level policy on the store's handlers.
+func (s *Store) SetLevelPolicy(p LevelPolicy) {
+	if p == nil {
+		s.levels.Store(nil)
+		return
+	}
+	s.levels.Store(&p)
 }
 
 // SetFilters sets the logger filters (the logger: filters option): a
@@ -201,11 +220,13 @@ func levelName(l slog.Level) string {
 }
 
 // Handler records warnings and errors in a Store, then passes every
-// record the logger filters keep on (LogErrorHandler on the root logger).
+// record the logger filters and per-logger levels keep on (LogErrorHandler
+// on the root logger).
 type Handler struct {
-	next  slog.Handler
-	store *Store
-	attrs []slog.Attr // from WithAttrs, for the logger name and message
+	next       slog.Handler
+	store      *Store
+	attrs      []slog.Attr // from WithAttrs, for the logger name and message
+	loggerName string      // cached logger/component name from WithAttrs, "" if unset
 }
 
 // NewHandler wraps next.
@@ -213,6 +234,12 @@ func NewHandler(next slog.Handler, store *Store) *Handler { return &Handler{next
 
 // Enabled implements slog.Handler.
 func (h *Handler) Enabled(ctx context.Context, l slog.Level) bool {
+	if p := h.store.levels.Load(); p != nil {
+		if h.loggerName != "" {
+			return l >= (*p).Effective(h.loggerName)
+		}
+		return l >= (*p).Min()
+	}
 	return l >= slog.LevelWarn || h.next.Enabled(ctx, l)
 }
 
@@ -236,6 +263,10 @@ func (h *Handler) Handle(ctx context.Context, r slog.Record) error {
 		add(a)
 	}
 	r.Attrs(add)
+	p := h.store.levels.Load()
+	if p != nil && r.Level < (*p).Effective(name) {
+		return nil
+	}
 	msg := r.Message
 	if len(extra) > 0 {
 		msg += " " + strings.Join(extra, " ")
@@ -247,7 +278,7 @@ func (h *Handler) Handle(ctx context.Context, r slog.Record) error {
 		file, line := source(r.PC)
 		h.store.add(name, file, line, levelName(r.Level), msg, r.Time)
 	}
-	if !h.next.Enabled(ctx, r.Level) {
+	if p == nil && !h.next.Enabled(ctx, r.Level) {
 		return nil
 	}
 	return h.next.Handle(ctx, r)
@@ -255,12 +286,26 @@ func (h *Handler) Handle(ctx context.Context, r slog.Record) error {
 
 // WithAttrs implements slog.Handler.
 func (h *Handler) WithAttrs(as []slog.Attr) slog.Handler {
-	return &Handler{next: h.next.WithAttrs(as), store: h.store, attrs: append(append([]slog.Attr{}, h.attrs...), as...)}
+	name := h.loggerName
+	for _, a := range as {
+		switch a.Key {
+		case "component":
+			name = "homeassistant.components." + a.Value.String()
+		case "logger":
+			name = a.Value.String()
+		}
+	}
+	return &Handler{
+		next:       h.next.WithAttrs(as),
+		store:      h.store,
+		attrs:      append(append([]slog.Attr{}, h.attrs...), as...),
+		loggerName: name,
+	}
 }
 
 // WithGroup implements slog.Handler.
 func (h *Handler) WithGroup(name string) slog.Handler {
-	return &Handler{next: h.next.WithGroup(name), store: h.store, attrs: h.attrs}
+	return &Handler{next: h.next.WithGroup(name), store: h.store, attrs: h.attrs, loggerName: h.loggerName}
 }
 
 // source is the logging call site, relative to the module.
