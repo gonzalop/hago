@@ -87,3 +87,19 @@ func (e *InvalidServerVersionError) Error() string {
 		e.ServerVersion, e.MinSchemaVersion, e.MaxSchemaVersion, e.ClientMinSchema, e.ClientMaxSchema,
 	)
 }
+
+// HAMessage is the Python client's FailedCommand message (args[0]), which
+// HA's zwave_js API sends as the WebSocket error message.
+func (e *FailedCommandError) HAMessage() string {
+	if e.ErrorCode == "zwave_error" {
+		code := 0
+		if e.ZWaveErrorCode != nil {
+			code = *e.ZWaveErrorCode
+		}
+		return fmt.Sprintf("zwave_error: Z-Wave error %d - %s", code, e.ZWaveErrorMessage)
+	}
+	if e.Message != "" {
+		return e.ErrorCode + ": " + e.Message
+	}
+	return "Command failed: " + e.ErrorCode
+}

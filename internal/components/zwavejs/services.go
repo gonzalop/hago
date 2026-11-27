@@ -94,7 +94,7 @@ func (z *ZWaveJS) resolveTargetNodes(data *pyval.Dict) ([]resolvedNode, error) {
 	addDevice := func(deviceID string) error {
 		rt, node, err := z.runtimeAndNodeForDevice(deviceID)
 		if err != nil {
-			if strings.Contains(err.Error(), "driver is not ready") {
+			if strings.Contains(err.Error(), "Driver is not ready") {
 				return &core.HomeAssistantError{Msg: err.Error()}
 			}
 			return nil
@@ -173,26 +173,26 @@ func (z *ZWaveJS) runtimeAndNodeForDevice(deviceID string) (*EntryRuntime, *clie
 	}
 	dev, ce := z.o.Registries.Devices.ForDomain(deviceID, Domain)
 	if dev == nil {
-		return nil, nil, fmt.Errorf("device ID %s is not valid", deviceID)
+		return nil, nil, fmt.Errorf("Device ID %s is not valid", deviceID)
 	}
 	if ce == nil {
-		return nil, nil, fmt.Errorf("device %s is not from an existing zwave_js config entry", deviceID)
+		return nil, nil, fmt.Errorf("Device %s is not from an existing zwave_js config entry", deviceID)
 	}
 	rt := z.Runtime(ce.EntryID)
 	if rt == nil {
-		return nil, nil, fmt.Errorf("device %s config entry is not loaded", deviceID)
+		return nil, nil, fmt.Errorf("Device %s config entry is not loaded", deviceID)
 	}
 	drv := rt.Driver()
 	if drv == nil {
-		return nil, nil, fmt.Errorf("driver is not ready")
+		return nil, nil, fmt.Errorf("Driver is not ready.")
 	}
 	_, nodeID, ok := GetHomeAndNodeIDFromDevice(dev)
 	if !ok {
-		return nil, nil, fmt.Errorf("node for device %s can't be found", deviceID)
+		return nil, nil, fmt.Errorf("Node for device %s can't be found", deviceID)
 	}
 	node := drv.Controller.Node(nodeID)
 	if node == nil {
-		return nil, nil, fmt.Errorf("node for device %s can't be found", deviceID)
+		return nil, nil, fmt.Errorf("Node for device %s can't be found", deviceID)
 	}
 	return rt, node, nil
 }

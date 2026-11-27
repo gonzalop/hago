@@ -170,9 +170,29 @@ func (d *Driver) handleDriverEvent(env rawEventEnvelope, rawMap map[string]any) 
 		Type:   env.Event,
 		Raw:    rawMap,
 	}
-	if env.Event == "all nodes ready" {
+	switch env.Event {
+	case "all nodes ready":
 		d.mu.Lock()
 		d.AllNodesReady = true
+		d.mu.Unlock()
+	case "log config updated":
+		// handle_log_config_updated
+		if raw, err := json.Marshal(rawMap["config"]); err == nil {
+			var lc LogConfig
+			if json.Unmarshal(raw, &lc) == nil {
+				d.mu.Lock()
+				d.Data.LogConfig = lc
+				d.mu.Unlock()
+			}
+		}
+	case "firmware update progress":
+		p, _ := rawMap["progress"].(map[string]any)
+		d.mu.Lock()
+		d.FirmwareUpdateProgress = p
+		d.mu.Unlock()
+	case "firmware update finished":
+		d.mu.Lock()
+		d.FirmwareUpdateProgress = nil
 		d.mu.Unlock()
 	}
 	d.events.Emit(env.Event, ev)
@@ -224,6 +244,17 @@ func (d *Driver) handleControllerEvent(env rawEventEnvelope, rawMap map[string]a
 			d.Controller.State.Statistics = maps.Clone(env.Statistics)
 			d.mu.Unlock()
 		}
+	case "rebuild routes progress":
+		p, _ := rawMap["progress"].(map[string]any)
+		d.mu.Lock()
+		d.Controller.RebuildRoutesProgress = rebuildRoutesStatus(p)
+		d.Controller.State.IsRebuildingRoutes = true
+		d.mu.Unlock()
+	case "rebuild routes done":
+		d.mu.Lock()
+		d.Controller.RebuildRoutesProgress = nil
+		d.Controller.State.IsRebuildingRoutes = false
+		d.mu.Unlock()
 	}
 	d.Controller.events.Emit(env.Event, ev)
 	return nil
@@ -303,6 +334,17 @@ func (d *Driver) handleNodeEvent(env rawEventEnvelope, rawMap map[string]any) er
 			node.Statistics = maps.Clone(env.Statistics)
 			d.mu.Unlock()
 		}
+
+	case "firmware update progress":
+		p, _ := rawMap["progress"].(map[string]any)
+		d.mu.Lock()
+		node.FirmwareUpdateProgress = p
+		d.mu.Unlock()
+
+	case "firmware update finished":
+		d.mu.Lock()
+		node.FirmwareUpdateProgress = nil
+		d.mu.Unlock()
 
 	case "value added":
 		args, argsMap, err := parseValueEventArgs(env.Args)

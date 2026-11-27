@@ -103,8 +103,7 @@ func (z *ZWaveJS) RegisterWS(ws *wsapi.API) {
 		},
 		Handler: z.wsRefreshNodeValues,
 	})
-	// shortcut: network administration WS commands (inclusion/exclusion, S2/SmartStart, NVM backup/restore,
-	// OTW/OTA upload, heal/rebuild routes, provisioning, log streaming, RF region) are deferred.
+	z.registerAdminWS(ws)
 }
 
 func (z *ZWaveJS) wsResolveNode(c *wsapi.Conn, msg *wsapi.Msg) (*EntryRuntime, *client.Node, bool) {
@@ -220,7 +219,7 @@ func (z *ZWaveJS) wsNetworkStatus(c *wsapi.Conn, msg *wsapi.Msg) error {
 		"suc_node_id", int64(st.SUCNodeID),
 		"supports_timers", st.SupportsTimers,
 		"supports_long_range", st.SupportsLongRange,
-		"is_rebuilding_routes", st.IsHealNetworkActive,
+		"is_rebuilding_routes", st.IsRebuildingRoutes || st.IsHealNetworkActive,
 		"inclusion_state", int64(st.InclusionState),
 		"rf_region", rfRegion,
 		"status", int64(st.Status),

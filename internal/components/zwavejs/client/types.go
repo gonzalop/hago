@@ -519,6 +519,7 @@ type NodeState struct {
 	Values               []ValueState         `json:"values,omitempty"`
 	Statistics           map[string]any       `json:"statistics,omitempty"`
 	HighestSecurityClass *int                 `json:"highestSecurityClass,omitempty"`
+	Protocol             *int                 `json:"protocol,omitempty"`
 }
 
 // EndpointGroupState is the wire representation of a node's endpoint group.
@@ -565,6 +566,11 @@ type Node struct {
 	KeepAwake            bool
 	HighestSecurityClass *int
 	Statistics           map[string]any
+	// Protocol is the node's protocol (0 Z-Wave, 1 Z-Wave Long Range).
+	Protocol *int
+	// FirmwareUpdateProgress is the node's OTA update progress while one
+	// runs (the event's progress), nil otherwise.
+	FirmwareUpdateProgress map[string]any
 
 	Endpoints      map[int]*Endpoint
 	EndpointGroups map[int]*EndpointGroup
@@ -606,6 +612,7 @@ func (n *Node) applyStateLocked(state NodeState) {
 	n.InterviewStage = string(state.InterviewStage)
 	n.KeepAwake = state.KeepAwake
 	n.HighestSecurityClass = state.HighestSecurityClass
+	n.Protocol = state.Protocol
 	if state.Statistics != nil {
 		n.Statistics = maps.Clone(state.Statistics)
 	}
@@ -727,6 +734,27 @@ func (n *Node) GetEndpointGroup(endpointIndex int) *EndpointGroup {
 	return nil
 }
 
+// StatisticsSnapshot returns a copy of the node's statistics.
+func (n *Node) StatisticsSnapshot() map[string]any {
+	n.driver.mu.RLock()
+	defer n.driver.mu.RUnlock()
+	return maps.Clone(n.Statistics)
+}
+
+// FirmwareProgress returns a copy of FirmwareUpdateProgress.
+func (n *Node) FirmwareProgress() map[string]any {
+	n.driver.mu.RLock()
+	defer n.driver.mu.RUnlock()
+	return maps.Clone(n.FirmwareUpdateProgress)
+}
+
+// InterviewStageSnapshot returns the node's interview stage.
+func (n *Node) InterviewStageSnapshot() string {
+	n.driver.mu.RLock()
+	defer n.driver.mu.RUnlock()
+	return n.InterviewStage
+}
+
 // GetStatus returns the node's current status and ready flag safely.
 func (n *Node) GetStatus() (NodeStatus, bool) {
 	n.driver.mu.RLock()
@@ -756,6 +784,8 @@ type ControllerState struct {
 	SupportsTimers                bool             `json:"supportsTimers,omitempty"`
 	SupportsLongRange             bool             `json:"supportsLongRange,omitempty"`
 	IsHealNetworkActive           bool             `json:"isHealNetworkActive,omitempty"`
+	IsRebuildingRoutes            bool             `json:"isRebuildingRoutes,omitempty"`
+	RebuildRoutesProgress         map[string]any   `json:"rebuildRoutesProgress,omitempty"`
 	InclusionState                InclusionState   `json:"inclusionState,omitempty"`
 	Status                        ControllerStatus `json:"status,omitempty"`
 	RFRegion                      *int             `json:"rfRegion,omitempty"`
@@ -769,6 +799,41 @@ type Controller struct {
 
 	State ControllerState
 	Nodes map[int]*Node
+	// RebuildRoutesProgress is the status of each node's route rebuild
+	// while one runs (rebuild_routes_progress), nil otherwise.
+	RebuildRoutesProgress map[int]string
+}
+
+// StatisticsSnapshot returns a copy of the controller's statistics.
+func (c *Controller) StatisticsSnapshot() map[string]any {
+	c.driver.mu.RLock()
+	defer c.driver.mu.RUnlock()
+	return maps.Clone(c.State.Statistics)
+}
+
+// RebuildRoutesStatus returns a copy of RebuildRoutesProgress.
+func (c *Controller) RebuildRoutesStatus() map[int]string {
+	c.driver.mu.RLock()
+	defer c.driver.mu.RUnlock()
+	if c.RebuildRoutesProgress == nil {
+		return nil
+	}
+	return maps.Clone(c.RebuildRoutesProgress)
+}
+
+// rebuildRoutesStatus is _generate_rebuild_routes_status: the node ids of
+// the server's map as ints.
+func rebuildRoutesStatus(m map[string]any) map[int]string {
+	out := make(map[int]string, len(m))
+	for k, v := range m {
+		id, err := strconv.Atoi(k)
+		if err != nil {
+			continue
+		}
+		s, _ := v.(string)
+		out[id] = s
+	}
+	return out
 }
 
 // On subscribes to controller-scoped events ("node added", "node removed", "identify", etc.).
@@ -836,6 +901,23 @@ type Driver struct {
 	Data          DriverData
 	Controller    *Controller
 	AllNodesReady bool
+	// FirmwareUpdateProgress is the controller's OTW update progress while
+	// one runs (the event's progress), nil otherwise.
+	FirmwareUpdateProgress map[string]any
+}
+
+// LogConfigSnapshot returns the driver's current log config.
+func (d *Driver) LogConfigSnapshot() LogConfig {
+	d.mu.RLock()
+	defer d.mu.RUnlock()
+	return d.Data.LogConfig
+}
+
+// FirmwareProgress returns a copy of FirmwareUpdateProgress.
+func (d *Driver) FirmwareProgress() map[string]any {
+	d.mu.RLock()
+	defer d.mu.RUnlock()
+	return maps.Clone(d.FirmwareUpdateProgress)
 }
 
 // NewDriver constructs a Driver state model from a ServerState snapshot.
@@ -849,6 +931,9 @@ func NewDriver(state ServerState) *Driver {
 		events: newEventEmitter(),
 		State:  state.Controller,
 		Nodes:  make(map[int]*Node, len(state.Nodes)),
+	}
+	if state.Controller.RebuildRoutesProgress != nil {
+		ctrl.RebuildRoutesProgress = rebuildRoutesStatus(state.Controller.RebuildRoutesProgress)
 	}
 	for _, ns := range state.Nodes {
 		ctrl.Nodes[ns.NodeID] = newNode(d, ns)

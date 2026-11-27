@@ -30,6 +30,9 @@ type EntryRuntime struct {
 	client *client.Client
 	driver *client.Driver
 
+	// neighborsMu serializes network_neighbors reads (network_neighbors_lock).
+	neighborsMu sync.Mutex
+
 	cancel context.CancelFunc
 	done   chan struct{}
 
@@ -133,6 +136,11 @@ func (z *ZWaveJS) setupEntry(ctx context.Context, entry *configentries.Entry) er
 		close(rt.done)
 		_ = z.unloadEntry(ctx, entry)
 		return &core.ConfigEntryNotReady{Msg: err.Error()}
+	}
+	// The data collection preference, when the user gave one.
+	optedIn, _ := entry.Data().GetStr(confDataCollectionOptedIn)
+	if err := rt.applyDataCollection(ctx, optedIn); err != nil {
+		z.log.Warn("Failed to apply the Z-Wave JS data collection preference", "error", err)
 	}
 
 	go func() {

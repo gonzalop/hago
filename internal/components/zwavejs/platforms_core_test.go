@@ -45,6 +45,13 @@ type fakeZWaveServer struct {
 	customHandler func(cmd string, req map[string]any) (any, bool)
 }
 
+// fakeFailure, returned by a customHandler, answers the command with an
+// error frame.
+type fakeFailure struct {
+	code, message string
+	zwaveCode     *int
+}
+
 func startFakeZWaveServer(t *testing.T, state client.ServerState) *fakeZWaveServer {
 	t.Helper()
 	fs := &fakeZWaveServer{
@@ -123,6 +130,16 @@ func (f *fakeZWaveServer) handleWS(w http.ResponseWriter, r *http.Request) {
 			var res any = map[string]any{}
 			if f.customHandler != nil {
 				if customRes, ok := f.customHandler(cmd, req); ok {
+					if fail, isFail := customRes.(fakeFailure); isFail {
+						frame := map[string]any{"type": "result", "messageId": msgID, "success": false, "errorCode": fail.code}
+						if fail.zwaveCode != nil {
+							frame["zwaveErrorCode"], frame["zwaveErrorMessage"] = *fail.zwaveCode, fail.message
+						} else if fail.message != "" {
+							frame["message"] = fail.message
+						}
+						f.writeJSON(ctx, conn, frame)
+						continue
+					}
 					res = customRes
 					f.writeJSON(ctx, conn, map[string]any{"type": "result", "messageId": msgID, "success": true, "result": res})
 					continue
