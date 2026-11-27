@@ -869,7 +869,12 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		repairs.Setup(reg.Issues, in.WS)
+		repairs.Setup(repairs.Options{
+			Hass:   h,
+			Issues: reg.Issues,
+			WS:     in.WS,
+			HTTP:   srv,
+		})
 		brands.Setup(h, in.WS, brands.Options{
 			HTTP:      srv,
 			ConfigDir: o.ConfigDir,
