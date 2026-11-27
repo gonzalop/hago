@@ -118,7 +118,8 @@ install-tools: ## Install revive, staticcheck, and govulncheck
 IMAGE     ?= localhost/hago:latest
 ENGINE    ?= $(or $(shell command -v podman 2>/dev/null),docker)
 DIST_DIR  ?= dist
-DIST_NAME := hago-$(VERSION)
+DIST_VERSION ?= $(patsubst v%,%,$(VERSION))
+DIST_NAME := hago-$(DIST_VERSION)
 
 image: ## Build the container image (fetches the frontend when missing)
 	@test -f internal/frontend/dist/index.html || $(MAKE) frontend
