@@ -11,6 +11,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -473,5 +474,64 @@ func corruptArchiveMember(t *testing.T, srcPath, dstPath string) {
 	}
 	if err := tw.Close(); err != nil {
 		t.Fatal(err)
+	}
+}
+
+// TestLoadAdjustsSupervisorSettings follows HA's test_config_load (the
+// async_validate_config cases) and checks that known backups keep their
+// stored order.
+func TestLoadAdjustsSupervisorSettings(t *testing.T) {
+	for _, tc := range []struct {
+		name      string
+		agents    []string
+		allAddons bool
+		addons    []string
+		folders   []Folder
+		want      []string
+	}{
+		{name: "hassio.local", agents: []string{"hassio.local", "test.remote"}, allAddons: true, want: []string{LocalAgentID, "test.remote"}},
+		{name: "local kept", agents: []string{"test.remote", LocalAgentID, "hassio.local"}, addons: []string{"a"}, want: []string{"test.remote", LocalAgentID}},
+		{name: "other hassio", agents: []string{"hassio.share"}, folders: []Folder{"media"}, want: []string{}},
+		{name: "unchanged", agents: []string{"test.remote"}, want: []string{"test.remote"}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			dir := t.TempDir()
+			h := core.New(core.Options{ConfigDir: dir})
+			defer h.Stop(context.Background())
+			m := NewManager(ManagerOptions{Hass: h})
+			m.Config.Update(func(c *ConfigData) {
+				c.CreateBackup.AgentIDs = tc.agents
+				c.CreateBackup.IncludeAllAddons = tc.allAddons
+				c.CreateBackup.IncludeAddons = tc.addons
+				c.CreateBackup.IncludeFolders = tc.folders
+				c.CreateBackup.IncludeDatabase = true
+			})
+			for _, id := range []string{"f8ffdba9", "23f0cd02", "486c1d5a"} {
+				m.Known.Add(KnownBackup{BackupID: id})
+			}
+			m.Known.Add(KnownBackup{BackupID: "23f0cd02", FailedAgentIDs: []string{"x"}})
+			if err := m.Store.SaveNow(); err != nil {
+				t.Fatal(err)
+			}
+
+			h2 := core.New(core.Options{ConfigDir: dir})
+			defer h2.Stop(context.Background())
+			m2 := NewManager(ManagerOptions{Hass: h2})
+			if err := m2.Load(); err != nil {
+				t.Fatal(err)
+			}
+			defer m2.Stop()
+			cb := m2.Config.Data().CreateBackup
+			if !slices.Equal(cb.AgentIDs, tc.want) || cb.IncludeAllAddons || cb.IncludeAddons != nil || cb.IncludeFolders != nil || !cb.IncludeDatabase {
+				t.Errorf("create_backup = %+v, want agents %v", cb, tc.want)
+			}
+			var ids []string
+			for _, kb := range m2.Known.List() {
+				ids = append(ids, kb.BackupID)
+			}
+			if want := []string{"f8ffdba9", "23f0cd02", "486c1d5a"}; !slices.Equal(ids, want) {
+				t.Errorf("known backups order %v, want %v", ids, want)
+			}
+		})
 	}
 }

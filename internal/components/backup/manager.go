@@ -205,6 +205,7 @@ func (m *Manager) Load() error {
 	if err := m.Store.Load(); err != nil {
 		return err
 	}
+	m.validateConfig()
 	if res, err := ReadRestoreResult(m.configDir); err == nil && res != nil {
 		_ = os.Remove(filepath.Join(m.configDir, RestoreResultFile))
 		m.stateMu.Lock()
@@ -227,6 +228,30 @@ func (m *Manager) Load() error {
 	m.applySchedule()
 	m.CheckUnavailableAgents()
 	return nil
+}
+
+// validateConfig is CoreBackupReaderWriter.async_validate_config: settings
+// restored from a supervisor install drop apps, folders and the hassio
+// agents (hassio.local becomes backup.local).
+func (m *Manager) validateConfig() {
+	cb := m.Config.Data().CreateBackup
+	hassio := func(id string) bool { return strings.HasPrefix(id, "hassio.") }
+	if len(cb.IncludeAddons) == 0 && !cb.IncludeAllAddons && len(cb.IncludeFolders) == 0 &&
+		!slices.ContainsFunc(cb.AgentIDs, hassio) {
+		m.log.Debug("Backup settings don't need to be adjusted")
+		return
+	}
+	m.log.Info("Adjusting backup settings to not include addons, folders or supervisor locations")
+	agents := slices.DeleteFunc(slices.Clone(cb.AgentIDs), hassio)
+	if !slices.Contains(agents, LocalAgentID) && slices.Contains(cb.AgentIDs, "hassio.local") {
+		agents = append([]string{LocalAgentID}, agents...)
+	}
+	m.Config.Update(func(c *ConfigData) {
+		c.CreateBackup.AgentIDs = agents
+		c.CreateBackup.IncludeAddons = nil
+		c.CreateBackup.IncludeAllAddons = false
+		c.CreateBackup.IncludeFolders = nil
+	})
 }
 
 // Stop stops background schedule/retention timers and waits for in-flight backup tasks.

@@ -2,7 +2,6 @@ package backup
 
 import (
 	"encoding/json"
-	"maps"
 	"slices"
 	"sync"
 	"time"
@@ -19,7 +18,10 @@ const storeDelaySave = 30 * time.Second
 type KnownBackups struct {
 	mu   sync.RWMutex
 	byID map[string]KnownBackup
-	save func()
+	// order is byID's keys in insertion order (the Python dict's), which
+	// is the order they are stored in.
+	order []string
+	save  func()
 }
 
 // NewKnownBackups creates an empty KnownBackups registry.
@@ -35,18 +37,27 @@ func (k *KnownBackups) Load(list []KnownBackup) {
 	k.mu.Lock()
 	defer k.mu.Unlock()
 	k.byID = make(map[string]KnownBackup, len(list))
+	k.order = nil
 	for _, kb := range list {
-		k.byID[kb.BackupID] = cloneKnownBackup(kb)
+		k.put(kb)
 	}
 }
 
-// List returns all KnownBackups in deterministic backup_id order.
+// put sets kb, keeping the position of an id already present. Callers hold
+// k.mu.
+func (k *KnownBackups) put(kb KnownBackup) {
+	if _, ok := k.byID[kb.BackupID]; !ok {
+		k.order = append(k.order, kb.BackupID)
+	}
+	k.byID[kb.BackupID] = cloneKnownBackup(kb)
+}
+
+// List returns all KnownBackups in insertion order.
 func (k *KnownBackups) List() []KnownBackup {
 	k.mu.RLock()
 	defer k.mu.RUnlock()
-	ids := slices.Sorted(maps.Keys(k.byID))
-	out := make([]KnownBackup, 0, len(ids))
-	for _, id := range ids {
+	out := make([]KnownBackup, 0, len(k.order))
+	for _, id := range k.order {
 		out = append(out, cloneKnownBackup(k.byID[id]))
 	}
 	return out
@@ -66,7 +77,7 @@ func (k *KnownBackups) Get(backupID string) (KnownBackup, bool) {
 // Add records metadata for a completed backup and schedules save.
 func (k *KnownBackups) Add(kb KnownBackup) {
 	k.mu.Lock()
-	k.byID[kb.BackupID] = cloneKnownBackup(kb)
+	k.put(kb)
 	k.mu.Unlock()
 	if k.save != nil {
 		k.save()
@@ -79,6 +90,7 @@ func (k *KnownBackups) Remove(backupID string) {
 	_, exists := k.byID[backupID]
 	if exists {
 		delete(k.byID, backupID)
+		k.order = slices.DeleteFunc(k.order, func(id string) bool { return id == backupID })
 	}
 	k.mu.Unlock()
 	if exists && k.save != nil {
