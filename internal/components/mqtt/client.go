@@ -614,7 +614,7 @@ func (c *Client) dialMQTT(ctx context.Context, onLost func()) (*mq.Client, net.C
 		opts = append(opts, mq.WithCredentials(*conf.Username, conf.Password))
 	}
 	if w := conf.Will; w != nil {
-		opts = append(opts, mq.WithWill(w.Topic, w.Payload, w.QoS, w.Retain))
+		opts = append(opts, mq.WithWill(w.Topic, w.Payload, mq.QoS(w.QoS), w.Retain))
 	}
 	cli, err := mq.DialContext(ctx, "tcp://"+conf.addr(), opts...)
 	if err != nil {
