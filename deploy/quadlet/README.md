@@ -101,7 +101,7 @@ the corresponding `Wants=`/`After=` lines in `hago.container`.
 ### MariaDB (`mariadb.container`)
 
 ```sh
-mkdir -p ~/.local/share/hago/mariadb ~/.config/hago
+mkdir -p ~/.local/share/hago/mariadb ~/.local/share/hago/mariadb-run ~/.config/hago
 cat <<'EOF' > ~/.config/hago/mariadb.env
 MARIADB_RANDOM_ROOT_PASSWORD=1
 MARIADB_DATABASE=homeassistant
@@ -114,11 +114,13 @@ systemctl --user daemon-reload
 systemctl --user start mariadb
 ```
 
-In `configuration.yaml`:
+MariaDB runs with `Network=none` as an unprivileged UID and is reached only
+through its UNIX socket. Uncomment the `mariadb-run` `Volume=` line in
+`hago.container`, then in `configuration.yaml`:
 
 ```yaml
 recorder:
-  db_url: mysql+pymysql://homeassistant:change-me@127.0.0.1/homeassistant?charset=utf8mb4
+  db_url: mysql+pymysql://homeassistant:change-me@localhost/homeassistant?unix_socket=/run/mysqld/mysqld.sock&charset=utf8mb4
 ```
 
 #### Scheduled MariaDB backups (`mariadb-backup.service` + `mariadb-backup.timer`)
@@ -138,12 +140,14 @@ Run a dump immediately or restore one:
 
 ```sh
 systemctl --user start mariadb-backup.service
-# Restore (connects over loopback TCP to avoid rootless `podman exec` RLIMIT_NOFILE mismatches):
+# Restore (a separate client container over the shared socket, avoiding rootless
+# `podman exec` RLIMIT_NOFILE mismatches):
 # source ~/.config/hago/mariadb.env
 # gunzip -c ~/.local/share/hago/backups/mariadb/homeassistant-*.sql.gz | \
-#   podman run --rm -i --network=host -e MYSQL_PWD="$MARIADB_PASSWORD" \
+#   podman run --rm -i --network=none -e MYSQL_PWD="$MARIADB_PASSWORD" \
+#   -v ~/.local/share/hago/mariadb-run:/run/mysqld:z \
 #   docker.io/library/mariadb:11 \
-#   mariadb -h 127.0.0.1 -P 3306 -u "$MARIADB_USER" "$MARIADB_DATABASE"
+#   mariadb -u "$MARIADB_USER" "$MARIADB_DATABASE"
 ```
 
 ### Mosquitto (`mosquitto.container`)
@@ -151,6 +155,12 @@ systemctl --user start mariadb-backup.service
 Create `~/.local/share/hago/mosquitto/config/mosquitto.conf` (and `data/`), copy
 `mosquitto.container` into `~/.config/containers/systemd/`, reload, and start
 `mosquitto`. Configure MQTT in `hago` using host `127.0.0.1`, port `1883`.
+
+Port 1883 is published on all interfaces for LAN devices, so set
+`allow_anonymous false` and a `password_file` in `mosquitto.conf`. The container
+runs as UID 1883 and the first start chowns both directories to it (`:U`); edit
+files afterwards through `podman unshare` (e.g. `podman unshare vi
+~/.local/share/hago/mosquitto/config/mosquitto.conf`).
 
 ### Z-Wave JS UI (`zwave-js-ui.container` + `zwave-bridge.container`)
 
@@ -204,7 +214,9 @@ For Python/cloud/shell integrations not implemented natively in `hago` (e.g.
 `aws`, `shell_command`), copy `ha-sidecar.container`, create
 `~/.local/share/hago/ha-sidecar`, start `ha-sidecar`, complete onboarding at
 `http://127.0.0.1:8124`, generate a long-lived access token, and add the
-`sidecar` integration in `hago` pointing to `http://127.0.0.1:8124`.
+`sidecar` integration in `hago` pointing to `http://127.0.0.1:8124`. The unit
+uses `UserNS=auto`, so the `ha` user needs `/etc/subuid` and `/etc/subgid`
+ranges (check with `podman unshare cat /proc/self/uid_map`).
 
 ## Rootful (system-wide)
 

@@ -10,7 +10,14 @@ ContainerName=ha-sidecar
 # and a long-lived access token created in this sidecar instance.
 PublishPort=127.0.0.1:8124:8123
 
-Volume=%h/.local/share/hago/ha-sidecar:/config:Z
+# The image's s6-overlay init needs root, so instead of User= give it its own
+# user namespace: container root maps to a fresh subordinate UID range, not to
+# the host user that owns hago's config. Needs /etc/subuid and /etc/subgid
+# entries for that user; :U chowns the host dir to the mapped root.
+UserNS=auto
+NoNewPrivileges=true
+
+Volume=%h/.local/share/hago/ha-sidecar:/config:Z,U
 Environment=TZ=UTC
 
 # Expose container health in `podman ps` without Notify=healthy so HA Core's

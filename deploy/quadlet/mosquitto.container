@@ -9,8 +9,16 @@ ContainerName=hago-mosquitto
 # Exposed on all interfaces so LAN MQTT devices can connect; hago uses 127.0.0.1:1883.
 PublishPort=1883:1883
 
-Volume=%h/.local/share/hago/mosquitto/config:/mosquitto/config:ro,Z
-Volume=%h/.local/share/hago/mosquitto/data:/mosquitto/data:Z
+# Run as the image's mosquitto UID so container root never maps to the host
+# user that owns hago's config. :U chowns the host dirs to that subordinate UID;
+# edit the config afterwards with `podman unshare $EDITOR .../mosquitto.conf`.
+User=1883:1883
+ReadOnly=true
+NoNewPrivileges=true
+DropCapability=ALL
+
+Volume=%h/.local/share/hago/mosquitto/config:/mosquitto/config:ro,Z,U
+Volume=%h/.local/share/hago/mosquitto/data:/mosquitto/data:Z,U
 
 # Signal systemd READY=1 only once Mosquitto is listening on port 1883.
 # Uses a TCP check so it works with both authenticated and anonymous configs.

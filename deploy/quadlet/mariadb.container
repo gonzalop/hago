@@ -6,10 +6,20 @@ Wants=network-online.target
 [Container]
 Image=docker.io/library/mariadb:11
 ContainerName=hago-mariadb
-# Bind to loopback only; hago reaches it at 127.0.0.1:3306 via Network=host.
-PublishPort=127.0.0.1:3306:3306
+# No network at all: hago connects over the UNIX socket in /run/mysqld, which
+# is shared with hago.container (db_url ...?unix_socket=/run/mysqld/mysqld.sock).
+Network=none
 
-Volume=%h/.local/share/hago/mariadb:/var/lib/mysql:Z
+# Run as the image's mysql UID so container root never maps to the host user
+# that owns hago's config. :U chowns the host dirs to that subordinate UID.
+User=999:999
+ReadOnly=true
+Tmpfs=/tmp:rw,noexec,nosuid
+NoNewPrivileges=true
+DropCapability=ALL
+
+Volume=%h/.local/share/hago/mariadb:/var/lib/mysql:Z,U
+Volume=%h/.local/share/hago/mariadb-run:/run/mysqld:z,U
 
 # Create %h/.config/hago/mariadb.env (chmod 600) with:
 #   MARIADB_RANDOM_ROOT_PASSWORD=1

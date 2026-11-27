@@ -36,6 +36,9 @@ Volume=%h/.local/share/hago/run:/run/hago:Z
 # Configure zwave_js with ws+unix:///run/zwave/zwave.sock.
 Volume=%h/.local/share/hago/zwave-run:/run/zwave:z
 
+# MariaDB socket from mariadb.container (uncomment if you run it).
+# Volume=%h/.local/share/hago/mariadb-run:/run/mysqld:z
+
 # Serve HTTP over a UNIX domain socket instead of TCP :8123.
 Environment=HAGO_LISTEN=unix:///run/hago/hago.sock
 Environment=HAGO_LISTEN_MODE=0660

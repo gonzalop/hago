@@ -20,6 +20,9 @@ Network=none
 # still carries the host dialout group for /dev/zwave.
 User=1000:1000
 NoNewPrivileges=true
+DropCapability=ALL
+ReadOnly=true
+Tmpfs=/tmp:rw,noexec,nosuid
 
 # Replace with your USB controller's stable by-id path (`ls -l /dev/serial/by-id/`).
 # For rootless Podman:
