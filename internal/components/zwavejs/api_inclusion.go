@@ -212,6 +212,45 @@ func (f eventForwarder) dsk(ev client.Event) {
 	f.c.SendEvent(f.id, pyval.DictOf("event", ev.Type, "dsk", goToPyval(ev.Raw["dsk"])))
 }
 
+// interview subscribes to a node's interview events.
+func (f eventForwarder) interview(node *client.Node) []func() {
+	return []func(){
+		node.On("interview started", f.simple),
+		node.On("interview completed", f.simple),
+		node.On("interview stage completed", func(ev client.Event) {
+			f.c.SendEvent(f.id, pyval.DictOf("event", ev.Type, "stage", goToPyval(ev.Raw["stageName"])))
+		}),
+		node.On("interview progress", func(ev client.Event) {
+			f.c.SendEvent(f.id, pyval.DictOf("event", ev.Type, "stage", goToPyval(ev.Raw["stage"]), "progress", goToPyval(ev.Raw["progress"])))
+		}),
+		node.On("interview failed", f.simple),
+	}
+}
+
+// inclusionListeners are the listeners add_node and replace_failed_node
+// share: the inclusion, DSK, grant and node found events and the devices
+// registered.
+func (z *ZWaveJS) inclusionListeners(ctrl *client.Controller, f eventForwarder) []func() {
+	return []func(){
+		ctrl.On("inclusion started", f.simple),
+		ctrl.On("inclusion failed", f.simple),
+		ctrl.On("inclusion stopped", f.simple),
+		ctrl.On("validate dsk and enter pin", f.dsk),
+		ctrl.On("grant security classes", func(ev client.Event) {
+			req, _ := ev.Raw["requested"].(map[string]any)
+			f.c.SendEvent(f.id, pyval.DictOf("event", ev.Type, "requested_grant", pyval.DictOf(
+				"securityClasses", goToPyval(req["securityClasses"]),
+				"clientSideAuth", req["clientSideAuth"],
+			)))
+		}),
+		ctrl.On("node found", func(ev client.Event) {
+			n, _ := ev.Raw["node"].(map[string]any)
+			f.c.SendEvent(f.id, pyval.DictOf("event", ev.Type, "node", pyval.DictOf("node_id", goToPyval(n["nodeId"]))))
+		}),
+		z.deviceAdded.connect(func(dev *registry.DeviceEntry) { f.c.SendEvent(f.id, deviceRegisteredEvent(dev)) }),
+	}
+}
+
 // --- add_node ---
 
 // inclusionLowSecurity is `not node.is_secure` (None and False are low
@@ -231,10 +270,11 @@ type errInclusionOption string
 
 func (e errInclusionOption) Error() string { return string(e) }
 
-// beginInclusionOptions is async_begin_inclusion's options: the strategy,
-// forceSecurity, provisioning (a QR code string or an entry's to_dict)
-// and dsk.
-func beginInclusionOptions(msg *wsapi.Msg) (map[string]any, error) {
+// inclusionOptions is async_begin_inclusion's options (or, for replace,
+// async_replace_failed_node's, which has no dsk and no SmartStart QR
+// check): the strategy, forceSecurity, provisioning (a QR code string or
+// an entry's to_dict) and dsk.
+func inclusionOptions(msg *wsapi.Msg, replace bool) (map[string]any, error) {
 	strategy, _ := msg.Data.GetStr("inclusion_strategy")
 	s, _ := strategy.(int64)
 	options := map[string]any{"strategy": int(s)}
@@ -267,7 +307,7 @@ func beginInclusionOptions(msg *wsapi.Msg) (map[string]any, error) {
 			}
 			options["provisioning"] = p
 		case *pyval.Dict:
-			if v, _ := p.GetStr("version"); isQRInfo && v == int64(qrCodeVersionSmartStart) {
+			if v, _ := p.GetStr("version"); !replace && isQRInfo && v == int64(qrCodeVersionSmartStart) {
 				return nil, errInclusionOption("Smart Start QR codes can't use the normal inclusion process. " +
 					"Use the provision_smart_start_node command to provision this device.")
 			}
@@ -294,17 +334,7 @@ func (z *ZWaveJS) wsAddNode(c *wsapi.Conn, msg *wsapi.Msg) error {
 	subs := &unsubs{}
 
 	forwardNodeAdded := func(node *client.Node, lowSecurity bool, lowSecurityReason any) {
-		subs.add(
-			node.On("interview started", fw.simple),
-			node.On("interview completed", fw.simple),
-			node.On("interview stage completed", func(ev client.Event) {
-				c.SendEvent(id, pyval.DictOf("event", ev.Type, "stage", goToPyval(ev.Raw["stageName"])))
-			}),
-			node.On("interview progress", func(ev client.Event) {
-				c.SendEvent(id, pyval.DictOf("event", ev.Type, "stage", goToPyval(ev.Raw["stage"]), "progress", goToPyval(ev.Raw["progress"])))
-			}),
-			node.On("interview failed", fw.simple),
-		)
+		subs.add(fw.interview(node)...)
 		c.SendEvent(id, pyval.DictOf("event", "node added", "node", pyval.DictOf(
 			"node_id", int64(node.NodeID),
 			"status", int64(node.Status),
@@ -315,22 +345,8 @@ func (z *ZWaveJS) wsAddNode(c *wsapi.Conn, msg *wsapi.Msg) error {
 	}
 
 	c.Subscribe(id, subs.cancel)
+	subs.add(z.inclusionListeners(ctrl, fw)...)
 	subs.add(
-		ctrl.On("inclusion started", fw.simple),
-		ctrl.On("inclusion failed", fw.simple),
-		ctrl.On("inclusion stopped", fw.simple),
-		ctrl.On("validate dsk and enter pin", fw.dsk),
-		ctrl.On("grant security classes", func(ev client.Event) {
-			req, _ := ev.Raw["requested"].(map[string]any)
-			c.SendEvent(id, pyval.DictOf("event", ev.Type, "requested_grant", pyval.DictOf(
-				"securityClasses", goToPyval(req["securityClasses"]),
-				"clientSideAuth", req["clientSideAuth"],
-			)))
-		}),
-		ctrl.On("node found", func(ev client.Event) {
-			n, _ := ev.Raw["node"].(map[string]any)
-			c.SendEvent(id, pyval.DictOf("event", ev.Type, "node", pyval.DictOf("node_id", goToPyval(n["nodeId"]))))
-		}),
 		ctrl.On("node added", func(ev client.Event) {
 			if ev.Node == nil {
 				return
@@ -339,7 +355,6 @@ func (z *ZWaveJS) wsAddNode(c *wsapi.Conn, msg *wsapi.Msg) error {
 			low, _ := res["lowSecurity"].(bool)
 			forwardNodeAdded(ev.Node, low, goToPyval(res["lowSecurityReason"]))
 		}),
-		z.deviceAdded.connect(func(dev *registry.DeviceEntry) { c.SendEvent(id, deviceRegisteredEvent(dev)) }),
 	)
 
 	if st := ctrl.InclusionStateSnapshot(); st == client.InclusionStateIncluding || st == client.InclusionStateBusy {
@@ -355,7 +370,7 @@ func (z *ZWaveJS) wsAddNode(c *wsapi.Conn, msg *wsapi.Msg) error {
 		}
 		return nil
 	}
-	options, err := beginInclusionOptions(msg)
+	options, err := inclusionOptions(msg, false)
 	if err != nil {
 		c.Unsubscribe(id)
 		c.SendError(id, wsapi.ErrInvalidFormat, err.Error())

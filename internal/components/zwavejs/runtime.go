@@ -238,6 +238,7 @@ func (r *EntryRuntime) setupDriver() error {
 
 	r.addUnsub(ctrl.On("node added", func(ev client.Event) {
 		if ev.Node != nil {
+			r.adoptPreProvisionedDevice(ev.Node)
 			r.onNodeAdded(ev.Node)
 		}
 	}))

@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/gonzalop/hago/internal/pyval"
+	"github.com/gonzalop/hago/internal/registry"
 )
 
 // TestAdminWSAddNode follows HA's test_add_node: the inclusion events, the
@@ -202,4 +203,131 @@ func TestAdminWSInclusionCommands(t *testing.T) {
 	if code, _ := a.callErr("zwave_js/remove_node", "entry_id", entry, "strategy", 3); code != "invalid_format" {
 		t.Errorf("strategy 3: %s", code)
 	}
+}
+
+// TestAdminWSSmartStart follows HA's test_provision_smart_start_node and
+// test_unprovision_smart_start_node, then includes the provisioned node.
+func TestAdminWSSmartStart(t *testing.T) {
+	a := newAdminWS(t)
+	entry := a.env.entryID
+	var sent []map[string]any
+	var provEntry any
+	rec := func(res any) func(map[string]any) any {
+		return func(req map[string]any) any { sent = append(sent, req); return res }
+	}
+	a.handle(map[string]any{
+		"controller.provision_smart_start_node":   rec(map[string]any{}),
+		"controller.unprovision_smart_start_node": rec(map[string]any{}),
+		"config_manager.lookup_device":            rec(map[string]any{"config": map[string]any{"manufacturer": "Acme", "label": "ZS1"}}),
+		"controller.get_provisioning_entry": func(req map[string]any) any {
+			sent = append(sent, req)
+			if provEntry == nil {
+				return map[string]any{}
+			}
+			return map[string]any{"entry": provEntry}
+		},
+	})
+	qrInfo := func(version int64) *pyval.Dict {
+		return pyval.DictOf("version", version, "securityClasses", pyval.NewList(int64(0)), "dsk", "test",
+			"genericDeviceClass", int64(1), "specificDeviceClass", int64(1), "installerIconType", int64(1),
+			"manufacturerId", int64(1), "productType", int64(1), "productId", int64(1), "applicationVersion", "test",
+			"name", "test")
+	}
+
+	if res := a.call("zwave_js/provision_smart_start_node", "entry_id", entry, "qr_provisioning_information", qrInfo(1)); res != nil {
+		t.Errorf("provision without a name = %v", res)
+	}
+	jsonEq(t, "provision", sent[0], `{"command":"controller.provision_smart_start_node","messageId":"`+sent[0]["messageId"].(string)+`",
+		"entry":{"dsk":"test","securityClasses":[0],"status":0,"name":"test"}}`)
+
+	// With a name and an area: a device for the DSK, named after the
+	// device database.
+	sent = nil
+	devID, _ := a.call("zwave_js/provision_smart_start_node", "entry_id", entry, "qr_provisioning_information", qrInfo(1),
+		"protocol", 1, "device_name", "test_name", "area_id", "test_area").(string)
+	dev := a.env.reg.Devices.GetDeviceByIdentifier([2]string{Domain, "provision_test"}, entry)
+	if dev == nil || dev.ID != devID || *dev.Name != "test_name" || dev.AreaID == nil || *dev.AreaID != "test_area" ||
+		*dev.Manufacturer != "Acme" || *dev.Model != "ZS1" || dev.ViaDeviceID == nil {
+		t.Fatalf("provisioned device %+v (result %q)", dev, devID)
+	}
+	if sent[0]["command"] != "config_manager.lookup_device" || sent[0]["manufacturerId"] != float64(1) {
+		t.Errorf("lookup request %v", sent[0])
+	}
+	jsonEq(t, "provision with device", sent[1]["entry"], `{"dsk":"test","securityClasses":[0],"status":0,"name":"test","device_id":"`+devID+`","protocol":1}`)
+
+	if code, msg := a.callErr("zwave_js/provision_smart_start_node", "entry_id", entry, "qr_provisioning_information", qrInfo(0)); code != "invalid_format" ||
+		msg != "QR code version S2 is not supported for this command" {
+		t.Errorf("S2 QR: %s %s", code, msg)
+	}
+
+	// unprovision: by node id or DSK, at least one of them.
+	sent = nil
+	a.call("zwave_js/unprovision_smart_start_node", "entry_id", entry, "node_id", 1)
+	jsonEq(t, "unprovision by node", []any{sent[0]["dskOrNodeId"], sent[1]["command"], sent[1]["dskOrNodeId"]},
+		`[1,"controller.unprovision_smart_start_node",1]`)
+	m := a.recv(a.send("zwave_js/unprovision_smart_start_node", "entry_id", entry))
+	jsonEq(t, "unprovision without input", m["error"], `{"code":"invalid_format","message":null}`)
+
+	// The node included for the provisioning entry adopts the device.
+	provEntry = map[string]any{"dsk": "test", "securityClasses": []int{0}, "device_id": devID}
+	a.env.fs.sendEvent(map[string]any{"source": "controller", "event": "node added",
+		"node": map[string]any{"nodeId": 9, "status": 0, "ready": false}, "result": map[string]any{}})
+	waitFor(t, func() bool {
+		d := a.env.reg.Devices.Get(devID)
+		return d != nil && hasIdentifier(d.Identifiers, GetDeviceIdentifier(3735928559, 9))
+	})
+	if d := a.env.reg.Devices.Get(devID); hasIdentifier(d.Identifiers, [2]string{Domain, "provision_test"}) {
+		t.Errorf("adopted device keeps the DSK identifier: %v", d.Identifiers)
+	}
+
+	// unprovision removes a device only it claims.
+	ghost, err := a.env.reg.Devices.GetOrCreate(entry, registry.DeviceInfo{Identifiers: [][2]string{{Domain, "provision_other"}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	provEntry = map[string]any{"dsk": "other", "securityClasses": []int{0}, "device_id": ghost.ID}
+	a.call("zwave_js/unprovision_smart_start_node", "entry_id", entry, "dsk", "other")
+	if a.env.reg.Devices.Get(ghost.ID) != nil {
+		t.Error("unprovisioned device not removed")
+	}
+}
+
+// TestAdminWSReplaceFailedNode follows HA's test_replace_failed_node.
+func TestAdminWSReplaceFailedNode(t *testing.T) {
+	a := newAdminWS(t)
+	var req map[string]any
+	a.handle(map[string]any{"controller.replace_failed_node": func(r map[string]any) any { req = r; return map[string]any{"success": true} }})
+
+	id := a.send("zwave_js/replace_failed_node", "device_id", a.env.node3ID)
+	if m := a.recv(id); m["result"] != true {
+		t.Fatalf("replace_failed_node: %v", m)
+	}
+	jsonEq(t, "request", []any{req["nodeId"], req["options"]}, `[3,{"strategy":0}]`)
+
+	fs := a.env.fs
+	fs.sendEvent(map[string]any{"source": "controller", "event": "inclusion started", "strategy": 2})
+	jsonEq(t, "inclusion started", a.recv(id)["event"], `{"event":"inclusion started"}`)
+	fs.sendEvent(map[string]any{"source": "controller", "event": "node removed", "node": map[string]any{"nodeId": 3}, "reason": 4})
+	jsonEq(t, "node removed", a.recv(id)["event"], `{"event":"node removed","node":{"node_id":3}}`)
+	fs.sendEvent(map[string]any{"source": "controller", "event": "node added",
+		"node": map[string]any{"nodeId": 3, "status": 0, "ready": false}, "result": map[string]any{}})
+	for range 2 {
+		ev, _ := a.recv(id)["event"].(map[string]any)
+		if ev["event"] == "node added" {
+			jsonEq(t, "node added", ev, `{"event":"node added","node":{"node_id":3,"status":0,"ready":false}}`)
+		} else if ev["event"] != "device registered" {
+			t.Errorf("unexpected event %v", ev)
+		}
+	}
+	fs.sendEvent(map[string]any{"source": "node", "event": "interview completed", "nodeId": 3})
+	jsonEq(t, "interview completed", a.recv(id)["event"], `{"event":"interview completed"}`)
+
+	// A SmartStart QR code is accepted (no check), a provisioning option
+	// needs S2.
+	qr := "90" + strings.Repeat("test", 13)
+	if code, _ := a.callErr("zwave_js/replace_failed_node", "device_id", a.env.node2ID, "qr_code_string", qr); code != "invalid_format" {
+		t.Errorf("QR without S2: %s", code)
+	}
+	a.call("zwave_js/replace_failed_node", "device_id", a.env.node2ID, "inclusion_strategy", 4, "qr_code_string", qr)
+	jsonEq(t, "qr request", req["options"], `{"strategy":4,"provisioning":"`+qr+`"}`)
 }

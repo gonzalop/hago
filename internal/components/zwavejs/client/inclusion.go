@@ -1,6 +1,9 @@
 package client
 
-import "context"
+import (
+	"context"
+	"encoding/json"
+)
 
 // Inclusion and exclusion commands (zwave-js-server-python's controller
 // methods used by the zwave_js add/remove node WebSocket commands).
@@ -46,4 +49,37 @@ func (c *Client) ValidateDSKAndEnterPIN(ctx context.Context, pin string) error {
 // CancelSecureBootstrapS2 is controller.cancel_secure_bootstrap_s2.
 func (c *Client) CancelSecureBootstrapS2(ctx context.Context) error {
 	return c.sendDecode(ctx, "controller.cancel_secure_bootstrap_s2", nil, nil)
+}
+
+// ReplaceFailedNode is controller.replace_failed_node with the already
+// built options (strategy, forceSecurity, provisioning).
+func (c *Client) ReplaceFailedNode(ctx context.Context, nodeID int, options map[string]any) (bool, error) {
+	return c.successCommand(ctx, "controller.replace_failed_node", map[string]any{"nodeId": nodeID, "options": options})
+}
+
+// ProvisionSmartStartNode is controller.provision_smart_start_node with a
+// provisioning entry's to_dict.
+func (c *Client) ProvisionSmartStartNode(ctx context.Context, entry map[string]any) error {
+	return c.sendDecode(ctx, "controller.provision_smart_start_node", map[string]any{"entry": entry}, nil)
+}
+
+// UnprovisionSmartStartNode is controller.unprovision_smart_start_node;
+// dskOrNodeID is a DSK string or a node id.
+func (c *Client) UnprovisionSmartStartNode(ctx context.Context, dskOrNodeID any) error {
+	return c.sendDecode(ctx, "controller.unprovision_smart_start_node", map[string]any{"dskOrNodeId": dskOrNodeID}, nil)
+}
+
+// GetProvisioningEntry is controller.get_provisioning_entry: the raw entry,
+// or nil when there is none.
+func (c *Client) GetProvisioningEntry(ctx context.Context, dskOrNodeID any) (json.RawMessage, error) {
+	var res struct {
+		Entry json.RawMessage `json:"entry"`
+	}
+	if err := c.sendDecode(ctx, "controller.get_provisioning_entry", map[string]any{"dskOrNodeId": dskOrNodeID}, &res); err != nil {
+		return nil, err
+	}
+	if len(res.Entry) == 0 || string(res.Entry) == "null" {
+		return nil, nil
+	}
+	return res.Entry, nil
 }
