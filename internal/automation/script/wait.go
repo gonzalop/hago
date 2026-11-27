@@ -87,9 +87,8 @@ func (r *run) waitTemplate(ctx context.Context) error {
 	done := core.NewFuture()
 	futures = append(futures, done)
 	// async_track_template: the action runs when the result turns true.
-	// shortcut: the template re-renders with the variables as they were
-	// when the wait started (HA passes the live run variables).
-	tracker := tpl.Env().Track(h, tpl.Src, r.vars.Map(), template.RenderOptions{}, func(_ *core.Event, res template.TrackResult) {
+	tracker := tpl.Env().TrackTemplates(h, []template.TrackTemplate{{Src: tpl.Src, VarsFunc: r.vars.Map}}, false, template.RenderOptions{}, func(_ *core.Event, rs []template.TrackResult) {
+		res := rs[0]
 		if _, isErr := res.Result.(*template.Error); isErr {
 			h.Log.Error("Error while processing template: "+tpl.Src, "err", res.Result, "logger", "homeassistant.helpers.event")
 			return

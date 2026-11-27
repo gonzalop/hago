@@ -95,9 +95,10 @@ func (s *Server) wrap(v *View, h HandlerFunc) http.HandlerFunc {
 		}
 		ri := Info(r)
 		if !v.NoAuth && !ri.Authenticated {
-			// shortcut: no WWW-Authenticate resource_metadata header
-			// until get_url exists (HA omits it when no URL is known).
 			ri.unauthorized = true
+			if prefix, err := s.CurrentRequestURL(r); err == nil {
+				w.Header().Set("WWW-Authenticate", `Bearer resource_metadata="`+prefix+`/.well-known/oauth-protected-resource"`)
+			}
 			WriteError(w, http.StatusUnauthorized)
 			return
 		}

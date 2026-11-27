@@ -350,6 +350,14 @@ func (s *ConfigStore) cancelRevertLocked() {
 	s.revertDeadline = time.Time{}
 }
 
+// SetRestart installs the restart callback invoked when an unconfirmed
+// pending config reverts or when a new pending config is staged.
+func (s *ConfigStore) SetRestart(fn func()) {
+	s.mu.Lock()
+	s.Restart = fn
+	s.mu.Unlock()
+}
+
 func (s *ConfigStore) revert() {
 	s.mu.Lock()
 	s.cancelRevert, s.revertDeadline = nil, time.Time{}
@@ -358,17 +366,16 @@ func (s *ConfigStore) revert() {
 		return
 	}
 	_ = s.pending.Set(keyError, ErrorNotPromoted)
+	restart := s.Restart
 	s.mu.Unlock()
 	if err := s.persist(); err != nil {
 		s.hass.Log.Error("Saving HTTP config", "err", err)
 	}
-	if s.Restart != nil {
+	if restart != nil {
 		s.hass.Log.Warn("Pending HTTP config was not confirmed within 0:05:00; reverting to the stable config and restarting")
-		s.Restart()
+		restart()
 		return
 	}
-	// shortcut: no homeassistant.restart service yet; the server keeps the
-	// unconfirmed config until the next start, which uses stable.
 	s.hass.Log.Warn("Pending HTTP config was not confirmed within 0:05:00; restart to apply the stable config")
 }
 

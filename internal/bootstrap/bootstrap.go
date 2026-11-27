@@ -408,7 +408,7 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		httpws.Register(in.WS, store)
+		httpws.Register(in.WS, store, srv, h)
 		notifications.Setup(in.WS)
 		if err := api.Setup(h, cfg, srv, templates); err != nil {
 			in.Stop(context.Background())
@@ -906,7 +906,8 @@ func Start(o Options) (*Instance, error) {
 			WS:            in.WS,
 			HTTP:          srv,
 		})
-		if _, err := labs.Setup(h, cfg, in.WS); err != nil {
+		labsInst, err := labs.Setup(h, cfg, in.WS)
+		if err != nil {
 			in.Stop(context.Background())
 			return nil, err
 		}
@@ -987,6 +988,7 @@ func Start(o Options) (*Instance, error) {
 				}
 			})
 		}
+		store.SetRestart(requestRestart)
 		_, hasBackupYAML := yamlCfg.Data.GetStr(backup.Domain)
 		registerBackupEntry := hasDefaultCfg || hasBackupYAML || len(entries.Entries(backup.Domain, false, false)) > 0
 		if in.Backup, err = backup.Setup(backup.SetupOptions{
@@ -1012,6 +1014,10 @@ func Start(o Options) (*Instance, error) {
 		if registerBackupEntry {
 			extra = append(extra, backup.Domain)
 		}
+		labsInst.SetCreateBackup(func(ctx context.Context) error {
+			_, err := in.Backup.CreateAutomaticBackup(ctx)
+			return err
+		})
 		_, hasSunYAML := yamlCfg.Data.GetStr(suncomp.Domain)
 		autoCreateSun := hasDefaultCfg || hasSunYAML
 		suncomp.Register(suncomp.Options{

@@ -77,6 +77,46 @@ var httpSchema = schema.NewDict(schema.PreventExtra,
 	schema.F(schema.Default(ConfUseXFrameOptions, true), schema.Boolean),
 )
 
+// httpStorageSchema is HTTP_STORAGE_SCHEMA.
+var httpStorageSchema = schema.NewDict(schema.PreventExtra,
+	schema.F(schema.Remove(confBaseURL), schema.Any()),
+	schema.F(schema.Optional(ConfServerHost), schema.All(schema.EnsureList, schema.NonEmpty, schema.ListOf(schema.String))),
+	schema.F(schema.Default(ConfServerPort, int64(ServerPort)), schema.Port),
+	schema.F(schema.Optional(ConfSSLCertificate), schema.IsFile),
+	schema.F(schema.Optional(ConfSSLPeerCertificate), schema.IsFile),
+	schema.F(schema.Optional(ConfSSLKey), schema.IsFile),
+	schema.F(schema.Default(ConfCORSOrigins, pyval.NewList(DefaultCORS)), strList),
+	schema.F(schema.Optional(ConfUseXForwardedFor), schema.Boolean),
+	schema.F(schema.Optional(ConfTrustedProxies), schema.All(schema.EnsureList, schema.ListOf(ipNetwork))),
+	schema.F(schema.Default(ConfLoginAttemptsThreshold, int64(NoLoginAttemptThreshold)),
+		schema.Any(schema.PositiveInt, schema.Literal(int64(NoLoginAttemptThreshold)))),
+	schema.F(schema.Default(ConfIPBanEnabled, true), schema.Boolean),
+	schema.F(schema.Default(ConfSSLProfile, DefaultSSLProfile),
+		schema.In(SSLModernV4, SSLIntermediateV4, SSLModernV6, SSLIntermediateV6)),
+	schema.F(schema.Default(ConfUseXFrameOptions, true), schema.Boolean),
+)
+
+// StorageSchema validates an HTTP storage config (HTTP_STORAGE_SCHEMA +
+// _validate_trusted_proxies).
+var StorageSchema schema.Validator = func(v any) (any, error) {
+	out, err := httpStorageSchema.Validate(v)
+	if err != nil {
+		return nil, err
+	}
+	d := out.(*pyval.Dict)
+	if use, _ := d.GetStr(ConfUseXForwardedFor); use == true {
+		proxies, _ := d.GetStr(ConfTrustedProxies)
+		lst, _ := proxies.(*pyval.List)
+		if lst == nil || len(lst.Items) == 0 {
+			return nil, &schema.Invalid{
+				Msg:  "at least one trusted proxy is required to use X-Forwarded-For",
+				Path: []any{ConfTrustedProxies},
+			}
+		}
+	}
+	return d, nil
+}
+
 // ConfigSchema is CONFIG_SCHEMA: the validated http section of a
 // configuration.yaml, nil when there is none. logWarn gets the
 // deprecated base_url warning (with near, the "near file:line " of a

@@ -392,14 +392,14 @@ func (h *Helpers) entryConfig(typ string, o *pyval.Dict) (*pyval.Dict, error) {
 }
 
 // setupPlatform is the async_setup_entry of the entry's platform.
-//
-// shortcut: the actions and conditions are not validated
-// (validate_actions_and_conditions_config); they wait for stage 5.
 func (h *Helpers) setupPlatform(ctx context.Context, e *configentries.Entry, p *entity.Platform) error {
 	typ := templateType(e.Options())
 	conf, err := h.entryConfig(typ, e.Options())
 	if err != nil {
 		return err
+	}
+	if !validateActionsAndConditions(h.m.Hass(), typ, conf) {
+		return nil
 	}
 	uid := e.EntryID
 	ent := newEntity(h.env, h.m.Hass(), typ, conf, &uid, nil)

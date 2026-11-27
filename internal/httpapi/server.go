@@ -120,6 +120,14 @@ func (s *Server) Handler() http.Handler { return s.handler }
 // Port returns the configured port.
 func (s *Server) Port() int { return s.conf.ServerPort }
 
+// Hosts returns the configured bind hosts (DefaultBind when unset).
+func (s *Server) Hosts() []string {
+	if s.conf.ServerHost == nil {
+		return DefaultBind
+	}
+	return s.conf.ServerHost
+}
+
 // UseSSL reports whether a certificate is configured.
 func (s *Server) UseSSL() bool { return s.conf.SSLCertificate != "" }
 
@@ -534,3 +542,79 @@ func (s *Server) raiseSSLIssues(o Options) {
 
 // TrustedProxies returns the configured trusted proxy networks.
 func (s *Server) TrustedProxies() []netip.Prefix { return s.conf.TrustedProxies }
+
+// VerifyHostsDistinct checks that all hosts resolve and none mix a wildcard
+// address (0.0.0.0 / ::) with another address of the same family
+// (async_verify_hosts_distinct).
+func VerifyHostsDistinct(hosts []string) error {
+	seen4 := map[netip.Addr]string{}
+	seen6 := map[netip.Addr]string{}
+	hasWildcard := func(m map[netip.Addr]string) bool {
+		for a := range m {
+			if a.IsUnspecified() {
+				return true
+			}
+		}
+		return false
+	}
+	firstHost := func(m map[netip.Addr]string) string {
+		for _, h := range m {
+			return h
+		}
+		return ""
+	}
+	for _, host := range hosts {
+		var ips []netip.Addr
+		if a, err := netip.ParseAddr(host); err == nil {
+			ips = []netip.Addr{a}
+		} else {
+			resolved, err := net.DefaultResolver.LookupNetIP(context.Background(), "ip", host)
+			if err != nil {
+				return &core.HomeAssistantError{Msg: fmt.Sprintf("Cannot resolve listen address %s: %v", pyval.Repr(host), err)}
+			}
+			ips = resolved
+		}
+		for _, a := range ips {
+			m := seen6
+			if a.Is4() || a.Is4In6() {
+				m, a = seen4, a.Unmap()
+			}
+			if _, ok := m[a]; ok {
+				continue
+			}
+			if len(m) > 0 && (a.IsUnspecified() || hasWildcard(m)) {
+				return &core.HomeAssistantError{
+					Msg: fmt.Sprintf("Listen addresses %s and %s overlap: both cannot listen on the same port",
+						pyval.Repr(firstHost(m)), pyval.Repr(host)),
+				}
+			}
+			m[a] = host
+		}
+	}
+	return nil
+}
+
+// VerifyCanBind checks that a storage config's SSL settings are valid and its
+// configured hosts/port can be bound (async_verify_can_bind).
+func VerifyCanBind(h *core.Hass, conf *pyval.Dict) error {
+	sc, err := ParseServerConfig(conf)
+	if err != nil {
+		return &core.HomeAssistantError{Msg: err.Error()}
+	}
+	hosts := sc.ServerHost
+	if hosts == nil {
+		hosts = DefaultBind
+	}
+	if err := VerifyHostsDistinct(hosts); err != nil {
+		return err
+	}
+	probe := NewServer(h, sc, Options{})
+	defer probe.closeListeners()
+	if err := probe.Bind(); err != nil {
+		if he, ok := errors.AsType[*core.HomeAssistantError](err); ok {
+			return he
+		}
+		return &core.HomeAssistantError{Msg: fmt.Sprintf("Failed to create HTTP server at port %d: %v", sc.ServerPort, err)}
+	}
+	return nil
+}

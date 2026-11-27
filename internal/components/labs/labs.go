@@ -3,6 +3,7 @@
 package labs
 
 import (
+	"context"
 	"sync"
 
 	"github.com/gonzalop/hago/internal/core"
@@ -43,9 +44,18 @@ type Labs struct {
 	features map[string]*feature // "domain.key"
 	order    []string
 
-	mu      sync.Mutex
-	enabled map[[2]string]bool
-	eorder  [][2]string
+	mu           sync.Mutex
+	enabled      map[[2]string]bool
+	eorder       [][2]string
+	createBackup func(context.Context) error
+}
+
+// SetCreateBackup installs the callback used when labs/update is called
+// with create_backup: true and enabled: true.
+func (l *Labs) SetCreateBackup(fn func(context.Context) error) {
+	l.mu.Lock()
+	l.createBackup = fn
+	l.mu.Unlock()
 }
 
 // Setup loads the store and registers the commands (async_setup).
@@ -167,8 +177,21 @@ func (l *Labs) registerWS(ws *wsapi.API) {
 		if _, ok := notFound(c, m); !ok {
 			return nil
 		}
-		// shortcut: no backup integration yet; create_backup is ignored.
-		if err := l.update(m.Str("domain"), m.Str("preview_feature"), m.Get("enabled").(bool)); err != nil {
+		enabled := m.Get("enabled").(bool)
+		if m.Get("create_backup").(bool) && enabled {
+			l.mu.Lock()
+			cb := l.createBackup
+			l.mu.Unlock()
+			if cb == nil {
+				c.SendError(m.ID, wsapi.ErrUnknownError, "Error creating backup: backup is not available")
+				return nil
+			}
+			if err := cb(context.Background()); err != nil {
+				c.SendError(m.ID, wsapi.ErrUnknownError, "Error creating backup: "+err.Error())
+				return nil
+			}
+		}
+		if err := l.update(m.Str("domain"), m.Str("preview_feature"), enabled); err != nil {
 			return err
 		}
 		c.SendResult(m.ID, nil)

@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"net/http"
 	"net/http/httptest"
 	"testing"
 
@@ -49,5 +50,46 @@ func TestCurrentRequestURL(t *testing.T) {
 		if got := NormalizeURL(in); got != want {
 			t.Errorf("NormalizeURL(%q) = %q, want %q", in, got, want)
 		}
+	}
+}
+
+func TestUnauthorizedResourceMetadata(t *testing.T) {
+	s, _ := testServer(t, &ServerConfig{ServerPort: 8123}, Options{})
+	cfg := coreconfig.New(s.hass, coreconfig.Options{})
+	if err := cfg.Update(pyval.DictOf("internal_url", "http://ha.lan:8123/")); err != nil {
+		t.Fatal(err)
+	}
+	s.coreConf = cfg
+	if err := s.RegisterView(&View{URL: "/api/secret", Methods: map[string]HandlerFunc{
+		http.MethodGet: func(w http.ResponseWriter, _ *http.Request) error {
+			w.WriteHeader(http.StatusOK)
+			return nil
+		},
+	}}); err != nil {
+		t.Fatal(err)
+	}
+
+	rec := httptest.NewRecorder()
+	req := httptest.NewRequest("GET", "/api/secret", nil)
+	req.Host = "ha.lan:8123"
+	s.Handler().ServeHTTP(rec, req)
+	if rec.Code != http.StatusUnauthorized {
+		t.Fatalf("status = %d, want 401", rec.Code)
+	}
+	want := `Bearer resource_metadata="http://ha.lan:8123/.well-known/oauth-protected-resource"`
+	if got := rec.Header().Get("WWW-Authenticate"); got != want {
+		t.Fatalf("WWW-Authenticate = %q, want %q", got, want)
+	}
+
+	// Unknown host omits the header to avoid leaking configured URLs.
+	rec = httptest.NewRecorder()
+	req = httptest.NewRequest("GET", "/api/secret", nil)
+	req.Host = "unknown.example.com"
+	s.Handler().ServeHTTP(rec, req)
+	if rec.Code != http.StatusUnauthorized {
+		t.Fatalf("status = %d, want 401", rec.Code)
+	}
+	if got := rec.Header().Get("WWW-Authenticate"); got != "" {
+		t.Fatalf("WWW-Authenticate = %q, want empty", got)
 	}
 }

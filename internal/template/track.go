@@ -13,12 +13,14 @@ import (
 )
 
 // TrackTemplate is TrackTemplate: a template and the variables it renders
-// with. OnRender, when set, runs before every render (a template entity
-// counts renders for its log messages); Repr, when set, names the
+// with. VarsFunc, when set, supplies fresh variables before every render
+// instead of Vars. OnRender, when set, runs before every render (a template
+// entity counts renders for its log messages); Repr, when set, names the
 // template in error logs.
 type TrackTemplate struct {
 	Src      string
 	Vars     map[string]any
+	VarsFunc func() map[string]any
 	OnRender func()
 	Repr     func() string
 }
@@ -129,7 +131,11 @@ func (t *Tracker) render(i int) {
 	if f := t.tts[i].OnRender; f != nil {
 		f()
 	}
-	t.info[i], _ = t.env.RenderToInfo(t.tts[i].Src, t.tts[i].Vars, t.opts)
+	vars := t.tts[i].Vars
+	if f := t.tts[i].VarsFunc; f != nil {
+		vars = f()
+	}
+	t.info[i], _ = t.env.RenderToInfo(t.tts[i].Src, vars, t.opts)
 }
 
 // superTrue is _super_template_as_boolean.
