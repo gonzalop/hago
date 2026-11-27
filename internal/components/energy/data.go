@@ -492,12 +492,10 @@ type Manager struct {
 
 // newManager is async_get_manager: the preferences loaded, and the power
 // sensors' stat_rate kept on their entity ids.
-//
-// shortcut: a file of an older minor version is refused (storage has no
-// migrations): HA migrates it (legacy grid flows, the water and gas
-// device lists, cost_adjustment_day).
 func newManager(h *core.Hass, ents *registry.EntityRegistry) (*Manager, error) {
-	m := &Manager{h: h, ents: ents, store: storage.New(h, storageVersion, storageMinorVersion, storageKey, storage.Options{})}
+	m := &Manager{h: h, ents: ents, store: storage.New(h, storageVersion, storageMinorVersion, storageKey, storage.Options{
+		Migrate: migrateEnergyData,
+	})}
 	v, err := m.store.Load()
 	if err != nil {
 		return nil, err
@@ -512,6 +510,126 @@ func newManager(h *core.Hass, ents *registry.EntityRegistry) (*Manager, error) {
 		}, nil)
 	}
 	return m, nil
+}
+
+// migrateEnergyData is _EnergyPreferencesStore._async_migrate_func: upgrades
+// older minor versions of .storage/energy (1.1 -> 1.5).
+func migrateEnergyData(oldMajor, oldMinor int, oldData any) (any, error) {
+	d := dict(oldData)
+	if d == nil {
+		return oldData, nil
+	}
+	if oldMajor == 1 && oldMinor < 2 {
+		if !has(d, "device_consumption_water") {
+			_ = d.Set("device_consumption_water", pyval.NewList())
+		}
+	}
+	if oldMajor == 1 && oldMinor < 3 {
+		if srcs := list(get(d, "energy_sources")); srcs != nil {
+			migrated := pyval.NewList()
+			for _, item := range srcs.Items {
+				src := dict(item)
+				if src != nil && isLegacyGridFormat(src) {
+					for _, unified := range migrateLegacyGridToUnified(src) {
+						migrated.Items = append(migrated.Items, unified)
+					}
+				} else {
+					migrated.Items = append(migrated.Items, item)
+				}
+			}
+			_ = d.Set("energy_sources", migrated)
+		}
+	}
+	if oldMajor == 1 && oldMinor < 4 {
+		if !has(d, "device_consumption_gas") {
+			_ = d.Set("device_consumption_gas", pyval.NewList())
+		}
+	}
+	if oldMajor == 1 && oldMinor < 5 {
+		if srcs := list(get(d, "energy_sources")); srcs != nil {
+			for _, item := range srcs.Items {
+				if src := dict(item); src != nil {
+					src.Delete("cost_adjustment_day")
+				}
+			}
+		}
+	}
+	return d, nil
+}
+
+func isLegacyGridFormat(src *pyval.Dict) bool {
+	t, _ := str(src, "type")
+	return t == "grid" && has(src, "flow_from")
+}
+
+func list(v any) *pyval.List {
+	l, _ := v.(*pyval.List)
+	return l
+}
+
+func migrateLegacyGridToUnified(oldGrid *pyval.Dict) []*pyval.Dict {
+	var flowFrom, flowTo, powerList []any
+	if l := list(get(oldGrid, "flow_from")); l != nil {
+		flowFrom = l.Items
+	}
+	if l := list(get(oldGrid, "flow_to")); l != nil {
+		flowTo = l.Items
+	}
+	if l := list(get(oldGrid, "power")); l != nil {
+		powerList = l.Items
+	}
+	maxLen := max(len(flowFrom), len(flowTo), len(powerList))
+	if maxLen == 0 {
+		return nil
+	}
+	out := make([]*pyval.Dict, 0, maxLen)
+	for i := range maxLen {
+		src := pyval.DictOf("type", "grid")
+		if i < len(flowFrom) {
+			ff := dict(flowFrom[i])
+			var statFrom any
+			if ff != nil {
+				if v := get(ff, "stat_energy_from"); v != nil && v != "" {
+					statFrom = v
+				}
+				_ = src.Set("stat_energy_from", statFrom)
+				_ = src.Set("stat_cost", get(ff, "stat_cost"))
+				_ = src.Set("entity_energy_price", get(ff, "entity_energy_price"))
+				_ = src.Set("number_energy_price", get(ff, "number_energy_price"))
+			}
+		} else {
+			_ = src.Set("stat_energy_from", nil)
+			_ = src.Set("stat_cost", nil)
+			_ = src.Set("entity_energy_price", nil)
+			_ = src.Set("number_energy_price", nil)
+		}
+		if i < len(flowTo) {
+			ft := dict(flowTo[i])
+			if ft != nil {
+				_ = src.Set("stat_energy_to", get(ft, "stat_energy_to"))
+				_ = src.Set("stat_compensation", get(ft, "stat_compensation"))
+				_ = src.Set("entity_energy_price_export", get(ft, "entity_energy_price"))
+				_ = src.Set("number_energy_price_export", get(ft, "number_energy_price"))
+			}
+		} else {
+			_ = src.Set("stat_energy_to", nil)
+			_ = src.Set("stat_compensation", nil)
+			_ = src.Set("entity_energy_price_export", nil)
+			_ = src.Set("number_energy_price_export", nil)
+		}
+		if i < len(powerList) {
+			if p := dict(powerList[i]); p != nil {
+				if has(p, "power_config") {
+					_ = src.Set("power_config", get(p, "power_config"))
+				}
+				if has(p, "stat_rate") {
+					_ = src.Set("stat_rate", get(p, "stat_rate"))
+				}
+			}
+		}
+		out = append(out, src)
+	}
+	return out
 }
 
 // Data is manager.data: nil when nothing was saved. It is not modified.

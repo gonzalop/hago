@@ -74,6 +74,9 @@ type Options struct {
 	// Now is the monotonic time source for delayed writes; defaults to
 	// time.Now.
 	Now func() time.Time
+	// Migrate upgrades data from an older (major, minor) storage version
+	// when present (Store._async_migrate_func).
+	Migrate func(oldMajor, oldMinor int, oldData any) (any, error)
 }
 
 // Store is one .storage/<key> file.
@@ -87,6 +90,7 @@ type Store struct {
 	private   bool
 	afterFunc func(time.Duration, func()) func() bool
 	now       func() time.Time
+	migrate   func(int, int, any) (any, error)
 
 	mu         sync.Mutex
 	readOnly   bool
@@ -113,6 +117,7 @@ func New(h *core.Hass, version, minorVersion int, key string, o Options) *Store 
 		readOnly:     o.ReadOnly,
 		afterFunc:    o.AfterFunc,
 		now:          o.Now,
+		migrate:      o.Migrate,
 	}
 	if s.afterFunc == nil {
 		s.afterFunc = func(d time.Duration, f func()) func() bool { return time.AfterFunc(d, f).Stop }
@@ -160,16 +165,16 @@ func (s *Store) Load() (any, error) {
 	if err != nil {
 		return nil, err
 	}
-	data, newerMinor, err := Decode(raw, s.Key, s.Version, s.MinorVersion)
+	data, rewrite, err := decodeWithMigrate(raw, s.Key, s.Version, s.MinorVersion, s.migrate)
 	if err != nil {
 		if ce, ok := errors.AsType[*CorruptError](err); ok {
 			ce.Path = s.path
 		}
 		return nil, err
 	}
-	if newerMinor {
-		// HA reads a newer minor version of the same major version and
-		// writes it back at its own minor version.
+	if rewrite {
+		// HA rewrites both migrated older files and newer minor versions at
+		// its own (version, minor_version).
 		if err := s.Save(data); err != nil {
 			return nil, err
 		}
@@ -181,6 +186,10 @@ func (s *Store) Load() (any, error) {
 // a file written by a newer minor version of the supported major version,
 // which HA reads as is (and rewrites at its own minor version).
 func Decode(raw []byte, key string, version, minor int) (data any, newerMinor bool, err error) {
+	return decodeWithMigrate(raw, key, version, minor, nil)
+}
+
+func decodeWithMigrate(raw []byte, key string, version, minor int, migrate func(int, int, any) (any, error)) (data any, rewrite bool, err error) {
 	v, err := pyval.FromJSON(raw)
 	if err != nil {
 		return nil, false, &CorruptError{Key: key, Err: err}
@@ -210,7 +219,14 @@ func Decode(raw []byte, key string, version, minor int) (data any, newerMinor bo
 	case fileVersion > version:
 		return nil, false, &UnsupportedVersionError{Key: key, Found: fileVersion, Max: version, FoundMinor: fileMinor, SupportMinor: minor}
 	case fileVersion < version || fileMinor < minor:
-		return nil, false, &MigrationUnsupportedError{Key: key, Version: fileVersion, Minor: fileMinor, WantVersion: version, WantMn: minor}
+		if migrate == nil {
+			return nil, false, &MigrationUnsupportedError{Key: key, Version: fileVersion, Minor: fileMinor, WantVersion: version, WantMn: minor}
+		}
+		migrated, err := migrate(fileVersion, fileMinor, data)
+		if err != nil {
+			return nil, false, err
+		}
+		return migrated, true, nil
 	}
 	return data, fileMinor > minor, nil
 }
