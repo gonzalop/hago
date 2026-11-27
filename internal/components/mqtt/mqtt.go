@@ -114,6 +114,7 @@ type MQTT struct {
 
 	schemas    *schemas
 	disc       *discovery
+	debug      *debugInfo
 	helpers    map[string]*platformHelper // the set up platforms
 	loaded     map[string]bool            // platforms_loaded
 	connHooks  map[int]func(bool)
@@ -155,6 +156,20 @@ func Register(o Options) *MQTT {
 		deviceTriggers: map[string]*mqttDeviceTrigger{}}
 	m.schemas = newSchemas(o.Template, m.log)
 	m.disc = newDiscovery(m)
+	m.debug = newDebugInfo()
+	_, _ = h.Bus.Listen(registry.EventEntityRegistryUpdated, func(ev *core.Event) {
+		old, _ := ev.Data.GetStr("old_entity_id")
+		id, _ := ev.Data.GetStr("entity_id")
+		if o, ok := old.(string); ok {
+			if n, ok := id.(string); ok {
+				m.debug.renameEntity(o, n)
+			}
+		}
+	}, func(d *pyval.Dict) bool {
+		a, _ := d.GetStr("action")
+		_, renamed := d.GetStr("old_entity_id")
+		return a == "update" && renamed
+	})
 	o.ConfigEntries.Register(&configentries.Integration{Domain: Domain,
 		Flow: &configentries.Flow{Version: entryVersion, MinorVersion: entryMinor, SupportsReconfigure: true,
 			New: func(cf *configentries.ConfigFlow) flow.Handler {
@@ -572,9 +587,6 @@ func getInt(d *pyval.Dict, key string, def int) int {
 }
 
 // registerWS adds mqtt/subscribe and mqtt/device/debug_info.
-//
-// shortcut: debug_info is not collected (the entities' subscriptions,
-// received messages and discovery data); the lists are empty.
 func (m *MQTT) registerWS() {
 	if m.o.WS == nil {
 		return
@@ -582,7 +594,11 @@ func (m *MQTT) registerWS() {
 	m.o.WS.Register(&wsapi.Command{Type: "mqtt/device/debug_info", Fields: []schema.Field{
 		schema.F(schema.Required("device_id"), schema.Str)},
 		Handler: func(c *wsapi.Conn, msg *wsapi.Msg) error {
-			c.SendResult(msg.ID, pyval.DictOf("entities", pyval.NewList(), "triggers", pyval.NewList()))
+			var ents *registry.EntityRegistry
+			if m.o.Entities != nil && m.o.Entities.Registries() != nil {
+				ents = m.o.Entities.Registries().Entities
+			}
+			c.SendResult(msg.ID, m.debug.infoForDevice(ents, msg.Str("device_id")))
 			return nil
 		}})
 	m.o.WS.Register(&wsapi.Command{Type: "mqtt/subscribe", Admin: true, Fields: []schema.Field{

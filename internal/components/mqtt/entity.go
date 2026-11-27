@@ -501,6 +501,7 @@ func (e *mqttEntity) applySubs(group string, specs map[string]subSpec) {
 	cur := e.subs[group]
 	next := map[string]*entitySub{}
 	var drop []func()
+	var dropTopics []string
 	var add []*entitySub
 	for k, s := range specs {
 		if old, ok := cur[k]; ok && old.topic == s.topic && old.qos == s.qos && old.encoding == s.encoding {
@@ -516,12 +517,15 @@ func (e *mqttEntity) applySubs(group string, specs map[string]subSpec) {
 	for _, old := range cur {
 		if old.unsub != nil {
 			drop = append(drop, old.unsub)
+			dropTopics = append(dropTopics, old.topic)
 		}
 	}
 	e.subs[group] = next
 	e.subMu.Unlock()
-	for _, u := range drop {
+	entityID := e.pe.EntityBase().EntityID()
+	for i, u := range drop {
 		u()
+		e.m.debug.removeSubscription(entityID, dropTopics[i])
 	}
 	for _, ns := range add {
 		unsub, err := e.m.Subscribe(ns.topic, ns.qos, func(msg Message) { e.received(ns, msg) })
@@ -530,13 +534,17 @@ func (e *mqttEntity) applySubs(group string, specs map[string]subSpec) {
 			continue
 		}
 		e.subMu.Lock()
+		kept := false
 		if e.subs[group][keyOf(e.subs[group], ns)] == ns {
 			ns.unsub = unsub
 			unsub = nil
+			kept = true
 		}
 		e.subMu.Unlock()
 		if unsub != nil {
 			unsub()
+		} else if kept {
+			e.m.debug.addSubscription(entityID, ns.topic)
 		}
 	}
 }
@@ -554,17 +562,21 @@ func keyOf(m map[string]*entitySub, s *entitySub) string {
 func (e *mqttEntity) unsubscribeAll() {
 	e.subMu.Lock()
 	var drop []func()
+	var dropTopics []string
 	for _, g := range e.subs {
 		for _, s := range g {
 			if s.unsub != nil {
 				drop = append(drop, s.unsub)
+				dropTopics = append(dropTopics, s.topic)
 			}
 		}
 	}
 	e.subs = map[string]map[string]*entitySub{}
 	e.subMu.Unlock()
-	for _, u := range drop {
+	entityID := e.pe.EntityBase().EntityID()
+	for i, u := range drop {
 		u()
+		e.m.debug.removeSubscription(entityID, dropTopics[i])
 	}
 }
 
@@ -572,7 +584,9 @@ func (e *mqttEntity) unsubscribeAll() {
 func (e *mqttEntity) received(s *entitySub, msg Message) {
 	e.subMu.Lock()
 	spec := s.spec
+	subTopic := s.topic
 	e.subMu.Unlock()
+	e.m.debug.logReceived(e.pe.EntityBase().EntityID(), subTopic, msg, e.m.hass.Now())
 	var payload any = msg.Payload
 	if spec.encoding != "" {
 		p, ok := decode(msg.Payload, spec.encoding)
@@ -773,6 +787,7 @@ func (e *mqttEntity) addedToHass() {
 	if e.disc != nil {
 		h := e.disc.hash
 		e.m.disc.setHash(h)
+		e.m.debug.setEntityDiscovery(e.pe.EntityBase().EntityID(), e.disc.topic, e.disc.d)
 		e.pe.EntityBase().Mutate(func() {
 			e.removedFromHass = false
 			e.unsubUpdated = e.m.disc.listen(h, e.discoveryCallback)
@@ -788,6 +803,7 @@ func (e *mqttEntity) addedToHass() {
 // willRemove is async_will_remove_from_hass of the mixins.
 func (e *mqttEntity) willRemove() {
 	e.unsubscribeAll()
+	e.m.debug.removeEntity(e.pe.EntityBase().EntityID())
 	e.pe.EntityBase().Mutate(func() { e.cleanupDiscovery() })
 }
 
@@ -893,6 +909,7 @@ func (e *mqttEntity) discoveryCallback(p *discoveryPayload) {
 			action = func() { e.m.goTask(e.updateAndRemove) }
 		case !pyval.Equal(old, p.d):
 			e.m.log.Info("Updating component: " + b.EntityID())
+			e.m.debug.updateEntityDiscovery(b.EntityID(), p.d)
 			action = func() {
 				e.m.goTask(func() {
 					defer e.sendDone()

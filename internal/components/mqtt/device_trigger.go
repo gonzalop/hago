@@ -232,6 +232,7 @@ func (m *MQTT) handleDeviceAutomationDiscovery(p *discoveryPayload, e *configent
 		m.handleDeviceTriggerUpdate(trig, upd, e)
 	})
 	m.dtMu.Unlock()
+	m.debug.setTriggerDiscovery(p.hash, deviceID, p.topic, p.d)
 }
 
 func (m *MQTT) handleDeviceTriggerUpdate(trig *mqttDeviceTrigger, upd *discoveryPayload, e *configentries.Entry) {
@@ -245,6 +246,7 @@ func (m *MQTT) handleDeviceTriggerUpdate(trig *mqttDeviceTrigger, upd *discovery
 		}
 		trig.detach()
 		m.dtMu.Unlock()
+		m.debug.removeTrigger(upd.hash)
 		m.disc.clearHash(upd.hash)
 		return
 	}
@@ -277,6 +279,7 @@ func (m *MQTT) handleDeviceTriggerUpdate(trig *mqttDeviceTrigger, upd *discovery
 	}
 	trig.disc = upd
 	trig.update(conf)
+	m.debug.updateTriggerDiscovery(upd.hash, upd.d)
 }
 
 func (m *MQTT) removeDeviceTriggers(deviceID string) {

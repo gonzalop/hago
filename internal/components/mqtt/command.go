@@ -141,9 +141,6 @@ func encode(s, encoding string) ([]byte, bool) {
 
 // publishWithConfig is async_publish_with_config: payload is published
 // with the entity's qos, retain, encoding and message_expiry_interval.
-//
-// shortcut: the message is not recorded for mqtt/device/debug_info
-// (log_message); hago does not keep the transmitted messages.
 func (e *mqttEntity) publishWithConfig(ctx context.Context, topic string, payload any) error {
 	var conf *pyval.Dict
 	e.pe.EntityBase().Mutate(func() { conf = e.conf })
@@ -173,5 +170,6 @@ func (e *mqttEntity) publishWithConfig(ctx context.Context, topic string, payloa
 			return nil
 		}
 	}
+	e.m.debug.logTransmitted(e.pe.EntityBase().EntityID(), topic, b, qos, retain, e.m.hass.Now())
 	return e.m.Publish(ctx, topic, b, qos, retain, expiry)
 }
