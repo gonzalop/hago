@@ -2,9 +2,9 @@
 // stateless entities whose state is the time of the last event, with its
 // type and attributes, restored across restarts.
 //
-// shortcut: no event.received trigger (triggers wait for stage 5), no
-// template event platform (_event_types_known is always true), and an
-// entity without event types has none instead of raising AttributeError.
+// shortcut: no template event platform (_event_types_known is always
+// true), and an entity without event types has none instead of raising
+// AttributeError.
 package event
 
 import (

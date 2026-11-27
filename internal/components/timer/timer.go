@@ -408,8 +408,7 @@ func Check(c *config.Config, _ *slog.Logger) (any, error) {
 
 // Setup sets up the component (async_setup).
 //
-// shortcut: the timer conditions and triggers and reproduce_state arrive
-// with automations and scenes.
+// shortcut: no timer reproduce_state.
 func Setup(env collection.Env) (*collection.Collection, error) {
 	hooks := collection.SchemaHooks(schema.NewDict(schema.PreventExtra, storageFields...).Validate)
 	create, update := hooks.Create, hooks.Update

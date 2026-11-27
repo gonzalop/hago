@@ -18,6 +18,7 @@ import (
 	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
+	"github.com/gonzalop/hago/internal/template"
 	"github.com/gonzalop/hago/internal/wsapi"
 )
 
@@ -28,9 +29,10 @@ const Domain = "api"
 var streamPingInterval = 50 * time.Second
 
 type api struct {
-	hass *core.Hass
-	cfg  *coreconfig.Config
-	log  *slog.Logger
+	hass      *core.Hass
+	cfg       *coreconfig.Config
+	log       *slog.Logger
+	templates *template.Env
 }
 
 // user is the request's user (KEY_HASS_USER).
@@ -55,11 +57,10 @@ func get(h httpapi.HandlerFunc) map[string]httpapi.HandlerFunc {
 
 // Setup registers the REST API views.
 //
-// shortcut: /api/template arrives with template rendering against states
-// (stage 3); /api/error_log needs a log file, which hago does not write;
+// shortcut: /api/error_log needs a log file, which hago does not write;
 // the recorder state is always idle.
-func Setup(h *core.Hass, cfg *coreconfig.Config, srv *httpapi.Server) error {
-	a := &api{hass: h, cfg: cfg, log: h.Log.With("component", Domain)}
+func Setup(h *core.Hass, cfg *coreconfig.Config, srv *httpapi.Server, templates *template.Env) error {
+	a := &api{hass: h, cfg: cfg, log: h.Log.With("component", Domain), templates: templates}
 	for _, v := range []*httpapi.View{
 		{URL: "/api/", Name: "api:status", Methods: get(func(w http.ResponseWriter, r *http.Request) error {
 			return httpapi.JSONMessage(w, r, http.StatusOK, "API running.", "")
@@ -96,6 +97,8 @@ func Setup(h *core.Hass, cfg *coreconfig.Config, srv *httpapi.Server) error {
 			}
 			return httpapi.JSON(w, r, http.StatusOK, l)
 		})},
+		{URL: "/api/template", Name: "api:template",
+			Methods: map[string]httpapi.HandlerFunc{"POST": requireAdmin(a.renderTemplate)}},
 	} {
 		if err := srv.RegisterView(v); err != nil {
 			return err
@@ -401,6 +404,54 @@ func (a *api) stream(w http.ResponseWriter, r *http.Request) error {
 			t.Reset(streamPingInterval)
 		}
 	}
+}
+
+func (a *api) renderTemplate(w http.ResponseWriter, r *http.Request) error {
+	v, ok, err := readBody(r)
+	if err != nil {
+		return err
+	}
+	if !ok {
+		return httpapi.JSONMessage(w, r, http.StatusBadRequest, "Invalid JSON specified.", "")
+	}
+	d, ok := v.(*pyval.Dict)
+	if !ok {
+		return httpapi.JSONMessage(w, r, http.StatusBadRequest, "Template data should be a JSON object.", "")
+	}
+	rawTpl, hasTpl := d.GetStr("template")
+	if !hasTpl {
+		return httpapi.JSONMessage(w, r, http.StatusBadRequest, "Error rendering template: 'template'", "")
+	}
+	src, ok := rawTpl.(string)
+	if !ok {
+		return httpapi.JSONMessage(w, r, http.StatusBadRequest, "Error rendering template: Template must be a string", "")
+	}
+	var vars map[string]any
+	if rawVars, ok := d.GetStr("variables"); ok && rawVars != nil {
+		vd, ok := rawVars.(*pyval.Dict)
+		if !ok {
+			return httpapi.JSONMessage(w, r, http.StatusBadRequest, "Error rendering template: variables must be a dict", "")
+		}
+		vars = make(map[string]any, vd.Len())
+		for i := range vd.Len() {
+			k, val := vd.At(i)
+			if ks, ok := k.(string); ok {
+				vars[ks] = val
+			}
+		}
+	}
+	env := a.templates
+	if env == nil {
+		env = template.NewProductionEnv(a.hass, a.cfg, nil)
+	}
+	_, rendered, err := env.RenderHA(src, vars, template.RenderOptions{})
+	if err != nil {
+		return httpapi.JSONMessage(w, r, http.StatusBadRequest, "Error rendering template: "+err.Error(), "")
+	}
+	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+	w.WriteHeader(http.StatusOK)
+	_, err = io.WriteString(w, rendered)
+	return err
 }
 
 func isType[T error](err error) bool {

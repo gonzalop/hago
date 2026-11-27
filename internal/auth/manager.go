@@ -130,6 +130,16 @@ var noData = schema.NewDict(schema.PreventExtra)
 // RegisterAdminService is async_register_admin_service: fn runs when the
 // calling user, if any, is an admin. A nil sch takes no data.
 func (m *Manager) RegisterAdminService(domain, service string, sch core.ServiceSchema, fn func(*core.ServiceCall) error) {
+	m.RegisterAdminServiceWithResponse(domain, service, sch, core.ResponseNone,
+		func(_ context.Context, call *core.ServiceCall) (*pyval.Dict, error) {
+			return nil, fn(call)
+		})
+}
+
+// RegisterAdminServiceWithResponse is async_register_admin_service with
+// supports_response.
+func (m *Manager) RegisterAdminServiceWithResponse(domain, service string, sch core.ServiceSchema,
+	resp core.SupportsResponse, fn func(context.Context, *core.ServiceCall) (*pyval.Dict, error)) {
 	if sch == nil {
 		sch = func(d *pyval.Dict) (*pyval.Dict, error) {
 			v, err := noData.Validate(d)
@@ -139,8 +149,10 @@ func (m *Manager) RegisterAdminService(domain, service string, sch core.ServiceS
 			return v.(*pyval.Dict), nil
 		}
 	}
-	m.hass.Services.Register(domain, service, &core.Service{Schema: sch,
-		Handler: func(_ context.Context, call *core.ServiceCall) (*pyval.Dict, error) {
+	m.hass.Services.Register(domain, service, &core.Service{
+		Schema:           sch,
+		SupportsResponse: resp,
+		Handler: func(ctx context.Context, call *core.ServiceCall) (*pyval.Dict, error) {
 			if uid := call.Context.UserID; uid != "" {
 				u := m.User(uid)
 				if u == nil {
@@ -150,8 +162,9 @@ func (m *Manager) RegisterAdminService(domain, service string, sch core.ServiceS
 					return nil, &core.Unauthorized{Context: call.Context}
 				}
 			}
-			return nil, fn(call)
-		}})
+			return fn(ctx, call)
+		},
+	})
 }
 
 func (m *Manager) fire(typ, userID string) {

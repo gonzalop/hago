@@ -204,9 +204,8 @@ var yamlKeys = []string{"country", "currency", "elevation", "external_url", "int
 // section) is validated, core.config is loaded and the options set in
 // YAML override it.
 //
-// shortcut: auth_providers and auth_mfa_modules are validated but hago
-// always runs the homeassistant provider and totp; webrtc is validated
-// and ignored (hago has no WebRTC).
+// shortcut: auth_mfa_modules is validated but hago always runs totp;
+// webrtc is validated and ignored (hago has no WebRTC).
 func (c *Config) ProcessYAML(conf any) error {
 	d, err := ValidateYAML(conf, c.log)
 	if err != nil {
@@ -225,10 +224,21 @@ func (c *Config) ProcessYAML(conf any) error {
 	if v, _ := d.GetStr("unit_system"); v == "imperial" {
 		_ = d.Set("unit_system", "us_customary")
 	}
-	for _, k := range []string{"auth_providers", "auth_mfa_modules"} {
-		if v, _ := d.GetStr(k); pyval.Truthy(v) {
-			c.log.Warn("hago does not support " + k + " yet; the option is ignored")
+	var providers []*pyval.Dict
+	if v, _ := d.GetStr("auth_providers"); pyval.Truthy(v) {
+		if l, ok := v.(*pyval.List); ok {
+			for _, item := range l.Items {
+				if pd, ok := item.(*pyval.Dict); ok {
+					providers = append(providers, pd)
+				}
+			}
 		}
+	}
+	c.mu.Lock()
+	c.authProviders = providers
+	c.mu.Unlock()
+	if v, _ := d.GetStr("auth_mfa_modules"); pyval.Truthy(v) {
+		c.log.Warn("hago does not support auth_mfa_modules yet; the option is ignored")
 	}
 	if err := c.Load(); err != nil {
 		return err

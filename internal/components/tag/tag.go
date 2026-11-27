@@ -326,8 +326,6 @@ func ScanTag(h *core.Hass, tagID, deviceID string) error {
 }
 
 // Setup sets up the component (async_setup).
-//
-// shortcut: the tag trigger waits for automations.
 func Setup(m *entity.Manager, ws *wsapi.API) error {
 	t := &tags{m: m, reg: m.Registries().Entities, comp: m.NewComponent(Domain, 0), handlers: map[string]*Entity{}}
 	tagInstances.Store(m.Hass(), t)

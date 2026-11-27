@@ -123,9 +123,8 @@ func (h *writerHarness) start() {
 	h.r = New(o)
 	h.r.Start()
 	h.svc = core.NewServiceRegistry(h.bus, slog.New(h.capture))
-	h.r.SetupServices(func(service string, sch core.ServiceSchema, fn func(*core.ServiceCall) error) {
-		h.svc.Register(Domain, service, &core.Service{Schema: sch,
-			Handler: func(_ context.Context, call *core.ServiceCall) (*pyval.Dict, error) { return nil, fn(call) }})
+	h.r.SetupServices(func(service string, sch core.ServiceSchema, resp core.SupportsResponse, fn func(context.Context, *core.ServiceCall) (*pyval.Dict, error)) {
+		h.svc.Register(Domain, service, &core.Service{Schema: sch, SupportsResponse: resp, Handler: fn})
 	})
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()

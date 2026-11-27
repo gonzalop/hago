@@ -14,6 +14,7 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/gonzalop/hago/internal/automation/condition"
@@ -64,22 +65,58 @@ type Engine struct {
 	// Trig validates and attaches triggers.
 	Trig *trigger.Env
 
-	mu      sync.Mutex
-	config  condition.Config
-	manager *entity.Manager
-	scripts map[*Script]bool // top-level scripts: started before shutdown
-	debug   *debugger
+	mu             sync.Mutex
+	config         condition.Config
+	manager        *entity.Manager
+	scripts        map[*Script]bool // top-level scripts: started before shutdown
+	debug          *debugger
+	runsDisallowed atomic.Bool
+	shutdownGrace  time.Duration
 }
 
 // NewEngine returns the engine of h. Scripts started before shutdown are
-// stopped on homeassistant_stop (_async_stop_scripts_at_shutdown).
-// shortcut: scripts started after shutdown are not stopped 60s later, and
-// new runs are not refused then.
+// stopped on homeassistant_stop (_async_stop_scripts_at_shutdown); scripts
+// started after shutdown are stopped after 60s and new runs refused.
 func NewEngine(h *core.Hass, v *cv.V, entities *registry.EntityRegistry) *Engine {
-	e := &Engine{Hass: h, CV: v, Entities: entities, scripts: map[*Script]bool{}, debug: newDebugger()}
+	e := &Engine{
+		Hass:          h,
+		CV:            v,
+		Entities:      entities,
+		scripts:       map[*Script]bool{},
+		debug:         newDebugger(),
+		shutdownGrace: 60 * time.Second,
+	}
 	e.Cond = &condition.Env{Hass: h, Entities: e.entities, Config: e.coreConfig, Manager: e.entityManager}
 	e.Trig = &trigger.Env{Hass: h, Cond: e.Cond, CV: e.validatorsCV}
 	h.Bus.ListenOnce(core.EventHomeAssistantStop, func(*core.Event) {
+		afterFunc := func(d time.Duration, f func()) func() bool {
+			if h.Timers != nil {
+				return h.Timers.AfterFunc(d, f)
+			}
+			return time.AfterFunc(d, f).Stop
+		}
+		cancelTimer := afterFunc(e.shutdownGrace, func() {
+			e.runsDisallowed.Store(true)
+			e.mu.Lock()
+			var late []*Script
+			var names []string
+			for s := range e.scripts {
+				if s.IsRunning() {
+					late = append(late, s)
+					names = append(names, s.Name)
+				}
+			}
+			e.mu.Unlock()
+			if len(late) > 0 {
+				h.Log.Warn("Stopping scripts running too long after shutdown: " + strings.Join(names, ", "))
+				for _, s := range late {
+					h.Go(context.Background(), func(ctx context.Context) { s.Stop(ctx) })
+				}
+			}
+		})
+		h.Bus.ListenOnce(core.EventHomeAssistantClose, func(*core.Event) {
+			cancelTimer()
+		})
 		e.mu.Lock()
 		var running []*Script
 		for s, before := range e.scripts {
@@ -368,6 +405,10 @@ func (s *Script) run(ctx context.Context, runVars *pyval.Dict, scope *Variables,
 	s.mu.Unlock()
 	if unloaded {
 		return nil, &RuntimeError{fmt.Sprintf("Cannot run script '%s' after it has been unloaded", s.Name)}
+	}
+	if s.e.runsDisallowed.Load() {
+		s.log(slog.LevelInfo, "Home Assistant is shutting down, starting script blocked")
+		return nil, nil
 	}
 	if hctx == nil {
 		s.log(slog.LevelWarn, "Running script requires passing in a context")

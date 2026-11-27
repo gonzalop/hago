@@ -150,8 +150,6 @@ func Check(c *config.Config, _ *slog.Logger) (any, error) {
 }
 
 // Setup sets up the component (async_setup).
-//
-// shortcut: the counter conditions and triggers arrive with automations.
 func Setup(env collection.Env) (*collection.Collection, error) {
 	hooks := collection.SchemaHooks(schema.NewDict(schema.PreventExtra, storageFields...).Validate)
 	comp, coll, err := collection.SetupHelper(env, collection.Helper{Domain: Domain, Minor: 1, Hooks: hooks, Fields: storageFields,

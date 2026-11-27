@@ -351,9 +351,6 @@ func Check(c *config.Config, _ *slog.Logger) (any, error) {
 }
 
 // Setup sets up the component (async_setup).
-//
-// shortcut: the schedule conditions and triggers arrive with
-// automations.
 func Setup(env collection.Env) (*collection.Collection, error) {
 	validate := schema.NewDict(schema.PreventExtra, storageFields...).Validate
 	hooks := collection.SchemaHooks(validate)

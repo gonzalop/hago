@@ -303,15 +303,18 @@ func Start(o Options) (*Instance, error) {
 	}
 	in = &Instance{Hass: h, Config: cfg, Registries: reg, Entities: m, ConfigEntries: entries, InstanceID: id,
 		stopReq: make(chan bool, 1)}
-	// shortcut: auth_providers and auth_mfa_modules from
-	// configuration.yaml are validated but not used: always the
-	// homeassistant provider.
-	am, err := auth.New(h, auth.Options{Lookup: auth.RegistryLookup(reg), TrustedProxies: func() []netip.Prefix {
-		if in.HTTP == nil {
-			return nil
-		}
-		return in.HTTP.TrustedProxies()
-	}})
+	// shortcut: auth_mfa_modules from configuration.yaml is validated but
+	// not used yet.
+	am, err := auth.New(h, auth.Options{
+		Lookup:    auth.RegistryLookup(reg),
+		Providers: cfg.AuthProviders(),
+		TrustedProxies: func() []netip.Prefix {
+			if in.HTTP == nil {
+				return nil
+			}
+			return in.HTTP.TrustedProxies()
+		},
+	})
 	if err != nil {
 		return nil, err
 	}
@@ -407,7 +410,7 @@ func Start(o Options) (*Instance, error) {
 		}
 		httpws.Register(in.WS, store)
 		notifications.Setup(in.WS)
-		if err := api.Setup(h, cfg, srv); err != nil {
+		if err := api.Setup(h, cfg, srv, templates); err != nil {
 			in.Stop(context.Background())
 			return nil, err
 		}
@@ -886,7 +889,15 @@ func Start(o Options) (*Instance, error) {
 		checkConfig := func() *checkconfig.Result { return checkconfig.Check(o.ConfigDir, o.Log) }
 		homeassistant.SetupServices(homeassistant.Options{Auth: am, Entities: m, Config: cfg, CustomTemplates: customTemplates,
 			LoadYAML:    loadYAML,
-			CheckConfig: func() string { return checkConfig().ErrorStr() }, Notify: notifications.Notify, Stop: func(restart bool) {
+			CheckConfig: func() string { return checkConfig().ErrorStr() }, Notify: notifications.Notify,
+			ReloadConfigEntry: func(ctx context.Context, entryID string) error {
+				_, err := entries.Reload(ctx, entryID)
+				if unk, ok := errors.AsType[*configentries.UnknownEntryError](err); ok {
+					return &core.HomeAssistantError{Msg: unk.Error()}
+				}
+				return err
+			},
+			Stop: func(restart bool) {
 				select {
 				case in.stopReq <- restart:
 				default: // already requested
@@ -1119,9 +1130,6 @@ func Start(o Options) (*Instance, error) {
 // config has recorder or default_config, and waits for its database
 // (async_setup awaits async_db_ready). It returns nil when it is not set
 // up.
-//
-// shortcut: "recorder" is not added to the loaded components: the
-// frontend would then call its WS commands, which come with stages 6d-6g.
 func setupRecorder(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notifications *persistentnotification.Notifications,
 	am *auth.Manager, m *entity.Manager, issues *registry.IssueRegistry) (*recorder.Recorder, *sensor.RecorderPlatform) {
 	_, rec := yamlCfg.Data.GetStr(recorder.Domain)
@@ -1165,8 +1173,8 @@ func setupRecorder(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notif
 	r.RegisterPlatform(sensor.Domain, sp)
 	r.Start()
 	h.OnFinalWrite(r.Stop)
-	r.SetupServices(func(service string, sch core.ServiceSchema, fn func(*core.ServiceCall) error) {
-		am.RegisterAdminService(recorder.Domain, service, sch, fn)
+	r.SetupServices(func(service string, sch core.ServiceSchema, resp core.SupportsResponse, fn func(context.Context, *core.ServiceCall) (*pyval.Dict, error)) {
+		am.RegisterAdminServiceWithResponse(recorder.Domain, service, sch, resp, fn)
 	})
 	if !r.WaitReady(context.Background()) {
 		log.Error("Setup failed for 'recorder': Integration failed to initialize.", "logger", "homeassistant.setup")

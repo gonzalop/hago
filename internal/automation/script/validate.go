@@ -20,8 +20,6 @@ type Validators struct {
 	RunDevice func(context.Context, *pyval.Dict, map[string]any, *core.Context) error
 }
 
-// shortcut: until device automations (5j) are ported, device actions
-// keep their static validation.
 func (e *Engine) validators() Validators { return e.Validators }
 
 type blockKind int

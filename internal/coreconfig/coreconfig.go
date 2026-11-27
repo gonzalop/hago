@@ -74,11 +74,23 @@ type Config struct {
 	debug        bool
 	// allowDirs and allowURLs are allowlist_external_dirs and
 	// allowlist_external_urls (sets in HA, kept in insertion order).
-	allowDirs []string
-	allowURLs []string
-	customize *customize
+	allowDirs     []string
+	allowURLs     []string
+	authProviders []*pyval.Dict
+	customize     *customize
 
 	components ComponentSet
+}
+
+// AuthProviders returns the validated auth_providers from configuration.yaml,
+// or nil when not configured.
+func (c *Config) AuthProviders() []*pyval.Dict {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	if len(c.authProviders) == 0 {
+		return nil
+	}
+	return append([]*pyval.Dict(nil), c.authProviders...)
 }
 
 // Options configure New.

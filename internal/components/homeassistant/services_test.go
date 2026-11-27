@@ -62,3 +62,35 @@ func TestInvalidConfig(t *testing.T) {
 		t.Errorf("stops = %d, notifications = %d; want 0 and 2", stops, notes)
 	}
 }
+
+func TestReloadConfigEntry(t *testing.T) {
+	env := platformtest.NewEnv(t)
+	am, err := auth.New(env.Hass, auth.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var reloaded []string
+	SetupServices(Options{
+		Auth:     am,
+		Entities: env.M,
+		ReloadConfigEntry: func(_ context.Context, entryID string) error {
+			reloaded = append(reloaded, entryID)
+			return nil
+		},
+	})
+	if _, err := env.Hass.Services.Call(context.Background(), Domain, "reload_config_entry",
+		pyval.DictOf("entry_id", "entry-1"),
+		core.CallOptions{Blocking: true, Context: core.NewContext("", "")}); err != nil {
+		t.Fatalf("reload by entry_id: %v", err)
+	}
+	if len(reloaded) != 1 || reloaded[0] != "entry-1" {
+		t.Fatalf("reloaded = %v, want [entry-1]", reloaded)
+	}
+
+	// Target with no matching config entries returns ValueError message.
+	if _, err := env.Hass.Services.Call(context.Background(), Domain, "reload_config_entry",
+		pyval.DictOf("entity_id", "sensor.missing"),
+		core.CallOptions{Blocking: true, Context: core.NewContext("", "")}); err == nil {
+		t.Fatal("expected error for missing entity target")
+	}
+}

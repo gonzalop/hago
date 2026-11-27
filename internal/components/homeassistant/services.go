@@ -34,6 +34,9 @@ type Options struct {
 	CheckConfig func() string
 	// Notify creates a persistent notification; nil drops it.
 	Notify func(message, title, id string)
+	// ReloadConfigEntry reloads a config entry by ID (configentries.Manager.Reload).
+	// When nil, every entry_id is treated as unknown.
+	ReloadConfigEntry func(ctx context.Context, entryID string) error
 }
 
 // RestartExitCode is RESTART_EXIT_CODE.
@@ -41,9 +44,7 @@ const RestartExitCode = 100
 
 // SetupServices is async_setup_services.
 //
-// shortcut: hago has no config entries yet, so reload_config_entry
-// never finds an entry, and restart ignores
-// safe_mode. HA's startup checks
+// shortcut: restart ignores safe_mode. HA's startup checks
 // (deprecated install methods, the legacy almond user) are about HA's
 // installs, not hago's.
 func SetupServices(o Options) {
@@ -137,13 +138,7 @@ func SetupServices(o Options) {
 		schema.Msg(schema.AtLeastOneKey("entry_id", entity.KeyEntityID, entity.KeyDeviceID, entity.KeyAreaID,
 			entity.KeyFloorID, entity.KeyLabelID), reloadEntryTargetMsg)),
 		func(call *core.ServiceCall) error {
-			if id, ok := call.Data.GetStr("entry_id"); ok {
-				return &core.HomeAssistantError{Msg: id.(string)} // UnknownEntry
-			}
-			if entity.NewTargetSelection(call.Data).HasAnyTarget() {
-				h.Log.Warn("Reloading a config entry by target is deprecated and will stop working in Home Assistant 2027.4, please specify the config entry to reload in the 'entry_id' parameter instead")
-			}
-			return errors.New("There were no matching config entries to reload")
+			return reloadConfigEntry(context.Background(), o, call)
 		})
 	admin("reload_all", nil, func(call *core.ServiceCall) error {
 		if errs := checkConfig(); errs != "" {
@@ -156,6 +151,57 @@ func SetupServices(o Options) {
 const reloadEntryTargetMsg = "at least one of [<HomeAssistantServiceArgument.ENTRY_ID: 'entry_id'>, " +
 	"<TargetKey.ENTITY_ID: 'entity_id'>, <TargetKey.DEVICE_ID: 'device_id'>, <TargetKey.AREA_ID: 'area_id'>, " +
 	"<TargetKey.FLOOR_ID: 'floor_id'>, <TargetKey.LABEL_ID: 'label_id'>] is required"
+
+func reloadConfigEntry(ctx context.Context, o Options, call *core.ServiceCall) error {
+	h := o.Entities.Hass()
+	seen := map[string]struct{}{}
+	var ids []string
+	add := func(id string) {
+		if id == "" {
+			return
+		}
+		if _, ok := seen[id]; ok {
+			return
+		}
+		seen[id] = struct{}{}
+		ids = append(ids, id)
+	}
+	if id, ok := call.Data.GetStr("entry_id"); ok {
+		if s, ok := id.(string); ok {
+			add(s)
+		}
+	}
+	sel := entity.NewTargetSelection(call.Data)
+	if sel.HasAnyTarget() {
+		h.Log.Warn("Reloading a config entry by target is deprecated and will stop working in Home Assistant 2027.4, please specify the config entry to reload in the 'entry_id' parameter instead")
+		if reg := o.Entities.Registries(); reg != nil {
+			ref := o.Entities.ExtractReferenced(sel, true, true)
+			for devID := range ref.ReferencedDevices {
+				if dev := reg.Devices.Get(devID); dev != nil {
+					add(dev.ConfigEntryID)
+				}
+			}
+			for entID := range ref.All() {
+				if ent := reg.Entities.Get(entID); ent != nil && ent.ConfigEntryID != nil {
+					add(*ent.ConfigEntryID)
+				}
+			}
+		}
+	}
+	if len(ids) == 0 {
+		return errors.New("There were no matching config entries to reload")
+	}
+	slices.Sort(ids)
+	for _, id := range ids {
+		if o.ReloadConfigEntry == nil {
+			return &core.HomeAssistantError{Msg: id} // UnknownEntry
+		}
+		if err := o.ReloadConfigEntry(ctx, id); err != nil {
+			return err
+		}
+	}
+	return nil
+}
 
 // dictSchema adapts a mapping validator to a service schema; nil stays
 // nil.
