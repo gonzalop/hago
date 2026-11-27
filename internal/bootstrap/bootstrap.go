@@ -131,6 +131,8 @@ type Instance struct {
 	Backup *backup.Manager
 	// Hardware is the hardware integration (nil without HTTP).
 	Hardware *hardware.Hardware
+	// Notifications are the persistent notifications (nil without HTTP).
+	Notifications *persistentnotification.Notifications
 	// SelfUpdate is the opt-in hago self-update entity (nil unless enabled).
 	SelfUpdate *selfupdate.SelfUpdate
 	// Zeroconf is the zeroconf discovery integration (nil unless HTTP and configured/default_config).
@@ -314,18 +316,24 @@ func Start(o Options) (*Instance, error) {
 		return nil, err
 	}
 	in.Auth = am
-	m.SetUserLookup(func(uid string) (bool, bool) {
+	m.SetUserLookup(func(uid string) (bool, bool, func(string) bool) {
 		u := am.User(uid)
-		return u != nil, u != nil && u.IsAdmin()
+		if u == nil {
+			return false, false, nil
+		}
+		p := u.Permissions()
+		return true, u.IsAdmin(), func(id string) bool { return p.CheckEntity(id, auth.PolicyControl) }
 	})
 	if o.HTTP {
 		notifications := persistentnotification.New(h)
+		in.Notifications = notifications
 		notifySetupError = notifications.NotifySetupError
 		yamlCfg.NotifySetupError = notifications.NotifySetupError
 		if o.Recorder {
 			in.Recorder, in.sensorStats = setupRecorder(h, yamlCfg, o.Log, notifications, am, m, reg.Issues)
 		}
-		httpYAML, httpOK := yamlCfg.Process(o.Log, httpapi.Domain, httpapi.ConfigSchema(func(m string) { o.Log.Warn(m) }, yamlCfg.Near))
+		// An invalid http: section is notified as HA's recovery mode does.
+		httpYAML, httpOK := yamlCfg.ProcessSetup(o.Log, httpapi.Domain, httpapi.ConfigSchema(func(m string) { o.Log.Warn(m) }, yamlCfg.Near))
 		httpSection, _ := httpYAML.(*pyval.Dict)
 		srv, store, err := httpapi.Setup(h, httpapi.Options{Log: o.Log, Issues: reg.Issues, Config: cfg, Auth: am.HTTPAuth(),
 			Notify: notifications.Notify, YAML: httpSection, InvalidYAML: !httpOK,
@@ -609,7 +617,7 @@ func Start(o Options) (*Instance, error) {
 		}
 		if automationcomp.HasConfig(yamlCfg) {
 			ac, err := automationcomp.Setup(context.Background(), automationcomp.Options{Entities: m, Issues: reg.Issues, WS: in.WS,
-				Config: yamlCfg, Load: loadYAML})
+				Config: yamlCfg, Load: loadYAML, Auth: in.Auth})
 			if err == nil {
 				err = ac.RegisterEditor(srv, reg.Entities)
 			}
@@ -1287,12 +1295,14 @@ func setupLogbook(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notifi
 }
 
 // section validates the section of an integration that always sets up
-// (frontend, lovelace).
+// (frontend, lovelace, logger, system_log). An invalid one is logged and
+// notified as a failed setup ("Invalid config").
 //
 // shortcut: in HA an invalid section stops the integration, and with it
-// the frontend; hago logs the error and sets it up with the defaults.
+// the frontend; hago sets it up with the defaults so the UI stays
+// reachable to fix it.
 func section(c *config.Config, log *slog.Logger, domain string, sch schema.Validator) *pyval.Dict {
-	v, ok := c.Process(log, domain, sch)
+	v, ok := c.ProcessSetup(log, domain, sch)
 	if !ok {
 		return nil
 	}

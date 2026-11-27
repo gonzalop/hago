@@ -130,11 +130,9 @@ func (p *Platform) RegisterEntityService(name string, s Service) {
 }
 
 // resolveEntities is _resolve_entity_service_call_entities.
-//
-// shortcut: a non-admin user may call every entity; HA filters the
-// candidates by the user's entity permissions.
 func (m *Manager) resolveEntities(entities func() []Entity, s Service, call *core.ServiceCall) ([]Entity, error) {
-	if err := m.checkUser(s, call); err != nil {
+	control, err := m.checkUser(s, call)
+	if err != nil {
 		return nil, err
 	}
 	data := call.Data
@@ -150,10 +148,23 @@ func (m *Manager) resolveEntities(entities func() []Entity, s Service, call *cor
 	if !targetAll {
 		ref = m.ExtractReferenced(NewTargetSelection(data), true, true)
 		all := ref.All()
+		// _get_permissible_entity_candidates: every referenced entity must
+		// be controllable (sorted here; HA walks a set).
+		if control != nil {
+			for _, id := range slices.Sorted(maps.Keys(all)) {
+				if !control(id) {
+					return nil, &core.Unauthorized{Context: call.Context, EntityID: id, Permission: policyControl}
+				}
+			}
+		}
 		candidates = slices.DeleteFunc(candidates, func(e Entity) bool {
 			_, ok := all[e.EntityBase().EntityID()]
 			return !ok
 		})
+	}
+	if targetAll && control != nil {
+		// Targeting all selects the entities the user may control.
+		candidates = slices.DeleteFunc(candidates, func(e Entity) bool { return !control(e.EntityBase().EntityID()) })
 	}
 	candidates = slices.DeleteFunc(candidates, func(e Entity) bool { return !available(e) })
 	if targetAll {
@@ -213,9 +224,17 @@ func notSupported(call *core.ServiceCall, entityID string) error {
 	}
 }
 
-// SetUserLookup sets how entity service calls find their user (found and
-// admin by user id); without it calls are not checked.
-func (m *Manager) SetUserLookup(f func(userID string) (found, admin bool)) {
+// UserLookup finds the user of an entity service call by id: whether it
+// exists, whether it is an admin, and (for a non-admin) whether it may
+// control an entity (check_entity with POLICY_CONTROL).
+type UserLookup func(userID string) (found, admin bool, control func(entityID string) bool)
+
+// policyControl is POLICY_CONTROL, the permission Unauthorized names.
+const policyControl = "control"
+
+// SetUserLookup sets how entity service calls find their user; without it
+// calls are not checked.
+func (m *Manager) SetUserLookup(f UserLookup) {
 	m.mu.Lock()
 	m.users = f
 	m.mu.Unlock()
@@ -249,22 +268,27 @@ func (m *Manager) IsAllowedPath(path string) bool {
 }
 
 // checkUser raises UnknownUser for a call from a user that does not exist
-// and Unauthorized for an admin-only service called by a non-admin.
-func (m *Manager) checkUser(s Service, call *core.ServiceCall) error {
+// and Unauthorized for an admin-only service called by a non-admin. For
+// another non-admin it returns the user's control check (entity_perms);
+// nil means every entity may be controlled.
+func (m *Manager) checkUser(s Service, call *core.ServiceCall) (func(string) bool, error) {
 	m.mu.Lock()
 	users := m.users
 	m.mu.Unlock()
 	if users == nil || call.Context == nil || call.Context.UserID == "" {
-		return nil
+		return nil, nil
 	}
-	found, admin := users(call.Context.UserID)
+	found, admin, control := users(call.Context.UserID)
 	if !found {
-		return &core.Unauthorized{Context: call.Context, UserID: call.Context.UserID} // UnknownUser
+		return nil, &core.Unauthorized{Context: call.Context, UserID: call.Context.UserID} // UnknownUser
 	}
-	if !admin && s.AdminOnly {
-		return &core.Unauthorized{Context: call.Context}
+	if admin {
+		return nil, nil
 	}
-	return nil
+	if s.AdminOnly {
+		return nil, &core.Unauthorized{Context: call.Context}
+	}
+	return control, nil
 }
 
 // entityServiceCall is entity_service_call / batched_entity_service_call.

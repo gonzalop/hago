@@ -15,6 +15,7 @@ import (
 	"log/slog"
 	"sync"
 
+	"github.com/gonzalop/hago/internal/auth"
 	acv "github.com/gonzalop/hago/internal/automation/cv"
 	"github.com/gonzalop/hago/internal/automation/script"
 	"github.com/gonzalop/hago/internal/components/blueprint"
@@ -50,6 +51,8 @@ type Options struct {
 	Config *config.Config
 	// Load reads configuration.yaml again for reload.
 	Load func() (*config.Config, error)
+	// Auth makes reload an admin service; without it any caller may reload.
+	Auth *auth.Manager
 }
 
 // Automations is the set-up integration.
@@ -99,7 +102,7 @@ func Setup(ctx context.Context, o Options) (*Automations, error) {
 	if err := a.bp.Populate(); err != nil {
 		h.Log.Warn("Failed to populate default blueprints", "domain", Domain, "error", err)
 	}
-	a.registerServices()
+	a.registerServices(o.Auth)
 	if o.WS != nil {
 		o.WS.Register(&wsapi.Command{Type: "automation/config", Admin: true,
 			Fields: []schema.Field{schema.F(schema.Required("entity_id"), schema.Str)},
@@ -393,7 +396,7 @@ func (a *Automations) Reload(ctx context.Context, id string) error {
 	return err
 }
 
-func (a *Automations) registerServices() {
+func (a *Automations) registerServices(am *auth.Manager) {
 	h := a.m.Hass()
 	a.comp.RegisterEntityService("trigger", entity.Service{
 		Fields: []schema.Field{
@@ -435,22 +438,27 @@ func (a *Automations) registerServices() {
 		Func:   toggle(func(ctx context.Context, e *Entity, p *pyval.Dict) error { return e.TurnOff(ctx, p) }),
 	})
 	reloadSchema := schema.NewDict(schema.PreventExtra, schema.F(schema.Optional("id"), schema.Str))
-	// shortcut: reload is not an admin action here.
-	h.Services.Register(Domain, "reload", &core.Service{
-		Schema: func(d *pyval.Dict) (*pyval.Dict, error) {
-			if d == nil {
-				d = pyval.NewDict()
-			}
-			v, err := reloadSchema.Validate(d)
-			if err != nil {
-				return nil, err
-			}
-			return v.(*pyval.Dict), nil
-		},
-		Handler: func(ctx context.Context, call *core.ServiceCall) (*pyval.Dict, error) {
-			id, _ := call.Data.GetStr("id")
-			s, _ := id.(string)
-			return nil, a.reload(ctx, s, call.Context)
-		},
-	})
+	sch := func(d *pyval.Dict) (*pyval.Dict, error) {
+		if d == nil {
+			d = pyval.NewDict()
+		}
+		v, err := reloadSchema.Validate(d)
+		if err != nil {
+			return nil, err
+		}
+		return v.(*pyval.Dict), nil
+	}
+	reload := func(ctx context.Context, call *core.ServiceCall) error {
+		id, _ := call.Data.GetStr("id")
+		s, _ := id.(string)
+		return a.reload(ctx, s, call.Context)
+	}
+	if am != nil {
+		am.RegisterAdminService(Domain, "reload", sch, func(call *core.ServiceCall) error {
+			return reload(context.Background(), call)
+		})
+		return
+	}
+	h.Services.Register(Domain, "reload", &core.Service{Schema: sch,
+		Handler: func(ctx context.Context, call *core.ServiceCall) (*pyval.Dict, error) { return nil, reload(ctx, call) }})
 }

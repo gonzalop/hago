@@ -197,8 +197,9 @@ func (s *ConfigStore) markYAMLMigrationDone() error {
 // use the store only. A pending config starts its trial.
 //
 // shortcut: an invalid http: section fails HA's http setup (and so the
-// start, into recovery mode); hago logs it and, with invalidYAML, uses the
-// store as recovery mode does, migrating nothing.
+// start, into recovery mode); hago logs and notifies it (bootstrap) and,
+// with invalidYAML, uses the store as recovery mode does, migrating
+// nothing.
 func (s *ConfigStore) LoadConfig(yaml *pyval.Dict, invalidYAML bool, issues *registry.IssueRegistry) *pyval.Dict {
 	conf := s.Activate()
 	issue := func(id, sev string) {

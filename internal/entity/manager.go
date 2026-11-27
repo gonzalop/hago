@@ -65,7 +65,7 @@ type Manager struct {
 	trCache         map[[3]string]map[string]string
 	seq             uint64
 	restore         *restoreData
-	users           func(userID string) (found, admin bool)
+	users           UserLookup
 	templates       Templates
 	onComponent     map[string][]func(*Component)
 }

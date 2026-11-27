@@ -151,8 +151,25 @@ func (h *Hass) Start() {
 	_ = h.Bus.Fire(EventHomeAssistantStarted, nil, OriginLocal, nil)
 }
 
-// Stop runs the shutdown stages: homeassistant_stop, final write (events
-// then hooks), homeassistant_close, STOPPED.
+// Stage timeouts of Stop (vars so tests can shorten them).
+var (
+	// stopJobsTimeout is STOPPING_STAGE_SHUTDOWN_TIMEOUT.
+	stopJobsTimeout = 20 * time.Second
+	// finalWriteReserve is the part of Stop's deadline the shutdown jobs
+	// leave for the final write.
+	finalWriteReserve = 10 * time.Second
+)
+
+// Stop runs the shutdown stages: shutdown jobs, homeassistant_stop, final
+// write (events then hooks), homeassistant_close, STOPPED.
+//
+// The shutdown jobs get stopJobsTimeout, cut so that finalWriteReserve of
+// ctx's deadline is left; jobs still running then are abandoned, as HA
+// does. The later stages share what is left of ctx.
+//
+// shortcut: HA's later stage timeouts (100 s stop, 60 s final write, 30 s
+// close) are not applied: hago's whole stop fits in the caller's deadline
+// (30 s), and homeassistant_stop listeners run without a timeout.
 func (h *Hass) Stop(ctx context.Context) {
 	if s := h.State(); s == StateStopping || s == StateStopped || s == StateFinalWrite {
 		return
@@ -163,10 +180,7 @@ func (h *Hass) Stop(ctx context.Context) {
 		jobs = append(jobs, *j)
 	}
 	h.mu.Unlock()
-	// shortcut: shutdown jobs run in order without the 30 s stage timeout.
-	for _, fn := range jobs {
-		fn(ctx)
-	}
+	h.runShutdownJobs(ctx, jobs)
 	h.setState(StateStopping)
 	_ = h.Bus.Fire(EventHomeAssistantStop, nil, OriginLocal, nil)
 	h.setState(StateFinalWrite)
@@ -180,4 +194,31 @@ func (h *Hass) Stop(ctx context.Context) {
 	h.setState(StateNotRunning)
 	_ = h.Bus.Fire(EventHomeAssistantClose, nil, OriginLocal, nil)
 	h.setState(StateStopped)
+}
+
+// runShutdownJobs is stage 1 of async_stop: the jobs run in order on their
+// own goroutine, waited for until the stage's timeout.
+func (h *Hass) runShutdownJobs(ctx context.Context, jobs []func(context.Context)) {
+	if len(jobs) == 0 {
+		return
+	}
+	budget := stopJobsTimeout
+	if d, ok := ctx.Deadline(); ok {
+		budget = min(budget, time.Until(d)-finalWriteReserve)
+	}
+	jctx, cancel := context.WithTimeout(ctx, max(budget, 0))
+	defer cancel()
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		for _, fn := range jobs {
+			fn(jctx)
+		}
+	}()
+	select {
+	case <-done:
+	case <-jctx.Done():
+		h.Log.Warn("Timed out waiting for shutdown jobs to complete, the shutdown will continue",
+			"logger", "homeassistant.core")
+	}
 }

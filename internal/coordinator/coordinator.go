@@ -491,7 +491,9 @@ func (c *Coordinator[T]) refresh(ctx context.Context, logFailures, raiseOnAuthFa
 			if raiseOnAuthFailed {
 				raise = err
 			}
-			// shortcut: no reauth flow until config entries (stage 4).
+			// shortcut: no reauth flow is started here (HA:
+			// config_entry.async_start_reauth); no integration uses the
+			// coordinator yet, and setup's ConfigEntryAuthFailed starts one.
 		case errors.As(err, &ce):
 			fail(slog.LevelError, fmt.Sprintf("Config entry setup failed while fetching %s data: %s", c.name, err))
 			if raiseOnEntryError {

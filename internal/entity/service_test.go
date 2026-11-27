@@ -179,7 +179,7 @@ func TestEntityServiceUsers(t *testing.T) {
 	}
 	c.RegisterEntityService("admin", Service{AdminOnly: true, Func: run})
 	c.RegisterEntityService("any", Service{Func: run})
-	e.m.SetUserLookup(func(uid string) (bool, bool) { return uid != "ghost", uid == "root" })
+	e.m.SetUserLookup(func(uid string) (bool, bool, func(string) bool) { return uid != "ghost", uid == "root", nil })
 	as := func(service, uid string) error {
 		_, err := e.hass.Services.Call(context.Background(), "light", service, pyval.DictOf("entity_id", "light.a"),
 			core.CallOptions{Blocking: true, Context: &core.Context{UserID: uid}})
@@ -201,6 +201,61 @@ func TestEntityServiceUsers(t *testing.T) {
 	}
 	if len(l.calls) != 3 {
 		t.Fatalf("calls %v", l.calls)
+	}
+}
+
+// A non-admin's entity service call is checked against its entity
+// permissions (_get_permissible_entity_candidates): a referenced entity it
+// may not control is Unauthorized, and entity_id: all selects only the
+// ones it may control. Admins are not checked.
+func TestEntityServicePermissions(t *testing.T) {
+	e := newEnv(t, nil)
+	c := e.m.NewComponent("light", 0)
+	a, b := newLamp("A", 0), newLamp("B", 0)
+	if err := c.AddEntities(context.Background(), []Entity{a, b}, false); err != nil {
+		t.Fatal(err)
+	}
+	c.RegisterEntityService("any", Service{Func: func(_ context.Context, ent Entity, _ *core.ServiceCall) (any, error) {
+		ent.(*lamp).record("ran")
+		return nil, nil
+	}})
+	e.m.SetUserLookup(func(uid string) (bool, bool, func(string) bool) {
+		return true, uid == "root", func(id string) bool { return id == "light.a" }
+	})
+	as := func(uid string, target any) error {
+		_, err := e.hass.Services.Call(context.Background(), "light", "any", pyval.DictOf("entity_id", target),
+			core.CallOptions{Blocking: true, Context: &core.Context{UserID: uid}})
+		return err
+	}
+	runs := func() (int, int) {
+		na, nb := len(a.calls), len(b.calls)
+		a.calls, b.calls = nil, nil
+		return na, nb
+	}
+	for _, tc := range []struct {
+		uid    string
+		target any
+		denied string
+		na, nb int
+	}{
+		{"ro", "light.a", "", 1, 0},
+		{"ro", "light.b", "light.b", 0, 0},
+		{"ro", pyval.NewList("light.a", "light.b"), "light.b", 0, 0},
+		{"ro", MatchAll, "", 1, 0},
+		{"root", "light.b", "", 0, 1},
+		{"root", MatchAll, "", 1, 1},
+	} {
+		err := as(tc.uid, tc.target)
+		ua, isUA := errors.AsType[*core.Unauthorized](err)
+		switch {
+		case tc.denied == "" && err != nil:
+			t.Errorf("%s on %v: %v", tc.uid, tc.target, err)
+		case tc.denied != "" && (!isUA || ua.EntityID != tc.denied || ua.Permission != "control"):
+			t.Errorf("%s on %v: %v, want Unauthorized for %s control", tc.uid, tc.target, err, tc.denied)
+		}
+		if na, nb := runs(); na != tc.na || nb != tc.nb {
+			t.Errorf("%s on %v ran A %d, B %d times; want %d, %d", tc.uid, tc.target, na, nb, tc.na, tc.nb)
+		}
 	}
 }
 
