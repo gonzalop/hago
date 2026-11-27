@@ -634,3 +634,37 @@ func union(a, b []string) []string {
 	}
 	return out
 }
+
+// WithEntity returns group entity IDs that contain entityID (groups_with_entity).
+func (g *Groups) WithEntity(entityID string) []string {
+	if g == nil || g.comp == nil {
+		return nil
+	}
+	var out []string
+	for _, e := range g.comp.Entities() {
+		gr, ok := e.(*Group)
+		if !ok {
+			continue
+		}
+		var has bool
+		gr.Mutate(func() { has = slices.Contains(gr.tracking, entityID) })
+		if has {
+			out = append(out, gr.EntityID())
+		}
+	}
+	return out
+}
+
+// EntitiesIn returns the member entity IDs of groupEntityID (group.get_entity_ids).
+func (g *Groups) EntitiesIn(groupEntityID string) []string {
+	if g == nil || g.comp == nil {
+		return nil
+	}
+	gr, ok := g.comp.Entity(groupEntityID).(*Group)
+	if !ok {
+		return nil
+	}
+	var out []string
+	gr.Mutate(func() { out = slices.Clone(gr.tracking) })
+	return out
+}

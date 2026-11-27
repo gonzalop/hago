@@ -513,3 +513,43 @@ func (s *HassScene) ExtraStateAttributes() *pyval.Dict {
 func (s *HassScene) Activate(ctx context.Context, params *pyval.Dict) error {
 	return reproducestate.Reproduce(ctx, s.hass, s.Context(), s.states, params)
 }
+
+// WithEntity returns scene entity IDs that include entityID (scenes_with_entity).
+func (in *Integration) WithEntity(entityID string) []string {
+	if in == nil || in.platform == nil {
+		return nil
+	}
+	var out []string
+	for _, e := range in.platform.Entities() {
+		sc, ok := e.(*HassScene)
+		if !ok {
+			continue
+		}
+		for _, st := range sc.states {
+			if st.EntityID == entityID {
+				out = append(out, sc.EntityID())
+				break
+			}
+		}
+	}
+	return out
+}
+
+// EntitiesIn returns the entity IDs configured in sceneEntityID (entities_in_scene).
+func (in *Integration) EntitiesIn(sceneEntityID string) []string {
+	if in == nil || in.platform == nil {
+		return nil
+	}
+	for _, e := range in.platform.Entities() {
+		sc, ok := e.(*HassScene)
+		if !ok || sc.EntityID() != sceneEntityID {
+			continue
+		}
+		out := make([]string, len(sc.states))
+		for i, st := range sc.states {
+			out[i] = st.EntityID
+		}
+		return out
+	}
+	return nil
+}

@@ -24,6 +24,7 @@ type baseEntity interface {
 	key() string
 	rawConfig() *pyval.Dict
 	referencedBlueprint() string
+	references() *script.References
 }
 
 // unrecorded is _entity_component_unrecorded_attributes.
@@ -294,6 +295,8 @@ func (e *unavailableEntity) referencedBlueprint() string {
 	}
 	return blueprintPathFromConfig(e.raw)
 }
+
+func (*unavailableEntity) references() *script.References { return &script.References{} }
 
 func (e *unavailableEntity) issueIDFor(entityID string) string {
 	return entityID + "_validation_" + e.status

@@ -29,6 +29,7 @@ type baseEntity interface {
 	uniqueID() *string
 	rawConfig() *pyval.Dict
 	referencedBlueprint() string
+	references() *script.References
 }
 
 // unrecorded is _entity_component_unrecorded_attributes.
@@ -52,6 +53,7 @@ type Entity struct {
 	raw              *pyval.Dict
 	blueprintInputs  *pyval.Dict
 	triggers         *pyval.List
+	conditions       *pyval.List
 	cond             *condition.ConditionsChecker
 	script           *script.Script
 	initialState     *bool
@@ -487,6 +489,8 @@ func (e *unavailableEntity) referencedBlueprint() string {
 	}
 	return blueprintPathFromConfig(e.raw)
 }
+
+func (*unavailableEntity) references() *script.References { return &script.References{} }
 
 func (e *unavailableEntity) issueIDFor(entityID string) string {
 	return entityID + "_validation_" + e.status

@@ -606,6 +606,7 @@ func Start(o Options) (*Instance, error) {
 			tracecomp.Setup(h, in.WS)
 			extra = append(extra, tracecomp.Domain)
 		}
+		var scriptsComp *scriptcomp.Scripts
 		if scriptcomp.HasConfig(yamlCfg) {
 			sc, err := scriptcomp.Setup(context.Background(), scriptcomp.Options{Entities: m, Issues: reg.Issues, WS: in.WS,
 				Config: yamlCfg, Load: loadYAML})
@@ -616,8 +617,10 @@ func Start(o Options) (*Instance, error) {
 				in.Stop(context.Background())
 				return nil, err
 			}
+			scriptsComp = sc
 			extra = append(extra, scriptcomp.Domain)
 		}
+		var automationsComp *automationcomp.Automations
 		if automationcomp.HasConfig(yamlCfg) {
 			ac, err := automationcomp.Setup(context.Background(), automationcomp.Options{Entities: m, Issues: reg.Issues, WS: in.WS,
 				Config: yamlCfg, Load: loadYAML, Auth: in.Auth})
@@ -628,6 +631,7 @@ func Start(o Options) (*Instance, error) {
 				in.Stop(context.Background())
 				return nil, err
 			}
+			automationsComp = ac
 			extra = append(extra, automationcomp.Domain)
 		}
 		if !o.Offline {
@@ -871,11 +875,25 @@ func Start(o Options) (*Instance, error) {
 			ConfigDir: o.ConfigDir,
 			Offline:   o.Offline,
 		})
-		search.Setup(search.Options{
+		searchOpts := search.Options{
 			Registries:    reg,
 			ConfigEntries: entries,
 			WS:            in.WS,
-		})
+			Persons:       person.SearchMembers{Entities: m},
+		}
+		if automationsComp != nil {
+			searchOpts.Automations = automationsComp
+		}
+		if scriptsComp != nil {
+			searchOpts.Scripts = scriptsComp
+		}
+		if sc := scenecomp.Get(h); sc != nil {
+			searchOpts.Scenes = sc
+		}
+		if groups != nil {
+			searchOpts.Groups = groups
+		}
+		search.Setup(searchOpts)
 		diagnostics.Setup(diagnostics.Options{
 			Registries:    reg,
 			ConfigEntries: entries,

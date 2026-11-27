@@ -6,6 +6,7 @@ package person
 import (
 	"context"
 	"log/slog"
+	"slices"
 	"strings"
 	"sync"
 
@@ -597,4 +598,53 @@ func registerOwnProfile(ws *wsapi.API, coll, yamlColl *collection.Collection, am
 		c.SendResult(m.ID, pyval.DictOf("user_name", name, "person", result))
 		return nil
 	}})
+}
+
+// SearchMembers provides entity membership lookups for search/related.
+type SearchMembers struct {
+	Entities *entity.Manager
+}
+
+// WithEntity returns person entity IDs that track entityID (persons_with_entity).
+func (s SearchMembers) WithEntity(entityID string) []string {
+	if s.Entities == nil {
+		return nil
+	}
+	comp := s.Entities.Component(Domain)
+	if comp == nil {
+		return nil
+	}
+	var out []string
+	for _, e := range comp.Entities() {
+		p, ok := e.(*Person)
+		if !ok {
+			continue
+		}
+		p.mu.Lock()
+		has := slices.Contains(p.trackerIDs(), entityID)
+		p.mu.Unlock()
+		if has {
+			out = append(out, p.EntityID())
+		}
+	}
+	return out
+}
+
+// EntitiesIn returns the device tracker entity IDs for personEntityID (entities_in_person).
+func (s SearchMembers) EntitiesIn(personEntityID string) []string {
+	if s.Entities == nil {
+		return nil
+	}
+	comp := s.Entities.Component(Domain)
+	if comp == nil {
+		return nil
+	}
+	p, ok := comp.Entity(personEntityID).(*Person)
+	if !ok {
+		return nil
+	}
+	p.mu.Lock()
+	ids := p.trackerIDs()
+	p.mu.Unlock()
+	return ids
 }

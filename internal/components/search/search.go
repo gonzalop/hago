@@ -47,18 +47,42 @@ var searchRelatedFields = []schema.Field{
 	schema.F(schema.Default("include_disabled_entities", false), schema.Bool),
 }
 
+// RefSource provides forward and reverse reference lookups for automations or scripts.
+type RefSource interface {
+	EntitiesIn(entityID string) []string
+	DevicesIn(entityID string) []string
+	AreasIn(entityID string) []string
+	FloorsIn(entityID string) []string
+	LabelsIn(entityID string) []string
+	BlueprintIn(entityID string) string
+	WithEntity(entityID string) []string
+	WithDevice(deviceID string) []string
+	WithArea(areaID string) []string
+	WithFloor(floorID string) []string
+	WithLabel(labelID string) []string
+	WithBlueprint(path string) []string
+}
+
+// EntityMembers provides forward and reverse entity membership lookups
+// for scenes, groups, and persons.
+type EntityMembers interface {
+	WithEntity(entityID string) []string
+	EntitiesIn(entityID string) []string
+}
+
 // Options configures the search integration.
 type Options struct {
 	Registries    *registry.Registries
 	ConfigEntries *configentries.Manager
 	WS            *wsapi.API
+	Automations   RefSource
+	Scripts       RefSource
+	Scenes        EntityMembers
+	Groups        EntityMembers
+	Persons       EntityMembers
 }
 
 // Setup registers the search/related WebSocket command.
-//
-// shortcut: resolves registry relationships (areas, floors, devices, entities,
-// config entries, integrations, labels) without deep automation/script/scene
-// reference graph indexing.
 func Setup(o Options) {
 	if o.WS == nil {
 		return
@@ -74,8 +98,14 @@ func Setup(o Options) {
 			s := &searcher{
 				reg:             o.Registries,
 				entries:         o.ConfigEntries,
+				automations:     o.Automations,
+				scripts:         o.Scripts,
+				scenes:          o.Scenes,
+				groups:          o.Groups,
+				persons:         o.Persons,
 				includeDisabled: inc,
 				results:         map[string]map[string]struct{}{},
+				seenScripts:     map[string]bool{},
 			}
 			c.SendResult(m.ID, s.search(pyval.Str(itemType), pyval.Str(itemID)))
 			return nil
@@ -86,8 +116,14 @@ func Setup(o Options) {
 type searcher struct {
 	reg             *registry.Registries
 	entries         *configentries.Manager
+	automations     RefSource
+	scripts         RefSource
+	scenes          EntityMembers
+	groups          EntityMembers
+	persons         EntityMembers
 	includeDisabled bool
 	results         map[string]map[string]struct{}
+	seenScripts     map[string]bool
 }
 
 func (s *searcher) add(typ, id string) {
@@ -112,6 +148,10 @@ func (s *searcher) search(itemType, itemID string) *pyval.Dict {
 	switch itemType {
 	case "area":
 		s.searchArea(itemID, true)
+	case "automation":
+		s.searchAutomation(itemID)
+	case "automation_blueprint":
+		s.searchAutomationBlueprint(itemID)
 	case "floor":
 		s.searchFloor(itemID)
 	case "device":
@@ -124,8 +164,16 @@ func (s *searcher) search(itemType, itemID string) *pyval.Dict {
 		s.searchIntegration(itemID)
 	case "label":
 		s.searchLabel(itemID)
-	case "automation", "script", "scene", "group", "person":
-		s.searchEntity(itemID, true)
+	case "group":
+		s.searchGroup(itemID)
+	case "person":
+		s.searchPerson(itemID)
+	case "scene":
+		s.searchScene(itemID)
+	case "script":
+		s.searchScript(itemID, true)
+	case "script_blueprint":
+		s.searchScriptBlueprint(itemID)
 	}
 
 	if set := s.results[itemType]; set != nil {
@@ -174,6 +222,11 @@ func (s *searcher) resolveUpDevice(deviceID string) *registry.DeviceEntry {
 	}
 	if d.ConfigEntryID != "" {
 		s.add("config_entry", d.ConfigEntryID)
+		if s.entries != nil {
+			if ce := s.entries.Get(d.ConfigEntryID); ce != nil {
+				s.add("integration", ce.Domain)
+			}
+		}
 	}
 	if d.AreaID != nil {
 		s.add("area", *d.AreaID)
@@ -192,6 +245,11 @@ func (s *searcher) resolveUpEntity(entityID string) *registry.EntityEntry {
 	}
 	if e.ConfigEntryID != nil {
 		s.add("config_entry", *e.ConfigEntryID)
+		if s.entries != nil {
+			if ce := s.entries.Get(*e.ConfigEntryID); ce != nil {
+				s.add("integration", ce.Domain)
+			}
+		}
 	}
 	if e.AreaID != nil {
 		s.add("area", *e.AreaID)
@@ -205,6 +263,12 @@ func (s *searcher) resolveUpEntity(entityID string) *registry.EntityEntry {
 }
 
 func (s *searcher) searchFloor(floorID string) {
+	if s.automations != nil {
+		s.addAll("automation", s.automations.WithFloor(floorID))
+	}
+	if s.scripts != nil {
+		s.addAll("script", s.scripts.WithFloor(floorID))
+	}
 	if s.reg == nil || s.reg.Areas == nil {
 		return
 	}
@@ -224,6 +288,12 @@ func (s *searcher) searchArea(areaID string, entryPoint bool) {
 	if entryPoint {
 		s.addAll("label", a.Labels)
 	}
+	if s.automations != nil {
+		s.addAll("automation", s.automations.WithArea(areaID))
+	}
+	if s.scripts != nil {
+		s.addAll("script", s.scripts.WithArea(areaID))
+	}
 	var entEntries []*registry.EntityEntry
 	if s.reg.Entities != nil {
 		for _, e := range s.reg.Entities.List() {
@@ -238,6 +308,7 @@ func (s *searcher) searchArea(areaID string, entryPoint bool) {
 			if d.ConfigEntryID != "" {
 				s.add("config_entry", d.ConfigEntryID)
 			}
+			s.addRefsForDevice(d.ID)
 			if s.reg.Entities != nil {
 				for _, e := range s.reg.Entities.List() {
 					if e.DeviceID == nil || *e.DeviceID != d.ID {
@@ -259,9 +330,37 @@ func (s *searcher) searchArea(areaID string, entryPoint bool) {
 		if dom, _, err := core.SplitEntityID(e.EntityID); err == nil && existAsEntity[dom] {
 			s.add(dom, e.EntityID)
 		}
+		s.addRefsForEntity(e.EntityID)
 		if e.ConfigEntryID != nil {
 			s.add("config_entry", *e.ConfigEntryID)
 		}
+	}
+}
+
+func (s *searcher) addRefsForDevice(deviceID string) {
+	if s.automations != nil {
+		s.addAll("automation", s.automations.WithDevice(deviceID))
+	}
+	if s.scripts != nil {
+		s.addAll("script", s.scripts.WithDevice(deviceID))
+	}
+}
+
+func (s *searcher) addRefsForEntity(entityID string) {
+	if s.automations != nil {
+		s.addAll("automation", s.automations.WithEntity(entityID))
+	}
+	if s.scripts != nil {
+		s.addAll("script", s.scripts.WithEntity(entityID))
+	}
+	if s.groups != nil {
+		s.addAll("group", s.groups.WithEntity(entityID))
+	}
+	if s.persons != nil {
+		s.addAll("person", s.persons.WithEntity(entityID))
+	}
+	if s.scenes != nil {
+		s.addAll("scene", s.scenes.WithEntity(entityID))
 	}
 }
 
@@ -273,6 +372,7 @@ func (s *searcher) searchDevice(deviceID string, entryPoint bool) {
 	if entryPoint {
 		s.addAll("label", d.Labels)
 	}
+	s.addRefsForDevice(deviceID)
 	if s.reg.Entities != nil {
 		for _, e := range s.reg.Entities.List() {
 			if e.DeviceID == nil || *e.DeviceID != deviceID {
@@ -300,6 +400,12 @@ func (s *searcher) searchEntity(entityID string, entryPoint bool) {
 	if e != nil && entryPoint {
 		s.addAll("label", e.Labels)
 	}
+	if !entryPoint {
+		if dom, _, err := core.SplitEntityID(entityID); err == nil && existAsEntity[dom] {
+			s.add(dom, entityID)
+		}
+	}
+	s.addRefsForEntity(entityID)
 }
 
 func (s *searcher) searchConfigEntry(entryID string) {
@@ -348,31 +454,184 @@ func (s *searcher) searchIntegration(domain string) {
 }
 
 func (s *searcher) searchLabel(labelID string) {
-	if s.reg == nil {
+	if s.reg != nil {
+		if s.reg.Areas != nil {
+			for _, a := range s.reg.Areas.List() {
+				if slices.Contains(a.Labels, labelID) {
+					s.add("area", a.ID)
+					s.resolveUpArea(a.ID)
+				}
+			}
+		}
+		if s.reg.Devices != nil {
+			for _, d := range s.reg.Devices.List() {
+				if slices.Contains(d.Labels, labelID) {
+					s.add("device", d.ID)
+					s.resolveUpDevice(d.ID)
+				}
+			}
+		}
+		if s.reg.Entities != nil {
+			for _, e := range s.reg.Entities.List() {
+				if slices.Contains(e.Labels, labelID) {
+					s.add("entity", e.EntityID)
+					s.resolveUpEntity(e.EntityID)
+					if dom, _, err := core.SplitEntityID(e.EntityID); err == nil && existAsEntity[dom] {
+						s.add(dom, e.EntityID)
+					}
+				}
+			}
+		}
+	}
+	if s.automations != nil {
+		s.addAll("automation", s.automations.WithLabel(labelID))
+	}
+	if s.scripts != nil {
+		s.addAll("script", s.scripts.WithLabel(labelID))
+	}
+}
+
+func (s *searcher) searchAutomation(entityID string) {
+	if e := s.resolveUpEntity(entityID); e != nil {
+		s.addAll("label", e.Labels)
+	}
+	if s.automations == nil {
 		return
 	}
-	if s.reg.Areas != nil {
-		for _, a := range s.reg.Areas.List() {
-			if slices.Contains(a.Labels, labelID) {
-				s.add("area", a.ID)
-				s.searchArea(a.ID, false)
+	s.add("automation_blueprint", s.automations.BlueprintIn(entityID))
+	s.addAll("label", s.automations.LabelsIn(entityID))
+	s.addAll("floor", s.automations.FloorsIn(entityID))
+	for _, area := range s.automations.AreasIn(entityID) {
+		s.add("area", area)
+		s.resolveUpArea(area)
+	}
+	for _, dev := range s.automations.DevicesIn(entityID) {
+		s.add("device", dev)
+		s.resolveUpDevice(dev)
+	}
+	s.addReferencedEntities(s.automations.EntitiesIn(entityID))
+}
+
+func (s *searcher) searchAutomationBlueprint(path string) {
+	if s.automations != nil {
+		s.addAll("automation", s.automations.WithBlueprint(path))
+	}
+}
+
+func (s *searcher) searchScript(entityID string, entryPoint bool) {
+	if s.seenScripts[entityID] {
+		return
+	}
+	s.seenScripts[entityID] = true
+	e := s.resolveUpEntity(entityID)
+	if e != nil && entryPoint {
+		s.addAll("label", e.Labels)
+	}
+	if s.scripts == nil {
+		return
+	}
+	s.add("script_blueprint", s.scripts.BlueprintIn(entityID))
+	s.addAll("label", s.scripts.LabelsIn(entityID))
+	s.addAll("floor", s.scripts.FloorsIn(entityID))
+	for _, area := range s.scripts.AreasIn(entityID) {
+		s.add("area", area)
+		s.resolveUpArea(area)
+	}
+	for _, dev := range s.scripts.DevicesIn(entityID) {
+		s.add("device", dev)
+		s.resolveUpDevice(dev)
+	}
+	s.addReferencedEntities(s.scripts.EntitiesIn(entityID))
+}
+
+func (s *searcher) searchScriptBlueprint(path string) {
+	if s.scripts != nil {
+		s.addAll("script", s.scripts.WithBlueprint(path))
+	}
+}
+
+func (s *searcher) addReferencedEntities(entityIDs []string) {
+	for _, id := range entityIDs {
+		s.add("entity", id)
+		s.resolveUpEntity(id)
+		dom, _, err := core.SplitEntityID(id)
+		if err != nil {
+			continue
+		}
+		if existAsEntity[dom] {
+			s.add(dom, id)
+		}
+		switch dom {
+		case "group":
+			if s.groups != nil {
+				for _, member := range s.groups.EntitiesIn(id) {
+					s.add("entity", member)
+					s.resolveUpEntity(member)
+				}
 			}
+		case "scene":
+			if s.scenes != nil {
+				for _, member := range s.scenes.EntitiesIn(id) {
+					s.add("entity", member)
+					s.resolveUpEntity(member)
+				}
+			}
+		case "script":
+			s.searchScript(id, false)
 		}
 	}
-	if s.reg.Devices != nil {
-		for _, d := range s.reg.Devices.List() {
-			if slices.Contains(d.Labels, labelID) {
-				s.add("device", d.ID)
-				s.searchDevice(d.ID, false)
-			}
+}
+
+func (s *searcher) searchGroup(entityID string) {
+	if s.automations != nil {
+		s.addAll("automation", s.automations.WithEntity(entityID))
+	}
+	if s.scripts != nil {
+		s.addAll("script", s.scripts.WithEntity(entityID))
+	}
+	if s.scenes != nil {
+		s.addAll("scene", s.scenes.WithEntity(entityID))
+	}
+	if s.groups != nil {
+		for _, member := range s.groups.EntitiesIn(entityID) {
+			s.add("entity", member)
+			s.resolveUpEntity(member)
 		}
 	}
-	if s.reg.Entities != nil {
-		for _, e := range s.reg.Entities.List() {
-			if slices.Contains(e.Labels, labelID) {
-				s.add("entity", e.EntityID)
-				s.searchEntity(e.EntityID, false)
-			}
+}
+
+func (s *searcher) searchPerson(entityID string) {
+	if e := s.resolveUpEntity(entityID); e != nil {
+		s.addAll("label", e.Labels)
+	}
+	if s.automations != nil {
+		s.addAll("automation", s.automations.WithEntity(entityID))
+	}
+	if s.scripts != nil {
+		s.addAll("script", s.scripts.WithEntity(entityID))
+	}
+	if s.persons != nil {
+		for _, member := range s.persons.EntitiesIn(entityID) {
+			s.add("entity", member)
+			s.resolveUpEntity(member)
+		}
+	}
+}
+
+func (s *searcher) searchScene(entityID string) {
+	if e := s.resolveUpEntity(entityID); e != nil {
+		s.addAll("label", e.Labels)
+	}
+	if s.automations != nil {
+		s.addAll("automation", s.automations.WithEntity(entityID))
+	}
+	if s.scripts != nil {
+		s.addAll("script", s.scripts.WithEntity(entityID))
+	}
+	if s.scenes != nil {
+		for _, member := range s.scenes.EntitiesIn(entityID) {
+			s.add("entity", member)
+			s.resolveUpEntity(member)
 		}
 	}
 }

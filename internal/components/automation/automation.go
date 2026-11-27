@@ -5,9 +5,8 @@
 //
 // Its logbook descriptions are in internal/components/logbook.
 //
-// shortcut: no referenced
-// entities/devices/areas/floors/labels (search), no reproduce_state and
-// no did_not_trigger reporting (not-triggered traces) yet.
+// shortcut: no reproduce_state and no did_not_trigger reporting
+// (not-triggered traces) yet.
 package automation
 
 import (
@@ -315,7 +314,8 @@ func (a *Automations) newEntity(ic *itemConfig, name string) *Entity {
 		Mode: pyval.Str(get(c, "mode")), Max: maxRuns, MaxExceeded: pyval.Str(get(c, "max_exceeded")),
 	})
 	if conds, ok := c.GetStr("conditions"); ok {
-		cc, err := a.engine.Cond.ConditionsFromConfig(conds.(*pyval.List), func(msg string) {
+		condList := conds.(*pyval.List)
+		cc, err := a.engine.Cond.ConditionsFromConfig(condList, func(msg string) {
 			a.log.Warn(msg, "logger", logger)
 		}, name)
 		if err != nil {
@@ -323,6 +323,7 @@ func (a *Automations) newEntity(ic *itemConfig, name string) *Entity {
 			e.script.Unload(context.Background())
 			return nil
 		}
+		e.conditions = condList
 		e.cond = cc
 	}
 	vars, _ := get(c, "variables").(*acv.ScriptVariables)

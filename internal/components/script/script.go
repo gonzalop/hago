@@ -4,8 +4,6 @@
 // actions.
 //
 // Its logbook descriptions are in internal/components/logbook.
-//
-// shortcut: no referenced entities/devices/areas/floors/labels (search) yet.
 package script
 
 import (
