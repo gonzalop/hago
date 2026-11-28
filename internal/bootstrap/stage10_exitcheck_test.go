@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
-	"net"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -428,12 +427,7 @@ type realHACoreProc struct {
 func startRealHACore(t *testing.T, env stage10HAEnv, haDir, pycache string, port int) *realHACoreProc {
 	t.Helper()
 	if port == 0 {
-		l, err := net.Listen("tcp4", "127.0.0.1:0")
-		if err != nil {
-			t.Fatal(err)
-		}
-		port = l.Addr().(*net.TCPAddr).Port
-		_ = l.Close()
+		port = freePort(t)
 	}
 	cfgPath := filepath.Join(haDir, "configuration.yaml")
 	if _, err := os.Stat(cfgPath); os.IsNotExist(err) {
@@ -1038,12 +1032,7 @@ func TestStage10ExitCheckBrowser(t *testing.T) {
 		},
 	})
 
-	cdpLn, err := net.Listen("tcp4", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	cdpPort := cdpLn.Addr().(*net.TCPAddr).Port
-	_ = cdpLn.Close()
+	cdpPort := freePort(t)
 
 	profile := t.TempDir()
 	cmd := exec.Command(chromeBin, "--headless=new", "--no-sandbox", "--no-first-run",

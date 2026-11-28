@@ -9,7 +9,6 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
-	"net"
 	"net/http"
 	"os"
 	"os/exec"
@@ -482,12 +481,7 @@ input_boolean:
 	if err := os.WriteFile(filepath.Join(freshDir, "configuration.yaml"), []byte("default_config:\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	ln, err := net.Listen("tcp4", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	freshPort := ln.Addr().(*net.TCPAddr).Port
-	_ = ln.Close()
+	freshPort := freePort(t)
 	if err := os.MkdirAll(filepath.Join(freshDir, ".storage"), 0o755); err != nil {
 		t.Fatal(err)
 	}

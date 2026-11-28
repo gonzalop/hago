@@ -41,12 +41,7 @@ func mqttEntry(version, minor int, data, options map[string]any) func(dir string
 
 // closedPort is a localhost port nothing listens on.
 func closedPort(t *testing.T) int {
-	l, err := net.Listen("tcp4", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	p := l.Addr().(*net.TCPAddr).Port
-	_ = l.Close()
+	p := freePort(t)
 	return p
 }
 

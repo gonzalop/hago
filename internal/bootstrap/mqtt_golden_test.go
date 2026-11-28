@@ -5,7 +5,6 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
-	"net"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -254,12 +253,7 @@ func startMQTT(t *testing.T, yaml string, clk *core.ManualClock) (*Instance, *mq
 	if err := os.WriteFile(filepath.Join(dir, "configuration.yaml"), []byte(yaml), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	l, err := net.Listen("tcp4", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	port := l.Addr().(*net.TCPAddr).Port
-	_ = l.Close()
+	port := freePort(t)
 	conf := fmt.Sprintf(`{"version":3,"minor_version":1,"key":"http","data":{"stable":{"server_port":%d,`+
 		`"server_host":["127.0.0.1"],"ssl_profile":"intermediate_v6","login_attempts_threshold":-1},`+
 		`"pending":null,"yaml_migration_done":true}}`, port)

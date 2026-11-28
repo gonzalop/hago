@@ -5,7 +5,6 @@ import (
 	"database/sql"
 	"fmt"
 	"log/slog"
-	"net"
 	"os"
 	"path/filepath"
 	"slices"
@@ -20,12 +19,7 @@ import (
 func recorderConfigDir(t *testing.T, yaml string) string {
 	t.Helper()
 	dir := t.TempDir()
-	l, err := net.Listen("tcp4", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	port := l.Addr().(*net.TCPAddr).Port
-	_ = l.Close()
+	port := freePort(t)
 	yaml += fmt.Sprintf("http:\n  server_host: 127.0.0.1\n  server_port: %d\n", port)
 	if err := os.WriteFile(filepath.Join(dir, "configuration.yaml"), []byte(yaml), 0o644); err != nil {
 		t.Fatal(err)

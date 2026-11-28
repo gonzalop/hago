@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"log/slog"
 	"maps"
-	"net"
 	"net/http"
 	"os"
 	"os/exec"
@@ -664,12 +663,7 @@ func TestStage5ExitCheckBrowser(t *testing.T) {
 	callEntityService(t, d.in, "input_boolean", "turn_on", "input_boolean.entry")
 
 	// Launch Chrome CDP.
-	l, err := net.Listen("tcp4", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	cdpPort := l.Addr().(*net.TCPAddr).Port
-	_ = l.Close()
+	cdpPort := freePort(t)
 	profile := t.TempDir()
 	cmd := exec.Command(chromeBin, "--headless=new", "--no-sandbox", "--no-first-run",
 		fmt.Sprintf("--remote-debugging-port=%d", cdpPort),

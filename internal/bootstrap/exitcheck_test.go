@@ -7,7 +7,6 @@ import (
 	"io"
 	"io/fs"
 	"log/slog"
-	"net"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -309,12 +308,7 @@ func copyConfig(t *testing.T, src, dst string) {
 
 // listenLocal points the copy's HTTP server at a free local port.
 func listenLocal(t *testing.T, dir string) {
-	l, err := net.Listen("tcp", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	port := l.Addr().(*net.TCPAddr).Port
-	_ = l.Close()
+	port := freePort(t)
 	sd := filepath.Join(dir, ".storage")
 	if err := os.MkdirAll(sd, 0o755); err != nil {
 		t.Fatal(err)

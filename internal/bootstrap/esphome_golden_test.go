@@ -352,13 +352,7 @@ func replayESPHomeFlowsGolden(t *testing.T, wantFlows map[string]json.RawMessage
 		Name: "plain_node", FriendlyName: "Plain Node Replaced", MacAddress: "AA:BB:CC:00:00:99", EsphomeVersion: "2026.2.0",
 	})
 
-	deadLn, err := net.Listen("tcp4", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	_, deadPortStr, _ := net.SplitHostPort(deadLn.Addr().String())
-	deadPort, _ := strconv.Atoi(deadPortStr)
-	_ = deadLn.Close()
+	deadPort := freePort(t)
 
 	assertFlowStep := func(t *testing.T, name string, idx int, got map[string]any, wantRaw any) {
 		t.Helper()

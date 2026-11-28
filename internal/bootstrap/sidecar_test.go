@@ -8,7 +8,6 @@ import (
 	"io"
 	"log/slog"
 	"maps"
-	"net"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -99,12 +98,7 @@ func TestSidecarCheckConfigBootstrapAndRestartPersistence(t *testing.T) {
 		return map[string]any{"context": map[string]any{"id": "ctx-sc"}}, nil
 	})
 
-	ln, err := net.Listen("tcp4", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	port := ln.Addr().(*net.TCPAddr).Port
-	_ = ln.Close()
+	port := freePort(t)
 
 	dir := t.TempDir()
 	yamlText := fmt.Sprintf("http:\n  server_host: 127.0.0.1\n  server_port: %d\nsidecar:\n  url: %q\n  token: yaml-secret-token\n  verify_ssl: false\n  exclude_domains:\n    - media_player\n", port, fs.URL())

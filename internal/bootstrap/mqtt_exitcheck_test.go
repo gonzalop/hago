@@ -139,12 +139,7 @@ func loadMQTTSnapshot(t *testing.T, path, prefix string) []mqttSnapMsg {
 func prepareMQTTExitConfig(t *testing.T, src, dst, brokerAddr, prefix string, stripBirthWill bool) int {
 	t.Helper()
 	copyConfig(t, src, dst)
-	l, err := net.Listen("tcp4", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	port := l.Addr().(*net.TCPAddr).Port
-	_ = l.Close()
+	port := freePort(t)
 	sd := filepath.Join(dst, ".storage")
 	if err := os.MkdirAll(sd, 0o755); err != nil {
 		t.Fatal(err)
@@ -1245,12 +1240,7 @@ func TestMQTTExitCheckBrowser(t *testing.T) {
 	tokens["expires"] = time.Now().UnixMilli() + int64(expSec)*1000
 	tokJSON, _ := json.Marshal(tokens)
 
-	cdpListener, err := net.Listen("tcp4", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	cdpPort := cdpListener.Addr().(*net.TCPAddr).Port
-	_ = cdpListener.Close()
+	cdpPort := freePort(t)
 
 	profile := t.TempDir()
 	cmd := exec.Command(chromeBin, "--headless=new", "--no-sandbox", "--no-first-run",

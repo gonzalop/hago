@@ -450,12 +450,7 @@ func TestStage8ExitCheckChrome(t *testing.T) {
 		},
 	})
 
-	cdpLn, err := net.Listen("tcp4", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	cdpPort := cdpLn.Addr().(*net.TCPAddr).Port
-	_ = cdpLn.Close()
+	cdpPort := freePort(t)
 
 	profile := t.TempDir()
 	cmd := exec.Command(chromeBin, "--headless=new", "--no-sandbox", "--no-first-run",

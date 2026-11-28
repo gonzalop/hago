@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
-	"net"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -45,12 +44,7 @@ func seedStage9Dir(t *testing.T, yamlCfg string) (dir string, port int) {
 			t.Fatal(err)
 		}
 	}
-	l, err := net.Listen("tcp4", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	port = l.Addr().(*net.TCPAddr).Port
-	_ = l.Close()
+	port = freePort(t)
 	httpConf := fmt.Sprintf(`{"version":3,"minor_version":1,"key":"http","data":{"stable":{"server_port":%d,`+
 		`"server_host":["127.0.0.1"],"cors_allowed_origins":["https://cast.home-assistant.io"],`+
 		`"login_attempts_threshold":-1,"ip_ban_enabled":true,"ssl_profile":"intermediate_v6",`+
@@ -488,12 +482,7 @@ func TestStage9ExitCheckBrowser(t *testing.T) {
 		t.Fatalf("CreateBackup: %v", err)
 	}
 
-	cdpLn, err := net.Listen("tcp4", "127.0.0.1:0")
-	if err != nil {
-		t.Fatal(err)
-	}
-	cdpPort := cdpLn.Addr().(*net.TCPAddr).Port
-	_ = cdpLn.Close()
+	cdpPort := freePort(t)
 
 	profile := t.TempDir()
 	cmd := exec.Command(chromeBin, "--headless=new", "--no-sandbox", "--no-first-run",
