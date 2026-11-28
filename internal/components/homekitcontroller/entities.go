@@ -280,6 +280,14 @@ type hkThermostat struct {
 	tgtMode *CharID
 	curHum  *CharID
 	tgtFan  *CharID
+	curFan  *CharID
+
+	// Characteristic limits; the exposed min/max_temp depend on the mode.
+	tgtMin, tgtMax, heatMin, coolMax *float64
+
+	// Raw values; derive maps them to the exposed attributes.
+	tgtV, heatV, coolV  *float64
+	modeV, actV, fanStV *int
 }
 
 func newHKThermostat(d *hkDevice, acc Accessory, svc Service, devInfo *registry.DeviceInfo) *hkThermostat {
@@ -303,6 +311,7 @@ func newHKThermostat(d *hkDevice, acc Accessory, svc Service, devInfo *registry.
 	tgtMode := svc.findChar(CharTargetHeatingCooling)
 	curHum := svc.findChar(CharCurrentRelativeHumidity)
 	tgtFan := svc.findChar(CharTargetFanState)
+	curFan := svc.findChar(CharCurrentFanState)
 
 	if curTemp != nil {
 		id := CharID{AID: acc.AID, IID: curTemp.IID}
@@ -311,12 +320,7 @@ func newHKThermostat(d *hkDevice, acc Accessory, svc Service, devInfo *registry.
 	if tgtTemp != nil {
 		id := CharID{AID: acc.AID, IID: tgtTemp.IID}
 		e.tgtTemp = &id
-		if tgtTemp.MinValue != nil {
-			e.AttrMinTemp = entity.Set(*tgtTemp.MinValue)
-		}
-		if tgtTemp.MaxValue != nil {
-			e.AttrMaxTemp = entity.Set(*tgtTemp.MaxValue)
-		}
+		e.tgtMin, e.tgtMax = tgtTemp.MinValue, tgtTemp.MaxValue
 		if tgtTemp.MinStep != nil && *tgtTemp.MinStep > 0 {
 			step := *tgtTemp.MinStep
 			e.AttrTargetTemperatureStep = &step
@@ -325,10 +329,12 @@ func newHKThermostat(d *hkDevice, acc Accessory, svc Service, devInfo *registry.
 	if coolThr != nil {
 		id := CharID{AID: acc.AID, IID: coolThr.IID}
 		e.coolThr = &id
+		e.coolMax = coolThr.MaxValue
 	}
 	if heatThr != nil {
 		id := CharID{AID: acc.AID, IID: heatThr.IID}
 		e.heatThr = &id
+		e.heatMin = heatThr.MinValue
 	}
 	if curMode != nil {
 		id := CharID{AID: acc.AID, IID: curMode.IID}
@@ -345,6 +351,10 @@ func newHKThermostat(d *hkDevice, acc Accessory, svc Service, devInfo *registry.
 	if tgtFan != nil {
 		id := CharID{AID: acc.AID, IID: tgtFan.IID}
 		e.tgtFan = &id
+	}
+	if curFan != nil {
+		id := CharID{AID: acc.AID, IID: curFan.IID}
+		e.curFan = &id
 	}
 
 	// Build supported HVAC modes from valid-values if present, otherwise standard 4.
@@ -375,11 +385,11 @@ func newHKThermostat(d *hkDevice, acc Accessory, svc Service, devInfo *registry.
 	feat |= climate.FeatureTurnOn | climate.FeatureTurnOff
 	e.Attr.SupportedFeatures = &feat
 
-	e.watch, e.poll = collectPerms(acc.AID, curTemp, tgtTemp, coolThr, heatThr, curMode, tgtMode, curHum, tgtFan)
+	e.watch, e.poll = collectPerms(acc.AID, curTemp, tgtTemp, coolThr, heatThr, curMode, tgtMode, curHum, tgtFan, curFan)
 
 	// Seed initial values from /accessories snapshot.
 	initVals := make(map[CharID]any)
-	for _, ch := range []*Characteristic{curTemp, tgtTemp, coolThr, heatThr, curMode, tgtMode, curHum, tgtFan} {
+	for _, ch := range []*Characteristic{curTemp, tgtTemp, coolThr, heatThr, curMode, tgtMode, curHum, tgtFan, curFan} {
 		if ch != nil && ch.Value != nil {
 			initVals[CharID{AID: acc.AID, IID: ch.IID}] = ch.Value
 		}
@@ -410,66 +420,40 @@ func (e *hkThermostat) applyValues(vals map[CharID]any) {
 
 func (e *hkThermostat) applyValuesLocked(vals map[CharID]any) bool {
 	changed := false
-	if e.curTemp != nil {
-		if v, ok := vals[*e.curTemp]; ok {
+	setF := func(id *CharID, dst **float64) {
+		if id == nil {
+			return
+		}
+		if v, ok := vals[*id]; ok {
 			if f, ok := toFloat64(v); ok {
-				e.AttrNativeCurrentTemperature = &f
+				*dst = &f
 				changed = true
 			}
 		}
 	}
-	if e.tgtTemp != nil {
-		if v, ok := vals[*e.tgtTemp]; ok {
-			if f, ok := toFloat64(v); ok {
-				e.AttrNativeTargetTemperature = &f
+	setI := func(id *CharID, dst **int) {
+		if id == nil {
+			return
+		}
+		if v, ok := vals[*id]; ok {
+			if i, ok := toInt(v); ok {
+				*dst = &i
 				changed = true
 			}
 		}
 	}
-	if e.coolThr != nil {
-		if v, ok := vals[*e.coolThr]; ok {
-			if f, ok := toFloat64(v); ok {
-				e.AttrNativeTargetTemperatureHigh = &f
-				changed = true
-			}
-		}
-	}
-	if e.heatThr != nil {
-		if v, ok := vals[*e.heatThr]; ok {
-			if f, ok := toFloat64(v); ok {
-				e.AttrNativeTargetTemperatureLow = &f
-				changed = true
-			}
-		}
-	}
+	setF(e.curTemp, &e.AttrNativeCurrentTemperature)
+	setF(e.tgtTemp, &e.tgtV)
+	setF(e.heatThr, &e.heatV)
+	setF(e.coolThr, &e.coolV)
+	setI(e.tgtMode, &e.modeV)
+	setI(e.curMode, &e.actV)
+	setI(e.curFan, &e.fanStV)
 	if e.curHum != nil {
 		if v, ok := vals[*e.curHum]; ok {
 			if f, ok := toFloat64(v); ok {
 				e.AttrCurrentHumidity = f
 				changed = true
-			}
-		}
-	}
-	if e.tgtMode != nil {
-		if v, ok := vals[*e.tgtMode]; ok {
-			if i, ok := toInt(v); ok {
-				if m, ok := hkModeToHA[i]; ok {
-					e.AttrHVACMode = &m
-					changed = true
-				}
-			}
-		}
-	}
-	if e.curMode != nil {
-		if v, ok := vals[*e.curMode]; ok {
-			if i, ok := toInt(v); ok {
-				if act, ok := hkActionToHA[i]; ok {
-					if act == "idle" && e.AttrHVACMode != nil && *e.AttrHVACMode == climate.HVACOff {
-						act = "off"
-					}
-					e.AttrHVACAction = &act
-					changed = true
-				}
 			}
 		}
 	}
@@ -485,7 +469,73 @@ func (e *hkThermostat) applyValuesLocked(vals map[CharID]any) bool {
 			}
 		}
 	}
+	if changed {
+		e.derive()
+	}
 	return changed
+}
+
+// hasRange is TARGET_TEMPERATURE_RANGE in supported_features.
+func (e *hkThermostat) hasRange() bool { return e.heatThr != nil && e.coolThr != nil }
+
+// mode is hvac_mode ("" when the target state is unknown).
+func (e *hkThermostat) mode() string {
+	if e.modeV == nil {
+		return ""
+	}
+	return hkModeToHA[*e.modeV]
+}
+
+// derive is HomeKitClimateEntity's mode-dependent properties: the single
+// target in heat/cool (or heat_cool without a range), the thresholds in
+// heat_cool, min/max_temp from the characteristic in use, and hvac_action.
+func (e *hkThermostat) derive() {
+	mode := e.mode()
+	rangeMode := mode == climate.HVACHeatCool && e.hasRange()
+	e.AttrNativeTargetTemperature = nil
+	e.AttrNativeTargetTemperatureLow = nil
+	e.AttrNativeTargetTemperatureHigh = nil
+	if mode != "" {
+		e.AttrHVACMode = &mode
+	}
+	switch {
+	case rangeMode:
+		e.AttrNativeTargetTemperatureLow = e.heatV
+		e.AttrNativeTargetTemperatureHigh = e.coolV
+	case mode == climate.HVACHeat || mode == climate.HVACCool || mode == climate.HVACHeatCool:
+		e.AttrNativeTargetTemperature = e.tgtV
+	}
+	minT, maxT := e.tgtMin, e.tgtMax
+	if rangeMode {
+		minT, maxT = e.heatMin, e.coolMax
+	} else if mode != climate.HVACHeat && mode != climate.HVACCool && mode != climate.HVACHeatCool {
+		minT, maxT = nil, nil
+	}
+	e.AttrMinTemp, e.AttrMaxTemp = entity.Opt[float64]{}, entity.Opt[float64]{}
+	if minT != nil {
+		e.AttrMinTemp = entity.Set(*minT)
+	}
+	if maxT != nil {
+		e.AttrMaxTemp = entity.Set(*maxT)
+	}
+
+	var act *string
+	if e.actV != nil {
+		if a, ok := hkActionToHA[*e.actV]; ok {
+			act = &a
+		}
+	}
+	switch {
+	case act != nil && *act == "idle" && e.curFan != nil && e.fanStV != nil && *e.fanStV == 2:
+		// An idle device with an active fan (ecobee) shows the fan.
+		fan := "fan"
+		act = &fan
+	case mode == climate.HVACOff:
+		// Off must be idle (Eve radiator valves report heating).
+		idle := "idle"
+		act = &idle
+	}
+	e.AttrHVACAction = act
 }
 
 func (e *hkThermostat) writeState() {
@@ -510,30 +560,7 @@ func (e *hkThermostat) SetHVACMode(ctx context.Context, mode string) error {
 }
 
 func (e *hkThermostat) SetTemperature(ctx context.Context, kw *pyval.Dict) error {
-	var updates []CharValue
-
-	if v, ok := kw.GetStr(climate.AttrHVACMode); ok && e.tgtMode != nil {
-		if mode, ok := v.(string); ok && mode != "" {
-			if hkVal, ok := haModeToHK[mode]; ok {
-				updates = append(updates, CharValue{AID: e.tgtMode.AID, IID: e.tgtMode.IID, Value: hkVal})
-			}
-		}
-	}
-	if v, ok := kw.Get(climate.AttrTemperature); ok && e.tgtTemp != nil {
-		if f, ok := toFloat64(v); ok {
-			updates = append(updates, CharValue{AID: e.tgtTemp.AID, IID: e.tgtTemp.IID, Value: f})
-		}
-	}
-	if v, ok := kw.Get(climate.AttrTargetTempLow); ok && e.heatThr != nil {
-		if f, ok := toFloat64(v); ok {
-			updates = append(updates, CharValue{AID: e.heatThr.AID, IID: e.heatThr.IID, Value: f})
-		}
-	}
-	if v, ok := kw.Get(climate.AttrTargetTempHigh); ok && e.coolThr != nil {
-		if f, ok := toFloat64(v); ok {
-			updates = append(updates, CharValue{AID: e.coolThr.AID, IID: e.coolThr.IID, Value: f})
-		}
-	}
+	updates := e.temperatureUpdates(kw)
 	if len(updates) == 0 {
 		return nil
 	}
@@ -547,6 +574,51 @@ func (e *hkThermostat) SetTemperature(ctx context.Context, kw *pyval.Dict) error
 	}
 	e.applyValues(local)
 	return nil
+}
+
+// temperatureUpdates is async_set_temperature's characteristic payload: an
+// hvac_mode change, then the thresholds and target in heat_cool (target
+// defaulting to their midpoint), else the target alone.
+func (e *hkThermostat) temperatureUpdates(kw *pyval.Dict) []CharValue {
+	e.mu.Lock()
+	mode := e.mode()
+	e.mu.Unlock()
+	var updates []CharValue
+	if v, ok := kw.GetStr(climate.AttrHVACMode); ok && e.tgtMode != nil {
+		if m, ok := v.(string); ok && m != mode {
+			if hkVal, ok := haModeToHK[m]; ok {
+				mode = m
+				updates = append(updates, CharValue{AID: e.tgtMode.AID, IID: e.tgtMode.IID, Value: hkVal})
+			}
+		}
+	}
+	num := func(key string) *float64 {
+		if v, ok := kw.Get(key); ok {
+			if f, ok := toFloat64(v); ok {
+				return &f
+			}
+		}
+		return nil
+	}
+	temp, low, high := num(climate.AttrTemperature), num(climate.AttrTargetTempLow), num(climate.AttrTargetTempHigh)
+	put := func(id *CharID, f *float64) {
+		if id != nil && f != nil {
+			updates = append(updates, CharValue{AID: id.AID, IID: id.IID, Value: *f})
+		}
+	}
+	// As in HA, a 0 threshold is falsy and falls to the target branch.
+	if mode == climate.HVACHeatCool && e.hasRange() && low != nil && *low != 0 && high != nil && *high != 0 {
+		if temp == nil {
+			mid := (*low + *high) / 2
+			temp = &mid
+		}
+		put(e.heatThr, low)
+		put(e.coolThr, high)
+		put(e.tgtTemp, temp)
+	} else {
+		put(e.tgtTemp, temp)
+	}
+	return updates
 }
 
 func (e *hkThermostat) SetFanMode(ctx context.Context, mode string) error {
