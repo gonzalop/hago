@@ -4,10 +4,10 @@
 // check_config) and their setup (EntityComponent.async_setup).
 //
 // shortcut: of the YAML platforms, only scene's homeassistant, rest's,
-// statistics' and switch's light are set up. platform: template gets HA's
-// repair issue (the pinned release no longer sets it up); every other
-// integration's platform is reported as not supported, without its
-// PLATFORM_SCHEMA.
+// statistics', switch's light and group's entity platforms are set up.
+// platform: template gets HA's repair issue (the pinned release no longer
+// sets it up); every other integration's platform is reported as not
+// supported, without its PLATFORM_SCHEMA.
 package platforms
 
 import (
@@ -28,6 +28,7 @@ import (
 	"github.com/gonzalop/hago/internal/components/devicetracker"
 	"github.com/gonzalop/hago/internal/components/event"
 	"github.com/gonzalop/hago/internal/components/fan"
+	"github.com/gonzalop/hago/internal/components/group"
 	"github.com/gonzalop/hago/internal/components/humidifier"
 	"github.com/gonzalop/hago/internal/components/image"
 	"github.com/gonzalop/hago/internal/components/lawnmower"
@@ -190,6 +191,18 @@ func Check(c *config.Config, domain string) []Entry {
 			}
 		case e.Platform == switchcomp.Domain:
 			e.Kind = NoModule
+		case e.Platform == group.Domain && group.HasPlatform(domain):
+			pv, err := group.ValidatePlatform(domain, e.Config)
+			if err != nil {
+				e.Kind, e.Err = Invalid, err
+			} else {
+				e.Kind = Valid
+				e.Config = pv
+			}
+		case e.Platform == group.Domain && group.IsLegacyPlatform(domain):
+			e.Kind = Unsupported
+		case e.Platform == group.Domain:
+			e.Kind = NoModule
 		case e.Platform != templateDomain:
 			e.Kind = Unsupported
 		case !templatePlatforms[domain]:
@@ -342,6 +355,15 @@ func setupDomain(o Options, domain string) ([]string, error) {
 					return nil, err
 				}
 				if full := switchcomp.Domain + "." + light.Domain; !slices.Contains(comps, full) {
+					comps = append(comps, full)
+				}
+				continue
+			}
+			if e.Platform == group.Domain && group.HasPlatform(domain) {
+				if err := group.AddPlatform(context.Background(), o.Entities, domain, e.Config); err != nil {
+					return nil, err
+				}
+				if full := group.Domain + "." + domain; !slices.Contains(comps, full) {
 					comps = append(comps, full)
 				}
 				continue

@@ -28,7 +28,7 @@ var storageFields = []schema.Field{
 		schema.Range(schema.RangeOpts{Min: int64(0), Max: int64(text.MaxLengthState)}))),
 	schema.F(schema.Default("max", int64(100)), schema.All(schema.CoerceInt,
 		schema.Range(schema.RangeOpts{Min: int64(1), Max: int64(text.MaxLengthState)}))),
-	schema.F(schema.Optional("initial"), schema.String),
+	schema.F(schema.Default("initial", ""), schema.String),
 	schema.F(schema.Optional("icon"), schema.Icon),
 	schema.F(schema.Optional("unit_of_measurement"), schema.String),
 	schema.F(schema.Optional("pattern"), schema.String),
