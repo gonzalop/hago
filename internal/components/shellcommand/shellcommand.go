@@ -17,6 +17,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/config"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -67,6 +68,7 @@ func HasConfig(cfg *config.Config) bool {
 // Options configures Setup.
 type Options struct {
 	Hass      *core.Hass
+	Auth      *auth.Manager
 	Config    *config.Config
 	Templates *template.Env
 	Issues    *registry.IssueRegistry
@@ -102,7 +104,12 @@ func Setup(o Options) (*Integration, error) {
 		in.registerCommands(cmds)
 	}
 
-	if o.Hass != nil {
+	if o.Auth != nil {
+		o.Auth.RegisterAdminService(Domain, ServiceReload, nil, func(_ *core.ServiceCall) error {
+			in.Reload()
+			return nil
+		})
+	} else if o.Hass != nil {
 		o.Hass.Services.Register(Domain, ServiceReload, &core.Service{
 			Handler: func(_ context.Context, _ *core.ServiceCall) (*pyval.Dict, error) {
 				in.Reload()

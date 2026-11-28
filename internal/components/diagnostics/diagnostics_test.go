@@ -44,9 +44,22 @@ func TestDiagnosticsListGetAndDownload(t *testing.T) {
 	}
 
 	d := Setup(Options{
+		Hass:          h,
 		Registries:    reg,
 		ConfigEntries: entries,
 	})
+	if _, err := reg.Issues.GetOrCreate("sun", "sun_issue", registry.IssueCreate{
+		Severity:       registry.SeverityWarning,
+		TranslationKey: "sun_warn",
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := reg.Issues.GetOrCreate("other", "other_issue", registry.IssueCreate{
+		Severity:       registry.SeverityError,
+		TranslationKey: "other_err",
+	}); err != nil {
+		t.Fatal(err)
+	}
 	d.Register("sun", Platform{
 		ConfigEntry: func(_ context.Context, e *registry.ConfigEntry) (any, error) {
 			return map[string]any{"entry_id": e.EntryID}, nil
@@ -78,6 +91,34 @@ func TestDiagnosticsListGetAndDownload(t *testing.T) {
 	data, _ := body["data"].(map[string]any)
 	if data["entry_id"] != entry.EntryID {
 		t.Fatalf("data = %v", data)
+	}
+	haInfo, _ := body["home_assistant"].(map[string]any)
+	if haInfo["version"] == "" || haInfo["python_version"] == "" || haInfo["timezone"] == "" {
+		t.Fatalf("incomplete home_assistant info: %v", haInfo)
+	}
+	issues, _ := body["issues"].([]any)
+	if len(issues) != 1 {
+		t.Fatalf("issues = %v, want 1 sun issue", issues)
+	}
+	if iss, _ := issues[0].(map[string]any); iss["issue_id"] != "sun_issue" {
+		t.Fatalf("issue = %v, want sun_issue", iss)
+	}
+
+	redacted := RedactData(map[string]any{
+		"token":  "secret",
+		"empty":  "",
+		"nilval": nil,
+		"nested": map[string]any{"password": "pw", "ok": "keep"},
+		"list":   []any{map[string]any{"token": "s2"}},
+	}, "token", "password", "empty", "nilval").(map[string]any)
+	if redacted["token"] != Redacted || redacted["empty"] != "" || redacted["nilval"] != nil {
+		t.Fatalf("unexpected redaction: %v", redacted)
+	}
+	if redacted["nested"].(map[string]any)["password"] != Redacted || redacted["nested"].(map[string]any)["ok"] != "keep" {
+		t.Fatalf("unexpected nested redaction: %v", redacted["nested"])
+	}
+	if redacted["list"].([]any)[0].(map[string]any)["token"] != Redacted {
+		t.Fatalf("unexpected list redaction: %v", redacted["list"])
 	}
 
 	// Test device download.

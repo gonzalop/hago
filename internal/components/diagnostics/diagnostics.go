@@ -7,18 +7,18 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
-	"runtime"
 	"sort"
 	"strings"
 	"sync"
 
-	"github.com/gonzalop/hago/internal/compat"
 	"github.com/gonzalop/hago/internal/configentries"
+	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/metadata"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/schema"
+	"github.com/gonzalop/hago/internal/systeminfo"
 	"github.com/gonzalop/hago/internal/wsapi"
 )
 
@@ -41,6 +41,7 @@ type Platform struct {
 
 // Options configures the diagnostics integration.
 type Options struct {
+	Hass          *core.Hass
 	Registries    *registry.Registries
 	ConfigEntries *configentries.Manager
 	WS            *wsapi.API
@@ -225,18 +226,34 @@ func (d *Diagnostics) httpDownload(w http.ResponseWriter, r *http.Request) error
 		}
 	}
 
+	tz := "UTC"
+	if d.opts.Hass != nil && d.opts.Hass.TimeZone() != nil {
+		tz = d.opts.Hass.TimeZone().String()
+	}
+	sysInfo := json.RawMessage("{}")
+	if s, err := pyval.JSONDumps(systeminfo.Info(tz), pyval.JSONOptions{}); err == nil {
+		sysInfo = json.RawMessage(s)
+	}
+
+	issues := []any{}
+	if d.opts.Registries != nil && d.opts.Registries.Issues != nil {
+		for _, iss := range d.opts.Registries.Issues.List() {
+			if iss.Domain != entry.Domain {
+				continue
+			}
+			if s, err := pyval.JSONDumps(iss.ToJSON(), pyval.JSONOptions{}); err == nil {
+				issues = append(issues, json.RawMessage(s))
+			}
+		}
+	}
+
 	payload := map[string]any{
-		"home_assistant": map[string]any{
-			"installation_type": "hago",
-			"version":           compat.HAVersion,
-			"os_name":           runtime.GOOS,
-			"arch":              runtime.GOARCH,
-		},
+		"home_assistant":       sysInfo,
 		"custom_components":    map[string]any{},
 		"integration_manifest": manifest,
 		"setup_times":          map[string]any{},
 		"data":                 data,
-		"issues":               []any{},
+		"issues":               issues,
 	}
 
 	out, err := json.MarshalIndent(payload, "", "  ")
@@ -248,6 +265,84 @@ func (d *Diagnostics) httpDownload(w http.ResponseWriter, r *http.Request) error
 	w.WriteHeader(http.StatusOK)
 	_, _ = w.Write(out)
 	return nil
+}
+
+// RedactData recursively redacts keys in toRedact from maps, slices, *pyval.Dict,
+// and *pyval.List, matching HA's diagnostics.async_redact_data.
+// Nil values and empty strings are left untouched.
+func RedactData(data any, toRedact ...string) any {
+	if len(toRedact) == 0 || data == nil {
+		return data
+	}
+	redact := make(map[string]struct{}, len(toRedact))
+	for _, k := range toRedact {
+		redact[k] = struct{}{}
+	}
+	return redactValue(data, redact)
+}
+
+func redactValue(data any, redact map[string]struct{}) any {
+	switch v := data.(type) {
+	case map[string]any:
+		out := make(map[string]any, len(v))
+		for k, val := range v {
+			if val == nil {
+				out[k] = nil
+				continue
+			}
+			if s, ok := val.(string); ok && s == "" {
+				out[k] = ""
+				continue
+			}
+			if _, ok := redact[k]; ok {
+				out[k] = Redacted
+			} else {
+				out[k] = redactValue(val, redact)
+			}
+		}
+		return out
+	case *pyval.Dict:
+		if v == nil {
+			return nil
+		}
+		out := pyval.NewDict()
+		for i := range v.Len() {
+			k, val := v.At(i)
+			if val == nil {
+				_ = out.Set(k, nil)
+				continue
+			}
+			if s, ok := val.(string); ok && s == "" {
+				_ = out.Set(k, "")
+				continue
+			}
+			if ks, ok := k.(string); ok {
+				if _, hit := redact[ks]; hit {
+					_ = out.Set(k, Redacted)
+					continue
+				}
+			}
+			_ = out.Set(k, redactValue(val, redact))
+		}
+		return out
+	case []any:
+		out := make([]any, len(v))
+		for i, item := range v {
+			out[i] = redactValue(item, redact)
+		}
+		return out
+	case *pyval.List:
+		if v == nil {
+			return nil
+		}
+		items := make([]any, len(v.Items))
+		for i, item := range v.Items {
+			items[i] = redactValue(item, redact)
+		}
+		return pyval.NewList(items...)
+	default:
+		return data
+	}
 }
 
 func sanitizeFilename(s string) string {

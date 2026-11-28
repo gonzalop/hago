@@ -55,6 +55,29 @@ func (a *Analytics) preferences() *pyval.Dict {
 	return out
 }
 
+func (a *Analytics) savePreferences(upd *pyval.Dict) (*pyval.Dict, error) {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	p, _ := a.data.GetStr("preferences")
+	stored, _ := p.(*pyval.Dict)
+	if stored == nil {
+		stored = pyval.NewDict()
+	}
+	stored = stored.Copy()
+	for i := range upd.Len() {
+		k, v := upd.At(i)
+		_ = stored.Set(k, v)
+	}
+	data := a.data.Copy()
+	_ = data.Set("preferences", stored)
+	_ = data.Set("onboarded", true)
+	if err := a.store.Save(data); err != nil {
+		return nil, err
+	}
+	a.data = data
+	return a.preferences(), nil
+}
+
 // Setup loads core.analytics and registers analytics and
 // analytics/preferences.
 //
@@ -88,28 +111,21 @@ func Setup(h *core.Hass, ws *wsapi.API, ce *configentries.Manager) (*Analytics, 
 		schema.F(schema.Default("preferences", pyval.NewDict()), prefs.Validate),
 	}, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
 		upd, _ := m.Get("preferences").(*pyval.Dict)
-		a.mu.Lock()
-		defer a.mu.Unlock()
-		p, _ := a.data.GetStr("preferences")
-		stored, _ := p.(*pyval.Dict)
-		if stored == nil {
-			stored = pyval.NewDict()
-		}
-		stored = stored.Copy()
-		for i := range upd.Len() {
-			k, v := upd.At(i)
-			_ = stored.Set(k, v)
-		}
-		data := a.data.Copy()
-		_ = data.Set("preferences", stored)
-		_ = data.Set("onboarded", true)
-		if err := a.store.Save(data); err != nil {
+		res, err := a.savePreferences(upd)
+		if err != nil {
 			return err
 		}
-		a.data = data
-		c.SendResult(m.ID, pyval.DictOf("preferences", a.preferences()))
+		c.SendResult(m.ID, pyval.DictOf("preferences", res))
 		return nil
 	}})
+	_, _ = h.Bus.Listen("labs_updated", func(ev *core.Event) {
+		enabled, _ := ev.Data.GetStr("enabled")
+		_, _ = a.savePreferences(pyval.DictOf("snapshots", enabled == true))
+	}, func(d *pyval.Dict) bool {
+		dom, _ := d.GetStr("domain")
+		key, _ := d.GetStr("preview_feature")
+		return dom == Domain && key == "snapshots"
+	})
 	if ce != nil {
 		ce.Register(&configentries.Integration{Domain: Domain, SingleConfigEntry: true,
 			Flow:  &configentries.Flow{Version: 1, MinorVersion: 1, New: newFlow},

@@ -4,6 +4,8 @@ package systemlog
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
 	"log/slog"
 	"path"
 	"runtime"
@@ -14,6 +16,7 @@ import (
 	"time"
 
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/metadata"
 	"github.com/gonzalop/hago/internal/pyre"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
@@ -75,6 +78,21 @@ type LevelPolicy interface {
 	Min() slog.Level
 }
 
+const (
+	rawBacklogLines    = 1000
+	wsConnectionLogger = "homeassistant.components.websocket_api.http.connection"
+)
+
+type rawLine struct {
+	logger string
+	line   string
+}
+
+type rawSub struct {
+	loggers []string
+	send    func([]string)
+}
+
 // Store is DedupStore: entries by (logger, file, line), most recent last.
 type Store struct {
 	mu      sync.Mutex
@@ -87,6 +105,11 @@ type Store struct {
 	filters atomic.Pointer[map[string][]*pyre.Regexp]
 	// levels is the optional per-logger level policy.
 	levels atomic.Pointer[LevelPolicy]
+	// rawMu guards the raw log ring buffer and raw stream subscribers.
+	rawMu     sync.Mutex
+	rawBuf    []rawLine
+	rawSubs   map[uint64]rawSub
+	rawNextID uint64
 }
 
 // SetLevelPolicy installs a per-logger level policy on the store's handlers.
@@ -277,6 +300,7 @@ func (h *Handler) Handle(ctx context.Context, r slog.Record) error {
 	if h.store.filtered(name, msg) {
 		return nil
 	}
+	h.store.appendRaw(name, levelName(r.Level), msg, r.Time)
 	if r.Level >= slog.LevelWarn {
 		file, line := source(r.PC)
 		h.store.add(name, file, line, levelName(r.Level), msg, r.Time)
@@ -326,13 +350,90 @@ func source(pc uintptr) (string, int) {
 	return file, f.Line
 }
 
+func matchesLoggers(name string, loggers []string) bool {
+	if len(loggers) == 0 {
+		return true
+	}
+	for _, lg := range loggers {
+		if name == lg || strings.HasPrefix(name, lg+".") {
+			return true
+		}
+	}
+	return false
+}
+
+func (s *Store) appendRaw(name, level, msg string, at time.Time) {
+	if name == wsConnectionLogger || strings.HasPrefix(name, wsConnectionLogger+".") {
+		return
+	}
+	if at.IsZero() {
+		at = time.Now()
+	}
+	line := fmt.Sprintf("%s %s [%s] %s", at.Format("2006-01-02 15:04:05.000"), level, name, msg)
+	s.rawMu.Lock()
+	s.rawBuf = append(s.rawBuf, rawLine{logger: name, line: line})
+	if len(s.rawBuf) > rawBacklogLines {
+		s.rawBuf = s.rawBuf[len(s.rawBuf)-rawBacklogLines:]
+	}
+	var toNotify []func([]string)
+	for _, sub := range s.rawSubs {
+		if matchesLoggers(name, sub.loggers) {
+			toNotify = append(toNotify, sub.send)
+		}
+	}
+	s.rawMu.Unlock()
+	for _, fn := range toNotify {
+		fn([]string{line})
+	}
+}
+
+func (s *Store) subscribeRaw(loggers []string, send func([]string)) ([]string, func()) {
+	s.rawMu.Lock()
+	if s.rawSubs == nil {
+		s.rawSubs = map[uint64]rawSub{}
+	}
+	s.rawNextID++
+	id := s.rawNextID
+	s.rawSubs[id] = rawSub{loggers: loggers, send: send}
+	backlog := make([]string, 0, len(s.rawBuf))
+	for _, rl := range s.rawBuf {
+		if matchesLoggers(rl.logger, loggers) {
+			backlog = append(backlog, rl.line)
+		}
+	}
+	s.rawMu.Unlock()
+	return backlog, func() {
+		s.rawMu.Lock()
+		delete(s.rawSubs, id)
+		s.rawMu.Unlock()
+	}
+}
+
+func integrationRawLoggers(domain string) ([]string, bool) {
+	raw, ok := metadata.File(domain, "manifest.json")
+	if !ok {
+		return nil, false
+	}
+	loggers := []string{"homeassistant.components." + domain}
+	var m struct {
+		Loggers []string `json:"loggers"`
+	}
+	if json.Unmarshal(raw, &m) == nil {
+		for _, lg := range m.Loggers {
+			if lg != "" && !slices.Contains(loggers, lg) {
+				loggers = append(loggers, lg)
+			}
+		}
+	}
+	return loggers, true
+}
+
 // Setup applies the validated section (ConfigSchema; nil for the
-// defaults) and registers system_log/list and the clear and write
-// services.
+// defaults) and registers system_log/list, system_log/subscribe_raw, and
+// the clear and write services.
 //
-// shortcut: no raw log stream (system_log/subscribe_raw_logs); Go errors
-// carry no traceback, so exception is always empty. The store keeps what
-// was logged before Setup (HA's handler starts at setup).
+// shortcut: Go errors carry no traceback, so exception is always empty.
+// The store keeps what was logged before Setup (HA's handler starts at setup).
 func Setup(h *core.Hass, store *Store, ws *wsapi.API, conf *pyval.Dict) {
 	if conf == nil {
 		v, _ := ConfigSchema(pyval.NewDict())
@@ -348,6 +449,59 @@ func Setup(h *core.Hass, store *Store, ws *wsapi.API, conf *pyval.Dict) {
 		c.SendResult(m.ID, store.list())
 		return nil
 	}})
+	ws.Register(&wsapi.Command{
+		Type:  "system_log/subscribe_raw",
+		Admin: true,
+		Async: true,
+		Fields: []schema.Field{
+			schema.F(schema.Optional("integration"), schema.Str),
+		},
+		Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
+			var loggers []string
+			if dom := m.Str("integration"); dom != "" {
+				lgs, ok := integrationRawLoggers(dom)
+				if !ok {
+					c.SendError(m.ID, wsapi.ErrNotFound, "Integration not found")
+					return nil
+				}
+				loggers = lgs
+			}
+			var mu sync.Mutex
+			collecting := true
+			var pending []string
+			sendLines := func(lines []string) {
+				if len(lines) == 0 {
+					return
+				}
+				items := make([]any, len(lines))
+				for i, l := range lines {
+					items[i] = l
+				}
+				c.SendEvent(m.ID, pyval.NewList(items...))
+			}
+			backlog, unsub := store.subscribeRaw(loggers, func(lines []string) {
+				mu.Lock()
+				if collecting {
+					pending = append(pending, lines...)
+					mu.Unlock()
+					return
+				}
+				mu.Unlock()
+				sendLines(lines)
+			})
+			c.Subscribe(m.ID, unsub)
+			c.SendResult(m.ID, nil)
+			mu.Lock()
+			initial := append(backlog, pending...)
+			pending = nil
+			collecting = false
+			mu.Unlock()
+			if len(initial) > 0 {
+				sendLines(initial)
+			}
+			return nil
+		},
+	})
 	clearSchema := schema.NewDict(schema.PreventExtra)
 	h.Services.Register(Domain, "clear", &core.Service{
 		Schema: func(d *pyval.Dict) (*pyval.Dict, error) {

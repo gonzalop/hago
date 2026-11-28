@@ -801,6 +801,7 @@ func Start(o Options) (*Instance, error) {
 		if shellcommand.HasConfig(yamlCfg) {
 			if scInt, err := shellcommand.Setup(shellcommand.Options{
 				Hass:      h,
+				Auth:      am,
 				Config:    yamlCfg,
 				Templates: templates,
 				Issues:    reg.Issues,
@@ -904,6 +905,7 @@ func Start(o Options) (*Instance, error) {
 		}
 		search.Setup(searchOpts)
 		diagnostics.Setup(diagnostics.Options{
+			Hass:          h,
 			Registries:    reg,
 			ConfigEntries: entries,
 			WS:            in.WS,
