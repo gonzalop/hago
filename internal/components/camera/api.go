@@ -134,6 +134,16 @@ func (a *api) image(w http.ResponseWriter, r *http.Request, cam Camera) error {
 func (a *api) mjpeg(w http.ResponseWriter, r *http.Request, cam Camera) error {
 	s, ok := r.URL.Query()["interval"]
 	if !ok {
+		if streamer, ok := cam.(MJPEGStreamer); ok {
+			handled, err := streamer.HandleMJPEGStream(w, r)
+			if err != nil && a.log != nil {
+				a.log.Debug("Error while writing MJPEG stream", "entity_id", cam.EntityBase().EntityID(), "error", err)
+			}
+			if !handled {
+				return &httpapi.StatusError{Code: http.StatusBadGateway}
+			}
+			return nil
+		}
 		stillStream(w, r, cam, cam.FrameInterval())
 		return nil
 	}

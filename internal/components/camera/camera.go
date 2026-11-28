@@ -14,6 +14,7 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"errors"
+	"net/http"
 	"slices"
 	"strings"
 	"sync"
@@ -97,6 +98,13 @@ type TurnOner interface{ TurnOn(context.Context) error }
 
 // TurnOffer is a camera with async_turn_off.
 type TurnOffer interface{ TurnOff(context.Context) error }
+
+// MJPEGStreamer is an optional interface for cameras that serve a native
+// MJPEG stream (Camera.handle_async_mjpeg_stream). Returning handled=false
+// (or an error before writing headers) produces 502 Bad Gateway.
+type MJPEGStreamer interface {
+	HandleMJPEGStream(w http.ResponseWriter, r *http.Request) (handled bool, err error)
+}
 
 // MotionEnabler is a camera with async_enable_motion_detection.
 type MotionEnabler interface{ EnableMotionDetection(context.Context) error }
