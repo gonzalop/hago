@@ -242,8 +242,19 @@ func (d *mysqlDialect) open() (*sql.DB, error) {
 	if err != nil {
 		return nil, err
 	}
-	return sql.OpenDB(c), nil
+	db := sql.OpenDB(c)
+	// SQLAlchemy's default QueuePool, which HA uses for MySQL: pool_size 5
+	// plus max_overflow 10. Bursts of frontend queries wait for a
+	// connection instead of exhausting the server's max_connections.
+	db.SetMaxOpenConns(mysqlPoolSize + mysqlMaxOverflow)
+	db.SetMaxIdleConns(mysqlPoolSize)
+	return db, nil
 }
+
+const (
+	mysqlPoolSize    = 5
+	mysqlMaxOverflow = 10
+)
 
 func (d *mysqlDialect) firstConnection(ctx context.Context, db *sql.DB) error {
 	var v string
