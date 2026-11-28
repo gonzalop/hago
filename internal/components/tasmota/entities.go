@@ -242,6 +242,8 @@ type tasmotaLight struct {
 
 	stateMu sync.Mutex
 	isOn    *bool
+	dimmer  float64
+	ct      float64
 }
 
 func newTasmotaLight(m *mqtt.MQTT, cfg *tasmotaConfig, idx int, single bool, ltype int) *tasmotaLight {
@@ -362,11 +364,13 @@ func (l *tasmotaLight) handleState(msg mqtt.Message) {
 		updated = true
 	}
 	if dim, ok := toFloat(m["Dimmer"]); ok {
+		l.dimmer = dim
 		b := int64(math.Round((dim / tasmotaBrightnessMax) * haBrightnessMax))
 		l.AttrBrightness = &b
 		updated = true
 	}
 	if ct, ok := toFloat(m["CT"]); ok && ct > 0 {
+		l.ct = ct
 		k := int64(math.Round(1_000_000.0 / ct))
 		l.AttrColorTempKelvin = &k
 		updated = true
@@ -416,27 +420,135 @@ func scaleBrightnessToTasmota(haBrightness int64) int64 {
 	return v
 }
 
+// transitionSpeed computes Tasmota's Speed2 value (1..40, in 0.5s units) for
+// a given transition duration in seconds, matching hatasmota.light.
+func (l *tasmotaLight) transitionSpeed(
+	cfg *tasmotaConfig,
+	transition float64,
+	targetDimmer float64,
+	hasDimmer bool,
+	targetCT float64,
+	hasCT bool,
+	hasColor bool,
+	turningOff bool,
+) int64 {
+	if cfg != nil && cfg.setOption("117") == 1 {
+		return clampSpeed(math.Round(transition * 2))
+	}
+	l.stateMu.Lock()
+	curOn := l.isOn != nil && *l.isOn
+	curDim := l.dimmer
+	curCT := l.ct
+	l.stateMu.Unlock()
+	if !curOn {
+		curDim = 0
+	}
+
+	var delta float64
+	switch {
+	case turningOff:
+		delta = curDim / tasmotaBrightnessMax
+	case hasDimmer:
+		delta = math.Abs(targetDimmer-curDim) / tasmotaBrightnessMax
+	case hasCT:
+		minM, maxM := float64(ctMinMiredsDefault), float64(ctMaxMiredsDefault)
+		if cfg != nil && cfg.setOption("82") == 1 {
+			minM, maxM = float64(ctMinMiredsSO82), float64(ctMaxMiredsSO82)
+		}
+		if curCT == 0 {
+			curCT = minM
+		}
+		ctFrac := math.Abs(targetCT-curCT) / (maxM - minM)
+		dimFrac := curDim / tasmotaBrightnessMax
+		if dimFrac == 0 {
+			dimFrac = 1
+		}
+		delta = ctFrac * dimFrac
+	case hasColor:
+		delta = curDim / tasmotaBrightnessMax
+		if delta == 0 {
+			delta = 1
+		}
+	default:
+		if curDim > 0 {
+			delta = curDim / tasmotaBrightnessMax
+		} else {
+			delta = 1
+		}
+	}
+	if delta <= 0 {
+		return 1
+	}
+	return clampSpeed(math.Round(transition * 2 / delta))
+}
+
+func clampSpeed(v float64) int64 {
+	s := int64(v)
+	if s < 1 {
+		return 1
+	}
+	if s > 40 {
+		return 40
+	}
+	return s
+}
+
+func formatNoDelayBacklog(cmds []string) string {
+	parts := make([]string, 0, len(cmds))
+	for _, c := range cmds {
+		parts = append(parts, "NoDelay;"+c)
+	}
+	return strings.Join(parts, ";")
+}
+
 func (l *tasmotaLight) TurnOn(ctx context.Context, params *pyval.Dict) error {
 	cfg := l.base.config()
 	if cfg == nil {
 		return nil
 	}
 	var cmds []string
+	var (
+		hasTransition bool
+		transition    float64
+		hasDimmer     bool
+		targetDimmer  float64
+		hasCT         bool
+		targetCT      float64
+		hasColor      bool
+		zeroBright    bool
+	)
 	if params != nil {
+		if v, ok := params.Get(light.AttrTransition); ok && v != nil {
+			if t, ok := toFloat(v); ok && t >= 0 {
+				hasTransition = true
+				transition = t
+			}
+		}
 		if v, ok := params.Get(light.AttrBrightness); ok {
 			if b, ok := toInt64(v); ok {
-				cmds = append(cmds, fmt.Sprintf("Dimmer %d", scaleBrightnessToTasmota(b)))
+				hasDimmer = true
+				if b == 0 {
+					zeroBright = true
+					targetDimmer = 0
+				} else {
+					scaled := scaleBrightnessToTasmota(b)
+					targetDimmer = float64(scaled)
+					cmds = append(cmds, fmt.Sprintf("Dimmer %d", scaled))
+				}
 			}
 		}
 		if v, ok := params.Get(light.AttrColorTempKelvin); ok {
 			if k, ok := toFloat(v); ok && k > 0 {
 				mireds := int64(math.Round(1_000_000.0 / k))
+				hasCT = true
+				targetCT = float64(mireds)
 				cmds = append(cmds, fmt.Sprintf("CT %d", mireds))
 			}
 		}
 		if v, ok := params.Get(light.AttrHSColor); ok {
 			if hs, ok := extractFloatPair(v); ok {
-				cmds = append(cmds, fmt.Sprintf("HSBColor1 %.0f", hs[0]), fmt.Sprintf("HSBColor2 %.0f", hs[1]))
+				hasColor = true
+				cmds = append(cmds, fmt.Sprintf("HsbColor1 %.0f", hs[0]), fmt.Sprintf("HsbColor2 %.0f", hs[1]))
 			}
 		}
 		if v, ok := params.Get(light.AttrWhite); ok {
@@ -455,6 +567,29 @@ func (l *tasmotaLight) TurnOn(ctx context.Context, params *pyval.Dict) error {
 			}
 		}
 	}
+	if hasTransition {
+		var tcmds []string
+		if transition == 0 {
+			tcmds = append(tcmds, "Fade2 0")
+		} else {
+			speed := l.transitionSpeed(cfg, transition, targetDimmer, hasDimmer, targetCT, hasCT, hasColor, zeroBright)
+			tcmds = append(tcmds, "Fade2 1", fmt.Sprintf("Speed2 %d", speed))
+		}
+		if zeroBright {
+			tcmds = append(tcmds, fmt.Sprintf("%s %s", powerKey(l.idx, l.single), cfg.stateOff()))
+		} else if len(cmds) == 0 {
+			tcmds = append(tcmds, fmt.Sprintf("%s %s", powerKey(l.idx, l.single), cfg.stateOn()))
+		} else if hasDimmer && !hasCT && !hasColor && len(cmds) == 1 {
+			tcmds = append(tcmds, cmds...)
+		} else {
+			tcmds = append(tcmds, fmt.Sprintf("%s %s", powerKey(l.idx, l.single), cfg.stateOn()))
+			tcmds = append(tcmds, cmds...)
+		}
+		return l.base.publish(ctx, "Backlog", formatNoDelayBacklog(tcmds))
+	}
+	if zeroBright {
+		return l.base.publish(ctx, powerKey(l.idx, l.single), cfg.stateOff())
+	}
 	if len(cmds) == 0 {
 		return l.base.publish(ctx, powerKey(l.idx, l.single), cfg.stateOn())
 	}
@@ -462,10 +597,25 @@ func (l *tasmotaLight) TurnOn(ctx context.Context, params *pyval.Dict) error {
 	return l.base.publish(ctx, "Backlog", strings.Join(cmds, "; "))
 }
 
-func (l *tasmotaLight) TurnOff(ctx context.Context, _ *pyval.Dict) error {
+func (l *tasmotaLight) TurnOff(ctx context.Context, params *pyval.Dict) error {
 	cfg := l.base.config()
 	if cfg == nil {
 		return nil
+	}
+	if params != nil {
+		if v, ok := params.Get(light.AttrTransition); ok && v != nil {
+			if t, ok := toFloat(v); ok && t >= 0 {
+				var tcmds []string
+				if t == 0 {
+					tcmds = append(tcmds, "Fade2 0")
+				} else {
+					speed := l.transitionSpeed(cfg, t, 0, false, 0, false, false, true)
+					tcmds = append(tcmds, "Fade2 1", fmt.Sprintf("Speed2 %d", speed))
+				}
+				tcmds = append(tcmds, fmt.Sprintf("%s %s", powerKey(l.idx, l.single), cfg.stateOff()))
+				return l.base.publish(ctx, "Backlog", formatNoDelayBacklog(tcmds))
+			}
+		}
 	}
 	return l.base.publish(ctx, powerKey(l.idx, l.single), cfg.stateOff())
 }
@@ -635,13 +785,29 @@ func (s *tasmotaSensor) handlePayload(payload []byte, path []string) {
 
 // --- Binary Sensor (Tasmota switch input) ---
 
+const (
+	switchModePushOn    = 13
+	switchModePushOnInv = 14
+)
+
+func switchModeOffDelay(cfg *tasmotaConfig, idx int) time.Duration {
+	if cfg != nil && idx >= 0 && idx < len(cfg.Switches) {
+		if cfg.Switches[idx] == switchModePushOn || cfg.Switches[idx] == switchModePushOnInv {
+			return time.Second
+		}
+	}
+	return 0
+}
+
 type tasmotaBinarySensor struct {
 	binarysensor.Entity
 	base tasmotaBase
 	idx  int
 
-	stateMu sync.Mutex
-	isOn    *bool
+	stateMu  sync.Mutex
+	isOn     *bool
+	offTimer *time.Timer
+	offDelay time.Duration
 }
 
 func newTasmotaBinarySensor(m *mqtt.MQTT, cfg *tasmotaConfig, idx int) *tasmotaBinarySensor {
@@ -655,7 +821,20 @@ func newTasmotaBinarySensor(m *mqtt.MQTT, cfg *tasmotaConfig, idx int) *tasmotaB
 	b.Attr.HasEntityName = entity.Set(true)
 	b.Attr.ShouldPoll = entity.Set(false)
 	b.Attr.DeviceInfo = b.base.deviceInfo()
+	b.configureFromConfig(cfg)
 	return b
+}
+
+func (b *tasmotaBinarySensor) configureFromConfig(cfg *tasmotaConfig) {
+	delay := switchModeOffDelay(cfg, b.idx)
+	b.stateMu.Lock()
+	b.offDelay = delay
+	b.stateMu.Unlock()
+	if delay > 0 {
+		b.Attr.ForceUpdate = entity.Set(true)
+	} else {
+		b.Attr.ForceUpdate = entity.Opt[bool]{}
+	}
 }
 
 func (b *tasmotaBinarySensor) Name() entity.Opt[*string] { return b.base.currentName() }
@@ -680,13 +859,23 @@ func (b *tasmotaBinarySensor) AddedToHass(context.Context) error {
 }
 
 func (b *tasmotaBinarySensor) WillRemoveFromHass(context.Context) error {
+	b.stateMu.Lock()
+	if b.offTimer != nil {
+		b.offTimer.Stop()
+		b.offTimer = nil
+	}
+	b.stateMu.Unlock()
 	b.base.stopAll()
 	return nil
 }
 
 func (b *tasmotaBinarySensor) subscribeTopics(cfg *tasmotaConfig) []func() {
 	var unsubs []func()
-	for _, topic := range []string{cfg.topicStatResult(), cfg.topicTeleSensor(), cfg.topicStatStatus(8), cfg.topicStatStatus(10)} {
+	topics := []string{cfg.topicStatResult()}
+	if switchModeOffDelay(cfg, b.idx) == 0 {
+		topics = append(topics, cfg.topicTeleSensor(), cfg.topicStatStatus(8), cfg.topicStatStatus(10))
+	}
+	for _, topic := range topics {
 		if u, err := b.base.mqtt.Subscribe(topic, 0, b.handleMessage); err == nil {
 			unsubs = append(unsubs, u)
 		}
@@ -734,6 +923,26 @@ func (b *tasmotaBinarySensor) handleMessage(msg mqtt.Message) {
 	}
 	b.stateMu.Lock()
 	b.isOn = &on
+	if b.offTimer != nil {
+		b.offTimer.Stop()
+		b.offTimer = nil
+	}
+	if on && b.offDelay > 0 {
+		var timer *time.Timer
+		timer = time.AfterFunc(b.offDelay, func() {
+			b.stateMu.Lock()
+			if b.offTimer != timer {
+				b.stateMu.Unlock()
+				return
+			}
+			b.offTimer = nil
+			off := false
+			b.isOn = &off
+			b.stateMu.Unlock()
+			writeEntityState(b)
+		})
+		b.offTimer = timer
+	}
 	b.stateMu.Unlock()
 	writeEntityState(b)
 }
@@ -892,6 +1101,7 @@ type tasmotaCover struct {
 
 	stateMu   sync.Mutex
 	pos       *int64
+	tiltPos   *int64
 	dir       int64
 	isClosed  *bool
 	isOpening *bool
@@ -909,9 +1119,34 @@ func newTasmotaCover(m *mqtt.MQTT, cfg *tasmotaConfig, idx int) *tasmotaCover {
 	c.Attr.HasEntityName = entity.Set(true)
 	c.Attr.ShouldPoll = entity.Set(false)
 	c.Attr.DeviceInfo = c.base.deviceInfo()
-	feats := int64(cover.FeatureOpen | cover.FeatureClose | cover.FeatureStop | cover.FeatureSetPosition)
-	c.Attr.SupportedFeatures = &feats
+	c.configureFromConfig(cfg)
 	return c
+}
+
+func (c *tasmotaCover) tiltConfig(cfg *tasmotaConfig) (minTilt, maxTilt int, ok bool) {
+	if cfg == nil || c.idx < 0 || c.idx >= len(cfg.ShutterTilt) {
+		return 0, 0, false
+	}
+	entry := cfg.ShutterTilt[c.idx]
+	if len(entry) < 3 || entry[2] == 0 || entry[0] == entry[1] {
+		return 0, 0, false
+	}
+	return entry[0], entry[1], true
+}
+
+func (c *tasmotaCover) isInverted(cfg *tasmotaConfig) bool {
+	if cfg == nil || c.idx < 0 || c.idx >= len(cfg.ShutterOpts) {
+		return false
+	}
+	return (cfg.ShutterOpts[c.idx] & 1) != 0
+}
+
+func (c *tasmotaCover) configureFromConfig(cfg *tasmotaConfig) {
+	feats := int64(cover.FeatureOpen | cover.FeatureClose | cover.FeatureStop | cover.FeatureSetPosition)
+	if _, _, ok := c.tiltConfig(cfg); ok {
+		feats |= cover.FeatureOpenTilt | cover.FeatureCloseTilt | cover.FeatureStopTilt | cover.FeatureSetTiltPosition
+	}
+	c.Attr.SupportedFeatures = &feats
 }
 
 func (c *tasmotaCover) Name() entity.Opt[*string] { return c.base.currentName() }
@@ -953,8 +1188,15 @@ func (c *tasmotaCover) handleMessage(msg mqtt.Message) {
 	if !ok {
 		return
 	}
+	cfg := c.base.config()
+	inv := c.isInverted(cfg)
+	minT, maxT, hasTilt := c.tiltConfig(cfg)
+
 	c.stateMu.Lock()
 	if p, ok := toInt64(sh["Position"]); ok {
+		if inv {
+			p = 100 - p
+		}
 		c.pos = &p
 		c.AttrCurrentCoverPosition = p
 		closed := p == 0
@@ -962,6 +1204,9 @@ func (c *tasmotaCover) handleMessage(msg mqtt.Message) {
 		c.AttrIsClosed = &closed
 	}
 	if d, ok := toInt64(sh["Direction"]); ok {
+		if inv {
+			d = -d
+		}
 		c.dir = d
 		opening := d > 0
 		closing := d < 0
@@ -969,6 +1214,18 @@ func (c *tasmotaCover) handleMessage(msg mqtt.Message) {
 		c.isClosing = &closing
 		c.AttrIsOpening = &opening
 		c.AttrIsClosing = &closing
+	}
+	if hasTilt {
+		if rawTilt, ok := toFloat(sh["Tilt"]); ok {
+			pct := int64(math.Round((rawTilt - float64(minT)) * 100.0 / float64(maxT-minT)))
+			if pct < 0 {
+				pct = 0
+			} else if pct > 100 {
+				pct = 100
+			}
+			c.tiltPos = &pct
+			c.AttrCurrentCoverTiltPosition = pct
+		}
 	}
 	c.stateMu.Unlock()
 	writeEntityState(c)
@@ -998,5 +1255,40 @@ func (c *tasmotaCover) SetCoverPosition(ctx context.Context, params *pyval.Dict)
 	if !ok {
 		return nil
 	}
+	if c.isInverted(c.base.config()) {
+		pos = 100 - pos
+	}
 	return c.base.publish(ctx, fmt.Sprintf("ShutterPosition%d", c.idx+1), strconv.FormatInt(pos, 10))
+}
+
+func (c *tasmotaCover) OpenCoverTilt(ctx context.Context, _ *pyval.Dict) error {
+	return c.base.publish(ctx, fmt.Sprintf("ShutterTilt%d", c.idx+1), "OPEN")
+}
+
+func (c *tasmotaCover) CloseCoverTilt(ctx context.Context, _ *pyval.Dict) error {
+	return c.base.publish(ctx, fmt.Sprintf("ShutterTilt%d", c.idx+1), "CLOSE")
+}
+
+func (c *tasmotaCover) StopCoverTilt(ctx context.Context, _ *pyval.Dict) error {
+	return c.base.publish(ctx, fmt.Sprintf("ShutterStop%d", c.idx+1), "")
+}
+
+func (c *tasmotaCover) SetCoverTiltPosition(ctx context.Context, params *pyval.Dict) error {
+	if params == nil {
+		return nil
+	}
+	v, ok := params.Get("tilt_position")
+	if !ok {
+		return nil
+	}
+	tiltPct, ok := toFloat(v)
+	if !ok {
+		return nil
+	}
+	minT, maxT, hasTilt := c.tiltConfig(c.base.config())
+	if !hasTilt {
+		return nil
+	}
+	rawTilt := int64(math.Round(float64(minT) + tiltPct*float64(maxT-minT)/100.0))
+	return c.base.publish(ctx, fmt.Sprintf("ShutterTilt%d", c.idx+1), strconv.FormatInt(rawTilt, 10))
 }

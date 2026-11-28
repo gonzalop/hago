@@ -800,6 +800,10 @@ func (d *discovery) addComponent(p *discoveryPayload, e *configentries.Entry) {
 		d.m.handleDeviceAutomationDiscovery(p, e)
 		return
 	}
+	if p.hash.component == "tag" {
+		d.m.handleTagDiscovery(p, e)
+		return
+	}
 	if pl := d.m.platformHelper(p.hash.component); pl != nil {
 		pl.discovered(p)
 		return

@@ -154,6 +154,31 @@ func Register(o Options) {
 			ce.UnloadPlatforms(ctx, entry, tasmotaPlatforms)
 			return nil
 		},
+		RemoveDevice: func(ctx context.Context, entry *configentries.Entry, deviceID string) (bool, error) {
+			if o.Registries == nil || o.Registries.Devices == nil {
+				return false, nil
+			}
+			dev := o.Registries.Devices.Get(deviceID)
+			if dev == nil {
+				return false, nil
+			}
+			mu.Lock()
+			rt := runtimes[entry.EntryID]
+			mu.Unlock()
+			if rt != nil {
+				rt.mu.Lock()
+				disc := rt.disc
+				rt.mu.Unlock()
+				if disc != nil {
+					for _, conn := range dev.Connections {
+						if conn[0] == "mac" {
+							disc.clearDiscoveryTopic(ctx, conn[1])
+						}
+					}
+				}
+			}
+			return true, nil
+		},
 		Platforms: platforms,
 	})
 }
@@ -169,6 +194,8 @@ func (f *tasmotaFlow) Step(stepID string) flow.StepFunc {
 	switch stepID {
 	case "user":
 		return f.stepUser
+	case "mqtt":
+		return f.stepMQTT
 	case "config":
 		return f.stepConfig
 	case "confirm":
@@ -176,6 +203,36 @@ func (f *tasmotaFlow) Step(stepID string) flow.StepFunc {
 	default:
 		return nil
 	}
+}
+
+func (f *tasmotaFlow) stepMQTT(input *pyval.Dict) (*flow.Result, error) {
+	if len(f.cf.InProgress(false, nil)) > 0 || len(f.cf.CurrentEntries(nil)) > 0 {
+		dom := "homeassistant"
+		return f.cf.Abort("single_instance_allowed", nil, &dom), nil
+	}
+	uid := Domain
+	if _, err := f.cf.SetUniqueID(&uid, false); err != nil {
+		return nil, err
+	}
+	var topic, payload string
+	if input != nil {
+		if v, ok := input.GetStr("topic"); ok {
+			topic, _ = v.(string)
+		}
+		if v, ok := input.GetStr("payload"); ok {
+			switch p := v.(type) {
+			case string:
+				payload = p
+			case []byte:
+				payload = string(p)
+			}
+		}
+	}
+	if !strings.HasSuffix(topic, "/config") || payload == "" {
+		return f.cf.Abort("invalid_discovery_info", nil, nil), nil
+	}
+	f.prefix = DefaultPrefix
+	return f.stepConfirm(nil)
 }
 
 func (f *tasmotaFlow) stepUser(_ *pyval.Dict) (*flow.Result, error) {

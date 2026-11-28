@@ -52,6 +52,7 @@ type discovery struct {
 	mu      sync.Mutex
 	unsub   func()
 	devices map[string]*discoveredDevice // keyed by MAC
+	poller  *pollDeduper
 }
 
 func newDiscovery(
@@ -77,6 +78,7 @@ func newDiscovery(
 		log:       log,
 		platforms: platforms,
 		devices:   map[string]*discoveredDevice{},
+		poller:    newPollDeduper(),
 	}
 }
 
@@ -268,6 +270,26 @@ func (d *discovery) removeDevice(mac string) {
 	}
 }
 
+// clearDiscoveryTopic clears retained MQTT discovery topics for a discovered
+// Tasmota device when removed via the device registry.
+func (d *discovery) clearDiscoveryTopic(ctx context.Context, mac string) {
+	norm := normalizeMAC(mac)
+	d.mu.Lock()
+	var rawMAC string
+	for k := range d.devices {
+		if normalizeMAC(k) == norm {
+			rawMAC = k
+			break
+		}
+	}
+	d.mu.Unlock()
+	if rawMAC == "" || d.mqtt == nil {
+		return
+	}
+	_ = d.mqtt.Publish(ctx, d.prefix+"/"+rawMAC+"/config", nil, 0, true, nil)
+	_ = d.mqtt.Publish(ctx, d.prefix+"/"+rawMAC+"/sensors", nil, 0, true, nil)
+}
+
 func (d *discovery) removeEntityMap(m map[string]*discoveredEntity) {
 	for _, de := range m {
 		if p := d.platforms[de.domain]; p != nil {
@@ -357,6 +379,7 @@ func (d *discovery) buildConfigEntities(cfg *tasmotaConfig) map[string]*discover
 		case rlRelay:
 			if so30 {
 				l := newTasmotaLight(d.mqtt, cfg, i, singleRelay, lightTypeNone)
+				l.base.setPoll("STATE", "", d.poller)
 				uid := l.base.uniqueID
 				idx := i
 				out[uid] = &discoveredEntity{
@@ -368,6 +391,7 @@ func (d *discovery) buildConfigEntities(cfg *tasmotaConfig) map[string]*discover
 				}
 			} else {
 				sw := newTasmotaSwitch(d.mqtt, cfg, i, singleRelay)
+				sw.base.setPoll("STATE", "", d.poller)
 				uid := sw.base.uniqueID
 				idx := i
 				out[uid] = &discoveredEntity{
@@ -384,6 +408,7 @@ func (d *discovery) buildConfigEntities(cfg *tasmotaConfig) map[string]*discover
 				ltype = lightTypeDimmer
 			}
 			l := newTasmotaLight(d.mqtt, cfg, i, singleRelay, ltype)
+			l.base.setPoll("STATE", "", d.poller)
 			uid := l.base.uniqueID
 			idx := i
 			out[uid] = &discoveredEntity{
@@ -405,11 +430,13 @@ func (d *discovery) buildConfigEntities(cfg *tasmotaConfig) map[string]*discover
 	shutterCount := countShutters(cfg.Relays)
 	for i := range shutterCount {
 		c := newTasmotaCover(d.mqtt, cfg, i)
+		c.base.setPoll("STATUS", "10", d.poller)
 		uid := c.base.uniqueID
 		out[uid] = &discoveredEntity{
 			domain: cover.Domain,
 			entity: c,
 			update: func(nc *tasmotaConfig) {
+				c.configureFromConfig(nc)
 				c.base.updateConfig(nc, "")
 			},
 		}
@@ -421,12 +448,14 @@ func (d *discovery) buildConfigEntities(cfg *tasmotaConfig) map[string]*discover
 			continue
 		}
 		bs := newTasmotaBinarySensor(d.mqtt, cfg, i)
+		bs.base.setPoll("STATUS", "10", d.poller)
 		uid := bs.base.uniqueID
 		idx := i
 		out[uid] = &discoveredEntity{
 			domain: binarysensor.Domain,
 			entity: bs,
 			update: func(nc *tasmotaConfig) {
+				bs.configureFromConfig(nc)
 				bs.base.updateConfig(nc, nc.switchName(idx))
 			},
 		}
@@ -435,6 +464,7 @@ func (d *discovery) buildConfigEntities(cfg *tasmotaConfig) map[string]*discover
 	// Fan (iFan02/iFan03).
 	if cfg.IFan == 1 {
 		f := newTasmotaFan(d.mqtt, cfg)
+		f.base.setPoll("STATE", "", d.poller)
 		out[f.base.uniqueID] = &discoveredEntity{
 			domain: fan.Domain,
 			entity: f,
@@ -461,6 +491,7 @@ func (d *discovery) buildConfigEntities(cfg *tasmotaConfig) map[string]*discover
 			isRestartTime:   def.isRestartTime,
 		}
 		s := newTasmotaSensor(d.mqtt, cfg, spec)
+		s.base.setPoll("STATUS", strconv.Itoa(def.statusTopic), d.poller)
 		out[spec.uniqueID] = &discoveredEntity{
 			domain: sensor.Domain,
 			entity: s,
@@ -569,6 +600,7 @@ func (d *discovery) walkSensorNode(
 	default:
 		spec := buildTelemetrySensorSpec(cfg.MAC, u, path, val)
 		s := newTasmotaSensor(d.mqtt, cfg, spec)
+		s.base.setPoll("STATUS", "10", d.poller)
 		out[spec.uniqueID] = &discoveredEntity{
 			domain: sensor.Domain,
 			entity: s,

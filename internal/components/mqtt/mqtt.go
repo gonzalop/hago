@@ -129,6 +129,9 @@ type MQTT struct {
 
 	dtMu           sync.Mutex
 	deviceTriggers map[string]*mqttDeviceTrigger
+
+	tagMu sync.Mutex
+	tags  map[discoveryHash]*mqttTagScanner
 }
 
 // tracked is a subscriber and its subscription on the current client.
@@ -153,7 +156,8 @@ func Register(o Options) *MQTT {
 	m := &MQTT{o: o, hass: h, log: h.Log.With("logger", "homeassistant.components."+Domain),
 		started: make(chan struct{}), subs: map[*tracked]struct{}{},
 		helpers: map[string]*platformHelper{}, loaded: map[string]bool{}, connHooks: map[int]func(bool){},
-		deviceTriggers: map[string]*mqttDeviceTrigger{}}
+		deviceTriggers: map[string]*mqttDeviceTrigger{},
+		tags:           map[discoveryHash]*mqttTagScanner{}}
 	m.schemas = newSchemas(o.Template, m.log)
 	m.disc = newDiscovery(m)
 	m.debug = newDebugInfo()
@@ -182,6 +186,7 @@ func Register(o Options) *MQTT {
 				New: func(*configentries.SubentryFlow) flow.Handler { return flow.Steps{} }}}},
 		RemoveDevice: func(_ context.Context, _ *configentries.Entry, deviceID string) (bool, error) {
 			m.removeDeviceTriggers(deviceID)
+			m.removeDeviceTags(deviceID)
 			return true, nil
 		},
 		Platforms: m.platformSetups(),
@@ -401,6 +406,7 @@ func (m *MQTT) reportPlatforms() {
 // does not send the will; the subscribers wait for the next client.
 func (m *MQTT) unloadEntry(ctx context.Context, e *configentries.Entry) error {
 	m.disc.stop()
+	m.removeAllTags()
 	m.mu.Lock()
 	var loaded []string
 	for d := range m.loaded {

@@ -4,11 +4,56 @@ import (
 	"context"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/gonzalop/hago/internal/components/mqtt"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/registry"
 )
+
+type pollKey struct {
+	topic   string
+	payload string
+}
+
+// pollDeduper deduplicates concurrent status polls from multiple entities of
+// the same Tasmota device when LWT Online arrives.
+type pollDeduper struct {
+	mu   sync.Mutex
+	last map[pollKey]time.Time
+}
+
+func newPollDeduper() *pollDeduper {
+	return &pollDeduper{last: map[pollKey]time.Time{}}
+}
+
+func (p *pollDeduper) shouldPoll(topic, payload string) bool {
+	if p == nil {
+		return true
+	}
+	now := time.Now()
+	key := pollKey{topic: topic, payload: payload}
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if t, ok := p.last[key]; ok && now.Sub(t) < 100*time.Millisecond {
+		return false
+	}
+	p.last[key] = now
+	return true
+}
+
+func (p *pollDeduper) resetTopicPrefix(prefix string) {
+	if p == nil || prefix == "" {
+		return
+	}
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	for k := range p.last {
+		if strings.HasPrefix(k.topic, prefix) {
+			delete(p.last, k)
+		}
+	}
+}
 
 // tasmotaBase holds shared MQTT, device, and availability state for all
 // Tasmota entities.
@@ -26,6 +71,9 @@ type tasmotaBase struct {
 	connUnsub   func()
 	writeState  func()
 	resubscribe func()
+	pollCmd     string
+	pollPayload string
+	poller      *pollDeduper
 }
 
 func newTasmotaBase(m *mqtt.MQTT, cfg *tasmotaConfig, uniqueID, name string) tasmotaBase {
@@ -37,6 +85,31 @@ func newTasmotaBase(m *mqtt.MQTT, cfg *tasmotaConfig, uniqueID, name string) tas
 		cfg:        cfg,
 		mqttOnline: m != nil && m.Connected(),
 	}
+}
+
+func (b *tasmotaBase) setPoll(cmd, payload string, poller *pollDeduper) {
+	b.mu.Lock()
+	b.pollCmd = cmd
+	b.pollPayload = payload
+	b.poller = poller
+	b.mu.Unlock()
+}
+
+func (b *tasmotaBase) pollStatus() {
+	b.mu.Lock()
+	cfg := b.cfg
+	cmd := b.pollCmd
+	payload := b.pollPayload
+	poller := b.poller
+	b.mu.Unlock()
+	if b.mqtt == nil || cfg == nil || cmd == "" {
+		return
+	}
+	topic := cfg.topicCommand(cmd)
+	if !poller.shouldPoll(topic, payload) {
+		return
+	}
+	_ = b.mqtt.Publish(context.Background(), topic, []byte(payload), 0, false, nil)
 }
 
 func (b *tasmotaBase) deviceInfo() *registry.DeviceInfo {
@@ -103,14 +176,23 @@ func (b *tasmotaBase) startAvailability(writeState func(), extraSubs func(cfg *t
 			changed := b.mqttOnline != connected
 			b.mqttOnline = connected
 			ws := b.writeState
+			cfg := b.cfg
+			poller := b.poller
 			b.mu.Unlock()
+			if !connected && cfg != nil {
+				poller.resetTopicPrefix(cfg.topicBase(0))
+			}
 			if changed && ws != nil {
 				ws()
 			}
 		})
 	}
+	cfg := b.cfg
 	b.mu.Unlock()
 	b.replaceSubs(extraSubs)
+	if cfg != nil && cfg.DeepSleep > 0 {
+		b.pollStatus()
+	}
 }
 
 func (b *tasmotaBase) replaceSubs(extraSubs func(cfg *tasmotaConfig) []func()) {
@@ -149,18 +231,29 @@ func (b *tasmotaBase) handleLWT(msg mqtt.Message) {
 	b.mu.Lock()
 	cfg := b.cfg
 	online := b.lwtOnline
+	gotOnline := false
+	gotOffline := false
 	if cfg != nil {
 		switch payload {
 		case cfg.stateOnline():
 			online = true
+			gotOnline = true
 		case cfg.stateOffline():
 			online = false
+			gotOffline = true
 		}
 	}
 	changed := online != b.lwtOnline
 	b.lwtOnline = online
 	ws := b.writeState
+	poller := b.poller
 	b.mu.Unlock()
+	if gotOffline && cfg != nil {
+		poller.resetTopicPrefix(cfg.topicBase(0))
+	}
+	if gotOnline {
+		b.pollStatus()
+	}
 	if changed && ws != nil {
 		ws()
 	}
