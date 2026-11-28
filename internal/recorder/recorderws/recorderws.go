@@ -7,6 +7,7 @@ package recorderws
 import (
 	"context"
 	"log/slog"
+	"sync"
 	"time"
 
 	"github.com/gonzalop/hago/internal/core"
@@ -32,9 +33,10 @@ type Options struct {
 }
 
 type api struct {
-	h   *core.Hass
-	r   *recorder.Recorder
-	log *slog.Logger
+	h     *core.Hass
+	r     *recorder.Recorder
+	log   *slog.Logger
+	usage *dbUsageCache
 }
 
 // Setup registers the commands (both async_setup).
@@ -42,11 +44,15 @@ func Setup(o Options) {
 	if o.Log == nil {
 		o.Log = o.Hass.Log
 	}
-	a := &api{h: o.Hass, r: o.Recorder, log: o.Log.With("logger", logger)}
+	a := &api{h: o.Hass, r: o.Recorder, log: o.Log.With("logger", logger), usage: &dbUsageCache{}}
 	reg := func(typ string, admin, async bool, h wsapi.Handler, fields ...schema.Field) {
 		o.WS.Register(&wsapi.Command{Type: typ, Fields: fields, Admin: admin, Async: async, Handler: h})
 	}
 	reg("recorder/info", false, true, a.info)
+	reg("recorder/database_usage", true, true, a.databaseUsage,
+		schema.F(schema.Default("refresh", false), schema.Bool))
+	reg("recorder/entity_options/get", true, false, a.getEntityOptions,
+		schema.F(schema.Required("entity_id"), strictEntityID))
 	reg("recorder/adjust_sum_statistics", true, true, a.adjustSumStatistics,
 		schema.F(schema.Required("statistic_id"), schema.Str),
 		schema.F(schema.Required("start_time"), schema.Str),
@@ -213,6 +219,117 @@ func (a *api) parseTime(s string) (time.Time, bool, error) {
 func (a *api) info(c *wsapi.Conn, m *wsapi.Msg) error {
 	a.r.WaitReady(context.Background())
 	c.SendResult(m.ID, a.r.Info())
+	return nil
+}
+
+const (
+	dbUsageCacheTime       = time.Hour
+	dbUsageRefreshInterval = time.Minute
+)
+
+type dbUsagePending struct {
+	done chan struct{}
+	res  *pyval.Dict
+	err  error
+}
+
+type dbUsageCache struct {
+	mu      sync.Mutex
+	usage   *pyval.Dict
+	genAt   time.Time
+	pending *dbUsagePending
+	expire  *time.Timer
+}
+
+func (c *dbUsageCache) get() any {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.usage == nil {
+		return nil
+	}
+	return c.usage
+}
+
+func (c *dbUsageCache) refresh(r *recorder.Recorder) (*pyval.Dict, error) {
+	c.mu.Lock()
+	if c.pending == nil {
+		if c.usage != nil && time.Since(c.genAt) < dbUsageRefreshInterval {
+			res := c.usage
+			c.mu.Unlock()
+			return res, nil
+		}
+		p := &dbUsagePending{done: make(chan struct{})}
+		c.pending = p
+		go func() {
+			u, err := r.DatabaseUsage(context.Background())
+			var d *pyval.Dict
+			if err == nil {
+				d = u.ToDict()
+			}
+			c.mu.Lock()
+			c.pending = nil
+			if err == nil {
+				c.usage = d
+				c.genAt = u.GeneratedAt
+				if c.expire != nil {
+					c.expire.Stop()
+				}
+				c.expire = time.AfterFunc(dbUsageCacheTime, func() {
+					c.mu.Lock()
+					c.usage = nil
+					c.expire = nil
+					c.mu.Unlock()
+				})
+			}
+			p.res, p.err = d, err
+			close(p.done)
+			c.mu.Unlock()
+		}()
+	}
+	p := c.pending
+	c.mu.Unlock()
+	<-p.done
+	return p.res, p.err
+}
+
+func (a *api) databaseUsage(c *wsapi.Conn, m *wsapi.Msg) error {
+	refresh, _ := m.Get("refresh").(bool)
+	if !refresh {
+		c.SendResult(m.ID, a.usage.get())
+		return nil
+	}
+	if !a.r.WaitReady(context.Background()) {
+		c.SendError(m.ID, "recorder_not_ready", "The recorder database is not available")
+		return nil
+	}
+	res, err := a.usage.refresh(a.r)
+	if err != nil {
+		return err
+	}
+	c.SendResult(m.ID, res)
+	return nil
+}
+
+func strictEntityID(v any) (any, error) {
+	s, ok := v.(string)
+	if !ok {
+		return nil, &schema.Invalid{Msg: "expected a string"}
+	}
+	if !core.ValidEntityID(s) {
+		return nil, &schema.Invalid{Msg: "Entity ID " + s + " is an invalid entity ID"}
+	}
+	return s, nil
+}
+
+func (a *api) getEntityOptions(c *wsapi.Conn, m *wsapi.Msg) error {
+	entityID := m.Str("entity_id")
+	var disabledBy any
+	if !a.r.IsEntityRecorded(entityID) {
+		disabledBy = "user"
+	}
+	out := pyval.NewDict()
+	_ = out.Set("recording_disabled_by", disabledBy)
+	c.SendResult(m.ID, out)
 	return nil
 }
 

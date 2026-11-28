@@ -477,6 +477,7 @@ func (r *Recorder) validateSchema() bool {
 			"or restore the database from a backup compatible with this version", *current, SchemaVersion), "logger", loggerCore)
 		return false
 	case *current < SchemaVersion:
+		// shortcut: schema migration from older recorder DB versions is not implemented yet; will be added in a future session.
 		r.log.Error(fmt.Sprintf("The database schema version %d is older than %d, the version hago supports: start "+
 			"Home Assistant %s once to upgrade the database, then start hago again", *current, SchemaVersion,
 			compat.HAVersion), "logger", loggerCore)
@@ -489,6 +490,7 @@ func (r *Recorder) validateSchema() bool {
 		return false
 	}
 	if len(pending) > 0 {
+		// shortcut: running pending recorder data migrations is not implemented yet; will be added in a future session.
 		r.log.Error(fmt.Sprintf("The database has unfinished data migrations (%s): start Home Assistant %s and "+
 			"let it finish them, then start hago again", strings.Join(pending, ", "), compat.HAVersion), "logger", loggerCore)
 		return false
