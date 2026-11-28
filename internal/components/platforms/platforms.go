@@ -3,10 +3,11 @@
 // validation (the platform part of async_process_component_config and
 // check_config) and their setup (EntityComponent.async_setup).
 //
-// shortcut: of the YAML platforms, only scene's homeassistant, rest's and
-// statistics' are set up. platform: template gets HA's repair issue (the
-// pinned release no longer sets it up); every other integration's platform
-// is reported as not supported, without its PLATFORM_SCHEMA.
+// shortcut: of the YAML platforms, only scene's homeassistant, rest's,
+// statistics' and switch's light are set up. platform: template gets HA's
+// repair issue (the pinned release no longer sets it up); every other
+// integration's platform is reported as not supported, without its
+// PLATFORM_SCHEMA.
 package platforms
 
 import (
@@ -179,6 +180,16 @@ func Check(c *config.Config, domain string) []Entry {
 			}
 		case e.Platform == statistics.Domain:
 			e.Kind = NoModule
+		case e.Platform == switchcomp.Domain && switchcomp.HasPlatform(domain):
+			pv, err := switchcomp.ValidateLightPlatform(e.Config)
+			if err != nil {
+				e.Kind, e.Err = Invalid, err
+			} else {
+				e.Kind = Valid
+				e.Config = pv
+			}
+		case e.Platform == switchcomp.Domain:
+			e.Kind = NoModule
 		case e.Platform != templateDomain:
 			e.Kind = Unsupported
 		case !templatePlatforms[domain]:
@@ -316,6 +327,21 @@ func setupDomain(o Options, domain string) ([]string, error) {
 					}
 				}
 				if full := statistics.Domain + "." + domain; !slices.Contains(comps, full) {
+					comps = append(comps, full)
+				}
+				continue
+			}
+			if domain == light.Domain && e.Platform == switchcomp.Domain {
+				if o.Entities.Component(switchcomp.Domain) == nil {
+					switchcomp.Setup(o.Entities)
+					if !slices.Contains(comps, switchcomp.Domain) {
+						comps = append(comps, switchcomp.Domain)
+					}
+				}
+				if err := switchcomp.AddLightPlatform(context.Background(), o.Entities, e.Config); err != nil {
+					return nil, err
+				}
+				if full := switchcomp.Domain + "." + light.Domain; !slices.Contains(comps, full) {
 					comps = append(comps, full)
 				}
 				continue

@@ -225,4 +225,24 @@ func TestSceneHassDomain(t *testing.T) {
 	}
 }
 
+func TestSwitchLightPlatform(t *testing.T) {
+	dir := t.TempDir()
+	yaml := "light:\n  - platform: switch\n    name: Tree Lights\n    entity_id: switch.tree\n  - platform: switch\n    entity_id: light.not_a_switch\nsensor:\n  - platform: switch\n"
+	if err := os.WriteFile(filepath.Join(dir, "configuration.yaml"), []byte(yaml), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	cfg, err := config.Load(dir, slog.New(&capture{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	lightEntries := platforms.Check(cfg, "light")
+	if len(lightEntries) != 2 || lightEntries[0].Kind != platforms.Valid || lightEntries[1].Kind != platforms.Invalid {
+		t.Fatalf("light entries %+v", lightEntries)
+	}
+	sensorEntries := platforms.Check(cfg, "sensor")
+	if len(sensorEntries) != 1 || sensorEntries[0].Kind != platforms.NoModule {
+		t.Fatalf("sensor entries %+v", sensorEntries)
+	}
+}
+
 func must(v any, _ bool) any { return v }
