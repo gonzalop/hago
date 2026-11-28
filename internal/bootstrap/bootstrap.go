@@ -871,12 +871,13 @@ func Start(o Options) (*Instance, error) {
 			in.Stop(context.Background())
 			return nil, err
 		}
-		repairs.Setup(repairs.Options{
+		rep := repairs.Setup(repairs.Options{
 			Hass:   h,
 			Issues: reg.Issues,
 			WS:     in.WS,
 			HTTP:   srv,
 		})
+		homeassistant.RegisterRepairs(rep, reg.Issues, entries)
 		brands.Setup(h, in.WS, brands.Options{
 			HTTP:      srv,
 			ConfigDir: o.ConfigDir,

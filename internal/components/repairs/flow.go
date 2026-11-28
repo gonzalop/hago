@@ -82,7 +82,7 @@ func (h repairsHooks) CreateFlow(f *flow.Flow, ctx *pyval.Dict, _ *pyval.Dict) (
 	if factory != nil {
 		return factory(f, issueID, issue.Data)
 	}
-	return confirmRepairFlow(f, h.r.issues, domain, issueID), nil
+	return ConfirmRepairFlow(f, h.r.issues, domain, issueID), nil
 }
 
 func (h repairsHooks) FinishFlow(f *flow.Flow, res *flow.Result) (*flow.Result, error) {
@@ -97,8 +97,8 @@ func (h repairsHooks) FinishFlow(f *flow.Flow, res *flow.Result) (*flow.Result, 
 
 func (repairsHooks) Removed(*flow.Flow) {}
 
-// confirmRepairFlow is ConfirmRepairFlow: init -> confirm form -> create_entry.
-func confirmRepairFlow(f *flow.Flow, issues *registry.IssueRegistry, domain, issueID string) flow.Handler {
+// ConfirmRepairFlow is ConfirmRepairFlow: init -> confirm form -> create_entry.
+func ConfirmRepairFlow(f *flow.Flow, issues *registry.IssueRegistry, domain, issueID string) flow.Handler {
 	confirm := func(input *pyval.Dict) (*flow.Result, error) {
 		if input != nil {
 			return f.CreateEntry(flow.EntryOpts{Data: pyval.NewDict()}), nil
