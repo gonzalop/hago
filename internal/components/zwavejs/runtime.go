@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log/slog"
 	"slices"
 	"strconv"
 	"sync"
@@ -247,6 +248,18 @@ func (r *EntryRuntime) setupDriver() error {
 		r.onNodeRemoved(ev)
 	}))
 
+	if r.z.o.Hass != nil && r.z.o.Hass.Bus != nil {
+		if unsubLog, err := r.z.o.Hass.Bus.Listen(core.EventLoggingChanged, func(*core.Event) {
+			level := "info"
+			if r.z.log != nil && r.z.log.Enabled(context.Background(), slog.LevelDebug) {
+				level = "debug"
+			}
+			_ = r.client.UpdateLogConfig(bg(), map[string]any{"level": level})
+		}, nil); err == nil {
+			r.addUnsub(unsubLog)
+		}
+	}
+
 	// Prune devices that are no longer known by the controller, unless connected to a
 	// different controller (home_id mismatch).
 	r.pruneStaleDevices()
@@ -270,6 +283,13 @@ func (r *EntryRuntime) pruneStaleDevices() {
 	for _, node := range r.driver.Controller.AllNodes() {
 		if dev := devReg.GetDeviceByIdentifier(GetDeviceIdentifier(homeID, node.NodeID), r.entry.EntryID); dev != nil {
 			known[dev.ID] = struct{}{}
+		}
+	}
+	if provEntries, err := r.client.GetProvisioningEntries(bg()); err == nil {
+		for _, raw := range provEntries {
+			if devID, _ := provisionedDeviceOf(raw); devID != "" {
+				known[devID] = struct{}{}
+			}
 		}
 	}
 	for _, dev := range devReg.ForConfigEntry(r.entry.EntryID) {

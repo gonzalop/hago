@@ -123,11 +123,31 @@ func (z *ZWaveJS) validateZWaveTrigger(_ *trigger.Env, cfg *pyval.Dict) (*pyval.
 		}
 		return cfg.Copy(), nil
 	case "zwave_js.event":
-		if _, has := opts.GetStr("event_source"); !has {
+		evSrcRaw, hasSrc := opts.GetStr("event_source")
+		if !hasSrc {
 			return nil, schema.Errorf("zwave_js.event requires event_source")
 		}
 		if _, has := opts.GetStr("event"); !has {
 			return nil, schema.Errorf("zwave_js.event requires event")
+		}
+		evSrc := pyval.Str(evSrcRaw)
+		devs := extractStringSlice(opts, "device_id")
+		ents := extractStringSlice(opts, "entity_id")
+		entryID := strFromDict(opts, "config_entry_id")
+		switch evSrc {
+		case "node":
+			if len(devs) == 0 && len(ents) == 0 {
+				return nil, schema.Errorf("Node event triggers must contain device_id or entity_id.")
+			}
+		case "controller", "driver":
+			if entryID == "" {
+				return nil, schema.Errorf("Non node event triggers must contain config_entry_id.")
+			}
+			if len(devs) > 0 || len(ents) > 0 {
+				return nil, schema.Errorf("Non node event triggers must not contain device_id or entity_id.")
+			}
+		default:
+			return nil, schema.Errorf(fmt.Sprintf("Invalid event_source %q", evSrc))
 		}
 		return cfg.Copy(), nil
 	default:
@@ -247,6 +267,38 @@ func (z *ZWaveJS) attachValueUpdatedTrigger(opts *pyval.Dict, plat string, actio
 	}, nil
 }
 
+func matchEventDataFilter(raw map[string]any, filterDict *pyval.Dict, partialMatch bool) bool {
+	if filterDict == nil {
+		return true
+	}
+	for i := range filterDict.Len() {
+		fk, fv := filterDict.At(i)
+		k := pyval.Str(fk)
+		actual, ok := raw[k]
+		if !ok {
+			return false
+		}
+		if partialMatch {
+			if actualMap, ok1 := actual.(map[string]any); ok1 {
+				if fvDict, ok2 := fv.(*pyval.Dict); ok2 {
+					for j := range fvDict.Len() {
+						k2, v2 := fvDict.At(j)
+						a2, exists := actualMap[pyval.Str(k2)]
+						if !exists || !looseValueEqual(a2, v2) {
+							return false
+						}
+					}
+					continue
+				}
+			}
+		}
+		if !looseValueEqual(actual, fv) {
+			return false
+		}
+	}
+	return true
+}
+
 func (z *ZWaveJS) attachEventTrigger(opts *pyval.Dict, plat string, action trigger.Action, info *trigger.Info) (func(), error) {
 	evSourceRaw, _ := opts.GetStr("event_source")
 	evSource := pyval.Str(evSourceRaw)
@@ -254,60 +306,72 @@ func (z *ZWaveJS) attachEventTrigger(opts *pyval.Dict, plat string, action trigg
 	evName := pyval.Str(evNameRaw)
 	evDataFilter, _ := opts.GetStr("event_data")
 	filterDict, _ := evDataFilter.(*pyval.Dict)
+	partialMatch, _ := dictBool(opts, "partial_dict_match")
 
-	nodes, err := z.resolveTargetNodes(opts)
-	if err != nil {
-		return nil, err
-	}
-	if len(nodes) == 0 {
-		return nil, fmt.Errorf("no nodes found for zwave_js.event trigger")
+	fire := func(ev client.Event, devID string, nodeID *int64) {
+		if !matchEventDataFilter(ev.Raw, filterDict, partialMatch) {
+			return
+		}
+		trigData := pyval.DictOf(
+			"platform", plat,
+			"event_source", evSource,
+			"event", evName,
+			"event_data", goToPyval(ev.Raw),
+		)
+		if devID != "" {
+			_ = trigData.Set("device_id", devID)
+		}
+		if nodeID != nil {
+			_ = trigData.Set("node_id", *nodeID)
+		}
+		if info != nil && info.Data != nil {
+			for i := range info.Data.Len() {
+				k, v := info.Data.At(i)
+				_ = trigData.Set(k, v)
+			}
+		}
+		action(pyval.DictOf("trigger", trigData), nil)
 	}
 
 	var unsubs []func()
-	for _, rn := range nodes {
-		node := rn.node
-		rt := rn.rt
+	switch evSource {
+	case "node":
+		nodes, err := z.resolveTargetNodes(opts)
+		if err != nil {
+			return nil, err
+		}
+		if len(nodes) == 0 {
+			return nil, fmt.Errorf("no nodes found for zwave_js.event trigger")
+		}
+		for _, rn := range nodes {
+			node := rn.node
+			rt := rn.rt
+			devID := z.deviceIDForNode(rt, node)
+			nid := int64(node.NodeID)
+			unsubs = append(unsubs, node.On(evName, func(ev client.Event) {
+				fire(ev, devID, &nid)
+			}))
+		}
+	case "controller", "driver":
+		entryID := strFromDict(opts, "config_entry_id")
+		z.mu.RLock()
+		rt := z.entries[entryID]
+		z.mu.RUnlock()
+		if rt == nil || rt.Driver() == nil {
+			return nil, fmt.Errorf("config entry %q not loaded for zwave_js.event trigger", entryID)
+		}
 		drv := rt.Driver()
-		devID := z.deviceIDForNode(rt, node)
-
-		handler := func(ev client.Event) {
-			if filterDict != nil {
-				for i := range filterDict.Len() {
-					fk, fv := filterDict.At(i)
-					k := pyval.Str(fk)
-					actual, ok := ev.Raw[k]
-					if !ok || !looseValueEqual(actual, fv) {
-						return
-					}
-				}
-			}
-			trigData := pyval.DictOf(
-				"platform", plat,
-				"device_id", devID,
-				"node_id", int64(node.NodeID),
-				"event_source", evSource,
-				"event", evName,
-				"event_data", goToPyval(ev.Raw),
-			)
-			if info != nil && info.Data != nil {
-				for i := range info.Data.Len() {
-					k, v := info.Data.At(i)
-					_ = trigData.Set(k, v)
-				}
-			}
-			action(pyval.DictOf("trigger", trigData), nil)
+		if evSource == "controller" {
+			unsubs = append(unsubs, drv.Controller.On(evName, func(ev client.Event) {
+				fire(ev, "", nil)
+			}))
+		} else {
+			unsubs = append(unsubs, drv.On(evName, func(ev client.Event) {
+				fire(ev, "", nil)
+			}))
 		}
-
-		switch evSource {
-		case "node":
-			unsubs = append(unsubs, node.On(evName, handler))
-		case "controller":
-			unsubs = append(unsubs, drv.Controller.On(evName, handler))
-		case "driver":
-			unsubs = append(unsubs, drv.On(evName, handler))
-		default:
-			return nil, fmt.Errorf("unsupported event_source %q", evSource)
-		}
+	default:
+		return nil, fmt.Errorf("unsupported event_source %q", evSource)
 	}
 	return func() {
 		for _, u := range unsubs {

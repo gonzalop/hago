@@ -238,7 +238,7 @@ func (f *configFlow) validateURL(wsURL string) (*client.VersionInfo, string) {
 		}
 		return nil, "cannot_connect"
 	}
-	if ver.MaxSchemaVersion < client.DefaultMinSchemaVersion {
+	if ver.MaxSchemaVersion < client.DefaultMinSchemaVersion || ver.MinSchemaVersion > client.DefaultMaxSchemaVersion {
 		return nil, "invalid_server_version"
 	}
 	return ver, ""

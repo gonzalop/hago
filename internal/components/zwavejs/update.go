@@ -5,13 +5,14 @@ import (
 	"fmt"
 	"sync"
 
+	"github.com/gonzalop/hago/internal/awesomeversion"
 	"github.com/gonzalop/hago/internal/components/update"
 	"github.com/gonzalop/hago/internal/components/zwavejs/client"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
 )
 
-const apiKeyFirmwareUpdateService = "home-assistant"
+const apiKeyFirmwareUpdateService = "2e39d98fc56386389fbb35e5a98fa1b44b9fdd8f971460303587cff408430d4cfcde6134"
 
 // zwaveFirmwareUpdateEntity represents a Z-Wave node's OTA firmware update entity.
 type zwaveFirmwareUpdateEntity struct {
@@ -38,8 +39,9 @@ func nodeSupportsFirmwareUpdate(rt *EntryRuntime, node *client.Node) bool {
 		if sdk == "" {
 			return false
 		}
-		newer, err := update.VersionIsNewer(sdk, "6.999.999")
-		return err == nil && newer
+		v, minV := awesomeversion.New(sdk), awesomeversion.New("6.50.0")
+		gt, err := v.Greater(minV)
+		return err == nil && (gt || v.Equal(minV))
 	}
 	for _, ep := range node.Endpoints {
 		for _, cc := range ep.CommandClasses {

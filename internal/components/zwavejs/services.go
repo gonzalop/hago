@@ -417,6 +417,11 @@ func (z *ZWaveJS) setValueOnNodes(ctx context.Context, data *pyval.Dict, nodes [
 		PropertyKey:  pk,
 	}
 
+	waitForResult := true
+	if waitVal, ok := dictBool(data, "wait_for_result"); ok {
+		waitForResult = waitVal
+	}
+
 	var errs []string
 	for _, rn := range nodes {
 		valForNode := newVal
@@ -425,6 +430,16 @@ func (z *ZWaveJS) setValueOnNodes(ctx context.Context, data *pyval.Dict, nodes [
 			if _, isStr := valForNode.(string); !isStr {
 				valForNode = fmt.Sprint(valForNode)
 			}
+		}
+		if !waitForResult {
+			nodeID := rn.node.NodeID
+			cli := rn.rt.client
+			go func() {
+				if _, err := cli.SetValue(context.Background(), nodeID, vid, valForNode, opts); err != nil {
+					z.log.Debug("zwave_js.set_value fire-and-forget failed", "node_id", nodeID, "error", err)
+				}
+			}()
+			continue
 		}
 		res, err := rn.rt.client.SetValue(ctx, rn.node.NodeID, vid, valForNode, opts)
 		if err != nil {
