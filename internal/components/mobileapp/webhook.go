@@ -414,7 +414,7 @@ func (m *MobileApp) whUpdateRegistration(w http.ResponseWriter, entry *configent
 	if m.NotifyReload != nil {
 		m.NotifyReload()
 	}
-	return webhookResponse(w, entry.Data(), http.StatusOK, safeRegistration(entry.Data()))
+	return webhookResponse(w, newReg, http.StatusOK, safeRegistration(newReg))
 }
 
 func (m *MobileApp) whEnableEncryption(w http.ResponseWriter, entry *configentries.Entry) error {

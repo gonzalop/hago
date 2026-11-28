@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"regexp"
 	"strconv"
 	"strings"
 	"sync"
@@ -85,6 +86,7 @@ func Setup(o Options) *Integration {
 		Domain:    Domain,
 		Setup:     in.setupEntry,
 		Unload:    in.unloadEntry,
+		Remove:    in.removeEntry,
 		Platforms: platMap,
 		Flow: &configentries.Flow{
 			Version: 1,
@@ -257,6 +259,10 @@ func (in *Integration) setupEntry(ctx context.Context, entry *configentries.Entr
 			in.log.Warn("initial event subscribe failed", "hkid", dev.uniqueID, "err", err)
 		}
 	}
+	// Run an initial characteristic poll so entities do not start with stale /accessories cache.
+	if err := dev.pollOnce(dialCtx, client); err != nil {
+		in.log.Warn("initial characteristic poll failed", "hkid", dev.uniqueID, "err", err)
+	}
 
 	in.mu.Lock()
 	in.devices[entry.EntryID] = dev
@@ -411,6 +417,27 @@ func (d *hkDevice) pollOnce(ctx context.Context, c *hapClient) error {
 	return nil
 }
 
+const maxPollFailuresUnavailable = 3
+
+func (in *Integration) removeEntry(ctx context.Context, entry *configentries.Entry) error {
+	pairing, err := pairingFromEntry(entry)
+	if err != nil || pairing.IOSPairingID == "" {
+		return nil
+	}
+	rmCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
+	c, err := dialHAP(rmCtx, pairing, nil)
+	if err != nil {
+		in.log.Debug("homekit_controller removeEntry dial skipped", "hkid", pairing.AccessoryPairingID, "err", err)
+		return nil
+	}
+	defer func() { _ = c.Close() }()
+	if err := c.RemovePairing(rmCtx, pairing.IOSPairingID); err != nil {
+		in.log.Warn("homekit_controller remove pairing failed", "hkid", pairing.AccessoryPairingID, "err", err)
+	}
+	return nil
+}
+
 func (d *hkDevice) runLoop() {
 	defer close(d.done)
 	baseBackoff := d.in.o.ReconnectBackoff
@@ -428,6 +455,7 @@ func (d *hkDevice) runLoop() {
 			backoff = baseBackoff
 			ticker := time.NewTicker(d.pollInterval)
 			disconnected := false
+			pollFailures := 0
 			for !disconnected {
 				select {
 				case <-d.ctx.Done():
@@ -438,9 +466,16 @@ func (d *hkDevice) runLoop() {
 					disconnected = true
 				case <-ticker.C:
 					if err := d.pollOnce(d.ctx, c); err != nil {
-						d.in.log.Warn("poll failed, reconnecting", "hkid", d.uniqueID, "err", err)
-						_ = c.Close()
-						disconnected = true
+						pollFailures++
+						if pollFailures >= maxPollFailuresUnavailable {
+							d.in.log.Warn("poll failed, reconnecting", "hkid", d.uniqueID, "failures", pollFailures, "err", err)
+							_ = c.Close()
+							disconnected = true
+						} else {
+							d.in.log.Debug("transient poll failure", "hkid", d.uniqueID, "failures", pollFailures, "err", err)
+						}
+					} else {
+						pollFailures = 0
 					}
 				}
 			}
@@ -522,6 +557,26 @@ func (f *configFlow) Step(name string) flow.StepFunc {
 	}
 }
 
+var pinFormatRE = regexp.MustCompile(`^(\d{3})-?(\d{2})-?(\d{3})$`)
+
+var insecureSetupCodes = map[string]bool{
+	"00000000": true, "11111111": true, "22222222": true, "33333333": true,
+	"44444444": true, "55555555": true, "66666666": true, "77777777": true,
+	"88888888": true, "99999999": true, "12345678": true, "87654321": true,
+}
+
+func ensurePinFormat(pin string) (formatted string, errKey string) {
+	m := pinFormatRE.FindStringSubmatch(strings.TrimSpace(pin))
+	if m == nil {
+		return "", "invalid_pairing_code"
+	}
+	digits := m[1] + m[2] + m[3]
+	if insecureSetupCodes[digits] {
+		return "", "insecure_setup_code"
+	}
+	return m[1] + "-" + m[2] + "-" + m[3], ""
+}
+
 func (f *configFlow) stepUser(input *pyval.Dict) (*flow.Result, error) {
 	s := form.New(
 		form.Field{Key: schema.Required("host"), Value: form.Str},
@@ -535,7 +590,7 @@ func (f *configFlow) stepUser(input *pyval.Dict) (*flow.Result, error) {
 
 	host := strings.TrimSpace(dictStr(input, "host"))
 	portStr := strings.TrimSpace(dictStr(input, "port"))
-	code := strings.TrimSpace(dictStr(input, "pairing_code"))
+	rawCode := strings.TrimSpace(dictStr(input, "pairing_code"))
 	port, err := strconv.Atoi(portStr)
 
 	if host == "" {
@@ -544,8 +599,9 @@ func (f *configFlow) stepUser(input *pyval.Dict) (*flow.Result, error) {
 	if err != nil || port <= 0 || port > 65535 {
 		_ = errs.Set("port", "invalid_port")
 	}
-	if len(code) != 10 || code[3] != '-' || code[6] != '-' {
-		_ = errs.Set("pairing_code", "invalid_pairing_code")
+	code, pinErr := ensurePinFormat(rawCode)
+	if pinErr != "" {
+		_ = errs.Set("pairing_code", pinErr)
 	}
 	if errs.Len() > 0 {
 		return f.cf.ShowForm(flow.FormOpts{StepID: "user", Schema: s, Errors: errs}), nil

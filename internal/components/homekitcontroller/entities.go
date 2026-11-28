@@ -174,6 +174,7 @@ func buildEntities(d *hkDevice, accessories []Accessory) []hkEntity {
 
 	for _, acc := range accessories {
 		devInfo := deviceInfoForAccessory(d, acc, bridgeDevID)
+		seenLowBatt := false
 
 		// Track which (aid, iid) characteristics are already exposed by primary
 		// sensor/binary_sensor services so we don't duplicate them.
@@ -200,7 +201,9 @@ func buildEntities(d *hkDevice, accessories []Accessory) []hkEntity {
 				}
 			case SvcBatteryService:
 				if ch := svc.findChar(CharBatteryLevel); ch != nil {
-					out = append(out, newHKServiceSensor(d, acc, svc, *ch, devInfo, "Battery", "battery", "%", "measurement"))
+					batt := newHKServiceSensor(d, acc, svc, *ch, devInfo, "Battery", "battery", "%", "measurement")
+					batt.Attr.EntityCategory = optStrPtr(categoryDiagnostic)
+					out = append(out, batt)
 				}
 			case SvcOccupancySensor:
 				if ch := svc.findChar(CharOccupancyDetected); ch != nil {
@@ -222,6 +225,10 @@ func buildEntities(d *hkDevice, accessories []Accessory) []hkEntity {
 				ch := svc.Characteristics[i]
 				switch normalizeUUID(ch.Type) {
 				case CharStatusLowBattery:
+					if svcType == SvcBatteryService || seenLowBatt {
+						continue
+					}
+					seenLowBatt = true
 					out = append(out, newHKCharBinarySensor(d, acc, svc, ch, devInfo, "Battery low", "battery", categoryDiagnostic))
 				case CharStatusFault:
 					out = append(out, newHKCharBinarySensor(d, acc, svc, ch, devInfo, "Fault", "problem", categoryDiagnostic))

@@ -274,7 +274,7 @@ func (m *MobileApp) callLegacyNotifyService(ctx context.Context, svcName string,
 			continue
 		}
 		if err := m.sendRemoteNotification(ctx, deviceName, reg, payload); err != nil {
-			return err
+			continue
 		}
 		if ent := rt.getNotifyEntity(); ent != nil {
 			ent.RecordNotification()

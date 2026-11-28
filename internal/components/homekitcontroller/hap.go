@@ -599,29 +599,64 @@ func (c *hapClient) GetAccessories(ctx context.Context) ([]Accessory, error) {
 	return resp.Accessories, nil
 }
 
+const (
+	maxCharacteristicsPerRequest = 49
+	methodRemovePairing          = 0x04
+)
+
 func (c *hapClient) GetCharacteristics(ctx context.Context, ids []CharID) ([]CharValue, error) {
 	if len(ids) == 0 {
 		return nil, nil
 	}
-	parts := make([]string, len(ids))
-	for i, id := range ids {
-		parts[i] = fmt.Sprintf("%d.%d", id.AID, id.IID)
+	var all []CharValue
+	for start := 0; start < len(ids); start += maxCharacteristicsPerRequest {
+		end := min(start+maxCharacteristicsPerRequest, len(ids))
+		batch := ids[start:end]
+		parts := make([]string, len(batch))
+		for i, id := range batch {
+			parts[i] = fmt.Sprintf("%d.%d", id.AID, id.IID)
+		}
+		path := "/characteristics?id=" + strings.Join(parts, ",")
+		msg, err := c.do(ctx, http.MethodGet, path, "", nil)
+		if err != nil {
+			return nil, err
+		}
+		if msg.StatusCode != http.StatusOK && msg.StatusCode != http.StatusMultiStatus {
+			return nil, fmt.Errorf("hap GET /characteristics: HTTP %d", msg.StatusCode)
+		}
+		var resp struct {
+			Characteristics []CharValue `json:"characteristics"`
+		}
+		if err := json.Unmarshal(msg.Body, &resp); err != nil {
+			return nil, fmt.Errorf("hap GET /characteristics decode: %w", err)
+		}
+		all = append(all, resp.Characteristics...)
 	}
-	path := "/characteristics?id=" + strings.Join(parts, ",")
-	msg, err := c.do(ctx, http.MethodGet, path, "", nil)
+	return all, nil
+}
+
+// RemovePairing sends a HAP Remove Pairing (method 0x04) TLV8 request to POST /pairings.
+func (c *hapClient) RemovePairing(ctx context.Context, pairingID string) error {
+	body := encodeTLV8(
+		tlvItem{Tag: tlvState, Val: []byte{0x01}},
+		tlvItem{Tag: tlvMethod, Val: []byte{methodRemovePairing}},
+		tlvItem{Tag: tlvIdentifier, Val: []byte(pairingID)},
+	)
+	msg, err := c.do(ctx, http.MethodPost, "/pairings", "application/pairing+tlv8", body)
 	if err != nil {
-		return nil, err
+		return err
 	}
-	if msg.StatusCode != http.StatusOK && msg.StatusCode != http.StatusMultiStatus {
-		return nil, fmt.Errorf("hap GET /characteristics: HTTP %d", msg.StatusCode)
+	if msg.StatusCode < 200 || msg.StatusCode >= 300 {
+		return fmt.Errorf("hap POST /pairings: HTTP %d", msg.StatusCode)
 	}
-	var resp struct {
-		Characteristics []CharValue `json:"characteristics"`
+	tlvs, err := decodeTLV8(msg.Body)
+	if err != nil {
+		return fmt.Errorf("hap POST /pairings decode: %w", err)
 	}
-	if err := json.Unmarshal(msg.Body, &resp); err != nil {
-		return nil, fmt.Errorf("hap GET /characteristics decode: %w", err)
+	if errBytes := tlvs[tlvError]; len(errBytes) > 0 && errBytes[0] != 0 {
+		return fmt.Errorf("hap remove pairing error 0x%02x", errBytes[0])
 	}
-	return resp.Characteristics, nil
+	return nil
 }
 
 func (c *hapClient) PutCharacteristics(ctx context.Context, updates []CharValue) error {
