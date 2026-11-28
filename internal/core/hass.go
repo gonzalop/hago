@@ -184,7 +184,18 @@ func (h *Hass) Stop(ctx context.Context) {
 	h.setState(StateStopping)
 	_ = h.Bus.Fire(EventHomeAssistantStop, nil, OriginLocal, nil)
 	h.setState(StateFinalWrite)
+	// Fire only queues when another goroutine is dispatching; wait until
+	// final_write (and so every event queued before it, as in HA's loop)
+	// has reached its listeners before the hooks run, or the recorder
+	// unsubscribes with state changes still on the bus.
+	written := make(chan struct{})
+	rm := h.Bus.ListenOnce(EventHomeAssistantFinalWrite, func(*Event) { close(written) })
 	_ = h.Bus.Fire(EventHomeAssistantFinalWrite, nil, OriginLocal, nil)
+	select {
+	case <-written:
+	case <-ctx.Done():
+	}
+	rm()
 	h.mu.Lock()
 	hooks := append([]func(context.Context){}, h.finalWriteHooks...)
 	h.mu.Unlock()
