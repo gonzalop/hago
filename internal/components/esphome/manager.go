@@ -7,9 +7,11 @@ import (
 	"fmt"
 	"log/slog"
 	"net"
+	"regexp"
 	"slices"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/gonzalop/hago/internal/components/esphome/api"
@@ -45,7 +47,10 @@ type EntryManager struct {
 	disconnectCancels  []func()
 	registeredServices []string
 	reconnect          *api.ReconnectClient
+	nextCallID         atomic.Uint32
 }
+
+var ansiEscapeRE = regexp.MustCompile(`\x1b\[[0-9;]*[a-zA-Z]`)
 
 func newEntryManager(e *ESPHome, entry *configentries.Entry, rd *RuntimeEntryData) *EntryManager {
 	return &EntryManager{
@@ -152,8 +157,9 @@ func (m *EntryManager) start() error {
 			ClientInfo:   ClientInfo,
 			Logger:       m.log,
 		},
-		OnConnect:    m.onConnect,
-		OnDisconnect: m.onDisconnect,
+		OnConnect:      m.onConnect,
+		OnConnectError: m.onConnectError,
+		OnDisconnect:   m.onDisconnect,
 	})
 	m.mu.Lock()
 	m.reconnect = rc
@@ -217,9 +223,19 @@ func (m *EntryManager) onConnect(ctx context.Context, conn *api.Conn) {
 
 	if boolFromDict(m.entry.Options(), ConfSubscribeLogs, false) {
 		_ = conn.Send(&pb.SubscribeLogsRequest{
-			Level:      pb.LogLevel_LOG_LEVEL_DEBUG,
+			Level:      esphomeSubscribeLogLevel(m.log),
 			DumpConfig: false,
 		})
+		if m.e.o.Hass != nil && m.e.o.Hass.Bus != nil {
+			if unsubLog, err := m.e.o.Hass.Bus.Listen(core.EventLoggingChanged, func(*core.Event) {
+				_ = conn.Send(&pb.SubscribeLogsRequest{
+					Level:      esphomeSubscribeLogLevel(m.log),
+					DumpConfig: false,
+				})
+			}, nil); err == nil {
+				m.addDisconnectCancel(unsubLog)
+			}
+		}
 	}
 
 	di, err := conn.DeviceInfo(ctx)
@@ -245,11 +261,16 @@ func (m *EntryManager) onConnect(ctx context.Context, conn *api.Conn) {
 		m.log.Error("esphome MAC mismatch on connect", "expected", uid, "got", deviceMAC, "name", di.Name)
 		if m.e.o.Registries != nil && strFromDict(m.entry.Data(), ConfDeviceName) == di.Name {
 			eid := m.entry.EntryID
-			_, _ = m.e.o.Registries.Issues.GetOrCreate(Domain, "device_conflict_"+eid, registry.IssueCreate{
+			_, _ = m.e.o.Registries.Issues.GetOrCreate(Domain, "device_conflict-"+eid, registry.IssueCreate{
 				ConfigEntryID:  &eid,
 				IsFixable:      true,
 				Severity:       "error",
 				TranslationKey: "device_conflict",
+				Data: pyval.DictOf(
+					"entry_id", eid,
+					"mac", deviceMAC,
+					"stored_mac", uid,
+				),
 				TranslationPlaceholders: pyval.DictOf(
 					"name", di.Name,
 					"mac", deviceMAC,
@@ -348,9 +369,35 @@ func (m *EntryManager) onDisconnect(err error) {
 		fn()
 	}
 
-	if err != nil && (errors.Is(err, api.ErrInvalidAuth) || errors.Is(err, api.ErrInvalidPSK) || errors.Is(err, api.ErrRequiresEncryption)) {
-		m.entry.StartReauth(nil, m.entry.Data())
+	m.maybeStartReauth(err)
+}
+
+func (m *EntryManager) onConnectError(err error) {
+	if m.maybeStartReauth(err) && m.cancel != nil {
+		m.cancel()
 	}
+}
+
+func (m *EntryManager) maybeStartReauth(err error) bool {
+	if err == nil {
+		return false
+	}
+	if pskErr, ok := errors.AsType[*api.InvalidPSKError](err); ok {
+		if pskErr.ReceivedMAC != "" {
+			if uid := strAny(m.entry.UniqueID()); uid != "" && FormatMAC(pskErr.ReceivedMAC) != FormatMAC(uid) {
+				m.log.Warn("esphome invalid PSK from unexpected MAC, skipping reauth", "expected", uid, "received", pskErr.ReceivedMAC)
+				return false
+			}
+		}
+		m.entry.StartReauth(nil, m.entry.Data())
+		return true
+	}
+	if errors.Is(err, api.ErrInvalidAuth) || errors.Is(err, api.ErrInvalidPSK) ||
+		errors.Is(err, api.ErrRequiresEncryption) || errors.Is(err, api.ErrPlaintextDevice) {
+		m.entry.StartReauth(nil, m.entry.Data())
+		return true
+	}
+	return false
 }
 
 func (m *EntryManager) addDisconnectCancel(fn func()) {
@@ -373,9 +420,27 @@ func (m *EntryManager) onMessage(conn *api.Conn, msg proto.Message) {
 	case *pb.SubscribeHomeAssistantStateResponse:
 		m.handleStateSubscription(conn, req)
 	case *pb.SubscribeLogsResponse:
-		m.log.Log(context.Background(), mapLogLevel(req.Level), "esphome device log", "entry", m.entry.Title(), "message", string(req.Message))
+		clean := ansiEscapeRE.ReplaceAllString(string(req.Message), "")
+		m.log.Log(context.Background(), mapLogLevel(req.Level), "esphome device log", "entry", m.entry.Title(), "message", clean)
 	default:
 		m.rd.updateState(msg, m.log)
+	}
+}
+
+func esphomeSubscribeLogLevel(log *slog.Logger) pb.LogLevel {
+	if log == nil {
+		return pb.LogLevel_LOG_LEVEL_DEBUG
+	}
+	ctx := context.Background()
+	switch {
+	case log.Enabled(ctx, slog.LevelDebug):
+		return pb.LogLevel_LOG_LEVEL_DEBUG
+	case log.Enabled(ctx, slog.LevelInfo):
+		return pb.LogLevel_LOG_LEVEL_INFO
+	case log.Enabled(ctx, slog.LevelWarn):
+		return pb.LogLevel_LOG_LEVEL_WARN
+	default:
+		return pb.LogLevel_LOG_LEVEL_ERROR
 	}
 }
 
@@ -920,15 +985,19 @@ func (m *EntryManager) executeUserService(ctx context.Context, svc *pb.ListEntit
 	needData := svc.SupportsResponse == pb.SupportsResponseType_SUPPORTS_RESPONSE_ONLY ||
 		(svc.SupportsResponse == pb.SupportsResponseType_SUPPORTS_RESPONSE_OPTIONAL && call.ReturnResponse)
 
+	callID := m.nextCallID.Add(1)
 	req := &pb.ExecuteServiceRequest{
 		Key:            svc.Key,
 		Args:           args,
+		CallId:         callID,
 		ReturnResponse: needData,
 	}
-	// Match ExecuteServiceResponse by CallId if set, else first ExecuteServiceResponse.
 	respMsg, err := conn.Call(ctx, req, func(msg proto.Message) bool {
-		_, ok := msg.(*pb.ExecuteServiceResponse)
-		return ok
+		resp, ok := msg.(*pb.ExecuteServiceResponse)
+		if !ok {
+			return false
+		}
+		return resp.CallId == 0 || resp.CallId == callID
 	})
 	if err != nil {
 		return nil, &core.HomeAssistantError{Msg: fmt.Sprintf("Error executing service %s: %v", svc.Name, err)}

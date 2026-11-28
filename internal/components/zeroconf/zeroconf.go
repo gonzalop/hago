@@ -9,12 +9,14 @@ import (
 	"net/netip"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/gonzalop/hago/internal/compat"
 	"github.com/gonzalop/hago/internal/components/network"
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/flow"
 	"github.com/gonzalop/hago/internal/httpapi"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/wsapi"
@@ -49,6 +51,9 @@ type Zeroconf struct {
 	o        Options
 	b        *browser
 	matchers map[string][]Matcher
+
+	mu           sync.Mutex
+	serviceTypes map[string]string // info.Name -> info.Type
 }
 
 // Setup creates the zeroconf integration, registers its WebSocket API, and
@@ -74,8 +79,8 @@ func Setup(o Options) *Zeroconf {
 			return out
 		}
 	}
-	z := &Zeroconf{o: o, b: b, matchers: matchers}
-	b.subscribe(z.onServiceUpdate, nil)
+	z := &Zeroconf{o: o, b: b, matchers: matchers, serviceTypes: map[string]string{}}
+	b.subscribe(z.onServiceUpdate, z.onServiceRemove)
 	z.registerWS(o.WS)
 	return z
 }
@@ -129,13 +134,17 @@ func (z *Zeroconf) onServiceUpdate(info ServiceInfo) {
 	if z.o.ConfigEntries == nil {
 		return
 	}
+	z.mu.Lock()
+	z.serviceTypes[info.Name] = info.Type
+	z.mu.Unlock()
+
 	domains := matchDomains(z.matchers, info)
 	if len(domains) == 0 {
 		return
 	}
 	flowDomains := z.o.ConfigEntries.FlowDomains()
 	data := info.Dict()
-	dk := configentries.DiscoveryKey(Domain, info.Name, 1)
+	dk := configentries.DiscoveryKey(Domain, pyval.Tuple{info.Type, info.Name}, 1)
 	for _, d := range domains {
 		if !slices.Contains(flowDomains, d) {
 			continue
@@ -143,6 +152,46 @@ func (z *Zeroconf) onServiceUpdate(info ServiceInfo) {
 		ctx := pyval.DictOf("source", Domain, "discovery_key", dk)
 		z.o.ConfigEntries.CreateDiscoveryFlow(d, ctx, data)
 	}
+}
+
+func (z *Zeroconf) onServiceRemove(name string) {
+	if z.o.ConfigEntries == nil {
+		return
+	}
+	z.mu.Lock()
+	typ := z.serviceTypes[name]
+	delete(z.serviceTypes, name)
+	z.mu.Unlock()
+
+	z.o.ConfigEntries.DismissDiscoveryFlows(func(f *flow.Flow) bool {
+		fctx := f.Context()
+		if fctx == nil {
+			return false
+		}
+		src, _ := fctx.GetStr("source")
+		if src != Domain {
+			return false
+		}
+		dkVal, ok := fctx.GetStr("discovery_key")
+		if !ok {
+			return false
+		}
+		dk, ok := dkVal.(*pyval.Dict)
+		if !ok {
+			return false
+		}
+		key, ok := dk.GetStr("key")
+		if !ok {
+			return false
+		}
+		if typ != "" && pyval.Equal(key, pyval.Tuple{typ, name}) {
+			return true
+		}
+		if tup, ok := key.(pyval.Tuple); ok && len(tup) == 2 && tup[1] == name {
+			return true
+		}
+		return key == name
+	})
 }
 
 func (z *Zeroconf) buildLocalService() *localService {

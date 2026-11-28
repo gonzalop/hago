@@ -2,6 +2,9 @@ package ssdp
 
 import "strings"
 
+// MatchAll matches any non-empty header or UPnP value (HA's MATCH_ALL).
+const MatchAll = "*"
+
 // defaultMatchers holds SSDP discovery matchers for hago domains.
 var defaultMatchers = map[string][]map[string]string{}
 
@@ -41,7 +44,11 @@ func matchRule(rule map[string]string, info ServiceInfo) bool {
 				got = info.SSDPHeaders[strings.ToLower(k)]
 			}
 		}
-		if got != want {
+		if want == MatchAll {
+			if got == "" {
+				return false
+			}
+		} else if got != want {
 			return false
 		}
 	}

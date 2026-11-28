@@ -292,14 +292,23 @@ func (s *scanner) sendSearch(p *ipv4.PacketConn, ifaces []*net.Interface, group 
 		"\r\n")
 	if len(ifaces) == 0 {
 		_, _ = s.search.WriteTo(msg, group)
-		return
-	}
-	for _, iface := range ifaces {
-		if p.SetMulticastInterface(iface) != nil {
-			continue
+	} else {
+		for _, iface := range ifaces {
+			if p.SetMulticastInterface(iface) != nil {
+				continue
+			}
+			_, _ = s.search.WriteTo(msg, group)
 		}
-		_, _ = s.search.WriteTo(msg, group)
 	}
+	// Also send IPv4 broadcast M-SEARCH (255.255.255.255:1900) for devices such as Sonos.
+	bcastAddr := &net.UDPAddr{IP: net.IPv4bcast, Port: group.Port}
+	bcastMsg := []byte("M-SEARCH * HTTP/1.1\r\n" +
+		"HOST: " + bcastAddr.String() + "\r\n" +
+		"MAN: \"ssdp:discover\"\r\n" +
+		"MX: 2\r\n" +
+		"ST: ssdp:all\r\n" +
+		"\r\n")
+	_, _ = s.search.WriteTo(bcastMsg, bcastAddr)
 }
 
 func (s *scanner) handlePacket(data []byte, now time.Time) {

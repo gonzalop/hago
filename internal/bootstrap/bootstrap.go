@@ -880,6 +880,9 @@ func Start(o Options) (*Instance, error) {
 			HTTP:   srv,
 		})
 		homeassistant.RegisterRepairs(rep, reg.Issues, entries)
+		if in.ESPHome != nil {
+			in.ESPHome.RegisterRepairs(rep)
+		}
 		brands.Setup(h, in.WS, brands.Options{
 			HTTP:      srv,
 			ConfigDir: o.ConfigDir,

@@ -14,11 +14,12 @@ const (
 
 // ReconnectOptions configures a ReconnectClient.
 type ReconnectOptions struct {
-	Config       Config
-	MinBackoff   time.Duration
-	MaxBackoff   time.Duration
-	OnConnect    func(ctx context.Context, conn *Conn)
-	OnDisconnect func(err error)
+	Config         Config
+	MinBackoff     time.Duration
+	MaxBackoff     time.Duration
+	OnConnect      func(ctx context.Context, conn *Conn)
+	OnConnectError func(err error)
+	OnDisconnect   func(err error)
 }
 
 // ReconnectClient maintains a persistent ESPHome API connection with exponential
@@ -106,8 +107,15 @@ func (r *ReconnectClient) loop(ctx context.Context) {
 			if ctx.Err() != nil {
 				return
 			}
+			if r.opts.OnConnectError != nil {
+				r.opts.OnConnectError(err)
+				if ctx.Err() != nil {
+					return
+				}
+			}
 			// Fatal auth / identity / encryption mismatch errors still back off rather than spin.
 			if errors.Is(err, ErrInvalidPSK) || errors.Is(err, ErrInvalidAuth) ||
+				errors.Is(err, ErrRequiresEncryption) || errors.Is(err, ErrPlaintextDevice) ||
 				errors.Is(err, ErrBadName) || errors.Is(err, ErrBadMAC) {
 				backoff = r.opts.MaxBackoff
 			}

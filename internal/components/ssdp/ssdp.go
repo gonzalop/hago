@@ -9,6 +9,7 @@ import (
 
 	"github.com/gonzalop/hago/internal/configentries"
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/flow"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/wsapi"
 )
@@ -70,7 +71,32 @@ func (s *SSDP) Services() []ServiceInfo {
 }
 
 func (s *SSDP) onServiceChange(info ServiceInfo, ch Change) {
-	if ch == ByeBye || s.o.ConfigEntries == nil {
+	if s.o.ConfigEntries == nil {
+		return
+	}
+	key := info.SSDPUDN
+	if key == "" {
+		key = info.SSDPUSN
+	}
+	if ch == ByeBye {
+		s.o.ConfigEntries.DismissDiscoveryFlows(func(f *flow.Flow) bool {
+			fctx := f.Context()
+			if fctx == nil {
+				return false
+			}
+			src, _ := fctx.GetStr("source")
+			if src != Domain {
+				return false
+			}
+			if dkVal, ok := fctx.GetStr("discovery_key"); ok {
+				if dk, ok := dkVal.(*pyval.Dict); ok {
+					if k, ok := dk.GetStr("key"); ok && key != "" && k == key {
+						return true
+					}
+				}
+			}
+			return false
+		})
 		return
 	}
 	domains := matchDomains(s.matchers, info)
@@ -79,10 +105,6 @@ func (s *SSDP) onServiceChange(info ServiceInfo, ch Change) {
 	}
 	flowDomains := s.o.ConfigEntries.FlowDomains()
 	data := info.Dict()
-	key := info.SSDPUDN
-	if key == "" {
-		key = info.SSDPUSN
-	}
 	dk := configentries.DiscoveryKey(Domain, key, 1)
 	for _, d := range domains {
 		if !slices.Contains(flowDomains, d) {
