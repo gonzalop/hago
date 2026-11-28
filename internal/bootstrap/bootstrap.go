@@ -508,6 +508,7 @@ func Start(o Options) (*Instance, error) {
 		deviceautomation.Setup(daEnv, in.WS)
 		script.Shared(h).Validators.Device = daEnv.ValidateAction
 		script.Shared(h).Validators.RunDevice = daEnv.CallAction
+		registerAutomationWS(in.WS, script.Shared(h), o.Log)
 		logErr := func(m string) { o.Log.Error(m) }
 		if _, err := zone.Setup(zone.Options{Entities: m, Auth: am, Core: cfg, WS: in.WS, YAML: yamlCfg, Load: loadYAML}); err != nil {
 			in.Stop(context.Background())

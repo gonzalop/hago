@@ -369,3 +369,96 @@ func sortByAdd(es []Entity) {
 		return int(a.EntityBase().addSeq() - b.EntityBase().addSeq())
 	})
 }
+
+// TargetItemEntities is one item in a TargetExplanation (TargetItemEntities).
+type TargetItemEntities struct {
+	Type              string
+	ID                string
+	Entities          IDSet
+	ReferencedAreas   IDSet
+	ReferencedDevices IDSet
+}
+
+// TargetExcludeExplanation is one exclude item in a TargetExplanation.
+type TargetExcludeExplanation struct {
+	Type    string
+	ID      string
+	Removed []TargetItemEntities
+}
+
+// TargetExplanation is TargetExplanation from helpers/target.py.
+type TargetExplanation struct {
+	Includes []TargetItemEntities
+	Excludes []TargetExcludeExplanation
+}
+
+// ExplainTarget explains which entities each target item includes and excludes
+// (async_explain_target).
+func (m *Manager) ExplainTarget(t *TargetSelection, expandGroup, primaryOnly bool) *TargetExplanation {
+	out := &TargetExplanation{}
+	if t == nil || !t.HasAnyTarget() {
+		return out
+	}
+	resolveOne := func(typ, id string, sub *TargetSelection, prim, includeHidden, includeGroups bool) TargetItemEntities {
+		sel := m.extractReferenced(sub, expandGroup, prim, includeHidden, includeGroups)
+		return TargetItemEntities{
+			Type:              typ,
+			ID:                id,
+			Entities:          sel.All(),
+			ReferencedAreas:   sel.ReferencedAreas,
+			ReferencedDevices: sel.ReferencedDevices,
+		}
+	}
+	addItems := func(src *TargetSelection, prim, includeHidden, includeGroups bool) []TargetItemEntities {
+		var items []TargetItemEntities
+		for _, id := range sorted(src.FloorIDs) {
+			items = append(items, resolveOne("floor", id, &TargetSelection{FloorIDs: IDSet{id: {}}}, prim, includeHidden, includeGroups))
+		}
+		for _, id := range sorted(src.AreaIDs) {
+			items = append(items, resolveOne("area", id, &TargetSelection{AreaIDs: IDSet{id: {}}}, prim, includeHidden, includeGroups))
+		}
+		for _, id := range sorted(src.DeviceIDs) {
+			items = append(items, resolveOne("device", id, &TargetSelection{DeviceIDs: IDSet{id: {}}}, prim, includeHidden, includeGroups))
+		}
+		for _, id := range sorted(src.LabelIDs) {
+			items = append(items, resolveOne("label", id, &TargetSelection{LabelIDs: IDSet{id: {}}}, prim, includeHidden, includeGroups))
+		}
+		for _, id := range sorted(src.EntityIDs) {
+			items = append(items, resolveOne("entity", id, &TargetSelection{EntityIDs: IDSet{id: {}}}, prim, includeHidden, includeGroups))
+		}
+		return items
+	}
+
+	out.Includes = addItems(t, primaryOnly, false, false)
+	if t.Exclude != nil && t.Exclude.HasAnyTarget() {
+		exItems := addItems(t.Exclude, false, true, true)
+		for _, ex := range exItems {
+			exExp := TargetExcludeExplanation{Type: ex.Type, ID: ex.ID}
+			for i := range out.Includes {
+				inc := &out.Includes[i]
+				removed := IDSet{}
+				for eid := range ex.Entities {
+					if _, ok := inc.Entities[eid]; ok {
+						removed[eid] = struct{}{}
+						delete(inc.Entities, eid)
+					}
+				}
+				for aid := range ex.ReferencedAreas {
+					delete(inc.ReferencedAreas, aid)
+				}
+				for did := range ex.ReferencedDevices {
+					delete(inc.ReferencedDevices, did)
+				}
+				if len(removed) > 0 {
+					exExp.Removed = append(exExp.Removed, TargetItemEntities{
+						Type:     inc.Type,
+						ID:       inc.ID,
+						Entities: removed,
+					})
+				}
+			}
+			out.Excludes = append(out.Excludes, exExp)
+		}
+	}
+	return out
+}

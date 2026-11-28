@@ -59,6 +59,10 @@ func (a *API) registerCore() {
 			schema.F(schema.Required("target"), entity.TargetFields),
 			schema.F(schema.Default("expand_group", false), schema.Bool),
 			schema.F(schema.Default("primary_entities_only", true), schema.Bool)}, Handler: a.handleExtractFromTarget},
+		{Type: "explain_target", Fields: []schema.Field{
+			schema.F(schema.Required("target"), entity.EntityServiceFields),
+			schema.F(schema.Default("expand_group", true), schema.Bool),
+			schema.F(schema.Default("primary_entities_only", true), schema.Bool)}, Handler: a.handleExplainTarget},
 		{Type: "get_triggers_for_target", Async: true, Fields: []schema.Field{
 			schema.F(schema.Required("target"), entity.TargetFields),
 			schema.F(schema.Default("expand_group", true), schema.Bool)}, Handler: a.handleGetTriggersForTarget},
@@ -468,6 +472,72 @@ func (a *API) handleExtractFromTarget(c *Conn, m *Msg) error {
 		"missing_floors", list(sel.MissingFloors),
 		"missing_labels", list(sel.MissingLabels),
 	))
+	return nil
+}
+
+func (a *API) handleExplainTarget(c *Conn, m *Msg) error {
+	target, _ := m.Get("target").(*pyval.Dict)
+	eg, _ := m.Get("expand_group").(bool)
+	po, _ := m.Get("primary_entities_only").(bool)
+	exp := a.entities.ExplainTarget(entity.NewTargetSelection(target), eg, po)
+
+	sortedList := func(s entity.IDSet) *pyval.List {
+		ids := make([]string, 0, len(s))
+		for id := range s {
+			ids = append(ids, id)
+		}
+		sort.Strings(ids)
+		l := pyval.NewList()
+		for _, id := range ids {
+			l.Items = append(l.Items, id)
+		}
+		return l
+	}
+	permittedEntities := func(s entity.IDSet) *pyval.List {
+		ids := make([]string, 0, len(s))
+		for id := range s {
+			if c.User.Permissions().CheckEntity(id, auth.PolicyRead) {
+				ids = append(ids, id)
+			}
+		}
+		sort.Strings(ids)
+		l := pyval.NewList()
+		for _, id := range ids {
+			l.Items = append(l.Items, id)
+		}
+		return l
+	}
+
+	includes := pyval.NewList()
+	for _, inc := range exp.Includes {
+		includes.Items = append(includes.Items, pyval.DictOf(
+			"type", inc.Type,
+			"id", inc.ID,
+			"entities", permittedEntities(inc.Entities),
+			"referenced_areas", sortedList(inc.ReferencedAreas),
+			"referenced_devices", sortedList(inc.ReferencedDevices),
+		))
+	}
+	excludes := pyval.NewList()
+	for _, ex := range exp.Excludes {
+		removed := pyval.NewList()
+		for _, r := range ex.Removed {
+			ents := permittedEntities(r.Entities)
+			if len(ents.Items) > 0 {
+				removed.Items = append(removed.Items, pyval.DictOf(
+					"type", r.Type,
+					"id", r.ID,
+					"entities", ents,
+				))
+			}
+		}
+		excludes.Items = append(excludes.Items, pyval.DictOf(
+			"type", ex.Type,
+			"id", ex.ID,
+			"removed", removed,
+		))
+	}
+	c.SendResult(m.ID, pyval.DictOf("includes", includes, "excludes", excludes))
 	return nil
 }
 
