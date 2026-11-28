@@ -8,10 +8,6 @@
 // carry MQTT 5 subscription identifiers so overlapping filters do not deliver
 // a message twice, the connection is retried every 10 seconds, and the birth
 // message goes out once HA has started and discovery has settled.
-//
-// shortcut: mq runs each handler call in its own goroutine, so two messages
-// on one topic can reach subscribers out of order. Fine for sensors that
-// report every few seconds; the fix is an ordered delivery option in mq.
 package mqtt
 
 import (
