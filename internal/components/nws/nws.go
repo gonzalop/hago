@@ -536,17 +536,54 @@ func (rt *nwsRuntime) start() {
 			})
 		})
 		rt.unsubEvents = append(rt.unsubEvents, unsub)
+
+		if rt.o.Hass.Bus != nil && rt.o.ConfigEntries != nil {
+			locID := rt.locationEntityID
+			entryID := rt.entry.EntryID
+			if regUnsub, err := rt.o.Hass.Bus.Listen(registry.EventEntityRegistryUpdated, func(ev *core.Event) {
+				action, _ := ev.Data.GetStr("action")
+				eid, _ := ev.Data.GetStr("entity_id")
+				oldEID, _ := ev.Data.GetStr("old_entity_id")
+				if eid != locID && oldEID != locID {
+					return
+				}
+				switch action {
+				case "remove":
+					_ = rt.o.ConfigEntries.ScheduleReload(entryID)
+				case "update":
+					if oldEID == locID {
+						_ = rt.o.ConfigEntries.ScheduleReload(entryID)
+						return
+					}
+					if changes, ok := ev.Data.GetStr("changes"); ok {
+						if cd, ok := changes.(*pyval.Dict); ok {
+							if _, hasDisabled := cd.GetStr("disabled_by"); hasDisabled {
+								_ = rt.o.ConfigEntries.ScheduleReload(entryID)
+							}
+						}
+					}
+				}
+			}, nil); err == nil {
+				rt.unsubEvents = append(rt.unsubEvents, regUnsub)
+			}
+		}
 	}
 
 	rt.wg.Go(func() {
-		ticker := time.NewTicker(defaultScanInterval)
-		defer ticker.Stop()
+		const retryInterval = time.Minute
+		delay := defaultScanInterval
 		for {
+			timer := time.NewTimer(delay)
 			select {
 			case <-ctx.Done():
+				timer.Stop()
 				return
-			case <-ticker.C:
-				rt.refreshAll(ctx)
+			case <-timer.C:
+				if rt.refreshAll(ctx) {
+					delay = defaultScanInterval
+				} else {
+					delay = retryInterval
+				}
 			}
 		}
 	})
@@ -583,7 +620,7 @@ func (rt *nwsRuntime) relocate(ctx context.Context, lat, lon float64) {
 	rt.refreshAll(ctx)
 }
 
-func (rt *nwsRuntime) refreshAll(ctx context.Context) {
+func (rt *nwsRuntime) refreshAll(ctx context.Context) bool {
 	now := time.Now()
 	rt.mu.RLock()
 	c := rt.client
@@ -627,6 +664,7 @@ func (rt *nwsRuntime) refreshAll(ctx context.Context) {
 	for _, s := range sensors {
 		entity.WriteState(s)
 	}
+	return obsErr == nil && twiceErr == nil && hourlyErr == nil
 }
 
 func (rt *nwsRuntime) station() string {

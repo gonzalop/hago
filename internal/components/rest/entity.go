@@ -712,11 +712,12 @@ func (sw *Switch) setDeviceState(ctx context.Context, bodyTmpl string, wantOn bo
 	if err != nil {
 		return err
 	}
-	if status == http.StatusOK {
-		on := wantOn
-		sw.Mutate(func() { sw.AttrIsOn = &on })
-		entity.WriteState(sw)
+	if status < 200 || status >= 300 {
+		return &core.HomeAssistantError{Msg: fmt.Sprintf("Can't turn %s %s. Is resource/endpoint offline? (HTTP %d)", map[bool]string{true: "on", false: "off"}[wantOn], sw.resource, status)}
 	}
+	on := wantOn
+	sw.Mutate(func() { sw.AttrIsOn = &on })
+	entity.WriteState(sw)
 	return nil
 }
 
@@ -732,7 +733,7 @@ func (sw *Switch) Update(ctx context.Context) error {
 		sw.mu.Unlock()
 		return err
 	}
-	if status != http.StatusOK {
+	if status < 200 || status >= 300 {
 		sw.mu.Lock()
 		sw.hasData = false
 		sw.mu.Unlock()
@@ -740,22 +741,45 @@ func (sw *Switch) Update(ctx context.Context) error {
 	}
 	vars := templateVarsForValue(sw.env, sw.EntityID(), &body)
 	avail := renderAvailability(sw.env, sw.tmpls.availabilityTmpl, vars)
-	var isOn bool
+	if !avail {
+		sw.mu.Lock()
+		sw.hasData = true
+		sw.availOK = false
+		sw.mu.Unlock()
+		entity.WriteState(sw)
+		return nil
+	}
+	var isOn *bool
 	if sw.isOnTmpl != "" {
 		_, rendered, rerr := sw.env.RenderHA(sw.isOnTmpl, vars, template.RenderOptions{ParseResult: false})
 		if rerr == nil {
-			isOn = parseRestBool(rendered)
+			switch strings.ToLower(strings.TrimSpace(pyval.Str(rendered))) {
+			case "true":
+				v := true
+				isOn = &v
+			case "false":
+				v := false
+				isOn = &v
+			}
 		}
 	} else {
 		onBody, _ := renderString(sw.env, sw.bodyOnTmpl, nil)
-		isOn = body == onBody
+		offBody, _ := renderString(sw.env, sw.bodyOffTmpl, nil)
+		switch body {
+		case onBody:
+			v := true
+			isOn = &v
+		case offBody:
+			v := false
+			isOn = &v
+		}
 	}
 	sw.mu.Lock()
 	sw.hasData = true
-	sw.availOK = avail
+	sw.availOK = true
 	sw.mu.Unlock()
 	sw.Mutate(func() {
-		sw.AttrIsOn = &isOn
+		sw.AttrIsOn = isOn
 	})
 	entity.WriteState(sw)
 	return nil
@@ -871,18 +895,37 @@ func registerRestNotify(hass *core.Hass, env *template.Env, conf *pyval.Dict, of
 			if offline {
 				return nil, nil
 			}
+			msgVal := strFromDict(call.Data, notify.AttrMessage)
 			payload := map[string]any{
-				msgParam: strFromDict(call.Data, notify.AttrMessage),
+				msgParam: msgVal,
+			}
+			titleVal := "Home Assistant"
+			if t, ok := call.Data.GetStr(notify.AttrTitle); ok && t != nil {
+				titleVal = pyval.Str(t)
 			}
 			if titleParam != "" {
-				if t, ok := call.Data.GetStr(notify.AttrTitle); ok && t != nil {
-					payload[titleParam] = pyval.Str(t)
+				payload[titleParam] = titleVal
+			}
+			var targetVal any
+			if tgt, ok := call.Data.GetStr(notify.AttrTarget); ok && tgt != nil {
+				targetVal = tgt
+				if targetParam != "" {
+					if l, ok := tgt.(*pyval.List); ok && len(l.Items) > 0 {
+						payload[targetParam] = pyvalToGo(l.Items[0])
+					} else {
+						payload[targetParam] = pyvalToGo(tgt)
+					}
 				}
 			}
-			if targetParam != "" {
-				if tgt, ok := call.Data.GetStr(notify.AttrTarget); ok && tgt != nil {
-					payload[targetParam] = pyvalToGo(tgt)
-				}
+			tmplVars := map[string]any{
+				"message": msgVal,
+				"title":   titleVal,
+			}
+			if targetVal != nil {
+				tmplVars["target"] = targetVal
+			}
+			if d, ok := call.Data.GetStr(notify.AttrData); ok && d != nil {
+				tmplVars["data"] = d
 			}
 			for _, src := range []*pyval.Dict{extraData, extraDataTmpl} {
 				if src == nil {
@@ -890,7 +933,7 @@ func registerRestNotify(hass *core.Hass, env *template.Env, conf *pyval.Dict, of
 				}
 				for i := range src.Len() {
 					k, v := src.At(i)
-					rendered := renderComplexValue(env, v)
+					rendered := renderComplexValue(env, v, tmplVars)
 					payload[pyval.Str(k)] = rendered
 				}
 			}
@@ -903,7 +946,7 @@ func registerRestNotify(hass *core.Hass, env *template.Env, conf *pyval.Dict, of
 				q.Set(k, v)
 			}
 			var httpMethod string
-			var bodyReader io.Reader
+			var bodyBytes []byte
 			contentType := ""
 			switch method {
 			case "GET":
@@ -917,7 +960,7 @@ func registerRestNotify(hass *core.Hass, env *template.Env, conf *pyval.Dict, of
 				if err != nil {
 					return nil, err
 				}
-				bodyReader = bytes.NewReader(b)
+				bodyBytes = b
 				contentType = "application/json"
 			default: // POST form
 				httpMethod = http.MethodPost
@@ -925,29 +968,60 @@ func registerRestNotify(hass *core.Hass, env *template.Env, conf *pyval.Dict, of
 				for k, v := range payload {
 					form.Set(k, fmt.Sprint(v))
 				}
-				bodyReader = strings.NewReader(form.Encode())
+				bodyBytes = []byte(form.Encode())
 				contentType = "application/x-www-form-urlencoded"
 			}
 			u.RawQuery = q.Encode()
-			req, err := http.NewRequestWithContext(ctx, httpMethod, u.String(), bodyReader)
+			buildReq := func(authHeader string) (*http.Request, error) {
+				var bodyReader io.Reader
+				if len(bodyBytes) > 0 {
+					bodyReader = bytes.NewReader(bodyBytes)
+				}
+				req, err := http.NewRequestWithContext(ctx, httpMethod, u.String(), bodyReader)
+				if err != nil {
+					return nil, err
+				}
+				if contentType != "" {
+					req.Header.Set("Content-Type", contentType)
+				}
+				for k, v := range headers {
+					req.Header.Set(k, v)
+				}
+				if authHeader != "" {
+					req.Header.Set("Authorization", authHeader)
+				} else if username != "" && password != "" && authType != "digest" && req.Header.Get("Authorization") == "" {
+					req.Header.Set("Authorization", "Basic "+base64.StdEncoding.EncodeToString([]byte(username+":"+password)))
+				}
+				return req, nil
+			}
+			req, err := buildReq("")
 			if err != nil {
 				return nil, err
-			}
-			if contentType != "" {
-				req.Header.Set("Content-Type", contentType)
-			}
-			for k, v := range headers {
-				req.Header.Set(k, v)
-			}
-			if username != "" && password != "" && authType != "digest" && req.Header.Get("Authorization") == "" {
-				req.Header.Set("Authorization", "Basic "+base64.StdEncoding.EncodeToString([]byte(username+":"+password)))
 			}
 			resp, err := client.Do(req)
 			if err != nil {
 				return nil, err
 			}
+			if resp.StatusCode == http.StatusUnauthorized && authType == "digest" && username != "" && password != "" {
+				challenge := resp.Header.Get("WWW-Authenticate")
+				_, _ = io.Copy(io.Discard, resp.Body)
+				_ = resp.Body.Close()
+				if authHdr, ok := (&Data{}).buildDigestAuth(challenge, httpMethod, u.RequestURI(), username, password); ok {
+					req2, err2 := buildReq(authHdr)
+					if err2 != nil {
+						return nil, err2
+					}
+					resp, err = client.Do(req2)
+					if err != nil {
+						return nil, err
+					}
+				}
+			}
 			_, _ = io.Copy(io.Discard, resp.Body)
 			_ = resp.Body.Close()
+			if resp.StatusCode >= 400 && hass.Log != nil {
+				hass.Log.Error("rest notify request failed", "resource", resource, "status", resp.StatusCode)
+			}
 			if resp.StatusCode >= 500 {
 				return nil, fmt.Errorf("rest notify %s returned status %d", resource, resp.StatusCode)
 			}
@@ -977,23 +1051,23 @@ func pyvalToGo(v any) any {
 	}
 }
 
-func renderComplexValue(env *template.Env, v any) any {
+func renderComplexValue(env *template.Env, v any, vars map[string]any) any {
 	switch x := v.(type) {
 	case *pyval.Dict:
 		out := map[string]any{}
 		for i := range x.Len() {
 			k, val := x.At(i)
-			out[pyval.Str(k)] = renderComplexValue(env, val)
+			out[pyval.Str(k)] = renderComplexValue(env, val, vars)
 		}
 		return out
 	case *pyval.List:
 		out := make([]any, len(x.Items))
 		for i, it := range x.Items {
-			out[i] = renderComplexValue(env, it)
+			out[i] = renderComplexValue(env, it, vars)
 		}
 		return out
 	case string:
-		if s, err := renderString(env, x, nil); err == nil {
+		if s, err := renderString(env, x, vars); err == nil {
 			return s
 		}
 		return x
