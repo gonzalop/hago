@@ -279,6 +279,7 @@ type hkThermostat struct {
 	curMode *CharID
 	tgtMode *CharID
 	curHum  *CharID
+	tgtHum  *CharID
 	tgtFan  *CharID
 	curFan  *CharID
 
@@ -310,6 +311,7 @@ func newHKThermostat(d *hkDevice, acc Accessory, svc Service, devInfo *registry.
 	curMode := svc.findChar(CharCurrentHeatingCooling)
 	tgtMode := svc.findChar(CharTargetHeatingCooling)
 	curHum := svc.findChar(CharCurrentRelativeHumidity)
+	tgtHum := svc.findChar(CharTargetRelativeHumidity)
 	tgtFan := svc.findChar(CharTargetFanState)
 	curFan := svc.findChar(CharCurrentFanState)
 
@@ -346,6 +348,17 @@ func newHKThermostat(d *hkDevice, acc Accessory, svc Service, devInfo *registry.
 		id := CharID{AID: acc.AID, IID: curHum.IID}
 		e.curHum = &id
 	}
+	if tgtHum != nil {
+		id := CharID{AID: acc.AID, IID: tgtHum.IID}
+		e.tgtHum = &id
+		// min/max_humidity are int(minValue/maxValue), as in HA.
+		if tgtHum.MinValue != nil {
+			e.AttrMinHumidity = entity.Set(math.Trunc(*tgtHum.MinValue))
+		}
+		if tgtHum.MaxValue != nil {
+			e.AttrMaxHumidity = entity.Set(math.Trunc(*tgtHum.MaxValue))
+		}
+	}
 	if tgtFan != nil {
 		id := CharID{AID: acc.AID, IID: tgtFan.IID}
 		e.tgtFan = &id
@@ -376,6 +389,9 @@ func newHKThermostat(d *hkDevice, acc Accessory, svc Service, devInfo *registry.
 	if e.heatThr != nil && e.coolThr != nil {
 		feat |= climate.FeatureTargetTemperatureRange
 	}
+	if e.tgtHum != nil {
+		feat |= climate.FeatureTargetHumidity
+	}
 	if e.tgtFan != nil {
 		feat |= climate.FeatureFanMode
 		e.AttrFanModes = []string{"on", climate.FanAuto}
@@ -383,11 +399,11 @@ func newHKThermostat(d *hkDevice, acc Accessory, svc Service, devInfo *registry.
 	feat |= climate.FeatureTurnOn | climate.FeatureTurnOff
 	e.Attr.SupportedFeatures = &feat
 
-	e.watch, e.poll = collectPerms(acc.AID, curTemp, tgtTemp, coolThr, heatThr, curMode, tgtMode, curHum, tgtFan, curFan)
+	e.watch, e.poll = collectPerms(acc.AID, curTemp, tgtTemp, coolThr, heatThr, curMode, tgtMode, curHum, tgtHum, tgtFan, curFan)
 
 	// Seed initial values from /accessories snapshot.
 	initVals := make(map[CharID]any)
-	for _, ch := range []*Characteristic{curTemp, tgtTemp, coolThr, heatThr, curMode, tgtMode, curHum, tgtFan, curFan} {
+	for _, ch := range []*Characteristic{curTemp, tgtTemp, coolThr, heatThr, curMode, tgtMode, curHum, tgtHum, tgtFan, curFan} {
 		if ch != nil && ch.Value != nil {
 			initVals[CharID{AID: acc.AID, IID: ch.IID}] = ch.Value
 		}
@@ -451,6 +467,14 @@ func (e *hkThermostat) applyValuesLocked(vals map[CharID]any) bool {
 		if v, ok := vals[*e.curHum]; ok {
 			if f, ok := toFloat64(v); ok {
 				e.AttrCurrentHumidity = f
+				changed = true
+			}
+		}
+	}
+	if e.tgtHum != nil {
+		if v, ok := vals[*e.tgtHum]; ok {
+			if f, ok := toFloat64(v); ok {
+				e.AttrTargetHumidity = f
 				changed = true
 			}
 		}
@@ -617,6 +641,19 @@ func (e *hkThermostat) temperatureUpdates(kw *pyval.Dict) []CharValue {
 		put(e.tgtTemp, temp)
 	}
 	return updates
+}
+
+// SetHumidity is async_set_humidity.
+func (e *hkThermostat) SetHumidity(ctx context.Context, humidity int64) error {
+	if e.tgtHum == nil {
+		return nil
+	}
+	upd := []CharValue{{AID: e.tgtHum.AID, IID: e.tgtHum.IID, Value: humidity}}
+	if err := e.dev.putCharacteristics(ctx, upd); err != nil {
+		return err
+	}
+	e.applyValues(map[CharID]any{*e.tgtHum: upd[0].Value})
+	return nil
 }
 
 func (e *hkThermostat) SetFanMode(ctx context.Context, mode string) error {

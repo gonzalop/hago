@@ -22,6 +22,7 @@ func ecobeeThermostat(mode, curMode, fanState int) *hkThermostat {
 		ch(20, CharTargetTemperature, 20.6, 7.2, 33.3, 0.1),
 		ch(22, CharCoolingThresholdTemp, 23.3, 18.3, 33.3, 0.1),
 		ch(23, CharHeatingThresholdTemp, 20.5, 7.2, 26.1, 0.1),
+		ch(25, CharTargetRelativeHumidity, 36.0, 0, 100, 1),
 		{IID: 76, Type: CharCurrentFanState, Value: fanState, Format: "uint8", Perms: []string{"pr", "ev"}},
 	}}
 	return newHKThermostat(&hkDevice{uniqueID: "AA:BB"}, Accessory{AID: 1, Services: []Service{svc}}, svc, nil)
@@ -146,5 +147,25 @@ func TestThermostatTemperatureUpdates(t *testing.T) {
 func TestThermostatNoStep(t *testing.T) {
 	if e := ecobeeThermostat(3, 0, 0); e.AttrTargetTemperatureStep != nil {
 		t.Errorf("target_temperature_step = %v, want unset", *e.AttrTargetTemperatureStep)
+	}
+}
+
+func TestThermostatTargetHumidity(t *testing.T) {
+	e := ecobeeThermostat(1, 0, 0)
+	if e.AttrTargetHumidity != 36.0 {
+		t.Errorf("target_humidity = %v, want 36", e.AttrTargetHumidity)
+	}
+	if v, _ := e.AttrMinHumidity.Get(); v != 0 {
+		t.Errorf("min_humidity = %v, want 0", v)
+	}
+	if v, _ := e.AttrMaxHumidity.Get(); v != 100 {
+		t.Errorf("max_humidity = %v, want 100", v)
+	}
+	if *e.Attr.SupportedFeatures&climate.FeatureTargetHumidity == 0 {
+		t.Error("TARGET_HUMIDITY not supported")
+	}
+	e.applyValues(map[CharID]any{{AID: 1, IID: 25}: 45})
+	if e.AttrTargetHumidity != 45.0 {
+		t.Errorf("target_humidity after update = %v, want 45", e.AttrTargetHumidity)
 	}
 }
