@@ -140,8 +140,8 @@ func (e *Env) lookup(key string) (*platform, error) {
 	if ok {
 		return p, nil
 	}
-	// shortcut: calendar and conversation (no such integrations yet),
-	// the integrations hago lacks and device triggers (5j).
+	// shortcut: calendar and conversation (no such integrations yet) and
+	// other integrations hago lacks.
 	return nil, &core.HomeAssistantError{Msg: "hago does not support " + domain + " triggers yet"}
 }
 

@@ -230,8 +230,7 @@ func lookup(key string) (*platformCondition, error) {
 		if !metadata.HasConditions(domain) {
 			return nil, &core.HomeAssistantError{Msg: "Integration '" + domain + "' does not provide condition support"}
 		}
-		// shortcut: the entity condition platforms of integrations hago
-		// lacks; device conditions wait for 5j.
+		// shortcut: the entity condition platforms of integrations hago lacks.
 		return nil, &core.HomeAssistantError{Msg: "hago does not support " + domain + " conditions yet"}
 	}
 	rel := relativeKey(domain, key)

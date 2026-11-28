@@ -5,8 +5,7 @@
 //
 // Its logbook descriptions are in internal/components/logbook.
 //
-// shortcut: no reproduce_state and no did_not_trigger reporting
-// (not-triggered traces) yet.
+// shortcut: no did_not_trigger reporting (not-triggered traces) yet.
 package automation
 
 import (
