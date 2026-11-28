@@ -163,6 +163,57 @@ func (n *Network) configuredList() *pyval.List {
 	return l
 }
 
+// MDNSInterface is one interface zeroconf uses, with the IP versions on it.
+type MDNSInterface struct {
+	Index      int
+	Name       string
+	IPv4, IPv6 bool
+}
+
+// MDNSInterfaces is zeroconf's _async_get_zc_args on Linux: only the default
+// adapter (IPv4) when it is the only one enabled and no enabled adapter has
+// IPv6, else every enabled adapter with a non-loopback IPv4 or a non-global
+// IPv6 source address.
+// shortcut: assumes a functional dual stack (the FreeBSD/macOS branch is not ported).
+func (n *Network) MDNSInterfaces() []MDNSInterface {
+	n.load()
+	n.mu.Lock()
+	defer n.mu.Unlock()
+	useV6, onlyDefault := false, true
+	for _, a := range n.adapters {
+		if a.enabled {
+			useV6 = useV6 || len(a.ipv6.Items) > 0
+			onlyDefault = onlyDefault && a.deflt
+		}
+	}
+	var out []MDNSInterface
+	for _, a := range n.adapters {
+		if !useV6 && onlyDefault {
+			if a.deflt {
+				out = append(out, MDNSInterface{Index: a.index, Name: a.name, IPv4: true})
+			}
+			continue
+		}
+		if !a.enabled {
+			continue
+		}
+		m := MDNSInterface{Index: a.index, Name: a.name}
+		for _, ip := range a.addrs {
+			switch {
+			case ip.IsLoopback():
+			case ip.Is4():
+				m.IPv4 = true
+			case useV6 && (!ip.IsGlobalUnicast() || ip.IsPrivate()):
+				m.IPv6 = true // not IPv6Address.is_global (link-local, ULA)
+			}
+		}
+		if m.IPv4 || m.IPv6 {
+			out = append(out, m)
+		}
+	}
+	return out
+}
+
 // AnnounceAddresses returns the enabled non-loopback IP addresses, with the
 // default source IP first (matching async_get_announce_addresses).
 func (n *Network) AnnounceAddresses() []netip.Addr {

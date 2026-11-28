@@ -5,6 +5,7 @@ package zeroconf
 import (
 	"fmt"
 	"log/slog"
+	"net"
 	"net/netip"
 	"slices"
 	"strings"
@@ -64,6 +65,15 @@ func Setup(o Options) *Zeroconf {
 	types = append(types, haServiceType)
 
 	b := newBrowser(o.Log, types)
+	if o.Network != nil {
+		b.pick = func() []mdnsIface {
+			var out []mdnsIface
+			for _, m := range o.Network.MDNSInterfaces() {
+				out = append(out, mdnsIface{net.Interface{Index: m.Index, Name: m.Name}, m.IPv4, m.IPv6})
+			}
+			return out
+		}
+	}
 	z := &Zeroconf{o: o, b: b, matchers: matchers}
 	b.subscribe(z.onServiceUpdate, nil)
 	z.registerWS(o.WS)

@@ -140,7 +140,9 @@ type browser struct {
 	subs      []*subEntry
 	hostWatch map[string][]*func()
 
-	ifaces []net.Interface
+	// pick returns the interfaces to use; nil means every multicast one.
+	pick   func() []mdnsIface
+	ifaces []mdnsIface
 	conn4  *ipv4.PacketConn
 	conn6  *ipv6.PacketConn
 	cancel context.CancelFunc
@@ -226,12 +228,20 @@ func (b *browser) lookupHost(hostname string) []netip.Addr {
 }
 
 func (b *browser) start() error {
-	b.ifaces = multicastInterfaces()
+	b.ifaces = b.interfaces()
+	if len(b.ifaces) == 0 {
+		// shortcut: no INADDR_ANY fallback (InterfaceChoice.Default) without a default route.
+		return errors.New("no interface enabled for mDNS")
+	}
 	var err4, err6 error
-	b.conn4, err4 = listen4(b.ifaces)
-	b.conn6, err6 = listen6(b.ifaces)
-	if err4 != nil && err6 != nil {
-		return fmt.Errorf("no usable mDNS socket: %w; %w", err4, err6)
+	if slices.ContainsFunc(b.ifaces, func(m mdnsIface) bool { return m.v4 }) {
+		b.conn4, err4 = listen4(b.ifaces)
+	}
+	if slices.ContainsFunc(b.ifaces, func(m mdnsIface) bool { return m.v6 }) {
+		b.conn6, err6 = listen6(b.ifaces) // skipped for IPVersion.V4Only
+	}
+	if b.conn4 == nil && b.conn6 == nil {
+		return fmt.Errorf("no usable mDNS socket: %w", errors.Join(err4, err6))
 	}
 	if err4 != nil {
 		b.log.Warn("mDNS over IPv4 unavailable", "error", err4)
@@ -277,21 +287,41 @@ func (b *browser) stop() {
 	b.wg.Wait()
 }
 
-func multicastInterfaces() []net.Interface {
+// mdnsIface is an interface mDNS uses and the IP versions joined on it.
+type mdnsIface struct {
+	net.Interface
+	v4, v6 bool
+}
+
+// interfaces returns the up, multicast-capable interfaces that pick allows.
+func (b *browser) interfaces() []mdnsIface {
 	ifaces, err := net.Interfaces()
 	if err != nil {
 		return nil
 	}
-	var list []net.Interface
+	var allowed []mdnsIface
+	if b.pick != nil {
+		allowed = b.pick()
+	}
+	var list []mdnsIface
 	for _, iface := range ifaces {
-		if iface.Flags&net.FlagUp != 0 && iface.Flags&net.FlagMulticast != 0 {
-			list = append(list, iface)
+		if iface.Flags&net.FlagUp == 0 || iface.Flags&net.FlagMulticast == 0 {
+			continue
+		}
+		if b.pick == nil {
+			list = append(list, mdnsIface{iface, true, true})
+			continue
+		}
+		for _, a := range allowed {
+			if a.Name == iface.Name && (a.v4 || a.v6) {
+				list = append(list, mdnsIface{iface, a.v4, a.v6})
+			}
 		}
 	}
 	return list
 }
 
-func listen4(ifaces []net.Interface) (*ipv4.PacketConn, error) {
+func listen4(ifaces []mdnsIface) (*ipv4.PacketConn, error) {
 	c, err := net.ListenUDP("udp4", &net.UDPAddr{IP: net.IPv4(224, 0, 0, 0), Port: 5353})
 	if err != nil {
 		return nil, err
@@ -299,7 +329,7 @@ func listen4(ifaces []net.Interface) (*ipv4.PacketConn, error) {
 	p := ipv4.NewPacketConn(c)
 	joined := 0
 	for i := range ifaces {
-		if p.JoinGroup(&ifaces[i], &net.UDPAddr{IP: mdnsIPv4.IP}) == nil {
+		if ifaces[i].v4 && p.JoinGroup(&ifaces[i].Interface, &net.UDPAddr{IP: mdnsIPv4.IP}) == nil {
 			joined++
 		}
 	}
@@ -310,7 +340,7 @@ func listen4(ifaces []net.Interface) (*ipv4.PacketConn, error) {
 	return p, nil
 }
 
-func listen6(ifaces []net.Interface) (*ipv6.PacketConn, error) {
+func listen6(ifaces []mdnsIface) (*ipv6.PacketConn, error) {
 	c, err := net.ListenUDP("udp6", &net.UDPAddr{IP: net.ParseIP("ff02::"), Port: 5353})
 	if err != nil {
 		return nil, err
@@ -318,7 +348,7 @@ func listen6(ifaces []net.Interface) (*ipv6.PacketConn, error) {
 	p := ipv6.NewPacketConn(c)
 	joined := 0
 	for i := range ifaces {
-		if p.JoinGroup(&ifaces[i], &net.UDPAddr{IP: mdnsIPv6.IP}) == nil {
+		if ifaces[i].v6 && p.JoinGroup(&ifaces[i].Interface, &net.UDPAddr{IP: mdnsIPv6.IP}) == nil {
 			joined++
 		}
 	}
@@ -701,13 +731,13 @@ func (b *browser) questions() []dns.Question {
 }
 
 func (b *browser) refreshInterfaces() {
-	b.ifaces = multicastInterfaces()
+	b.ifaces = b.interfaces()
 	for i := range b.ifaces {
-		if b.conn4 != nil {
-			_ = b.conn4.JoinGroup(&b.ifaces[i], &net.UDPAddr{IP: mdnsIPv4.IP})
+		if b.conn4 != nil && b.ifaces[i].v4 {
+			_ = b.conn4.JoinGroup(&b.ifaces[i].Interface, &net.UDPAddr{IP: mdnsIPv4.IP})
 		}
-		if b.conn6 != nil {
-			_ = b.conn6.JoinGroup(&b.ifaces[i], &net.UDPAddr{IP: mdnsIPv6.IP})
+		if b.conn6 != nil && b.ifaces[i].v6 {
+			_ = b.conn6.JoinGroup(&b.ifaces[i].Interface, &net.UDPAddr{IP: mdnsIPv6.IP})
 		}
 	}
 }
@@ -741,12 +771,12 @@ func (b *browser) query() {
 func (b *browser) sendMulticast(buf []byte) {
 	for i := range b.ifaces {
 		idx := b.ifaces[i].Index
-		if b.conn4 != nil {
+		if b.conn4 != nil && b.ifaces[i].v4 {
 			if _, err := b.conn4.WriteTo(buf, &ipv4.ControlMessage{IfIndex: idx}, mdnsIPv4); err != nil {
 				b.log.Debug("mDNS send failed", "interface", b.ifaces[i].Name, "error", err)
 			}
 		}
-		if b.conn6 != nil {
+		if b.conn6 != nil && b.ifaces[i].v6 {
 			if _, err := b.conn6.WriteTo(buf, &ipv6.ControlMessage{IfIndex: idx}, mdnsIPv6); err != nil {
 				b.log.Debug("mDNS send failed", "interface", b.ifaces[i].Name, "error", err)
 			}
