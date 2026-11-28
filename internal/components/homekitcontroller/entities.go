@@ -320,11 +320,9 @@ func newHKThermostat(d *hkDevice, acc Accessory, svc Service, devInfo *registry.
 	if tgtTemp != nil {
 		id := CharID{AID: acc.AID, IID: tgtTemp.IID}
 		e.tgtTemp = &id
+		// No target_temperature_step: HomeKitClimateEntity keeps the
+		// precision default (whole degrees on a °F system).
 		e.tgtMin, e.tgtMax = tgtTemp.MinValue, tgtTemp.MaxValue
-		if tgtTemp.MinStep != nil && *tgtTemp.MinStep > 0 {
-			step := *tgtTemp.MinStep
-			e.AttrTargetTemperatureStep = &step
-		}
 	}
 	if coolThr != nil {
 		id := CharID{AID: acc.AID, IID: coolThr.IID}

@@ -140,3 +140,11 @@ func TestThermostatTemperatureUpdates(t *testing.T) {
 		}
 	}
 }
+
+// TestThermostatNoStep: like HomeKitClimateEntity, the thermostat keeps the
+// default target_temperature_step (not the characteristic's minStep).
+func TestThermostatNoStep(t *testing.T) {
+	if e := ecobeeThermostat(3, 0, 0); e.AttrTargetTemperatureStep != nil {
+		t.Errorf("target_temperature_step = %v, want unset", *e.AttrTargetTemperatureStep)
+	}
+}
