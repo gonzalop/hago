@@ -2,8 +2,7 @@
 // entities that open and close (blinds, doors, garages, ...), with
 // optional positions, tilt and speeds, and their services.
 //
-// shortcut: no intents, reproduce_state, conditions, triggers or device
-// automations.
+// shortcut: no intents or significant_change.
 package cover
 
 import (

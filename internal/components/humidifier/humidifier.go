@@ -2,10 +2,9 @@
 // humidifiers and dehumidifiers, toggle entities with a target humidity,
 // optional current humidity, action and modes.
 //
-// shortcut: no conditions, triggers, device_automation, intents, llm,
-// reproduce_state or significant_change; AttrAvailableModes and AttrMode
-// default to nil (None) instead of raising AttributeError when MODES is set
-// without setting them.
+// shortcut: no intents, llm or significant_change; AttrAvailableModes and
+// AttrMode default to nil (None) instead of raising AttributeError when
+// MODES is set without setting them.
 package humidifier
 
 import (

@@ -1,8 +1,7 @@
 // Package lock is the lock domain (homeassistant/components/lock): locks
 // that can be controlled remotely, with an optional code and default code.
 //
-// shortcut: no intents, reproduce_state, conditions, triggers, device
-// automations or significant_change.
+// shortcut: no intents or significant_change.
 package lock
 
 import (

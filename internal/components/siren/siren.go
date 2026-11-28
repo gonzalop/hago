@@ -1,8 +1,6 @@
 // Package siren is the siren domain (homeassistant/components/siren):
 // sirens and chimes, toggle entities whose turn_on takes a tone, a
 // duration and a volume level.
-//
-// shortcut: no conditions or triggers.
 package siren
 
 import (

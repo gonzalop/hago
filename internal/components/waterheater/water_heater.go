@@ -3,9 +3,8 @@
 // current/target temperature shown in the configured unit system, operation
 // modes, away mode, and their services.
 //
-// shortcut: no conditions, triggers, device_action, reproduce_state or
-// significant_change; the deprecated non-native temperature properties
-// are not migrated.
+// shortcut: no significant_change; the deprecated non-native temperature
+// properties are not migrated.
 package waterheater
 
 import (

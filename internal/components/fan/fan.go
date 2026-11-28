@@ -2,8 +2,7 @@
 // entities with an optional speed (percentage), preset modes, oscillation
 // and direction, and their services.
 //
-// shortcut: no intents, reproduce_state, conditions, triggers, device
-// automations or significant_change.
+// shortcut: no intents, llm or significant_change.
 package fan
 
 import (

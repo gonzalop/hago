@@ -2,7 +2,7 @@
 // robotic lawn mowers with an activity state and start_mowing, pause, dock
 // and stop services.
 //
-// shortcut: no conditions, triggers, intents or llm.
+// shortcut: no intents or llm.
 package lawnmower
 
 import (

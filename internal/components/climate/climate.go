@@ -3,9 +3,8 @@
 // configured unit system, target humidity, fan, swing and preset modes,
 // and their services.
 //
-// shortcut: no RestoreClimate, intents, reproduce_state, conditions,
-// triggers, device automations or significant_change; the deprecated
-// non-native temperature properties are not migrated.
+// shortcut: no RestoreClimate, intents, llm or significant_change; the
+// deprecated non-native temperature properties are not migrated.
 package climate
 
 import (

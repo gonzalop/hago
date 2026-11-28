@@ -2,9 +2,8 @@
 // robotic vacuum cleaners (StateVacuumEntity) with an activity state,
 // fan speed, cleanable segments, and vacuum services.
 //
-// shortcut: no conditions, triggers, device triggers/conditions/actions,
-// intents, llm, or reproduce_state; deprecated TURN_ON, TURN_OFF and
-// STATUS features are defined as constants only.
+// shortcut: no intents or llm; deprecated TURN_ON, TURN_OFF and STATUS
+// features are defined as constants only.
 package vacuum
 
 import (

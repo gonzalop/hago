@@ -1,7 +1,5 @@
 // Package valve is the valve domain (homeassistant/components/valve):
 // valves that open and close, optionally reporting and setting a position.
-//
-// shortcut: no conditions or triggers.
 package valve
 
 import (
