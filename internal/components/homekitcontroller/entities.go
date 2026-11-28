@@ -511,32 +511,27 @@ func (e *hkThermostat) SetHVACMode(ctx context.Context, mode string) error {
 
 func (e *hkThermostat) SetTemperature(ctx context.Context, kw *pyval.Dict) error {
 	var updates []CharValue
-	local := make(map[CharID]any)
 
 	if v, ok := kw.GetStr(climate.AttrHVACMode); ok && e.tgtMode != nil {
 		if mode, ok := v.(string); ok && mode != "" {
 			if hkVal, ok := haModeToHK[mode]; ok {
 				updates = append(updates, CharValue{AID: e.tgtMode.AID, IID: e.tgtMode.IID, Value: hkVal})
-				local[*e.tgtMode] = hkVal
 			}
 		}
 	}
 	if v, ok := kw.Get(climate.AttrTemperature); ok && e.tgtTemp != nil {
 		if f, ok := toFloat64(v); ok {
 			updates = append(updates, CharValue{AID: e.tgtTemp.AID, IID: e.tgtTemp.IID, Value: f})
-			local[*e.tgtTemp] = f
 		}
 	}
 	if v, ok := kw.Get(climate.AttrTargetTempLow); ok && e.heatThr != nil {
 		if f, ok := toFloat64(v); ok {
 			updates = append(updates, CharValue{AID: e.heatThr.AID, IID: e.heatThr.IID, Value: f})
-			local[*e.heatThr] = f
 		}
 	}
 	if v, ok := kw.Get(climate.AttrTargetTempHigh); ok && e.coolThr != nil {
 		if f, ok := toFloat64(v); ok {
 			updates = append(updates, CharValue{AID: e.coolThr.AID, IID: e.coolThr.IID, Value: f})
-			local[*e.coolThr] = f
 		}
 	}
 	if len(updates) == 0 {
@@ -544,6 +539,11 @@ func (e *hkThermostat) SetTemperature(ctx context.Context, kw *pyval.Dict) error
 	}
 	if err := e.dev.putCharacteristics(ctx, updates); err != nil {
 		return err
+	}
+	// putCharacteristics converted the values in place (clamp, minStep).
+	local := make(map[CharID]any, len(updates))
+	for _, u := range updates {
+		local[CharID{AID: u.AID, IID: u.IID}] = u.Value
 	}
 	e.applyValues(local)
 	return nil

@@ -241,6 +241,14 @@ func (in *Integration) setupEntry(ctx context.Context, entry *configentries.Entr
 
 	dev.client = client
 	dev.entities = buildEntities(dev, accessories)
+	dev.chars = make(map[CharID]Characteristic)
+	for _, acc := range accessories {
+		for _, svc := range acc.Services {
+			for _, ch := range svc.Characteristics {
+				dev.chars[CharID{AID: acc.AID, IID: ch.IID}] = ch
+			}
+		}
+	}
 	dev.collectIDs()
 
 	// Subscribe to push events on the initial connection (best-effort).
@@ -312,6 +320,7 @@ type hkDevice struct {
 	pairing  PairingData
 	client   *hapClient
 	entities []hkEntity
+	chars    map[CharID]Characteristic // metadata for write conversion
 	watchIDs []CharID
 	pollIDs  []CharID
 
@@ -379,6 +388,11 @@ func (d *hkDevice) putCharacteristics(ctx context.Context, updates []CharValue) 
 	d.mu.Unlock()
 	if c == nil {
 		return errors.New("homekit_controller: accessory not connected")
+	}
+	for i, u := range updates {
+		if ch, ok := d.chars[CharID{AID: u.AID, IID: u.IID}]; ok && u.Value != nil {
+			updates[i].Value = convertValue(ch, u.Value)
+		}
 	}
 	return c.PutCharacteristics(ctx, updates)
 }

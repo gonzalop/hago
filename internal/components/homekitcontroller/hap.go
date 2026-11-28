@@ -12,6 +12,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"net"
 	"net/http"
 	"net/textproto"
@@ -640,6 +641,18 @@ func (c *hapClient) PutCharacteristics(ctx context.Context, updates []CharValue)
 	if msg.StatusCode != http.StatusNoContent && msg.StatusCode != http.StatusOK && msg.StatusCode != http.StatusMultiStatus {
 		return fmt.Errorf("hap PUT /characteristics: HTTP %d", msg.StatusCode)
 	}
+	if msg.StatusCode == http.StatusMultiStatus {
+		var resp struct {
+			Characteristics []CharValue `json:"characteristics"`
+		}
+		if err := json.Unmarshal(msg.Body, &resp); err == nil {
+			for _, cv := range resp.Characteristics {
+				if cv.Status != 0 {
+					return fmt.Errorf("hap PUT /characteristics: %d.%d status %d", cv.AID, cv.IID, cv.Status)
+				}
+			}
+		}
+	}
 	return nil
 }
 
@@ -667,4 +680,56 @@ func (c *hapClient) Close() error {
 	}
 	c.isClose = true
 	return c.sess.Close()
+}
+
+// convertValue mirrors aiohomekit's check_convert_value for numeric and bool
+// formats: bools are sent as 1/0, numbers are clamped to minValue/maxValue
+// and snapped to minStep (offset from minValue, rounding half up at 6
+// significant digits like its Decimal context). Devices such as ecobee
+// thermostats reject values that are off the step grid.
+func convertValue(ch Characteristic, v any) any {
+	if ch.Format == "bool" {
+		if f, ok := toFloat64(v); ok {
+			if f != 0 {
+				return 1
+			}
+			return 0
+		}
+		return v
+	}
+	isInt := isIntFormat(ch.Format)
+	if !isInt && ch.Format != "float" {
+		return v
+	}
+	f, ok := toFloat64(v)
+	if !ok {
+		return v
+	}
+	if ch.MinValue != nil {
+		f = math.Max(*ch.MinValue, f)
+	}
+	if ch.MaxValue != nil {
+		f = math.Min(*ch.MaxValue, f)
+	}
+	if ch.MinStep != nil && *ch.MinStep > 0 {
+		offset := 0.0
+		if ch.MinValue != nil {
+			offset = *ch.MinValue
+		}
+		q := round6((f - offset) / *ch.MinStep)
+		f = round6(offset + round6(math.Round(q)**ch.MinStep))
+	}
+	if isInt {
+		return int(math.Round(f))
+	}
+	return f
+}
+
+// round6 rounds f to 6 significant digits.
+func round6(f float64) float64 {
+	r, err := strconv.ParseFloat(strconv.FormatFloat(f, 'g', 6, 64), 64)
+	if err != nil {
+		return f
+	}
+	return r
 }
