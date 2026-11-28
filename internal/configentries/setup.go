@@ -186,7 +186,11 @@ func (m *Manager) handleSetupError(e *Entry, err error, migration bool) (setupRe
 			format = "Error migrating entry %s for %s: %s"
 		}
 		log.Error(fmt.Sprintf(format, title, e.Domain, reason))
-		return setupReason{reason: &reason}, false
+		var tr *core.Translation
+		if ce.Translation.Key != "" {
+			tr = &ce.Translation
+		}
+		return setupReason{reason: &reason, translation: tr}, false
 	case errors.As(err, &af):
 		msg := af.Error()
 		authMsg, reason := "could not authenticate", "could not authenticate"
@@ -198,7 +202,11 @@ func (m *Manager) handleSetupError(e *Entry, err error, migration bool) (setupRe
 			// Reauth flows assume post-migration config entry state.
 			e.StartReauthIfAvailable(nil, nil)
 		}
-		return setupReason{reason: &reason}, false
+		var tr *core.Translation
+		if af.Translation.Key != "" {
+			tr = &af.Translation
+		}
+		return setupReason{reason: &reason, translation: tr}, false
 	case errors.As(err, &nr):
 		reason := errMsg(nr)
 		var tr *core.Translation
@@ -427,7 +435,12 @@ func (m *Manager) unloadEntry(ctx context.Context, e *Entry) bool {
 		if reason == "" {
 			reason = "Unknown error"
 		}
-		m.setState(e, FailedUnload, &reason, nil)
+		var tr *core.Translation
+		var te *core.TranslatedError
+		if errors.As(err, &te) && te.Tr.Key != "" {
+			tr = &te.Tr
+		}
+		m.setState(e, FailedUnload, &reason, tr)
 		return false
 	}
 	m.processOnUnload(e)

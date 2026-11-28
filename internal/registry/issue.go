@@ -289,9 +289,26 @@ func (ir *IssueRegistry) load() error {
 	if data == nil {
 		return nil
 	}
-	// TODO(stage 4): delete issues linked to unknown config (sub)entries once
-	// config entries exist (_async_links_unknown_entry).
 	return ir.decode(data)
+}
+
+// CleanupUnknownEntries deletes persisted issues linked to config entries or
+// subentries that no longer exist (_async_links_unknown_entry).
+func (ir *IssueRegistry) CleanupUnknownEntries(hasEntry func(entryID string) bool, hasSubentry func(entryID, subentryID string) bool) {
+	ir.mu.Lock()
+	var remove []issueKey
+	for k, e := range ir.issues {
+		if e.ConfigEntryID == nil {
+			continue
+		}
+		if !hasEntry(*e.ConfigEntryID) || (e.ConfigSubentryID != nil && !hasSubentry(*e.ConfigEntryID, *e.ConfigSubentryID)) {
+			remove = append(remove, k)
+		}
+	}
+	ir.mu.Unlock()
+	for _, k := range remove {
+		ir.Delete(k.domain, k.id)
+	}
 }
 
 func (ir *IssueRegistry) decode(data any) error {

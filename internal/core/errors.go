@@ -50,8 +50,9 @@ func (e *ConfigEntryNotReady) Unwrap() error { return e.Err }
 // ConfigEntryError is raised when a config entry cannot be set up and
 // retrying will not help.
 type ConfigEntryError struct {
-	Msg string
-	Err error
+	Msg         string
+	Translation Translation
+	Err         error
 }
 
 func (e *ConfigEntryError) Error() string { return msgOr(e.Msg, e.Err) }
@@ -60,8 +61,9 @@ func (e *ConfigEntryError) Unwrap() error { return e.Err }
 // ConfigEntryAuthFailed is raised when the credentials of a config entry
 // are no longer valid (it starts a reauth flow).
 type ConfigEntryAuthFailed struct {
-	Msg string
-	Err error
+	Msg         string
+	Translation Translation
+	Err         error
 }
 
 func (e *ConfigEntryAuthFailed) Error() string { return msgOr(e.Msg, e.Err) }

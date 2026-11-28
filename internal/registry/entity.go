@@ -1609,7 +1609,10 @@ func (er *EntityRegistry) setupListeners() {
 	}
 	// TODO(stage 1.4): restore-state sync (write_unavailable_state at start,
 	// sync_restored_state) belongs to the entity model.
-	// TODO(stage 1.6): purge expired orphans every CLEANUP_INTERVAL.
+	const cleanupInterval = 24 * time.Hour
+	er.r.Hass.TrackTimeInterval(cleanupInterval, func(time.Time) {
+		er.PurgeExpiredOrphaned()
+	})
 }
 
 func hasOwnAreaWithoutOwnName(e *EntityEntry) bool {

@@ -198,29 +198,59 @@ func (m *Manager) Load() error {
 		return err
 	}
 	m.mu.Lock()
-	defer m.mu.Unlock()
 	m.reset()
 	d, ok := data.(*pyval.Dict)
 	if !ok {
+		m.mu.Unlock()
+		m.cleanupUnknownIssueEntries()
 		return nil
 	}
 	list, _ := d.GetStr("entries")
 	l, _ := list.(*pyval.List)
 	if l == nil {
+		m.mu.Unlock()
+		m.cleanupUnknownIssueEntries()
 		return nil
 	}
 	for _, item := range l.Items {
 		raw, ok := item.(*pyval.Dict)
 		if !ok {
+			m.mu.Unlock()
 			return fmt.Errorf("%s: an entry is not an object", StorageKey)
 		}
 		e, err := m.decode(raw)
 		if err != nil {
+			m.mu.Unlock()
 			return fmt.Errorf("%s: %w", StorageKey, err)
 		}
 		m.addLocked(e)
 	}
+	m.mu.Unlock()
+	m.cleanupUnknownIssueEntries()
 	return nil
+}
+
+func (m *Manager) cleanupUnknownIssueEntries() {
+	if m.env.Registries == nil || m.env.Registries.Issues == nil {
+		return
+	}
+	m.env.Registries.Issues.CleanupUnknownEntries(
+		func(entryID string) bool { return m.Entry(entryID) != nil },
+		func(entryID, subentryID string) bool {
+			m.mu.Lock()
+			defer m.mu.Unlock()
+			e := m.entries[entryID]
+			if e == nil {
+				return false
+			}
+			for _, s := range e.subentries {
+				if s.ID == subentryID {
+					return true
+				}
+			}
+			return false
+		},
+	)
 }
 
 func (m *Manager) decode(d *pyval.Dict) (*Entry, error) {
@@ -573,6 +603,7 @@ func (m *Manager) Add(ctx context.Context, n NewEntry) (*Entry, error) {
 	m.dispatch(Added, e)
 	if e.source != SourceIgnore {
 		if _, err := m.Setup(ctx, e.EntryID); err != nil {
+			m.scheduleSave()
 			return e, err
 		}
 	}

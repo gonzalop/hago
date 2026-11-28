@@ -160,7 +160,10 @@ func (m *Manager) InitWith(o InitOptions, handler any, ctx *pyval.Dict, data *py
 		ctx = pyval.NewDict()
 	}
 	id := o.ID
-	f := &Flow{m: m, Handler: handler, InitStep: "init", Owner: o.Owner}
+	if id == "" {
+		id = m.newID()
+	}
+	f := &Flow{m: m, ID: id, Handler: handler, InitStep: "init", InitData: data, Owner: o.Owner, ctx: ctx}
 	impl, err := m.hooks.CreateFlow(f, ctx, data)
 	if err != nil {
 		return nil, err
@@ -168,10 +171,7 @@ func (m *Manager) InitWith(o InitOptions, handler any, ctx *pyval.Dict, data *py
 	if impl == nil {
 		return nil, &UnknownFlow{"Flow was not created"}
 	}
-	if id == "" {
-		id = m.newID()
-	}
-	f.ID, f.ctx, f.InitData, f.impl = id, ctx, data, impl
+	f.impl = impl
 	f.stepMu.Lock()
 	defer f.stepMu.Unlock()
 	m.mu.Lock()
@@ -326,7 +326,8 @@ func (m *Manager) handleStep(f *Flow, stepID string, input *pyval.Dict) (*Result
 		}
 		return r, nil
 	}
-	if ps, ok := f.impl.(PreviewSetter); ok && r.Preview != nil {
+	if ps, ok := f.impl.(PreviewSetter); ok && r.Preview != nil && !f.previewSetup {
+		f.previewSetup = true
 		ps.SetupPreview()
 	}
 	task := r.task

@@ -542,14 +542,21 @@ func (c *Component) updateEntity(conn *wsapi.Conn, m *wsapi.Msg) error {
 		if e.ConfigEntryID == nil {
 			_ = res.Set("require_restart", true)
 		} else {
+			requireRestart := false
 			if c.entries != nil {
 				if entry := c.entries.Entry(*e.ConfigEntryID); entry != nil {
-					if st, _ := entry.State(); st == configentries.Loaded {
+					if !entry.SupportsUnload() {
+						requireRestart = true
+					} else if st, _ := entry.State(); st == configentries.Loaded {
 						_ = c.entries.ScheduleReload(*e.ConfigEntryID)
 					}
 				}
 			}
-			_ = res.Set("reload_delay", int64(reloadAfterUpdateDelay))
+			if requireRestart {
+				_ = res.Set("require_restart", true)
+			} else {
+				_ = res.Set("reload_delay", int64(reloadAfterUpdateDelay))
+			}
 		}
 	}
 	conn.SendResult(m.ID, res)

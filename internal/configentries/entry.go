@@ -309,6 +309,13 @@ func (e *Entry) jsonLocked() *pyval.Dict {
 	)
 }
 
+// SupportsUnload reports whether the entry's integration supports unloading.
+func (e *Entry) SupportsUnload() bool {
+	e.m.mu.Lock()
+	defer e.m.mu.Unlock()
+	return e.supportsUnload != nil && *e.supportsUnload
+}
+
 // JSON is the entry as the API sends it (as_json_fragment).
 func (e *Entry) JSON() *pyval.Dict { e.m.mu.Lock(); defer e.m.mu.Unlock(); return e.jsonLocked() }
 

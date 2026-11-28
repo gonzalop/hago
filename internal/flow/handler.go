@@ -46,8 +46,9 @@ type Flow struct {
 	// Owner is the manager's own handle (a config flow's helpers).
 	Owner any
 
-	impl   Handler
-	stepMu sync.Mutex
+	impl         Handler
+	previewSetup bool
+	stepMu       sync.Mutex
 	// guarded by m.mu
 	ctx  *pyval.Dict
 	cur  *Result

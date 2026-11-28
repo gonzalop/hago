@@ -33,9 +33,10 @@ var unsafeName = regexp.MustCompile(`~|\.\.|/|\\`)
 // shortcut: files are kept in memory, not in a temporary directory; the
 // uploads so far are certificates and keys.
 type Store struct {
-	hass  *core.Hass
-	mu    sync.Mutex
-	files map[string][]byte
+	hass     *core.Hass
+	uploadMu sync.Mutex
+	mu       sync.Mutex
+	files    map[string][]byte
 }
 
 // Setup registers the view.
@@ -59,6 +60,8 @@ func (s *Store) Take(id string) ([]byte, error) {
 }
 
 func (s *Store) post(w http.ResponseWriter, r *http.Request) error {
+	s.uploadMu.Lock()
+	defer s.uploadMu.Unlock()
 	mr, err := r.MultipartReader()
 	if err != nil {
 		return schema.Errorf("Expected a file")
@@ -73,7 +76,7 @@ func (s *Store) post(w http.ResponseWriter, r *http.Request) error {
 	if !ok {
 		return schema.Errorf("Expected a file")
 	}
-	if unsafeName.ReplaceAllString(name, "") != name {
+	if name == "" || name == "." || unsafeName.ReplaceAllString(name, "") != name {
 		return &httpapi.StatusError{Code: http.StatusBadRequest}
 	}
 	b, err := io.ReadAll(part)
