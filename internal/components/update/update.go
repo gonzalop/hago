@@ -4,8 +4,7 @@
 //
 // shortcut: no update/release_notes websocket command (no hago
 // integration has RELEASE_NOTES), no restart-required flag after an
-// install, no conditions, triggers, device automations or
-// significant_change.
+// install, no conditions, triggers or significant_change.
 package update
 
 import (

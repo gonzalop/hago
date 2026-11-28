@@ -4,6 +4,7 @@ package number
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"math"
 	"sort"
@@ -229,11 +230,15 @@ func (e *Entity) convertToStateValue(v float64, method string) (float64, error) 
 	}
 	fn, err := c.Factory(native, unit)
 	if err != nil {
-		return 0, err
+		// HA suppresses ValueError during unit conversion and returns the raw value.
+		return v, nil
 	}
 	nv, err := fn(v)
 	if err != nil {
-		return 0, err
+		if errors.Is(err, units.ErrZeroDivision) {
+			return 0, err
+		}
+		return v, nil
 	}
 	switch method {
 	case "round":

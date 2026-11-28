@@ -5,7 +5,6 @@
 //
 // shortcut: no legacy device trackers: no known_devices.yaml, no see
 // action, no legacy platforms or legacy discovery.
-// shortcut: no conditions or triggers.
 // shortcut: ScannerEntity sets no default device info and sends no
 // connected-device signal (no dhcp discovery).
 // shortcut: no warnings for integrations overriding the deprecated

@@ -396,6 +396,7 @@ func Start(o Options) (*Instance, error) {
 		}
 		camera.RegisterAPI(m, srv, in.WS, o.Log, sidecarHTTPFallback)
 		image.RegisterAPI(m, srv, o.Log, image.SidecarHTTPFallback(sidecarHTTPFallback))
+		registerSensorNumberWS(m, in.WS)
 		vacuum.RegisterAPI(m, in.WS)
 		weather.RegisterAPI(m, in.WS)
 		ob, err := onboarding.Load(h, am)

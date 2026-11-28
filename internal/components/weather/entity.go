@@ -56,6 +56,7 @@ type Fields struct {
 	Ozone                   *float64
 	CloudCoverage           *float64
 	UVIndex                 *float64
+	Precision               *float64
 }
 
 // ForecastListener receives converted forecasts (as a *pyval.List of *pyval.Dict, or nil).
@@ -233,6 +234,38 @@ func roundTo(v float64, digits int) float64 {
 	return math.Round(v*p) / p
 }
 
+// precision returns the temperature rounding precision after unit conversion
+// (WeatherEntity.precision): 0.1 for Celsius, 1.0 (whole) otherwise, unless
+// Fields.Precision is set.
+func (e *Entity) precision(tempUnit string) float64 {
+	if e.Fields.Precision != nil {
+		return *e.Fields.Precision
+	}
+	if tempUnit == units.TemperatureCelsius {
+		return 0.1
+	}
+	return 1.0
+}
+
+func convertTemp(v float64, fromUnit, toUnit string, prec float64) float64 {
+	if fromUnit != "" && toUnit != "" && fromUnit != toUnit {
+		if converted, err := units.Temperature.Convert(v, &fromUnit, &toUnit); err == nil {
+			v = converted
+		}
+	}
+	if math.IsNaN(v) || math.IsInf(v, 0) {
+		return v
+	}
+	switch prec {
+	case 0.5:
+		return math.Round(v*2) / 2
+	case 0.1:
+		return math.Round(v*10) / 10
+	default:
+		return math.Round(v)
+	}
+}
+
 // State returns the weather condition string (or nil -> unknown).
 func (e *Entity) State() any {
 	c := e.self().Condition()
@@ -262,7 +295,7 @@ func (e *Entity) StateAttributes() *pyval.Dict {
 	pressureUnit := e.targetPressureUnit()
 	windUnit := e.targetWindSpeedUnit()
 	visUnit := e.targetVisibilityUnit()
-	precipUnit := e.targetPrecipitationUnit()
+	prec := e.precision(tempUnit)
 
 	natTemp := p.NativeTemperatureUnit()
 	if natTemp == "" {
@@ -282,15 +315,14 @@ func (e *Entity) StateAttributes() *pyval.Dict {
 	}
 
 	if v := p.NativeTemperature(); v != nil {
-		_ = d.Set(AttrTemperature, convertVal(*v, natTemp, tempUnit, units.Temperature, 1))
+		_ = d.Set(AttrTemperature, convertTemp(*v, natTemp, tempUnit, prec))
 	}
 	if v := p.NativeApparentTemperature(); v != nil {
-		_ = d.Set(AttrApparentTemperature, convertVal(*v, natTemp, tempUnit, units.Temperature, 1))
+		_ = d.Set(AttrApparentTemperature, convertTemp(*v, natTemp, tempUnit, prec))
 	}
 	if v := p.NativeDewPoint(); v != nil {
-		_ = d.Set(AttrDewPoint, convertVal(*v, natTemp, tempUnit, units.Temperature, 1))
+		_ = d.Set(AttrDewPoint, convertTemp(*v, natTemp, tempUnit, prec))
 	}
-	_ = d.Set(AttrTemperatureUnit, tempUnit)
 	if v := p.Humidity(); v != nil {
 		_ = d.Set(AttrHumidity, roundTo(*v, 0))
 	}
@@ -306,7 +338,6 @@ func (e *Entity) StateAttributes() *pyval.Dict {
 	if v := p.NativePressure(); v != nil {
 		_ = d.Set(AttrPressure, convertVal(*v, natPress, pressureUnit, units.Pressure, 2))
 	}
-	_ = d.Set(AttrPressureUnit, pressureUnit)
 	if v := p.WindBearing(); v != nil {
 		_ = d.Set(AttrWindBearing, v)
 	}
@@ -316,12 +347,9 @@ func (e *Entity) StateAttributes() *pyval.Dict {
 	if v := p.NativeWindSpeed(); v != nil {
 		_ = d.Set(AttrWindSpeed, convertVal(*v, natWind, windUnit, units.Speed, 2))
 	}
-	_ = d.Set(AttrWindSpeedUnit, windUnit)
 	if v := p.NativeVisibility(); v != nil {
 		_ = d.Set(AttrVisibility, convertVal(*v, natVis, visUnit, units.Distance, 2))
 	}
-	_ = d.Set(AttrVisibilityUnit, visUnit)
-	_ = d.Set(AttrPrecipitationUnit, precipUnit)
 
 	return d
 }
@@ -334,6 +362,7 @@ func (e *Entity) ConvertForecast(forecasts []Forecast) *pyval.List {
 	pressureUnit := e.targetPressureUnit()
 	windUnit := e.targetWindSpeedUnit()
 	precipUnit := e.targetPrecipitationUnit()
+	prec := e.precision(tempUnit)
 
 	natTemp := p.NativeTemperatureUnit()
 	if natTemp == "" {
@@ -363,16 +392,18 @@ func (e *Entity) ConvertForecast(forecasts []Forecast) *pyval.List {
 			_ = d.Set(AttrForecastCondition, *f.Condition)
 		}
 		if f.NativeTemp != nil {
-			_ = d.Set(AttrForecastTemp, convertVal(*f.NativeTemp, natTemp, tempUnit, units.Temperature, 1))
+			_ = d.Set(AttrForecastTemp, convertTemp(*f.NativeTemp, natTemp, tempUnit, prec))
+		} else {
+			_ = d.Set(AttrForecastTemp, nil)
 		}
 		if f.NativeTempLow != nil {
-			_ = d.Set(AttrForecastTempLow, convertVal(*f.NativeTempLow, natTemp, tempUnit, units.Temperature, 1))
+			_ = d.Set(AttrForecastTempLow, convertTemp(*f.NativeTempLow, natTemp, tempUnit, prec))
 		}
 		if f.NativeApparentTemp != nil {
-			_ = d.Set(AttrForecastApparentTemp, convertVal(*f.NativeApparentTemp, natTemp, tempUnit, units.Temperature, 1))
+			_ = d.Set(AttrForecastApparentTemp, convertTemp(*f.NativeApparentTemp, natTemp, tempUnit, prec))
 		}
 		if f.NativeDewPoint != nil {
-			_ = d.Set(AttrForecastDewPoint, convertVal(*f.NativeDewPoint, natTemp, tempUnit, units.Temperature, 1))
+			_ = d.Set(AttrForecastDewPoint, convertTemp(*f.NativeDewPoint, natTemp, tempUnit, prec))
 		}
 		if f.Humidity != nil {
 			_ = d.Set(AttrForecastHumidity, roundTo(*f.Humidity, 0))

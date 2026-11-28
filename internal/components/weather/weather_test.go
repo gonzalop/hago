@@ -142,3 +142,60 @@ func TestWeatherStateAndUnitConversion(t *testing.T) {
 		t.Fatalf("expected no events after unsub, got %d", gotEvents)
 	}
 }
+
+func TestWeatherTemperaturePrecisionAndForecastNull(t *testing.T) {
+	// °F defaults to whole-degree rounding (PRECISION_WHOLE); °C defaults to tenths.
+	h := core.New(core.Options{})
+	units.SetFor(h, units.USCustomary)
+	m := entity.NewManager(h, registry.New(h, registry.Options{}), entity.Options{})
+	Setup(m)
+	p := m.NewPlatform(Domain, "test", entity.PlatformOptions{})
+
+	tw := &testWeather{
+		hourly: []Forecast{
+			{Datetime: "2026-11-24T14:00:00-05:00", NativeTemp: new(20.2)}, // 68.36°F -> 68.0
+			{Datetime: "2026-11-24T15:00:00-05:00", NativeTemp: nil},       // explicit null
+		},
+	}
+	tw.Attr.Name = registry.Set(new("Home"))
+	tw.Attr.SupportedFeatures = new(FeatureForecastHourly)
+	tw.Fields = Fields{
+		Condition:             new(ConditionSunny),
+		NativeTemperature:     new(20.2), // 68.36°F -> 68.0
+		NativeTemperatureUnit: units.TemperatureCelsius,
+	}
+	if err := p.AddEntities(context.Background(), []entity.Entity{tw}, false, nil); err != nil {
+		t.Fatalf("AddEntities: %v", err)
+	}
+	h.BlockTillDone()
+
+	st := h.States.Get("weather.home")
+	if got, _ := st.Attributes.GetStr(AttrTemperature); got != 68.0 {
+		t.Fatalf("°F temperature = %v, want 68.0", got)
+	}
+	// StateAttributes should not duplicate *_unit attributes (they live in CapabilityAttributes).
+	if _, ok := tw.StateAttributes().GetStr(AttrTemperatureUnit); ok {
+		t.Fatal("StateAttributes should not duplicate temperature_unit")
+	}
+	// ConvertForecast rounds °F to whole and sets explicit temperature: nil when NativeTemp is nil.
+	fc := tw.ConvertForecast(tw.hourly)
+	if got, _ := fc.Items[0].(*pyval.Dict).GetStr(AttrForecastTemp); got != 68.0 {
+		t.Fatalf("forecast[0].temperature = %v, want 68.0", got)
+	}
+	if v, ok := fc.Items[1].(*pyval.Dict).GetStr(AttrForecastTemp); !ok || v != nil {
+		t.Fatalf("forecast[1].temperature = (%v, %v), want (nil, true)", v, ok)
+	}
+
+	// Precision override (0.5).
+	tw.Fields.Precision = new(0.5)
+	if got, _ := tw.StateAttributes().GetStr(AttrTemperature); got != 68.5 {
+		t.Fatalf("0.5 precision temperature = %v, want 68.5", got)
+	}
+
+	// Metric (°C) defaults to tenths (0.1).
+	tw.Fields.Precision = nil
+	units.SetFor(h, units.Metric)
+	if got, _ := tw.StateAttributes().GetStr(AttrTemperature); got != 20.2 {
+		t.Fatalf("°C temperature = %v, want 20.2", got)
+	}
+}
