@@ -55,10 +55,20 @@ func get(h httpapi.HandlerFunc) map[string]httpapi.HandlerFunc {
 	return map[string]httpapi.HandlerFunc{"GET": h}
 }
 
+// SetRecorderState registers a callback returning (migrationInProgress, migrationIsLive)
+// for GET /api/core/state.
+func SetRecorderState(h *core.Hass, fn func() (inProgress, isLive bool)) {
+	recorderStates.Store(h, fn)
+	h.OnFinalWrite(func(context.Context) {
+		recorderStates.Delete(h)
+	})
+}
+
+var recorderStates sync.Map // *core.Hass -> func() (bool, bool)
+
 // Setup registers the REST API views.
 //
-// shortcut: /api/error_log needs a log file, which hago does not write;
-// the recorder state is always idle.
+// shortcut: /api/error_log needs a log file, which hago does not write.
 func Setup(h *core.Hass, cfg *coreconfig.Config, srv *httpapi.Server, templates *template.Env) error {
 	a := &api{hass: h, cfg: cfg, log: h.Log.With("component", Domain), templates: templates}
 	for _, v := range []*httpapi.View{
@@ -66,8 +76,12 @@ func Setup(h *core.Hass, cfg *coreconfig.Config, srv *httpapi.Server, templates 
 			return httpapi.JSONMessage(w, r, http.StatusOK, "API running.", "")
 		})},
 		{URL: "/api/core/state", Name: "api:core:state", Methods: get(func(w http.ResponseWriter, r *http.Request) error {
+			inProg, isLive := false, false
+			if fn, ok := recorderStates.Load(h); ok {
+				inProg, isLive = fn.(func() (bool, bool))()
+			}
 			return httpapi.JSON(w, r, http.StatusOK, pyval.DictOf("state", string(h.State()),
-				"recorder_state", pyval.DictOf("migration_in_progress", false, "migration_is_live", false)))
+				"recorder_state", pyval.DictOf("migration_in_progress", inProg, "migration_is_live", isLive)))
 		})},
 		{URL: "/api/stream", Name: "api:stream", Methods: get(requireAdmin(a.stream))},
 		{URL: "/api/config", Name: "api:config", Methods: get(func(w http.ResponseWriter, r *http.Request) error {

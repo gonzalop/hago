@@ -396,17 +396,19 @@ func replay(t *testing.T, b backend, g *goldenFile, names []string) {
 			case "older":
 				run("first")
 				execSQL(t, b, "UPDATE schema_changes SET schema_version = 52")
-				// HA migrates this database; hago leaves it alone.
+				// Both HA and hago migrate schema 52 -> 53.
 				capture := &captureLog{dir: dir}
 				res := runHago(t, b, capture)
-				if res["setup"] != false {
-					t.Errorf("older: hago started on a schema 52 database")
+				if res["setup"] != true {
+					t.Errorf("older: hago failed to migrate schema 52 database: logs=%q", capture.lines)
 				}
-				if len(capture.lines) == 0 || !strings.Contains(capture.lines[0][2], "is older than 53") {
-					t.Errorf("older: logs %q", capture.lines)
-				}
-				if got, w := canon(t, bookkeeping(t, b)), canon(t, json.RawMessage(rowsOf(t, sc["stamped"]))); got != w {
-					t.Errorf("older: hago changed the database:\n got %s\nwant %s", got, w)
+				// Verify schema_changes now ends at 53.
+				bk := bookkeeping(t, b)
+				scRows, _ := bk["schema_changes"].([]any)
+				if len(scRows) != 2 {
+					t.Errorf("older: expected 2 schema_changes rows (52, 53), got %v", scRows)
+				} else if v := scRows[1].(map[string]any)["schema_version"]; v != int64(SchemaVersion) {
+					t.Errorf("older: latest schema_version = %v, want %d", v, SchemaVersion)
 				}
 			case "corrupt":
 				sb := b.(*sqliteBackend)
@@ -428,15 +430,6 @@ func replay(t *testing.T, b backend, g *goldenFile, names []string) {
 			}
 		})
 	}
-}
-
-func rowsOf(t *testing.T, raw json.RawMessage) json.RawMessage {
-	t.Helper()
-	var s goldenStep
-	if err := json.Unmarshal(raw, &s); err != nil {
-		t.Fatal(err)
-	}
-	return s.Rows
 }
 
 func loadGolden(t *testing.T, name string) *goldenFile {

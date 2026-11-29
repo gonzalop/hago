@@ -1025,6 +1025,8 @@ func (r *Recorder) Info() *pyval.Dict {
 	default:
 	}
 	return pyval.DictOf("backlog", int64(r.q.len()), "db_in_default_location", r.url == DefaultURL(r.o.ConfigDir),
-		"max_backlog", int64(maxQueueBacklog), "migration_in_progress", false, "migration_is_live", false,
+		"max_backlog", int64(maxQueueBacklog),
+		"migration_in_progress", r.migrationInProgress.Load(),
+		"migration_is_live", r.migrationIsLive.Load(),
 		"recording", recording, "thread_running", running)
 }

@@ -296,6 +296,10 @@ func tryRegistrySubset(srcDir string, copyKeys, reportKeys []string) (map[string
 				out[k] = StorageFile{Key: k, Status: StorageError, Owned: true, Detail: warnMsg}
 				continue
 			}
+			if note, migrated := migratedNote(want, got); migrated {
+				out[k] = StorageFile{Key: k, Status: StorageOK, Owned: true, Detail: note}
+				continue
+			}
 			out[k] = compareBytes(k, got, want, "")
 		}
 	})
@@ -323,7 +327,11 @@ func checkCoreConfigStores(srcDir string, present []string, out map[string]Stora
 				} else {
 					want, _ := os.ReadFile(filepath.Join(srcDir, coreconfig.StorageKey))
 					got, _ := os.ReadFile(filepath.Join(dstDir, coreconfig.StorageKey))
-					out[coreconfig.StorageKey] = compareBytes(coreconfig.StorageKey, got, want, "")
+					if note, migrated := migratedNote(want, got); migrated {
+						out[coreconfig.StorageKey] = StorageFile{Key: coreconfig.StorageKey, Status: StorageOK, Owned: true, Detail: note}
+					} else {
+						out[coreconfig.StorageKey] = compareBytes(coreconfig.StorageKey, got, want, "")
+					}
 				}
 			}
 		}
@@ -464,11 +472,22 @@ func checkGenericStore(srcDir, key string, spec storeSpec) StorageFile {
 			return
 		}
 		if key == configentries.StorageKey {
-			ce := configentries.New(h, configentries.Options{ReadOnly: true, Log: slog.New(slog.DiscardHandler)})
+			ce := configentries.New(h, configentries.Options{Log: slog.New(slog.DiscardHandler)})
 			if err := ce.Load(); err != nil {
 				res.Detail = err.Error()
 				return
 			}
+			got, err := os.ReadFile(filepath.Join(dstDir, key))
+			if err != nil {
+				res.Detail = err.Error()
+				return
+			}
+			if note, migrated := migratedNote(want, got); migrated {
+				res = StorageFile{Key: key, Status: StorageOK, Owned: true, Detail: note}
+				return
+			}
+			res = compareExtraStoreBytes(key, got, want)
+			return
 		}
 		st := storage.New(h, spec.version, spec.minor, key, storage.Options{Private: spec.private})
 		data, err := st.Load()
@@ -492,6 +511,41 @@ func checkGenericStore(srcDir, key string, spec storeSpec) StorageFile {
 		res = compareExtraStoreBytes(key, got, want)
 	})
 	return res
+}
+
+func envelopeVersion(raw []byte) (major, minor int, ok bool) {
+	v, err := pyval.FromJSON(raw)
+	if err != nil {
+		return 0, 0, false
+	}
+	d, ok := v.(*pyval.Dict)
+	if !ok {
+		return 0, 0, false
+	}
+	mv, ok := d.GetStr("version")
+	if !ok {
+		return 0, 0, false
+	}
+	maj, ok := mv.(int64)
+	if !ok {
+		return 0, 0, false
+	}
+	minv := int64(1)
+	if mn, ok := d.GetStr("minor_version"); ok {
+		if mni, ok := mn.(int64); ok {
+			minv = mni
+		}
+	}
+	return int(maj), int(minv), true
+}
+
+func migratedNote(want, got []byte) (string, bool) {
+	wmaj, wmin, wok := envelopeVersion(want)
+	gmaj, gmin, gok := envelopeVersion(got)
+	if wok && gok && (wmaj < gmaj || (wmaj == gmaj && wmin < gmin)) {
+		return fmt.Sprintf("migrated from %d.%d to %d.%d", wmaj, wmin, gmaj, gmin), true
+	}
+	return "", false
 }
 
 func compareExtraStoreBytes(key string, got, want []byte) StorageFile {

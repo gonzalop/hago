@@ -211,9 +211,12 @@ func TestStorageRoundTrip(t *testing.T) {
 	// Differing core.area_registry (extra whitespace triggers diff)
 	mustWrite(t, filepath.Join(dir, ".storage", "core.area_registry"),
 		`{"version":1,"minor_version":9,"key":"core.area_registry","data":{"areas":[],"deleted_areas":[]}}`)
-	// Version mismatch in repairs.issue_registry (1.3 < 1.4)
+	// Older minor in repairs.issue_registry (1.3 -> 1.4) migrates cleanly
 	mustWrite(t, filepath.Join(dir, ".storage", "repairs.issue_registry"),
 		`{"version":1,"minor_version":3,"key":"repairs.issue_registry","data":{"issues":[]}}`)
+	// Newer unsupported major version in core.label_registry (2.1 > 1.2) errors
+	mustWrite(t, filepath.Join(dir, ".storage", "core.label_registry"),
+		`{"version":2,"minor_version":1,"key":"core.label_registry","data":{"labels":[]}}`)
 	// Unowned integration storage
 	mustWrite(t, filepath.Join(dir, ".storage", "sonos.favorites"), `{"data":{}}`)
 
@@ -221,7 +224,7 @@ func TestStorageRoundTrip(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if rep.Storage.Counts.OK != 1 || rep.Storage.Counts.Diff != 1 || rep.Storage.Counts.Error != 1 || rep.Storage.Counts.Ignored != 1 {
+	if rep.Storage.Counts.OK != 2 || rep.Storage.Counts.Diff != 1 || rep.Storage.Counts.Error != 1 || rep.Storage.Counts.Ignored != 1 {
 		t.Fatalf("unexpected storage counts: %+v (files=%+v)", rep.Storage.Counts, rep.Storage.Files)
 	}
 	if rep.Summary.Status != "blocked" {

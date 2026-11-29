@@ -345,7 +345,37 @@ func Setup(m *entity.Manager, ws *wsapi.API) error {
 			return out
 		},
 	}
-	t.coll = collection.New(storage.New(m.Hass(), 1, 3, Domain, storage.Options{}), hooks, nil)
+	t.coll = collection.New(storage.New(m.Hass(), 1, 3, Domain, storage.Options{
+		Migrate: func(oldMajor, oldMinor int, oldData any) (any, error) {
+			if oldMajor > 1 {
+				return nil, &storage.UnsupportedVersionError{Key: Domain, Found: oldMajor, Max: 1}
+			}
+			d, ok := oldData.(*pyval.Dict)
+			if !ok {
+				return oldData, nil
+			}
+			itemsRaw, _ := d.GetStr("items")
+			items, ok := itemsRaw.(*pyval.List)
+			if !ok {
+				return d, nil
+			}
+			if oldMajor == 1 && oldMinor < 2 {
+				for _, it := range items.Items {
+					if td, ok := it.(*pyval.Dict); ok {
+						_, _ = t.createEntry(str(td, "id"), str(td, "name"))
+					}
+				}
+			}
+			if oldMajor == 1 && oldMinor < 3 {
+				for _, it := range items.Items {
+					if td, ok := it.(*pyval.Dict); ok {
+						td.Delete("tag_id")
+					}
+				}
+			}
+			return d, nil
+		},
+	}), hooks, nil)
 	if err := t.coll.Load(); err != nil {
 		return err
 	}

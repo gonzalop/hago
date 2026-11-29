@@ -105,8 +105,12 @@ type Options struct {
 // async_initialize). It sets h's time zone to UTC and unit system to metric.
 func New(h *core.Hass, o Options) *Config {
 	c := &Config{
-		hass:         h,
-		store:        storage.New(h, StorageVersion, StorageMinorVersion, StorageKey, storage.Options{Private: true, ReadOnly: o.ReadOnly}),
+		hass: h,
+		store: storage.New(h, StorageVersion, StorageMinorVersion, StorageKey, storage.Options{
+			Private:  true,
+			ReadOnly: o.ReadOnly,
+			Migrate:  migrateCoreConfig,
+		}),
 		issues:       o.Issues,
 		log:          h.Log,
 		latitude:     int64(0),
@@ -516,4 +520,35 @@ func (c *Config) AsDict() *pyval.Dict {
 		"version", compat.HAVersion,
 		"whitelist_external_dirs", pyval.NewList(dirs...),
 	)
+}
+
+// migrateCoreConfig is ConfigStore._async_migrate_func (1.1 → 1.4).
+func migrateCoreConfig(oldMajor, oldMinor int, oldData any) (any, error) {
+	if oldMajor > 1 {
+		return nil, &storage.UnsupportedVersionError{Key: StorageKey, Found: oldMajor, Max: StorageVersion}
+	}
+	d, ok := oldData.(*pyval.Dict)
+	if !ok {
+		return oldData, nil
+	}
+	if oldMajor == 1 && oldMinor < 2 {
+		// 1.2 replaces "imperial" with "us_customary" under unit_system_v2.
+		orig, _ := d.GetStr("unit_system")
+		if s, ok := orig.(string); ok && s == "imperial" {
+			_ = d.Set("unit_system_v2", "us_customary")
+		} else {
+			_ = d.Set("unit_system_v2", orig)
+		}
+	}
+	if oldMajor == 1 && oldMinor < 3 {
+		// 1.3 adds language (defaults to "en"; shortcut: does not read owner's frontend user store).
+		_ = d.Set("language", "en")
+	}
+	if oldMajor == 1 && oldMinor < 4 {
+		// 1.4 adds radius with DefaultRadius.
+		if _, present := d.GetStr("radius"); !present {
+			_ = d.Set("radius", int64(DefaultRadius))
+		}
+	}
+	return d, nil
 }

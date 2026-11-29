@@ -100,13 +100,18 @@ func New(h *core.Hass, o Options) *Registries {
 	r := &Registries{Hass: h, opts: o}
 	so := o.Store
 	so.ReadOnly = o.ReadOnly
-	r.Areas = &AreaRegistry{r: r, store: storage.New(h, areaVersion, areaMinor, AreaStorageKey, so)}
-	r.Floors = &FloorRegistry{r: r, store: storage.New(h, floorVersion, floorMinor, FloorStorageKey, so)}
-	r.Labels = &LabelRegistry{r: r, store: storage.New(h, labelVersion, labelMinor, LabelStorageKey, so)}
-	r.Categories = &CategoryRegistry{r: r, store: storage.New(h, categoryVersion, categoryMinor, CategoryStorageKey, so)}
-	r.Devices = &DeviceRegistry{r: r, store: storage.New(h, deviceVersion, deviceMinor, DeviceStorageKey, so)}
-	r.Entities = &EntityRegistry{r: r, store: storage.New(h, entityVersion, entityMinor, EntityStorageKey, so)}
-	r.Issues = &IssueRegistry{r: r, store: storage.New(h, issueVersion, issueMinor, IssueStorageKey, so)}
+	withMigrate := func(fn func(int, int, any) (any, error)) storage.Options {
+		cp := so
+		cp.Migrate = fn
+		return cp
+	}
+	r.Areas = &AreaRegistry{r: r, store: storage.New(h, areaVersion, areaMinor, AreaStorageKey, withMigrate(migrateAreas))}
+	r.Floors = &FloorRegistry{r: r, store: storage.New(h, floorVersion, floorMinor, FloorStorageKey, withMigrate(migrateFloors))}
+	r.Labels = &LabelRegistry{r: r, store: storage.New(h, labelVersion, labelMinor, LabelStorageKey, withMigrate(migrateLabels))}
+	r.Categories = &CategoryRegistry{r: r, store: storage.New(h, categoryVersion, categoryMinor, CategoryStorageKey, withMigrate(migrateCategories))}
+	r.Devices = &DeviceRegistry{r: r, store: storage.New(h, deviceVersion, deviceMinor, DeviceStorageKey, withMigrate(r.migrateDevices))}
+	r.Entities = &EntityRegistry{r: r, store: storage.New(h, entityVersion, entityMinor, EntityStorageKey, withMigrate(r.migrateEntities))}
+	r.Issues = &IssueRegistry{r: r, store: storage.New(h, issueVersion, issueMinor, IssueStorageKey, withMigrate(migrateIssues))}
 	r.Areas.init()
 	r.Floors.init()
 	r.Labels.init()

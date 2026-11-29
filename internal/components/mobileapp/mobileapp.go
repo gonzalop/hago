@@ -204,7 +204,16 @@ func Setup(o Options) (*MobileApp, error) {
 	m.NotifyServiceForWebhook = m.serviceForWebhook
 
 	if o.Hass != nil {
-		m.store = storage.New(o.Hass, storageVersion, storageMinorVersion, storageKey, storage.Options{})
+		m.store = storage.New(o.Hass, storageVersion, storageMinorVersion, storageKey, storage.Options{
+			Migrate: func(oldMajor, oldMinor int, oldData any) (any, error) {
+				if d, ok := oldData.(*pyval.Dict); ok && oldMajor == 1 && oldMinor < 2 {
+					if _, present := d.GetStr(dataLiveActivityTokens); !present {
+						_ = d.Set(dataLiveActivityTokens, pyval.NewDict())
+					}
+				}
+				return oldData, nil
+			},
+		})
 		raw, err := m.store.Load()
 		if err != nil {
 			return nil, err

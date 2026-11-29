@@ -53,8 +53,9 @@ func (e *MigrationUnsupportedError) Error() string {
 // CorruptError is returned when a storage file is not valid JSON or not a
 // storage envelope.
 type CorruptError struct {
-	Key, Path string
-	Err       error
+	Key, Path  string
+	Err        error
+	jsonSyntax bool
 }
 
 func (e *CorruptError) Error() string {
@@ -62,6 +63,77 @@ func (e *CorruptError) Error() string {
 }
 
 func (e *CorruptError) Unwrap() error { return e.Err }
+
+// CorruptEvent describes a corrupt storage file that was renamed aside on Load.
+type CorruptEvent struct {
+	Key          string
+	OriginalPath string
+	CorruptPath  string
+	ISOTime      string
+	Err          error
+}
+
+var corruptStates sync.Map // *core.Hass -> *corruptState
+
+type corruptState struct {
+	mu      sync.Mutex
+	handler func(CorruptEvent)
+	pending []CorruptEvent
+}
+
+func getCorruptState(h *core.Hass) *corruptState {
+	if h == nil {
+		return nil
+	}
+	if v, ok := corruptStates.Load(h); ok {
+		return v.(*corruptState)
+	}
+	st := &corruptState{}
+	actual, loaded := corruptStates.LoadOrStore(h, st)
+	if !loaded {
+		h.OnFinalWrite(func(context.Context) {
+			corruptStates.Delete(h)
+		})
+	}
+	return actual.(*corruptState)
+}
+
+// SetCorruptHandler registers a callback invoked whenever a corrupt .storage
+// file is moved aside on Load (used by bootstrap to create HA's
+// storage_corruption repair issue). Any events recorded earlier during startup
+// are delivered immediately.
+func SetCorruptHandler(h *core.Hass, fn func(CorruptEvent)) {
+	st := getCorruptState(h)
+	if st == nil {
+		return
+	}
+	st.mu.Lock()
+	st.handler = fn
+	pending := st.pending
+	st.pending = nil
+	st.mu.Unlock()
+	if fn != nil {
+		for _, ev := range pending {
+			fn(ev)
+		}
+	}
+}
+
+func recordCorruptEvent(h *core.Hass, ev CorruptEvent) {
+	st := getCorruptState(h)
+	if st == nil {
+		return
+	}
+	st.mu.Lock()
+	fn := st.handler
+	if fn == nil {
+		st.pending = append(st.pending, ev)
+		st.mu.Unlock()
+		return
+	}
+	st.mu.Unlock()
+	fn(ev)
+}
 
 // Options configure a Store.
 type Options struct {
@@ -77,6 +149,10 @@ type Options struct {
 	// Migrate upgrades data from an older (major, minor) storage version
 	// when present (Store._async_migrate_func).
 	Migrate func(oldMajor, oldMinor int, oldData any) (any, error)
+	// MaxReadableVersion, when greater than Version, allows reading files
+	// with a higher major version up to MaxReadableVersion (HA's
+	// _MAX_READABLE_VERSION).
+	MaxReadableVersion int
 }
 
 // Store is one .storage/<key> file.
@@ -85,12 +161,13 @@ type Store struct {
 	Version      int
 	MinorVersion int
 
-	hass      *core.Hass
-	path      string
-	private   bool
-	afterFunc func(time.Duration, func()) func() bool
-	now       func() time.Time
-	migrate   func(int, int, any) (any, error)
+	hass               *core.Hass
+	path               string
+	private            bool
+	afterFunc          func(time.Duration, func()) func() bool
+	now                func() time.Time
+	migrate            func(int, int, any) (any, error)
+	maxReadableVersion int
 
 	mu         sync.Mutex
 	readOnly   bool
@@ -107,17 +184,19 @@ type Store struct {
 
 // New returns a store for key under h.ConfigDir/.storage.
 func New(h *core.Hass, version, minorVersion int, key string, o Options) *Store {
+	maxReadable := max(o.MaxReadableVersion, version)
 	s := &Store{
-		Key:          key,
-		Version:      version,
-		MinorVersion: minorVersion,
-		hass:         h,
-		path:         filepath.Join(h.ConfigDir, Dir, key),
-		private:      o.Private,
-		readOnly:     o.ReadOnly,
-		afterFunc:    o.AfterFunc,
-		now:          o.Now,
-		migrate:      o.Migrate,
+		Key:                key,
+		Version:            version,
+		MinorVersion:       minorVersion,
+		hass:               h,
+		path:               filepath.Join(h.ConfigDir, Dir, key),
+		private:            o.Private,
+		readOnly:           o.ReadOnly,
+		afterFunc:          o.AfterFunc,
+		now:                o.Now,
+		migrate:            o.Migrate,
+		maxReadableVersion: maxReadable,
 	}
 	if s.afterFunc == nil {
 		s.afterFunc = func(d time.Duration, f func()) func() bool { return time.AfterFunc(d, f).Stop }
@@ -156,6 +235,7 @@ func (s *Store) Load() (any, error) {
 		}
 		return pyval.FromJSON(b)
 	}
+	readOnly := s.readOnly
 	s.mu.Unlock()
 
 	raw, err := os.ReadFile(s.path)
@@ -165,10 +245,38 @@ func (s *Store) Load() (any, error) {
 	if err != nil {
 		return nil, err
 	}
-	data, rewrite, err := decodeWithMigrate(raw, s.Key, s.Version, s.MinorVersion, s.migrate)
+	var logMigrate func(oldMajor, oldMinor int)
+	if s.hass != nil && s.hass.Log != nil {
+		logMigrate = func(oldMajor, oldMinor int) {
+			s.hass.Log.Info("Migrating storage", "key", s.Key,
+				"from", fmt.Sprintf("%d.%d", oldMajor, oldMinor),
+				"to", fmt.Sprintf("%d.%d", s.Version, s.MinorVersion))
+		}
+	}
+	data, rewrite, err := decodeWithMigrate(raw, s.Key, s.Version, s.MinorVersion, s.maxReadableVersion, s.migrate, logMigrate)
 	if err != nil {
 		if ce, ok := errors.AsType[*CorruptError](err); ok {
 			ce.Path = s.path
+			if ce.jsonSyntax && !readOnly {
+				isotime := s.now().UTC().Format("2006-01-02T15:04:05.999999+00:00")
+				corruptPath := s.path + ".corrupt." + isotime
+				if renameErr := os.Rename(s.path, corruptPath); renameErr == nil {
+					if s.hass != nil && s.hass.Log != nil {
+						s.hass.Log.Error(
+							"Unrecoverable error decoding storage; corrupt file moved aside",
+							"key", s.Key, "path", s.path, "corrupt_path", corruptPath, "error", ce.Err,
+						)
+					}
+					recordCorruptEvent(s.hass, CorruptEvent{
+						Key:          s.Key,
+						OriginalPath: s.path,
+						CorruptPath:  corruptPath,
+						ISOTime:      isotime,
+						Err:          ce.Err,
+					})
+					return nil, nil
+				}
+			}
 		}
 		return nil, err
 	}
@@ -186,13 +294,13 @@ func (s *Store) Load() (any, error) {
 // a file written by a newer minor version of the supported major version,
 // which HA reads as is (and rewrites at its own minor version).
 func Decode(raw []byte, key string, version, minor int) (data any, newerMinor bool, err error) {
-	return decodeWithMigrate(raw, key, version, minor, nil)
+	return decodeWithMigrate(raw, key, version, minor, version, nil, nil)
 }
 
-func decodeWithMigrate(raw []byte, key string, version, minor int, migrate func(int, int, any) (any, error)) (data any, rewrite bool, err error) {
+func decodeWithMigrate(raw []byte, key string, version, minor, maxReadable int, migrate func(int, int, any) (any, error), logMigrate func(int, int)) (data any, rewrite bool, err error) {
 	v, err := pyval.FromJSON(raw)
 	if err != nil {
-		return nil, false, &CorruptError{Key: key, Err: err}
+		return nil, false, &CorruptError{Key: key, Err: err, jsonSyntax: true}
 	}
 	env, ok := v.(*pyval.Dict)
 	if !ok {
@@ -215,12 +323,31 @@ func decodeWithMigrate(raw []byte, key string, version, minor int, migrate func(
 	if !ok {
 		return nil, false, &CorruptError{Key: key, Err: errors.New("missing data")}
 	}
+	if maxReadable < version {
+		maxReadable = version
+	}
 	switch {
+	case fileVersion > maxReadable:
+		return nil, false, &UnsupportedVersionError{Key: key, Found: fileVersion, Max: maxReadable, FoundMinor: fileMinor, SupportMinor: minor}
 	case fileVersion > version:
-		return nil, false, &UnsupportedVersionError{Key: key, Found: fileVersion, Max: version, FoundMinor: fileMinor, SupportMinor: minor}
+		// Readable future major version (e.g. backup _MAX_READABLE_VERSION = 2).
+		if migrate != nil {
+			if logMigrate != nil {
+				logMigrate(fileVersion, fileMinor)
+			}
+			migrated, err := migrate(fileVersion, fileMinor, data)
+			if err != nil {
+				return nil, false, err
+			}
+			return migrated, true, nil
+		}
+		return data, true, nil
 	case fileVersion < version || fileMinor < minor:
 		if migrate == nil {
 			return nil, false, &MigrationUnsupportedError{Key: key, Version: fileVersion, Minor: fileMinor, WantVersion: version, WantMn: minor}
+		}
+		if logMigrate != nil {
+			logMigrate(fileVersion, fileMinor)
 		}
 		migrated, err := migrate(fileVersion, fileMinor, data)
 		if err != nil {

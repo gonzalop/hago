@@ -25,9 +25,11 @@ type Env struct {
 type Helper struct {
 	Domain string
 	// Minor is the minor version of the version 1 store.
-	Minor  int
-	Hooks  Hooks
-	Fields []schema.Field
+	Minor int
+	// Migrate upgrades older storage versions when present.
+	Migrate func(oldMajor, oldMinor int, oldData any) (any, error)
+	Hooks   Hooks
+	Fields  []schema.Field
 	// Item validates the value of one entry of the domain's
 	// configuration.yaml section.
 	Item schema.Validator
@@ -98,7 +100,7 @@ func SetupHelper(env Env, h Helper) (*entity.Component, *Collection, error) {
 		e.EntityBase().SetEntityID(h.Domain + "." + pyval.Str(id))
 		return e
 	})
-	coll := New(storage.New(hass, 1, h.Minor, h.Domain, storage.Options{}), h.Hooks, ids)
+	coll := New(storage.New(hass, 1, h.Minor, h.Domain, storage.Options{Migrate: h.Migrate}), h.Hooks, ids)
 	SyncEntities(coll, m, comp, func(item *pyval.Dict) Entity { return h.Create(item, true) })
 	yaml.LoadYAML(log, yamlItems(conf))
 	if err := coll.Load(); err != nil {

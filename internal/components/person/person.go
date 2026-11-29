@@ -344,8 +344,8 @@ func filterYAML(o Options, log *slog.Logger, conf any) []*pyval.Dict {
 // Setup sets up the person component (async_setup). It returns nil,
 // having logged why, when the person section is invalid.
 //
-// shortcut: the storage version 1 migration is not supported; pictures
-// need image_upload, so update_own_profile only changes the name.
+// shortcut: pictures need image_upload, so update_own_profile only
+// changes the name.
 func Setup(o Options) (*collection.Collection, error) {
 	m, am, ws := o.Entities, o.Auth, o.WS
 	h := m.Hass()
@@ -371,7 +371,20 @@ func Setup(o Options) (*collection.Collection, error) {
 		}
 		return nil
 	}
-	coll = collection.New(storage.New(h, 2, 1, Domain, storage.Options{}), collection.Hooks{
+	coll = collection.New(storage.New(h, 2, 1, Domain, storage.Options{
+		Migrate: func(oldMajor, _ int, oldData any) (any, error) {
+			if oldMajor < 2 {
+				if d, ok := oldData.(*pyval.Dict); ok {
+					persons, _ := d.GetStr("persons")
+					if persons == nil {
+						persons = pyval.NewList()
+					}
+					return pyval.DictOf("items", persons), nil
+				}
+			}
+			return oldData, nil
+		},
+	}), collection.Hooks{
 		Create: func(d *pyval.Dict) (*pyval.Dict, error) {
 			v, err := createSchema.Validate(d)
 			if err != nil {

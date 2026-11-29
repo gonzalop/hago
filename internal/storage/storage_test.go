@@ -251,3 +251,32 @@ func TestPendingDataIsLoaded(t *testing.T) {
 		t.Fatalf("got %s", b)
 	}
 }
+
+func TestCorruptFileMovedAside(t *testing.T) {
+	h, s, _ := newStore(t, Options{})
+	if err := os.MkdirAll(filepath.Dir(s.Path()), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(s.Path(), []byte(`{"version": 1, "broken`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	var got []CorruptEvent
+	// Load before handler is registered — should queue and flush once registered.
+	data, err := s.Load()
+	if err != nil {
+		t.Fatalf("Load corrupt: %v", err)
+	}
+	if data != nil {
+		t.Fatalf("expected nil data for corrupt file, got %v", data)
+	}
+	if _, err := os.Stat(s.Path()); !errors.Is(err, os.ErrNotExist) {
+		t.Fatalf("original corrupt file still exists: %v", err)
+	}
+	SetCorruptHandler(h, func(ev CorruptEvent) { got = append(got, ev) })
+	if len(got) != 1 || got[0].Key != "test.key" {
+		t.Fatalf("corrupt events = %+v", got)
+	}
+	if _, err := os.Stat(got[0].CorruptPath); err != nil {
+		t.Fatalf("corrupt backup missing at %s: %v", got[0].CorruptPath, err)
+	}
+}

@@ -88,8 +88,8 @@ func TestCountryIssueOnFreshDir(t *testing.T) {
 	}
 }
 
-// A dir hago refuses (here an older core.config minor version) keeps its
-// .HA_VERSION.
+// A dir hago refuses (here an unsupported newer core.config major version)
+// keeps its .HA_VERSION.
 func TestRefusedDirNotStamped(t *testing.T) {
 	dir := t.TempDir()
 	if err := os.MkdirAll(filepath.Join(dir, storage.Dir), 0o755); err != nil {
@@ -98,8 +98,8 @@ func TestRefusedDirNotStamped(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, VersionFile), []byte("2025.6.0"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	old := `{"version":1,"minor_version":3,"key":"core.config","data":{"radius":100}}`
-	if err := os.WriteFile(filepath.Join(dir, storage.Dir, "core.config"), []byte(old), 0o600); err != nil {
+	newer := `{"version":2,"minor_version":1,"key":"core.config","data":{"radius":100}}`
+	if err := os.WriteFile(filepath.Join(dir, storage.Dir, "core.config"), []byte(newer), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := Start(Options{ConfigDir: dir, Log: slog.New(slog.NewTextHandler(io.Discard, nil))}); err == nil {

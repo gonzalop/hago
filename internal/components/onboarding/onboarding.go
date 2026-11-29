@@ -57,11 +57,11 @@ type Onboarding struct {
 
 // Load is async_setup's loading part: the stored steps, with the user
 // step marked done when an owner already exists.
-//
-// shortcut: storage versions before 4 (HA before 2021.3) are not
-// migrated.
 func Load(h *core.Hass, am *auth.Manager) (*Onboarding, error) {
-	o := &Onboarding{store: storage.New(h, 4, 1, Domain, storage.Options{Private: true}), log: h.Log.With("component", Domain)}
+	o := &Onboarding{
+		store: storage.New(h, 4, 1, Domain, storage.Options{Private: true, Migrate: migrateOnboarding}),
+		log:   h.Log.With("component", Domain),
+	}
 	v, err := o.store.Load()
 	if err != nil {
 		return nil, err
@@ -388,4 +388,28 @@ func (o *Onboarding) integration(w http.ResponseWriter, r *http.Request, opt Opt
 		return httpapi.JSONMessage(w, r, http.StatusForbidden, "Credentials for user not available", "")
 	}
 	return httpapi.JSON(w, r, http.StatusOK, pyval.DictOf("auth_code", opt.AuthComp.CreateAuthCode(clientID.(string), rt.Credential)))
+}
+
+// migrateOnboarding is OnboardingStorage._async_migrate_func (1..3 → 4).
+func migrateOnboarding(oldMajor, _ int, oldData any) (any, error) {
+	d, ok := oldData.(*pyval.Dict)
+	if !ok {
+		return oldData, nil
+	}
+	lRaw, _ := d.GetStr("done")
+	done, _ := lRaw.(*pyval.List)
+	if done == nil {
+		done = pyval.NewList()
+		_ = d.Set("done", done)
+	}
+	if oldMajor < 2 {
+		done.Items = append(done.Items, StepIntegration)
+	}
+	if oldMajor < 3 {
+		done.Items = append(done.Items, StepCoreConfig)
+	}
+	if oldMajor < 4 {
+		done.Items = append(done.Items, StepAnalytics)
+	}
+	return d, nil
 }

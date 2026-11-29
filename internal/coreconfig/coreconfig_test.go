@@ -192,14 +192,44 @@ func TestGolden(t *testing.T) {
 	}
 }
 
-func TestLoadOlderMinorRefused(t *testing.T) {
+func TestLoadOlderMinorMigrated(t *testing.T) {
 	h, _ := newHass(t)
 	path := filepath.Join(h.ConfigDir, storage.Dir, StorageKey)
 	_ = os.MkdirAll(filepath.Dir(path), 0o755)
-	_ = os.WriteFile(path, []byte(`{"version":1,"minor_version":3,"key":"core.config","data":{"radius":100}}`), 0o600)
-	err := New(h, Options{}).Load()
-	if _, ok := err.(*storage.MigrationUnsupportedError); !ok {
-		t.Fatalf("got %v, want MigrationUnsupportedError", err)
+	_ = os.WriteFile(path, []byte(`{"version":1,"minor_version":1,"key":"core.config","data":{"latitude":1,"longitude":2,"elevation":3,"unit_system":"imperial","location_name":"Old","time_zone":"UTC","external_url":null,"internal_url":null,"currency":"USD","country":"US"}}`), 0o600)
+	c := New(h, Options{})
+	if err := c.Load(); err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	if c.Units().Name != "us_customary" {
+		t.Errorf("units = %q, want us_customary", c.Units().Name)
+	}
+	if c.Language() != "en" {
+		t.Errorf("language = %q, want en", c.Language())
+	}
+	if c.radius != int64(DefaultRadius) {
+		t.Errorf("radius = %v, want %d", c.radius, DefaultRadius)
+	}
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := storage.Decode(raw, StorageKey, StorageVersion, StorageMinorVersion); err != nil {
+		t.Fatalf("rewritten store should be at %d.%d: %v", StorageVersion, StorageMinorVersion, err)
+	}
+}
+
+func TestInstanceIDLegacyMigration(t *testing.T) {
+	h, _ := newHass(t)
+	legacy := filepath.Join(h.ConfigDir, ".uuid")
+	want := "0123456789abcdef0123456789abcdef"
+	_ = os.WriteFile(legacy, []byte(`{"uuid":"`+want+`"}`), 0o600)
+	got, err := InstanceID(h)
+	if err != nil || got != want {
+		t.Fatalf("InstanceID = %q, %v; want %q", got, err, want)
+	}
+	if _, err := os.Stat(legacy); !os.IsNotExist(err) {
+		t.Fatalf("legacy .uuid should be removed, stat err = %v", err)
 	}
 }
 

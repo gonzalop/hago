@@ -135,8 +135,7 @@ type ConfigStore struct {
 // config as stable, not yet persisted.
 func LoadConfigStore(h *core.Hass) (*ConfigStore, error) {
 	s := &ConfigStore{
-		hass:  h,
-		store: storage.New(h, configVersion, configMinorVersion, ConfigStorageKey, storage.Options{}),
+		hass: h,
 	}
 	port := defaultServerPort(func(m string) { h.Log.Warn(m) })
 	s.def = pyval.DictOf(
@@ -151,6 +150,9 @@ func LoadConfigStore(h *core.Hass) (*ConfigStore, error) {
 		keyErrorMessage, nil,
 	)
 	s.stable = s.def.Copy()
+	s.store = storage.New(h, configVersion, configMinorVersion, ConfigStorageKey, storage.Options{
+		Migrate: s.migrateStore,
+	})
 	raw, err := s.store.Load()
 	if err != nil {
 		return nil, err
@@ -502,4 +504,84 @@ func ParseNetwork(s string) (netip.Prefix, error) {
 		return netip.Prefix{}, fmt.Errorf("%s has host bits set", s)
 	}
 	return p, nil
+}
+
+func migrateSSLProfile(cfg *pyval.Dict) {
+	if cfg == nil {
+		return
+	}
+	v, ok := cfg.GetStr(ConfSSLProfile)
+	if !ok {
+		return
+	}
+	name, ok := v.(string)
+	if !ok {
+		return
+	}
+	profile, ok := unversionedSSLProfiles[name]
+	if !ok {
+		return
+	}
+	if _, hasCert := cfg.GetStr(ConfSSLCertificate); !hasCert {
+		profile = DefaultSSLProfile
+	}
+	_ = cfg.Set(ConfSSLProfile, profile)
+}
+
+// migrateStore is _HTTPStore._async_migrate_func (1.x / 2.x → 3.1).
+func (s *ConfigStore) migrateStore(oldMajor, oldMinor int, oldData any) (any, error) {
+	d, ok := oldData.(*pyval.Dict)
+	if !ok {
+		return oldData, nil
+	}
+	if oldMajor == 1 {
+		migrateSSLProfile(d)
+		stable := s.def.Copy()
+		if v, err := httpStorageSchema.Validate(d); err == nil {
+			if valid, ok := v.(*pyval.Dict); ok {
+				stable = valid
+			}
+		} else if s.hass != nil && s.hass.Log != nil {
+			s.hass.Log.Warn("Discarding invalid v1 HTTP config during migration; falling back to defaults")
+		}
+		d = pyval.DictOf(
+			keyStable, stable,
+			keyPending, nil,
+			keyYAMLMigrationDone, false,
+		)
+	}
+	if oldMajor < 2 || (oldMajor == 2 && oldMinor < 2) {
+		nowISO := core.IsoFormat(s.hass.Now())
+		addMeta := func(slot *pyval.Dict) {
+			if slot == nil {
+				return
+			}
+			_ = slot.Set(keyCreatedAt, nowISO)
+			_ = slot.Set(keyError, nil)
+			_ = slot.Set(keyErrorMessage, nil)
+		}
+		if st, ok := d.GetStr(keyStable); ok {
+			if sd, ok := st.(*pyval.Dict); ok {
+				addMeta(sd)
+			}
+		}
+		if pend, ok := d.GetStr(keyPending); ok && pend != nil {
+			if pd, ok := pend.(*pyval.Dict); ok {
+				addMeta(pd)
+			}
+		}
+	}
+	if oldMajor < 3 {
+		if st, ok := d.GetStr(keyStable); ok {
+			if sd, ok := st.(*pyval.Dict); ok {
+				migrateSSLProfile(sd)
+			}
+		}
+		if pend, ok := d.GetStr(keyPending); ok && pend != nil {
+			if pd, ok := pend.(*pyval.Dict); ok {
+				migrateSSLProfile(pd)
+			}
+		}
+	}
+	return d, nil
 }

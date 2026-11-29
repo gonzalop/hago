@@ -108,6 +108,7 @@ import (
 	"github.com/gonzalop/hago/internal/recorder/recorderws"
 	"github.com/gonzalop/hago/internal/registry"
 	"github.com/gonzalop/hago/internal/schema"
+	"github.com/gonzalop/hago/internal/storage"
 	"github.com/gonzalop/hago/internal/template"
 	"github.com/gonzalop/hago/internal/wsapi"
 )
@@ -252,6 +253,25 @@ func Start(o Options) (*Instance, error) {
 	}
 	script.Shared(h).SetEntities(reg.Entities)
 	cfg := coreconfig.New(h, coreconfig.Options{Issues: reg.Issues})
+	storage.SetCorruptHandler(h, func(ev storage.CorruptEvent) {
+		issueDomain := "homeassistant"
+		if dom, _, ok := strings.Cut(ev.Key, "."); ok && dom != "" && cfg.Components().Has(dom) {
+			issueDomain = dom
+		}
+		_, _ = reg.Issues.GetOrCreate("homeassistant", "storage_corruption_"+ev.Key+"_"+ev.ISOTime, registry.IssueCreate{
+			IsFixable:      true,
+			IssueDomain:    &issueDomain,
+			TranslationKey: "storage_corruption",
+			IsPersistent:   true,
+			Severity:       registry.SeverityCritical,
+			TranslationPlaceholders: pyval.DictOf(
+				"storage_key", ev.Key,
+				"original_path", ev.OriginalPath,
+				"corrupt_path", ev.CorruptPath,
+				"error", ev.Err.Error(),
+			),
+		})
+	})
 	script.Shared(h).SetConfig(cfg)
 	if err := processCoreConfig(cfg, yamlCfg, o.Log); err != nil {
 		return nil, err
@@ -1202,6 +1222,9 @@ func setupRecorder(h *core.Hass, yamlCfg *config.Config, log *slog.Logger, notif
 			return cancel
 		},
 		State: h.States.Get, TimeZone: h.TimeZone}))
+	api.SetRecorderState(h, func() (bool, bool) {
+		return r.MigrationInProgress(), r.MigrationIsLive()
+	})
 	// The sensor's recorder platform compiles the statistics.
 	sp := sensor.NewRecorderPlatform(h, r, log, func(id string) string {
 		src, _ := m.Source(id)

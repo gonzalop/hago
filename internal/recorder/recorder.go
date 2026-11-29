@@ -119,6 +119,9 @@ type Recorder struct {
 	stopOnce    sync.Once
 	// disabled is the negation of Recorder.enabled (set_enable).
 	disabled atomic.Bool
+	// migrationInProgress / migrationIsLive track active schema migration state.
+	migrationInProgress atomic.Bool
+	migrationIsLive     atomic.Bool
 	// dbMu guards db for the readers outside the recorder goroutine (the
 	// history queries); the recorder goroutine is the only writer.
 	dbMu sync.RWMutex
@@ -476,12 +479,17 @@ func (r *Recorder) validateSchema() bool {
 			"version supported by the installed version of Home Assistant Core, either upgrade Home Assistant Core "+
 			"or restore the database from a backup compatible with this version", *current, SchemaVersion), "logger", loggerCore)
 		return false
-	case *current < SchemaVersion:
-		// shortcut: schema migration from older recorder DB versions is not implemented yet; will be added in a future session.
-		r.log.Error(fmt.Sprintf("The database schema version %d is older than %d, the version hago supports: start "+
-			"Home Assistant %s once to upgrade the database, then start hago again", *current, SchemaVersion,
+	case *current < MinSupportedSchemaVersion:
+		// shortcut: schema migration from pre-2025.1 recorder DB versions (< 48) is not implemented.
+		r.log.Error(fmt.Sprintf("The database schema version %d is older than %d, the minimum version hago supports: start "+
+			"Home Assistant %s once to upgrade the database, then start hago again", *current, MinSupportedSchemaVersion,
 			compat.HAVersion), "logger", loggerCore)
 		return false
+	case *current < SchemaVersion:
+		if err := r.migrateSchema(*current); err != nil {
+			r.log.Error("Error during database schema migration, recorder shutting down", "logger", loggerCore, "error", err)
+			return false
+		}
 	}
 	r.findSchemaErrors()
 	pending, err := pendingDataMigrations(r.ctx, r.db, *initial)

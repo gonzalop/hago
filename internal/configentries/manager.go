@@ -141,6 +141,9 @@ func New(h *core.Hass, o Options) *Manager {
 	}
 	so := o.Store
 	so.ReadOnly = so.ReadOnly || o.ReadOnly
+	if so.Migrate == nil {
+		so.Migrate = migrateConfigEntries
+	}
 	m := &Manager{hass: h, log: o.Log, store: storage.New(h, storageVersion, storageMinor, StorageKey, so),
 		integrations: map[string]*Integration{}}
 	m.reset()
@@ -1001,4 +1004,90 @@ func (m *Manager) RemoveConfigEntryDevice(ctx context.Context, entryID, deviceID
 		return &core.HomeAssistantError{Msg: "Failed to remove device entry, rejected by integration"}
 	}
 	return nil
+}
+
+// migrateConfigEntries is ConfigEntryStore._async_migrate_func (1.1 → 1.5).
+func migrateConfigEntries(oldMajor, oldMinor int, oldData any) (any, error) {
+	if oldMajor > 1 {
+		return nil, &storage.UnsupportedVersionError{Key: StorageKey, Found: oldMajor, Max: storageVersion}
+	}
+	d, ok := oldData.(*pyval.Dict)
+	if !ok {
+		return oldData, nil
+	}
+	rawEntries, _ := d.GetStr("entries")
+	entries, ok := rawEntries.(*pyval.List)
+	if !ok {
+		return d, nil
+	}
+	if oldMajor == 1 {
+		if oldMinor < 2 {
+			for _, item := range entries.Items {
+				entry, ok := item.(*pyval.Dict)
+				if !ok {
+					continue
+				}
+				prefDisableNew, hasPref := entry.GetStr("pref_disable_new_entities")
+				if !hasPref || prefDisableNew == nil {
+					if sysRaw, ok := entry.GetStr("system_options"); ok {
+						if sysOpts, ok := sysRaw.(*pyval.Dict); ok {
+							if v, ok := sysOpts.GetStr("disable_new_entities"); ok {
+								prefDisableNew = v
+							}
+						}
+					}
+				}
+				if _, present := entry.GetStr("disabled_by"); !present {
+					_ = entry.Set("disabled_by", nil)
+				}
+				if _, present := entry.GetStr("minor_version"); !present {
+					_ = entry.Set("minor_version", int64(1))
+				}
+				if _, present := entry.GetStr("options"); !present {
+					_ = entry.Set("options", pyval.NewDict())
+				}
+				if _, present := entry.GetStr("pref_disable_new_entities"); !present {
+					_ = entry.Set("pref_disable_new_entities", prefDisableNew)
+				}
+				if _, present := entry.GetStr("pref_disable_polling"); !present {
+					_ = entry.Set("pref_disable_polling", nil)
+				}
+				if _, present := entry.GetStr("unique_id"); !present {
+					_ = entry.Set("unique_id", nil)
+				}
+			}
+		}
+		if oldMinor < 3 {
+			const epochISO = "1970-01-01T00:00:00+00:00"
+			for _, item := range entries.Items {
+				entry, ok := item.(*pyval.Dict)
+				if !ok {
+					continue
+				}
+				_ = entry.Set("created_at", epochISO)
+				_ = entry.Set("modified_at", epochISO)
+			}
+		}
+		if oldMinor < 4 {
+			for _, item := range entries.Items {
+				entry, ok := item.(*pyval.Dict)
+				if !ok {
+					continue
+				}
+				_ = entry.Set("discovery_keys", pyval.NewDict())
+			}
+		}
+		if oldMinor < 5 {
+			for _, item := range entries.Items {
+				entry, ok := item.(*pyval.Dict)
+				if !ok {
+					continue
+				}
+				if _, present := entry.GetStr("subentries"); !present {
+					_ = entry.Set("subentries", pyval.NewDict())
+				}
+			}
+		}
+	}
+	return d, nil
 }

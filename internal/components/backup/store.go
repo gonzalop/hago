@@ -135,7 +135,9 @@ func NewStore(hass *core.Hass) (*Store, *ConfigManager, *KnownBackups) {
 	bs.known = NewKnownBackups(saveFn)
 	if hass != nil {
 		bs.store = storage.New(hass, StorageVersion, StorageMinorVersion, StorageKey, storage.Options{
-			Private: true,
+			Private:            true,
+			Migrate:            migrateBackupStore,
+			MaxReadableVersion: 2,
 		})
 	}
 	return bs, bs.config, bs.known
@@ -198,4 +200,86 @@ func (s *Store) snapshotPyval() any {
 		return pyval.NewDict()
 	}
 	return v
+}
+
+// migrateBackupStore is _BackupStore._async_migrate_func (1.1 → 1.9, max readable 2).
+func migrateBackupStore(oldMajor, oldMinor int, oldData any) (any, error) {
+	if oldMajor > 2 {
+		return nil, &storage.UnsupportedVersionError{Key: StorageKey, Found: oldMajor, Max: 2}
+	}
+	d, ok := oldData.(*pyval.Dict)
+	if !ok {
+		return oldData, nil
+	}
+	if oldMajor == 1 {
+		cfgRaw, _ := d.GetStr("config")
+		cfg, _ := cfgRaw.(*pyval.Dict)
+		if oldMinor < 3 && cfg != nil {
+			_ = cfg.Set("agents", pyval.NewDict())
+			if schedRaw, ok := cfg.GetStr("schedule"); ok {
+				if sched, ok := schedRaw.(*pyval.Dict); ok {
+					_ = sched.Set("time", nil)
+					state, _ := sched.GetStr("state")
+					if st, ok := state.(string); ok && (st == "daily" || st == "never") {
+						_ = sched.Set("days", pyval.NewList())
+						_ = sched.Set("recurrence", st)
+					} else {
+						_ = sched.Set("days", pyval.NewList(state))
+						_ = sched.Set("recurrence", "custom_days")
+					}
+				}
+			}
+		}
+		if oldMinor < 4 && cfg != nil {
+			if retRaw, ok := cfg.GetStr("retention"); ok {
+				if ret, ok := retRaw.(*pyval.Dict); ok {
+					if c, ok := ret.GetStr("copies"); ok && c == int64(0) {
+						_ = ret.Set("copies", nil)
+					}
+					if days, ok := ret.GetStr("days"); ok && days == int64(0) {
+						_ = ret.Set("days", nil)
+					}
+				}
+			}
+		}
+		if oldMinor < 5 && cfg != nil {
+			configured := false
+			if cbRaw, ok := cfg.GetStr("create_backup"); ok {
+				if cb, ok := cbRaw.(*pyval.Dict); ok {
+					if pw, ok := cb.GetStr("password"); ok && pw != nil {
+						configured = true
+					}
+				}
+			}
+			_ = cfg.Set("automatic_backups_configured", configured)
+		}
+		if oldMinor < 6 && cfg != nil {
+			if agentsRaw, ok := cfg.GetStr("agents"); ok {
+				if agents, ok := agentsRaw.(*pyval.Dict); ok {
+					for _, av := range agents.Values() {
+						if ad, ok := av.(*pyval.Dict); ok {
+							_ = ad.Set("retention", nil)
+						}
+					}
+				}
+			}
+		}
+		if oldMinor < 7 {
+			if bRaw, ok := d.GetStr("backups"); ok {
+				if bl, ok := bRaw.(*pyval.List); ok {
+					for _, it := range bl.Items {
+						if b, ok := it.(*pyval.Dict); ok {
+							_ = b.Set("failed_addons", pyval.NewList())
+							_ = b.Set("failed_folders", pyval.NewList())
+						}
+					}
+				}
+			}
+		}
+		// 1.8 bumped minor to force rewrite with 0600 permissions.
+		if oldMinor < 9 && cfg != nil {
+			_ = cfg.Set("last_completed_automatic_backup_size", nil)
+		}
+	}
+	return d, nil
 }

@@ -225,13 +225,44 @@ func (e *InputSelect) UpdateConfig(config *pyval.Dict) {
 }
 
 // Setup sets up the component (async_setup).
-//
-// shortcut: the store is version 1.2; files of 1.1 (before HA 2022.3),
-// which InputSelectStore migrates by dropping duplicate options, are
-// refused until storage supports migrations.
 func Setup(env collection.Env) (*collection.Collection, error) {
 	hooks := collection.SchemaHooks(schema.All(schema.NewDict(schema.PreventExtra, storageFields...).Validate, validate))
-	comp, coll, err := collection.SetupHelper(env, collection.Helper{Domain: Domain, Minor: 2, Hooks: hooks, Fields: storageFields,
+	migrate := func(oldMajor, oldMinor int, oldData any) (any, error) {
+		if oldMajor == 1 && oldMinor < 2 {
+			if d, ok := oldData.(*pyval.Dict); ok {
+				if itemsRaw, ok := d.GetStr("items"); ok {
+					if items, ok := itemsRaw.(*pyval.List); ok {
+						for _, it := range items.Items {
+							item, ok := it.(*pyval.Dict)
+							if !ok {
+								continue
+							}
+							optsRaw, ok := item.GetStr("options")
+							if !ok {
+								continue
+							}
+							opts, ok := optsRaw.(*pyval.List)
+							if !ok {
+								continue
+							}
+							seen := map[string]bool{}
+							dedup := make([]any, 0, len(opts.Items))
+							for _, o := range opts.Items {
+								s := pyval.Str(o)
+								if !seen[s] {
+									seen[s] = true
+									dedup = append(dedup, o)
+								}
+							}
+							_ = item.Set("options", pyval.NewList(dedup...))
+						}
+					}
+				}
+			}
+		}
+		return oldData, nil
+	}
+	comp, coll, err := collection.SetupHelper(env, collection.Helper{Domain: Domain, Minor: 2, Migrate: migrate, Hooks: hooks, Fields: storageFields,
 		Item: yamlItem(env.Entities.Hass().Log), Create: newInputSelect})
 	if comp == nil {
 		return nil, err

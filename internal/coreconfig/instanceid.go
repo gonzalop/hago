@@ -4,6 +4,8 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"errors"
+	"os"
+	"path/filepath"
 
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
@@ -14,8 +16,8 @@ import (
 const InstanceIDKey = "core.uuid"
 
 // InstanceID returns the instance's unique id from .storage/core.uuid,
-// creating and storing a random one (uuid4 hex) the first time. The legacy
-// <config>/.uuid file is not migrated (overview P2).
+// migrating a legacy <config>/.uuid file if present or creating a random
+// uuid4 hex the first time.
 func InstanceID(h *core.Hass) (string, error) {
 	store := storage.New(h, 1, 1, InstanceIDKey, storage.Options{Private: true})
 	data, err := store.Load()
@@ -29,6 +31,23 @@ func InstanceID(h *core.Hass) (string, error) {
 			return "", &storage.CorruptError{Key: InstanceIDKey, Path: store.Path(), Err: errors.New("missing uuid")}
 		}
 		return id, nil
+	}
+	// Migrate legacy <config>/.uuid if present (helpers/instance_id.py).
+	legacyPath := filepath.Join(h.ConfigDir, ".uuid")
+	if raw, err := os.ReadFile(legacyPath); err == nil {
+		if v, err := pyval.FromJSON(raw); err == nil {
+			if d, ok := v.(*pyval.Dict); ok {
+				if id, ok := d.GetStr("uuid"); ok {
+					if s, ok := id.(string); ok && s != "" {
+						if err := store.Save(pyval.DictOf("uuid", s)); err != nil {
+							return "", err
+						}
+						_ = os.Remove(legacyPath)
+						return s, nil
+					}
+				}
+			}
+		}
 	}
 	id := newUUID4Hex()
 	return id, store.Save(pyval.DictOf("uuid", id))
