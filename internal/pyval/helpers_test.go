@@ -1,6 +1,8 @@
 package pyval
 
 import (
+	"math"
+	"math/big"
 	"slices"
 	"testing"
 )
@@ -98,5 +100,57 @@ func TestDictAccessors(t *testing.T) {
 	}
 	if d.BoolOr("b", true) != false || d.BoolOr("missing", true) != true || d.BoolOr("n", true) != true {
 		t.Fatal("BoolOr failed")
+	}
+}
+
+func TestPtrEqualAndDeref(t *testing.T) {
+	a, b, c := "x", "x", "y"
+	if !PtrEqual[string](nil, nil) || PtrEqual(&a, nil) || PtrEqual(nil, &a) {
+		t.Fatal("PtrEqual nil cases failed")
+	}
+	if !PtrEqual(&a, &b) || PtrEqual(&a, &c) {
+		t.Fatal("PtrEqual value cases failed")
+	}
+	if Deref[string](nil, "def") != "def" || Deref(&a, "def") != "x" {
+		t.Fatal("Deref failed")
+	}
+	tr := true
+	if Deref[bool](nil, false) || !Deref(&tr, false) {
+		t.Fatal("Deref bool failed")
+	}
+}
+
+func TestPyMathAndPredicates(t *testing.T) {
+	nan := math.NaN()
+	if Min(3, 2) != 2 || Min(2, 3) != 2 || !math.IsNaN(Min(nan, 2)) || Min(2, nan) != 2 {
+		t.Fatal("Min failed")
+	}
+	if Max(3, 2) != 3 || Max(2, 3) != 3 || !math.IsNaN(Max(nan, 2)) || Max(2, nan) != 2 {
+		t.Fatal("Max failed")
+	}
+	if got := Sum([]float64{1e16, 1, -1e16}); got != 1 {
+		t.Fatalf("Sum = %v, want 1", got)
+	}
+	if got := Mod(-1, 360); got != 359 {
+		t.Fatalf("Mod(-1, 360) = %v, want 359", got)
+	}
+	if got := Mod(0, -5); got != 0 || !math.Signbit(got) {
+		t.Fatalf("Mod(0, -5) = %v (signbit=%v), want -0", got, math.Signbit(got))
+	}
+	if !IsSpace(' ') || !IsSpace(0x1c) || !IsSpace(0x2000) || !IsSpace(0x3000) || IsSpace('a') {
+		t.Fatal("IsSpace failed")
+	}
+	if !IsASCII("abc~") || IsASCII("héllo") {
+		t.Fatal("IsASCII failed")
+	}
+	if got := NormInt(big.NewInt(42)); got != int64(42) {
+		t.Fatalf("NormInt(42) = %#v", got)
+	}
+	huge := new(big.Int).Lsh(big.NewInt(1), 100)
+	if got := NormInt(huge); got != huge {
+		t.Fatalf("NormInt(huge) = %#v", got)
+	}
+	if !Identical(1, 1) || Identical([]int{1}, []int{1}) {
+		t.Fatal("Identical failed")
 	}
 }

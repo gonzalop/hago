@@ -54,19 +54,6 @@ func anyMsg(f schema.Validator, msg string) schema.Validator {
 	}
 }
 
-func serviceSchema(v schema.Validator) core.ServiceSchema {
-	return func(d *pyval.Dict) (*pyval.Dict, error) {
-		if d == nil {
-			d = pyval.NewDict()
-		}
-		out, err := v(d)
-		if err != nil {
-			return nil, err
-		}
-		return out.(*pyval.Dict), nil
-	}
-}
-
 func strs(d *pyval.Dict, k string) []string {
 	v, _ := d.GetStr(k)
 	l, _ := v.(*pyval.List)
@@ -121,7 +108,7 @@ func (r *Recorder) SetupServices(register func(service string, sch core.ServiceS
 			return nil, fn(call)
 		}
 	}
-	register("purge", serviceSchema(purgeSchema), core.ResponseNone, noResp(func(call *core.ServiceCall) error {
+	register("purge", schema.DictSchema(purgeSchema), core.ResponseNone, noResp(func(call *core.ServiceCall) error {
 		days := r.o.KeepDays
 		if v, ok := call.Data.GetStr("keep_days"); ok {
 			n, _ := v.(int64)
@@ -134,7 +121,7 @@ func (r *Recorder) SetupServices(register func(service string, sch core.ServiceS
 		r.q.put(purgeTask{before: r.now().AddDate(0, 0, -days), repack: rp, applyFilter: af})
 		return nil
 	}))
-	register("purge_entities", serviceSchema(purgeEntitiesSchema), core.ResponseNone, noResp(func(call *core.ServiceCall) error {
+	register("purge_entities", schema.DictSchema(purgeEntitiesSchema), core.ResponseNone, noResp(func(call *core.ServiceCall) error {
 		// async_extract_entity_ids(expand_group=False): the schema takes
 		// no other target, so these are the ids given.
 		f := entityfilter.New(entityfilter.Config{IncludeDomains: strs(call.Data, "domains"),
@@ -144,15 +131,15 @@ func (r *Recorder) SetupServices(register func(service string, sch core.ServiceS
 		r.q.put(purgeEntitiesTask{filter: f.Match, before: r.now().AddDate(0, 0, -int(days))})
 		return nil
 	}))
-	register("enable", serviceSchema(emptySchema), core.ResponseNone, noResp(func(*core.ServiceCall) error {
+	register("enable", schema.DictSchema(emptySchema), core.ResponseNone, noResp(func(*core.ServiceCall) error {
 		r.disabled.Store(false)
 		return nil
 	}))
-	register("disable", serviceSchema(emptySchema), core.ResponseNone, noResp(func(*core.ServiceCall) error {
+	register("disable", schema.DictSchema(emptySchema), core.ResponseNone, noResp(func(*core.ServiceCall) error {
 		r.disabled.Store(true)
 		return nil
 	}))
-	register("get_statistics", serviceSchema(getStatisticsSchema), core.ResponseOnly, r.handleGetStatistics)
+	register("get_statistics", schema.DictSchema(getStatisticsSchema), core.ResponseOnly, r.handleGetStatistics)
 }
 
 func (r *Recorder) asUTC(dt pyval.DateTime) time.Time {

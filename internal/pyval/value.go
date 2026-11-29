@@ -22,6 +22,7 @@ package pyval
 
 import (
 	"fmt"
+	"math"
 	"math/big"
 )
 
@@ -72,6 +73,66 @@ func Ptr[T any](p *T) any {
 		return nil
 	}
 	return *p
+}
+
+// PtrEqual reports whether a and b are both nil or point to equal values.
+func PtrEqual[T comparable](a, b *T) bool {
+	return a == b || (a != nil && b != nil && *a == *b)
+}
+
+// Deref returns *p if p is non-nil, or def otherwise.
+func Deref[T any](p *T, def T) T {
+	if p == nil {
+		return def
+	}
+	return *p
+}
+
+// Min is Python's min(a, b): returns b only when b < a (NaN-preserving).
+func Min(a, b float64) float64 {
+	if b < a {
+		return b
+	}
+	return a
+}
+
+// Max is Python's max(a, b): returns b only when b > a (NaN-preserving).
+func Max(a, b float64) float64 {
+	if b > a {
+		return b
+	}
+	return a
+}
+
+// Sum is Python 3.12+'s sum() of floats (Neumaier compensated summation).
+func Sum(xs []float64) float64 {
+	var sum, c float64
+	for _, x := range xs {
+		t := sum + x
+		if math.Abs(sum) >= math.Abs(x) {
+			c += (sum - t) + x
+		} else {
+			c += (x - t) + sum
+		}
+		sum = t
+	}
+	if c != 0 && !math.IsInf(c, 0) && !math.IsNaN(c) {
+		sum += c
+	}
+	return sum
+}
+
+// Mod is Python's float % (the result takes the sign of b).
+func Mod(a, b float64) float64 {
+	m := math.Mod(a, b)
+	if m != 0 {
+		if (b < 0) != (m < 0) {
+			m += b
+		}
+	} else {
+		m = math.Copysign(0, b)
+	}
+	return m
 }
 
 // Tuple is a Python tuple.
@@ -275,13 +336,15 @@ func IsInt(v any) bool {
 	return false
 }
 
-// normInt returns b as an int64 when it fits.
-func normInt(b *big.Int) any {
+// NormInt returns b as an int64 when it fits, or b otherwise.
+func NormInt(b *big.Int) any {
 	if b.IsInt64() {
 		return b.Int64()
 	}
 	return b
 }
+
+func normInt(b *big.Int) any { return NormInt(b) }
 
 // asBig converts a bool or int to a big.Int; ok is false for other types.
 func asBig(v any) (*big.Int, bool) {

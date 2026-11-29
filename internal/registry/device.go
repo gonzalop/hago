@@ -398,7 +398,7 @@ func (dr *DeviceRegistry) Resolve(id string) *DeviceEntry {
 			c.Composite = append(c.Composite, CompositeEntry{ConfigEntryID: d.ConfigEntryID})
 			i = len(c.Composite) - 1
 		}
-		if !slices.ContainsFunc(c.Composite[i].Subentries, func(s *string) bool { return strEq(s, d.ConfigSubentryID) }) {
+		if !slices.ContainsFunc(c.Composite[i].Subentries, func(s *string) bool { return pyval.PtrEqual(s, d.ConfigSubentryID) }) {
 			c.Composite[i].Subentries = append(c.Composite[i].Subentries, d.ConfigSubentryID)
 		}
 	}
@@ -950,7 +950,7 @@ func (dr *DeviceRegistry) GetOrCreate(configEntryID string, info DeviceInfo) (*D
 		if n, _ := u.Name.Get(); n == nil || *n == "" {
 			u.Name = Str(entry.Title)
 		}
-	} else if v, ok := info.ConfigSubentryID.Get(); ok && !strEq(v, device.ConfigSubentryID) {
+	} else if v, ok := info.ConfigSubentryID.Get(); ok && !pyval.PtrEqual(v, device.ConfigSubentryID) {
 		dr.r.Hass.Log.Warn("Moving an existing device to a different config subentry through async_get_or_create is deprecated", "device_id", device.ID)
 	}
 	saveDeleted := dr.purgeCollidingDeletedLocked(device, identifiers, connections)
@@ -1286,7 +1286,7 @@ func (dr *DeviceRegistry) updateLocked(id string, u DeviceUpdate, evs *[]evt) (*
 		n.ConfigEntryID = targetEntry
 		_ = changes.Set("config_entry_id", old.ConfigEntryID)
 	}
-	if subSet && !strEq(targetSub, old.ConfigSubentryID) {
+	if subSet && !pyval.PtrEqual(targetSub, old.ConfigSubentryID) {
 		n.ConfigSubentryID = targetSub
 		_ = changes.Set("config_subentry_id", pyval.Ptr(old.ConfigSubentryID))
 	}
@@ -1381,7 +1381,7 @@ func (dr *DeviceRegistry) updateLocked(id string, u DeviceUpdate, evs *[]evt) (*
 		{"entry_type", u.EntryType, &n.EntryType},
 		{"hw_version", u.HWVersion, &n.HWVersion},
 	} {
-		if v, ok := f.o.Get(); ok && !strEq(v, *f.dst) {
+		if v, ok := f.o.Get(); ok && !pyval.PtrEqual(v, *f.dst) {
 			_ = changes.Set(f.key, pyval.Ptr(*f.dst))
 			*f.dst = v
 		}
@@ -1401,7 +1401,7 @@ func (dr *DeviceRegistry) updateLocked(id string, u DeviceUpdate, evs *[]evt) (*
 		{"name", u.Name, &n.Name},
 		{"name_by_user", u.NameByUser, &n.NameByUser},
 	} {
-		if v, ok := f.o.Get(); ok && !strEq(v, *f.dst) {
+		if v, ok := f.o.Get(); ok && !pyval.PtrEqual(v, *f.dst) {
 			_ = changes.Set(f.key, pyval.Ptr(*f.dst))
 			*f.dst = v
 		}
@@ -1419,7 +1419,7 @@ func (dr *DeviceRegistry) updateLocked(id string, u DeviceUpdate, evs *[]evt) (*
 		{"sw_version", u.SWVersion, &n.SWVersion},
 		{"via_device_id", u.ViaDeviceID, &n.ViaDeviceID},
 	} {
-		if v, ok := f.o.Get(); ok && !strEq(v, *f.dst) {
+		if v, ok := f.o.Get(); ok && !pyval.PtrEqual(v, *f.dst) {
 			_ = changes.Set(f.key, pyval.Ptr(*f.dst))
 			*f.dst = v
 		}
@@ -1562,7 +1562,7 @@ func (dr *DeviceRegistry) updateChildLocked(id string, u ChildDeviceUpdate, evs 
 		{"area_id", u.AreaID, &n.AreaID},
 		{"disabled_by", disabledBy, &n.DisabledBy},
 	} {
-		if v, ok := f.o.Get(); ok && !strEq(v, *f.dst) {
+		if v, ok := f.o.Get(); ok && !pyval.PtrEqual(v, *f.dst) {
 			_ = changes.Set(f.key, pyval.Ptr(*f.dst))
 			*f.dst = v
 		}
@@ -1579,7 +1579,7 @@ func (dr *DeviceRegistry) updateChildLocked(id string, u ChildDeviceUpdate, evs 
 		{"name", u.Name, &n.Name},
 		{"name_by_user", u.NameByUser, &n.NameByUser},
 	} {
-		if v, ok := f.o.Get(); ok && !strEq(v, *f.dst) {
+		if v, ok := f.o.Get(); ok && !pyval.PtrEqual(v, *f.dst) {
 			_ = changes.Set(f.key, pyval.Ptr(*f.dst))
 			*f.dst = v
 		}
@@ -1648,7 +1648,7 @@ func (dr *DeviceRegistry) removeLocked(id string, evs *[]evt) error {
 	dr.drop(device)
 	dr.putDeleted(dr.tombstone(device))
 	for _, otherID := range slices.Clone(dr.order) {
-		if other := dr.devices[otherID]; strEq(other.ViaDeviceID, &id) {
+		if other := dr.devices[otherID]; pyval.PtrEqual(other.ViaDeviceID, &id) {
 			_, _ = dr.updateLocked(otherID, DeviceUpdate{ViaDeviceID: Null()}, evs)
 		}
 	}
@@ -1670,7 +1670,7 @@ func (dr *DeviceRegistry) ClearAreaID(areaID string) {
 	}
 	changed := len(evs) > 0
 	for _, id := range dr.deletedOrder {
-		if d := dr.deleted[id]; strEq(d.AreaID, &areaID) {
+		if d := dr.deleted[id]; pyval.PtrEqual(d.AreaID, &areaID) {
 			c := *d
 			c.AreaID = nil
 			dr.deleted[id] = &c
@@ -1732,7 +1732,7 @@ func (dr *DeviceRegistry) ClearConfigEntry(configEntryID string, domain *string)
 	}
 	changed := len(evs) > 0
 	for _, id := range slices.Clone(dr.order) {
-		if d := dr.devices[id]; strEq(d.CompositePrimaryConfigEntry, &configEntryID) {
+		if d := dr.devices[id]; pyval.PtrEqual(d.CompositePrimaryConfigEntry, &configEntryID) {
 			c := *d
 			c.CompositePrimaryConfigEntry = nil
 			dr.devices[id] = &c
@@ -1741,7 +1741,7 @@ func (dr *DeviceRegistry) ClearConfigEntry(configEntryID string, domain *string)
 	}
 	for _, id := range slices.Clone(dr.deletedOrder) {
 		d := dr.deleted[id]
-		if d == nil || !strEq(d.ConfigEntryID, &configEntryID) {
+		if d == nil || !pyval.PtrEqual(d.ConfigEntryID, &configEntryID) {
 			continue
 		}
 		dr.orphanDeletedLocked(id, domain, now)
@@ -1761,7 +1761,7 @@ func (dr *DeviceRegistry) orphanDeletedLocked(id string, domain *string, now flo
 	if domain != nil {
 		for _, oid := range slices.Clone(dr.deletedOrder) {
 			o := dr.deleted[oid]
-			if o == nil || oid == id || o.ConfigEntryID != nil || !strEq(o.Domain, domain) {
+			if o == nil || oid == id || o.ConfigEntryID != nil || !pyval.PtrEqual(o.Domain, domain) {
 				continue
 			}
 			if pairsOverlap(o.Identifiers, d.Identifiers) || pairsOverlap(o.Connections, d.Connections) {

@@ -178,8 +178,6 @@ func (e *Entity) self() Valve {
 	return e
 }
 
-func isTrue(b *bool) bool { return b != nil && *b }
-
 // SupportedFeatures is ValveEntityFeature(0) by default.
 func (e *Entity) SupportedFeatures() *int64 {
 	if sf := e.Attr.SupportedFeatures; sf != nil {
@@ -204,11 +202,11 @@ func (e *Entity) State() any {
 	if err != nil {
 		return &entity.StateError{Err: err}
 	}
-	if isTrue(v.IsOpening()) {
+	if pyval.Deref(v.IsOpening(), false) {
 		e.lastToggleClose = false
 		return StateOpening
 	}
-	if isTrue(v.IsClosing()) {
+	if pyval.Deref(v.IsClosing(), false) {
 		e.lastToggleClose = true
 		return StateClosing
 	}
@@ -301,10 +299,10 @@ func Stop(ctx context.Context, v Valve) error {
 
 // toggleFunc is async_toggle's choice: stop, open or close.
 func toggleFunc(v Valve) string {
-	if features(v)&FeatureStop != 0 && (isTrue(v.IsClosing()) || isTrue(v.IsOpening())) {
+	if features(v)&FeatureStop != 0 && (pyval.Deref(v.IsClosing(), false) || pyval.Deref(v.IsOpening(), false)) {
 		return "stop"
 	}
-	if isTrue(v.IsClosed()) || v.ValveEntity().lastToggleClose {
+	if pyval.Deref(v.IsClosed(), false) || v.ValveEntity().lastToggleClose {
 		return "open"
 	}
 	return "close"

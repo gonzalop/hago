@@ -118,7 +118,7 @@ func strMethod(s, name string) (any, bool) {
 	case "isupper":
 		return simple(func(s string) any { return hasCased(s) && s == strings.ToUpper(s) })
 	case "isascii":
-		return simple(func(s string) any { return isASCII(s) })
+		return simple(func(s string) any { return IsASCII(s) })
 	case "strip", "lstrip", "rstrip":
 		return method(name, 0, 1, func(args []any) (any, error) {
 			chars, ok, err := optChars(name, args)
@@ -383,12 +383,13 @@ func Justify(s, how string, width int, fill string) string {
 	return strings.Repeat(fill, left) + s + strings.Repeat(fill, pad-left)
 }
 
-func isPySpace(r rune) bool {
+// IsSpace reports whether r is whitespace under Python's str.strip / str.split.
+func IsSpace(r rune) bool {
 	return unicode.IsSpace(r) || r == 0x1c || r == 0x1d || r == 0x1e || r == 0x1f
 }
 
 func strip(s, how, chars string, custom bool) string {
-	cut := isPySpace
+	cut := IsSpace
 	if custom {
 		cut = func(r rune) bool { return strings.ContainsRune(chars, r) }
 	}
@@ -413,14 +414,14 @@ func splitWhitespace(s string, maxsplit int, fromRight bool) []string {
 	if !fromRight {
 		var out []string
 		for {
-			s = strings.TrimLeftFunc(s, isPySpace)
+			s = strings.TrimLeftFunc(s, IsSpace)
 			if s == "" {
 				return out
 			}
 			if maxsplit >= 0 && len(out) == maxsplit {
 				return append(out, s)
 			}
-			i := strings.IndexFunc(s, isPySpace)
+			i := strings.IndexFunc(s, IsSpace)
 			if i < 0 {
 				return append(out, s)
 			}
@@ -430,7 +431,7 @@ func splitWhitespace(s string, maxsplit int, fromRight bool) []string {
 	}
 	var out []string
 	for {
-		s = strings.TrimRightFunc(s, isPySpace)
+		s = strings.TrimRightFunc(s, IsSpace)
 		if s == "" {
 			break
 		}
@@ -438,7 +439,7 @@ func splitWhitespace(s string, maxsplit int, fromRight bool) []string {
 			out = append(out, s)
 			break
 		}
-		i := strings.LastIndexFunc(s, isPySpace)
+		i := strings.LastIndexFunc(s, IsSpace)
 		if i < 0 {
 			out = append(out, s)
 			break

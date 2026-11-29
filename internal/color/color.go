@@ -55,19 +55,6 @@ func NameToRGB(name string) ([3]int, error) {
 // roundInt is Python's round(x) for a float: banker's rounding to int.
 func roundInt(x float64) int { return int(math.RoundToEven(x)) }
 
-// pyMod is Python's float % (the result takes the sign of b).
-func pyMod(a, b float64) float64 {
-	m := math.Mod(a, b)
-	if m != 0 {
-		if (b < 0) != (m < 0) {
-			m += b
-		}
-	} else {
-		m = math.Copysign(0, b)
-	}
-	return m
-}
-
 // pyFloorDiv is Python's float // (float_floor_div).
 func pyFloorDiv(vx, wx float64) float64 {
 	mod := math.Mod(vx, wx)
@@ -227,31 +214,14 @@ func xyBrightnessToRGB(vX, vY, ibrightness float64, gamut *Gamut) ([3]int, error
 
 	c := [3]float64{reverseGamma(r), reverseGamma(g), reverseGamma(b)}
 	for i, v := range c {
-		c[i] = pyMax(0, v)
+		c[i] = pyval.Max(0, v)
 	}
-	if m := pyMax(pyMax(c[0], c[1]), c[2]); m > 1 {
+	if m := pyval.Max(pyval.Max(c[0], c[1]), c[2]); m > 1 {
 		for i := range c {
 			c[i] /= m
 		}
 	}
 	return [3]int{int(c[0] * 255), int(c[1] * 255), int(c[2] * 255)}, nil
-}
-
-// pyMax is Python's max(a, b): b only when it is greater (NaN-safe in the
-// same way).
-func pyMax(a, b float64) float64 {
-	if b > a {
-		return b
-	}
-	return a
-}
-
-// pyMin is Python's min(a, b).
-func pyMin(a, b float64) float64 {
-	if b < a {
-		return b
-	}
-	return a
 }
 
 // HSBToRGB converts hue (0..360), saturation and brightness (0..1) to
@@ -261,7 +231,7 @@ func HSBToRGB(fH, fS, fB float64) [3]int {
 		v := int(fB * 255)
 		return [3]int{v, v, v}
 	}
-	h := pyMod(fH, 360) / 60
+	h := pyval.Mod(fH, 360) / 60
 	f := h - math.Floor(h)
 	p := fB * (1 - fS)
 	q := fB * float64(1-float64(fS*f))
@@ -286,8 +256,8 @@ func HSBToRGB(fH, fS, fB float64) [3]int {
 
 // rgbToHSV is colorsys.rgb_to_hsv.
 func rgbToHSV(r, g, b float64) (h, s, v float64) {
-	maxc := pyMax(pyMax(r, g), b)
-	minc := pyMin(pyMin(r, g), b)
+	maxc := pyval.Max(pyval.Max(r, g), b)
+	minc := pyval.Min(pyval.Min(r, g), b)
 	rangec := maxc - minc
 	v = maxc
 	if minc == maxc {
@@ -305,7 +275,7 @@ func rgbToHSV(r, g, b float64) (h, s, v float64) {
 	default:
 		h = 4.0 + gc - rc
 	}
-	h = pyMod(h/6.0, 1.0)
+	h = pyval.Mod(h/6.0, 1.0)
 	return h, s, v
 }
 
@@ -319,7 +289,7 @@ func hsvToRGB(h, s, v float64) (float64, float64, float64) {
 	p := v * (1.0 - s)
 	q := v * float64(1.0-float64(s*f))
 	t := v * float64(1.0-float64(s*(1.0-f)))
-	switch int(pyMod(i, 6)) {
+	switch int(pyval.Mod(i, 6)) {
 	case 0:
 		return v, t, p
 	case 1:
@@ -390,11 +360,11 @@ func HSToXYGamut(h, s float64, gamut Gamut) ([2]float64, error) {
 func MatchMaxScale(in, out []float64) []int {
 	maxIn := in[0]
 	for _, v := range in[1:] {
-		maxIn = pyMax(maxIn, v)
+		maxIn = pyval.Max(maxIn, v)
 	}
 	maxOut := out[0]
 	for _, v := range out[1:] {
-		maxOut = pyMax(maxOut, v)
+		maxOut = pyval.Max(maxOut, v)
 	}
 	factor := 0.0
 	if maxOut != 0 {
@@ -409,7 +379,7 @@ func MatchMaxScale(in, out []float64) []int {
 
 // RGBToRGBW converts RGB to RGBW (color_rgb_to_rgbw).
 func RGBToRGBW(r, g, b float64) [4]int {
-	w := pyMin(pyMin(r, g), b)
+	w := pyval.Min(pyval.Min(r, g), b)
 	s := MatchMaxScale([]float64{r, g, b}, []float64{r - w, g - w, b - w, w})
 	return [4]int{s[0], s[1], s[2], s[3]}
 }
@@ -444,7 +414,7 @@ func RGBToRGBWW(r, g, b, minKelvin, maxKelvin float64) ([5]int, error) {
 		}
 		return 0
 	}
-	white := pyMin(pyMin(ratio(r, w[0]), ratio(g, w[1])), ratio(b, w[2]))
+	white := pyval.Min(pyval.Min(ratio(r, w[0]), ratio(g, w[1])), ratio(b, w[2]))
 	ww := float64(roundInt(white * 255))
 	s := MatchMaxScale([]float64{r, g, b}, []float64{
 		r - float64(w[0]*white), g - float64(w[1]*white), b - float64(w[2]*white), ww, ww,
@@ -478,7 +448,7 @@ func RGBWWToRGB(r, g, b, cw, ww, minKelvin, maxKelvin float64) ([3]int, error) {
 		k = float64(ki)
 	}
 	w := TemperatureToRGB(k)
-	white := pyMax(cw, ww) / 255
+	white := pyval.Max(cw, ww) / 255
 	s := MatchMaxScale([]float64{r, g, b, cw, ww}, []float64{
 		r + float64(w[0]*white), g + float64(w[1]*white), b + float64(w[2]*white),
 	})
@@ -548,7 +518,7 @@ func TemperatureToRGBWW(temperature, brightness, minKelvin, maxKelvin float64) (
 	if err != nil {
 		return [5]int{}, err
 	}
-	t, err := KelvinToMired(pyMin(pyMax(temperature, minKelvin), maxKelvin))
+	t, err := KelvinToMired(pyval.Min(pyval.Max(temperature, minKelvin), maxKelvin))
 	if err != nil {
 		return [5]int{}, err
 	}
@@ -641,7 +611,7 @@ func getBlue(t float64) float64 {
 	return clamp(float64(138.5177312231*log(t-10)) - 305.0447927307)
 }
 
-func clamp(c float64) float64 { return pyMin(pyMax(c, 0), 255) }
+func clamp(c float64) float64 { return pyval.Min(pyval.Max(c, 0), 255) }
 
 // MiredToKelvin converts mireds to Kelvin (color_temperature_mired_to_kelvin).
 func MiredToKelvin(mired float64) (int, error) {

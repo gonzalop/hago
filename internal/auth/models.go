@@ -325,10 +325,3 @@ type UserMeta struct {
 	Group     string // "" means the admin group
 	LocalOnly *bool
 }
-
-func strEqual(a, b *string) bool {
-	if a == nil || b == nil {
-		return a == b
-	}
-	return *a == *b
-}

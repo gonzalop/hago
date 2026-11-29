@@ -120,7 +120,7 @@ func (v *V) buildScript() {
 
 	ptpt := v.PositiveTimePeriodTemplate
 	idList := schema.Any(schema.Literal(entity.MatchNone), v.dynamicTemplate, v.strOrTemplateList)
-	entityTemplated := schema.Any(CompEntityIDsOrUUIDs, v.dynamicTemplate, schema.All(isList, v.templateComplex))
+	entityTemplated := schema.Any(CompEntityIDsOrUUIDs, v.dynamicTemplate, schema.All(schema.IsList, v.templateComplex))
 	targetFields := dict(schema.PreventExtra, []schema.Field{
 		f(opt(entity.KeyEntityID), entityTemplated),
 		f(opt(entity.KeyDeviceID), idList),
@@ -128,14 +128,14 @@ func (v *V) buildScript() {
 		f(opt(entity.KeyFloorID), idList),
 		f(opt(entity.KeyLabelID), idList),
 		f(opt(entity.KeyExclude), dict(schema.PreventExtra, []schema.Field{
-			f(opt(entity.KeyEntityID), schema.Any(entity.StrictEntityIDs, v.dynamicTemplate, schema.All(isList, v.templateComplex))),
+			f(opt(entity.KeyEntityID), schema.Any(entity.StrictEntityIDs, v.dynamicTemplate, schema.All(schema.IsList, v.templateComplex))),
 			f(opt(entity.KeyDeviceID), schema.Any(v.dynamicTemplate, v.strOrTemplateList)),
 			f(opt(entity.KeyAreaID), schema.Any(v.dynamicTemplate, v.strOrTemplateList)),
 			f(opt(entity.KeyFloorID), schema.Any(v.dynamicTemplate, v.strOrTemplateList)),
 			f(opt(entity.KeyLabelID), schema.Any(v.dynamicTemplate, v.strOrTemplateList)),
 		})),
 	})
-	serviceData := schema.Any(v.template, schema.All(isDict, v.templateComplex))
+	serviceData := schema.Any(v.template, schema.All(schema.IsDict, v.templateComplex))
 	service := schema.All(backwardCompatService, dict(schema.PreventExtra, actionBase, []schema.Field{
 		f(schema.Exclusive("action", "service name"), schema.Any(Service, v.dynamicTemplate)),
 		f(schema.Exclusive("service_template", "service name"), schema.Any(Service, v.dynamicTemplate)),
@@ -144,12 +144,12 @@ func (v *V) buildScript() {
 		f(opt("entity_id"), CompEntityIDs),
 		f(opt("target"), schema.Any(schema.All(targetFields, ExcludeRequiresTarget), v.dynamicTemplate)),
 		f(opt("response_variable"), schema.Str),
-		f(rem("metadata"), isDict),
+		f(rem("metadata"), schema.IsDict),
 	}), schema.AtLeastOneKey("action", "service_template"))
 
-	eventData := schema.All(isDict, v.templateComplex)
+	eventData := schema.All(schema.IsDict, v.templateComplex)
 	sequence := dict(schema.PreventExtra, actionBase, []schema.Field{
-		f(rem("metadata"), isDict),
+		f(rem("metadata"), schema.IsDict),
 		f(req("sequence"), script),
 	})
 	parallelBranch := func(x any) (any, error) {
@@ -185,7 +185,7 @@ func (v *V) buildScript() {
 		ActionDevice: dict(schema.AllowExtra, actionBase, []schema.Field{
 			f(req("device_id"), schema.String),
 			f(req("domain"), schema.Str),
-			f(rem("metadata"), isDict),
+			f(rem("metadata"), schema.IsDict),
 		}),
 		ActionEvent: dict(schema.PreventExtra, actionBase, []schema.Field{
 			f(req("event"), schema.String),
@@ -203,7 +203,7 @@ func (v *V) buildScript() {
 		ActionRepeat: dict(schema.PreventExtra, actionBase, []schema.Field{
 			f(req("repeat"), schema.All(dict(schema.PreventExtra, []schema.Field{
 				f(schema.Exclusive("count", "repeat"), schema.Any(schema.CoerceInt, v.template)),
-				f(schema.Exclusive("for_each", "repeat"), schema.Any(v.dynamicTemplate, schema.All(isList, v.templateComplex))),
+				f(schema.Exclusive("for_each", "repeat"), schema.Any(v.dynamicTemplate, schema.All(schema.IsList, v.templateComplex))),
 				f(schema.Exclusive("while", "repeat"), conditions),
 				f(schema.Exclusive("until", "repeat"), conditions),
 				f(req("sequence"), script),
@@ -362,7 +362,7 @@ func (v *V) buildConditions(base []schema.Field, condition schema.Validator) {
 			f(req("condition"), schema.Literal("device")),
 			f(req("device_id"), schema.Str),
 			f(req("domain"), schema.Str),
-			f(rem("metadata"), isDict),
+			f(rem("metadata"), schema.IsDict),
 		}),
 		"not": notS,
 		"numeric_state": schema.All(dict(schema.PreventExtra, base, []schema.Field{

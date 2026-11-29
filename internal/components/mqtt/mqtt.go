@@ -654,22 +654,9 @@ var (
 // registerServices is async_setup_services: publish, dump and reload, all
 // admin only.
 func (m *MQTT) registerServices() {
-	m.o.Auth.RegisterAdminService(Domain, "publish", dictSchema(publishSchema), m.publishService)
-	m.o.Auth.RegisterAdminService(Domain, "dump", dictSchema(dumpSchema), m.dumpService)
+	m.o.Auth.RegisterAdminService(Domain, "publish", schema.DictSchema(publishSchema), m.publishService)
+	m.o.Auth.RegisterAdminService(Domain, "dump", schema.DictSchema(dumpSchema), m.dumpService)
 	m.o.Auth.RegisterAdminService(Domain, "reload", nil, m.reloadService)
-}
-
-func dictSchema(v schema.Validator) core.ServiceSchema {
-	return func(d *pyval.Dict) (*pyval.Dict, error) {
-		if d == nil {
-			d = pyval.NewDict()
-		}
-		out, err := v(d)
-		if err != nil {
-			return nil, err
-		}
-		return out.(*pyval.Dict), nil
-	}
 }
 
 // publishService is _async_publish_service.

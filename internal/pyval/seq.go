@@ -174,7 +174,7 @@ func GetItem(v, key any) (any, error) {
 	slice, isSlice := key.(SliceSpec)
 	switch v := v.(type) {
 	case string:
-		if isASCII(v) {
+		if IsASCII(v) {
 			if isSlice {
 				b, err := sliceOf([]byte(v), slice)
 				return string(b), err
@@ -229,7 +229,8 @@ func GetItem(v, key any) (any, error) {
 	return nil, TypeError("'%s' object is not subscriptable", QualName(v))
 }
 
-func isASCII(s string) bool {
+// IsASCII reports whether every byte in s is < 0x80.
+func IsASCII(s string) bool {
 	for i := 0; i < len(s); i++ {
 		if s[i] >= utf8.RuneSelf {
 			return false

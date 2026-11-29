@@ -314,7 +314,7 @@ func registerMath(e *Env) {
 		if err != nil {
 			return nil, err
 		}
-		return pyMax(v[1], pyMin(v[2], v[0])), nil
+		return pyval.Max(v[1], pyval.Min(v[2], v[0])), nil
 	}, true, true, false)
 	e.define("wrap", func(_ *Renderer, args []any, kwargs []pyval.Kwarg) (any, error) {
 		a, err := bind("wrap", args, kwargs, []string{"value", "min_value", "max_value"}, pyval.Required, pyval.Required, pyval.Required)
@@ -360,20 +360,6 @@ func logOne(x float64) (float64, bool) {
 		return 0, false
 	}
 	return math.Log(x), true
-}
-
-func pyMin(a, b float64) float64 {
-	if b < a {
-		return b
-	}
-	return a
-}
-
-func pyMax(a, b float64) float64 {
-	if b > a {
-		return b
-	}
-	return a
 }
 
 func numericArgs(a []any, names []string) ([]float64, error) {
@@ -463,7 +449,7 @@ func remap(_ *Renderer, args []any, kwargs []pyval.Kwarg) (any, error) {
 	}
 	switch edges {
 	case "clamp":
-		value = pyMax(inMin, pyMin(inMax, value))
+		value = pyval.Max(inMin, pyval.Min(inMax, value))
 	case "wrap":
 		if inMin == inMax {
 			return nil, inEq()
@@ -498,7 +484,7 @@ func remap(_ *Renderer, args []any, kwargs []pyval.Kwarg) (any, error) {
 	res := outMin + normalized*(outMax-outMin)
 	if edges == "clamp" {
 		lo, hi := math.Min(outMin, outMax), math.Max(outMin, outMax)
-		return pyMax(lo, pyMin(hi, res)), nil
+		return pyval.Max(lo, pyval.Min(hi, res)), nil
 	}
 	return res, nil
 }
@@ -655,7 +641,7 @@ func CVBoolean(v any) (b, ok bool) {
 	case bool:
 		return x, true
 	case string:
-		switch strings.ToLower(strings.TrimFunc(x, isPyStripSpace)) {
+		switch strings.ToLower(strings.TrimFunc(x, pyval.IsSpace)) {
 		case "1", "true", "yes", "on", "enable":
 			return true, true
 		case "0", "false", "no", "off", "disable":

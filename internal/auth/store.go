@@ -676,7 +676,7 @@ func (s *Store) credentialsOf(typ string, id *string) []*Credentials {
 	var out []*Credentials
 	for _, uid := range s.userOrder {
 		for _, c := range s.users[uid].credentials {
-			if c.AuthProviderType == typ && strEqual(c.AuthProviderID, id) {
+			if c.AuthProviderType == typ && pyval.PtrEqual(c.AuthProviderID, id) {
 				out = append(out, c)
 			}
 		}

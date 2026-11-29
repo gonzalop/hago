@@ -285,7 +285,7 @@ func (ar *AreaRegistry) update(id string, u AreaUpdate, validate bool) (*AreaEnt
 	n := *old
 	changed := false
 	setStr := func(o Opt[*string], dst **string) bool {
-		if v, ok := o.Get(); ok && !strEq(v, *dst) {
+		if v, ok := o.Get(); ok && !pyval.PtrEqual(v, *dst) {
 			*dst, changed = v, true
 			return true
 		}
@@ -364,8 +364,8 @@ func (ar *AreaRegistry) setupListeners() {
 		}
 		newID := d.Str("entity_id")
 		for _, a := range ar.List() {
-			hum := strEq(a.HumidityEntityID, oldID)
-			temp := strEq(a.TemperatureEntityID, oldID)
+			hum := pyval.PtrEqual(a.HumidityEntityID, oldID)
+			temp := pyval.PtrEqual(a.TemperatureEntityID, oldID)
 			if !hum && !temp {
 				continue
 			}

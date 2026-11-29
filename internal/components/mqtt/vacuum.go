@@ -204,18 +204,11 @@ func segmentsEqual(a, b []vacuum.Segment) bool {
 	}
 	for _, s := range b {
 		got, ok := am[s.ID]
-		if !ok || got.Name != s.Name || !ptrStrEq(got.Group, s.Group) {
+		if !ok || got.Name != s.Name || !pyval.PtrEqual(got.Group, s.Group) {
 			return false
 		}
 	}
 	return true
-}
-
-func ptrStrEq(a, b *string) bool {
-	if a == nil || b == nil {
-		return a == nil && b == nil
-	}
-	return *a == *b
 }
 
 // prepareSubscribeTopics is MqttStateVacuum._prepare_subscribe_topics.

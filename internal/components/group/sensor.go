@@ -142,7 +142,7 @@ func exactSum(xs []float64) *big.Rat {
 func statMean(vs []sensorValue) float64 {
 	xs := values(vs)
 	if !finite(xs) {
-		return pySum(xs) / float64(len(xs))
+		return pyval.Sum(xs) / float64(len(xs))
 	}
 	f, _ := exactSum(xs).Quo(exactSum(xs), new(big.Rat).SetInt64(int64(len(xs)))).Float64()
 	return f

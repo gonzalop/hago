@@ -743,7 +743,7 @@ func calculate(e Entity, b *Base, pd *PlatformData, entry *registry.EntityEntry,
 	cached := b.friendlyCache
 	b.mu.Unlock()
 	var friendly *string
-	if cached != nil && ptrEq(cached.original, origName) {
+	if cached != nil && pyval.PtrEqual(cached.original, origName) {
 		friendly = cached.name
 	} else {
 		if entry == nil || er == nil {
@@ -768,10 +768,6 @@ func calculate(e Entity, b *Base, pd *PlatformData, entry *registry.EntityEntry,
 		originalDeviceClass: origDC, supportedFeatures: sf, forceUpdate: e.ForceUpdate(),
 		stateErr: stateErr,
 	}
-}
-
-func ptrEq(a, b *string) bool {
-	return a == b || (a != nil && b != nil && *a == *b)
 }
 
 // CalculateState returns the state string and attributes the entity would
@@ -877,9 +873,9 @@ func (b *Base) writeOnce(e Entity) error {
 			sf = *c.supportedFeatures
 		}
 		if !dictEqual(c.capabilities, entry.Capabilities) ||
-			!ptrEq(c.originalDeviceClass, entry.OriginalDeviceClass) ||
+			!pyval.PtrEqual(c.originalDeviceClass, entry.OriginalDeviceClass) ||
 			sf != entry.SupportedFeatures ||
-			!ptrEq(c.originalName, entry.OriginalName) {
+			!pyval.PtrEqual(c.originalName, entry.OriginalName) {
 			b.noteCapabilityUpdate(p, id, now)
 			if ne, err := m.reg.Entities.UpdateEntity(id, registry.EntityUpdate{
 				Capabilities:        registry.Set(c.capabilities),

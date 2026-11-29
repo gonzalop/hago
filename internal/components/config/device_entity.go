@@ -358,7 +358,7 @@ func (c *Component) registerDeviceEntity(ws *wsapi.API) {
 			F(Opt("new_entity_id"), str), F(Opt("disabled_by"), oneOf("user", "not a valid value")),
 			F(Opt("hidden_by"), oneOf("user", "not a valid value")),
 			F(schema.Inclusive("options_domain", "entity_option"), str),
-			F(schema.Inclusive("options", "entity_option"), orNone(dictValidator)),
+			F(schema.Inclusive("options", "entity_option"), orNone(schema.IsDict)),
 		}, Handler: c.updateEntity},
 		{Type: "config/entity_registry/remove", Admin: true, Fields: []schema.Field{F(Req("entity_id"), entity.ID)},
 			Handler: func(conn *wsapi.Conn, m *wsapi.Msg) error {
@@ -416,14 +416,6 @@ func (c *Component) registerDeviceEntity(ws *wsapi.API) {
 	for _, cmd := range cmds {
 		ws.Register(cmd)
 	}
-}
-
-// dictValidator is probatio's bare dict type check.
-func dictValidator(v any) (any, error) {
-	if _, ok := v.(*pyval.Dict); !ok {
-		return nil, schema.Errorf("expected dict")
-	}
-	return v, nil
 }
 
 var overrideFields = schema.NewDict(schema.PreventExtra,

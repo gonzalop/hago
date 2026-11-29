@@ -221,13 +221,6 @@ func timeWeightedCircularMean(fs []fstate, start, end time.Time) (float64, float
 	return recorder.WeightedCircularMean(values)
 }
 
-func unitKey(u *string) string {
-	if u == nil {
-		return "\x00None"
-	}
-	return *u
-}
-
 // unitSetRepr is the repr of a set of units (sorted: HA's order is the
 // set's).
 func unitSetRepr(us []*string) string {
@@ -249,7 +242,7 @@ func distinctUnits(fs []fstate) []*string {
 	var out []*string
 	for _, f := range fs {
 		u, _ := unitAttr(f.s.Attributes)
-		if k := unitKey(u); !seen[k] {
+		if k := pyval.Deref(u, "\x00None"); !seen[k] {
 			seen[k] = true
 			out = append(out, u)
 		}
@@ -264,7 +257,7 @@ func equivalent(us []*string) bool {
 	}
 	seen := map[string]bool{}
 	for _, u := range us {
-		k := unitKey(u)
+		k := pyval.Deref(u, "\x00None")
 		if u != nil {
 			if e, ok := equivalentUnits[*u]; ok {
 				k = e
@@ -318,7 +311,7 @@ func (p *RecorderPlatform) normalizeStates(old map[string]recorder.MetaEntry, fs
 	} else {
 		statisticsUnit = oldMeta.Meta.Unit
 		unitClass = oldMeta.Meta.UnitClass
-		if nc := unitClassFor(deviceClass, stateUnit); !eqStr(nc, unitClass) {
+		if nc := unitClassFor(deviceClass, stateUnit); !pyval.PtrEqual(nc, unitClass) {
 			if conv := recorder.UnitClassConverter(nc); conv != nil && conv.IsValid(stateUnit) && conv.IsValid(statisticsUnit) {
 				unitClass = nc
 			}
@@ -339,7 +332,7 @@ func (p *RecorderPlatform) normalizeStates(old map[string]recorder.MetaEntry, fs
 			}
 			return nil, nil, nil, nil
 		}
-		if !eqStr(stateUnit, statisticsUnit) {
+		if !pyval.PtrEqual(stateUnit, statisticsUnit) {
 			unitClass = unitClassFor(deviceClass, stateUnit)
 		}
 		return unitClass, stateUnit, fs, nil
@@ -359,8 +352,8 @@ func (p *RecorderPlatform) normalizeStates(old map[string]recorder.MetaEntry, fs
 			}
 			continue
 		}
-		if !haveLast || !eqStr(u, lastUnit) {
-			if eqStr(u, statisticsUnit) {
+		if !haveLast || !pyval.PtrEqual(u, lastUnit) {
+			if pyval.PtrEqual(u, statisticsUnit) {
 				convert = nil
 			} else {
 				fn, err := conv.FactoryAllowNone(u, statisticsUnit)
@@ -475,13 +468,6 @@ func (p *RecorderPlatform) lastResetISO(attrs *pyval.Dict, entityID string) *str
 	}
 	p.log.Warn(fmt.Sprintf("Ignoring invalid last reset '%s' for %s", pyval.Str(v), entityID), "logger", loggerRecorder)
 	return nil
-}
-
-func isoOrNone(s *string) string {
-	if s == nil {
-		return "None"
-	}
-	return *s
 }
 
 func floatOrNone(f *float64) string {
@@ -638,7 +624,7 @@ func (p *RecorderPlatform) CompileStatistics(sess *recorder.Session, start, end 
 }
 
 func distinct(a, b *string) []*string {
-	if eqStr(a, b) {
+	if pyval.PtrEqual(a, b) {
 		return []*string{a}
 	}
 	return []*string{a, b}
@@ -671,13 +657,13 @@ func (p *RecorderPlatform) sum(entityID, stateClass string, fs []fstate, lastSta
 			lastReset = p.lastResetISO(f.s.Attributes, entityID)
 		}
 		switch {
-		case !increasing && !eqStr(lastReset, oldLastReset) && lastReset != nil:
+		case !increasing && !pyval.PtrEqual(lastReset, oldLastReset) && lastReset != nil:
 			if oldState == nil {
 				p.log.Info(fmt.Sprintf("Compiling initial sum statistics for %s, zero point set to %s", entityID,
 					pyval.Repr(f.v)), "logger", loggerRecorder)
 			} else {
 				p.log.Info(fmt.Sprintf("Detected new cycle for %s, last_reset set to %s (old last_reset %s)", entityID,
-					*lastReset, isoOrNone(oldLastReset)), "logger", loggerRecorder)
+					*lastReset, pyval.Deref(oldLastReset, "None")), "logger", loggerRecorder)
 			}
 			reset = true
 		case oldState == nil && lastReset == nil:

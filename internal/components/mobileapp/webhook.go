@@ -477,28 +477,28 @@ func (m *MobileApp) whRegisterSensor(w http.ResponseWriter, rt *entryRuntime, en
 			}
 			if v, ok := data.GetStr(attrSensorDeviceClass); ok {
 				s := optStrVal(v)
-				if !optStrEq(regEnt.DeviceClass, s) {
+				if !pyval.PtrEqual(regEnt.DeviceClass, s) {
 					u.DeviceClass = registry.Set(s)
 					changed = true
 				}
 			}
 			if v, ok := data.GetStr(attrSensorUOM); ok {
 				s := optStrVal(v)
-				if !optStrEq(regEnt.UnitOfMeasurement, s) {
+				if !pyval.PtrEqual(regEnt.UnitOfMeasurement, s) {
 					u.UnitOfMeasurement = registry.Set(s)
 					changed = true
 				}
 			}
 			if v, ok := data.GetStr(attrSensorEntityCategory); ok {
 				s := optStrVal(v)
-				if !optStrEq(regEnt.EntityCategory, s) {
+				if !pyval.PtrEqual(regEnt.EntityCategory, s) {
 					u.EntityCategory = registry.Set(s)
 					changed = true
 				}
 			}
 			if v, ok := data.GetStr(attrSensorIcon); ok {
 				s := optStrVal(v)
-				if !optStrEq(regEnt.OriginalIcon, s) {
+				if !pyval.PtrEqual(regEnt.OriginalIcon, s) {
 					u.OriginalIcon = registry.Set(s)
 					changed = true
 				}

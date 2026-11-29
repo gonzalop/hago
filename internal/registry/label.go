@@ -177,7 +177,7 @@ func (lr *LabelRegistry) Update(id string, u LabelUpdate) (*LabelEntry, error) {
 		o   Opt[*string]
 		dst **string
 	}{{u.Color, &n.Color}, {u.Description, &n.Description}, {u.Icon, &n.Icon}} {
-		if v, ok := f.o.Get(); ok && !strEq(v, *f.dst) {
+		if v, ok := f.o.Get(); ok && !pyval.PtrEqual(v, *f.dst) {
 			*f.dst, changed = v, true
 		}
 	}

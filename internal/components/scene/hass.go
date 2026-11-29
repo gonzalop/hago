@@ -294,13 +294,13 @@ func (in *Integration) registerServices() {
 	}
 
 	h.Services.Register(Domain, ServiceApply, &core.Service{
-		Schema: dictSchema(applySchema.Validate),
+		Schema: schema.DictSchema(applySchema.Validate),
 		Handler: func(ctx context.Context, call *core.ServiceCall) (*pyval.Dict, error) {
 			return nil, in.apply(ctx, call)
 		},
 	})
 	h.Services.Register(Domain, ServiceCreate, &core.Service{
-		Schema: dictSchema(createSchema),
+		Schema: schema.DictSchema(createSchema),
 		Handler: func(ctx context.Context, call *core.ServiceCall) (*pyval.Dict, error) {
 			return nil, in.create(ctx, call)
 		},
@@ -311,19 +311,6 @@ func (in *Integration) registerServices() {
 			return nil, in.delete(ctx, call)
 		},
 	})
-}
-
-func dictSchema(fn schema.Validator) core.ServiceSchema {
-	return func(d *pyval.Dict) (*pyval.Dict, error) {
-		if d == nil {
-			d = pyval.NewDict()
-		}
-		v, err := fn(d)
-		if err != nil {
-			return nil, err
-		}
-		return v.(*pyval.Dict), nil
-	}
 }
 
 func (in *Integration) reload(ctx context.Context, callCtx *core.Context) error {

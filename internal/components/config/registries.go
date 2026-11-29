@@ -37,14 +37,6 @@ func orNone(v schema.Validator) schema.Validator {
 	}
 }
 
-// listValidator is probatio's bare list type check.
-func listValidator(v any) (any, error) {
-	if _, ok := v.(*pyval.List); !ok {
-		return nil, schema.Errorf("expected list")
-	}
-	return v, nil
-}
-
 var colorHex = regexp.MustCompile(`(?i)^#[0-9A-F]{6}$`)
 
 // labelThemeColors is SUPPORTED_LABEL_THEME_COLORS.
@@ -182,7 +174,7 @@ func (c *Component) registerRegistries(ws *wsapi.API) {
 			return nil
 		}},
 		{Type: "config/area_registry/create", Admin: true, Fields: []schema.Field{
-			F(Opt("aliases"), listValidator), F(Opt("floor_id"), str), F(Opt("humidity_entity_id"), strOrNone),
+			F(Opt("aliases"), schema.IsList), F(Opt("floor_id"), str), F(Opt("humidity_entity_id"), strOrNone),
 			F(Opt("icon"), str), F(Opt("labels"), strList), F(Req("name"), str), F(Opt("picture"), strOrNone),
 			F(Opt("temperature_entity_id"), strOrNone),
 		}, Handler: func(conn *wsapi.Conn, m *wsapi.Msg) error {
@@ -213,7 +205,7 @@ func (c *Component) registerRegistries(ws *wsapi.API) {
 				return nil
 			}},
 		{Type: "config/area_registry/update", Admin: true, Fields: []schema.Field{
-			F(Opt("aliases"), listValidator), F(Req("area_id"), str), F(Opt("floor_id"), strOrNone),
+			F(Opt("aliases"), schema.IsList), F(Req("area_id"), str), F(Opt("floor_id"), strOrNone),
 			F(Opt("humidity_entity_id"), strOrNone), F(Opt("icon"), strOrNone), F(Opt("labels"), strList),
 			F(Opt("name"), str), F(Opt("picture"), strOrNone), F(Opt("temperature_entity_id"), strOrNone),
 		}, Handler: func(conn *wsapi.Conn, m *wsapi.Msg) error {
@@ -249,7 +241,7 @@ func (c *Component) registerRegistries(ws *wsapi.API) {
 			return nil
 		}},
 		{Type: "config/floor_registry/create", Admin: true, Fields: []schema.Field{
-			F(Req("name"), str), F(Opt("aliases"), listValidator), F(Opt("icon"), strOrNone), F(Opt("level"), orNone(schema.Int)),
+			F(Req("name"), str), F(Opt("aliases"), schema.IsList), F(Opt("icon"), strOrNone), F(Opt("level"), orNone(schema.Int)),
 		}, Handler: func(conn *wsapi.Conn, m *wsapi.Msg) error {
 			o := registry.FloorCreate{Icon: ptr(m, "icon")}
 			if lv, ok := m.Get("level").(int64); ok {
@@ -277,7 +269,7 @@ func (c *Component) registerRegistries(ws *wsapi.API) {
 				return nil
 			}},
 		{Type: "config/floor_registry/update", Admin: true, Fields: []schema.Field{
-			F(Req("floor_id"), str), F(Opt("aliases"), listValidator), F(Opt("icon"), strOrNone),
+			F(Req("floor_id"), str), F(Opt("aliases"), schema.IsList), F(Opt("icon"), strOrNone),
 			F(Opt("level"), orNone(schema.Int)), F(Opt("name"), str),
 		}, Handler: func(conn *wsapi.Conn, m *wsapi.Msg) error {
 			u := registry.FloorUpdate{Icon: optStr(m, "icon")}

@@ -418,7 +418,7 @@ func (c *costSensor) updateCost() {
 		if !c.wrongPriceUnitReported {
 			c.wrongPriceUnitReported = true
 			c.sm.log.Warn(fmt.Sprintf("Not updating cost of %s: unit %s does not match price unit per %s of %s",
-				energyState.EntityID, energyUnit, unitsStr(priceUnit), pyval.Str(config.Value("entity_energy_price"))))
+				energyState.EntityID, energyUnit, pyval.Deref(priceUnit, "None"), pyval.Str(config.Value("entity_energy_price"))))
 		}
 		return
 	}
@@ -458,13 +458,6 @@ func (c *costSensor) updateCost() {
 		c.AttrNativeValue = cur + (energy-lastEnergy)*converted
 		c.last = &lastEnergyState{s: energyState, state: energyState.State}
 	})
-}
-
-func unitsStr(u *string) string {
-	if u == nil {
-		return "None"
-	}
-	return *u
 }
 
 // resetDetected is reset_detected (negative: its HomeAssistantError).

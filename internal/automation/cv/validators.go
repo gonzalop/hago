@@ -215,19 +215,3 @@ func KeyDependency(key, dependency string) schema.Validator {
 		return v, nil
 	}
 }
-
-// isDict is the dict type check of probatio.All(dict, ...).
-func isDict(v any) (any, error) {
-	if _, ok := v.(*pyval.Dict); !ok {
-		return nil, schema.Errorf("expected dict")
-	}
-	return v, nil
-}
-
-// isList is the list type check of probatio.All(list, ...).
-func isList(v any) (any, error) {
-	if _, ok := v.(*pyval.List); !ok {
-		return nil, schema.Errorf("expected list")
-	}
-	return v, nil
-}

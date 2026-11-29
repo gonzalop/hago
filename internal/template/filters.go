@@ -1215,13 +1215,13 @@ func roundInt(v any, ndigits int) (any, error) {
 		return i, nil
 	}
 	pow := new(big.Int).Exp(big.NewInt(10), big.NewInt(int64(-ndigits)), nil)
-	q, err := pyval.Binary("//", i, normBig(pow))
+	q, err := pyval.Binary("//", i, pyval.NormInt(pow))
 	if err != nil {
 		return nil, err
 	}
 	rem, _ := pyval.Binary("-", i, mustMul(q, pow))
 	twice, _ := pyval.Binary("*", rem, int64(2))
-	c, _, _ := pyval.Compare(">", twice, normBig(pow))
+	c, _, _ := pyval.Compare(">", twice, pyval.NormInt(pow))
 	odd, _ := pyval.Binary("%", q, int64(2))
 	if c > 0 || (c == 0 && pyval.Equal(odd, int64(1))) {
 		q, _ = pyval.Binary("+", q, int64(1))
@@ -1229,14 +1229,7 @@ func roundInt(v any, ndigits int) (any, error) {
 	return mustMul(q, pow), nil
 }
 
-func normBig(b *big.Int) any {
-	if b.IsInt64() {
-		return b.Int64()
-	}
-	return b
-}
-
 func mustMul(q any, pow *big.Int) any {
-	v, _ := pyval.Binary("*", q, normBig(pow))
+	v, _ := pyval.Binary("*", q, pyval.NormInt(pow))
 	return v
 }

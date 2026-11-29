@@ -573,7 +573,7 @@ func (er *EntityRegistry) LegacyFriendlyNameFor(e *EntityEntry, originalName Opt
 	}
 	orig := e.OriginalName
 	var unprefixed Opt[*string]
-	if v, ok := originalName.Get(); !ok || ptrEq(v, e.OriginalName) {
+	if v, ok := originalName.Get(); !ok || pyval.PtrEqual(v, e.OriginalName) {
 		unprefixed = Set(e.OriginalNameUnprefixed)
 	} else {
 		orig = v
@@ -584,10 +584,6 @@ func (er *EntityRegistry) LegacyFriendlyNameFor(e *EntityEntry, originalName Opt
 		originalNameUnprefixed: unprefixed,
 		parts:                  []string{NamePartDevice, NamePartEntity},
 	})
-}
-
-func ptrEq(a, b *string) bool {
-	return a == b || (a != nil && b != nil && *a == *b)
 }
 
 // Aliases is async_get_entity_aliases.
@@ -1182,7 +1178,7 @@ func (er *EntityRegistry) update(entityID string, u entityUpdate) (*EntityEntry,
 }
 
 func aliasesEqual(a, b []*string) bool {
-	return slices.EqualFunc(a, b, strEq)
+	return slices.EqualFunc(a, b, pyval.PtrEqual)
 }
 
 func aliasList(a []*string) *pyval.List {
@@ -1219,7 +1215,7 @@ func (er *EntityRegistry) updateLocked(entityID string, u entityUpdate) (*Entity
 	newValues := map[string]bool{}
 	changes := pyval.NewDict()
 	setStr := func(key string, o Opt[*string], dst **string) {
-		if v, ok := o.Get(); ok && !strEq(v, *dst) {
+		if v, ok := o.Get(); ok && !pyval.PtrEqual(v, *dst) {
 			_ = changes.Set(key, pyval.Ptr(*dst))
 			*dst, newValues[key] = v, true
 		}
@@ -1319,7 +1315,7 @@ func (er *EntityRegistry) updateLocked(entityID string, u entityUpdate) (*Entity
 	var childArea *string
 	if n.AreaID != nil && n.DeviceID != nil && n.EntityName() == "" {
 		if newValues["device_id"] {
-			if dev := er.r.Devices.Get(*n.DeviceID); dev != nil && dev.IsChild() && (dev.AreaID == nil || strEq(dev.AreaID, n.AreaID)) {
+			if dev := er.r.Devices.Get(*n.DeviceID); dev != nil && dev.IsChild() && (dev.AreaID == nil || pyval.PtrEqual(dev.AreaID, n.AreaID)) {
 				childDevice = dev
 			}
 		}
@@ -1364,7 +1360,7 @@ func (er *EntityRegistry) ClearAreaID(areaID string) {
 		_, _ = er.UpdateEntity(e.EntityID, EntityUpdate{AreaID: Null()})
 	}
 	er.editDeleted(func(d *DeletedEntityEntry) bool {
-		if !strEq(d.AreaID, &areaID) {
+		if !pyval.PtrEqual(d.AreaID, &areaID) {
 			return false
 		}
 		d.AreaID = nil
@@ -1423,7 +1419,7 @@ func (er *EntityRegistry) ClearConfigEntry(configEntryID string) {
 	}
 	now := core.Timestamp(er.r.now())
 	er.editDeleted(func(d *DeletedEntityEntry) bool {
-		if !strEq(d.ConfigEntryID, &configEntryID) {
+		if !pyval.PtrEqual(d.ConfigEntryID, &configEntryID) {
 			return false
 		}
 		d.OrphanedTimestamp, d.ConfigEntryID = now, nil
@@ -1483,7 +1479,7 @@ func (er *EntityRegistry) deviceModified(d *pyval.Dict) {
 			entryID, subID = dataNstr(rd, "config_entry_id"), dataNstr(rd, "config_subentry_id")
 		}
 		for _, e := range er.ForDevice(deviceID, true) {
-			if strEq(e.ConfigEntryID, entryID) && strEq(e.ConfigSubentryID, subID) {
+			if pyval.PtrEqual(e.ConfigEntryID, entryID) && pyval.PtrEqual(e.ConfigSubentryID, subID) {
 				er.Remove(e.EntityID)
 			} else if er.IsRegistered(e.EntityID) {
 				_, _ = er.UpdateEntity(e.EntityID, EntityUpdate{DeviceID: Null()})
@@ -1506,7 +1502,7 @@ func (er *EntityRegistry) deviceModified(d *pyval.Dict) {
 	if v, ok := changes.GetStr("config_entry_id"); ok {
 		oldEntry, _ := v.(string)
 		for _, e := range er.ForDevice(deviceID, true) {
-			if strEq(e.ConfigEntryID, &oldEntry) && oldEntry != dev.ConfigEntryID {
+			if pyval.PtrEqual(e.ConfigEntryID, &oldEntry) && oldEntry != dev.ConfigEntryID {
 				er.Remove(e.EntityID)
 			}
 		}
@@ -1514,8 +1510,8 @@ func (er *EntityRegistry) deviceModified(d *pyval.Dict) {
 	if v, ok := changes.GetStr("config_subentry_id"); ok {
 		oldSub, isStr := v.(string)
 		for _, e := range er.ForDevice(deviceID, true) {
-			subMatches := (isStr && strEq(e.ConfigSubentryID, &oldSub)) || (!isStr && e.ConfigSubentryID == nil)
-			if strEq(e.ConfigEntryID, &dev.ConfigEntryID) && subMatches && !strEq(e.ConfigSubentryID, dev.ConfigSubentryID) {
+			subMatches := (isStr && pyval.PtrEqual(e.ConfigSubentryID, &oldSub)) || (!isStr && e.ConfigSubentryID == nil)
+			if pyval.PtrEqual(e.ConfigEntryID, &dev.ConfigEntryID) && subMatches && !pyval.PtrEqual(e.ConfigSubentryID, dev.ConfigSubentryID) {
 				er.Remove(e.EntityID)
 			}
 		}
@@ -1551,7 +1547,7 @@ func (er *EntityRegistry) deviceModified(d *pyval.Dict) {
 			continue
 		}
 		disabled := derivedDisabledBy(er.configEntry(e.ConfigEntryID), dev)
-		if strEq(disabled, e.DisabledBy) {
+		if pyval.PtrEqual(disabled, e.DisabledBy) {
 			continue
 		}
 		_, _ = er.update(e.EntityID, entityUpdate{DisabledBy: Set(disabled)})
@@ -1660,7 +1656,7 @@ func (er *EntityRegistry) load() error {
 			continue
 		}
 		d := derivedDisabledBy(er.configEntry(e.ConfigEntryID), er.device(e.DeviceID))
-		if strEq(d, e.DisabledBy) {
+		if pyval.PtrEqual(d, e.DisabledBy) {
 			continue
 		}
 		c := *e

@@ -76,7 +76,7 @@ type RenderOptions struct {
 // size-limited, and with ParseResult the output is parsed into a value.
 // rendered is the stripped output before parsing.
 func (e *Env) RenderHA(src string, vars map[string]any, o RenderOptions) (result any, rendered string, err error) {
-	src = strings.TrimFunc(src, isPyStripSpace) // Template.__init__ strips the source
+	src = strings.TrimFunc(src, pyval.IsSpace) // Template.__init__ strips the source
 	if !IsTemplateString(src) {
 		if !o.ParseResult {
 			return src, src, nil
@@ -116,19 +116,11 @@ func (e *Env) RenderHA(src string, vars map[string]any, o RenderOptions) (result
 	if len(out) > MaxTemplateOutput && utf8.RuneCountInString(out) > MaxTemplateOutput {
 		return nil, "", &Error{Msg: "Template output exceeded maximum size of 262144 characters"}
 	}
-	rendered = strings.TrimFunc(out, isPyStripSpace)
+	rendered = strings.TrimFunc(out, pyval.IsSpace)
 	if !o.ParseResult {
 		return rendered, rendered, nil
 	}
 	return ParseResult(rendered), rendered, nil
-}
-
-func isPyStripSpace(r rune) bool {
-	switch r {
-	case ' ', '\t', '\n', '\r', '\v', '\f', 0x1c, 0x1d, 0x1e, 0x1f, 0x85, 0xa0, 0x1680, 0x2028, 0x2029, 0x202f, 0x205f, 0x3000:
-		return true
-	}
-	return r >= 0x2000 && r <= 0x200a
 }
 
 // isNumeric matches HA's _IS_NUMERIC: ^[+-]?(?!0\d)\d*(?:\.\d*)?$ (ASCII).
@@ -193,7 +185,7 @@ func ParseResult(rendered string) any {
 func (e *Env) RenderToInfo(src string, vars map[string]any, o RenderOptions) (info *RenderInfo, rendered string) {
 	info = NewRenderInfo()
 	if !IsTemplateString(src) {
-		rendered = strings.TrimFunc(src, isPyStripSpace)
+		rendered = strings.TrimFunc(src, pyval.IsSpace)
 		info.Result = rendered
 		info.freezeStatic()
 		return info, rendered

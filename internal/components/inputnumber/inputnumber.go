@@ -176,29 +176,14 @@ func (e *InputNumber) SetNativeValue(_ context.Context, v float64) error {
 	return nil
 }
 
-// pyMin and pyMax are Python's min(a, b) and max(a, b).
-func pyMin(a, b float64) float64 {
-	if b < a {
-		return b
-	}
-	return a
-}
-
-func pyMax(a, b float64) float64 {
-	if b > a {
-		return b
-	}
-	return a
-}
-
 // step is async_increment (sign 1) and async_decrement (sign -1).
 func (e *InputNumber) step(sign float64) {
 	entity.Apply(e, func() {
 		v := *e.AttrNativeValue + sign**e.NativeStep()
 		if sign > 0 {
-			v = pyMin(v, e.NativeMaxValue())
+			v = pyval.Min(v, e.NativeMaxValue())
 		} else {
-			v = pyMax(v, e.NativeMinValue())
+			v = pyval.Max(v, e.NativeMinValue())
 		}
 		e.AttrNativeValue = &v
 	})
@@ -216,7 +201,7 @@ func (e *InputNumber) UpdateConfig(config *pyval.Dict) {
 		return
 	}
 	entity.Apply(e, func() {
-		v := pyMax(pyMin(*e.AttrNativeValue, e.NativeMaxValue()), e.NativeMinValue())
+		v := pyval.Max(pyval.Min(*e.AttrNativeValue, e.NativeMaxValue()), e.NativeMinValue())
 		e.AttrNativeValue = &v
 	})
 }
@@ -247,7 +232,7 @@ func setValue(ctx context.Context, en entity.Entity, call *core.ServiceCall) (an
 		if native, err = e.ConvertToNativeValue(value); err != nil {
 			return
 		}
-		native = pyMin(pyMax(native, e.NativeMinValue()), e.NativeMaxValue())
+		native = pyval.Min(pyval.Max(native, e.NativeMinValue()), e.NativeMaxValue())
 	})
 	if err != nil {
 		return nil, err

@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/go-sql-driver/mysql"
+	"github.com/gonzalop/hago/internal/pyval"
 )
 
 // Purging is purge.py, repack.py and periodic_db_cleanups, run by the
@@ -401,7 +402,7 @@ func (p *purger) statesAndAttributes(before time.Time) (bool, error) {
 	if err := p.unusedAttributes(attrs); err != nil {
 		return false, err
 	}
-	p.debug(fmt.Sprintf("After purging states and attributes_ids remaining=%s", pyBool(more)))
+	p.debug(fmt.Sprintf("After purging states and attributes_ids remaining=%s", pyval.Str(more)))
 	return more, nil
 }
 
@@ -430,7 +431,7 @@ func (p *purger) eventsAndData(before time.Time) (bool, error) {
 	if err := p.unusedData(data); err != nil {
 		return false, err
 	}
-	p.debug(fmt.Sprintf("After purging event and data_ids remaining=%s", pyBool(more)))
+	p.debug(fmt.Sprintf("After purging event and data_ids remaining=%s", pyval.Str(more)))
 	return more, nil
 }
 
@@ -793,11 +794,4 @@ func sortedIDs(m map[int64]bool) []int64 {
 	}
 	slices.Sort(out)
 	return out
-}
-
-func pyBool(b bool) string {
-	if b {
-		return "True"
-	}
-	return "False"
 }

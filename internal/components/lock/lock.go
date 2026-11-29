@@ -143,8 +143,6 @@ func (e *Entity) self() Lock {
 	return e
 }
 
-func isTrue(b *bool) bool { return b != nil && *b }
-
 // SupportedFeatures is LockEntityFeature(0) by default.
 func (e *Entity) SupportedFeatures() *int64 {
 	if sf := e.Attr.SupportedFeatures; sf != nil {
@@ -158,15 +156,15 @@ func (e *Entity) SupportedFeatures() *int64 {
 func (e *Entity) State() any {
 	l := e.self()
 	switch {
-	case isTrue(l.IsJammed()):
+	case pyval.Deref(l.IsJammed(), false):
 		return StateJammed
-	case isTrue(l.IsOpening()):
+	case pyval.Deref(l.IsOpening(), false):
 		return StateOpening
-	case isTrue(l.IsLocking()):
+	case pyval.Deref(l.IsLocking(), false):
 		return StateLocking
-	case isTrue(l.IsOpen()):
+	case pyval.Deref(l.IsOpen(), false):
 		return StateOpen
-	case isTrue(l.IsUnlocking()):
+	case pyval.Deref(l.IsUnlocking(), false):
 		return StateUnlocking
 	}
 	locked := l.IsLocked()

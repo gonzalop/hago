@@ -36,14 +36,6 @@ func (o Opt[T]) IsSet() bool { return o.set }
 //go:fix inline
 func Ptr[T any](v T) *T { return new(v) }
 
-// strEq compares nullable strings.
-func strEq(a, b *string) bool {
-	if a == nil || b == nil {
-		return a == nil && b == nil
-	}
-	return *a == *b
-}
-
 // sameSet reports whether a and b hold the same strings, ignoring order
 // (Python set equality).
 func sameSet(a, b []string) bool {

@@ -37,21 +37,13 @@ var commandClassEnum = func() schema.Validator {
 	}
 }()
 
-// listType is probatio's bare list type check.
-func listType(v any) (any, error) {
-	if _, ok := v.(*pyval.List); !ok {
-		return nil, schema.Errorf("expected list")
-	}
-	return v, nil
-}
-
 func (z *ZWaveJS) registerToolsWS(reg func(typ string, admin bool, h wsapi.Handler, fields ...schema.Field)) {
 	reg("zwave_js/backup_nvm", true, z.wsBackupNVM, entryIDField)
 	reg("zwave_js/invoke_cc_api", true, z.wsInvokeCCAPI, deviceIDField,
 		schema.F(schema.Required("command_class"), commandClassEnum),
 		schema.F(schema.Optional("endpoint"), schema.CoerceInt),
 		schema.F(schema.Required("method_name"), schema.String),
-		schema.F(schema.Required("parameters"), listType),
+		schema.F(schema.Required("parameters"), schema.IsList),
 		schema.F(schema.Optional("wait_for_result"), schema.Boolean))
 }
 

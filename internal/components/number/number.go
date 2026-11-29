@@ -194,8 +194,6 @@ func converterFor(dc *string) *units.Converter {
 	return UnitConverters[*dc]
 }
 
-func eqStr(a, b *string) bool { return a == b || (a != nil && b != nil && *a == *b) }
-
 // FloorDecimal is floor_decimal: the floor of v with precision decimals.
 func FloorDecimal(v float64, precision int) float64 {
 	f := math.Pow10(precision)
@@ -220,7 +218,7 @@ func (e *Entity) convertToStateValue(v float64, method string) (float64, error) 
 	}
 	native := e.nativeCompat(e.props())
 	unit := e.UnitOfMeasurement()
-	if eqStr(native, unit) {
+	if pyval.PtrEqual(native, unit) {
 		return v, nil
 	}
 	s := pyval.Str(v)
@@ -362,7 +360,7 @@ func (e *Entity) validateUnitOfMeasurement() {
 	}
 	native := e.nativeCompat(e.props())
 	for _, u := range us {
-		if eqStr(u, native) {
+		if pyval.PtrEqual(u, native) {
 			return
 		}
 	}
@@ -399,7 +397,7 @@ func (e *Entity) ConvertToNativeValue(v float64) (float64, error) {
 	}
 	native := e.nativeCompat(e.props())
 	unit := e.UnitOfMeasurement()
-	if eqStr(native, unit) {
+	if pyval.PtrEqual(native, unit) {
 		return v, nil
 	}
 	fn, err := c.Factory(unit, native)
@@ -464,21 +462,6 @@ type numberEntity interface {
 
 func (e *Entity) numberBase() *Entity { return e }
 
-// pyMax and pyMin are Python's max(a, b) and min(a, b).
-func pyMax(a, b float64) float64 {
-	if b > a {
-		return b
-	}
-	return a
-}
-
-func pyMin(a, b float64) float64 {
-	if b < a {
-		return b
-	}
-	return a
-}
-
 // setValue is _async_set_value.
 func setValue(ctx context.Context, en entity.Entity, call *core.ServiceCall) (any, error) {
 	ne, ok := en.(numberEntity)
@@ -519,7 +502,7 @@ func setValue(ctx context.Context, en entity.Entity, call *core.ServiceCall) (an
 			},
 		}
 	}
-	native = pyMin(pyMax(native, nmin), nmax)
+	native = pyval.Min(pyval.Max(native, nmin), nmax)
 	if s, ok := en.(ValueSetter); ok {
 		return nil, s.SetNativeValue(ctx, native)
 	}

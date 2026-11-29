@@ -7,6 +7,7 @@ import (
 	"github.com/gonzalop/hago/internal/automation/script"
 	"github.com/gonzalop/hago/internal/automation/trigger"
 	"github.com/gonzalop/hago/internal/pyval"
+	"maps"
 )
 
 func (e *Entity) references() *script.References {
@@ -44,18 +45,6 @@ func addRef(dst map[string]struct{}, ids []string) {
 	}
 }
 
-func sortedKeys(m map[string]struct{}) []string {
-	if len(m) == 0 {
-		return nil
-	}
-	out := make([]string, 0, len(m))
-	for k := range m {
-		out = append(out, k)
-	}
-	slices.Sort(out)
-	return out
-}
-
 func (a *Automations) entityByID(entityID string) baseEntity {
 	if a == nil || a.comp == nil {
 		return nil
@@ -70,7 +59,7 @@ func (a *Automations) entityByID(entityID string) baseEntity {
 // EntitiesIn returns entity IDs referenced by the automation (entities_in_automation).
 func (a *Automations) EntitiesIn(entityID string) []string {
 	if e := a.entityByID(entityID); e != nil {
-		return sortedKeys(e.references().Entities)
+		return slices.Sorted(maps.Keys(e.references().Entities))
 	}
 	return nil
 }
@@ -78,7 +67,7 @@ func (a *Automations) EntitiesIn(entityID string) []string {
 // DevicesIn returns device IDs referenced by the automation (devices_in_automation).
 func (a *Automations) DevicesIn(entityID string) []string {
 	if e := a.entityByID(entityID); e != nil {
-		return sortedKeys(e.references().Devices)
+		return slices.Sorted(maps.Keys(e.references().Devices))
 	}
 	return nil
 }
@@ -86,7 +75,7 @@ func (a *Automations) DevicesIn(entityID string) []string {
 // AreasIn returns area IDs referenced by the automation (areas_in_automation).
 func (a *Automations) AreasIn(entityID string) []string {
 	if e := a.entityByID(entityID); e != nil {
-		return sortedKeys(e.references().Areas)
+		return slices.Sorted(maps.Keys(e.references().Areas))
 	}
 	return nil
 }
@@ -94,7 +83,7 @@ func (a *Automations) AreasIn(entityID string) []string {
 // FloorsIn returns floor IDs referenced by the automation (floors_in_automation).
 func (a *Automations) FloorsIn(entityID string) []string {
 	if e := a.entityByID(entityID); e != nil {
-		return sortedKeys(e.references().Floors)
+		return slices.Sorted(maps.Keys(e.references().Floors))
 	}
 	return nil
 }
@@ -102,7 +91,7 @@ func (a *Automations) FloorsIn(entityID string) []string {
 // LabelsIn returns label IDs referenced by the automation (labels_in_automation).
 func (a *Automations) LabelsIn(entityID string) []string {
 	if e := a.entityByID(entityID); e != nil {
-		return sortedKeys(e.references().Labels)
+		return slices.Sorted(maps.Keys(e.references().Labels))
 	}
 	return nil
 }

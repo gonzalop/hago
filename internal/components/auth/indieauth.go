@@ -17,6 +17,7 @@ import (
 	"golang.org/x/net/html"
 
 	"github.com/gonzalop/hago/internal/httpapi"
+	"github.com/gonzalop/hago/internal/pyval"
 )
 
 // maxFetchBytes limits reads of a client_id page.
@@ -46,15 +47,8 @@ type ipNetloc struct {
 }
 
 func (a ipNetloc) equal(b ipNetloc) bool {
-	return a.scheme == b.scheme && strEq(a.username, b.username) && a.addr == b.addr &&
+	return a.scheme == b.scheme && pyval.PtrEqual(a.username, b.username) && a.addr == b.addr &&
 		a.hasPort == b.hasPort && a.port == b.port
-}
-
-func strEq(a, b *string) bool {
-	if a == nil || b == nil {
-		return a == b
-	}
-	return *a == *b
 }
 
 func portOrDefault(scheme string, p *int) (int, bool) {

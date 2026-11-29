@@ -21,7 +21,7 @@ const (
 var renderTemplateCommand = []schema.Field{
 	schema.F(schema.Required("template"), schema.Str),
 	schema.F(schema.Optional("entity_ids"), entity.EntityIDs),
-	schema.F(schema.Optional("variables"), dictValidator),
+	schema.F(schema.Optional("variables"), schema.IsDict),
 	schema.F(schema.Optional("timeout"), schema.CoerceFloat),
 	schema.F(schema.Default("strict", false), schema.Bool),
 	schema.F(schema.Default("report_errors", false), schema.Bool),

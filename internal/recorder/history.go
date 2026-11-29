@@ -467,13 +467,6 @@ type historyState struct {
 	minimal  bool
 }
 
-func strOrEmpty(s *string) string {
-	if s == nil {
-		return ""
-	}
-	return *s
-}
-
 // compressed is row_to_compressed_state (or a minimal row's {s, lu}).
 func (s *historyState) compressed() *pyval.Dict {
 	if s.minimal {
@@ -523,17 +516,17 @@ func (s *historyState) asDict() *pyval.Dict {
 	if s.lc == nil || *s.lc != s.lu {
 		lc = core.IsoFormat(FromTS(s.lastChanged()))
 	}
-	return pyval.DictOf("entity_id", s.entityID, "state", strOrEmpty(s.state), "attributes", s.attributes(),
+	return pyval.DictOf("entity_id", s.entityID, "state", pyval.Deref(s.state, ""), "attributes", s.attributes(),
 		"last_changed", lc, "last_updated", lu)
 }
 
 // coreState is the LazyState as a State (its context is empty).
 func (s *historyState) coreState() *core.State {
-	st, err := core.NewState(s.entityID, strOrEmpty(s.state), s.attributes(), FromTS(s.lastChanged()),
+	st, err := core.NewState(s.entityID, pyval.Deref(s.state, ""), s.attributes(), FromTS(s.lastChanged()),
 		FromTS(s.lastReported()), FromTS(s.lu), &core.Context{}, time.Time{})
 	if err != nil {
 		// A row of an entity id the state machine refuses.
-		st = &core.State{EntityID: s.entityID, State: strOrEmpty(s.state), Attributes: s.attributes(),
+		st = &core.State{EntityID: s.entityID, State: pyval.Deref(s.state, ""), Attributes: s.attributes(),
 			LastChanged: FromTS(s.lastChanged()), LastUpdated: FromTS(s.lu), Context: &core.Context{}}
 		st.Domain, st.ObjectID, _ = strings.Cut(s.entityID, ".")
 	}
@@ -621,7 +614,7 @@ func (r *Recorder) sortedStates(rows []histRow, start *float64, entityIDs []stri
 			prev, rest = rest[0].state, rest[1:]
 		}
 		for _, row := range rest {
-			if !sameState(row.state, prev) {
+			if !pyval.PtrEqual(row.state, prev) {
 				prev = row.state
 				list = append(list, &historyState{entityID: entityID, state: row.state, lu: row.lastUpdated, minimal: true})
 			}
@@ -643,13 +636,6 @@ func (r *Recorder) sortedStates(rows []histRow, start *float64, entityIDs []stri
 	}
 	res.order = order
 	return res, nil
-}
-
-func sameState(a, b *string) bool {
-	if a == nil || b == nil {
-		return a == b
-	}
-	return *a == *b
 }
 
 // decodeAttrs is decode_attributes_from_source.

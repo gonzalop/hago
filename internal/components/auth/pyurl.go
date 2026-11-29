@@ -88,7 +88,7 @@ func checkBracketedNetloc(netloc string) error {
 }
 
 func checkNetloc(netloc string) error {
-	if netloc == "" || isASCII(netloc) {
+	if netloc == "" || pyval.IsASCII(netloc) {
 		return nil
 	}
 	n := strings.NewReplacer("@", "", ":", "", "#", "", "?", "").Replace(netloc)
@@ -100,15 +100,6 @@ func checkNetloc(netloc string) error {
 		return fmt.Errorf("netloc '%s' contains invalid characters under NFKC normalization", netloc)
 	}
 	return nil
-}
-
-func isASCII(s string) bool {
-	for i := 0; i < len(s); i++ {
-		if s[i] >= utf8.RuneSelf {
-			return false
-		}
-	}
-	return true
 }
 
 func rpartition(s, sep string) (string, string) {

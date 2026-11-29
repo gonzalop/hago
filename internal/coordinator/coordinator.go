@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/registry"
 )
 
@@ -515,7 +516,7 @@ func (c *Coordinator[T]) refresh(ctx context.Context, logFailures, raiseOnAuthFa
 			c.log.Error(fmt.Sprintf("Unexpected error fetching %s data", c.name), "error", err)
 		}
 	}
-	c.log.Debug(fmt.Sprintf("Finished fetching %s data in %.3f seconds (success: %s)", c.name, time.Since(start).Seconds(), pyBool(c.lastSuccess)))
+	c.log.Debug(fmt.Sprintf("Finished fetching %s data in %.3f seconds (success: %s)", c.name, time.Since(start).Seconds(), pyval.Str(c.lastSuccess)))
 	if !authFailed && len(c.listeners) > 0 && !stopping(c.hass) {
 		c.scheduleRefreshLocked()
 	}
@@ -536,13 +537,6 @@ func (c *Coordinator[T]) refresh(ctx context.Context, logFailures, raiseOnAuthFa
 		c.UpdateListeners()
 	}
 	return nil
-}
-
-func pyBool(b bool) string {
-	if b {
-		return "True"
-	}
-	return "False"
 }
 
 // SetUpdateError records an error and notifies the listeners once

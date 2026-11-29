@@ -380,7 +380,7 @@ func (m *Manager) CreateRefreshToken(u *User, o RefreshTokenCreate) (*RefreshTok
 			return nil, errors.New("Client_name is required for long-lived access token")
 		}
 		for _, t := range u.RefreshTokens() {
-			if strEqual(t.ClientName, o.ClientName) && t.TokenType == TokenTypeLongLivedAccessToken {
+			if pyval.PtrEqual(t.ClientName, o.ClientName) && t.TokenType == TokenTypeLongLivedAccessToken {
 				return nil, fmt.Errorf("%s already exists", *o.ClientName)
 			}
 		}

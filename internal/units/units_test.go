@@ -126,7 +126,7 @@ func checkConverter(t *testing.T, c *Converter, gc goldenConverter) {
 		}
 		r, _ := c.Ratio(gr[0])
 		wr, _ := strconv.ParseFloat(*gr[1], 64)
-		if !eq(c.order[i], gr[0]) || r != wr {
+		if !pyval.PtrEqual(c.order[i], gr[0]) || r != wr {
 			t.Errorf("ratio %d: %s=%s, want %s=%s", i, us2(c.order[i]), reprFloat(r), us2(gr[0]), *gr[1])
 		}
 	}
@@ -154,7 +154,7 @@ func checkConverter(t *testing.T, c *Converter, gc goldenConverter) {
 			t.Errorf("%s: unexpected error %v", label, err)
 			continue
 		}
-		identity := eq(p.From, p.To)
+		identity := pyval.PtrEqual(p.From, p.To)
 		for i, vs := range p.Values {
 			v, _ := strconv.ParseFloat(vs, 64)
 			w, werr := want(p.Results[i])

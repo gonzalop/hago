@@ -233,7 +233,7 @@ func (fr *FloorRegistry) Update(id string, u FloorUpdate) (*FloorEntry, error) {
 	if v, ok := u.Aliases.Get(); ok && !sameSet(v, old.Aliases) {
 		n.Aliases, changed = uniq(v), true
 	}
-	if v, ok := u.Icon.Get(); ok && !strEq(v, old.Icon) {
+	if v, ok := u.Icon.Get(); ok && !pyval.PtrEqual(v, old.Icon) {
 		n.Icon, changed = v, true
 	}
 	if v, ok := u.Level.Get(); ok && !intEq(v, old.Level) {

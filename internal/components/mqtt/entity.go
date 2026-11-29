@@ -956,7 +956,7 @@ func (e *mqttEntity) prepareToAdd() {
 			var unused *string
 			if regEntry == nil {
 				unused = regDevID
-			} else if !ptrEq(prevDevID, regEntry.DeviceID) {
+			} else if !pyval.PtrEqual(prevDevID, regEntry.DeviceID) {
 				unused = prevDevID
 			}
 			if unused != nil {
@@ -984,7 +984,7 @@ func (e *mqttEntity) addedToHass() {
 		_, _ = er.UpdateEntity(b.EntityID(), registry.EntityUpdate{NewEntityID: registry.Set(*newEntityID)})
 	}
 	if prevDevID != nil {
-		if en := b.RegistryEntry(); en != nil && !ptrEq(prevDevID, en.DeviceID) && en.ConfigEntryID != nil {
+		if en := b.RegistryEntry(); en != nil && !pyval.PtrEqual(prevDevID, en.DeviceID) && en.ConfigEntryID != nil {
 			cleanupDevice(e.m, prevDevID, *en.ConfigEntryID, false)
 		}
 	}
@@ -1077,7 +1077,7 @@ func removeEntityDiscoveryPayload(ctx context.Context, m *MQTT, entityID string,
 	if err := m.Publish(ctx, disc.topic, nil, 0, true, nil); err != nil {
 		m.log.Warn(err.Error())
 	}
-	if entry != nil && mainDevice != nil && !ptrEq(mainDevice, entry.DeviceID) && entry.ConfigEntryID != nil {
+	if entry != nil && mainDevice != nil && !pyval.PtrEqual(mainDevice, entry.DeviceID) && entry.ConfigEntryID != nil {
 		cleanupDevice(m, mainDevice, *entry.ConfigEntryID, false)
 	}
 }
@@ -1234,7 +1234,7 @@ func (e *mqttEntity) deviceInfoUpdate(conf *pyval.Dict) {
 		newID = &id
 	}
 	entry := b.RegistryEntry()
-	if entry == nil || ptrEq(entry.DeviceID, newID) {
+	if entry == nil || pyval.PtrEqual(entry.DeviceID, newID) {
 		return
 	}
 	old := entry.DeviceID
@@ -1246,8 +1246,6 @@ func (e *mqttEntity) deviceInfoUpdate(conf *pyval.Dict) {
 }
 
 // Helpers.
-
-func ptrEq(a, b *string) bool { return a == b || (a != nil && b != nil && *a == *b) }
 
 func optStr(d *pyval.Dict, key string) *string {
 	v, ok := d.GetStr(key)

@@ -2,6 +2,7 @@ package registry
 
 import (
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/pyval"
 )
 
 // ConfigEntryDisabledByChanged is device_registry's
@@ -38,7 +39,7 @@ func (er *EntityRegistry) ConfigEntryDisabledByChanged(entry *ConfigEntry) {
 			continue
 		}
 		to := derivedDisabledBy(entry, er.device(e.DeviceID))
-		if strEq(to, e.DisabledBy) {
+		if pyval.PtrEqual(to, e.DisabledBy) {
 			continue
 		}
 		_, _ = er.UpdateEntity(e.EntityID, EntityUpdate{DisabledBy: Set(to)})
@@ -49,7 +50,7 @@ func (er *EntityRegistry) ConfigEntryDisabledByChanged(entry *ConfigEntry) {
 // entry (listings hide the issues of disabled entries).
 func (ir *IssueRegistry) ConfigEntryDisabledByChanged(configEntryID string) {
 	for _, e := range ir.List() {
-		if strEq(e.ConfigEntryID, &configEntryID) {
+		if pyval.PtrEqual(e.ConfigEntryID, &configEntryID) {
 			ir.r.fire(EventIssueRegistryUpdated, "action", "update", "domain", e.Domain, "issue_id", e.IssueID)
 		}
 	}
@@ -64,7 +65,7 @@ func (dr *DeviceRegistry) ClearConfigSubentry(configEntryID, subentryID string, 
 		}
 	}
 	for _, d := range dr.ForConfigEntry(configEntryID) {
-		if strEq(d.ConfigSubentryID, &subentryID) && dr.Get(d.ID) != nil {
+		if pyval.PtrEqual(d.ConfigSubentryID, &subentryID) && dr.Get(d.ID) != nil {
 			_ = dr.RemoveDevice(d.ID)
 		}
 	}
@@ -72,7 +73,7 @@ func (dr *DeviceRegistry) ClearConfigSubentry(configEntryID, subentryID string, 
 	dr.mu.Lock()
 	changed := false
 	for _, id := range dr.deletedOrder {
-		if d := dr.deleted[id]; d != nil && strEq(d.ConfigEntryID, &configEntryID) && strEq(d.ConfigSubentryID, &subentryID) {
+		if d := dr.deleted[id]; d != nil && pyval.PtrEqual(d.ConfigEntryID, &configEntryID) && pyval.PtrEqual(d.ConfigSubentryID, &subentryID) {
 			dr.orphanDeletedLocked(id, domain, now)
 			changed = true
 		}
@@ -87,13 +88,13 @@ func (dr *DeviceRegistry) ClearConfigSubentry(configEntryID, subentryID string, 
 // orphans its deleted entities.
 func (er *EntityRegistry) ClearConfigSubentry(configEntryID, subentryID string) {
 	for _, e := range er.ForConfigEntry(configEntryID) {
-		if strEq(e.ConfigSubentryID, &subentryID) {
+		if pyval.PtrEqual(e.ConfigSubentryID, &subentryID) {
 			er.Remove(e.EntityID)
 		}
 	}
 	now := core.Timestamp(er.r.now())
 	er.editDeleted(func(d *DeletedEntityEntry) bool {
-		if !strEq(d.ConfigSubentryID, &subentryID) {
+		if !pyval.PtrEqual(d.ConfigSubentryID, &subentryID) {
 			return false
 		}
 		d.OrphanedTimestamp, d.ConfigEntryID, d.ConfigSubentryID = now, nil, nil
@@ -104,7 +105,7 @@ func (er *EntityRegistry) ClearConfigSubentry(configEntryID, subentryID string) 
 // ClearConfigSubentry deletes the issues linked to a config subentry.
 func (ir *IssueRegistry) ClearConfigSubentry(configEntryID, subentryID string) {
 	for _, e := range ir.List() {
-		if strEq(e.ConfigEntryID, &configEntryID) && strEq(e.ConfigSubentryID, &subentryID) {
+		if pyval.PtrEqual(e.ConfigEntryID, &configEntryID) && pyval.PtrEqual(e.ConfigSubentryID, &subentryID) {
 			ir.Delete(e.Domain, e.IssueID)
 		}
 	}

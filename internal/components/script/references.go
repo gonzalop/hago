@@ -4,22 +4,11 @@ import (
 	"slices"
 
 	"github.com/gonzalop/hago/internal/automation/script"
+	"maps"
 )
 
 func (e *Entity) references() *script.References {
 	return e.script.References()
-}
-
-func sortedKeys(m map[string]struct{}) []string {
-	if len(m) == 0 {
-		return nil
-	}
-	out := make([]string, 0, len(m))
-	for k := range m {
-		out = append(out, k)
-	}
-	slices.Sort(out)
-	return out
 }
 
 func (s *Scripts) entityByID(entityID string) baseEntity {
@@ -49,7 +38,7 @@ func (s *Scripts) baseEntities() []baseEntity {
 // EntitiesIn returns entity IDs referenced by the script (entities_in_script).
 func (s *Scripts) EntitiesIn(entityID string) []string {
 	if e := s.entityByID(entityID); e != nil {
-		return sortedKeys(e.references().Entities)
+		return slices.Sorted(maps.Keys(e.references().Entities))
 	}
 	return nil
 }
@@ -57,7 +46,7 @@ func (s *Scripts) EntitiesIn(entityID string) []string {
 // DevicesIn returns device IDs referenced by the script (devices_in_script).
 func (s *Scripts) DevicesIn(entityID string) []string {
 	if e := s.entityByID(entityID); e != nil {
-		return sortedKeys(e.references().Devices)
+		return slices.Sorted(maps.Keys(e.references().Devices))
 	}
 	return nil
 }
@@ -65,7 +54,7 @@ func (s *Scripts) DevicesIn(entityID string) []string {
 // AreasIn returns area IDs referenced by the script (areas_in_script).
 func (s *Scripts) AreasIn(entityID string) []string {
 	if e := s.entityByID(entityID); e != nil {
-		return sortedKeys(e.references().Areas)
+		return slices.Sorted(maps.Keys(e.references().Areas))
 	}
 	return nil
 }
@@ -73,7 +62,7 @@ func (s *Scripts) AreasIn(entityID string) []string {
 // FloorsIn returns floor IDs referenced by the script (floors_in_script).
 func (s *Scripts) FloorsIn(entityID string) []string {
 	if e := s.entityByID(entityID); e != nil {
-		return sortedKeys(e.references().Floors)
+		return slices.Sorted(maps.Keys(e.references().Floors))
 	}
 	return nil
 }
@@ -81,7 +70,7 @@ func (s *Scripts) FloorsIn(entityID string) []string {
 // LabelsIn returns label IDs referenced by the script (labels_in_script).
 func (s *Scripts) LabelsIn(entityID string) []string {
 	if e := s.entityByID(entityID); e != nil {
-		return sortedKeys(e.references().Labels)
+		return slices.Sorted(maps.Keys(e.references().Labels))
 	}
 	return nil
 }

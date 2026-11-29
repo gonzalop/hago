@@ -40,12 +40,12 @@ func (a *API) registerCore() {
 			schema.F(schema.Required("subscription"), schema.PositiveInt)}, Handler: handleUnsubscribeEvents},
 		{Type: "fire_event", Admin: true, Fields: []schema.Field{
 			schema.F(schema.Required("event_type"), str),
-			schema.F(schema.Optional("event_data"), dictValidator)}, Handler: handleFireEvent},
+			schema.F(schema.Optional("event_data"), schema.IsDict)}, Handler: handleFireEvent},
 		{Type: "call_service", Async: true, Fields: []schema.Field{
 			schema.F(schema.Required("domain"), str),
 			schema.F(schema.Required("service"), str),
 			schema.F(schema.Optional("target"), entity.EntityServiceFields),
-			schema.F(schema.Optional("service_data"), dictValidator),
+			schema.F(schema.Optional("service_data"), schema.IsDict),
 			schema.F(schema.Default("return_response", false), schema.Bool)}, Handler: handleCallService},
 		{Type: "get_states", Handler: handleGetStates},
 		{Type: "subscribe_entities", Fields: append([]schema.Field{
@@ -90,14 +90,6 @@ func (a *API) registerCore() {
 	} {
 		a.Register(c)
 	}
-}
-
-// dictValidator is probatio's bare dict type check.
-func dictValidator(v any) (any, error) {
-	if _, ok := v.(*pyval.Dict); !ok {
-		return nil, schema.Errorf("expected dict")
-	}
-	return v, nil
 }
 
 // featuresValidator is {str: int}.

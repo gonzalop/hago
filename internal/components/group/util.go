@@ -55,7 +55,7 @@ func reduceAttr(states []*core.State, key string, def any, reduce func([]any) an
 
 // meanInt is mean_int: int(sum / len).
 func meanInt(vs []any) any {
-	return int64(pySum(floats(vs, id)) / float64(len(vs)))
+	return int64(pyval.Sum(floats(vs, id)) / float64(len(vs)))
 }
 
 // meanTuple is mean_tuple: the column means (zip stops at the shortest).
@@ -68,7 +68,7 @@ func meanTuple(vs []any) any {
 	}
 	out := make(pyval.Tuple, n)
 	for i := range n {
-		out[i] = pySum(floats(vs, func(v any) any { return seq(v)[i] })) / float64(len(vs))
+		out[i] = pyval.Sum(floats(vs, func(v any) any { return seq(v)[i] })) / float64(len(vs))
 	}
 	return out
 }
@@ -79,25 +79,6 @@ var (
 	degToRad = pi / 180
 	radToDeg = 180 / pi
 )
-
-// pySum is Python's sum() of numbers: Neumaier's compensated sum, as
-// CPython 3.12+ sums floats.
-func pySum(vs []float64) float64 {
-	var sum, c float64
-	for _, x := range vs {
-		t := sum + x
-		if math.Abs(sum) >= math.Abs(x) {
-			c += (sum - t) + x
-		} else {
-			c += (x - t) + sum
-		}
-		sum = t
-	}
-	if c != 0 && !math.IsInf(c, 0) && !math.IsNaN(c) {
-		sum += c
-	}
-	return sum
-}
 
 func floats(vs []any, f func(any) any) []float64 {
 	out := make([]float64, len(vs))
@@ -117,8 +98,8 @@ func meanCircle(vs []any) any {
 	for i, h := range hues {
 		xs[i], ys[i] = math.Cos(h*degToRad), math.Sin(h*degToRad)
 	}
-	sat := pySum(floats(vs, func(v any) any { return seq(v)[1] }))
-	angle := math.Mod(math.Atan2(pySum(ys), pySum(xs))*radToDeg, 360)
+	sat := pyval.Sum(floats(vs, func(v any) any { return seq(v)[1] }))
+	angle := math.Mod(math.Atan2(pyval.Sum(ys), pyval.Sum(xs))*radToDeg, 360)
 	if angle < 0 {
 		angle += 360
 	} else if angle == 0 {

@@ -303,7 +303,7 @@ func (lb *logbook) handleStream(c *wsapi.Conn, m *wsapi.Msg) error {
 		filter = lb.entityFilter
 	}
 	types := eventTypes
-	if !contains(types, core.EventCallService) {
+	if !slices.Contains(types, core.EventCallService) {
 		types = append(append([]string{}, types...), core.EventCallService)
 	}
 	subs := lb.subscribeEvents(enqueue, types, filter, entityIDs, deviceIDs)
@@ -336,10 +336,6 @@ func (lb *logbook) handleStream(c *wsapi.Conn, m *wsapi.Msg) error {
 	}
 	p.switchToLive()
 	return err
-}
-
-func contains(l []string, s string) bool {
-	return slices.Contains(l, s)
 }
 
 // consume is _async_events_consumer.

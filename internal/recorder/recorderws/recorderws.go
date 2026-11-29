@@ -495,7 +495,7 @@ func (a *api) adjustSumStatistics(c *wsapi.Conn, m *wsapi.Msg) error {
 	unitClass, statUnit := strPtr(uc), strPtr(su)
 	adjUnit := strPtr(m.Get("adjustment_unit_of_measurement"))
 	if !validUnits(unitClass, statUnit, adjUnit) {
-		c.SendError(m.ID, "invalid_units", "Can't convert "+pyStr(statUnit)+" to "+pyStr(adjUnit))
+		c.SendError(m.ID, "invalid_units", "Can't convert "+pyval.Deref(statUnit, "None")+" to "+pyval.Deref(adjUnit, "None"))
 		return nil
 	}
 	a.r.AdjustSumStatistics(id, start, *numPtr(m.Data, "adjustment"), adjUnit)
@@ -505,20 +505,11 @@ func (a *api) adjustSumStatistics(c *wsapi.Conn, m *wsapi.Msg) error {
 
 // validUnits is ws_adjust_sum_statistics' valid_units.
 func validUnits(unitClass, statUnit, adjUnit *string) bool {
-	if eq(statUnit, adjUnit) {
+	if pyval.PtrEqual(statUnit, adjUnit) {
 		return true
 	}
 	conv := recorder.UnitClassConverter(unitClass)
 	return conv != nil && conv.IsValid(statUnit) && conv.IsValid(adjUnit)
-}
-
-func eq(a, b *string) bool { return a == b || (a != nil && b != nil && *a == *b) }
-
-func pyStr(s *string) string {
-	if s == nil {
-		return "None"
-	}
-	return *s
 }
 
 func (a *api) importStatistics(c *wsapi.Conn, m *wsapi.Msg) error {

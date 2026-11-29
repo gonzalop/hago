@@ -198,7 +198,7 @@ var (
 func init() {
 	for _, c := range primaryUnitConverters {
 		for _, u := range c.ValidUnits {
-			statisticUnitToConverter[unitKey(u)] = c
+			statisticUnitToConverter[pyval.Deref(u, "\x00None")] = c
 		}
 		unitClassToConverter[c.UnitClass] = c
 	}
@@ -207,16 +207,9 @@ func init() {
 	}
 }
 
-func unitKey(u *string) string {
-	if u == nil {
-		return "\x00None"
-	}
-	return *u
-}
-
 // StatisticUnitConverter is STATISTIC_UNIT_TO_UNIT_CONVERTER.get(unit).
 func StatisticUnitConverter(unit *string) *units.Converter {
-	return statisticUnitToConverter[unitKey(unit)]
+	return statisticUnitToConverter[pyval.Deref(unit, "\x00None")]
 }
 
 // UnitClassConverter is UNIT_CLASS_TO_UNIT_CONVERTER.get(unit_class).
@@ -225,37 +218,6 @@ func UnitClassConverter(unitClass *string) *units.Converter {
 		return nil
 	}
 	return unitClassToConverter[*unitClass]
-}
-
-// pySum is Python's sum() of floats (Neumaier's compensated sum).
-func pySum(vs []float64) float64 {
-	var sum, c float64
-	for _, x := range vs {
-		t := sum + x
-		if math.Abs(sum) >= math.Abs(x) {
-			c += (sum - t) + x
-		} else {
-			c += (x - t) + sum
-		}
-		sum = t
-	}
-	if c != 0 && !math.IsInf(c, 0) && !math.IsNaN(c) {
-		sum += c
-	}
-	return sum
-}
-
-// PyMod is Python's float %.
-func PyMod(x, y float64) float64 {
-	m := math.Mod(x, y)
-	if m != 0 {
-		if (y < 0) != (m < 0) {
-			m += y
-		}
-	} else {
-		m = math.Copysign(0, y)
-	}
-	return m
 }
 
 var (
@@ -273,7 +235,7 @@ func WeightedCircularMean(values [][2]float64) (float64, float64) {
 		s += math.Sin(rad) * v[1]
 		c += math.Cos(rad) * v[1]
 	}
-	return PyMod(radToDeg*math.Atan2(s, c), 360), math.Sqrt(math.Pow(s, 2) + math.Pow(c, 2))
+	return pyval.Mod(radToDeg*math.Atan2(s, c), 360), math.Sqrt(math.Pow(s, 2) + math.Pow(c, 2))
 }
 
 // metaFilter is the filters of _generate_get_metadata_stmt.
@@ -343,8 +305,6 @@ func (r *Recorder) metadata(ctx context.Context, db querier, f metaFilter) (map[
 	return out, rows.Err()
 }
 
-func eqStr(a, b *string) bool { return a == b || (a != nil && b != nil && *a == *b) }
-
 // updateOrAddMeta is StatisticsMetaManager.update_or_add: the metadata
 // id, and whether the metadata was added or changed.
 func (r *Recorder) updateOrAddMeta(ctx context.Context, tx *sql.Tx, m StatisticMetaData, old map[string]MetaEntry) (
@@ -361,8 +321,8 @@ func (r *Recorder) updateOrAddMeta(ctx context.Context, tx *sql.Tx, m StatisticM
 		id, err := res.LastInsertId()
 		return id, true, err
 	}
-	if o.Meta.MeanType == m.MeanType && o.Meta.HasSum == m.HasSum && eqStr(o.Meta.Name, m.Name) &&
-		eqStr(o.Meta.UnitClass, m.UnitClass) && eqStr(o.Meta.Unit, m.Unit) {
+	if o.Meta.MeanType == m.MeanType && o.Meta.HasSum == m.HasSum && pyval.PtrEqual(o.Meta.Name, m.Name) &&
+		pyval.PtrEqual(o.Meta.UnitClass, m.UnitClass) && pyval.PtrEqual(o.Meta.Unit, m.Unit) {
 		return o.ID, false, nil
 	}
 	if _, err := tx.ExecContext(ctx, "UPDATE statistics_meta SET mean_type = ?, has_sum = ?, name = ?, unit_class = ?, "+
@@ -609,7 +569,7 @@ func (r *Recorder) compileHourly(tx *sql.Tx, start time.Time) error {
 		}
 		if MeanType(meanType.Int64) == MeanCircular && s.mean.Valid {
 			// Normalize the circular mean to be in the range [0, 360).
-			s.mean.Float64 = PyMod(s.mean.Float64, 360)
+			s.mean.Float64 = pyval.Mod(s.mean.Float64, 360)
 		}
 		summary[id] = s
 		order = append(order, id)

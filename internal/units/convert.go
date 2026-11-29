@@ -190,8 +190,6 @@ func (c *Converter) notRecognized(u *string) error {
 	return &core.HomeAssistantError{Msg: fmt.Sprintf("%s is not a recognized %s unit.", Str(u), c.UnitClass)}
 }
 
-func eq(a, b *string) bool { return a == b || (a != nil && b != nil && *a == *b) }
-
 // fromToRatio is _get_from_to_ratio.
 func (c *Converter) fromToRatio(from, to *string) (float64, float64, error) {
 	f, ok := c.ratios[key(from)]
@@ -235,7 +233,7 @@ var ErrZeroDivision = pyval.Errorf("ZeroDivisionError", "division by zero")
 // Factory returns a function converting from one unit to another
 // (converter_factory).
 func (c *Converter) Factory(from, to *string) (Func, error) {
-	if eq(from, to) {
+	if pyval.PtrEqual(from, to) {
 		return identity, nil
 	}
 	switch c.kind {
@@ -270,7 +268,7 @@ func (c *Converter) Factory(from, to *string) (Func, error) {
 // FactoryAllowNone is converter_factory_allow_none: the function accepts
 // and returns nil (None).
 func (c *Converter) FactoryAllowNone(from, to *string) (func(*float64) *float64, error) {
-	if eq(from, to) {
+	if pyval.PtrEqual(from, to) {
 		return func(v *float64) *float64 { return v }, nil
 	}
 	if c.kind != kindBase {

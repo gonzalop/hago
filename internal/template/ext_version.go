@@ -177,7 +177,7 @@ func (x *versionValue) PyGetAttr(name string) (any, bool) {
 			if err != nil {
 				return nil, pyval.Errorf("IndexError", "%s", err)
 			}
-			return normBig(n), nil
+			return pyval.NormInt(n), nil
 		}}, true
 	case "diff":
 		return &pyval.Func{Name: "diff", Fn: func(args []any, kwargs []pyval.Kwarg) (any, error) {

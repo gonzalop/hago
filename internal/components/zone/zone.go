@@ -5,7 +5,6 @@ package zone
 
 import (
 	"context"
-	"sort"
 	"sync"
 
 	"github.com/gonzalop/hago/internal/auth"
@@ -18,6 +17,8 @@ import (
 	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/storage"
 	"github.com/gonzalop/hago/internal/wsapi"
+	"maps"
+	"slices"
 )
 
 // Domain is the component's domain.
@@ -131,26 +132,13 @@ func (z *Zone) applyConfig(config *pyval.Dict) {
 	z.generateAttrs()
 }
 
-func sortedKeys(m map[string]bool) *pyval.List {
-	keys := make([]string, 0, len(m))
-	for k := range m {
-		keys = append(keys, k)
-	}
-	sort.Strings(keys)
-	l := pyval.NewList()
-	for _, k := range keys {
-		l.Items = append(l.Items, k)
-	}
-	return l
-}
-
 func (z *Zone) generateAttrs() {
 	z.mu.Lock()
 	defer z.mu.Unlock()
 	z.Attr.ExtraStateAttributes = entity.Set(pyval.DictOf(
 		"latitude", z.config.Value("latitude"), "longitude", z.config.Value("longitude"),
 		"radius", z.config.Value("radius"), "passive", z.config.Value("passive"),
-		"persons", sortedKeys(z.persons), "device_trackers", sortedKeys(z.trackers), "editable", z.editable,
+		"persons", pyval.StrList(slices.Sorted(maps.Keys(z.persons))), "device_trackers", pyval.StrList(slices.Sorted(maps.Keys(z.trackers))), "editable", z.editable,
 	))
 }
 

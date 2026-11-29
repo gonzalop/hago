@@ -351,7 +351,7 @@ func (p *HassProvider) ChangeUsername(c *Credentials, newUsername string) error 
 // Username returns the user's username with this provider, if any.
 func (p *HassProvider) Username(u *User) (string, bool) {
 	for _, c := range u.Credentials() {
-		if c.AuthProviderType == p.typ && strEqual(c.AuthProviderID, p.id) {
+		if c.AuthProviderType == p.typ && pyval.PtrEqual(c.AuthProviderID, p.id) {
 			return c.DataStr("username"), true
 		}
 	}

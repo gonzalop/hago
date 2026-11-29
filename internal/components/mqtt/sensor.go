@@ -96,27 +96,19 @@ func containsUnit(units []*string, u any) bool {
 func trimSpace(s string) string {
 	for s != "" {
 		r, n := utf8.DecodeRuneInString(s)
-		if !isSpace(r) {
+		if !pyval.IsSpace(r) {
 			break
 		}
 		s = s[n:]
 	}
 	for s != "" {
 		r, n := utf8.DecodeLastRuneInString(s)
-		if !isSpace(r) {
+		if !pyval.IsSpace(r) {
 			break
 		}
 		s = s[:len(s)-n]
 	}
 	return s
-}
-
-func isSpace(r rune) bool {
-	switch r {
-	case ' ', '\t', '\n', '\r', '\v', '\f', 0x1c, 0x1d, 0x1e, 0x1f, 0x85, 0xa0, 0x1680, 0x2028, 0x2029, 0x202f, 0x205f, 0x3000:
-		return true
-	}
-	return r >= 0x2000 && r <= 0x200a
 }
 
 // sensorBlocked is MQTT_SENSOR_ATTRIBUTES_BLOCKED.

@@ -15,6 +15,7 @@ import (
 	"unicode"
 
 	"github.com/gonzalop/hago/internal/pyre"
+	"github.com/gonzalop/hago/internal/pyval"
 )
 
 // Strategy is AwesomeVersionStrategy.
@@ -112,7 +113,7 @@ type Version struct {
 
 // New is AwesomeVersion(value) for a value already converted with str().
 func New(s string) *Version {
-	v := &Version{raw: s, version: strings.TrimSuffix(strings.TrimFunc(s, isPySpace), ".")}
+	v := &Version{raw: s, version: strings.TrimSuffix(strings.TrimFunc(s, pyval.IsSpace), ".")}
 	v.strategy = v.findStrategy()
 	v.modifier = v.findModifier()
 	v.modifierType = v.findModifierType()
@@ -406,16 +407,9 @@ func (v *Version) Diff(o *Version) Diff {
 		Major:    str(v.Major()) != str(o.Major()),
 		Minor:    str(v.Minor()) != str(o.Minor()),
 		Patch:    str(v.Patch()) != str(o.Patch()),
-		Modifier: !equalPtr(v.modifier, o.modifier),
+		Modifier: !pyval.PtrEqual(v.modifier, o.modifier),
 		Strategy: v.strategy != o.strategy,
 	}
-}
-
-func equalPtr(a, b *string) bool {
-	if a == nil || b == nil {
-		return a == b
-	}
-	return *a == *b
 }
 
 func (v *Version) comparable(o *Version) error {
@@ -646,13 +640,4 @@ func intOr0(s string) *big.Int {
 		return n
 	}
 	return new(big.Int)
-}
-
-// isPySpace is str.strip()'s whitespace.
-func isPySpace(r rune) bool {
-	switch r {
-	case ' ', '\t', '\n', '\r', '\v', '\f', 0x1c, 0x1d, 0x1e, 0x1f, 0x85, 0xa0, 0x1680, 0x2028, 0x2029, 0x202f, 0x205f, 0x3000:
-		return true
-	}
-	return r >= 0x2000 && r <= 0x200a
 }

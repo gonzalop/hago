@@ -365,7 +365,7 @@ func (h configHooks) FinishFlow(f *flow.Flow, r *flow.Result) (*flow.Result, err
 	if pe == nil {
 		pe = &pendingEntry{}
 	}
-	n := NewEntry{Domain: domain, Title: pyval.Str(orEmpty(r.Title)), Source: f.Source(), Data: r.Data,
+	n := NewEntry{Domain: domain, Title: pyval.Str(pyval.Deref(r.Title, "")), Source: f.Source(), Data: r.Data,
 		Options: pe.options, Subentries: pe.subentries, Version: cf.Version, MinorVersion: cf.MinorVersion}
 	if dk, dkDomain, ok := flowDiscoveryKey(f); ok {
 		n.DiscoveryKeys = pyval.DictOf(dkDomain, pyval.NewList(dk.Copy()))
@@ -400,13 +400,6 @@ func (h configHooks) FinishFlow(f *flow.Flow, r *flow.Result) (*flow.Result, err
 		}
 	}
 	return r, nil
-}
-
-func orEmpty(s *string) string {
-	if s == nil {
-		return ""
-	}
-	return *s
 }
 
 func flowDiscoveryKey(f *flow.Flow) (*pyval.Dict, string, bool) {
@@ -1089,7 +1082,7 @@ func (h subentryHooks) FinishFlow(f *flow.Flow, r *flow.Result) (*flow.Result, e
 		}
 		uid = &s
 	}
-	if _, err := h.m.AddSubentry(e, Subentry{Type: sf.SubentryType(), Title: orEmpty(r.Title), UniqueID: uid, Data: dictOrEmpty(r.Data)}); err != nil {
+	if _, err := h.m.AddSubentry(e, Subentry{Type: sf.SubentryType(), Title: pyval.Deref(r.Title, ""), UniqueID: uid, Data: dictOrEmpty(r.Data)}); err != nil {
 		return nil, err
 	}
 	return r, nil

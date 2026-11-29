@@ -410,7 +410,7 @@ func (e *Entity) state() (any, error) {
 	}
 
 	if truthy(stateClass) && !e.invalidStateClassReported && dc != nil {
-		if classes, ok := DeviceClassStateClasses[*dc]; ok && !containsStr(classes, *stateClass) {
+		if classes, ok := DeviceClassStateClasses[*dc]; ok && !slices.Contains(classes, *stateClass) {
 			e.invalidStateClassReported = true
 			expected := "None"
 			if len(classes) > 0 {
@@ -498,7 +498,7 @@ func (e *Entity) state() (any, error) {
 			id, units.Str(dc), units.Str(stateClass), units.Str(unit), precStr(precision), numeric.str)
 	}
 
-	if !eqStr(native, unit) {
+	if !pyval.PtrEqual(native, unit) {
 		if c := converterFor(dc); c != nil {
 			fn, err := c.FactoryAllowNone(native, unit)
 			if err != nil {
@@ -549,15 +549,9 @@ func precStr(p *int) string {
 	return strconv.Itoa(*p)
 }
 
-func eqStr(a, b *string) bool { return a == b || (a != nil && b != nil && *a == *b) }
-
-func containsStr(l []string, s string) bool {
-	return slices.Contains(l, s)
-}
-
 func containsUnit(l []*string, u *string) bool {
 	for _, x := range l {
-		if eqStr(x, u) {
+		if pyval.PtrEqual(x, u) {
 			return true
 		}
 	}
@@ -760,7 +754,7 @@ func (e *Entity) PrepareToAddToHass(context.Context) error {
 	}
 	var cur *string
 	e.Mutate(func() { cur = e.UnitOfMeasurement() })
-	if skip || eqStr(cur, registryUnit) {
+	if skip || pyval.PtrEqual(cur, registryUnit) {
 		return nil
 	}
 	c := converterFor(dc)

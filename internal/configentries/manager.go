@@ -693,7 +693,7 @@ func (m *Manager) SetDisabledBy(ctx context.Context, entryID string, disabledBy 
 		return false, err
 	}
 	m.mu.Lock()
-	if strPtrEq(e.disabledBy, disabledBy) {
+	if pyval.PtrEqual(e.disabledBy, disabledBy) {
 		m.mu.Unlock()
 		return true, nil
 	}
@@ -717,13 +717,6 @@ func (m *Manager) SetDisabledBy(ctx context.Context, entryID string, disabledBy 
 		r.Entities.ConfigEntryDisabledByChanged(view)
 	}
 	return ok, err
-}
-
-func strPtrEq(a, b *string) bool {
-	if a == nil || b == nil {
-		return a == b
-	}
-	return *a == *b
 }
 
 // Update are the fields async_update_entry changes; unset fields are kept.
@@ -818,7 +811,7 @@ func (m *Manager) Update(e *Entry, u Update) (bool, error) {
 
 func subentriesEqual(a, b []*Subentry) bool {
 	return slices.EqualFunc(a, b, func(x, y *Subentry) bool {
-		return x.ID == y.ID && x.Type == y.Type && x.Title == y.Title && strPtrEq(x.UniqueID, y.UniqueID) && pyval.Equal(x.Data, y.Data)
+		return x.ID == y.ID && x.Type == y.Type && x.Title == y.Title && pyval.PtrEqual(x.UniqueID, y.UniqueID) && pyval.Equal(x.Data, y.Data)
 	})
 }
 
@@ -867,7 +860,7 @@ func (m *Manager) UpdateSubentry(e *Entry, subentryID string, u SubentryUpdate) 
 	}
 	s := *e.subentries[i]
 	changed := false
-	if u.UniqueID != nil && !strPtrEq(s.UniqueID, *u.UniqueID) {
+	if u.UniqueID != nil && !pyval.PtrEqual(s.UniqueID, *u.UniqueID) {
 		if id := *u.UniqueID; id != nil {
 			for _, o := range e.subentries {
 				if o.UniqueID != nil && *o.UniqueID == *id {

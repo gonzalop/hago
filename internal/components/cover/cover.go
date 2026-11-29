@@ -185,17 +185,15 @@ func (e *Entity) self() Cover {
 	return e
 }
 
-func isTrue(b *bool) bool { return b != nil && *b }
-
 // State is the cover state (final); it remembers the last direction for
 // toggle.
 func (e *Entity) State() any {
 	c := e.self()
-	if isTrue(c.IsOpening()) {
+	if pyval.Deref(c.IsOpening(), false) {
 		e.lastToggleClose = false
 		return StateOpening
 	}
-	if isTrue(c.IsClosing()) {
+	if pyval.Deref(c.IsClosing(), false) {
 		e.lastToggleClose = true
 		return StateClosing
 	}
@@ -274,11 +272,11 @@ func features(c Cover) int64 {
 // toggleFunc is _get_toggle_function: "stop", "open" or "close". The
 // attribute lock is held.
 func toggleFunc(c Cover) string {
-	opening, closing := isTrue(c.IsOpening()), isTrue(c.IsClosing())
+	opening, closing := pyval.Deref(c.IsOpening(), false), pyval.Deref(c.IsClosing(), false)
 	switch {
 	case features(c)&FeatureStop != 0 && (closing || opening):
 		return "stop"
-	case isTrue(c.IsClosed()) || closing:
+	case pyval.Deref(c.IsClosed(), false) || closing:
 		return "open"
 	case pyval.Equal(c.CurrentCoverPosition(), int64(100)) || opening:
 		return "close"

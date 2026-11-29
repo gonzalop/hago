@@ -247,7 +247,7 @@ func sameAs(a, b any) bool {
 	case string:
 		return pyval.Equal(a, b) && isIdentifier(x)
 	}
-	return identicalValues(a, b)
+	return pyval.Identical(a, b)
 }
 
 func isIdentifier(s string) bool {
@@ -257,13 +257,4 @@ func isIdentifier(s string) bool {
 		}
 	}
 	return true
-}
-
-func identicalValues(a, b any) (same bool) {
-	defer func() {
-		if recover() != nil {
-			same = false
-		}
-	}()
-	return a == b
 }

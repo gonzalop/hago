@@ -644,10 +644,3 @@ func optStrVal(v any) *string {
 	s := pyval.Str(v)
 	return &s
 }
-
-func optStrEq(a, b *string) bool {
-	if a == nil || b == nil {
-		return a == b
-	}
-	return *a == *b
-}

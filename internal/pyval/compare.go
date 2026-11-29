@@ -64,7 +64,7 @@ func Equal(a, b any) bool {
 	if eq, ok := equalReflectedOK(a, b); ok {
 		return eq
 	}
-	return identical(a, b)
+	return Identical(a, b)
 }
 
 func equalReflected(a, b any) bool {
@@ -79,9 +79,9 @@ func equalReflectedOK(a, b any) (eq, ok bool) {
 	return false, false
 }
 
-// identical compares two opaque values by identity without panicking on
+// Identical compares two opaque values by identity without panicking on
 // uncomparable dynamic types.
-func identical(a, b any) (same bool) {
+func Identical(a, b any) (same bool) {
 	defer func() {
 		if recover() != nil {
 			same = false

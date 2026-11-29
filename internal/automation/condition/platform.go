@@ -127,16 +127,9 @@ var sunCondition = &platformCondition{
 		}
 		bo, ao := offset("before_offset"), offset("after_offset")
 		return CheckerFunc(func(ctx context.Context, _ map[string]any) (Result, error) {
-			return boolResult(e.Sun(ctx, deref(before), deref(after), bo, ao)), nil
+			return boolResult(e.Sun(ctx, pyval.Deref(before, ""), pyval.Deref(after, ""), bo, ao)), nil
 		})
 	},
-}
-
-func deref(s *string) string {
-	if s == nil {
-		return ""
-	}
-	return *s
 }
 
 // Observer is get_astral_observer: the configured location.

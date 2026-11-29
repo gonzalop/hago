@@ -15,6 +15,40 @@ import (
 // Validator validates and converts a value.
 type Validator func(v any) (any, error)
 
+// IsDict is probatio's bare dict type check.
+func IsDict(v any) (any, error) {
+	if _, ok := v.(*pyval.Dict); !ok {
+		return nil, Errorf("expected dict")
+	}
+	return v, nil
+}
+
+// IsList is probatio's bare list type check.
+func IsList(v any) (any, error) {
+	if _, ok := v.(*pyval.List); !ok {
+		return nil, Errorf("expected list")
+	}
+	return v, nil
+}
+
+// DictSchema adapts a mapping validator to a dict-to-dict service schema; nil
+// stays nil, and a nil input dict is treated as an empty dict.
+func DictSchema(v Validator) func(*pyval.Dict) (*pyval.Dict, error) {
+	if v == nil {
+		return nil
+	}
+	return func(d *pyval.Dict) (*pyval.Dict, error) {
+		if d == nil {
+			d = pyval.NewDict()
+		}
+		out, err := v(d)
+		if err != nil {
+			return nil, err
+		}
+		return out.(*pyval.Dict), nil
+	}
+}
+
 // All runs the validators in sequence (probatio.All).
 func All(vs ...Validator) Validator {
 	return func(v any) (any, error) {

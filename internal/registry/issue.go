@@ -180,14 +180,14 @@ func boolPtrEq(a, b *bool) bool {
 }
 
 func issueEqual(a, b *IssueEntry) bool {
-	return a.Active == b.Active && strEq(a.BreaksInHAVersion, b.BreaksInHAVersion) &&
-		strEq(a.ConfigEntryID, b.ConfigEntryID) && strEq(a.ConfigSubentryID, b.ConfigSubentryID) &&
+	return a.Active == b.Active && pyval.PtrEqual(a.BreaksInHAVersion, b.BreaksInHAVersion) &&
+		pyval.PtrEqual(a.ConfigEntryID, b.ConfigEntryID) && pyval.PtrEqual(a.ConfigSubentryID, b.ConfigSubentryID) &&
 		a.Created.Equal(b.Created) && jsonEqual(a.Data.OrNone(), b.Data.OrNone()) &&
-		strEq(a.DismissedVersion, b.DismissedVersion) && a.Domain == b.Domain &&
+		pyval.PtrEqual(a.DismissedVersion, b.DismissedVersion) && a.Domain == b.Domain &&
 		boolPtrEq(a.IsFixable, b.IsFixable) && a.IsPersistent == b.IsPersistent &&
-		strEq(a.IssueDomain, b.IssueDomain) && a.IssueID == b.IssueID &&
-		strEq(a.LearnMoreURL, b.LearnMoreURL) && strEq(a.Severity, b.Severity) &&
-		strEq(a.TranslationKey, b.TranslationKey) &&
+		pyval.PtrEqual(a.IssueDomain, b.IssueDomain) && a.IssueID == b.IssueID &&
+		pyval.PtrEqual(a.LearnMoreURL, b.LearnMoreURL) && pyval.PtrEqual(a.Severity, b.Severity) &&
+		pyval.PtrEqual(a.TranslationKey, b.TranslationKey) &&
 		jsonEqual(a.TranslationPlaceholders.OrNone(), b.TranslationPlaceholders.OrNone())
 }
 
@@ -246,7 +246,7 @@ func (ir *IssueRegistry) Ignore(domain, issueID string, ignore bool) (*IssueEntr
 		ir.mu.Unlock()
 		return nil, keyError(domain + "." + issueID)
 	}
-	if strEq(old.DismissedVersion, dismissed) {
+	if pyval.PtrEqual(old.DismissedVersion, dismissed) {
 		ir.mu.Unlock()
 		c := *old
 		return &c, nil
@@ -263,7 +263,7 @@ func (ir *IssueRegistry) Ignore(domain, issueID string, ignore bool) (*IssueEntr
 // ClearConfigEntry deletes the issues linked to a config entry.
 func (ir *IssueRegistry) ClearConfigEntry(configEntryID string) {
 	for _, e := range ir.List() {
-		if strEq(e.ConfigEntryID, &configEntryID) {
+		if pyval.PtrEqual(e.ConfigEntryID, &configEntryID) {
 			ir.Delete(e.Domain, e.IssueID)
 		}
 	}

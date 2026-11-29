@@ -221,7 +221,7 @@ func (r *Recorder) DisplayUnit(statisticID string, unitClass, statisticUnit *str
 	if !ok {
 		return statisticUnit
 	}
-	if !valid || eqStr(unit, statisticUnit) || !conv.IsValid(unit) {
+	if !valid || pyval.PtrEqual(unit, statisticUnit) || !conv.IsValid(unit) {
 		return statisticUnit
 	}
 	return unit
@@ -241,7 +241,7 @@ func (r *Recorder) displayConverter(m StatisticMetaData, requested map[string]st
 	if u, ok := requested[conv.UnitClass]; ok {
 		display, valid = &u, true
 	}
-	if !valid || !conv.IsValid(display) || eqStr(display, m.Unit) {
+	if !valid || !conv.IsValid(display) || pyval.PtrEqual(display, m.Unit) {
 		return nil
 	}
 	fn, err := conv.FactoryAllowNone(m.Unit, display)
@@ -496,7 +496,7 @@ func reduceStatistic(period string, loc *time.Location, types Types, metadata ma
 							for i, v := range meanV {
 								xs[i] = v[0]
 							}
-							m := pySum(xs) / float64(len(xs))
+							m := pyval.Sum(xs) / float64(len(xs))
 							row.set(colMean, &m)
 						case MeanCircular:
 							m, w := WeightedCircularMean(meanV)

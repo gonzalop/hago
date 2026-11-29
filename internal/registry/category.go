@@ -167,7 +167,7 @@ func (cr *CategoryRegistry) Update(scope, id string, u CategoryUpdate) (*Categor
 	}
 	n := *old
 	changed := false
-	if v, ok := u.Icon.Get(); ok && !strEq(v, old.Icon) {
+	if v, ok := u.Icon.Get(); ok && !pyval.PtrEqual(v, old.Icon) {
 		n.Icon, changed = v, true
 	}
 	if v, ok := u.Name.Get(); ok && v != old.Name {

@@ -640,17 +640,9 @@ func checkUnitClass(unitClass, unit *string) error {
 	}
 	if !c.IsValid(unit) {
 		return &core.HomeAssistantError{Msg: fmt.Sprintf("Unsupported unit_of_measurement '%s' for unit_class '%s'",
-			pyStr(unit), *unitClass)}
+			pyval.Deref(unit, "None"), *unitClass)}
 	}
 	return nil
-}
-
-// pyStr is str() of a str | None.
-func pyStr(s *string) string {
-	if s == nil {
-		return "None"
-	}
-	return *s
 }
 
 // runUpdateStatisticsMetadata is update_statistics_metadata
@@ -859,7 +851,7 @@ func (r *Recorder) runAdjustStatistics(t adjustStatisticsTask) bool {
 			return true, nil
 		}
 		adj := t.adjust
-		if !eqStr(t.unit, m.Meta.Unit) {
+		if !pyval.PtrEqual(t.unit, m.Meta.Unit) {
 			if c := converterFor(m.Meta.UnitClass, m.Meta.Unit); c != nil {
 				f, err := c.Factory(t.unit, m.Meta.Unit)
 				if err != nil {
@@ -916,7 +908,7 @@ func (r *Recorder) ChangeStatisticsUnit(ctx context.Context, id string, newUnit,
 		return &core.HomeAssistantError{Msg: "No metadata found for " + id}
 	}
 	if !CanConvertUnits(m.Meta.UnitClass, oldUnit, newUnit) {
-		return &core.HomeAssistantError{Msg: fmt.Sprintf("Can't convert %s to %s", pyStr(oldUnit), pyStr(newUnit))}
+		return &core.HomeAssistantError{Msg: fmt.Sprintf("Can't convert %s to %s", pyval.Deref(oldUnit, "None"), pyval.Deref(newUnit, "None"))}
 	}
 	r.q.put(changeStatisticsUnitTask{id: id, new: newUnit, old: oldUnit})
 	return nil
@@ -934,7 +926,7 @@ func (r *Recorder) runChangeStatisticsUnit(t changeStatisticsUnitTask) {
 		m, ok := meta[t.id]
 		// Guard against the statistics being removed or updated before
 		// the job runs.
-		if !ok || m.Meta.Source != Domain || !eqStr(m.Meta.Unit, t.old) {
+		if !ok || m.Meta.Source != Domain || !pyval.PtrEqual(m.Meta.Unit, t.old) {
 			r.log.Warn("Could not change statistics unit for "+t.id, "logger", loggerStatistics)
 			return true, nil
 		}
@@ -942,8 +934,8 @@ func (r *Recorder) runChangeStatisticsUnit(t changeStatisticsUnitTask) {
 		if c == nil || !c.IsValid(t.old) || !c.IsValid(t.new) {
 			return false, &core.HomeAssistantError{}
 		}
-		if eqStr(t.old, t.new) {
-			r.log.Warn(fmt.Sprintf("Statistics unit of measurement for %s is already %s", t.id, pyStr(t.new)),
+		if pyval.PtrEqual(t.old, t.new) {
+			r.log.Warn(fmt.Sprintf("Statistics unit of measurement for %s is already %s", t.id, pyval.Deref(t.new, "None")),
 				"logger", loggerStatistics)
 			return true, nil
 		}

@@ -54,14 +54,14 @@ func SetupServices(o Options) {
 			Handler: func(ctx context.Context, call *core.ServiceCall) (*pyval.Dict, error) { return nil, fn(ctx, call) }})
 	}
 	admin := func(service string, sch schema.Validator, fn func(*core.ServiceCall) error) {
-		o.Auth.RegisterAdminService(Domain, service, dictSchema(sch), fn)
+		o.Auth.RegisterAdminService(Domain, service, schema.DictSchema(sch), fn)
 	}
 
 	reg("save_persistent_states", nil, func(context.Context, *core.ServiceCall) error {
 		o.Entities.DumpStates()
 		return nil
 	})
-	turn := dictSchema(schema.NewDict(schema.AllowExtra,
+	turn := schema.DictSchema(schema.NewDict(schema.AllowExtra,
 		schema.F(schema.Optional(entity.KeyEntityID), entity.EntityIDs),
 		schema.F(schema.Optional(entity.KeyExclude), entity.ExcludeBlock)).Validate)
 	for _, s := range []string{"turn_off", "turn_on", "toggle"} {
@@ -96,7 +96,7 @@ func SetupServices(o Options) {
 	admin("restart", schema.NewDict(schema.PreventExtra,
 		schema.F(schema.Default("safe_mode", false), schema.Bool)).Validate, shutdown)
 	admin("check_config", nil, shutdown)
-	reg("update_entity", dictSchema(schema.NewDict(schema.PreventExtra,
+	reg("update_entity", schema.DictSchema(schema.NewDict(schema.PreventExtra,
 		schema.F(schema.Optional(entity.KeyEntityID), entity.EntityIDs)).Validate),
 		func(ctx context.Context, call *core.ServiceCall) error { return updateEntity(ctx, o, call) })
 	admin("reload_core_config", nil, func(*core.ServiceCall) error {
@@ -201,24 +201,6 @@ func reloadConfigEntry(ctx context.Context, o Options, call *core.ServiceCall) e
 		}
 	}
 	return nil
-}
-
-// dictSchema adapts a mapping validator to a service schema; nil stays
-// nil.
-func dictSchema(v schema.Validator) core.ServiceSchema {
-	if v == nil {
-		return nil
-	}
-	return func(d *pyval.Dict) (*pyval.Dict, error) {
-		if d == nil {
-			d = pyval.NewDict()
-		}
-		out, err := v(d)
-		if err != nil {
-			return nil, err
-		}
-		return out.(*pyval.Dict), nil
-	}
 }
 
 // turnService is _async_handle_turn_service: the call goes to each

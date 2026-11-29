@@ -6,7 +6,6 @@ package energy
 import (
 	"context"
 	"log/slog"
-	"math"
 	"sort"
 	"sync"
 	"time"
@@ -311,7 +310,7 @@ func (e *Energy) reduceDeltas(list []delta, period string, add func(float64, flo
 	for _, st := range append(list, delta{start: end}) {
 		if !samePeriod(prev.start, st.start) {
 			s, _ := bounds(prev.start)
-			add(s, pySum(deltas))
+			add(s, pyval.Sum(deltas))
 			deltas = deltas[:0]
 		}
 		if st.delta != nil {
@@ -319,25 +318,6 @@ func (e *Energy) reduceDeltas(list []delta, period string, add func(float64, flo
 		}
 		prev = st
 	}
-}
-
-// pySum is sum() of floats: Neumaier's compensated summation, as Python
-// 3.12 and later do it.
-func pySum(xs []float64) float64 {
-	var s, c float64
-	for _, x := range xs {
-		t := s + x
-		if math.Abs(s) >= math.Abs(x) {
-			c += (s - t) + x
-		} else {
-			c += (x - t) + s
-		}
-		s = t
-	}
-	if c != 0 && !math.IsInf(c, 0) && !math.IsNaN(c) {
-		s += c
-	}
-	return s
 }
 
 func floatTime(f float64) time.Time {

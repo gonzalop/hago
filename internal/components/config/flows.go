@@ -36,17 +36,9 @@ func subentryHandler(v any) (any, error) {
 	return out, nil
 }
 
-// isList is the list type as a validator.
-func isList(v any) (any, error) {
-	if _, ok := v.(*pyval.List); !ok {
-		return nil, schema.Errorf("expected list")
-	}
-	return v, nil
-}
-
 var (
 	configFlowSchema = schema.NewDict(schema.AllowExtra,
-		schema.F(schema.Required("handler"), schema.Any(schema.Str, isList)),
+		schema.F(schema.Required("handler"), schema.Any(schema.Str, schema.IsList)),
 		schema.F(schema.Optional("entry_id"), schema.String))
 	optionsFlowSchema  = schema.NewDict(schema.AllowExtra, schema.F(schema.Required("handler"), schema.Str))
 	subentryFlowSchema = schema.NewDict(schema.AllowExtra, schema.F(schema.Required("handler"), subentryHandler))

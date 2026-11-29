@@ -193,7 +193,7 @@ func (m *Manager) resolveEntities(entities func() []Entity, s Service, call *cor
 		b.attrMu.Lock()
 		dc, sf := e.DeviceClass(), e.SupportedFeatures()
 		b.attrMu.Unlock()
-		if s.DeviceClasses != nil && !slices.ContainsFunc(s.DeviceClasses, func(c *string) bool { return ptrEq(c, dc) }) {
+		if s.DeviceClasses != nil && !slices.ContainsFunc(s.DeviceClasses, func(c *string) bool { return pyval.PtrEqual(c, dc) }) {
 			if explicit {
 				return nil, notSupported(call, id)
 			}
