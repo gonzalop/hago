@@ -403,6 +403,8 @@ func (s *Server) Start() {
 		Handler:           s.handler,
 		TLSConfig:         s.tlsConfig,
 		ReadHeaderTimeout: 30 * time.Second,
+		IdleTimeout:       60 * time.Second,
+		MaxHeaderBytes:    64 << 10,
 		ErrorLog:          slog.NewLogLogger(s.log.Handler(), slog.LevelDebug),
 	}
 	for _, l := range s.listeners {

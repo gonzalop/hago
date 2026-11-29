@@ -56,15 +56,21 @@ func unhex(c byte) byte {
 	return c - 'A' + 10
 }
 
-// recursiveUnquote unquotes until the value no longer changes.
-func recursiveUnquote(s string) string {
-	for {
+// maxUnquotePasses bounds recursive percent-decoding in securityFilter so a
+// crafted URI with repeated "%25" sequences cannot cause O(N^2) CPU/RAM usage.
+const maxUnquotePasses = 10
+
+// recursiveUnquote unquotes until the value no longer changes or maxUnquotePasses
+// is exceeded. ok is false if the value was still changing after the cap.
+func recursiveUnquote(s string) (string, bool) {
+	for range maxUnquotePasses {
 		u := unquote(s)
 		if u == s {
-			return s
+			return s, true
 		}
 		s = u
 	}
+	return s, false
 }
 
 // securityFilter is security_filter_middleware: requests with unsafe bytes
@@ -87,8 +93,15 @@ func securityFilter(log *slog.Logger, next http.Handler) http.Handler {
 			WriteError(w, http.StatusBadRequest)
 			return
 		}
-		if securityFilters.MatchString(recursiveUnquote(full)) {
-			if securityFilters.MatchString(recursiveUnquote(query)) {
+		decodedFull, ok := recursiveUnquote(full)
+		if !ok {
+			log.Warn("Filtered a request with excessive percent-encoding: " + raw)
+			WriteError(w, http.StatusBadRequest)
+			return
+		}
+		if securityFilters.MatchString(decodedFull) {
+			decodedQuery, _ := recursiveUnquote(query)
+			if securityFilters.MatchString(decodedQuery) {
 				log.Warn("Filtered a request with a potential harmful query string: " + raw)
 			} else {
 				log.Warn("Filtered a potential harmful request to: " + raw)

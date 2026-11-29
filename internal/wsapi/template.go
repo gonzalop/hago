@@ -2,13 +2,20 @@ package wsapi
 
 import (
 	"log/slog"
+	"math"
 	"time"
 
+	"github.com/gonzalop/hago/internal/auth"
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/entity"
 	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/schema"
 	"github.com/gonzalop/hago/internal/template"
+)
+
+const (
+	defaultRenderTemplateTimeout = 10 * time.Second
+	maxRenderTemplateTimeout     = 60 * time.Second
 )
 
 var renderTemplateCommand = []schema.Field{
@@ -39,6 +46,13 @@ func (a *API) templates() *template.Env {
 // handleRenderTemplate is handle_render_template: it sends the template's
 // result now and whenever it changes.
 func (a *API) handleRenderTemplate(c *Conn, m *Msg) error {
+	if c.User == nil || (!c.User.IsAdmin() && !c.User.Permissions().AccessAllEntities(auth.PolicyRead)) {
+		uid := ""
+		if c.User != nil {
+			uid = c.User.ID
+		}
+		return &core.Unauthorized{UserID: uid}
+	}
 	id, src := m.ID, m.Str("template")
 	report, _ := m.Get("report_errors").(bool)
 	strict, _ := m.Get("strict").(bool)
@@ -52,7 +66,10 @@ func (a *API) handleRenderTemplate(c *Conn, m *Msg) error {
 			}
 		}
 	}
-	o := template.RenderOptions{Strict: strict}
+	o := template.RenderOptions{
+		Strict:  strict,
+		Timeout: defaultRenderTemplateTimeout,
+	}
 	if report {
 		o.Log = func(level slog.Level, msg string) {
 			name := "WARNING"
@@ -66,10 +83,13 @@ func (a *API) handleRenderTemplate(c *Conn, m *Msg) error {
 	// shortcut: with a timeout HA compiles the template with a thread-safe
 	// log_fn, so its undefined-value events arrive one loop step later
 	// than here; the events are the same, only their order differs.
-	if timeout, _ := m.Get("timeout").(float64); timeout != 0 &&
-		env.WillTimeout(src, vars, o, time.Duration(timeout*float64(time.Second))) {
-		c.SendError(id, ErrTemplateError, "Exceeded maximum execution time of "+pyval.Repr(timeout)+"s")
-		return nil
+	if timeout, _ := m.Get("timeout").(float64); timeout > 0 && !math.IsNaN(timeout) && !math.IsInf(timeout, 0) {
+		dur := min(time.Duration(timeout*float64(time.Second)), maxRenderTemplateTimeout)
+		o.Timeout = dur
+		if env.WillTimeout(src, vars, o, dur) {
+			c.SendError(id, ErrTemplateError, "Exceeded maximum execution time of "+pyval.Repr(timeout)+"s")
+			return nil
+		}
 	}
 	t := env.Track(a.hass, src, vars, o, func(_ *core.Event, r template.TrackResult) {
 		if err, ok := r.Result.(*template.Error); ok {

@@ -99,6 +99,9 @@ func (m *MobileApp) handleRegistration(w http.ResponseWriter, r *http.Request) e
 	if devID := strField(data, attrDeviceID); devID != "" {
 		uniqueID := strField(data, attrAppID) + "-" + devID
 		if existing := m.o.ConfigEntries.EntryForUniqueID(Domain, uniqueID); existing != nil {
+			if strField(existing.Data(), confUserID) != userID && !ri.User.IsAdmin() {
+				return httpapi.JSONMessage(w, r, http.StatusForbidden, "Forbidden", "")
+			}
 			ok = m.updateRegistration(r.Context(), existing, data)
 		} else {
 			ok = m.createRegistrationEntry(data)

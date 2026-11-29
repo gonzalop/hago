@@ -200,6 +200,9 @@ func (v *flowViews) resource() map[string]httpapi.HandlerFunc {
 			return reply(w, r, res, err)
 		},
 		"DELETE": func(w http.ResponseWriter, r *http.Request) error {
+			if err := requireAdmin(r, v.perm); err != nil {
+				return err
+			}
 			flowID := r.PathValue("flow_id")
 			if handled, err := tryProxy(w, r, flowID, http.MethodDelete, nil); handled {
 				return err

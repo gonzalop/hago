@@ -463,8 +463,14 @@ func (a *API) handleExtractFromTarget(c *Conn, m *Msg) error {
 		}
 		return l
 	}
+	allowedEntities := make(entity.IDSet, len(sel.All()))
+	for id := range sel.All() {
+		if canRead(c.User, id) {
+			allowedEntities[id] = struct{}{}
+		}
+	}
 	c.SendResult(m.ID, pyval.DictOf(
-		"referenced_entities", list(sel.All()),
+		"referenced_entities", list(allowedEntities),
 		"referenced_devices", list(sel.ReferencedDevices),
 		"referenced_areas", list(sel.ReferencedAreas),
 		"missing_devices", list(sel.MissingDevices),
