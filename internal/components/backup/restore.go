@@ -153,6 +153,7 @@ func ValidateBackupForRestore(archivePath, password, currentHAVersion string, re
 			Meta:        meta,
 			InnerMember: innerName,
 		}
+		entries := 0
 		for {
 			ih, err := itr.Next()
 			if errors.Is(err, io.EOF) {
@@ -161,6 +162,11 @@ func ValidateBackupForRestore(archivePath, password, currentHAVersion string, re
 			if err != nil {
 				_ = closeFn()
 				return nil, fmt.Errorf("%w: invalid inner tar entry: %w", ErrBackupReaderWriter, err)
+			}
+			entries++
+			if securetar.MaxInnerTarEntries > 0 && entries > securetar.MaxInnerTarEntries {
+				_ = closeFn()
+				return nil, fmt.Errorf("%w: %w", ErrBackupReaderWriter, securetar.ErrArchiveTooLarge)
 			}
 			if _, err := cleanSafeJoin("/stage", ih.Name); err != nil {
 				_ = closeFn()
@@ -439,6 +445,7 @@ func extractInnerArchiveToDir(archivePath, innerMember string, meta *ArchiveMeta
 			_ = closeFn()
 		}
 
+		entries := 0
 		for {
 			ih, err := itr.Next()
 			if errors.Is(err, io.EOF) {
@@ -447,6 +454,11 @@ func extractInnerArchiveToDir(archivePath, innerMember string, meta *ArchiveMeta
 			if err != nil {
 				closeAll()
 				return err
+			}
+			entries++
+			if securetar.MaxInnerTarEntries > 0 && entries > securetar.MaxInnerTarEntries {
+				closeAll()
+				return fmt.Errorf("%w: %w", ErrBackupReaderWriter, securetar.ErrArchiveTooLarge)
 			}
 			rel, err := cleanSafeRel(ih.Name)
 			if err != nil {

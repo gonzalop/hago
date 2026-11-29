@@ -5,9 +5,14 @@ import (
 	"bytes"
 	"compress/gzip"
 	"encoding/json"
+	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
+
+	"github.com/gonzalop/hago/internal/securetar"
 )
 
 type tarEntry struct {
@@ -176,5 +181,69 @@ func TestRestoreAllowsSafeRelativeSymlinkWithinData(t *testing.T) {
 	}
 	if got != "../configuration.yaml" {
 		t.Fatalf("symlink target = %q, want %q", got, "../configuration.yaml")
+	}
+}
+
+func TestRestoreRejectsDecompressionBomb(t *testing.T) {
+	origMaxBytes := securetar.MaxInnerTarBytes
+	securetar.MaxInnerTarBytes = 64 << 10 // 64 KiB
+	t.Cleanup(func() { securetar.MaxInnerTarBytes = origMaxBytes })
+
+	// Highly compressible payload well over 64 KiB uncompressed.
+	bombBody := strings.Repeat("A", 256<<10)
+	archivePath := buildTestBackupArchive(t, []tarEntry{
+		{name: "data/bomb.txt", typeflag: tar.TypeReg, body: bombBody},
+	})
+
+	if _, err := ValidateBackupForRestore(archivePath, "", "2026.1.0", true, false); !errors.Is(err, securetar.ErrArchiveTooLarge) {
+		t.Fatalf("ValidateBackupForRestore err = %v, want %v", err, securetar.ErrArchiveTooLarge)
+	}
+
+	destDir := filepath.Join(t.TempDir(), "stage")
+	meta := &ArchiveMeta{Compressed: true}
+	if err := extractInnerArchiveToDir(archivePath, "homeassistant.tar.gz", meta, "", destDir); !errors.Is(err, securetar.ErrArchiveTooLarge) {
+		t.Fatalf("extractInnerArchiveToDir err = %v, want %v", err, securetar.ErrArchiveTooLarge)
+	}
+
+	// Also verify ValidateInnerTar enforces the same cap.
+	var innerBuf bytes.Buffer
+	gz := gzip.NewWriter(&innerBuf)
+	itw := tar.NewWriter(gz)
+	if err := itw.WriteHeader(&tar.Header{Name: "data/bomb.txt", Typeflag: tar.TypeReg, Mode: 0o644, Size: int64(len(bombBody))}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := itw.Write([]byte(bombBody)); err != nil {
+		t.Fatal(err)
+	}
+	_ = itw.Close()
+	_ = gz.Close()
+	if err := securetar.ValidateInnerTar(bytes.NewReader(innerBuf.Bytes()), int64(innerBuf.Len()), false, true, nil, false); !errors.Is(err, securetar.ErrArchiveTooLarge) {
+		t.Fatalf("ValidateInnerTar err = %v, want %v", err, securetar.ErrArchiveTooLarge)
+	}
+}
+
+func TestRestoreRejectsExcessiveEntries(t *testing.T) {
+	origMaxEntries := securetar.MaxInnerTarEntries
+	securetar.MaxInnerTarEntries = 5
+	t.Cleanup(func() { securetar.MaxInnerTarEntries = origMaxEntries })
+
+	entries := make([]tarEntry, 0, 8)
+	for i := range 8 {
+		entries = append(entries, tarEntry{
+			name:     fmt.Sprintf("data/f%d.txt", i),
+			typeflag: tar.TypeReg,
+			body:     "ok",
+		})
+	}
+	archivePath := buildTestBackupArchive(t, entries)
+
+	if _, err := ValidateBackupForRestore(archivePath, "", "2026.1.0", true, false); !errors.Is(err, securetar.ErrArchiveTooLarge) {
+		t.Fatalf("ValidateBackupForRestore err = %v, want %v", err, securetar.ErrArchiveTooLarge)
+	}
+
+	destDir := filepath.Join(t.TempDir(), "stage")
+	meta := &ArchiveMeta{Compressed: true}
+	if err := extractInnerArchiveToDir(archivePath, "homeassistant.tar.gz", meta, "", destDir); !errors.Is(err, securetar.ErrArchiveTooLarge) {
+		t.Fatalf("extractInnerArchiveToDir err = %v, want %v", err, securetar.ErrArchiveTooLarge)
 	}
 }

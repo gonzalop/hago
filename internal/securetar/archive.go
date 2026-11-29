@@ -455,6 +455,43 @@ func OpenDecryptReader(src io.Reader, memberSize int64, keyCtx *RootKeyContext) 
 	}
 }
 
+// ErrArchiveTooLarge is returned when a decompressed inner tar exceeds
+// MaxInnerTarBytes or MaxInnerTarEntries.
+var ErrArchiveTooLarge = errors.New("securetar: archive exceeds size or entry limit")
+
+// MaxInnerTarBytes and MaxInnerTarEntries bound inner tar decompression and
+// iteration against decompression bombs. They are vars so tests can lower them.
+var (
+	MaxInnerTarBytes   int64 = 16 << 30 // 16 GiB
+	MaxInnerTarEntries       = 100_000
+)
+
+type limitedStreamReader struct {
+	r         io.Reader
+	remaining int64
+}
+
+func (l *limitedStreamReader) Read(p []byte) (int, error) {
+	if l.remaining <= 0 {
+		// Probe for at least 1 more byte so an archive of exact size succeeds.
+		var probe [1]byte
+		n, err := l.r.Read(probe[:])
+		if n > 0 {
+			return 0, ErrArchiveTooLarge
+		}
+		if err != nil {
+			return 0, err
+		}
+		return 0, nil
+	}
+	if int64(len(p)) > l.remaining {
+		p = p[:l.remaining]
+	}
+	n, err := l.r.Read(p)
+	l.remaining -= int64(n)
+	return n, err
+}
+
 // ValidateInnerTar checks whether an inner tar member in an outer archive can
 // be opened (when basic is true) or fully decrypted and read cleanly (when
 // basic is false). If encrypted is false, compressed specifies whether it is gzipped.
@@ -484,10 +521,16 @@ func ValidateInnerTar(src io.Reader, memberSize int64, encrypted, compressed boo
 		defer func() { _ = gr.Close() }()
 		stream = gr
 	}
+	if MaxInnerTarBytes > 0 {
+		stream = &limitedStreamReader{r: stream, remaining: MaxInnerTarBytes}
+	}
 
 	tr := tar.NewReader(stream)
 	hdr, err := tr.Next()
 	if err != nil && !errors.Is(err, io.EOF) {
+		if errors.Is(err, ErrArchiveTooLarge) {
+			return err
+		}
 		return fmt.Errorf("%w: invalid inner tar: %w", ErrRead, err)
 	}
 	if hdr == nil && err == io.EOF {
@@ -495,6 +538,10 @@ func ValidateInnerTar(src io.Reader, memberSize int64, encrypted, compressed boo
 	}
 	if basic {
 		return nil
+	}
+	entries := 1
+	if MaxInnerTarEntries > 0 && entries > MaxInnerTarEntries {
+		return ErrArchiveTooLarge
 	}
 	if _, err := io.Copy(io.Discard, tr); err != nil {
 		return err
@@ -505,6 +552,10 @@ func ValidateInnerTar(src io.Reader, memberSize int64, encrypted, compressed boo
 				break
 			}
 			return err
+		}
+		entries++
+		if MaxInnerTarEntries > 0 && entries > MaxInnerTarEntries {
+			return ErrArchiveTooLarge
 		}
 		if _, err := io.Copy(io.Discard, tr); err != nil {
 			return err
@@ -534,6 +585,9 @@ func OpenInnerTar(src io.Reader, memberSize int64, encrypted, compressed bool, k
 		closeFn = gr.Close
 	} else {
 		closeFn = func() error { return nil }
+	}
+	if MaxInnerTarBytes > 0 {
+		stream = &limitedStreamReader{r: stream, remaining: MaxInnerTarBytes}
 	}
 	return tar.NewReader(stream), closeFn, nil
 }

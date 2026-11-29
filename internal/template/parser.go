@@ -20,14 +20,24 @@ func Parse(src string) ([]Stmt, error) {
 	return p.parseTemplate()
 }
 
+const maxParseDepth = 128
+
 type parser struct {
 	tokens []token
 	i      int
+	depth  int
 	// endStack tracks the end tags the enclosing statements wait for, for
 	// error messages.
 	endStack [][]string
 	// tagStack is Jinja's _tag_stack: the statements being parsed.
 	tagStack []string
+}
+
+func (p *parser) pushDepth() {
+	p.depth++
+	if p.depth > maxParseDepth {
+		p.fail(p.cur().line, "template nesting depth exceeds maximum (%d)", maxParseDepth)
+	}
 }
 
 type parseError struct{ err *SyntaxError }
@@ -148,6 +158,8 @@ func quoteJoin(names []string) string {
 // subparse parses statements until one of the end tags is the current
 // block's name; the block begin token is consumed, the end tag name is not.
 func (p *parser) subparse(ends []string) []Stmt {
+	p.pushDepth()
+	defer func() { p.depth-- }()
 	var body []Stmt
 	if ends != nil {
 		p.endStack = append(p.endStack, ends)
@@ -483,6 +495,8 @@ func describeExpr(e Expr) string {
 // Expressions.
 
 func (p *parser) parseExpression(condExpr bool) Expr {
+	p.pushDepth()
+	defer func() { p.depth-- }()
 	if condExpr {
 		return p.parseCondExpr()
 	}
@@ -496,7 +510,9 @@ func (p *parser) parseCondExpr() Expr {
 		test := p.parseOr()
 		var els Expr
 		if p.skipName("else") {
+			p.pushDepth()
 			els = p.parseCondExpr()
+			p.depth--
 		}
 		x = &CondExpr{at, test, x, els}
 		at = p.at()
@@ -526,6 +542,8 @@ func (p *parser) parseAnd() Expr {
 
 func (p *parser) parseNot() Expr {
 	if p.cur().isName("not") {
+		p.pushDepth()
+		defer func() { p.depth-- }()
 		at := p.at()
 		p.next()
 		return &Unary{at, "not", p.parseNot()}
@@ -611,9 +629,13 @@ func (p *parser) parseUnary(withFilter bool) Expr {
 	var x Expr
 	switch {
 	case p.skipOp("-"):
+		p.pushDepth()
 		x = &Unary{at, "-", p.parseUnary(false)}
+		p.depth--
 	case p.skipOp("+"):
+		p.pushDepth()
 		x = &Unary{at, "+", p.parseUnary(false)}
+		p.depth--
 	default:
 		x = p.parsePrimary(false)
 	}
@@ -671,13 +693,19 @@ func (p *parser) parsePrimary(namespace bool) Expr {
 	case tokOp:
 		switch t.val {
 		case "(":
+			p.pushDepth()
+			defer func() { p.depth-- }()
 			p.next()
 			x := p.parseTuple(tupleOpts{condExpr: true, explicitParens: true})
 			p.expectOp(")")
 			return x
 		case "[":
+			p.pushDepth()
+			defer func() { p.depth-- }()
 			return p.parseList()
 		case "{":
+			p.pushDepth()
+			defer func() { p.depth-- }()
 			return p.parseDict()
 		}
 	}

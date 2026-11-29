@@ -251,6 +251,9 @@ func strMethod(s, name string) (any, bool) {
 			if n >= w {
 				return s, nil
 			}
+			if w > maxFormatWidth {
+				return nil, Errorf("MemoryError", "zfill width too large")
+			}
 			sign := ""
 			body := s
 			if body != "" && (body[0] == '+' || body[0] == '-') {
@@ -263,6 +266,9 @@ func strMethod(s, name string) (any, bool) {
 			w, ok := AsIndex(args[0])
 			if !ok {
 				return nil, TypeError("'%s' object cannot be interpreted as an integer", QualName(args[0]))
+			}
+			if w > maxFormatWidth {
+				return nil, Errorf("MemoryError", "%s width too large", name)
 			}
 			fill := " "
 			if len(args) == 2 {

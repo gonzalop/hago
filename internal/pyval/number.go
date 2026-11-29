@@ -34,6 +34,9 @@ func Binary(op string, a, b any) (any, error) {
 		switch x := a.(type) {
 		case string:
 			if y, ok := b.(string); ok {
+				if len(x) > maxRepeat-len(y) {
+					return nil, Errorf("MemoryError", "concatenated string is too long")
+				}
 				return x + y, nil
 			}
 			if _, isHost := b.(BinaryOper); !isHost {
@@ -41,11 +44,17 @@ func Binary(op string, a, b any) (any, error) {
 			}
 		case *List:
 			if y, ok := b.(*List); ok {
+				if len(x.Items) > maxRepeat-len(y.Items) {
+					return nil, Errorf("MemoryError", "concatenated list is too long")
+				}
 				return &List{Items: append(append(make([]any, 0, len(x.Items)+len(y.Items)), x.Items...), y.Items...)}, nil
 			}
 			return nil, TypeError(`can only concatenate list (not "%s") to list`, QualName(b))
 		case Tuple:
 			if y, ok := b.(Tuple); ok {
+				if len(x) > maxRepeat-len(y) {
+					return nil, Errorf("MemoryError", "concatenated tuple is too long")
+				}
 				return append(append(make(Tuple, 0, len(x)+len(y)), x...), y...), nil
 			}
 			return nil, TypeError(`can only concatenate tuple (not "%s") to tuple`, QualName(b))
@@ -137,26 +146,30 @@ func repeat(seq, count any) (v any, ok bool, err error) {
 	if !isInt {
 		return nil, false, nil
 	}
-	n := int(max(n64, 0))
+	if n64 < 0 {
+		n64 = 0
+	}
 	switch s := seq.(type) {
 	case string:
-		if n*len(s) > maxRepeat {
+		if len(s) > 0 && n64 > int64(maxRepeat/len(s)) {
 			return nil, true, Errorf("MemoryError", "repeated string is too long")
 		}
-		return strings.Repeat(s, n), true, nil
+		return strings.Repeat(s, int(n64)), true, nil
 	case *List:
-		if n*len(s.Items) > maxRepeat {
+		if len(s.Items) > 0 && n64 > int64(maxRepeat/len(s.Items)) {
 			return nil, true, Errorf("MemoryError", "repeated list is too long")
 		}
+		n := int(n64)
 		out := make([]any, 0, n*len(s.Items))
 		for range n {
 			out = append(out, s.Items...)
 		}
 		return &List{Items: out}, true, nil
 	case Tuple:
-		if n*len(s) > maxRepeat {
+		if len(s) > 0 && n64 > int64(maxRepeat/len(s)) {
 			return nil, true, Errorf("MemoryError", "repeated tuple is too long")
 		}
+		n := int(n64)
 		out := make(Tuple, 0, n*len(s))
 		for range n {
 			out = append(out, s...)
@@ -324,7 +337,20 @@ func bigOp(op string, x, y *big.Int) (any, error) {
 			yf, _ := AsFloat(y)
 			return floatOp("**", xf, yf)
 		}
-		if !y.IsInt64() || int64(x.BitLen())*y.Int64() > maxPowBits {
+		if y.Sign() == 0 {
+			return int64(1), nil
+		}
+		if x.Sign() == 0 {
+			return int64(0), nil
+		}
+		if x.BitLen() == 1 {
+			if x.Sign() > 0 || y.Bit(0) == 0 {
+				return int64(1), nil
+			}
+			return int64(-1), nil
+		}
+		bits := int64(x.BitLen())
+		if !y.IsInt64() || y.Int64() > maxPowBits/bits {
 			return nil, Errorf("OverflowError", "integer power result too large")
 		}
 		return normInt(z.Exp(x, y, nil)), nil

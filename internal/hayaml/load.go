@@ -114,7 +114,15 @@ func (l *Loader) parse(name string, data []byte, secrets bool) (*Value, error) {
 			Msg: "expected a single document in the stream, but found another document",
 		}
 	}
-	d := &doc{l: l, name: name, secrets: secrets, done: map[*yaml.Node]*Value{}, busy: map[*yaml.Node]bool{}}
+	d := &doc{
+		l:        l,
+		name:     name,
+		secrets:  secrets,
+		done:     map[*yaml.Node]*Value{},
+		busy:     map[*yaml.Node]bool{},
+		flat:     map[*yaml.Node][]*yaml.Node{},
+		flatBusy: map[*yaml.Node]bool{},
+	}
 	n := &root
 	if n.Kind == yaml.DocumentNode {
 		if len(n.Content) == 0 {
@@ -125,13 +133,18 @@ func (l *Loader) parse(name string, data []byte, secrets bool) (*Value, error) {
 	return d.construct(n)
 }
 
+const maxFlattenPairs = 100_000
+
 // doc is the per-file construction state (PyYAML's loader instance).
 type doc struct {
-	l       *Loader
-	name    string
-	secrets bool
-	done    map[*yaml.Node]*Value // PyYAML constructed_objects: aliases share objects
-	busy    map[*yaml.Node]bool
+	l         *Loader
+	name      string
+	secrets   bool
+	done      map[*yaml.Node]*Value // PyYAML constructed_objects: aliases share objects
+	busy      map[*yaml.Node]bool
+	flat      map[*yaml.Node][]*yaml.Node
+	flatBusy  map[*yaml.Node]bool
+	flatPairs int
 }
 
 func (d *doc) pos(n *yaml.Node) Pos { return Pos{d.name, n.Line, n.Column} }
@@ -216,13 +229,34 @@ func (d *doc) construct(n *yaml.Node) (*Value, error) {
 // explicit keys win when the pairs are inserted in order) and, for a list of
 // mappings, earlier mappings win over later ones.
 func (d *doc) flatten(n *yaml.Node, depth int) ([]*yaml.Node, error) {
+	if cached, ok := d.flat[n]; ok {
+		return cached, nil
+	}
+	if d.flatBusy[n] {
+		return nil, d.errf(n, "recursive merge key")
+	}
 	if depth > 100 {
 		return nil, d.errf(n, "merge keys nested too deeply")
 	}
+	d.flatBusy[n] = true
+	defer delete(d.flatBusy, n)
+
 	var merge, own []*yaml.Node
+	addPairs := func(dst *[]*yaml.Node, src []*yaml.Node) error {
+		d.flatPairs += len(src) / 2
+		if d.flatPairs > maxFlattenPairs {
+			return d.errf(n, "merge key expansion exceeds maximum (%d pairs)", maxFlattenPairs)
+		}
+		*dst = append(*dst, src...)
+		return nil
+	}
 	for i := 0; i+1 < len(n.Content); i += 2 {
 		k, v := n.Content[i], n.Content[i+1]
 		if k.Kind != yaml.ScalarNode || tagOf(k) != tagMerge {
+			d.flatPairs++
+			if d.flatPairs > maxFlattenPairs {
+				return nil, d.errf(n, "merge key expansion exceeds maximum (%d pairs)", maxFlattenPairs)
+			}
 			own = append(own, k, v)
 			continue
 		}
@@ -235,10 +269,11 @@ func (d *doc) flatten(n *yaml.Node, depth int) ([]*yaml.Node, error) {
 			if err != nil {
 				return nil, err
 			}
-			merge = append(merge, sub...)
+			if err := addPairs(&merge, sub); err != nil {
+				return nil, err
+			}
 		case yaml.SequenceNode:
 			for _, m := range slices.Backward(v.Content) {
-
 				if m.Kind == yaml.AliasNode {
 					m = m.Alias
 				}
@@ -249,13 +284,17 @@ func (d *doc) flatten(n *yaml.Node, depth int) ([]*yaml.Node, error) {
 				if err != nil {
 					return nil, err
 				}
-				merge = append(merge, sub...)
+				if err := addPairs(&merge, sub); err != nil {
+					return nil, err
+				}
 			}
 		default:
 			return nil, d.errf(v, "expected a mapping or list of mappings for merging, but found scalar")
 		}
 	}
-	return append(merge, own...), nil
+	res := append(merge, own...)
+	d.flat[n] = res
+	return res, nil
 }
 
 func (d *doc) constructMap(n *yaml.Node) (*Value, error) {

@@ -165,6 +165,10 @@ func (r *Refs) SetItem(container, k any, p Pos) {
 // FromPy is the Value of a pyval value, for Dump; other values dump as
 // their str().
 func FromPy(v any) *Value {
+	return fromPy(v, map[any]*Value{})
+}
+
+func fromPy(v any, done map[any]*Value) *Value {
 	switch x := v.(type) {
 	case nil:
 		return &Value{Kind: Null}
@@ -181,18 +185,35 @@ func FromPy(v any) *Value {
 	case InputRef:
 		return &Value{Kind: Input, S: x.Name}
 	case *InputRef:
+		if x == nil {
+			return &Value{Kind: Null}
+		}
 		return &Value{Kind: Input, S: x.Name}
 	case *pyval.List:
+		if x == nil {
+			return &Value{Kind: Null}
+		}
+		if out, ok := done[x]; ok {
+			return out
+		}
 		out := &Value{Kind: Seq}
+		done[x] = out
 		for _, it := range x.Items {
-			out.Seq = append(out.Seq, FromPy(it))
+			out.Seq = append(out.Seq, fromPy(it, done))
 		}
 		return out
 	case *pyval.Dict:
+		if x == nil {
+			return &Value{Kind: Null}
+		}
+		if out, ok := done[x]; ok {
+			return out
+		}
 		out := &Value{Kind: Map}
+		done[x] = out
 		for i := range x.Len() {
 			k, val := x.At(i)
-			out.Map = append(out.Map, Pair{Key: FromPy(k), Value: FromPy(val)})
+			out.Map = append(out.Map, Pair{Key: fromPy(k, done), Value: fromPy(val, done)})
 		}
 		return out
 	}

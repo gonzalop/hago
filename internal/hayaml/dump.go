@@ -10,6 +10,8 @@ import (
 	"go.yaml.in/yaml/v4"
 )
 
+const maxDumpNodes = 200_000
+
 // Dump renders v the way HA's annotatedyaml.dumper.dump does:
 //
 //	yaml.dump(data, default_flow_style=False, allow_unicode=True,
@@ -40,6 +42,15 @@ func Dump(v *Value) ([]byte, error) {
 func plain(s string) *yaml.Node { return &yaml.Node{Kind: yaml.ScalarNode, Value: s} }
 
 func toNode(v *Value) (*yaml.Node, error) {
+	budget := maxDumpNodes
+	return toNodeBudget(v, &budget)
+}
+
+func toNodeBudget(v *Value, budget *int) (*yaml.Node, error) {
+	*budget--
+	if *budget < 0 {
+		return nil, fmt.Errorf("YAML dump exceeds maximum node count (%d)", maxDumpNodes)
+	}
 	switch v.Kind {
 	case Null:
 		return plain("null"), nil
@@ -74,7 +85,7 @@ func toNode(v *Value) (*yaml.Node, error) {
 			n.Style = yaml.FlowStyle
 		}
 		for _, item := range v.Seq {
-			c, err := toNode(item)
+			c, err := toNodeBudget(item, budget)
 			if err != nil {
 				return nil, err
 			}
@@ -87,11 +98,11 @@ func toNode(v *Value) (*yaml.Node, error) {
 			n.Style = yaml.FlowStyle
 		}
 		for _, p := range v.Map {
-			k, err := toNode(p.Key)
+			k, err := toNodeBudget(p.Key, budget)
 			if err != nil {
 				return nil, err
 			}
-			c, err := toNode(p.Value)
+			c, err := toNodeBudget(p.Value, budget)
 			if err != nil {
 				return nil, err
 			}

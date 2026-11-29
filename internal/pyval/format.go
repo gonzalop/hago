@@ -8,6 +8,8 @@ import (
 	"unicode/utf8"
 )
 
+const maxFormatWidth = 1_000_000
+
 // formatSpec is a parsed Python format specification:
 // [[fill]align][sign][#][0][width][grouping][.precision][type]
 type formatSpec struct {
@@ -54,7 +56,11 @@ func parseFormatSpec(spec string) (formatSpec, error) {
 		n++
 	}
 	if n > 0 {
-		f.width, _ = strconv.Atoi(s[:n])
+		w, err := strconv.Atoi(s[:n])
+		if err != nil || w > maxFormatWidth {
+			return f, Errorf("MemoryError", "format width too large")
+		}
+		f.width = w
 		s = s[n:]
 	}
 	if len(s) > 0 && (s[0] == ',' || s[0] == '_') {
@@ -69,7 +75,11 @@ func parseFormatSpec(spec string) (formatSpec, error) {
 		if n == 1 {
 			return f, ValueError("Format specifier missing precision")
 		}
-		f.precision, _ = strconv.Atoi(s[1:n])
+		p, err := strconv.Atoi(s[1:n])
+		if err != nil || p > maxFormatWidth {
+			return f, Errorf("MemoryError", "format precision too large")
+		}
+		f.precision = p
 		s = s[n:]
 	}
 	if len(s) == 1 {
@@ -392,7 +402,10 @@ func FormatPercent(format string, args any) (string, error) {
 			if start == i {
 				return 0, false, nil
 			}
-			n, _ := strconv.Atoi(format[start:i])
+			n, err := strconv.Atoi(format[start:i])
+			if err != nil || n > maxFormatWidth {
+				return 0, false, Errorf("MemoryError", "format width or precision too large")
+			}
 			return n, true, nil
 		}
 		w, ok, err := readNum()
@@ -400,6 +413,15 @@ func FormatPercent(format string, args any) (string, error) {
 			return "", err
 		}
 		if ok {
+			if w < 0 {
+				left = true
+				if w == math.MinInt || -w > maxFormatWidth {
+					return "", Errorf("MemoryError", "format width too large")
+				}
+				w = -w
+			} else if w > maxFormatWidth {
+				return "", Errorf("MemoryError", "format width too large")
+			}
 			f.width = w
 		}
 		if i < len(format) && format[i] == '.' {
@@ -407,6 +429,9 @@ func FormatPercent(format string, args any) (string, error) {
 			p, _, err := readNum()
 			if err != nil {
 				return "", err
+			}
+			if p > maxFormatWidth {
+				return "", Errorf("MemoryError", "format precision too large")
 			}
 			f.precision = p
 		}

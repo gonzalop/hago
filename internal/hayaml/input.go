@@ -1,11 +1,14 @@
 package hayaml
 
 import (
+	"fmt"
 	"sort"
 
 	"github.com/gonzalop/hago/internal/core"
 	"github.com/gonzalop/hago/internal/pyval"
 )
+
+const maxSubstituteNodes = 200_000
 
 // UndefinedSubstitutionError is annotatedyaml.input.UndefinedSubstitution.
 type UndefinedSubstitutionError struct {
@@ -23,7 +26,7 @@ func (e *UndefinedSubstitutionError) Unwrap() error {
 // ExtractInputs is annotatedyaml.input.extract_inputs: all !input names in obj.
 func ExtractInputs(obj any) map[string]bool {
 	found := map[string]bool{}
-	extractInputs(obj, found)
+	extractInputs(obj, found, map[any]bool{})
 	return found
 }
 
@@ -38,7 +41,7 @@ func ExtractInputsSorted(obj any) []string {
 	return out
 }
 
-func extractInputs(obj any, found map[string]bool) {
+func extractInputs(obj any, found map[string]bool, seen map[any]bool) {
 	switch x := obj.(type) {
 	case InputRef:
 		found[x.Name] = true
@@ -47,29 +50,51 @@ func extractInputs(obj any, found map[string]bool) {
 			found[x.Name] = true
 		}
 	case *pyval.List:
-		if x == nil {
+		if x == nil || seen[x] {
 			return
 		}
+		seen[x] = true
 		for _, v := range x.Items {
-			extractInputs(v, found)
+			extractInputs(v, found, seen)
 		}
 	case *pyval.Dict:
-		if x == nil {
+		if x == nil || seen[x] {
 			return
 		}
+		seen[x] = true
 		for i := range x.Len() {
 			_, v := x.At(i)
-			extractInputs(v, found)
+			extractInputs(v, found, seen)
 		}
 	}
 }
 
 // Substitute is annotatedyaml.input.substitute: replaces !input nodes using subs.
 func Substitute(obj any, subs *pyval.Dict) (any, error) {
+	s := &substituter{
+		subs: subs,
+		done: map[any]any{},
+		busy: map[any]bool{},
+	}
+	return s.walk(obj)
+}
+
+type substituter struct {
+	subs  *pyval.Dict
+	done  map[any]any
+	busy  map[any]bool
+	nodes int
+}
+
+func (s *substituter) walk(obj any) (any, error) {
+	s.nodes++
+	if s.nodes > maxSubstituteNodes {
+		return nil, fmt.Errorf("YAML substitution exceeds maximum node count (%d)", maxSubstituteNodes)
+	}
 	switch x := obj.(type) {
 	case InputRef:
-		if subs != nil {
-			if v, ok := subs.GetStr(x.Name); ok {
+		if s.subs != nil {
+			if v, ok := s.subs.GetStr(x.Name); ok {
 				return v, nil
 			}
 		}
@@ -78,8 +103,8 @@ func Substitute(obj any, subs *pyval.Dict) (any, error) {
 		if x == nil {
 			return nil, nil
 		}
-		if subs != nil {
-			if v, ok := subs.GetStr(x.Name); ok {
+		if s.subs != nil {
+			if v, ok := s.subs.GetStr(x.Name); ok {
 				return v, nil
 			}
 		}
@@ -88,31 +113,52 @@ func Substitute(obj any, subs *pyval.Dict) (any, error) {
 		if x == nil {
 			return nil, nil
 		}
+		if out, ok := s.done[x]; ok {
+			return out, nil
+		}
+		if s.busy[x] {
+			return nil, fmt.Errorf("recursive list in YAML substitution")
+		}
+		s.busy[x] = true
 		out := pyval.NewList()
 		out.Items = make([]any, len(x.Items))
+		s.done[x] = out
 		for i, v := range x.Items {
-			sv, err := Substitute(v, subs)
+			sv, err := s.walk(v)
 			if err != nil {
+				delete(s.busy, x)
 				return nil, err
 			}
 			out.Items[i] = sv
 		}
+		delete(s.busy, x)
 		return out, nil
 	case *pyval.Dict:
 		if x == nil {
 			return nil, nil
 		}
+		if out, ok := s.done[x]; ok {
+			return out, nil
+		}
+		if s.busy[x] {
+			return nil, fmt.Errorf("recursive dict in YAML substitution")
+		}
+		s.busy[x] = true
 		out := pyval.NewDict()
+		s.done[x] = out
 		for i := range x.Len() {
 			k, v := x.At(i)
-			sv, err := Substitute(v, subs)
+			sv, err := s.walk(v)
 			if err != nil {
+				delete(s.busy, x)
 				return nil, err
 			}
 			if err := out.Set(k, sv); err != nil {
+				delete(s.busy, x)
 				return nil, err
 			}
 		}
+		delete(s.busy, x)
 		return out, nil
 	}
 	return obj, nil

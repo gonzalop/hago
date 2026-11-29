@@ -73,6 +73,9 @@ func registerBuiltinFilters(e *Env) {
 		if !ok {
 			return nil, pyval.TypeError("'%s' object cannot be interpreted as an integer", pyval.QualName(a[0]))
 		}
+		if w > 1_000_000 {
+			return nil, pyval.Errorf("MemoryError", "center width too large")
+		}
 		return pyval.Justify(s, "center", w, " "), nil
 	}
 	f["replace"] = func(r *Renderer, v any, args []any, kwargs []pyval.Kwarg) (any, error) {
@@ -392,6 +395,9 @@ func filterIndent(r *Renderer, v any, args []any, kwargs []pyval.Kwarg) (any, er
 		ind = w
 	} else {
 		n, _ := pyval.AsIndex(a[0])
+		if n > 1_000_000 {
+			return nil, pyval.Errorf("MemoryError", "indent width too large")
+		}
 		ind = strings.Repeat(" ", max(n, 0))
 	}
 	s += "\n" // jinja: "this quirk is necessary for splitlines method"

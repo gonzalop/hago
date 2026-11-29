@@ -3,6 +3,7 @@ package template
 import (
 	"fmt"
 	"log/slog"
+	"math"
 	"math/big"
 	"strings"
 
@@ -152,10 +153,22 @@ const maxRange = 100000
 // Len returns the number of elements.
 func (r Range) Len() int {
 	if r.Step > 0 && r.Start < r.Stop {
-		return int((r.Stop - r.Start + r.Step - 1) / r.Step)
+		span := uint64(r.Stop) - uint64(r.Start)
+		step := uint64(r.Step)
+		n := (span-1)/step + 1
+		if n > math.MaxInt {
+			return math.MaxInt
+		}
+		return int(n)
 	}
 	if r.Step < 0 && r.Start > r.Stop {
-		return int((r.Start - r.Stop - r.Step - 1) / -r.Step)
+		span := uint64(r.Start) - uint64(r.Stop)
+		step := uint64(-(r.Step + 1)) + 1
+		n := (span-1)/step + 1
+		if n > math.MaxInt {
+			return math.MaxInt
+		}
+		return int(n)
 	}
 	return 0
 }

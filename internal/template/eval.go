@@ -116,10 +116,11 @@ type Renderer struct {
 	// Info, when set, collects what the render depended on.
 	Info *RenderInfo
 	// imports guards against recursive imports.
-	imports map[string]bool
-	steps   int
-	strict  bool
-	limited bool
+	imports   map[string]bool
+	steps     int
+	callDepth int
+	strict    bool
+	limited   bool
 	// deadline, when set, stops the render with TimeoutError.
 	deadline time.Time
 	source   string
@@ -127,7 +128,18 @@ type Renderer struct {
 
 // maxSteps bounds the work of a single render; HA instead times renders
 // out in a thread.
-const maxSteps = 50_000_000
+const (
+	maxSteps     = 50_000_000
+	maxCallDepth = 128
+)
+
+func (r *Renderer) step() error {
+	r.steps++
+	if r.steps > maxSteps || r.steps%4096 == 0 && !r.deadline.IsZero() && time.Now().After(r.deadline) {
+		return pyval.Errorf("TimeoutError", "template rendering took too long")
+	}
+	return nil
+}
 
 type scope struct {
 	vars   map[string]any
@@ -307,9 +319,8 @@ func (r *Renderer) execBody(body []Stmt, sc *scope, out *strings.Builder) error 
 }
 
 func (r *Renderer) exec(s Stmt, sc *scope, out *strings.Builder) error {
-	r.steps++
-	if r.steps > maxSteps || r.steps%4096 == 0 && !r.deadline.IsZero() && time.Now().After(r.deadline) {
-		return pyval.Errorf("TimeoutError", "template rendering took too long")
+	if err := r.step(); err != nil {
+		return err
 	}
 	switch s := s.(type) {
 	case *Data:
@@ -460,6 +471,9 @@ func (r *Renderer) execFor(s *For, sc *scope, out *strings.Builder, iter any, de
 	if s.Test != nil {
 		var kept []any
 		for _, item := range items {
+			if err := r.step(); err != nil {
+				return err
+			}
 			if err := r.assign(s.Target, item, inner); err != nil {
 				return err
 			}
@@ -481,12 +495,21 @@ func (r *Renderer) execFor(s *For, sc *scope, out *strings.Builder, iter any, de
 	loop := &loopContext{length: len(items), items: items, depth0: depth}
 	if s.Recursive {
 		loop.recurse = func(sub any) (string, error) {
+			r.callDepth++
+			if r.callDepth > maxCallDepth {
+				r.callDepth--
+				return "", pyval.Errorf("RecursionError", "maximum recursion depth exceeded")
+			}
+			defer func() { r.callDepth-- }()
 			var buf strings.Builder
 			err := r.execFor(s, sc, &buf, sub, depth+1)
 			return buf.String(), err
 		}
 	}
 	for i, item := range items {
+		if err := r.step(); err != nil {
+			return err
+		}
 		loop.index0 = i
 		inner.vars["loop"] = loop
 		if err := r.assign(s.Target, item, inner); err != nil {
@@ -576,6 +599,15 @@ func (m *macro) PyGetAttr(name string) (any, bool) {
 
 func (m *macro) PyCall(args []any, kwargs []pyval.Kwarg) (any, error) {
 	r := m.r
+	if err := r.step(); err != nil {
+		return nil, err
+	}
+	r.callDepth++
+	if r.callDepth > maxCallDepth {
+		r.callDepth--
+		return nil, pyval.Errorf("RecursionError", "maximum recursion depth exceeded")
+	}
+	defer func() { r.callDepth-- }()
 	sc := newScope(m.closure)
 	firstDefault := len(m.params) - len(m.defaults)
 	var varargs []any

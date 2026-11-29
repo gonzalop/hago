@@ -1,10 +1,13 @@
 package hayaml
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/gonzalop/hago/internal/pyval"
 )
 
 func TestUntrustedLoaderDisablesIncludesAndEnvVar(t *testing.T) {
@@ -148,6 +151,60 @@ func TestConfigDirIncludeContainmentAndCycleDetection(t *testing.T) {
 		}
 		if v.Get("env") == nil || v.Get("env").S != "hello" {
 			t.Fatalf("unexpected env value: %+v", v.Get("env"))
+		}
+	})
+}
+
+func TestYAMLBillionLaughsGuards(t *testing.T) {
+	t.Run("rejects exponential merge key expansion", func(t *testing.T) {
+		var sb strings.Builder
+		sb.WriteString("m0: &m0 {k0: 1}\n")
+		for i := 1; i <= 25; i++ {
+			fmt.Fprintf(&sb, "m%d: &m%d {<<: [*m%d, *m%d], k%d: %d}\n", i, i, i-1, i-1, i, i)
+		}
+		_, err := (&Loader{}).Parse("bomb.yaml", []byte(sb.String()))
+		if err == nil {
+			t.Fatal("expected error for exponential merge key bomb, got nil")
+		}
+		if !strings.Contains(err.Error(), "merge key expansion exceeds maximum") {
+			t.Fatalf("err = %v, want merge key expansion error", err)
+		}
+	})
+
+	t.Run("bounds alias DAG in ExtractInputs, Substitute, FromPy, and Dump", func(t *testing.T) {
+		var sb strings.Builder
+		sb.WriteString("a0: &a0 [!input x, !input x]\n")
+		for i := 1; i <= 25; i++ {
+			fmt.Fprintf(&sb, "a%d: &a%d [*a%d, *a%d]\n", i, i, i-1, i-1)
+		}
+		v, err := (&Loader{}).Parse("dag.yaml", []byte(sb.String()))
+		if err != nil {
+			t.Fatalf("Parse failed: %v", err)
+		}
+		py, err := ToPy(v, nil)
+		if err != nil {
+			t.Fatalf("ToPy failed: %v", err)
+		}
+
+		inputs := ExtractInputs(py)
+		if !inputs["x"] || len(inputs) != 1 {
+			t.Fatalf("ExtractInputs = %v, want {x: true}", inputs)
+		}
+
+		sub, err := Substitute(py, pyval.DictOf("x", "ok"))
+		if err != nil {
+			t.Fatalf("Substitute failed: %v", err)
+		}
+
+		val := FromPy(sub)
+		if val == nil {
+			t.Fatal("FromPy returned nil")
+		}
+
+		if _, err := Dump(val); err == nil {
+			t.Fatal("Dump succeeded for exponential alias DAG; want node-count error")
+		} else if !strings.Contains(err.Error(), "maximum node count") {
+			t.Fatalf("Dump err = %v, want maximum node count error", err)
 		}
 	})
 }
