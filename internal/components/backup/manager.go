@@ -1073,16 +1073,16 @@ func (m *Manager) RestoreBackup(ctx context.Context, backupID, agentID, password
 		if err := os.MkdirAll(m.tempDir, 0o755); err != nil {
 			return err
 		}
-		tmpPath := filepath.Join(m.tempDir, backupID+".tar")
 		rc, err := ag.DownloadBackup(ctx, backupID)
 		if err != nil {
 			return err
 		}
-		out, err := os.OpenFile(tmpPath, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o600)
+		out, err := os.CreateTemp(m.tempDir, ".restore-*.tar")
 		if err != nil {
 			_ = rc.Close()
 			return err
 		}
+		tmpPath := out.Name()
 		_, copyErr := io.Copy(out, rc)
 		closeOut := out.Close()
 		closeIn := rc.Close()

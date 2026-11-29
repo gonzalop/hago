@@ -11,6 +11,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"encoding/xml"
+	"errors"
 	"fmt"
 	"io"
 	"log/slog"
@@ -285,8 +286,9 @@ func (r *Data) Update(ctx context.Context, env *template.Env, log *slog.Logger) 
 
 	reqURL, err := url.Parse(resource)
 	if err != nil {
-		return r.setFailure(fmt.Errorf("invalid resource URL %q: %w", resource, err))
+		return r.setFailure(fmt.Errorf("invalid resource URL: %w", sanitizeURLError(err)))
 	}
+	safeResource := sanitizeURL(resource)
 	if len(params) > 0 {
 		q := reqURL.Query()
 		for k, tmpl := range params {
@@ -337,8 +339,9 @@ func (r *Data) Update(ctx context.Context, env *template.Env, log *slog.Logger) 
 
 	resp, err := doReq("")
 	if err != nil {
+		err = sanitizeURLError(err)
 		if log != nil {
-			log.Error("Error fetching data", "resource", resource, "error", err)
+			log.Error("Error fetching data", "resource", safeResource, "error", err)
 		}
 		return r.setFailure(err)
 	}
@@ -349,8 +352,9 @@ func (r *Data) Update(ctx context.Context, env *template.Env, log *slog.Logger) 
 		if authHdr, ok := r.buildDigestAuth(challenge, method, reqURL.RequestURI(), username, password); ok {
 			resp, err = doReq(authHdr)
 			if err != nil {
+				err = sanitizeURLError(err)
 				if log != nil {
-					log.Error("Error fetching data", "resource", resource, "error", err)
+					log.Error("Error fetching data", "resource", safeResource, "error", err)
 				}
 				return r.setFailure(err)
 			}
@@ -363,14 +367,14 @@ func (r *Data) Update(ctx context.Context, env *template.Env, log *slog.Logger) 
 	rawBytes, err := io.ReadAll(io.LimitReader(resp.Body, maxRestResponseBytes+1))
 	if err != nil {
 		if log != nil {
-			log.Error("Error reading response", "resource", resource, "error", err)
+			log.Error("Error reading response", "resource", safeResource, "error", err)
 		}
 		return r.setFailure(err)
 	}
 	if len(rawBytes) > maxRestResponseBytes {
 		err := fmt.Errorf("response body exceeds %d bytes", maxRestResponseBytes)
 		if log != nil {
-			log.Error("Error reading response", "resource", resource, "error", err)
+			log.Error("Error reading response", "resource", safeResource, "error", err)
 		}
 		return r.setFailure(err)
 	}
@@ -838,4 +842,32 @@ func xmlToJSON(raw string) (string, error) {
 		return "", err
 	}
 	return string(b), nil
+}
+
+// sanitizeURL strips userinfo, query parameters, and fragments from raw URLs
+// before logging or returning them in error messages.
+func sanitizeURL(raw string) string {
+	u, err := url.Parse(raw)
+	if err != nil {
+		return "<invalid URL>"
+	}
+	u.User = nil
+	u.RawQuery = ""
+	u.Fragment = ""
+	return u.String()
+}
+
+// sanitizeURLError redacts credentials and query strings embedded in *url.Error.
+func sanitizeURLError(err error) error {
+	if err == nil {
+		return nil
+	}
+	if ue, ok := errors.AsType[*url.Error](err); ok {
+		return &url.Error{
+			Op:  ue.Op,
+			URL: sanitizeURL(ue.URL),
+			Err: ue.Err,
+		}
+	}
+	return err
 }

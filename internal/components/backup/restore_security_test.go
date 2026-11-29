@@ -247,3 +247,34 @@ func TestRestoreRejectsExcessiveEntries(t *testing.T) {
 		t.Fatalf("extractInnerArchiveToDir err = %v, want %v", err, securetar.ErrArchiveTooLarge)
 	}
 }
+
+func TestReadBackupJSONRejectsTraversalSlug(t *testing.T) {
+	meta := ArchiveMeta{
+		Slug: "../escape",
+		Name: "Evil",
+		Date: "2026-01-01T00:00:00Z",
+	}
+	metaJSON, err := json.Marshal(meta)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var buf bytes.Buffer
+	tw := tar.NewWriter(&buf)
+	if err := tw.WriteHeader(&tar.Header{
+		Name: "backup.json",
+		Mode: 0o644,
+		Size: int64(len(metaJSON)),
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := tw.Write(metaJSON); err != nil {
+		t.Fatal(err)
+	}
+	if err := tw.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	if _, err := ReadBackupJSON(&buf); !errors.Is(err, ErrInvalidBackupFilename) {
+		t.Fatalf("ReadBackupJSON err = %v, want %v", err, ErrInvalidBackupFilename)
+	}
+}

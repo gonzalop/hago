@@ -93,7 +93,7 @@ func (s *Sidecar) ServeHTTPProxy(w http.ResponseWriter, r *http.Request) (bool, 
 		return true, err
 	}
 
-	upstreamPath, ok := rewriteProxyPath(r.URL.Path, hagoID, sidecarID)
+	upstreamPath, ok := rewriteProxyPath(r.URL.EscapedPath(), hagoID, sidecarID)
 	if !ok {
 		return false, nil
 	}
@@ -127,6 +127,8 @@ func (s *Sidecar) ServeHTTPProxy(w http.ResponseWriter, r *http.Request) (bool, 
 			w.Header().Set(name, v)
 		}
 	}
+	w.Header().Set("X-Content-Type-Options", "nosniff")
+	w.Header().Set("Content-Security-Policy", "default-src 'none'; sandbox")
 	w.WriteHeader(resp.StatusCode)
 	if r.Method == http.MethodHead {
 		return true, nil
@@ -165,12 +167,23 @@ func (s *Sidecar) authorizeEntityHTTPRequest(r *http.Request, hagoID string) err
 	return &httpapi.StatusError{Code: http.StatusForbidden}
 }
 
-func rewriteProxyPath(reqPath, hagoID, sidecarID string) (string, bool) {
+func rewriteProxyPath(escapedPath, hagoID, sidecarID string) (string, bool) {
+	escapedHagoID := url.PathEscape(hagoID)
 	for _, p := range proxyHTTPPrefixes {
-		if rest, ok := strings.CutPrefix(reqPath, p.prefix+hagoID); ok {
-			if rest == "" || rest[0] == '/' {
-				return p.prefix + url.PathEscape(sidecarID) + rest, true
+		if rest, ok := strings.CutPrefix(escapedPath, p.prefix+escapedHagoID); ok {
+			if rest == "" {
+				return p.prefix + url.PathEscape(sidecarID), true
 			}
+			if rest[0] != '/' || strings.ContainsAny(rest, "?#\\") {
+				return "", false
+			}
+			for seg := range strings.SplitSeq(rest[1:], "/") {
+				decoded, err := url.PathUnescape(seg)
+				if err != nil || decoded == ".." || decoded == "." || strings.ContainsAny(decoded, "/\\?#\x00") {
+					return "", false
+				}
+			}
+			return p.prefix + url.PathEscape(sidecarID) + rest, true
 		}
 	}
 	return "", false

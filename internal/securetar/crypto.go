@@ -333,7 +333,7 @@ func (r *aesDecryptReader) Read(p []byte) (int, error) {
 	if len(p) == 0 {
 		return 0, nil
 	}
-	if err := r.fill(len(p)); err != nil && len(r.buf) == 0 {
+	if err := r.fill(len(p)); err != nil {
 		return 0, err
 	}
 	n := copy(p, r.buf)
@@ -376,7 +376,9 @@ func (r *aesDecryptReader) fill(need int) error {
 		toRead := len(r.rawBlock)
 		if r.bounded {
 			if r.remaining <= 0 {
-				r.stripPadding()
+				if err := r.stripPadding(); err != nil {
+					return err
+				}
 				r.done = true
 				break
 			}
@@ -411,7 +413,9 @@ func (r *aesDecryptReader) fill(need int) error {
 			if len(r.carry) != 0 {
 				return fmt.Errorf("%w: truncated AES block", ErrRead)
 			}
-			r.stripPadding()
+			if err := r.stripPadding(); err != nil {
+				return err
+			}
 			r.done = true
 			break
 		}
@@ -419,7 +423,9 @@ func (r *aesDecryptReader) fill(need int) error {
 			if len(r.carry) != 0 {
 				return fmt.Errorf("%w: truncated AES block", ErrRead)
 			}
-			r.stripPadding()
+			if err := r.stripPadding(); err != nil {
+				return err
+			}
 			r.done = true
 			break
 		}
@@ -430,14 +436,23 @@ func (r *aesDecryptReader) fill(need int) error {
 	return nil
 }
 
-func (r *aesDecryptReader) stripPadding() {
+func (r *aesDecryptReader) stripPadding() error {
 	if len(r.buf) == 0 {
-		return
+		return nil
 	}
 	padLen := int(r.buf[len(r.buf)-1])
-	if padLen > 0 && padLen <= aes.BlockSize && padLen <= len(r.buf) {
-		r.buf = r.buf[:len(r.buf)-padLen]
+	if padLen == 0 || padLen > aes.BlockSize || padLen > len(r.buf) {
+		return fmt.Errorf("%w: invalid PKCS#7 padding", ErrRead)
 	}
+	var bad byte
+	for _, b := range r.buf[len(r.buf)-padLen:] {
+		bad |= b ^ byte(padLen)
+	}
+	if bad != 0 {
+		return fmt.Errorf("%w: invalid PKCS#7 padding", ErrRead)
+	}
+	r.buf = r.buf[:len(r.buf)-padLen]
+	return nil
 }
 
 type aesEncryptWriter struct {

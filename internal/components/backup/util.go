@@ -146,6 +146,9 @@ func ReadBackupJSON(r io.Reader) (*ArchiveMeta, error) {
 			if meta.Slug == "" || meta.Date == "" || meta.Name == "" {
 				return nil, fmt.Errorf("%w: backup.json missing required fields", ErrBackupReaderWriter)
 			}
+			if err := ValidateSafeName(meta.Slug); err != nil {
+				return nil, err
+			}
 			return &meta, nil
 		}
 	}

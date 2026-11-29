@@ -713,7 +713,7 @@ func (sw *Switch) setDeviceState(ctx context.Context, bodyTmpl string, wantOn bo
 		return err
 	}
 	if status < 200 || status >= 300 {
-		return &core.HomeAssistantError{Msg: fmt.Sprintf("Can't turn %s %s. Is resource/endpoint offline? (HTTP %d)", map[bool]string{true: "on", false: "off"}[wantOn], sw.resource, status)}
+		return &core.HomeAssistantError{Msg: fmt.Sprintf("Can't turn %s %s. Is resource/endpoint offline? (HTTP %d)", map[bool]string{true: "on", false: "off"}[wantOn], sanitizeURL(sw.resource), status)}
 	}
 	on := wantOn
 	sw.Mutate(func() { sw.AttrIsOn = &on })
@@ -788,7 +788,7 @@ func (sw *Switch) Update(ctx context.Context) error {
 func (sw *Switch) doRequest(ctx context.Context, method, targetURL, body string) (int, string, error) {
 	u, err := url.Parse(targetURL)
 	if err != nil {
-		return 0, "", err
+		return 0, "", sanitizeURLError(err)
 	}
 	if len(sw.params) > 0 {
 		q := u.Query()
@@ -823,7 +823,7 @@ func (sw *Switch) doRequest(ctx context.Context, method, targetURL, body string)
 	}
 	resp, err := sw.client.Do(req)
 	if err != nil {
-		return 0, "", err
+		return 0, "", sanitizeURLError(err)
 	}
 	defer func() { _ = resp.Body.Close() }()
 	b, err := io.ReadAll(io.LimitReader(resp.Body, maxRestResponseBytes+1))
@@ -1003,7 +1003,7 @@ func registerRestNotify(hass *core.Hass, env *template.Env, conf *pyval.Dict, of
 			}
 			resp, err := client.Do(req)
 			if err != nil {
-				return nil, err
+				return nil, sanitizeURLError(err)
 			}
 			if resp.StatusCode == http.StatusUnauthorized && authType == "digest" && username != "" && password != "" {
 				challenge := resp.Header.Get("WWW-Authenticate")
@@ -1012,21 +1012,22 @@ func registerRestNotify(hass *core.Hass, env *template.Env, conf *pyval.Dict, of
 				if authHdr, ok := (&Data{}).buildDigestAuth(challenge, httpMethod, u.RequestURI(), username, password); ok {
 					req2, err2 := buildReq(authHdr)
 					if err2 != nil {
-						return nil, err2
+						return nil, sanitizeURLError(err2)
 					}
 					resp, err = client.Do(req2)
 					if err != nil {
-						return nil, err
+						return nil, sanitizeURLError(err)
 					}
 				}
 			}
 			_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, maxRestDrainBytes))
 			_ = resp.Body.Close()
+			safeResource := sanitizeURL(resource)
 			if resp.StatusCode >= 400 && hass.Log != nil {
-				hass.Log.Error("rest notify request failed", "resource", resource, "status", resp.StatusCode)
+				hass.Log.Error("rest notify request failed", "resource", safeResource, "status", resp.StatusCode)
 			}
 			if resp.StatusCode >= 500 {
-				return nil, fmt.Errorf("rest notify %s returned status %d", resource, resp.StatusCode)
+				return nil, fmt.Errorf("rest notify %s returned status %d", safeResource, resp.StatusCode)
 			}
 			return nil, nil
 		},

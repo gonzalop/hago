@@ -211,8 +211,9 @@ func (in *Integration) runCommand(ctx context.Context, cmdStr string, call *core
 	}
 
 	prog, rawArgs, hasSpace := strings.Cut(cmdStr, " ")
+	hasTemplate := hasSpace && in.o.Templates != nil && template.IsTemplateString(rawArgs)
 	renderedArgs := rawArgs
-	if hasSpace && in.o.Templates != nil {
+	if hasTemplate {
 		vars := dictToVars(call)
 		_, rendered, err := in.o.Templates.RenderHA(rawArgs, vars, template.RenderOptions{ParseResult: false})
 		if err != nil {
@@ -226,7 +227,7 @@ func (in *Integration) runCommand(ctx context.Context, cmdStr string, call *core
 	defer cancel()
 
 	var cmd *exec.Cmd
-	if !hasSpace || renderedArgs == rawArgs {
+	if !hasTemplate {
 		// No template used: default HA behavior runs via /bin/sh -c.
 		cmd = exec.CommandContext(tctx, "/bin/sh", "-c", cmdStr) //nolint:gosec // user-configured shell_command
 	} else {
@@ -249,7 +250,8 @@ func (in *Integration) runCommand(ctx context.Context, cmdStr string, call *core
 	}
 	cmd.WaitDelay = 100 * time.Millisecond
 
-	var stdoutBuf, stderrBuf bytes.Buffer
+	stdoutBuf := limitedBuffer{limit: maxOutputBytes}
+	stderrBuf := limitedBuffer{limit: maxOutputBytes}
 	cmd.Stdout = &stdoutBuf
 	cmd.Stderr = &stderrBuf
 
@@ -269,6 +271,9 @@ func (in *Integration) runCommand(ctx context.Context, cmdStr string, call *core
 
 	stdoutBytes := stdoutBuf.Bytes()
 	stderrBytes := stderrBuf.Bytes()
+	if stdoutBuf.truncated || stderrBuf.truncated {
+		in.o.Log.Warn("shell_command: output truncated", "command", cmdStr, "limit", maxOutputBytes)
+	}
 	if len(stdoutBytes) > 0 {
 		in.o.Log.Debug("shell_command stdout", "command", cmdStr, "returncode", returnCode, "stdout", string(stdoutBytes))
 	}
@@ -290,6 +295,33 @@ func (in *Integration) runCommand(ctx context.Context, cmdStr string, call *core
 		), nil
 	}
 	return nil, nil
+}
+
+const maxOutputBytes = 4 << 20 // 4 MiB per stream
+
+type limitedBuffer struct {
+	buf       bytes.Buffer
+	limit     int
+	truncated bool
+}
+
+func (b *limitedBuffer) Write(p []byte) (int, error) {
+	origLen := len(p)
+	rem := b.limit - b.buf.Len()
+	if rem <= 0 {
+		b.truncated = true
+		return origLen, nil
+	}
+	if len(p) > rem {
+		p = p[:rem]
+		b.truncated = true
+	}
+	_, _ = b.buf.Write(p)
+	return origLen, nil
+}
+
+func (b *limitedBuffer) Bytes() []byte {
+	return b.buf.Bytes()
 }
 
 func parseCommands(cfg *config.Config) (map[string]string, error) {
