@@ -400,9 +400,9 @@ func DecryptBackup(r io.Reader, w io.Writer, password string) error {
 	return tw.Close()
 }
 
-// cleanSafeJoin joins root and tarMember safely, rejecting absolute paths and
-// path traversal ("..").
-func cleanSafeJoin(root, tarMember string) (string, error) {
+// cleanSafeRel cleans a tar member path and verifies it is relative and does
+// not traverse above the archive root. Returns "." for the root directory.
+func cleanSafeRel(tarMember string) (string, error) {
 	if strings.HasPrefix(tarMember, "/") || strings.Contains(tarMember, "\x00") {
 		return "", fmt.Errorf("%w: path escapes target directory: %s", ErrBackupReaderWriter, tarMember)
 	}
@@ -410,7 +410,20 @@ func cleanSafeJoin(root, tarMember string) (string, error) {
 	if cleaned == ".." || strings.HasPrefix(cleaned, "../") || strings.HasPrefix(cleaned, "/") {
 		return "", fmt.Errorf("%w: path escapes target directory: %s", ErrBackupReaderWriter, tarMember)
 	}
-	if cleaned == "." || cleaned == "" {
+	if cleaned == "" {
+		return ".", nil
+	}
+	return cleaned, nil
+}
+
+// cleanSafeJoin joins root and tarMember safely, rejecting absolute paths and
+// path traversal ("..").
+func cleanSafeJoin(root, tarMember string) (string, error) {
+	cleaned, err := cleanSafeRel(tarMember)
+	if err != nil {
+		return "", err
+	}
+	if cleaned == "." {
 		return root, nil
 	}
 	joined := filepath.Join(root, filepath.FromSlash(cleaned))
@@ -419,4 +432,32 @@ func cleanSafeJoin(root, tarMember string) (string, error) {
 		return "", fmt.Errorf("%w: path escapes target directory: %s", ErrBackupReaderWriter, tarMember)
 	}
 	return joined, nil
+}
+
+// validateSymlinkTarget verifies that a tar symlink's target is relative and
+// resolves within the archive root (and within "data/" when the symlink itself
+// lives under "data/", since "data/" is applied directly to configDir).
+func validateSymlinkTarget(tarMember, linkname string) error {
+	relMember, err := cleanSafeRel(tarMember)
+	if err != nil {
+		return err
+	}
+	if relMember == "." {
+		return fmt.Errorf("%w: invalid symlink member path: %s", ErrBackupReaderWriter, tarMember)
+	}
+	if linkname == "" || strings.Contains(linkname, "\x00") {
+		return fmt.Errorf("%w: invalid symlink target for %s", ErrBackupReaderWriter, tarMember)
+	}
+	normLink := strings.ReplaceAll(linkname, `\`, "/")
+	if strings.HasPrefix(normLink, "/") {
+		return fmt.Errorf("%w: symlink target escapes archive root: %s -> %s", ErrBackupReaderWriter, tarMember, linkname)
+	}
+	resolved := path.Clean(path.Join(path.Dir(relMember), normLink))
+	if resolved == ".." || strings.HasPrefix(resolved, "../") || strings.HasPrefix(resolved, "/") {
+		return fmt.Errorf("%w: symlink target escapes archive root: %s -> %s", ErrBackupReaderWriter, tarMember, linkname)
+	}
+	if strings.HasPrefix(relMember, "data/") && resolved != "data" && !strings.HasPrefix(resolved, "data/") {
+		return fmt.Errorf("%w: symlink target escapes data directory: %s -> %s", ErrBackupReaderWriter, tarMember, linkname)
+	}
+	return nil
 }

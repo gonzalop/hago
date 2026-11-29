@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 	"slices"
 	"sort"
 	"strings"
@@ -42,16 +43,20 @@ func (e *Error) Unwrap() error { return e.Err }
 // Loader loads HA configuration files. It is not safe for concurrent use;
 // create one per load (HA also creates one Secrets cache per load).
 type Loader struct {
-	// ConfigDir enables !secret: secrets.yaml files are searched from the
-	// directory of the requesting file up to ConfigDir. Empty disables
-	// !secret ("Secrets not supported in this YAML file").
+	// ConfigDir enables !secret, !include*, and default os.LookupEnv for
+	// !env_var. All !include* targets are confined to ConfigDir, and
+	// secrets.yaml files are searched from the requesting file's directory up
+	// to ConfigDir. When empty, !secret, !include*, and default !env_var are
+	// disabled so untrusted YAML (e.g. imported blueprints) cannot read host
+	// files or process environment variables.
 	ConfigDir string
-	// LookupEnv backs !env_var; defaults to os.LookupEnv.
+	// LookupEnv backs !env_var; defaults to os.LookupEnv when ConfigDir is set.
 	LookupEnv func(string) (string, bool)
 	// Warnings collects duplicate-key warnings.
 	Warnings []Warning
 
 	secrets map[string]*Value
+	loading map[string]bool
 }
 
 // LoadFile loads a YAML file, resolving all HA tags. An empty file yields a
@@ -67,6 +72,16 @@ func (l *Loader) Parse(name string, data []byte) (*Value, error) {
 }
 
 func (l *Loader) loadFile(path string, secrets bool) (*Value, error) {
+	canon := canonicalPath(path)
+	if l.loading[canon] {
+		return nil, &Error{Pos: Pos{File: path}, Msg: "Circular include detected: " + path}
+	}
+	if l.loading == nil {
+		l.loading = map[string]bool{}
+	}
+	l.loading[canon] = true
+	defer delete(l.loading, canon)
+
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err // callers test errors.Is(err, fs.ErrNotExist), as HA does
@@ -314,7 +329,14 @@ func (d *doc) constructCustom(tag string, n *yaml.Node) (*Value, error) {
 	if arg == "" {
 		return nil, d.errf(n, "%s needs an argument.", tag)
 	}
+	if d.l.ConfigDir == "" {
+		return nil, d.errf(n, "%s not supported in this YAML file", tag)
+	}
 	target := pyJoin(pyDirname(d.name), arg)
+	realRoot, err := d.l.checkWithinConfigDir(target)
+	if err != nil {
+		return nil, &Error{Pos: d.pos(n), Msg: fmt.Sprintf("%s path escapes config directory: %s", tag, arg), Err: err}
+	}
 	if tag == "!include" {
 		v, err := d.l.loadFile(target, d.secrets)
 		if errors.Is(err, os.ErrNotExist) {
@@ -329,7 +351,7 @@ func (d *doc) constructCustom(tag string, n *yaml.Node) (*Value, error) {
 	}
 
 	var files []string
-	findFiles(target, &files)
+	findFiles(target, realRoot, &files)
 	out := &Value{Pos: d.pos(n)}
 	index := map[string]int{}
 	for _, f := range files {
@@ -375,6 +397,9 @@ func (d *doc) constructCustom(tag string, n *yaml.Node) (*Value, error) {
 func (d *doc) envVar(n *yaml.Node) (*Value, error) {
 	lookup := d.l.LookupEnv
 	if lookup == nil {
+		if d.l.ConfigDir == "" {
+			return nil, d.errf(n, "!env_var not supported in this YAML file")
+		}
 		lookup = os.LookupEnv
 	}
 	args := strings.Fields(n.Value)
@@ -400,9 +425,10 @@ func (d *doc) secret(n *yaml.Node) (*Value, error) {
 	if !d.secrets {
 		return nil, d.errf(n, "Secrets not supported in this YAML file")
 	}
-	root := pathParts(d.l.ConfigDir)
-	dir := pathParts(d.name)
-	abs := strings.HasPrefix(d.name, "/")
+	root := pathParts(filepath.Clean(d.l.ConfigDir))
+	cleanName := filepath.Clean(d.name)
+	dir := pathParts(cleanName)
+	abs := strings.HasPrefix(cleanName, "/")
 	for len(dir) > 0 {
 		dir = dir[:len(dir)-1]
 		if len(dir) < len(root) || !equalParts(dir[:len(root)], root) {
@@ -455,7 +481,7 @@ func (l *Loader) loadSecrets(dir string) (*Value, error) {
 // its subdirectories, secrets.yaml excluded by the callers. A missing
 // directory yields nothing. os.walk leaves the subdirectory order to the
 // filesystem; we sort for determinism.
-func findFiles(dir string, out *[]string) {
+func findFiles(dir, realRoot string, out *[]string) {
 	entries, err := os.ReadDir(dir) // sorted by name
 	if err != nil {
 		return
@@ -468,7 +494,14 @@ func findFiles(dir string, out *[]string) {
 		}
 		isDir := e.IsDir()
 		if e.Type()&os.ModeSymlink != 0 {
-			if st, err := os.Stat(pyJoin(dir, name)); err == nil && st.IsDir() {
+			realPath, err := filepath.EvalSymlinks(pyJoin(dir, name))
+			if err != nil {
+				continue
+			}
+			if realRoot != "" && !withinDir(realPath, realRoot) {
+				continue // do not follow symlinks escaping ConfigDir
+			}
+			if st, err := os.Stat(realPath); err == nil && st.IsDir() {
 				continue // os.walk does not follow directory symlinks
 			}
 		}
@@ -481,8 +514,50 @@ func findFiles(dir string, out *[]string) {
 	}
 	sort.Strings(dirs)
 	for _, sub := range dirs {
-		findFiles(pyJoin(dir, sub), out)
+		findFiles(pyJoin(dir, sub), realRoot, out)
 	}
+}
+
+func (l *Loader) checkWithinConfigDir(target string) (string, error) {
+	absRoot, err := filepath.Abs(l.ConfigDir)
+	if err != nil {
+		return "", err
+	}
+	realRoot := absRoot
+	if resolved, err := filepath.EvalSymlinks(absRoot); err == nil {
+		realRoot = resolved
+	}
+	absTarget, err := filepath.Abs(target)
+	if err != nil {
+		return "", err
+	}
+	if !withinDir(absTarget, absRoot) {
+		return "", fmt.Errorf("path %q outside config directory %q", absTarget, absRoot)
+	}
+	if realTarget, err := filepath.EvalSymlinks(absTarget); err == nil {
+		if !withinDir(realTarget, realRoot) {
+			return "", fmt.Errorf("resolved path %q outside config directory %q", realTarget, realRoot)
+		}
+	}
+	return realRoot, nil
+}
+
+func withinDir(path, root string) bool {
+	if path == root {
+		return true
+	}
+	return strings.HasPrefix(path, root+string(filepath.Separator))
+}
+
+func canonicalPath(p string) string {
+	abs, err := filepath.Abs(p)
+	if err != nil {
+		return filepath.Clean(p)
+	}
+	if resolved, err := filepath.EvalSymlinks(abs); err == nil {
+		return resolved
+	}
+	return abs
 }
 
 // pyDirname and pyJoin mirror os.path.dirname/join: unlike path/filepath they

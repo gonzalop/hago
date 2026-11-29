@@ -1,0 +1,180 @@
+package backup
+
+import (
+	"archive/tar"
+	"bytes"
+	"compress/gzip"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"testing"
+)
+
+type tarEntry struct {
+	name     string
+	typeflag byte
+	body     string
+	linkname string
+}
+
+func buildTestBackupArchive(t *testing.T, entries []tarEntry) string {
+	t.Helper()
+
+	var innerBuf bytes.Buffer
+	gz := gzip.NewWriter(&innerBuf)
+	itw := tar.NewWriter(gz)
+	for _, e := range entries {
+		hdr := &tar.Header{
+			Name:     e.name,
+			Typeflag: e.typeflag,
+			Mode:     0o644,
+			Linkname: e.linkname,
+		}
+		if e.typeflag == tar.TypeDir {
+			hdr.Mode = 0o755
+		}
+		if e.typeflag == tar.TypeReg {
+			hdr.Size = int64(len(e.body))
+		}
+		if err := itw.WriteHeader(hdr); err != nil {
+			t.Fatal(err)
+		}
+		if e.typeflag == tar.TypeReg && len(e.body) > 0 {
+			if _, err := itw.Write([]byte(e.body)); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	if err := itw.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := gz.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	meta := ArchiveMeta{
+		Slug:       "testbackup",
+		Name:       "Test Backup",
+		Type:       "full",
+		Protected:  false,
+		Compressed: true,
+		HomeAssistant: &HomeAssistantMeta{
+			Version: "2026.1.0",
+		},
+	}
+	metaJSON, err := json.Marshal(meta)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	archivePath := filepath.Join(t.TempDir(), "test.tar")
+	f, err := os.Create(archivePath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tw := tar.NewWriter(f)
+	if err := tw.WriteHeader(&tar.Header{
+		Name:     "backup.json",
+		Typeflag: tar.TypeReg,
+		Mode:     0o644,
+		Size:     int64(len(metaJSON)),
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := tw.Write(metaJSON); err != nil {
+		t.Fatal(err)
+	}
+	if err := tw.WriteHeader(&tar.Header{
+		Name:     "homeassistant.tar.gz",
+		Typeflag: tar.TypeReg,
+		Mode:     0o644,
+		Size:     int64(innerBuf.Len()),
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := tw.Write(innerBuf.Bytes()); err != nil {
+		t.Fatal(err)
+	}
+	if err := tw.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := f.Close(); err != nil {
+		t.Fatal(err)
+	}
+	return archivePath
+}
+
+func TestRestoreRejectsSymlinkTarSlip(t *testing.T) {
+	outsideDir := t.TempDir()
+	outsideFile := filepath.Join(outsideDir, "pwned.txt")
+
+	cases := []struct {
+		name    string
+		entries []tarEntry
+	}{
+		{
+			name: "absolute symlink followed by file write",
+			entries: []tarEntry{
+				{name: "data/escape", typeflag: tar.TypeSymlink, linkname: outsideDir},
+				{name: "data/escape/pwned.txt", typeflag: tar.TypeReg, body: "bad"},
+			},
+		},
+		{
+			name: "relative symlink escaping archive root",
+			entries: []tarEntry{
+				{name: "data/escape", typeflag: tar.TypeSymlink, linkname: "../../../tmp"},
+			},
+		},
+		{
+			name: "relative symlink escaping data dir",
+			entries: []tarEntry{
+				{name: "data/escape", typeflag: tar.TypeSymlink, linkname: "../outside"},
+			},
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			archivePath := buildTestBackupArchive(t, tc.entries)
+
+			if _, err := ValidateBackupForRestore(archivePath, "", "2026.1.0", true, false); err == nil {
+				t.Fatalf("ValidateBackupForRestore succeeded; want error")
+			}
+
+			destDir := filepath.Join(t.TempDir(), "stage")
+			meta := &ArchiveMeta{Compressed: true}
+			if err := extractInnerArchiveToDir(archivePath, "homeassistant.tar.gz", meta, "", destDir); err == nil {
+				t.Fatalf("extractInnerArchiveToDir succeeded; want error")
+			}
+
+			if _, err := os.Stat(outsideFile); !os.IsNotExist(err) {
+				t.Fatalf("outside file %s was created!", outsideFile)
+			}
+		})
+	}
+}
+
+func TestRestoreAllowsSafeRelativeSymlinkWithinData(t *testing.T) {
+	archivePath := buildTestBackupArchive(t, []tarEntry{
+		{name: "data/configuration.yaml", typeflag: tar.TypeReg, body: "homeassistant: {}\n"},
+		{name: "data/sub/link.yaml", typeflag: tar.TypeSymlink, linkname: "../configuration.yaml"},
+	})
+
+	if _, err := ValidateBackupForRestore(archivePath, "", "2026.1.0", true, false); err != nil {
+		t.Fatalf("ValidateBackupForRestore failed for safe symlink: %v", err)
+	}
+
+	destDir := filepath.Join(t.TempDir(), "stage")
+	meta := &ArchiveMeta{Compressed: true}
+	if err := extractInnerArchiveToDir(archivePath, "homeassistant.tar.gz", meta, "", destDir); err != nil {
+		t.Fatalf("extractInnerArchiveToDir failed for safe symlink: %v", err)
+	}
+
+	got, err := os.Readlink(filepath.Join(destDir, "data", "sub", "link.yaml"))
+	if err != nil {
+		t.Fatalf("Readlink failed: %v", err)
+	}
+	if got != "../configuration.yaml" {
+		t.Fatalf("symlink target = %q, want %q", got, "../configuration.yaml")
+	}
+}

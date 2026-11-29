@@ -166,6 +166,12 @@ func ValidateBackupForRestore(archivePath, password, currentHAVersion string, re
 				_ = closeFn()
 				return nil, err
 			}
+			if ih.Typeflag == tar.TypeSymlink {
+				if err := validateSymlinkTarget(ih.Name, ih.Linkname); err != nil {
+					_ = closeFn()
+					return nil, err
+				}
+			}
 			cleanInner := path.Clean(ih.Name)
 			if strings.HasPrefix(cleanInner, "data/") && cleanInner != "data" {
 				res.HasDataFiles = true
@@ -419,57 +425,90 @@ func extractInnerArchiveToDir(archivePath, innerMember string, meta *ArchiveMeta
 			return err
 		}
 
+		if err := os.MkdirAll(destDir, 0o755); err != nil {
+			_ = closeFn()
+			return err
+		}
+		root, err := os.OpenRoot(destDir)
+		if err != nil {
+			_ = closeFn()
+			return err
+		}
+		closeAll := func() {
+			_ = root.Close()
+			_ = closeFn()
+		}
+
 		for {
 			ih, err := itr.Next()
 			if errors.Is(err, io.EOF) {
 				break
 			}
 			if err != nil {
-				_ = closeFn()
+				closeAll()
 				return err
 			}
-			target, err := cleanSafeJoin(destDir, ih.Name)
+			rel, err := cleanSafeRel(ih.Name)
 			if err != nil {
-				_ = closeFn()
+				closeAll()
 				return err
 			}
 			switch ih.Typeflag {
 			case tar.TypeDir:
-				if err := os.MkdirAll(target, permOrDefault(ih.Mode, 0o755)); err != nil {
-					_ = closeFn()
+				if rel == "." {
+					continue
+				}
+				if err := root.MkdirAll(rel, permOrDefault(ih.Mode, 0o755)); err != nil {
+					closeAll()
 					return err
 				}
 			case tar.TypeReg:
-				if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
-					_ = closeFn()
-					return err
+				if rel == "." {
+					closeAll()
+					return fmt.Errorf("%w: invalid regular file path: %s", ErrBackupReaderWriter, ih.Name)
 				}
-				out, err := os.OpenFile(target, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, permOrDefault(ih.Mode, 0o644))
+				if dir := path.Dir(rel); dir != "." {
+					if err := root.MkdirAll(dir, 0o755); err != nil {
+						closeAll()
+						return err
+					}
+				}
+				out, err := root.OpenFile(rel, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, permOrDefault(ih.Mode, 0o644))
 				if err != nil {
-					_ = closeFn()
+					closeAll()
 					return err
 				}
 				_, copyErr := io.CopyN(out, itr, ih.Size)
 				closeErr := out.Close()
 				if copyErr != nil {
-					_ = closeFn()
+					closeAll()
 					return copyErr
 				}
 				if closeErr != nil {
-					_ = closeFn()
+					closeAll()
 					return closeErr
 				}
 			case tar.TypeSymlink:
-				if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
-					_ = closeFn()
+				if err := validateSymlinkTarget(ih.Name, ih.Linkname); err != nil {
+					closeAll()
 					return err
 				}
-				_ = os.Remove(target)
-				if err := os.Symlink(ih.Linkname, target); err != nil {
-					_ = closeFn()
+				if dir := path.Dir(rel); dir != "." {
+					if err := root.MkdirAll(dir, 0o755); err != nil {
+						closeAll()
+						return err
+					}
+				}
+				_ = root.Remove(rel)
+				if err := root.Symlink(ih.Linkname, rel); err != nil {
+					closeAll()
 					return err
 				}
 			}
+		}
+		if err := root.Close(); err != nil {
+			_ = closeFn()
+			return err
 		}
 		return closeFn()
 	}
