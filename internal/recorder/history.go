@@ -474,19 +474,12 @@ func strOrEmpty(s *string) string {
 	return *s
 }
 
-func strOrNone(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
-
 // compressed is row_to_compressed_state (or a minimal row's {s, lu}).
 func (s *historyState) compressed() *pyval.Dict {
 	if s.minimal {
-		return pyval.DictOf("s", strOrNone(s.state), "lu", s.lu)
+		return pyval.DictOf("s", pyval.Ptr(s.state), "lu", s.lu)
 	}
-	d := pyval.DictOf("s", strOrNone(s.state))
+	d := pyval.DictOf("s", pyval.Ptr(s.state))
 	if !s.noAttrs {
 		_ = d.Set("a", s.attributes())
 	}
@@ -524,7 +517,7 @@ func (s *historyState) lastReported() float64 {
 func (s *historyState) asDict() *pyval.Dict {
 	lu := core.IsoFormat(FromTS(s.lu))
 	if s.minimal {
-		return pyval.DictOf("state", strOrNone(s.state), "last_changed", lu)
+		return pyval.DictOf("state", pyval.Ptr(s.state), "last_changed", lu)
 	}
 	lc := lu
 	if s.lc == nil || *s.lc != s.lu {

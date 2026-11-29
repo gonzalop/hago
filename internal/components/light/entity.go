@@ -180,7 +180,7 @@ func (e *Entity) CapabilityAttributes() *pyval.Dict {
 		_ = data.Set(AttrMaxColorTempKelvin, l.MaxColorTempKelvin())
 	}
 	if features(l)&FeatureEffect != 0 {
-		_ = data.Set(AttrEffectList, strList(l.EffectList()))
+		_ = data.Set(AttrEffectList, pyval.OptStrList(l.EffectList()))
 	}
 	sorted := slices.Clone(modes)
 	slices.Sort(sorted)
@@ -213,23 +213,23 @@ func (e *Entity) StateAttributes() *pyval.Dict {
 		if isOn {
 			effect = l.Effect()
 		}
-		_ = data.Set(AttrEffect, optStr(effect))
+		_ = data.Set(AttrEffect, pyval.Ptr(effect))
 	}
 	if err := validateColorMode(l, mode, modes, effect); err != nil {
 		e.logError(err)
 	}
-	_ = data.Set(AttrColorMode, optStr(mode))
+	_ = data.Set(AttrColorMode, pyval.Ptr(mode))
 
 	if BrightnessSupported(modes) {
 		if mode != nil && slices.Contains(ColorModesBrightness, *mode) {
-			_ = data.Set(AttrBrightness, optInt(l.Brightness()))
+			_ = data.Set(AttrBrightness, pyval.Ptr(l.Brightness()))
 		} else {
 			_ = data.Set(AttrBrightness, nil)
 		}
 	}
 	if ColorTempSupported(modes) {
 		if mode != nil && *mode == ColorModeColorTemp {
-			_ = data.Set(AttrColorTempKelvin, optInt(l.ColorTempKelvin()))
+			_ = data.Set(AttrColorTempKelvin, pyval.Ptr(l.ColorTempKelvin()))
 		} else {
 			_ = data.Set(AttrColorTempKelvin, nil)
 		}
@@ -387,31 +387,6 @@ func dedupe(modes []string) []string {
 		}
 	}
 	return out
-}
-
-func optStr(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
-
-func optInt(i *int64) any {
-	if i == nil {
-		return nil
-	}
-	return *i
-}
-
-func strList(l []string) any {
-	if l == nil {
-		return nil
-	}
-	items := make([]any, len(l))
-	for i, s := range l {
-		items[i] = s
-	}
-	return pyval.NewList(items...)
 }
 
 func floatTuple(v ...float64) pyval.Tuple {

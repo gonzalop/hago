@@ -126,6 +126,15 @@ func DictOf(kv ...any) *Dict {
 // Len returns the number of entries.
 func (d *Dict) Len() int { return len(d.keys) }
 
+// OrNone returns nil if d is nil, or d as any otherwise (avoiding a typed nil
+// interface value).
+func (d *Dict) OrNone() any {
+	if d == nil {
+		return nil
+	}
+	return d
+}
+
 // Get returns the value stored under key.
 func (d *Dict) Get(key any) (v any, ok bool) {
 	k, err := Key(key)

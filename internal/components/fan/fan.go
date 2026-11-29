@@ -187,31 +187,13 @@ func (e *Entity) SupportedFeatures() *int64 {
 	return &zero
 }
 
-func strList(items []string) any {
-	if items == nil {
-		return nil
-	}
-	l := pyval.NewList()
-	for _, s := range items {
-		l.Items = append(l.Items, s)
-	}
-	return l
-}
-
-func optAny[T any](p *T) any {
-	if p == nil {
-		return nil
-	}
-	return *p
-}
-
 // CapabilityAttributes implements entity.Entity.
 func (e *Entity) CapabilityAttributes() *pyval.Dict {
 	f := e.self()
 	if features(f)&(FeatureSetSpeed|FeaturePresetMode) == 0 {
 		return pyval.NewDict()
 	}
-	return pyval.DictOf(AttrPresetModes, strList(f.PresetModes()))
+	return pyval.DictOf(AttrPresetModes, pyval.OptStrList(f.PresetModes()))
 }
 
 // StateAttributes implements entity.Entity (final).
@@ -220,18 +202,18 @@ func (e *Entity) StateAttributes() *pyval.Dict {
 	sf := features(f)
 	data := pyval.NewDict()
 	if sf&FeatureDirection != 0 {
-		_ = data.Set(AttrDirection, optAny(f.CurrentDirection()))
+		_ = data.Set(AttrDirection, pyval.Ptr(f.CurrentDirection()))
 	}
 	if sf&FeatureOscillate != 0 {
-		_ = data.Set(AttrOscillating, optAny(f.Oscillating()))
+		_ = data.Set(AttrOscillating, pyval.Ptr(f.Oscillating()))
 	}
 	speed := sf&FeatureSetSpeed != 0
 	if speed {
-		_ = data.Set(AttrPercentage, optAny(f.Percentage()))
+		_ = data.Set(AttrPercentage, pyval.Ptr(f.Percentage()))
 		_ = data.Set(AttrPercentageStep, 100/float64(f.SpeedCount()))
 	}
 	if speed || sf&FeaturePresetMode != 0 {
-		_ = data.Set(AttrPresetMode, optAny(f.PresetMode()))
+		_ = data.Set(AttrPresetMode, pyval.Ptr(f.PresetMode()))
 	}
 	return data
 }

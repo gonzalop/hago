@@ -68,21 +68,6 @@ func labelColor(v any) (any, error) {
 	return nil, schema.Errorf("Color should be in the format #RRGGBB")
 }
 
-func nullable(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
-
-func strsList(xs []string) *pyval.List {
-	l := pyval.NewList()
-	for _, x := range xs {
-		l.Items = append(l.Items, x)
-	}
-	return l
-}
-
 // optStr maps a message key to an Opt: unset when absent, None or a
 // string.
 func optStr(m *wsapi.Msg, key string) registry.Opt[*string] {
@@ -101,7 +86,7 @@ func optStr(m *wsapi.Msg, key string) registry.Opt[*string] {
 func aliases(v any) []string {
 	var out []string
 	seen := map[string]bool{}
-	for _, x := range strs(v) {
+	for _, x := range pyval.Strings(v) {
 		if s := strings.TrimSpace(x); s != "" && !seen[s] {
 			seen[s] = true
 			out = append(out, s)
@@ -114,7 +99,7 @@ func aliases(v any) []string {
 func (c *Component) existingLabels(v any) []string {
 	out := []string{}
 	seen := map[string]bool{}
-	for _, l := range strs(v) {
+	for _, l := range pyval.Strings(v) {
 		if !seen[l] && c.reg.Labels.Get(l) != nil {
 			seen[l] = true
 			out = append(out, l)
@@ -141,10 +126,10 @@ func isKeyError(err error) bool {
 
 func areaJSON(e *registry.AreaEntry) *pyval.Dict {
 	return pyval.DictOf(
-		"aliases", strsList(e.Aliases), "area_id", e.ID, "floor_id", nullable(e.FloorID),
-		"humidity_entity_id", nullable(e.HumidityEntityID), "icon", nullable(e.Icon),
-		"labels", strsList(e.Labels), "name", e.Name, "picture", nullable(e.Picture),
-		"temperature_entity_id", nullable(e.TemperatureEntityID),
+		"aliases", pyval.StrList(e.Aliases), "area_id", e.ID, "floor_id", pyval.Ptr(e.FloorID),
+		"humidity_entity_id", pyval.Ptr(e.HumidityEntityID), "icon", pyval.Ptr(e.Icon),
+		"labels", pyval.StrList(e.Labels), "name", e.Name, "picture", pyval.Ptr(e.Picture),
+		"temperature_entity_id", pyval.Ptr(e.TemperatureEntityID),
 		"created_at", core.Timestamp(e.CreatedAt), "modified_at", core.Timestamp(e.ModifiedAt),
 	)
 }
@@ -155,21 +140,21 @@ func floorJSON(e *registry.FloorEntry) *pyval.Dict {
 		level = *e.Level
 	}
 	return pyval.DictOf(
-		"aliases", strsList(e.Aliases), "created_at", core.Timestamp(e.CreatedAt), "floor_id", e.FloorID,
-		"icon", nullable(e.Icon), "level", level, "name", e.Name, "modified_at", core.Timestamp(e.ModifiedAt),
+		"aliases", pyval.StrList(e.Aliases), "created_at", core.Timestamp(e.CreatedAt), "floor_id", e.FloorID,
+		"icon", pyval.Ptr(e.Icon), "level", level, "name", e.Name, "modified_at", core.Timestamp(e.ModifiedAt),
 	)
 }
 
 func labelJSON(e *registry.LabelEntry) *pyval.Dict {
 	return pyval.DictOf(
-		"color", nullable(e.Color), "created_at", core.Timestamp(e.CreatedAt), "description", nullable(e.Description),
-		"icon", nullable(e.Icon), "label_id", e.LabelID, "name", e.Name, "modified_at", core.Timestamp(e.ModifiedAt),
+		"color", pyval.Ptr(e.Color), "created_at", core.Timestamp(e.CreatedAt), "description", pyval.Ptr(e.Description),
+		"icon", pyval.Ptr(e.Icon), "label_id", e.LabelID, "name", e.Name, "modified_at", core.Timestamp(e.ModifiedAt),
 	)
 }
 
 func categoryJSON(e *registry.CategoryEntry) *pyval.Dict {
 	return pyval.DictOf(
-		"category_id", e.CategoryID, "created_at", core.Timestamp(e.CreatedAt), "icon", nullable(e.Icon),
+		"category_id", e.CategoryID, "created_at", core.Timestamp(e.CreatedAt), "icon", pyval.Ptr(e.Icon),
 		"modified_at", core.Timestamp(e.ModifiedAt), "name", e.Name,
 	)
 }
@@ -252,7 +237,7 @@ func (c *Component) registerRegistries(ws *wsapi.API) {
 		}},
 		{Type: "config/area_registry/reorder", Admin: true, Fields: []schema.Field{F(Req("area_ids"), strList)},
 			Handler: func(conn *wsapi.Conn, m *wsapi.Msg) error {
-				if err := c.reg.Areas.Reorder(strs(m.Get("area_ids"))); err != nil {
+				if err := c.reg.Areas.Reorder(pyval.Strings(m.Get("area_ids"))); err != nil {
 					return regError(conn, m.ID, err, wsapi.ErrInvalidFormat)
 				}
 				conn.SendResult(m.ID, nil)
@@ -318,7 +303,7 @@ func (c *Component) registerRegistries(ws *wsapi.API) {
 		}},
 		{Type: "config/floor_registry/reorder", Admin: true, Fields: []schema.Field{F(Req("floor_ids"), strList)},
 			Handler: func(conn *wsapi.Conn, m *wsapi.Msg) error {
-				if err := c.reg.Floors.Reorder(strs(m.Get("floor_ids"))); err != nil {
+				if err := c.reg.Floors.Reorder(pyval.Strings(m.Get("floor_ids"))); err != nil {
 					return regError(conn, m.ID, err, wsapi.ErrInvalidFormat)
 				}
 				conn.SendResult(m.ID, nil)

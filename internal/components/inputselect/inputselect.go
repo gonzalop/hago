@@ -76,14 +76,6 @@ func removeDuplicates(opts []string) []string {
 	return out
 }
 
-func strList(opts []string) *pyval.List {
-	l := pyval.NewList()
-	for _, o := range opts {
-		l.Items = append(l.Items, o)
-	}
-	return l
-}
-
 // validate is _cv_input_select.
 func validate(v any) (any, error) {
 	cfg := v.(*pyval.Dict)
@@ -91,7 +83,7 @@ func validate(v any) (any, error) {
 	if initial, ok := cfg.GetStr("initial"); ok && initial != nil && !slices.Contains(opts, pyval.Str(initial)) {
 		return nil, schema.Errorf("initial state " + pyval.Str(initial) + " is not part of the options: " + strings.Join(opts, ","))
 	}
-	_ = cfg.Set("options", strList(removeDuplicates(opts)))
+	_ = cfg.Set("options", pyval.StrList(removeDuplicates(opts)))
 	return cfg, nil
 }
 

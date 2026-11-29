@@ -222,7 +222,7 @@ var zoneCondition = &platformCondition{
 	make: func(e *Env, o *pyval.Dict) Checker {
 		ids, _ := o.GetStr("entity_id")
 		zones, _ := o.GetStr("zone")
-		entityIDs, zoneIDs := strList(ids), strList(zones)
+		entityIDs, zoneIDs := pyval.Strings(ids), pyval.Strings(zones)
 		return CheckerFunc(func(context.Context, map[string]any) (Result, error) {
 			var errs []Error
 			allOK := true

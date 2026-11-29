@@ -63,7 +63,7 @@ func TestEventGroup(t *testing.T) {
 	if st.State != entity.StateUnknown {
 		t.Fatalf("initial state = %q, want unknown", st.State)
 	}
-	gotTypes := optStrs(mustAttr(t, st, event.AttrEventTypes))
+	gotTypes := pyval.Strings(mustAttr(t, st, event.AttrEventTypes))
 	if want := []string{"double", "hold", "press"}; !slices.Equal(gotTypes, want) {
 		t.Fatalf("event_types = %v, want %v", gotTypes, want)
 	}
@@ -122,7 +122,7 @@ func TestFanGroup(t *testing.T) {
 				service string
 				ids     []string
 				data    *pyval.Dict
-			}{service: svc, ids: optStrs(rawIDs), data: call.Data.Copy()})
+			}{service: svc, ids: pyval.Strings(rawIDs), data: call.Data.Copy()})
 			return nil, nil
 		}})
 	}
@@ -345,7 +345,7 @@ func TestValveGroup(t *testing.T) {
 				service string
 				ids     []string
 				data    *pyval.Dict
-			}{service: svc, ids: optStrs(rawIDs), data: call.Data.Copy()})
+			}{service: svc, ids: pyval.Strings(rawIDs), data: call.Data.Copy()})
 			return nil, nil
 		}})
 	}

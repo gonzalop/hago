@@ -300,13 +300,6 @@ func (e *Entity) State() any {
 	return entity.StateOff
 }
 
-func optStr(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
-
 // StateAttributes implements entity.Entity (final). It forgets a skipped
 // version that is installed or no longer the latest.
 func (e *Entity) StateAttributes() *pyval.Dict {
@@ -333,13 +326,13 @@ func (e *Entity) StateAttributes() *pyval.Dict {
 	return pyval.DictOf(
 		AttrAutoUpdate, u.AutoUpdate(),
 		AttrDisplayPrecision, u.DisplayPrecision(),
-		AttrInstalledVersion, optStr(installed),
+		AttrInstalledVersion, pyval.Ptr(installed),
 		AttrInProgress, inProgress,
-		AttrLatestVersion, optStr(latest),
+		AttrLatestVersion, pyval.Ptr(latest),
 		AttrReleaseSummary, summary,
-		AttrReleaseURL, optStr(u.ReleaseURL()),
-		AttrSkippedVersion, optStr(e.skippedVersion),
-		AttrTitle, optStr(u.Title()),
+		AttrReleaseURL, pyval.Ptr(u.ReleaseURL()),
+		AttrSkippedVersion, pyval.Ptr(e.skippedVersion),
+		AttrTitle, pyval.Ptr(u.Title()),
 		AttrUpdatePercentage, percentage,
 	)
 }

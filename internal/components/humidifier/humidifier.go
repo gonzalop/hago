@@ -200,24 +200,6 @@ func features(h Humidifier) int64 {
 // UnrecordedAttributes implements entity.UnrecordedAttributes.
 func (e *Entity) UnrecordedAttributes() []string { return unrecorded }
 
-func optStr(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
-
-func optList(items []string) any {
-	if items == nil {
-		return nil
-	}
-	l := pyval.NewList()
-	for _, s := range items {
-		l.Items = append(l.Items, s)
-	}
-	return l
-}
-
 // CapabilityAttributes returns min/max humidity and optional step/modes.
 func (e *Entity) CapabilityAttributes() *pyval.Dict {
 	h := e.self()
@@ -229,7 +211,7 @@ func (e *Entity) CapabilityAttributes() *pyval.Dict {
 		_ = d.Set(AttrTargetHumidityStep, step)
 	}
 	if features(h)&FeatureModes != 0 {
-		_ = d.Set(AttrAvailableModes, optList(h.AvailableModes()))
+		_ = d.Set(AttrAvailableModes, pyval.OptStrList(h.AvailableModes()))
 	}
 	return d
 }
@@ -252,7 +234,7 @@ func (e *Entity) StateAttributes() *pyval.Dict {
 		_ = d.Set(AttrHumidity, th)
 	}
 	if features(h)&FeatureModes != 0 {
-		_ = d.Set(AttrMode, optStr(h.Mode()))
+		_ = d.Set(AttrMode, pyval.Ptr(h.Mode()))
 	}
 	return d
 }

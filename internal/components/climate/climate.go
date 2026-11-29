@@ -466,28 +466,6 @@ func (e *Entity) showTemp(u Climate, t *float64) any {
 	return displayTemp(e.systemUnit(), number{*t, false}, u.NativeTemperatureUnit(), u.Precision())
 }
 
-func strList(items []string) *pyval.List {
-	l := pyval.NewList()
-	for _, s := range items {
-		l.Items = append(l.Items, s)
-	}
-	return l
-}
-
-func optList(items []string) any {
-	if items == nil {
-		return nil
-	}
-	return strList(items)
-}
-
-func optStr(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
-
 // CapabilityAttributes implements entity.Entity.
 func (e *Entity) CapabilityAttributes() *pyval.Dict {
 	u := e.self()
@@ -495,7 +473,7 @@ func (e *Entity) CapabilityAttributes() *pyval.Dict {
 	sys, native, prec := e.systemUnit(), u.NativeTemperatureUnit(), u.Precision()
 	minT, maxT, minH, maxH := e.limits(u)
 	d := pyval.DictOf(
-		AttrHVACModes, strList(u.HVACModes()),
+		AttrHVACModes, pyval.StrList(u.HVACModes()),
 		AttrTemperatureUnit, sys,
 		AttrMinTemp, displayTemp(sys, minT, native, prec),
 		AttrMaxTemp, displayTemp(sys, maxT, native, prec),
@@ -511,16 +489,16 @@ func (e *Entity) CapabilityAttributes() *pyval.Dict {
 		}
 	}
 	if sf&FeatureFanMode != 0 {
-		_ = d.Set(AttrFanModes, optList(u.FanModes()))
+		_ = d.Set(AttrFanModes, pyval.OptStrList(u.FanModes()))
 	}
 	if sf&FeaturePresetMode != 0 {
-		_ = d.Set(AttrPresetModes, optList(u.PresetModes()))
+		_ = d.Set(AttrPresetModes, pyval.OptStrList(u.PresetModes()))
 	}
 	if sf&FeatureSwingMode != 0 {
-		_ = d.Set(AttrSwingModes, optList(u.SwingModes()))
+		_ = d.Set(AttrSwingModes, pyval.OptStrList(u.SwingModes()))
 	}
 	if sf&FeatureSwingHorizontalMode != 0 {
-		_ = d.Set(AttrSwingHorizontalModes, optList(u.SwingHorizontalModes()))
+		_ = d.Set(AttrSwingHorizontalModes, pyval.OptStrList(u.SwingHorizontalModes()))
 	}
 	return d
 }
@@ -544,19 +522,19 @@ func (e *Entity) StateAttributes() *pyval.Dict {
 		_ = d.Set(AttrHumidity, u.TargetHumidity())
 	}
 	if sf&FeatureFanMode != 0 {
-		_ = d.Set(AttrFanMode, optStr(u.FanMode()))
+		_ = d.Set(AttrFanMode, pyval.Ptr(u.FanMode()))
 	}
 	if a := u.HVACAction(); a != nil && *a != "" {
 		_ = d.Set(AttrHVACAction, *a)
 	}
 	if sf&FeaturePresetMode != 0 {
-		_ = d.Set(AttrPresetMode, optStr(u.PresetMode()))
+		_ = d.Set(AttrPresetMode, pyval.Ptr(u.PresetMode()))
 	}
 	if sf&FeatureSwingMode != 0 {
-		_ = d.Set(AttrSwingMode, optStr(u.SwingMode()))
+		_ = d.Set(AttrSwingMode, pyval.Ptr(u.SwingMode()))
 	}
 	if sf&FeatureSwingHorizontalMode != 0 {
-		_ = d.Set(AttrSwingHorizontalMode, optStr(u.SwingHorizontalMode()))
+		_ = d.Set(AttrSwingHorizontalMode, pyval.Ptr(u.SwingHorizontalMode()))
 	}
 	return d
 }

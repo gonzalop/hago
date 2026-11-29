@@ -1188,16 +1188,9 @@ func aliasesEqual(a, b []*string) bool {
 func aliasList(a []*string) *pyval.List {
 	l := &pyval.List{Items: make([]any, len(a))}
 	for i, s := range a {
-		l.Items[i] = nullable(s)
+		l.Items[i] = pyval.Ptr(s)
 	}
 	return l
-}
-
-func dictValue(d *pyval.Dict) any {
-	if d == nil {
-		return nil
-	}
-	return d
 }
 
 // updateLocked is _async_update_entity; must hold wmu. It returns the
@@ -1227,7 +1220,7 @@ func (er *EntityRegistry) updateLocked(entityID string, u entityUpdate) (*Entity
 	changes := pyval.NewDict()
 	setStr := func(key string, o Opt[*string], dst **string) {
 		if v, ok := o.Get(); ok && !strEq(v, *dst) {
-			_ = changes.Set(key, nullable(*dst))
+			_ = changes.Set(key, pyval.Ptr(*dst))
 			*dst, newValues[key] = v, true
 		}
 	}
@@ -1236,12 +1229,12 @@ func (er *EntityRegistry) updateLocked(entityID string, u entityUpdate) (*Entity
 		n.Aliases, newValues["aliases"] = slices.Clone(v), true
 	}
 	setStr("area_id", u.AreaID, &n.AreaID)
-	if v, ok := u.Categories.Get(); ok && !jsonEqual(dictValue(v), dictValue(old.Categories)) {
+	if v, ok := u.Categories.Get(); ok && !jsonEqual(v.OrNone(), old.Categories.OrNone()) {
 		_ = changes.Set("categories", old.Categories)
 		n.Categories, newValues["categories"] = dictCopy(v), true
 	}
-	if v, ok := u.Capabilities.Get(); ok && !jsonEqual(dictValue(v), dictValue(old.Capabilities)) {
-		_ = changes.Set("capabilities", dictValue(old.Capabilities))
+	if v, ok := u.Capabilities.Get(); ok && !jsonEqual(v.OrNone(), old.Capabilities.OrNone()) {
+		_ = changes.Set("capabilities", old.Capabilities.OrNone())
 		n.Capabilities, newValues["capabilities"] = dictCopy(v), true
 	}
 	setStr("compat_name", u.CompatName, &n.CompatName)
@@ -1258,12 +1251,12 @@ func (er *EntityRegistry) updateLocked(entityID string, u entityUpdate) (*Entity
 		n.HasEntityName, newValues["has_entity_name"] = v, true
 	}
 	if v, ok := u.Labels.Get(); ok && !sameSet(uniq(v), old.Labels) {
-		_ = changes.Set("labels", strList(old.Labels))
+		_ = changes.Set("labels", pyval.StrList(old.Labels))
 		n.Labels, newValues["labels"] = uniq(v), true
 	}
 	setStr("name", u.Name, &n.Name)
 	setStr("object_id_base", u.ObjectIDBase, &n.ObjectIDBase)
-	if v, ok := u.Options.Get(); ok && !jsonEqual(dictValue(v), dictValue(old.Options)) {
+	if v, ok := u.Options.Get(); ok && !jsonEqual(v.OrNone(), old.Options.OrNone()) {
 		_ = changes.Set("options", old.Options)
 		n.Options, newValues["options"] = dictCopy(v), true
 	}
@@ -1837,39 +1830,39 @@ func (er *EntityRegistry) decode(data any) error {
 
 func (e *EntityEntry) storageFragment() pyval.RawJSON {
 	return rawJSON(pyval.DictOf(
-		"aliases", strList(e.CompatAliases),
+		"aliases", pyval.StrList(e.CompatAliases),
 		"aliases_v2", aliasList(e.Aliases),
-		"area_id", nullable(e.AreaID),
+		"area_id", pyval.Ptr(e.AreaID),
 		"categories", e.Categories,
-		"capabilities", dictValue(e.Capabilities),
-		"compat_name", nullable(e.CompatName),
-		"config_entry_id", nullable(e.ConfigEntryID),
-		"config_subentry_id", nullable(e.ConfigSubentryID),
+		"capabilities", e.Capabilities.OrNone(),
+		"compat_name", pyval.Ptr(e.CompatName),
+		"config_entry_id", pyval.Ptr(e.ConfigEntryID),
+		"config_subentry_id", pyval.Ptr(e.ConfigSubentryID),
 		"created_at", isoTime(e.CreatedAt),
-		"device_class", nullable(e.DeviceClass),
-		"device_id", nullable(e.DeviceID),
-		"disabled_by", nullable(e.DisabledBy),
-		"entity_category", nullable(e.EntityCategory),
+		"device_class", pyval.Ptr(e.DeviceClass),
+		"device_id", pyval.Ptr(e.DeviceID),
+		"disabled_by", pyval.Ptr(e.DisabledBy),
+		"entity_category", pyval.Ptr(e.EntityCategory),
 		"entity_id", e.EntityID,
-		"hidden_by", nullable(e.HiddenBy),
-		"icon", nullable(e.Icon),
+		"hidden_by", pyval.Ptr(e.HiddenBy),
+		"icon", pyval.Ptr(e.Icon),
 		"id", e.ID,
 		"has_entity_name", e.HasEntityName,
-		"labels", strList(e.Labels),
+		"labels", pyval.StrList(e.Labels),
 		"modified_at", isoTime(e.ModifiedAt),
-		"name", nullable(e.Name),
-		"object_id_base", nullable(e.ObjectIDBase),
+		"name", pyval.Ptr(e.Name),
+		"object_id_base", pyval.Ptr(e.ObjectIDBase),
 		"options", e.Options,
-		"original_device_class", nullable(e.OriginalDeviceClass),
-		"original_icon", nullable(e.OriginalIcon),
-		"original_name", nullable(e.OriginalName),
+		"original_device_class", pyval.Ptr(e.OriginalDeviceClass),
+		"original_icon", pyval.Ptr(e.OriginalIcon),
+		"original_name", pyval.Ptr(e.OriginalName),
 		"platform", e.Platform,
-		"suggested_object_id", nullable(e.SuggestedObjectID),
+		"suggested_object_id", pyval.Ptr(e.SuggestedObjectID),
 		"supported_features", e.SupportedFeatures,
-		"translation_key", nullable(e.TranslationKey),
+		"translation_key", pyval.Ptr(e.TranslationKey),
 		"unique_id", e.UniqueID,
-		"previous_unique_id", nullable(e.PreviousUniqueID),
-		"unit_of_measurement", nullable(e.UnitOfMeasurement),
+		"previous_unique_id", pyval.Ptr(e.PreviousUniqueID),
+		"unit_of_measurement", pyval.Ptr(e.UnitOfMeasurement),
 	))
 }
 
@@ -1879,24 +1872,24 @@ func (e *DeletedEntityEntry) storageFragment() pyval.RawJSON {
 		options = pyval.NewDict()
 	}
 	return rawJSON(pyval.DictOf(
-		"aliases", strList(e.CompatAliases),
+		"aliases", pyval.StrList(e.CompatAliases),
 		"aliases_v2", aliasList(e.Aliases),
-		"area_id", nullable(e.AreaID),
+		"area_id", pyval.Ptr(e.AreaID),
 		"categories", e.Categories,
-		"config_entry_id", nullable(e.ConfigEntryID),
-		"config_subentry_id", nullable(e.ConfigSubentryID),
+		"config_entry_id", pyval.Ptr(e.ConfigEntryID),
+		"config_subentry_id", pyval.Ptr(e.ConfigSubentryID),
 		"created_at", isoTime(e.CreatedAt),
-		"device_class", nullable(e.DeviceClass),
-		"disabled_by", nullable(e.DisabledBy),
+		"device_class", pyval.Ptr(e.DeviceClass),
+		"disabled_by", pyval.Ptr(e.DisabledBy),
 		"disabled_by_undefined", e.DisabledByUndefined,
 		"entity_id", e.EntityID,
-		"hidden_by", nullable(e.HiddenBy),
+		"hidden_by", pyval.Ptr(e.HiddenBy),
 		"hidden_by_undefined", e.HiddenByUndefined,
-		"icon", nullable(e.Icon),
+		"icon", pyval.Ptr(e.Icon),
 		"id", e.ID,
-		"labels", strList(e.Labels),
+		"labels", pyval.StrList(e.Labels),
 		"modified_at", isoTime(e.ModifiedAt),
-		"name", nullable(e.Name),
+		"name", pyval.Ptr(e.Name),
 		"options", options,
 		"options_undefined", e.OptionsUndefined,
 		"orphaned_timestamp", e.OrphanedTimestamp,
@@ -1918,7 +1911,7 @@ func (er *EntityRegistry) dataToSave() any {
 	}
 	var parts any
 	if er.idParts != nil {
-		parts = strList(er.idParts)
+		parts = pyval.StrList(er.idParts)
 	}
 	return pyval.DictOf("entities", entities, "deleted_entities", deleted, "settings", pyval.DictOf("entity_id_parts", parts))
 }

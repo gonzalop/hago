@@ -108,20 +108,6 @@ func groupType(o *pyval.Dict) string {
 	return s
 }
 
-func optStrs(v any) []string {
-	l, _ := v.(*pyval.List)
-	if l == nil {
-		return nil
-	}
-	out := make([]string, 0, len(l.Items))
-	for _, x := range l.Items {
-		if s, ok := x.(string); ok {
-			out = append(out, s)
-		}
-	}
-	return out
-}
-
 func boolSel() form.Value { return form.Sel("boolean", nil) }
 
 func entitySelConfig(domain string) *pyval.Dict {
@@ -211,7 +197,7 @@ func (h *Helpers) optionsFlow() map[string]*configentries.SchemaStep {
 func (h *Helpers) hideMembers(o *pyval.Dict, by string) {
 	reg := h.m.Registries().Entities
 	ents, _ := o.GetStr(confEntities)
-	for _, id := range optStrs(ents) {
+	for _, id := range pyval.Strings(ents) {
 		e := reg.Get(id)
 		if e == nil {
 			continue
@@ -232,7 +218,7 @@ func (h *Helpers) removeEntry(e *configentries.Entry) {
 	}
 	reg := h.m.Registries().Entities
 	ents, _ := o.GetStr(confEntities)
-	for _, id := range optStrs(ents) {
+	for _, id := range pyval.Strings(ents) {
 		ent := reg.Get(id)
 		if ent == nil || ent.HiddenBy == nil || *ent.HiddenBy != er.EntityHiddenIntegration {
 			continue
@@ -262,7 +248,7 @@ func validateEntityIDs(reg *er.EntityRegistry, ids []string) ([]string, error) {
 func (h *Helpers) setupPlatform(ctx context.Context, e *configentries.Entry, p *entity.Platform) error {
 	o := e.Options()
 	ents, _ := o.GetStr(confEntities)
-	ids, err := validateEntityIDs(h.m.Registries().Entities, optStrs(ents))
+	ids, err := validateEntityIDs(h.m.Registries().Entities, pyval.Strings(ents))
 	if err != nil {
 		return err
 	}
@@ -364,7 +350,7 @@ func (h *Helpers) startPreview(c *wsapi.Conn, msg *wsapi.Msg) error {
 		return errors.New("KeyError: " + pyval.Repr(typ))
 	}
 	ents, _ := validated.GetStr(confEntities)
-	pe := h.newEntity(typ, nil, name, optStrs(ents), validated, false)
+	pe := h.newEntity(typ, nil, name, pyval.Strings(ents), validated, false)
 	pe.EntityBase().SetPreview(pe, entry, h.m.Registries().Entities)
 	c.SendResult(msg.ID, nil)
 	c.Subscribe(msg.ID, pe.Preview(func(state string, attrs *pyval.Dict) {

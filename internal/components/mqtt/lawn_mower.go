@@ -130,7 +130,7 @@ func (l *mqttLawnMower) messageReceived(msg receiveMessage) error {
 // prepareSubscribeTopics is _prepare_subscribe_topics.
 func (l *mqttLawnMower) prepareSubscribeTopics() map[string]subSpec {
 	out := map[string]subSpec{}
-	l.addSubscription(out, "activity_state_topic", l.messageReceived, func() any { return pyStrPtr(l.AttrActivity) })
+	l.addSubscription(out, "activity_state_topic", l.messageReceived, func() any { return pyval.Ptr(l.AttrActivity) })
 	if len(out) == 0 {
 		l.Attr.AssumedState = true
 	}

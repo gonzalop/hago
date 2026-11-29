@@ -462,13 +462,6 @@ func rowsResult(t *testing.T, res map[string][]recorder.StatisticsRow) any {
 	return ToAny(t, d)
 }
 
-func strOrNil(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
-
 func dumpTables(t *testing.T, db *sql.DB) any {
 	t.Helper()
 	query := func(q string, conv func([]any) []any) []any {
@@ -683,9 +676,9 @@ func run(t *testing.T, b Backend, h Hooks, config json.RawMessage, ops []Op, now
 			out := map[string]any{}
 			for id, m := range res {
 				out[id] = []any{m.ID, map[string]any{"has_mean": m.Meta.MeanType == recorder.MeanArithmetic,
-					"mean_type": int(m.Meta.MeanType), "has_sum": m.Meta.HasSum, "name": strOrNil(m.Meta.Name),
-					"source": m.Meta.Source, "statistic_id": m.Meta.StatisticID, "unit_of_measurement": strOrNil(m.Meta.Unit),
-					"unit_class": strOrNil(m.Meta.UnitClass)}}
+					"mean_type": int(m.Meta.MeanType), "has_sum": m.Meta.HasSum, "name": pyval.Ptr(m.Meta.Name),
+					"source": m.Meta.Source, "statistic_id": m.Meta.StatisticID, "unit_of_measurement": pyval.Ptr(m.Meta.Unit),
+					"unit_class": pyval.Ptr(m.Meta.UnitClass)}}
 			}
 			results = append(results, ToAny(t, out))
 		default:

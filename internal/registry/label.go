@@ -258,9 +258,9 @@ func (lr *LabelRegistry) dataToSave() any {
 	for _, id := range lr.order {
 		e := lr.labels[id]
 		labels.Items = append(labels.Items, pyval.DictOf(
-			"color", nullable(e.Color),
-			"description", nullable(e.Description),
-			"icon", nullable(e.Icon),
+			"color", pyval.Ptr(e.Color),
+			"description", pyval.Ptr(e.Description),
+			"icon", pyval.Ptr(e.Icon),
 			"label_id", e.LabelID,
 			"name", e.Name,
 			"created_at", isoTime(e.CreatedAt),

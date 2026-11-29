@@ -302,14 +302,7 @@ func (e *Entity) InitialEntityOptions() *pyval.Dict {
 	if !ok {
 		return nil
 	}
-	return pyval.DictOf(privateKey, pyval.DictOf(suggestedUnitKey, pyAny(v)))
-}
-
-func pyAny(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
+	return pyval.DictOf(privateKey, pyval.DictOf(suggestedUnitKey, pyval.Ptr(v)))
 }
 
 func (e *Entity) registered() bool { return e.prepRegistered || e.RegistryEntry() != nil }
@@ -540,7 +533,7 @@ func (e *Entity) state() (any, error) {
 		if us, ok := StateClassUnits[*stateClass]; ok && !containsUnit(us, native) {
 			parts := make([]string, len(us))
 			for i, u := range us {
-				parts[i] = pyval.Repr(pyAny(u))
+				parts[i] = pyval.Repr(pyval.Ptr(u))
 			}
 			return nil, pyval.ValueError("Sensor %s (%s) is using native unit of measurement '%s' which is not a valid unit for the state class ('%s') it is using; expected one of {%s};",
 				id, e.pyClass(), units.Str(native), *stateClass, strings.Join(parts, ", "))
@@ -774,7 +767,7 @@ func (e *Entity) PrepareToAddToHass(context.Context) error {
 	if c == nil || !c.IsValid(registryUnit) || !c.IsValid(cur) {
 		return nil
 	}
-	ne, err := er.UpdateEntityOptions(entityID, privateKey, pyval.DictOf(suggestedUnitKey, pyAny(registryUnit)))
+	ne, err := er.UpdateEntityOptions(entityID, privateKey, pyval.DictOf(suggestedUnitKey, pyval.Ptr(registryUnit)))
 	if err != nil {
 		return err
 	}
@@ -887,7 +880,7 @@ func (e *Entity) readEntityOptions(entry *registry.EntityEntry) error {
 				var u entity.Opt[*string]
 				u, err = e.initialSuggestedUnit(true)
 				if v, ok := u.Get(); ok {
-					initial = pyval.DictOf(suggestedUnitKey, pyAny(v))
+					initial = pyval.DictOf(suggestedUnitKey, pyval.Ptr(v))
 				}
 			}
 		}

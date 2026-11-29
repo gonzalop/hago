@@ -182,20 +182,13 @@ func boolPtrEq(a, b *bool) bool {
 func issueEqual(a, b *IssueEntry) bool {
 	return a.Active == b.Active && strEq(a.BreaksInHAVersion, b.BreaksInHAVersion) &&
 		strEq(a.ConfigEntryID, b.ConfigEntryID) && strEq(a.ConfigSubentryID, b.ConfigSubentryID) &&
-		a.Created.Equal(b.Created) && jsonEqual(nilDict(a.Data), nilDict(b.Data)) &&
+		a.Created.Equal(b.Created) && jsonEqual(a.Data.OrNone(), b.Data.OrNone()) &&
 		strEq(a.DismissedVersion, b.DismissedVersion) && a.Domain == b.Domain &&
 		boolPtrEq(a.IsFixable, b.IsFixable) && a.IsPersistent == b.IsPersistent &&
 		strEq(a.IssueDomain, b.IssueDomain) && a.IssueID == b.IssueID &&
 		strEq(a.LearnMoreURL, b.LearnMoreURL) && strEq(a.Severity, b.Severity) &&
 		strEq(a.TranslationKey, b.TranslationKey) &&
-		jsonEqual(nilDict(a.TranslationPlaceholders), nilDict(b.TranslationPlaceholders))
-}
-
-func nilDict(d *pyval.Dict) any {
-	if d == nil {
-		return nil
-	}
-	return d
+		jsonEqual(a.TranslationPlaceholders.OrNone(), b.TranslationPlaceholders.OrNone())
 }
 
 // Refresh is a refresh of async_refresh_issues that create runs inside:
@@ -358,10 +351,10 @@ func (ir *IssueRegistry) decode(data any) error {
 // ToJSON is IssueEntry.to_json.
 func (e *IssueEntry) ToJSON() *pyval.Dict {
 	d := pyval.DictOf(
-		"config_entry_id", nullable(e.ConfigEntryID),
-		"config_subentry_id", nullable(e.ConfigSubentryID),
+		"config_entry_id", pyval.Ptr(e.ConfigEntryID),
+		"config_subentry_id", pyval.Ptr(e.ConfigSubentryID),
 		"created", isoTime(e.Created),
-		"dismissed_version", nullable(e.DismissedVersion),
+		"dismissed_version", pyval.Ptr(e.DismissedVersion),
 		"domain", e.Domain,
 		"is_persistent", e.IsPersistent,
 		"issue_id", e.IssueID,
@@ -374,14 +367,14 @@ func (e *IssueEntry) ToJSON() *pyval.Dict {
 		fixable = *e.IsFixable
 	}
 	for _, kv := range [][2]any{
-		{"breaks_in_ha_version", nullable(e.BreaksInHAVersion)},
-		{"data", nilDict(e.Data)},
+		{"breaks_in_ha_version", pyval.Ptr(e.BreaksInHAVersion)},
+		{"data", e.Data.OrNone()},
 		{"is_fixable", fixable},
-		{"issue_domain", nullable(e.IssueDomain)},
-		{"learn_more_url", nullable(e.LearnMoreURL)},
-		{"severity", nullable(e.Severity)},
-		{"translation_key", nullable(e.TranslationKey)},
-		{"translation_placeholders", nilDict(e.TranslationPlaceholders)},
+		{"issue_domain", pyval.Ptr(e.IssueDomain)},
+		{"learn_more_url", pyval.Ptr(e.LearnMoreURL)},
+		{"severity", pyval.Ptr(e.Severity)},
+		{"translation_key", pyval.Ptr(e.TranslationKey)},
+		{"translation_placeholders", e.TranslationPlaceholders.OrNone()},
 	} {
 		_ = d.Set(kv[0], kv[1])
 	}

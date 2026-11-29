@@ -83,9 +83,9 @@ func (r *Recorder) ListStatisticIDs(ctx context.Context, statisticIDs []string, 
 	out := pyval.NewList()
 	add := func(m StatisticMetaData, display *string) {
 		out.Items = append(out.Items, pyval.DictOf("statistic_id", m.StatisticID, "display_unit_of_measurement",
-			strOrNone(display), "has_mean", m.MeanType == MeanArithmetic, "mean_type", int64(m.MeanType),
-			"has_sum", m.HasSum, "name", strOrNone(m.Name), "source", m.Source,
-			"statistics_unit_of_measurement", strOrNone(m.Unit), "unit_class", strOrNone(m.UnitClass)))
+			pyval.Ptr(display), "has_mean", m.MeanType == MeanArithmetic, "mean_type", int64(m.MeanType),
+			"has_sum", m.HasSum, "name", pyval.Ptr(m.Name), "source", m.Source,
+			"statistics_unit_of_measurement", pyval.Ptr(m.Unit), "unit_class", pyval.Ptr(m.UnitClass)))
 	}
 	for _, e := range sortedMeta(meta) {
 		add(e.Meta, r.DisplayUnit(e.Meta.StatisticID, e.Meta.UnitClass, e.Meta.Unit))
@@ -374,7 +374,7 @@ func (r *Recorder) StatisticDuringPeriod(ctx context.Context, start, end *time.T
 			}
 		}
 		if types&TypeMax != 0 {
-			_ = result.Set("max", floatOrNone(acc.max))
+			_ = result.Set("max", pyval.Ptr(acc.max))
 		}
 		if types&TypeMean != 0 {
 			var mean *float64
@@ -390,10 +390,10 @@ func (r *Recorder) StatisticDuringPeriod(ctx context.Context, start, end *time.T
 					mean = &m
 				}
 			}
-			_ = result.Set("mean", floatOrNone(mean))
+			_ = result.Set("mean", pyval.Ptr(mean))
 		}
 		if types&TypeMin != 0 {
-			_ = result.Set("min", floatOrNone(acc.min))
+			_ = result.Set("min", pyval.Ptr(acc.min))
 		}
 	}
 	if types&TypeChange != 0 {
@@ -412,7 +412,7 @@ func (r *Recorder) StatisticDuringPeriod(ctx context.Context, start, end *time.T
 			c := *newestSum - *oldestSum
 			change = &c
 		}
-		_ = result.Set("change", floatOrNone(change))
+		_ = result.Set("change", pyval.Ptr(change))
 	}
 	conv := r.displayConverter(meta.Meta, requested)
 	if conv == nil {
@@ -430,19 +430,12 @@ func (r *Recorder) StatisticDuringPeriod(ctx context.Context, start, end *time.T
 		} else if f != nil {
 			f = conv(f)
 		}
-		_ = out.Set(k, floatOrNone(f))
+		_ = out.Set(k, pyval.Ptr(f))
 	}
 	return out, nil
 }
 
 func tp0() *float64 { z := 0.0; return &z }
-
-func floatOrNone(f *float64) any {
-	if f == nil {
-		return nil
-	}
-	return *f
-}
 
 // convertChange is _convert_change: a change does not get the
 // converter's offset (10 °C more is 18 °F more).
@@ -668,7 +661,7 @@ func (r *Recorder) runUpdateStatisticsMetadata(t updateStatisticsMetadataTask) {
 	if t.updateUnit {
 		_, err := r.inTx(func(tx *sql.Tx) (bool, error) {
 			_, err := tx.ExecContext(r.ctx, "UPDATE statistics_meta SET unit_of_measurement=?, unit_class=? WHERE "+
-				"statistics_meta.statistic_id = ?", strArg(t.unit), strArg(t.unitClass), t.id)
+				"statistics_meta.statistic_id = ?", pyval.Ptr(t.unit), pyval.Ptr(t.unitClass), t.id)
 			return true, err
 		})
 		if err != nil {
@@ -830,8 +823,8 @@ func (r *Recorder) runImportStatistics(t importStatisticsTask) bool {
 				lastReset = ts(*s.LastReset)
 			}
 			if _, err := tx.ExecContext(r.ctx, "UPDATE "+table+" SET mean=?, min=?, max=?, last_reset_ts=?, state=?, sum=? "+
-				"WHERE "+table+".id = ?", floatArg(s.Mean), floatArg(s.Min), floatArg(s.Max), lastReset, floatArg(s.State),
-				floatArg(s.Sum), id); err != nil {
+				"WHERE "+table+".id = ?", pyval.Ptr(s.Mean), pyval.Ptr(s.Min), pyval.Ptr(s.Max), lastReset, pyval.Ptr(s.State),
+				pyval.Ptr(s.Sum), id); err != nil {
 				return false, err
 			}
 		}
@@ -964,7 +957,7 @@ func (r *Recorder) runChangeStatisticsUnit(t changeStatisticsUnitTask) {
 			}
 		}
 		_, err = tx.ExecContext(r.ctx, "UPDATE statistics_meta SET unit_of_measurement=?, unit_class=? WHERE "+
-			"statistics_meta.statistic_id = ?", strArg(t.new), strArg(m.Meta.UnitClass), t.id)
+			"statistics_meta.statistic_id = ?", pyval.Ptr(t.new), pyval.Ptr(m.Meta.UnitClass), t.id)
 		return true, err
 	})
 	if err != nil {
@@ -1003,7 +996,7 @@ func convertTable(ctx context.Context, tx *sql.Tx, table string, metadataID int6
 			if f != nil {
 				f = conv(f)
 			}
-			args = append(args, floatArg(f))
+			args = append(args, pyval.Ptr(f))
 		}
 		if _, err := tx.ExecContext(ctx, "UPDATE "+table+" SET mean=?, min=?, max=?, state=?, sum=? WHERE "+table+".id = ?",
 			append(args, x.id)...); err != nil {

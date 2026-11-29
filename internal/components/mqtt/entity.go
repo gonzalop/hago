@@ -1091,7 +1091,7 @@ func (e *mqttEntity) discoveryCallback(p *discoveryPayload) {
 			if b.Attr.UniqueID == nil || e.deviceSpecs(e.conf) == nil {
 				e.m.log.Error(fmt.Sprintf("Discovery migration is not possible for for entity %s on topic %s. A unique_id and device "+
 					"context is required, got unique_id: %s, device: %s", b.EntityID(), e.disc.topic,
-					pyval.Repr(pyStrPtr(b.Attr.UniqueID)), pyval.Repr(deviceRepr(e.deviceSpecs(e.conf)))))
+					pyval.Repr(pyval.Ptr(b.Attr.UniqueID)), pyval.Repr(e.deviceSpecs(e.conf).OrNone())))
 				action = e.sendDone
 				return
 			}
@@ -1248,20 +1248,6 @@ func (e *mqttEntity) deviceInfoUpdate(conf *pyval.Dict) {
 // Helpers.
 
 func ptrEq(a, b *string) bool { return a == b || (a != nil && b != nil && *a == *b) }
-
-func pyStrPtr(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
-
-func deviceRepr(d *pyval.Dict) any {
-	if d == nil {
-		return nil
-	}
-	return d
-}
 
 func optStr(d *pyval.Dict, key string) *string {
 	v, ok := d.GetStr(key)

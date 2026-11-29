@@ -156,19 +156,6 @@ func (hi *history) mayHaveChangesAfter(ids []string, start time.Time, noAttribut
 	return false
 }
 
-func strList(v any) []string {
-	l, _ := v.(*pyval.List)
-	if l == nil {
-		return nil
-	}
-	out := make([]string, 0, len(l.Items))
-	for _, x := range l.Items {
-		s, _ := x.(string)
-		out = append(out, s)
-	}
-	return out
-}
-
 type options struct {
 	includeStart, sigOnly, minimal, noAttributes bool
 }
@@ -207,7 +194,7 @@ func (hi *history) handleDuringPeriod(c *wsapi.Conn, m *wsapi.Msg) error {
 		c.SendResult(m.ID, pyval.NewDict())
 		return nil
 	}
-	ids := strList(m.Get("entity_ids"))
+	ids := pyval.Strings(m.Get("entity_ids"))
 	if !hi.validIDs(ids) {
 		c.SendError(m.ID, "invalid_entity_ids", "Invalid entity_ids")
 		return nil
@@ -353,7 +340,7 @@ func (hi *history) handleStream(c *wsapi.Conn, m *wsapi.Msg) error {
 			return nil
 		}
 	}
-	ids := strList(m.Get("entity_ids"))
+	ids := pyval.Strings(m.Get("entity_ids"))
 	if !hi.validIDs(ids) {
 		c.SendError(id, "invalid_entity_ids", "Invalid entity_ids")
 		return nil

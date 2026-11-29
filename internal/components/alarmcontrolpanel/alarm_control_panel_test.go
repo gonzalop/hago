@@ -47,27 +47,27 @@ func (g *goldenAlarm) call(method string, p *pyval.Dict) error {
 }
 
 func (g *goldenAlarm) AlarmDisarm(_ context.Context, code *string) error {
-	return g.call("async_alarm_disarm", pyval.DictOf(AttrCode, optStr(code)))
+	return g.call("async_alarm_disarm", pyval.DictOf(AttrCode, pyval.Ptr(code)))
 }
 
 func (g *goldenAlarm) AlarmArmHome(_ context.Context, code *string) error {
-	return g.call("async_alarm_arm_home", pyval.DictOf(AttrCode, optStr(code)))
+	return g.call("async_alarm_arm_home", pyval.DictOf(AttrCode, pyval.Ptr(code)))
 }
 
 func (g *goldenAlarm) AlarmArmAway(_ context.Context, code *string) error {
-	return g.call("async_alarm_arm_away", pyval.DictOf(AttrCode, optStr(code)))
+	return g.call("async_alarm_arm_away", pyval.DictOf(AttrCode, pyval.Ptr(code)))
 }
 
 func (g *goldenAlarm) AlarmArmNight(_ context.Context, code *string) error {
-	return g.call("async_alarm_arm_night", pyval.DictOf(AttrCode, optStr(code)))
+	return g.call("async_alarm_arm_night", pyval.DictOf(AttrCode, pyval.Ptr(code)))
 }
 
 func (g *goldenAlarm) AlarmArmVacation(_ context.Context, code *string) error {
-	return g.call("async_alarm_arm_vacation", pyval.DictOf(AttrCode, optStr(code)))
+	return g.call("async_alarm_arm_vacation", pyval.DictOf(AttrCode, pyval.Ptr(code)))
 }
 
 func (g *goldenAlarm) AlarmArmCustomBypass(_ context.Context, code *string) error {
-	return g.call("async_alarm_arm_custom_bypass", pyval.DictOf(AttrCode, optStr(code)))
+	return g.call("async_alarm_arm_custom_bypass", pyval.DictOf(AttrCode, pyval.Ptr(code)))
 }
 
 func (g *goldenAlarm) AlarmTrigger(_ context.Context, code *string) error {

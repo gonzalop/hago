@@ -268,14 +268,14 @@ func (e *mqttFan) directionReceived(msg receiveMessage) error {
 // prepareSubscribeTopics is _prepare_subscribe_topics.
 func (e *mqttFan) prepareSubscribeTopics() map[string]subSpec {
 	out := map[string]subSpec{}
-	e.addSubscription(out, "state_topic", e.stateReceived, func() any { return optBool(e.AttrIsOn) })
-	e.addSubscription(out, "percentage_state_topic", e.percentageReceived, func() any { return ptrAny(e.AttrPercentage) })
-	e.addSubscription(out, "preset_mode_state_topic", e.presetModeReceived, func() any { return ptrAny(e.AttrPresetMode) })
-	e.addSubscription(out, "oscillation_state_topic", e.oscillationReceived, func() any { return optBool(e.AttrOscillating) })
+	e.addSubscription(out, "state_topic", e.stateReceived, func() any { return pyval.Ptr(e.AttrIsOn) })
+	e.addSubscription(out, "percentage_state_topic", e.percentageReceived, func() any { return pyval.Ptr(e.AttrPercentage) })
+	e.addSubscription(out, "preset_mode_state_topic", e.presetModeReceived, func() any { return pyval.Ptr(e.AttrPresetMode) })
+	e.addSubscription(out, "oscillation_state_topic", e.oscillationReceived, func() any { return pyval.Ptr(e.AttrOscillating) })
 	if _, ok := out["oscillation_state_topic"]; ok {
 		e.AttrOscillating = new(false)
 	}
-	e.addSubscription(out, "direction_state_topic", e.directionReceived, func() any { return ptrAny(e.AttrCurrentDirection) })
+	e.addSubscription(out, "direction_state_topic", e.directionReceived, func() any { return pyval.Ptr(e.AttrCurrentDirection) })
 	return out
 }
 

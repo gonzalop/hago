@@ -503,7 +503,7 @@ func (m *Manager) ValidateRefreshToken(rt *RefreshToken, remoteIP *string) error
 	p := m.credentialsProvider(rt.Credential)
 	if p == nil {
 		return &ErrInvalidAuth{Msg: fmt.Sprintf("Auth provider %s, %s not available",
-			rt.Credential.AuthProviderType, pyval.Repr(nstr(rt.Credential.AuthProviderID)))}
+			rt.Credential.AuthProviderType, pyval.Repr(pyval.Ptr(rt.Credential.AuthProviderID)))}
 	}
 	return p.ValidateRefreshToken(rt, remoteIP)
 }

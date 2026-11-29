@@ -337,9 +337,9 @@ func (fr *FloorRegistry) dataToSave() any {
 			level = *e.Level
 		}
 		floors.Items = append(floors.Items, pyval.DictOf(
-			"aliases", strList(e.Aliases),
+			"aliases", pyval.StrList(e.Aliases),
 			"floor_id", e.FloorID,
-			"icon", nullable(e.Icon),
+			"icon", pyval.Ptr(e.Icon),
 			"level", level,
 			"name", e.Name,
 			"created_at", isoTime(e.CreatedAt),

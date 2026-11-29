@@ -421,13 +421,6 @@ func optStr(v any) *string {
 	return nil
 }
 
-func strOrNone(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
-
 // dataToSave is Config._async_store's payload.
 func (c *Config) dataToSave() *pyval.Dict {
 	c.mu.RLock()
@@ -439,10 +432,10 @@ func (c *Config) dataToSave() *pyval.Dict {
 		"unit_system_v2", c.units.Name,
 		"location_name", c.locationName,
 		"time_zone", c.timeZone,
-		"external_url", strOrNone(c.externalURL),
-		"internal_url", strOrNone(c.internalURL),
+		"external_url", pyval.Ptr(c.externalURL),
+		"internal_url", pyval.Ptr(c.internalURL),
 		"currency", c.currency,
-		"country", strOrNone(c.country),
+		"country", pyval.Ptr(c.country),
 		"language", c.language,
 		"radius", c.radius,
 	)
@@ -500,12 +493,12 @@ func (c *Config) AsDict() *pyval.Dict {
 		"components", pyval.NewList(compList...),
 		"config_dir", c.hass.ConfigDir,
 		"config_source", string(c.source),
-		"country", strOrNone(c.country),
+		"country", pyval.Ptr(c.country),
 		"currency", c.currency,
 		"debug", c.debug,
 		"elevation", c.elevation,
-		"external_url", strOrNone(c.externalURL),
-		"internal_url", strOrNone(c.internalURL),
+		"external_url", pyval.Ptr(c.externalURL),
+		"internal_url", pyval.Ptr(c.internalURL),
 		"language", c.language,
 		"latitude", c.latitude,
 		"location_name", c.locationName,

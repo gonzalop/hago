@@ -107,18 +107,7 @@ func errNoOptions() error {
 
 // CapabilityAttributes is {"options": options}.
 func (e *Entity) CapabilityAttributes() *pyval.Dict {
-	return pyval.DictOf(AttrOptions, optionsList(e.props().Options()))
-}
-
-func optionsList(o []string) any {
-	if o == nil {
-		return nil
-	}
-	l := pyval.NewList()
-	for _, s := range o {
-		l.Items = append(l.Items, s)
-	}
-	return l
+	return pyval.DictOf(AttrOptions, pyval.OptStrList(e.props().Options()))
 }
 
 // State is the current option when it is one of the options (final). An

@@ -200,13 +200,6 @@ func (f *Frontend) panelIndex(urlPath string) int {
 	return -1
 }
 
-func optStr(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
-
 //go:fix inline
 
 // response is Panel.to_response.
@@ -216,9 +209,9 @@ func (p *Panel) response(override *pyval.Dict) *pyval.Dict {
 		conf = p.Config
 	}
 	d := pyval.DictOf(
-		"component_name", p.ComponentName, "icon", optStr(p.Icon), "title", optStr(p.Title),
+		"component_name", p.ComponentName, "icon", pyval.Ptr(p.Icon), "title", pyval.Ptr(p.Title),
 		"default_visible", p.DefaultVisible, "config", conf, "url_path", p.URLPath,
-		"require_admin", p.RequireAdmin, "config_panel_domain", optStr(p.ConfigPanelDomain),
+		"require_admin", p.RequireAdmin, "config_panel_domain", pyval.Ptr(p.ConfigPanelDomain),
 		"show_in_sidebar", p.ShowInSidebar,
 	)
 	if override != nil {

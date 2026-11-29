@@ -251,7 +251,7 @@ func (x *coverExtraData) AsDict() *pyval.Dict {
 // ExtraRestoreStateData implements entity.ExtraRestoreStater.
 func (c *Cover) ExtraRestoreStateData() (entity.ExtraStoredData, error) {
 	return &coverExtraData{[]any{c.AttrCurrentCoverPosition, c.AttrCurrentCoverTiltPosition,
-		optPtr(c.AttrIsOpening), optPtr(c.AttrIsClosing)}}, nil
+		pyval.Ptr(c.AttrIsOpening), pyval.Ptr(c.AttrIsClosing)}}, nil
 }
 
 func (c *Cover) restoredSet() bool                      { return c.AttrCurrentCoverPosition != nil }

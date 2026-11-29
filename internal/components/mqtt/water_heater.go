@@ -214,13 +214,13 @@ func (w *mqttWaterHeater) floatReceived(tplName, name string, set func(*float64)
 // prepareSubscribeTopics is _prepare_subscribe_topics.
 func (w *mqttWaterHeater) prepareSubscribeTopics() map[string]subSpec {
 	out := map[string]subSpec{}
-	w.addSubscription(out, "mode_state_topic", w.currentModeReceived, func() any { return ptrAny(w.AttrCurrentOperation) })
+	w.addSubscription(out, "mode_state_topic", w.currentModeReceived, func() any { return pyval.Ptr(w.AttrCurrentOperation) })
 	w.addSubscription(out, "current_temperature_topic",
 		w.floatReceived("current_temperature_template", "current temperature", func(v *float64) { w.AttrNativeCurrentTemperature = v }),
-		func() any { return ptrAny(w.AttrNativeCurrentTemperature) })
+		func() any { return pyval.Ptr(w.AttrNativeCurrentTemperature) })
 	w.addSubscription(out, "temperature_state_topic",
 		w.floatReceived("temperature_state_template", "target temperature", func(v *float64) { w.AttrNativeTargetTemperature = v }),
-		func() any { return ptrAny(w.AttrNativeTargetTemperature) })
+		func() any { return pyval.Ptr(w.AttrNativeTargetTemperature) })
 	return out
 }
 

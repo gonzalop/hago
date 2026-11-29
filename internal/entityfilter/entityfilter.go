@@ -139,19 +139,6 @@ func Translate(pat string) string {
 	return b.String()
 }
 
-func stringsOf(v any) []string {
-	l, _ := v.(*pyval.List)
-	if l == nil {
-		return nil
-	}
-	out := make([]string, 0, len(l.Items))
-	for _, x := range l.Items {
-		s, _ := x.(string)
-		out = append(out, s)
-	}
-	return out
-}
-
 var strList = schema.All(schema.EnsureList, schema.ListOf(schema.String))
 
 // InnerFields are INCLUDE_EXCLUDE_FILTER_SCHEMA_INNER's keys.
@@ -184,7 +171,7 @@ func ConfigFromIncludeExclude(d *pyval.Dict) Config {
 			return nil
 		}
 		v, _ := sd.GetStr(key)
-		return stringsOf(v)
+		return pyval.Strings(v)
 	}
 	return Config{
 		IncludeDomains: part("include", "domains"), IncludeGlobs: part("include", "entity_globs"),

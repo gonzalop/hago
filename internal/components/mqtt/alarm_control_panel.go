@@ -122,13 +122,6 @@ func isPythonDigits(s string) bool {
 	return true
 }
 
-func strOrNil(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
-
 func (a *mqttAlarm) messageReceived(msg receiveMessage) error {
 	p, err := a.tpl.render(msg.Payload, sentinelNone)
 	if err != nil {
@@ -153,7 +146,7 @@ func (a *mqttAlarm) messageReceived(msg receiveMessage) error {
 
 func (a *mqttAlarm) prepareSubscribeTopics() map[string]subSpec {
 	out := map[string]subSpec{}
-	a.addSubscription(out, "state_topic", a.messageReceived, func() any { return strOrNil(a.AttrAlarmState) })
+	a.addSubscription(out, "state_topic", a.messageReceived, func() any { return pyval.Ptr(a.AttrAlarmState) })
 	return out
 }
 
@@ -193,7 +186,7 @@ func (a *mqttAlarm) command(ctx context.Context, reqKey, payloadKey, state strin
 		return nil
 	}
 	action := getStr(conf, payloadKey, "")
-	payload, err := cmd.renderVars(nil, map[string]any{"action": action, "code": strOrNil(code)})
+	payload, err := cmd.renderVars(nil, map[string]any{"action": action, "code": pyval.Ptr(code)})
 	if err != nil {
 		return err
 	}

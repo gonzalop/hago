@@ -208,7 +208,7 @@ func (g *Groups) processConfig(ctx context.Context, conf *pyval.Dict) error {
 			icon = &s
 		}
 		all, _ := c.GetStr("all")
-		entities = append(entities, g.newGroup(name, strs(ids), icon, all == true, objectID, false))
+		entities = append(entities, g.newGroup(name, pyval.Strings(ids), icon, all == true, objectID, false))
 	}
 	if len(entities) == 0 {
 		return nil
@@ -498,18 +498,6 @@ func (g *Groups) create(ctx context.Context, name string, ids []string, icon *st
 	return g.comp.AddEntities(ctx, []entity.Entity{e}, false)
 }
 
-func strs(v any) []string {
-	l, _ := v.(*pyval.List)
-	if l == nil {
-		return nil
-	}
-	out := make([]string, len(l.Items))
-	for i, it := range l.Items {
-		out[i] = it.(string)
-	}
-	return out
-}
-
 func (g *Groups) registerServices() {
 	h := g.m.Hass()
 	f, opt, ex := schema.F, schema.Optional, schema.Exclusive
@@ -556,10 +544,10 @@ func (g *Groups) groupsService(ctx context.Context, call *core.ServiceCall) erro
 
 	if call.Service == "set" && e == nil {
 		var ids []string
-		if v, _ := get("entities"); len(strs(v)) > 0 {
-			ids = strs(v)
-		} else if v, _ := get("add_entities"); len(strs(v)) > 0 {
-			ids = strs(v)
+		if v, _ := get("entities"); len(pyval.Strings(v)) > 0 {
+			ids = pyval.Strings(v)
+		} else if v, _ := get("add_entities"); len(pyval.Strings(v)) > 0 {
+			ids = pyval.Strings(v)
 		}
 		name := objectID
 		if v, ok := get("name"); ok {
@@ -589,14 +577,14 @@ func (g *Groups) groupsService(ctx context.Context, call *core.ServiceCall) erro
 		return t
 	}
 	if v, ok := get("add_entities"); ok {
-		e.updateTracked(union(tracking(), strs(v)))
+		e.updateTracked(union(tracking(), pyval.Strings(v)))
 	}
 	if v, ok := get("remove_entities"); ok {
-		drop := strs(v)
+		drop := pyval.Strings(v)
 		e.updateTracked(slices.DeleteFunc(tracking(), func(id string) bool { return slices.Contains(drop, id) }))
 	}
 	if v, ok := get("entities"); ok {
-		e.updateTracked(strs(v))
+		e.updateTracked(pyval.Strings(v))
 	}
 	needUpdate := false
 	e.Mutate(func() {

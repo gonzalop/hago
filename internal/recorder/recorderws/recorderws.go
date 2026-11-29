@@ -146,19 +146,6 @@ func strPtr(v any) *string {
 	return nil
 }
 
-func strList(v any) []string {
-	l, _ := v.(*pyval.List)
-	if l == nil {
-		return nil
-	}
-	out := make([]string, 0, len(l.Items))
-	for _, x := range l.Items {
-		s, _ := x.(string)
-		out = append(out, s)
-	}
-	return out
-}
-
 func numPtr(d *pyval.Dict, key string) *float64 {
 	v, ok := d.GetStr(key)
 	if !ok {
@@ -336,7 +323,7 @@ func (a *api) getEntityOptions(c *wsapi.Conn, m *wsapi.Msg) error {
 func (a *api) statisticDuringPeriod(c *wsapi.Conn, m *wsapi.Msg) error {
 	start, end := a.resolvePeriod(m)
 	res, err := a.r.StatisticDuringPeriod(context.Background(), start, end, m.Str("statistic_id"),
-		recorder.ParseTypes(strList(m.Get("types"))), unitsOf(m.Get("units")))
+		recorder.ParseTypes(pyval.Strings(m.Get("types"))), unitsOf(m.Get("units")))
 	if err != nil {
 		return err
 	}
@@ -364,10 +351,10 @@ func (a *api) statisticsDuringPeriod(c *wsapi.Conn, m *wsapi.Msg) error {
 	}
 	names := []string{"change", "last_reset", "max", "mean", "min", "state", "sum"}
 	if m.Has("types") {
-		names = strList(m.Get("types"))
+		names = pyval.Strings(m.Get("types"))
 	}
 	types := recorder.ParseTypes(names)
-	order, res, err := a.r.StatisticsDuringPeriod(context.Background(), start, end, strList(m.Get("statistic_ids")),
+	order, res, err := a.r.StatisticsDuringPeriod(context.Background(), start, end, pyval.Strings(m.Get("statistic_ids")),
 		m.Str("period"), unitsOf(m.Get("units")), types)
 	if err != nil {
 		return err
@@ -404,7 +391,7 @@ func (a *api) listStatisticIDs(c *wsapi.Conn, m *wsapi.Msg) error {
 }
 
 func (a *api) getStatisticsMetadata(c *wsapi.Conn, m *wsapi.Msg) error {
-	ids := strList(m.Get("statistic_ids"))
+	ids := pyval.Strings(m.Get("statistic_ids"))
 	if len(ids) == 0 {
 		ids = nil
 	}
@@ -456,7 +443,7 @@ func (a *api) clearStatistics(c *wsapi.Conn, m *wsapi.Msg) error {
 		start, end = &s, &e
 	}
 	done := make(chan struct{})
-	a.r.ClearStatistics(strList(m.Get("statistic_ids")), start, end, func() { close(done) })
+	a.r.ClearStatistics(pyval.Strings(m.Get("statistic_ids")), start, end, func() { close(done) })
 	wait(c, m.ID, done, "clear_statistics")
 	return nil
 }

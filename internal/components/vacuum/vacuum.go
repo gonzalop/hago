@@ -205,17 +205,6 @@ func (e *Entity) features(v Vacuum) int64 {
 	return 0
 }
 
-func optList(items []string) any {
-	if items == nil {
-		return nil
-	}
-	l := pyval.NewList()
-	for _, s := range items {
-		l.Items = append(l.Items, s)
-	}
-	return l
-}
-
 func fanSpeedVal(v any) any {
 	if p, ok := v.(*string); ok {
 		if p == nil {
@@ -232,7 +221,7 @@ func (e *Entity) CapabilityAttributes() *pyval.Dict {
 	if e.features(v)&FeatureFanSpeed == 0 {
 		return nil
 	}
-	return pyval.DictOf(AttrFanSpeedList, optList(v.FanSpeedList()))
+	return pyval.DictOf(AttrFanSpeedList, pyval.OptStrList(v.FanSpeedList()))
 }
 
 // StateAttributes implements entity.Entity (final).

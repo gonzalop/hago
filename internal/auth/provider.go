@@ -31,7 +31,7 @@ func (k ProviderKey) String() string {
 func (k ProviderKey) equal(o ProviderKey) bool { return k.Type == o.Type && strEqual(k.ID, o.ID) }
 
 // Py is the handler tuple as JSON: [type, id].
-func (k ProviderKey) Py() any { return pyval.NewList(k.Type, nstr(k.ID)) }
+func (k ProviderKey) Py() any { return pyval.NewList(k.Type, pyval.Ptr(k.ID)) }
 
 // FlowContext is AuthFlowContext.
 type FlowContext struct {

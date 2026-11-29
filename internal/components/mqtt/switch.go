@@ -92,7 +92,7 @@ func (s *mqttSwitch) stateReceived(msg receiveMessage) error {
 // prepareSubscribeTopics is _prepare_subscribe_topics.
 func (s *mqttSwitch) prepareSubscribeTopics() map[string]subSpec {
 	out := map[string]subSpec{}
-	s.addSubscription(out, "state_topic", s.stateReceived, func() any { return optBool(s.AttrIsOn) })
+	s.addSubscription(out, "state_topic", s.stateReceived, func() any { return pyval.Ptr(s.AttrIsOn) })
 	if len(out) == 0 {
 		s.optimistic = true
 	}

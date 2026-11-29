@@ -243,7 +243,7 @@ func (v *mqttValve) prepareSubscribeTopics() map[string]subSpec {
 		if v.AttrCurrentValvePosition != nil {
 			pos = *v.AttrCurrentValvePosition
 		}
-		return []any{pos, optBool(v.AttrIsClosed), optBool(v.AttrIsClosing), optBool(v.AttrIsOpening)}
+		return []any{pos, pyval.Ptr(v.AttrIsClosed), pyval.Ptr(v.AttrIsClosing), pyval.Ptr(v.AttrIsOpening)}
 	})
 	return out
 }

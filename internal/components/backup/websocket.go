@@ -53,17 +53,10 @@ func eventToPy(ev *ManagerEvent) any {
 	}
 	return pyval.DictOf(
 		"manager_state", string(ev.ManagerState),
-		"reason", optStrPtrAny(ev.Reason),
-		"stage", optStrPtrAny(ev.Stage),
-		"state", optStrPtrAny(ev.State),
+		"reason", pyval.Ptr(ev.Reason),
+		"stage", pyval.Ptr(ev.Stage),
+		"state", pyval.Ptr(ev.State),
 	)
-}
-
-func optStrPtrAny(p *string) any {
-	if p == nil {
-		return nil
-	}
-	return *p
 }
 
 func agentErrorsToPy(errs map[string]error) (*pyval.Dict, *pyval.Dict) {
@@ -100,20 +93,6 @@ func backupListToPy(all map[string]*ManagerBackup) *pyval.List {
 func optStrOrNil(v any) string {
 	s, _ := v.(string)
 	return s
-}
-
-func strSliceFromPy(v any) []string {
-	l, ok := v.(*pyval.List)
-	if !ok {
-		return nil
-	}
-	out := make([]string, 0, len(l.Items))
-	for _, it := range l.Items {
-		if s, ok := it.(string); ok {
-			out = append(out, s)
-		}
-	}
-	return out
 }
 
 func folderSliceFromPy(v any) []Folder {
@@ -230,10 +209,10 @@ func RegisterWebSocketCommands(m *Manager, ws *wsapi.API) {
 				"agent_errors", errMap,
 				"agent_error_translations", trMap,
 				"backups", backupListToPy(backups),
-				"last_attempted_automatic_backup", optStrPtrAny(cfg.LastAttemptedAutomaticBackup),
-				"last_completed_automatic_backup", optStrPtrAny(cfg.LastCompletedAutomaticBackup),
+				"last_attempted_automatic_backup", pyval.Ptr(cfg.LastAttemptedAutomaticBackup),
+				"last_completed_automatic_backup", pyval.Ptr(cfg.LastCompletedAutomaticBackup),
 				"last_action_event", eventToPy(m.LastActionEvent()),
-				"next_automatic_backup", optStrPtrAny(nextAuto),
+				"next_automatic_backup", pyval.Ptr(nextAuto),
 				"next_automatic_backup_additional", nextAdditional,
 				"state", string(m.State()),
 			))
@@ -367,8 +346,8 @@ func RegisterWebSocketCommands(m *Manager, ws *wsapi.API) {
 			includeDB, _ := msg.Get("include_database").(bool)
 			includeHA, _ := msg.Get("include_homeassistant").(bool)
 			nb, err := m.InitiateBackup(CreateBackupParams{
-				AgentIDs:             strSliceFromPy(msg.Get("agent_ids")),
-				IncludeAddons:        strSliceFromPy(msg.Get("include_addons")),
+				AgentIDs:             pyval.Strings(msg.Get("agent_ids")),
+				IncludeAddons:        pyval.Strings(msg.Get("include_addons")),
 				IncludeAllAddons:     includeAllAddons,
 				IncludeDatabase:      includeDB,
 				IncludeFolders:       folderSliceFromPy(msg.Get("include_folders")),
@@ -455,7 +434,7 @@ func RegisterWebSocketCommands(m *Manager, ws *wsapi.API) {
 			cfg := m.Config.Data()
 			d := jsonToPy(cfg).(*pyval.Dict)
 			nextAuto, nextAdditional := m.NextAutomaticBackup()
-			_ = d.Set("next_automatic_backup", optStrPtrAny(nextAuto))
+			_ = d.Set("next_automatic_backup", pyval.Ptr(nextAuto))
 			_ = d.Set("next_automatic_backup_additional", nextAdditional)
 			c.SendResult(msg.ID, pyval.DictOf("config", d))
 			return nil
@@ -541,13 +520,13 @@ func applyConfigUpdateMsg(d *ConfigData, msg *wsapi.Msg) {
 	if msg.Has("create_backup") {
 		if cbDict, ok := msg.Get("create_backup").(*pyval.Dict); ok {
 			if v, ok := cbDict.GetStr("agent_ids"); ok {
-				d.CreateBackup.AgentIDs = strSliceFromPy(v)
+				d.CreateBackup.AgentIDs = pyval.Strings(v)
 			}
 			if v, ok := cbDict.GetStr("include_addons"); ok {
 				if v == nil {
 					d.CreateBackup.IncludeAddons = nil
 				} else {
-					d.CreateBackup.IncludeAddons = strSliceFromPy(v)
+					d.CreateBackup.IncludeAddons = pyval.Strings(v)
 				}
 			}
 			if v, ok := cbDict.GetStr("include_all_addons"); ok {
@@ -583,7 +562,7 @@ func applyConfigUpdateMsg(d *ConfigData, msg *wsapi.Msg) {
 	if msg.Has("schedule") {
 		if sd, ok := msg.Get("schedule").(*pyval.Dict); ok {
 			if v, ok := sd.GetStr("days"); ok {
-				rawDays := strSliceFromPy(v)
+				rawDays := pyval.Strings(v)
 				days := make([]Day, len(rawDays))
 				for i, s := range rawDays {
 					days[i] = Day(s)

@@ -646,20 +646,13 @@ func deriveObjectIDs(internalSuggested *string, pr props, p *Platform, fallback 
 		if pr.uniqueID != nil && (obj == nil || *obj == "") {
 			obj = new(p.data.PlatformName + "_" + *pr.uniqueID)
 		}
-		s := *ns + " " + pyval.Str(derefAny(obj))
+		s := *ns + " " + pyval.Str(pyval.Ptr(obj))
 		obj = &s
 	}
 	if isBase {
 		return nil, obj
 	}
 	return obj, nil
-}
-
-func derefAny(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
 }
 
 func (b *Base) abortAdd() {

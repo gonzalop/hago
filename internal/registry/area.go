@@ -441,15 +441,15 @@ func (ar *AreaRegistry) dataToSave() any {
 	for _, id := range ar.order {
 		e := ar.areas[id]
 		areas.Items = append(areas.Items, pyval.DictOf(
-			"aliases", strList(e.Aliases),
-			"floor_id", nullable(e.FloorID),
-			"humidity_entity_id", nullable(e.HumidityEntityID),
-			"icon", nullable(e.Icon),
+			"aliases", pyval.StrList(e.Aliases),
+			"floor_id", pyval.Ptr(e.FloorID),
+			"humidity_entity_id", pyval.Ptr(e.HumidityEntityID),
+			"icon", pyval.Ptr(e.Icon),
 			"id", e.ID,
-			"labels", strList(e.Labels),
+			"labels", pyval.StrList(e.Labels),
 			"name", e.Name,
-			"picture", nullable(e.Picture),
-			"temperature_entity_id", nullable(e.TemperatureEntityID),
+			"picture", pyval.Ptr(e.Picture),
+			"temperature_entity_id", pyval.Ptr(e.TemperatureEntityID),
 			"created_at", isoTime(e.CreatedAt),
 			"modified_at", isoTime(e.ModifiedAt),
 		))

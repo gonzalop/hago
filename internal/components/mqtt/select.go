@@ -75,36 +75,21 @@ func (s *mqttSelect) messageReceived(msg receiveMessage) error {
 	}
 	if !slices.Contains(s.AttrOptions, payload) {
 		s.m.log.Error(fmt.Sprintf("Invalid option for %s: '%s' (valid options: %s)",
-			s.EntityID(), payload, pyval.Repr(optionsList(s.AttrOptions))))
+			s.EntityID(), payload, pyval.Repr(pyval.StrList(s.AttrOptions))))
 		return nil
 	}
 	s.AttrCurrentOption = &payload
 	return nil
 }
 
-func optionsList(o []string) *pyval.List {
-	l := pyval.NewList()
-	for _, s := range o {
-		l.Items = append(l.Items, s)
-	}
-	return l
-}
-
 // prepareSubscribeTopics is _prepare_subscribe_topics.
 func (s *mqttSelect) prepareSubscribeTopics() map[string]subSpec {
 	out := map[string]subSpec{}
-	s.addSubscription(out, "state_topic", s.messageReceived, func() any { return nilStrAny(s.AttrCurrentOption) })
+	s.addSubscription(out, "state_topic", s.messageReceived, func() any { return pyval.Ptr(s.AttrCurrentOption) })
 	if len(out) == 0 {
 		s.Attr.AssumedState = true
 	}
 	return out
-}
-
-func nilStrAny(p *string) any {
-	if p == nil {
-		return nil
-	}
-	return *p
 }
 
 // subscribed is the rest of _subscribe_topics.

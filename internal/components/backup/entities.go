@@ -422,8 +422,8 @@ func (e *automaticBackupEventEntity) handleCreateEvent(ev ManagerEvent) {
 		return
 	}
 	attrs := pyval.DictOf(
-		attrBackupStage, optStrPtrAny(ev.Stage),
-		attrFailedReason, optStrPtrAny(ev.Reason),
+		attrBackupStage, pyval.Ptr(ev.Stage),
+		attrFailedReason, pyval.Ptr(ev.Reason),
 	)
 	e.Mutate(func() {
 		_ = e.TriggerEvent(*ev.State, attrs)

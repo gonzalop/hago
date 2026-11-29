@@ -40,23 +40,16 @@ func (c *Component) registerWS(ws *wsapi.API) {
 	}
 }
 
-func optStr(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
-
 func (c *Component) wsCurrentUser(conn *wsapi.Conn, m *wsapi.Msg) error {
 	u := conn.User
 	creds := pyval.NewList()
 	for _, cr := range u.Credentials() {
 		creds.Items = append(creds.Items, pyval.DictOf(
-			"auth_provider_type", cr.AuthProviderType, "auth_provider_id", optStr(cr.AuthProviderID)))
+			"auth_provider_type", cr.AuthProviderType, "auth_provider_id", pyval.Ptr(cr.AuthProviderID)))
 	}
 	// shortcut: no MFA modules (auth_mfa_modules) yet.
 	conn.SendResult(m.ID, pyval.DictOf(
-		"id", u.ID, "name", optStr(u.Name()), "is_owner", u.IsOwner(), "is_admin", u.IsAdmin(),
+		"id", u.ID, "name", pyval.Ptr(u.Name()), "is_owner", u.IsOwner(), "is_admin", u.IsAdmin(),
 		"credentials", creds, "mfa_modules", pyval.NewList(),
 	))
 	return nil
@@ -100,15 +93,15 @@ func wsRefreshTokens(conn *wsapi.Conn, m *wsapi.Msg) error {
 		}
 		out.Items = append(out.Items, pyval.DictOf(
 			"auth_provider_type", provider,
-			"client_icon", optStr(rt.ClientIcon),
-			"client_id", optStr(rt.ClientID),
-			"client_name", optStr(rt.ClientName),
+			"client_icon", pyval.Ptr(rt.ClientIcon),
+			"client_id", pyval.Ptr(rt.ClientID),
+			"client_name", pyval.Ptr(rt.ClientName),
 			"created_at", rt.CreatedAtISO(),
 			"expire_at", expire,
 			"id", rt.ID,
 			"is_current", rt.ID == conn.RefreshTokenID,
-			"last_used_at", optStr(rt.LastUsedAtISO()),
-			"last_used_ip", optStr(rt.LastUsedIP()),
+			"last_used_at", pyval.Ptr(rt.LastUsedAtISO()),
+			"last_used_ip", pyval.Ptr(rt.LastUsedIP()),
 			"type", rt.TokenType,
 		))
 	}

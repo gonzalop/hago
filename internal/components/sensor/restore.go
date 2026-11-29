@@ -28,7 +28,7 @@ func (d *ExtraStoredData) AsDict() *pyval.Dict {
 	case Decimal:
 		v = pyval.DictOf("__type", "<class 'decimal.Decimal'>", "decimal_str", string(x))
 	}
-	return pyval.DictOf("native_value", v, "native_unit_of_measurement", pyAny(d.NativeUnitOfMeasurement))
+	return pyval.DictOf("native_value", v, "native_unit_of_measurement", pyval.Ptr(d.NativeUnitOfMeasurement))
 }
 
 // ExtraStoredDataFromDict is SensorExtraStoredData.from_dict; nil when the

@@ -345,7 +345,9 @@ func (c *mqttCover) tiltPayloadReceived(v any) error {
 // prepareSubscribeTopics is _prepare_subscribe_topics.
 func (c *mqttCover) prepareSubscribeTopics() map[string]subSpec {
 	out := map[string]subSpec{}
-	state := func() any { return []any{optBool(c.AttrIsClosed), optBool(c.AttrIsClosing), optBool(c.AttrIsOpening)} }
+	state := func() any {
+		return []any{pyval.Ptr(c.AttrIsClosed), pyval.Ptr(c.AttrIsClosing), pyval.Ptr(c.AttrIsOpening)}
+	}
 	c.addSubscription(out, "position_topic", c.positionReceived, func() any {
 		return []any{c.AttrCurrentCoverPosition, c.AttrCurrentCoverTiltPosition, state()}
 	})

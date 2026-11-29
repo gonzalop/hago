@@ -61,13 +61,6 @@ func (e *mqttEntity) newValueTemplate(conf *pyval.Dict, key string, attrs map[st
 	return v
 }
 
-func optBool(b *bool) any {
-	if b == nil {
-		return nil
-	}
-	return *b
-}
-
 // render is async_render: the value, or the template's output with a
 // bytes literal made bytes (pyval.Bytes).
 func (c *commandTemplate) render(value any) (any, error) { return c.renderVars(value, nil) }

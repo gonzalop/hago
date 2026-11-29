@@ -174,7 +174,7 @@ func zoneOccupancy(detected bool) *class {
 // attachLegacyZone is LegacyZoneTrigger.async_attach_runner.
 func attachLegacyZone(e *Env, o *pyval.Dict, run Runner, _ *Info) (func(), error) {
 	h := e.Hass
-	ids := strList(get(o, "entity_id"))
+	ids := pyval.Strings(get(o, "entity_id"))
 	zoneID := pyval.Str(get(o, "zone"))
 	event := pyval.Str(get(o, "event"))
 	return h.TrackStateChangeEvent(ids, func(ev *core.Event) {
@@ -276,9 +276,9 @@ func tagSchema(v *cv.V) schema.Validator {
 // shortcut: pre-migration composite device ids are not expanded to the
 // devices they were split into.
 func attachTag(e *Env, config *pyval.Dict, action Action, info *Info) (func(), error) {
-	tagIDs := strList(get(config, "tag_id"))
+	tagIDs := pyval.Strings(get(config, "tag_id"))
 	dv, hasDevices := config.GetStr("device_id")
-	deviceIDs := strList(dv)
+	deviceIDs := pyval.Strings(dv)
 	return e.Hass.Bus.Listen("tag_scanned", func(ev *core.Event) {
 		tid, _ := ev.Data.GetStr("tag_id")
 		s, ok := tid.(string)

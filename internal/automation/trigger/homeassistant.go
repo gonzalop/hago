@@ -83,18 +83,6 @@ func validateNumericState(e *Env, s *schemas, config *pyval.Dict) (*pyval.Dict, 
 	return e.resolveEntityIDs(out.(*pyval.Dict))
 }
 
-func strList(v any) []string {
-	l, _ := v.(*pyval.List)
-	if l == nil {
-		return nil
-	}
-	out := make([]string, len(l.Items))
-	for i, x := range l.Items {
-		out[i], _ = x.(string)
-	}
-	return out
-}
-
 func get(d *pyval.Dict, key string) any {
 	v, _ := d.GetStr(key)
 	return v
@@ -379,7 +367,7 @@ func withTrigger(vars map[string]any, trig *pyval.Dict) map[string]any {
 // attachState is the state platform's async_attach_trigger.
 func attachState(e *Env, config *pyval.Dict, action Action, info *Info) (func(), error) {
 	h := e.Hass
-	ids := strList(get(config, "entity_id"))
+	ids := pyval.Strings(get(config, "entity_id"))
 	matchFrom := matcher(config, "from", "not_from")
 	matchTo := matcher(config, "to", "not_to")
 	timeDelta := get(config, "for")
@@ -463,7 +451,7 @@ func attributeKey(attribute any) *string {
 // attachNumericState is the numeric_state platform's async_attach_trigger.
 func attachNumericState(e *Env, config *pyval.Dict, action Action, info *Info) (func(), error) {
 	h := e.Hass
-	ids := strList(get(config, "entity_id"))
+	ids := pyval.Strings(get(config, "entity_id"))
 	below, above := get(config, "below"), get(config, "above")
 	timeDelta := get(config, "for")
 	tpl, _ := get(config, "value_template").(*cv.Template)

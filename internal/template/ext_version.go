@@ -58,13 +58,6 @@ func versionOrNone(v *awesomeversion.Version) any {
 	return &versionValue{v}
 }
 
-func strOrNone(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
-
 func (x *versionValue) PyType() string       { return "AwesomeVersion" }
 func (x *versionValue) PyStr() string        { return x.v.String() }
 func (x *versionValue) PyRepr() string       { return x.v.Repr() }
@@ -139,13 +132,13 @@ func (x *versionValue) PyGetAttr(name string) (any, bool) {
 	case "string":
 		return v.Str(), true
 	case "prefix":
-		return strOrNone(v.Prefix()), true
+		return pyval.Ptr(v.Prefix()), true
 	case "strategy":
 		return versionStrategy(v.Strategy()), true
 	case "modifier":
-		return strOrNone(v.Modifier()), true
+		return pyval.Ptr(v.Modifier()), true
 	case "modifier_type":
-		return strOrNone(v.ModifierType()), true
+		return pyval.Ptr(v.ModifierType()), true
 	case "sections":
 		return int64(v.Sections()), true
 	case "major", "year":

@@ -154,18 +154,6 @@ func (c *Component) authDelete(conn *wsapi.Conn, m *wsapi.Msg) error {
 	return nil
 }
 
-func strs(v any) []string {
-	l, ok := v.(*pyval.List)
-	if !ok {
-		return nil
-	}
-	out := make([]string, 0, len(l.Items))
-	for _, x := range l.Items {
-		out = append(out, x.(string))
-	}
-	return out
-}
-
 func optBool(m *wsapi.Msg, key string) *bool {
 	b, ok := m.Get(key).(bool)
 	if !ok {
@@ -175,7 +163,7 @@ func optBool(m *wsapi.Msg, key string) *bool {
 }
 
 func (c *Component) authCreate(conn *wsapi.Conn, m *wsapi.Msg) error {
-	u, err := c.auth.CreateUser(m.Str("name"), strs(m.Get("group_ids")), optBool(m, "local_only"))
+	u, err := c.auth.CreateUser(m.Str("name"), pyval.Strings(m.Get("group_ids")), optBool(m, "local_only"))
 	if err != nil {
 		return err
 	}
@@ -204,7 +192,7 @@ func (c *Component) authUpdate(conn *wsapi.Conn, m *wsapi.Msg) error {
 		up.Name = &n
 	}
 	if m.Has("group_ids") {
-		up.GroupIDs = append([]string{}, strs(m.Get("group_ids"))...)
+		up.GroupIDs = append([]string{}, pyval.Strings(m.Get("group_ids"))...)
 	}
 	if err := c.auth.UpdateUser(u, up); err != nil {
 		return err

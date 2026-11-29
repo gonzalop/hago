@@ -394,7 +394,7 @@ func processTurnOn(p *Profiles, s *lightState, params *pyval.Dict) (*pyval.Dict,
 	// white: True means the light's brightness.
 	if w, ok := params.GetStr(AttrWhite); ok {
 		if b, isBool := w.(bool); isBool && b {
-			_ = params.Set(AttrWhite, optInt(s.brightness))
+			_ = params.Set(AttrWhite, pyval.Ptr(s.brightness))
 		}
 	}
 	// If both white and brightness are given, brightness wins.

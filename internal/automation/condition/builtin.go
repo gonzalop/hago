@@ -17,18 +17,6 @@ import (
 	"github.com/gonzalop/hago/internal/template"
 )
 
-func strList(v any) []string {
-	l, _ := v.(*pyval.List)
-	if l == nil {
-		return nil
-	}
-	out := make([]string, len(l.Items))
-	for i, x := range l.Items {
-		out[i], _ = x.(string)
-	}
-	return out
-}
-
 // eachEntity is the loop of state_from_config and
 // async_numeric_state_from_config: test reports whether one entity
 // matches; with any, one match is enough.
@@ -78,7 +66,7 @@ func (e *Env) stateFromConfig(config *pyval.Dict) Checker {
 	attribute := optStr(config, "attribute")
 	match, _ := config.GetStr("match")
 	matchAny := match == "any"
-	entityIDs := strList(ids)
+	entityIDs := pyval.Strings(ids)
 	return CheckerFunc(func(ctx context.Context, vars map[string]any) (Result, error) {
 		return eachEntity(ctx, vars, "state", entityIDs, matchAny, func(ctx context.Context, id string) (bool, error) {
 			return e.State(ctx, id, reqStates, forPeriod, attribute, vars)
@@ -142,7 +130,7 @@ func (e *Env) numericStateFromConfig(config *pyval.Dict) Checker {
 	tpl, _ := config.GetStr("value_template")
 	t, _ := tpl.(*cv.Template)
 	attribute := optStr(config, "attribute")
-	entityIDs := strList(ids)
+	entityIDs := pyval.Strings(ids)
 	return CheckerFunc(func(ctx context.Context, vars map[string]any) (Result, error) {
 		return eachEntity(ctx, vars, "numeric_state", entityIDs, false, func(ctx context.Context, id string) (bool, error) {
 			return e.NumericState(ctx, id, below, above, t, vars, attribute)

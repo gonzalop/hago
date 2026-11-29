@@ -650,48 +650,48 @@ func (dr *DeviceRegistry) EffectiveAreaID(e *DeviceEntry) *string {
 func (e *DeviceEntry) DictRepr() *pyval.Dict {
 	if e.IsChild() {
 		return pyval.DictOf(
-			"area_id", nullable(e.AreaID),
+			"area_id", pyval.Ptr(e.AreaID),
 			"config_entry_id", e.ConfigEntryID,
-			"config_subentry_id", nullable(e.ConfigSubentryID),
+			"config_subentry_id", pyval.Ptr(e.ConfigSubentryID),
 			"created_at", core.Timestamp(e.CreatedAt),
-			"disabled_by", nullable(e.DisabledBy),
+			"disabled_by", pyval.Ptr(e.DisabledBy),
 			"id", e.ID,
 			"identifiers", pairList(e.Identifiers),
-			"labels", strList(e.Labels),
+			"labels", pyval.StrList(e.Labels),
 			"modified_at", core.Timestamp(e.ModifiedAt),
-			"name_by_user", nullable(e.NameByUser),
-			"name", nullable(e.Name),
-			"next_name_part", nullable(e.NextNamePart()),
+			"name_by_user", pyval.Ptr(e.NameByUser),
+			"name", pyval.Ptr(e.Name),
+			"next_name_part", pyval.Ptr(e.NextNamePart()),
 			"parent_device_id", e.ParentDeviceID,
 		)
 	}
 	return pyval.DictOf(
-		"area_id", nullable(e.AreaID),
-		"configuration_url", nullable(e.ConfigurationURL),
+		"area_id", pyval.Ptr(e.AreaID),
+		"configuration_url", pyval.Ptr(e.ConfigurationURL),
 		"config_entries", pyval.NewList(e.ConfigEntryID),
-		"config_entries_subentries", pyval.DictOf(e.ConfigEntryID, pyval.NewList(nullable(e.ConfigSubentryID))),
+		"config_entries_subentries", pyval.DictOf(e.ConfigEntryID, pyval.NewList(pyval.Ptr(e.ConfigSubentryID))),
 		"config_entry_id", e.ConfigEntryID,
-		"config_subentry_id", nullable(e.ConfigSubentryID),
+		"config_subentry_id", pyval.Ptr(e.ConfigSubentryID),
 		"connections", pairList(e.Connections),
 		"created_at", core.Timestamp(e.CreatedAt),
-		"disabled_by", nullable(e.DisabledBy),
-		"entry_type", nullable(e.EntryType),
-		"hw_version", nullable(e.HWVersion),
+		"disabled_by", pyval.Ptr(e.DisabledBy),
+		"entry_type", pyval.Ptr(e.EntryType),
+		"hw_version", pyval.Ptr(e.HWVersion),
 		"id", e.ID,
 		"identifiers", pairList(e.Identifiers),
-		"labels", strList(e.Labels),
-		"manufacturer", nullable(e.Manufacturer),
-		"model", nullable(e.Model),
-		"model_id", nullable(e.ModelID),
+		"labels", pyval.StrList(e.Labels),
+		"manufacturer", pyval.Ptr(e.Manufacturer),
+		"model", pyval.Ptr(e.Model),
+		"model_id", pyval.Ptr(e.ModelID),
 		"modified_at", core.Timestamp(e.ModifiedAt),
-		"name_by_user", nullable(e.NameByUser),
-		"name", nullable(e.Name),
-		"next_name_part", nullable(e.NextNamePart()),
+		"name_by_user", pyval.Ptr(e.NameByUser),
+		"name", pyval.Ptr(e.Name),
+		"next_name_part", pyval.Ptr(e.NextNamePart()),
 		"parent_device_id", nil,
 		"primary_config_entry", e.ConfigEntryID,
-		"serial_number", nullable(e.SerialNumber),
-		"sw_version", nullable(e.SWVersion),
-		"via_device_id", nullable(e.ViaDeviceID),
+		"serial_number", pyval.Ptr(e.SerialNumber),
+		"sw_version", pyval.Ptr(e.SWVersion),
+		"via_device_id", pyval.Ptr(e.ViaDeviceID),
 	)
 }
 
@@ -706,66 +706,66 @@ func ntimeValue(t *time.Time) any {
 func (e *DeviceEntry) storageFragment() pyval.RawJSON {
 	if e.IsChild() {
 		return rawJSON(pyval.DictOf(
-			"area_id", nullable(e.AreaID),
+			"area_id", pyval.Ptr(e.AreaID),
 			"config_entry_id", e.ConfigEntryID,
-			"config_subentry_id", nullable(e.ConfigSubentryID),
+			"config_subentry_id", pyval.Ptr(e.ConfigSubentryID),
 			"created_at", isoTime(e.CreatedAt),
-			"disabled_by", nullable(e.DisabledBy),
+			"disabled_by", pyval.Ptr(e.DisabledBy),
 			"id", e.ID,
 			"identifiers", pairList(e.Identifiers),
-			"labels", strList(e.Labels),
+			"labels", pyval.StrList(e.Labels),
 			"modified_at", isoTime(e.ModifiedAt),
-			"name_by_user", nullable(e.NameByUser),
-			"name", nullable(e.Name),
+			"name_by_user", pyval.Ptr(e.NameByUser),
+			"name", pyval.Ptr(e.Name),
 			"parent_device_id", e.ParentDeviceID,
 		))
 	}
 	return rawJSON(pyval.DictOf(
-		"area_id", nullable(e.AreaID),
+		"area_id", pyval.Ptr(e.AreaID),
 		"config_entry_id", e.ConfigEntryID,
-		"config_subentry_id", nullable(e.ConfigSubentryID),
-		"configuration_url", nullable(e.ConfigurationURL),
+		"config_subentry_id", pyval.Ptr(e.ConfigSubentryID),
+		"configuration_url", pyval.Ptr(e.ConfigurationURL),
 		"connections", pairList(e.Connections),
 		"created_at", isoTime(e.CreatedAt),
-		"disabled_by", nullable(e.DisabledBy),
-		"entry_type", nullable(e.EntryType),
-		"hw_version", nullable(e.HWVersion),
+		"disabled_by", pyval.Ptr(e.DisabledBy),
+		"entry_type", pyval.Ptr(e.EntryType),
+		"hw_version", pyval.Ptr(e.HWVersion),
 		"id", e.ID,
 		"identifiers", pairList(e.Identifiers),
-		"labels", strList(e.Labels),
-		"composite_device_id", nullable(e.CompositeDeviceID),
-		"composite_primary_config_entry", nullable(e.CompositePrimaryConfigEntry),
+		"labels", pyval.StrList(e.Labels),
+		"composite_device_id", pyval.Ptr(e.CompositeDeviceID),
+		"composite_primary_config_entry", pyval.Ptr(e.CompositePrimaryConfigEntry),
 		"split_at", ntimeValue(e.SplitAt),
-		"manufacturer", nullable(e.Manufacturer),
-		"model", nullable(e.Model),
-		"model_id", nullable(e.ModelID),
+		"manufacturer", pyval.Ptr(e.Manufacturer),
+		"model", pyval.Ptr(e.Model),
+		"model_id", pyval.Ptr(e.ModelID),
 		"modified_at", isoTime(e.ModifiedAt),
-		"name_by_user", nullable(e.NameByUser),
-		"name", nullable(e.Name),
+		"name_by_user", pyval.Ptr(e.NameByUser),
+		"name", pyval.Ptr(e.Name),
 		"has_composite_identifiers", e.HasCompositeIdentifiers,
 		"primary_config_entry", e.ConfigEntryID,
-		"serial_number", nullable(e.SerialNumber),
-		"sw_version", nullable(e.SWVersion),
-		"via_device_id", nullable(e.ViaDeviceID),
+		"serial_number", pyval.Ptr(e.SerialNumber),
+		"sw_version", pyval.Ptr(e.SWVersion),
+		"via_device_id", pyval.Ptr(e.ViaDeviceID),
 	))
 }
 
 func (e *DeletedDeviceEntry) storageFragment() pyval.RawJSON {
 	return rawJSON(pyval.DictOf(
-		"area_id", nullable(e.AreaID),
-		"config_entry_id", nullable(e.ConfigEntryID),
-		"config_subentry_id", nullable(e.ConfigSubentryID),
+		"area_id", pyval.Ptr(e.AreaID),
+		"config_entry_id", pyval.Ptr(e.ConfigEntryID),
+		"config_subentry_id", pyval.Ptr(e.ConfigSubentryID),
 		"connections", pairList(e.Connections),
 		"created_at", isoTime(e.CreatedAt),
-		"disabled_by", nullable(e.DisabledBy),
+		"disabled_by", pyval.Ptr(e.DisabledBy),
 		"disabled_by_undefined", e.DisabledByUndefined,
 		"identifiers", pairList(e.Identifiers),
 		"id", e.ID,
-		"labels", strList(e.Labels),
+		"labels", pyval.StrList(e.Labels),
 		"modified_at", isoTime(e.ModifiedAt),
-		"name_by_user", nullable(e.NameByUser),
+		"name_by_user", pyval.Ptr(e.NameByUser),
 		"orphaned_timestamp", e.OrphanedTimestamp,
-		"domain", nullable(e.Domain),
+		"domain", pyval.Ptr(e.Domain),
 	))
 }
 
@@ -1288,7 +1288,7 @@ func (dr *DeviceRegistry) updateLocked(id string, u DeviceUpdate, evs *[]evt) (*
 	}
 	if subSet && !strEq(targetSub, old.ConfigSubentryID) {
 		n.ConfigSubentryID = targetSub
-		_ = changes.Set("config_subentry_id", nullable(old.ConfigSubentryID))
+		_ = changes.Set("config_subentry_id", pyval.Ptr(old.ConfigSubentryID))
 	}
 	isMove := targetEntry != old.ConfigEntryID
 	if (isMove || changes.Len() > 0) && len(dr.childrenLocked(id)) > 0 {
@@ -1382,12 +1382,12 @@ func (dr *DeviceRegistry) updateLocked(id string, u DeviceUpdate, evs *[]evt) (*
 		{"hw_version", u.HWVersion, &n.HWVersion},
 	} {
 		if v, ok := f.o.Get(); ok && !strEq(v, *f.dst) {
-			_ = changes.Set(f.key, nullable(*f.dst))
+			_ = changes.Set(f.key, pyval.Ptr(*f.dst))
 			*f.dst = v
 		}
 	}
 	if v, ok := u.Labels.Get(); ok && !sameSet(uniq(v), old.Labels) {
-		_ = changes.Set("labels", strList(old.Labels))
+		_ = changes.Set("labels", pyval.StrList(old.Labels))
 		n.Labels = uniq(v)
 	}
 	for _, f := range []struct {
@@ -1402,7 +1402,7 @@ func (dr *DeviceRegistry) updateLocked(id string, u DeviceUpdate, evs *[]evt) (*
 		{"name_by_user", u.NameByUser, &n.NameByUser},
 	} {
 		if v, ok := f.o.Get(); ok && !strEq(v, *f.dst) {
-			_ = changes.Set(f.key, nullable(*f.dst))
+			_ = changes.Set(f.key, pyval.Ptr(*f.dst))
 			*f.dst = v
 		}
 	}
@@ -1420,7 +1420,7 @@ func (dr *DeviceRegistry) updateLocked(id string, u DeviceUpdate, evs *[]evt) (*
 		{"via_device_id", u.ViaDeviceID, &n.ViaDeviceID},
 	} {
 		if v, ok := f.o.Get(); ok && !strEq(v, *f.dst) {
-			_ = changes.Set(f.key, nullable(*f.dst))
+			_ = changes.Set(f.key, pyval.Ptr(*f.dst))
 			*f.dst = v
 		}
 	}
@@ -1563,12 +1563,12 @@ func (dr *DeviceRegistry) updateChildLocked(id string, u ChildDeviceUpdate, evs 
 		{"disabled_by", disabledBy, &n.DisabledBy},
 	} {
 		if v, ok := f.o.Get(); ok && !strEq(v, *f.dst) {
-			_ = changes.Set(f.key, nullable(*f.dst))
+			_ = changes.Set(f.key, pyval.Ptr(*f.dst))
 			*f.dst = v
 		}
 	}
 	if v, ok := u.Labels.Get(); ok && !sameSet(uniq(v), old.Labels) {
-		_ = changes.Set("labels", strList(old.Labels))
+		_ = changes.Set("labels", pyval.StrList(old.Labels))
 		n.Labels = uniq(v)
 	}
 	for _, f := range []struct {
@@ -1580,7 +1580,7 @@ func (dr *DeviceRegistry) updateChildLocked(id string, u ChildDeviceUpdate, evs 
 		{"name_by_user", u.NameByUser, &n.NameByUser},
 	} {
 		if v, ok := f.o.Get(); ok && !strEq(v, *f.dst) {
-			_ = changes.Set(f.key, nullable(*f.dst))
+			_ = changes.Set(f.key, pyval.Ptr(*f.dst))
 			*f.dst = v
 		}
 	}

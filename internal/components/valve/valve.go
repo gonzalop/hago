@@ -235,7 +235,7 @@ func (e *Entity) StateAttributes() *pyval.Dict {
 	reports, _ := v.ReportsPosition()
 	data := pyval.NewDict()
 	if !reports {
-		_ = data.Set(AttrIsClosed, optBool(v.IsClosed()))
+		_ = data.Set(AttrIsClosed, pyval.Ptr(v.IsClosed()))
 		return data
 	}
 	p := v.CurrentValvePosition()
@@ -247,13 +247,6 @@ func (e *Entity) StateAttributes() *pyval.Dict {
 		_ = data.Set(AttrCurrentPosition, *p)
 	}
 	return data
-}
-
-func optBool(b *bool) any {
-	if b == nil {
-		return nil
-	}
-	return *b
 }
 
 // SetPosition calls the entity's SetValvePosition.

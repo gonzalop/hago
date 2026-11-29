@@ -225,7 +225,7 @@ func (s *mqttSiren) ExtraStateAttributes() *pyval.Dict {
 // prepareSubscribeTopics is _prepare_subscribe_topics.
 func (s *mqttSiren) prepareSubscribeTopics() map[string]subSpec {
 	out := map[string]subSpec{}
-	s.addSubscription(out, "state_topic", s.stateReceived, func() any { return []any{optBool(s.AttrIsOn), s.extra} })
+	s.addSubscription(out, "state_topic", s.stateReceived, func() any { return []any{pyval.Ptr(s.AttrIsOn), s.extra} })
 	if len(out) == 0 {
 		s.optimistic = true
 	}

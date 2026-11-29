@@ -289,12 +289,12 @@ func (s *Store) dataToSave() any {
 		}
 		users.Items = append(users.Items, pyval.DictOf(
 			"id", u.ID, "group_ids", gids, "is_owner", u.isOwner, "is_active", u.isActive,
-			"name", nstr(u.name), "system_generated", u.SystemGenerated, "local_only", u.localOnly,
+			"name", pyval.Ptr(u.name), "system_generated", u.SystemGenerated, "local_only", u.localOnly,
 		))
 		for _, c := range u.credentials {
 			creds.Items = append(creds.Items, pyval.DictOf(
 				"id", c.ID, "user_id", u.ID, "auth_provider_type", c.AuthProviderType,
-				"auth_provider_id", nstr(c.AuthProviderID), "data", c.data,
+				"auth_provider_id", pyval.Ptr(c.AuthProviderID), "data", c.data,
 			))
 		}
 		for _, rt := range u.refreshTokensLocked() {
@@ -312,20 +312,20 @@ func (s *Store) dataToSave() any {
 				}
 			}
 			tokens.Items = append(tokens.Items, pyval.DictOf(
-				"id", rt.ID, "user_id", u.ID, "client_id", nstr(rt.ClientID),
-				"client_name", nstr(rt.ClientName), "client_icon", nstr(rt.ClientIcon),
+				"id", rt.ID, "user_id", u.ID, "client_id", pyval.Ptr(rt.ClientID),
+				"client_name", pyval.Ptr(rt.ClientName), "client_icon", pyval.Ptr(rt.ClientIcon),
 				"token_type", rt.TokenType, "created_at", isoformat(rt.CreatedAt, rt.createdNaive),
 				"access_token_expiration", totalSeconds(rt.AccessTokenExpiration),
 				"token", rt.Token, "jwt_key", rt.JWTKey, "last_used_at", lastUsed,
-				"last_used_ip", nstr(rt.lastUsedIP), "expire_at", expire,
-				"credential_id", credID, "version", nstr(rt.Version),
+				"last_used_ip", pyval.Ptr(rt.lastUsedIP), "expire_at", expire,
+				"credential_id", credID, "version", pyval.Ptr(rt.Version),
 			))
 		}
 	}
 	groups := &pyval.List{}
 	for _, gid := range s.groupOrder {
 		g := s.groups[gid]
-		gd := pyval.DictOf("id", g.ID, "name", nstr(g.Name))
+		gd := pyval.DictOf("id", g.ID, "name", pyval.Ptr(g.Name))
 		if !g.SystemGenerated {
 			_ = gd.Set("policy", g.Policy)
 		}
@@ -338,13 +338,6 @@ func (s *Store) dataToSave() any {
 func totalSeconds(d time.Duration) float64 {
 	us := d.Microseconds()
 	return float64(us/1_000_000) + float64(us%1_000_000)/1e6
-}
-
-func nstr(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
 }
 
 // Groups returns all groups.

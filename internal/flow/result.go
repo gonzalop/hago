@@ -103,20 +103,6 @@ func (r *Result) copy() *Result {
 	return &c
 }
 
-func orNone[T any](p *T) any {
-	if p == nil {
-		return nil
-	}
-	return *p
-}
-
-func dictOrNone(d *pyval.Dict) any {
-	if d == nil {
-		return nil
-	}
-	return d
-}
-
 // HandlerPy is a handler key as Python has it: a string, a (entry_id,
 // subentry_type) tuple, or what a Py method returns.
 func HandlerPy(h any) any {
@@ -144,37 +130,37 @@ func (r *Result) JSON() *pyval.Dict {
 	switch r.Type {
 	case Form:
 		set("data_schema", schema())
-		set("errors", dictOrNone(r.Errors))
-		set("description_placeholders", dictOrNone(r.Placeholders))
-		set("last_step", orNone(r.LastStep))
-		set("preview", orNone(r.Preview))
+		set("errors", r.Errors.OrNone())
+		set("description_placeholders", r.Placeholders.OrNone())
+		set("last_step", pyval.Ptr(r.LastStep))
+		set("preview", pyval.Ptr(r.Preview))
 		set("step_id", r.StepID)
 	case CreateEntry:
-		set("description", orNone(r.Description))
-		set("description_placeholders", dictOrNone(r.Placeholders))
+		set("description", pyval.Ptr(r.Description))
+		set("description_placeholders", r.Placeholders.OrNone())
 		if r.Title != nil {
 			set("title", *r.Title)
 		}
 	case Abort:
 		set("reason", r.Reason)
 		if !r.bare {
-			set("description_placeholders", dictOrNone(r.Placeholders))
+			set("description_placeholders", r.Placeholders.OrNone())
 		}
 		if r.TranslationDomain != nil {
 			set("translation_domain", *r.TranslationDomain)
 		}
 	case ExternalStep:
 		set("url", r.URL)
-		set("description_placeholders", dictOrNone(r.Placeholders))
+		set("description_placeholders", r.Placeholders.OrNone())
 		set("step_id", r.StepID)
 	case ShowProgress:
 		set("progress_action", r.ProgressAction)
-		set("description_placeholders", dictOrNone(r.Placeholders))
+		set("description_placeholders", r.Placeholders.OrNone())
 		set("step_id", r.StepID)
 	case Menu:
 		set("data_schema", schema())
 		set("menu_options", r.MenuOptions)
-		set("description_placeholders", dictOrNone(r.Placeholders))
+		set("description_placeholders", r.Placeholders.OrNone())
 		if r.Sort {
 			set("sort", true)
 		}

@@ -25,15 +25,7 @@ func (m *member) init(h *core.Hass, self entity.Entity, ids []string, update fun
 	m.hass, m.self, m.ids, m.update = h, self, ids, update
 	b := self.EntityBase()
 	b.Attr.ShouldPoll = entity.Set(false)
-	b.Attr.ExtraStateAttributes = entity.Set(pyval.DictOf("entity_id", strList(ids)))
-}
-
-func strList(ids []string) *pyval.List {
-	l := pyval.NewList()
-	for _, id := range ids {
-		l.Items = append(l.Items, id)
-	}
-	return l
+	b.Attr.ExtraStateAttributes = entity.Set(pyval.DictOf("entity_id", pyval.StrList(ids)))
 }
 
 // UnrecordedAttributes implements entity.UnrecordedAttributes.

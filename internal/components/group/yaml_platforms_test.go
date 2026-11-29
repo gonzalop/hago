@@ -26,7 +26,7 @@ func TestValidateYAMLPlatform(t *testing.T) {
 			t.Fatalf("name = %v, want Light Group", name)
 		}
 		ents, _ := got.GetStr(confEntities)
-		ids := optStrs(ents)
+		ids := pyval.Strings(ents)
 		if len(ids) != 2 || ids[0] != "light.lamp_1" || ids[1] != "light.lamp_2" {
 			t.Fatalf("entities = %v", ids)
 		}

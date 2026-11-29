@@ -127,14 +127,6 @@ func num(v any) float64 {
 	return 0
 }
 
-func strList(ids []string) *pyval.List {
-	l := pyval.NewList()
-	for _, id := range ids {
-		l.Items = append(l.Items, id)
-	}
-	return l
-}
-
 // Tracker is a TrackerEntity: TrackerEntity's properties, which an
 // integration overrides by defining the method on its own type. Every
 // property is read under the entity's attribute lock.
@@ -283,7 +275,7 @@ func (e *TrackerEntity) State() any {
 // coordinates (final).
 func (e *TrackerEntity) StateAttributes() *pyval.Dict {
 	t := e.self()
-	attrs := pyval.DictOf(AttrInZones, strList(e.inZones))
+	attrs := pyval.DictOf(AttrInZones, pyval.StrList(e.inZones))
 	commonAttributes(attrs, t.SourceType(), t.BatteryLevel())
 	if lat, lon := t.Latitude(), t.Longitude(); lat != nil && lon != nil {
 		_ = attrs.Set(AttrLatitude, lat)
@@ -388,7 +380,7 @@ func (e *BaseScannerEntity) StateAttributes() *pyval.Dict {
 	if z != zone.HomeEntityID && h.States.Get(z) == nil {
 		return attrs
 	}
-	_ = attrs.Set(AttrInZones, strList(append([]string{z}, zone.EnclosingZones(h, z)...)))
+	_ = attrs.Set(AttrInZones, pyval.StrList(append([]string{z}, zone.EnclosingZones(h, z)...)))
 	return attrs
 }
 

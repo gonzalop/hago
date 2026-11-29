@@ -418,8 +418,8 @@ func issuesSnapshot(env *Env, domain string) *pyval.Dict {
 		if ph == nil {
 			ph = pyval.NewDict()
 		}
-		out = append(out, kv{id, pyval.DictOf("translation_key", ptr(i.TranslationKey), "translation_placeholders", ph,
-			"severity", ptr(i.Severity), "is_fixable", ptr(i.IsFixable))})
+		out = append(out, kv{id, pyval.DictOf("translation_key", pyval.Ptr(i.TranslationKey), "translation_placeholders", ph,
+			"severity", pyval.Ptr(i.Severity), "is_fixable", pyval.Ptr(i.IsFixable))})
 	}
 	sort.Slice(out, func(a, b int) bool { return out[a].id < out[b].id })
 	d := pyval.NewDict()
@@ -427,11 +427,4 @@ func issuesSnapshot(env *Env, domain string) *pyval.Dict {
 		_ = d.Set(x.id, x.v)
 	}
 	return d
-}
-
-func ptr[T any](p *T) any {
-	if p == nil {
-		return nil
-	}
-	return *p
 }

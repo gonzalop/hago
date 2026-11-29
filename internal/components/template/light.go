@@ -468,7 +468,7 @@ func (l *Light) registeredScript(params *pyval.Dict) (string, *pyval.Dict) {
 			// shortcut: HA asserts the effect list is set.
 			if list != nil && !slices.Contains(list, pyval.Str(effect)) {
 				l.log.Error(fmt.Sprintf("Received invalid effect: %s for entity %s. Expected one of: %s",
-					pyval.Str(effect), l.EntityID(), pyval.Repr(strList(list))))
+					pyval.Str(effect), l.EntityID(), pyval.Repr(pyval.StrList(list))))
 			}
 		}
 		v := get(c.attr)
@@ -502,14 +502,6 @@ func (l *Light) registeredScript(params *pyval.Dict) (string, *pyval.Dict) {
 		return c.script, vars
 	}
 	return "turn_on", vars
-}
-
-func strList(l []string) *pyval.List {
-	out := pyval.NewList()
-	for _, s := range l {
-		out.Items = append(out.Items, s)
-	}
-	return out
 }
 
 // TurnOn implements entity.TurnOner (async_turn_on).
@@ -609,13 +601,6 @@ func arr[E float64 | int64](v []E) any {
 	return out
 }
 
-func optPtr[T any](p *T) any {
-	if p == nil {
-		return nil
-	}
-	return *p
-}
-
 // ExtraRestoreStateData implements entity.ExtraRestoreStater.
 func (l *Light) ExtraRestoreStateData() (entity.ExtraStoredData, error) {
 	slice := func(p any) any {
@@ -641,21 +626,21 @@ func (l *Light) ExtraRestoreStateData() (entity.ExtraStoredData, error) {
 	}
 	var effects, modes any
 	if l.AttrEffectList != nil {
-		effects = strList(l.AttrEffectList)
+		effects = pyval.StrList(l.AttrEffectList)
 	}
 	if len(l.AttrSupportedColorModes) > 0 {
-		modes = strList(l.AttrSupportedColorModes)
+		modes = pyval.StrList(l.AttrSupportedColorModes)
 	}
 	return &lightExtraData{pyval.DictOf(
-		"is_on", optPtr(l.AttrIsOn),
-		"brightness", optPtr(l.AttrBrightness),
-		"color_mode", optPtr(l.AttrColorMode),
-		"color_temp_kelvin", optPtr(l.AttrColorTempKelvin),
+		"is_on", pyval.Ptr(l.AttrIsOn),
+		"brightness", pyval.Ptr(l.AttrBrightness),
+		"color_mode", pyval.Ptr(l.AttrColorMode),
+		"color_temp_kelvin", pyval.Ptr(l.AttrColorTempKelvin),
 		"effect_list", effects,
-		"effect", optPtr(l.AttrEffect),
+		"effect", pyval.Ptr(l.AttrEffect),
 		"hs_color", slice(l.AttrHSColor),
-		"max_color_temp_kelvin", optPtr(l.AttrMaxColorTempKelvin),
-		"min_color_temp_kelvin", optPtr(l.AttrMinColorTempKelvin),
+		"max_color_temp_kelvin", pyval.Ptr(l.AttrMaxColorTempKelvin),
+		"min_color_temp_kelvin", pyval.Ptr(l.AttrMinColorTempKelvin),
 		"rgb_color", slice(l.AttrRGBColor),
 		"rgbw_color", slice(l.AttrRGBWColor),
 		"rgbww_color", slice(l.AttrRGBWWColor),

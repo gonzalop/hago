@@ -860,69 +860,69 @@ var sensorSpecs = []sensorSpec{
 		key: "dewpoint", name: "Dew Point",
 		deviceCls: sensor.DeviceClassTemperature, stateCls: sensor.StateClassMeasurement,
 		metricUnit: units.TemperatureCelsius, usUnit: units.TemperatureCelsius,
-		extract: func(o *Observation) any { return optFloat(o.Dewpoint) },
+		extract: func(o *Observation) any { return pyval.Ptr(o.Dewpoint) },
 	},
 	{
 		key: "temperature", name: "Temperature",
 		deviceCls: sensor.DeviceClassTemperature, stateCls: sensor.StateClassMeasurement,
 		metricUnit: units.TemperatureCelsius, usUnit: units.TemperatureCelsius,
-		extract: func(o *Observation) any { return optFloat(o.Temperature) },
+		extract: func(o *Observation) any { return pyval.Ptr(o.Temperature) },
 	},
 	{
 		key: "windChill", name: "Wind Chill",
 		deviceCls: sensor.DeviceClassTemperature, stateCls: sensor.StateClassMeasurement,
 		metricUnit: units.TemperatureCelsius, usUnit: units.TemperatureCelsius,
-		extract: func(o *Observation) any { return optFloat(o.WindChill) },
+		extract: func(o *Observation) any { return pyval.Ptr(o.WindChill) },
 	},
 	{
 		key: "heatIndex", name: "Heat Index",
 		deviceCls: sensor.DeviceClassTemperature, stateCls: sensor.StateClassMeasurement,
 		metricUnit: units.TemperatureCelsius, usUnit: units.TemperatureCelsius,
-		extract: func(o *Observation) any { return optFloat(o.HeatIndex) },
+		extract: func(o *Observation) any { return pyval.Ptr(o.HeatIndex) },
 	},
 	{
 		key: "relativeHumidity", name: "Relative Humidity",
 		deviceCls: sensor.DeviceClassHumidity, stateCls: sensor.StateClassMeasurement,
 		metricUnit: units.Percentage, usUnit: units.Percentage,
-		extract: func(o *Observation) any { return optFloat(o.RelativeHumidity) },
+		extract: func(o *Observation) any { return pyval.Ptr(o.RelativeHumidity) },
 	},
 	{
 		key: "windSpeed", name: "Wind Speed",
 		deviceCls: sensor.DeviceClassWindSpeed, stateCls: sensor.StateClassMeasurement,
 		metricUnit: units.SpeedKilometersPerHour, usUnit: units.SpeedMilesPerHour,
-		extract: func(o *Observation) any { return optFloat(o.WindSpeed) },
+		extract: func(o *Observation) any { return pyval.Ptr(o.WindSpeed) },
 	},
 	{
 		key: "windGust", name: "Wind Gust",
 		deviceCls: sensor.DeviceClassWindSpeed, stateCls: sensor.StateClassMeasurement,
 		metricUnit: units.SpeedKilometersPerHour, usUnit: units.SpeedMilesPerHour,
-		extract: func(o *Observation) any { return optFloat(o.WindGust) },
+		extract: func(o *Observation) any { return pyval.Ptr(o.WindGust) },
 	},
 	{
 		key: "windDirection", name: "Wind Direction",
 		deviceCls: sensor.DeviceClassWindDirection, stateCls: sensor.StateClassMeasurementAngle,
 		icon:       "mdi:compass-rose",
 		metricUnit: units.Degree, usUnit: units.Degree,
-		extract: func(o *Observation) any { return optFloat(o.WindDirection) },
+		extract: func(o *Observation) any { return pyval.Ptr(o.WindDirection) },
 	},
 	{
 		key: "barometricPressure", name: "Barometric Pressure",
 		deviceCls: sensor.DeviceClassAtmosphericPressure, stateCls: sensor.StateClassMeasurement,
 		metricUnit: units.PressurePa, usUnit: units.PressureInhg,
-		extract: func(o *Observation) any { return optFloat(o.BarometricPressure) },
+		extract: func(o *Observation) any { return pyval.Ptr(o.BarometricPressure) },
 	},
 	{
 		key: "seaLevelPressure", name: "Sea Level Pressure",
 		deviceCls: sensor.DeviceClassAtmosphericPressure, stateCls: sensor.StateClassMeasurement,
 		metricUnit: units.PressurePa, usUnit: units.PressureInhg,
-		extract: func(o *Observation) any { return optFloat(o.SeaLevelPressure) },
+		extract: func(o *Observation) any { return pyval.Ptr(o.SeaLevelPressure) },
 	},
 	{
 		key: "visibility", name: "Visibility",
 		stateCls:   sensor.StateClassMeasurement,
 		icon:       "mdi:eye",
 		metricUnit: units.LengthMeters, usUnit: units.LengthMiles,
-		extract: func(o *Observation) any { return optFloat(o.Visibility) },
+		extract: func(o *Observation) any { return pyval.Ptr(o.Visibility) },
 	},
 	{
 		key: "timestamp", name: "Latest Observation Time",
@@ -938,13 +938,6 @@ var sensorSpecs = []sensorSpec{
 			return t
 		},
 	},
-}
-
-func optFloat(p *float64) any {
-	if p == nil {
-		return nil
-	}
-	return *p
 }
 
 type nwsSensor struct {

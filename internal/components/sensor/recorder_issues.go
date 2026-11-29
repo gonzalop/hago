@@ -85,14 +85,7 @@ func stateUnitClass(attrs *pyval.Dict) any {
 	if d, ok := dc.(string); ok && d != "" {
 		dcp = &d
 	}
-	return optStr(unitClassFor(dcp, up))
-}
-
-func optStr(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
+	return pyval.Ptr(unitClassFor(dcp, up))
 }
 
 type issueFunc func(issueType, statisticID string, data *pyval.Dict)
@@ -119,8 +112,8 @@ func updateIssues(report issueFunc, states []*core.State, metadatas map[string]r
 		metaUnit := m.Meta.Unit
 		unitsChanged := func(supported any) {
 			report(issueUnitsChanged, id, pyval.DictOf("statistic_id", id, "state_unit", rawUnit,
-				"state_unit_class", unitClass, "metadata_unit", optStr(metaUnit), "metadata_unit_class",
-				optStr(m.Meta.UnitClass), "supported_unit", supported))
+				"state_unit_class", unitClass, "metadata_unit", pyval.Ptr(metaUnit), "metadata_unit_class",
+				pyval.Ptr(m.Meta.UnitClass), "supported_unit", supported))
 		}
 		stateUnit, isStr := rawUnit.(string)
 		var su *string
@@ -131,7 +124,7 @@ func updateIssues(report issueFunc, states []*core.State, metadatas map[string]r
 		if conv := recorder.StatisticUnitConverter(metaUnit); conv == nil {
 			if numeric && (!plainUnit || !equivalent([]*string{su, metaUnit})) {
 				// The unit changed and cannot be converted.
-				unitsChanged(optStr(metaUnit))
+				unitsChanged(pyval.Ptr(metaUnit))
 			}
 		} else if numeric && (!plainUnit || !conv.IsValid(su)) {
 			// The state's unit cannot be converted to the statistics'.

@@ -33,6 +33,47 @@ type List struct {
 // NewList returns a list holding items.
 func NewList(items ...any) *List { return &List{Items: items} }
 
+// StrList returns a *List containing items as strings.
+func StrList(items []string) *List {
+	out := make([]any, len(items))
+	for i, s := range items {
+		out[i] = s
+	}
+	return &List{Items: out}
+}
+
+// OptStrList returns nil if items is nil, or StrList(items) otherwise.
+func OptStrList(items []string) any {
+	if items == nil {
+		return nil
+	}
+	return StrList(items)
+}
+
+// Strings extracts string elements from a *List, returning nil if v is not a
+// non-nil *List. Non-string elements are skipped.
+func Strings(v any) []string {
+	l, _ := v.(*List)
+	if l == nil {
+		return nil
+	}
+	out := make([]string, 0, len(l.Items))
+	for _, x := range l.Items {
+		if s, ok := x.(string); ok {
+			out = append(out, s)
+		}
+	}
+	return out
+}
+
+// Ptr returns nil if p is nil, or *p otherwise.
+func Ptr[T any](p *T) any {
+	if p == nil {
+		return nil
+	}
+	return *p
+}
+
 // Tuple is a Python tuple.
 type Tuple []any
 

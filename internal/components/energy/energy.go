@@ -214,7 +214,7 @@ func (e *Energy) fossilEnergyConsumption(c *wsapi.Conn, m *wsapi.Msg) error {
 		c.SendError(m.ID, "invalid_end_time", "Invalid end_time")
 		return nil
 	}
-	energyIDs := strList(m.Get("energy_statistic_ids"))
+	energyIDs := pyval.Strings(m.Get("energy_statistic_ids"))
 	co2 := m.Str("co2_statistic_id")
 	ids := map[string]bool{co2: true}
 	for _, id := range energyIDs {
@@ -345,19 +345,6 @@ func floatTime(f float64) time.Time {
 }
 
 func tsOf(t time.Time) float64 { return float64(t.UnixMicro()) / 1e6 }
-
-func strList(v any) []string {
-	l, _ := v.(*pyval.List)
-	if l == nil {
-		return nil
-	}
-	out := make([]string, 0, len(l.Items))
-	for _, x := range l.Items {
-		s, _ := x.(string)
-		out = append(out, s)
-	}
-	return out
-}
 
 // metric reports whether the unit system is the metric one.
 func (e *Energy) metric() bool {

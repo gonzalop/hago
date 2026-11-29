@@ -263,11 +263,11 @@ func (h *mqttHumidifier) modeReceived(msg receiveMessage) error {
 
 func (h *mqttHumidifier) prepareSubscribeTopics() map[string]subSpec {
 	out := map[string]subSpec{}
-	h.addSubscription(out, "state_topic", h.stateReceived, func() any { return optBool(h.AttrIsOn) })
-	h.addSubscription(out, "action_topic", h.actionReceived, func() any { return pyStrPtr(h.AttrAction) })
+	h.addSubscription(out, "state_topic", h.stateReceived, func() any { return pyval.Ptr(h.AttrIsOn) })
+	h.addSubscription(out, "action_topic", h.actionReceived, func() any { return pyval.Ptr(h.AttrAction) })
 	h.addSubscription(out, "current_humidity_topic", h.currentHumidityReceived, func() any { return h.AttrCurrentHumidity })
 	h.addSubscription(out, "target_humidity_state_topic", h.targetHumidityReceived, func() any { return h.AttrTargetHumidity })
-	h.addSubscription(out, "mode_state_topic", h.modeReceived, func() any { return pyStrPtr(h.AttrMode) })
+	h.addSubscription(out, "mode_state_topic", h.modeReceived, func() any { return pyval.Ptr(h.AttrMode) })
 	return out
 }
 

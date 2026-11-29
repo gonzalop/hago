@@ -425,14 +425,7 @@ func joinInts(c []int64) string {
 
 // lightTrack snapshots the light attributes a subscription tracks.
 func (l *lightBase) lightTrack() any {
-	return fmt.Sprint(optBool(l.AttrIsOn), ptrAny(l.AttrBrightness), ptrAny(l.AttrColorMode), ptrAny(l.AttrColorTempKelvin),
-		ptrAny(l.AttrEffect), ptrAny(l.AttrHSColor), ptrAny(l.AttrRGBColor), ptrAny(l.AttrRGBWColor),
-		ptrAny(l.AttrRGBWWColor), ptrAny(l.AttrXYColor))
-}
-
-func ptrAny[T any](p *T) any {
-	if p == nil {
-		return nil
-	}
-	return *p
+	return fmt.Sprint(pyval.Ptr(l.AttrIsOn), pyval.Ptr(l.AttrBrightness), pyval.Ptr(l.AttrColorMode), pyval.Ptr(l.AttrColorTempKelvin),
+		pyval.Ptr(l.AttrEffect), pyval.Ptr(l.AttrHSColor), pyval.Ptr(l.AttrRGBColor), pyval.Ptr(l.AttrRGBWColor),
+		pyval.Ptr(l.AttrRGBWWColor), pyval.Ptr(l.AttrXYColor))
 }

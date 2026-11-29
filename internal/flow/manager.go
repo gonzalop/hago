@@ -236,7 +236,7 @@ func (m *Manager) configure(id string, input *pyval.Dict) (*Result, error) {
 	}
 	if cur.Type == ExternalStep || cur.Type == ShowProgress {
 		if cur.StepID != r.StepID || (r.Type == ShowProgress &&
-			(cur.ProgressAction != r.ProgressAction || !pyval.Equal(dictOrNone(cur.Placeholders), dictOrNone(r.Placeholders)))) {
+			(cur.ProgressAction != r.ProgressAction || !pyval.Equal(cur.Placeholders.OrNone(), r.Placeholders.OrNone()))) {
 			f.NotifyChanged()
 		}
 	}

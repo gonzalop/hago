@@ -484,7 +484,7 @@ func entitiesOf(reg *registry.Registries) [][]any {
 				dev = *d.Name
 			}
 		}
-		out = append(out, []any{e.EntityID, nstr(e.ConfigEntryID), nstr(e.DisabledBy), dev})
+		out = append(out, []any{e.EntityID, pyval.Ptr(e.ConfigEntryID), pyval.Ptr(e.DisabledBy), dev})
 	}
 	slices.SortFunc(out, func(a, b []any) int { return strings.Compare(a[0].(string), b[0].(string)) })
 	return out
@@ -497,7 +497,7 @@ func devicesOf(reg *registry.Registries) [][]any {
 		if d.Name != nil {
 			name = *d.Name
 		}
-		out = append(out, []any{name, d.ConfigEntryID, nstr(d.DisabledBy)})
+		out = append(out, []any{name, d.ConfigEntryID, pyval.Ptr(d.DisabledBy)})
 	}
 	slices.SortFunc(out, func(a, b []any) int { return strings.Compare(fmt.Sprint(a[0]), fmt.Sprint(b[0])) })
 	return out
@@ -510,7 +510,7 @@ func issuesOf(t *testing.T, reg *registry.Registries) json.RawMessage {
 		if i.TranslationPlaceholders != nil {
 			ph = i.TranslationPlaceholders
 		}
-		l.Items = append(l.Items, pyval.NewList(i.Domain, i.IssueID, nstr(i.TranslationKey), ph))
+		l.Items = append(l.Items, pyval.NewList(i.Domain, i.IssueID, pyval.Ptr(i.TranslationKey), ph))
 	}
 	return pyjson(t, l)
 }

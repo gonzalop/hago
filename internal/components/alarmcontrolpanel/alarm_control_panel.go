@@ -158,17 +158,10 @@ func (e *Entity) State() any {
 func (e *Entity) StateAttributes() *pyval.Dict {
 	p := e.self()
 	return pyval.DictOf(
-		AttrCodeFormat, optStr(p.CodeFormat()),
-		AttrChangedBy, optStr(p.ChangedBy()),
+		AttrCodeFormat, pyval.Ptr(p.CodeFormat()),
+		AttrChangedBy, pyval.Ptr(p.ChangedBy()),
 		AttrCodeArmRequired, p.CodeArmRequired(),
 	)
-}
-
-func optStr(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
 }
 
 // AddedToHass reads default_code from the entity registry options.

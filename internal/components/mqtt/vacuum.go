@@ -222,7 +222,7 @@ func ptrStrEq(a, b *string) bool {
 func (v *mqttVacuum) prepareSubscribeTopics() map[string]subSpec {
 	out := map[string]subSpec{}
 	v.addSubscription(out, "state_topic", v.stateMessageReceived, func() any {
-		return pyval.NewList(v.AttrFanSpeed, pyStrPtr(v.AttrActivity))
+		return pyval.NewList(v.AttrFanSpeed, pyval.Ptr(v.AttrActivity))
 	})
 	return out
 }

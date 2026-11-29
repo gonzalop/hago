@@ -14,20 +14,6 @@ import (
 // Domain is the component's domain.
 const Domain = "repairs"
 
-func nullable[T any](p *T) any {
-	if p == nil {
-		return nil
-	}
-	return *p
-}
-
-func dictOrNone(d *pyval.Dict) any {
-	if d == nil {
-		return nil
-	}
-	return d
-}
-
 // Options configure the repairs component.
 type Options struct {
 	Hass   *core.Hass
@@ -50,11 +36,11 @@ func Setup(o Options) *Repairs {
 					continue
 				}
 				out.Items = append(out.Items, pyval.DictOf(
-					"breaks_in_ha_version", nullable(is.BreaksInHAVersion), "created", core.IsoFormat(is.Created),
-					"dismissed_version", nullable(is.DismissedVersion), "ignored", is.DismissedVersion != nil,
-					"domain", is.Domain, "is_fixable", nullable(is.IsFixable), "issue_domain", nullable(is.IssueDomain),
-					"issue_id", is.IssueID, "learn_more_url", nullable(is.LearnMoreURL), "severity", nullable(is.Severity),
-					"translation_key", nullable(is.TranslationKey), "translation_placeholders", dictOrNone(is.TranslationPlaceholders),
+					"breaks_in_ha_version", pyval.Ptr(is.BreaksInHAVersion), "created", core.IsoFormat(is.Created),
+					"dismissed_version", pyval.Ptr(is.DismissedVersion), "ignored", is.DismissedVersion != nil,
+					"domain", is.Domain, "is_fixable", pyval.Ptr(is.IsFixable), "issue_domain", pyval.Ptr(is.IssueDomain),
+					"issue_id", is.IssueID, "learn_more_url", pyval.Ptr(is.LearnMoreURL), "severity", pyval.Ptr(is.Severity),
+					"translation_key", pyval.Ptr(is.TranslationKey), "translation_placeholders", is.TranslationPlaceholders.OrNone(),
 				))
 			}
 			c.SendResult(m.ID, pyval.DictOf("issues", out))
@@ -82,7 +68,7 @@ func Setup(o Options) *Repairs {
 				c.SendError(m.ID, "unknown_issue", "Issue '"+m.Str("issue_id")+"' not found")
 				return nil
 			}
-			c.SendResult(m.ID, pyval.DictOf("issue_data", dictOrNone(is.Data)))
+			c.SendResult(m.ID, pyval.DictOf("issue_data", is.Data.OrNone()))
 			return nil
 		}})
 	}

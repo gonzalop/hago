@@ -209,7 +209,7 @@ func (e *SensorGroup) AddedToHass(ctx context.Context) error {
 
 // ExtraStateAttributes implements entity.Entity.
 func (e *SensorGroup) ExtraStateAttributes() *pyval.Dict {
-	d := pyval.DictOf("entity_id", strList(e.ids))
+	d := pyval.DictOf("entity_id", pyval.StrList(e.ids))
 	for i := range e.extra.Len() {
 		k, v := e.extra.At(i)
 		_ = d.Set(k, v)
@@ -433,7 +433,7 @@ func (e *SensorGroup) updateGroup() {
 				e.stateIncorrect[id] = true
 				e.warn("Unable to use state. Only entities with correct unit of measurement is supported, entity "+id+
 					", value "+st.State+" excluded from calculation in "+e.EntityID(),
-					"device_class", pyval.Str(nstr(dc)), "unit_of_measurement", pyval.Str(u))
+					"device_class", pyval.Str(pyval.Ptr(dc)), "unit_of_measurement", pyval.Str(u))
 			}
 			continue
 		}
@@ -466,11 +466,4 @@ func (e *SensorGroup) updateGroup() {
 	if v != nil {
 		e.AttrNativeValue = *v
 	}
-}
-
-func nstr(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
 }

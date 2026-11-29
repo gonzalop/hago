@@ -37,21 +37,6 @@ func isEntityID(v any) (string, bool) {
 	return s, ok && core.ValidEntityID(strings.ToLower(s))
 }
 
-func nstr(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
-
-func strList(ss []string) *pyval.List {
-	out := make([]any, len(ss))
-	for i, s := range ss {
-		out[i] = s
-	}
-	return pyval.NewList(out...)
-}
-
 // regs is the registry lookups of the extensions.
 type regs struct {
 	h *Hass
@@ -211,7 +196,7 @@ func (x regs) floorID(v any) (any, error) {
 		return nil, err
 	}
 	if a := x.r.Areas.Get(*aid); a != nil {
-		return nstr(a.FloorID), nil
+		return pyval.Ptr(a.FloorID), nil
 	}
 	return nil, nil
 }
@@ -292,7 +277,7 @@ func (x regs) deviceID(v any) (any, error) {
 		return nil, err
 	}
 	if e != nil {
-		return nstr(e.DeviceID), nil
+		return pyval.Ptr(e.DeviceID), nil
 	}
 	s := pyval.Str(v)
 	for _, d := range append(x.r.Devices.List(), x.r.Devices.ListChildren()...) {
@@ -326,7 +311,7 @@ func displayName(d *registry.DeviceEntry) any {
 	if d.NameByUser != nil && *d.NameByUser != "" {
 		return *d.NameByUser
 	}
-	return nstr(d.Name)
+	return pyval.Ptr(d.Name)
 }
 
 func pairSet(pairs [][2]string) *pyval.Set {
@@ -383,7 +368,7 @@ func deviceEntries(d *registry.DeviceEntry, name string) any {
 		for _, c := range composite {
 			s, _ := pyval.NewSet()
 			for _, sub := range c.Subentries {
-				_ = s.Add(nstr(sub))
+				_ = s.Add(pyval.Ptr(sub))
 			}
 			_ = out.Set(c.ConfigEntryID, s)
 		}
@@ -400,25 +385,25 @@ func deviceAttr(d *registry.DeviceEntry, name string) (any, bool, error) {
 	}
 	switch name {
 	case "area_id":
-		return nstr(d.AreaID), true, nil
+		return pyval.Ptr(d.AreaID), true, nil
 	case "config_entry_id":
 		return d.ConfigEntryID, true, nil
 	case "config_subentry_id":
-		return nstr(d.ConfigSubentryID), true, nil
+		return pyval.Ptr(d.ConfigSubentryID), true, nil
 	case "configuration_url":
-		return nstr(d.ConfigurationURL), true, nil
+		return pyval.Ptr(d.ConfigurationURL), true, nil
 	case "connections":
 		return pairSet(d.Connections), true, nil
 	case "created_at", "modified_at", "split_at":
 		return utcTime(d, name), true, nil
 	case "disabled_by":
-		return nstr(d.DisabledBy), true, nil
+		return pyval.Ptr(d.DisabledBy), true, nil
 	case "disabled":
 		return d.Disabled(), true, nil
 	case "entry_type":
-		return nstr(d.EntryType), true, nil
+		return pyval.Ptr(d.EntryType), true, nil
 	case "hw_version":
-		return nstr(d.HWVersion), true, nil
+		return pyval.Ptr(d.HWVersion), true, nil
 	case "id":
 		return d.ID, true, nil
 	case "identifiers":
@@ -426,33 +411,33 @@ func deviceAttr(d *registry.DeviceEntry, name string) (any, bool, error) {
 	case "labels":
 		return strSet(d.Labels), true, nil
 	case "composite_device_id":
-		return nstr(d.CompositeDeviceID), true, nil
+		return pyval.Ptr(d.CompositeDeviceID), true, nil
 	case "composite_primary_config_entry":
-		return nstr(d.CompositePrimaryConfigEntry), true, nil
+		return pyval.Ptr(d.CompositePrimaryConfigEntry), true, nil
 	case "has_composite_identifiers":
 		return d.HasCompositeIdentifiers, true, nil
 	case "is_composite_device":
 		return d.IsComposite(), true, nil
 	case "manufacturer":
-		return nstr(d.Manufacturer), true, nil
+		return pyval.Ptr(d.Manufacturer), true, nil
 	case "model":
-		return nstr(d.Model), true, nil
+		return pyval.Ptr(d.Model), true, nil
 	case "model_id":
-		return nstr(d.ModelID), true, nil
+		return pyval.Ptr(d.ModelID), true, nil
 	case "name_by_user":
-		return nstr(d.NameByUser), true, nil
+		return pyval.Ptr(d.NameByUser), true, nil
 	case "name":
-		return nstr(d.Name), true, nil
+		return pyval.Ptr(d.Name), true, nil
 	case "next_name_part":
-		return nstr(d.NextNamePart()), true, nil
+		return pyval.Ptr(d.NextNamePart()), true, nil
 	case "parent_device_id":
 		return d.ParentDeviceID, true, nil
 	case "serial_number":
-		return nstr(d.SerialNumber), true, nil
+		return pyval.Ptr(d.SerialNumber), true, nil
 	case "sw_version":
-		return nstr(d.SWVersion), true, nil
+		return pyval.Ptr(d.SWVersion), true, nil
 	case "via_device_id":
-		return nstr(d.ViaDeviceID), true, nil
+		return pyval.Ptr(d.ViaDeviceID), true, nil
 	case "dict_repr":
 		return d.DictRepr(), true, nil
 	case "config_entries", "config_entries_subentries", "primary_config_entry":
@@ -484,7 +469,7 @@ func registerRegistries(e *Env, h *Hass) {
 		if err != nil {
 			return nil, err
 		}
-		return strList(ss), nil
+		return pyval.StrList(ss), nil
 	}
 
 	// Areas.
@@ -496,7 +481,7 @@ func registerRegistries(e *Env, h *Hass) {
 		for _, a := range x.r.Areas.List() {
 			ids = append(ids, a.ID)
 		}
-		return strList(ids), nil
+		return pyval.StrList(ids), nil
 	}, true, false, false)
 	e.defineHass("area_id", one("area_id", "lookup_value", func(v any) (any, error) {
 		id, err := x.resolveAreaID(v)
@@ -534,7 +519,7 @@ func registerRegistries(e *Env, h *Hass) {
 		for _, f := range x.r.Floors.List() {
 			ids = append(ids, f.FloorID)
 		}
-		return strList(ids), nil
+		return pyval.StrList(ids), nil
 	}, true, false, false)
 	e.defineHass("floor_id", one("floor_id", "lookup_value", x.floorID), true, true, false)
 	e.defineHass("floor_name", one("floor_name", "lookup_value", x.floorName), true, true, false)
@@ -548,7 +533,7 @@ func registerRegistries(e *Env, h *Hass) {
 		for _, a := range areas {
 			out = append(out, x.areaEntities(a)...)
 		}
-		return strList(out), nil
+		return pyval.StrList(out), nil
 	}), true, true, false)
 
 	// Labels.
@@ -562,21 +547,21 @@ func registerRegistries(e *Env, h *Hass) {
 			for _, l := range x.r.Labels.List() {
 				ids = append(ids, l.LabelID)
 			}
-			return strList(ids), nil
+			return pyval.StrList(ids), nil
 		}
 		s := pyval.Str(a[0])
 		if id, ok := isEntityID(s); ok {
 			if en := x.r.Entities.Get(id); en != nil {
-				return strList(en.Labels), nil
+				return pyval.StrList(en.Labels), nil
 			}
 		}
 		if d := x.r.Devices.Resolve(s); d != nil {
-			return strList(d.Labels), nil
+			return pyval.StrList(d.Labels), nil
 		}
 		if ar := x.r.Areas.Get(s); ar != nil {
-			return strList(ar.Labels), nil
+			return pyval.StrList(ar.Labels), nil
 		}
-		return strList(nil), nil
+		return pyval.StrList(nil), nil
 	}, true, true, false)
 	e.defineHass("label_id", one("label_id", "lookup_value", func(v any) (any, error) {
 		if l := x.r.Labels.GetByName(pyval.Str(v)); l != nil {
@@ -590,7 +575,7 @@ func registerRegistries(e *Env, h *Hass) {
 		if l == nil {
 			return nil, err
 		}
-		return nstr(l.Description), nil
+		return pyval.Ptr(l.Description), nil
 	}), true, true, false)
 	labelFn := func(name string, ids func(label string) []string) {
 		e.define(name, one(name, "label_id_or_name", func(v any) (any, error) {
@@ -634,7 +619,7 @@ func registerRegistries(e *Env, h *Hass) {
 		for _, en := range x.r.Entities.ForDevice(k, false) {
 			out = append(out, en.EntityID)
 		}
-		return strList(out), nil
+		return pyval.StrList(out), nil
 	}, true, true, false)
 	e.defineHass("device_id", func(_ *Renderer, args []any, kwargs []pyval.Kwarg) (any, error) {
 		a, err := bind("device_id", args, kwargs, []string{"entity_id_or_device_name"}, pyval.Required)
@@ -763,7 +748,7 @@ func registerRegistries(e *Env, h *Hass) {
 			return nil, err
 		}
 		if !pyval.Truthy(a[0]) {
-			return strList(nil), nil
+			return pyval.StrList(nil), nil
 		}
 		var out []string
 		for _, c := range entries() {
@@ -776,7 +761,7 @@ func registerRegistries(e *Env, h *Hass) {
 		if domain, ok := a[0].(string); ok && out == nil && h.IntegrationEntities != nil {
 			out = h.IntegrationEntities(domain)
 		}
-		return strList(out), nil
+		return pyval.StrList(out), nil
 	}, true, true, false)
 	e.define("config_entry_id", func(_ *Renderer, args []any, kwargs []pyval.Kwarg) (any, error) {
 		a, err := bind("config_entry_id", args, kwargs, []string{"entity_id"}, pyval.Required)
@@ -787,7 +772,7 @@ func registerRegistries(e *Env, h *Hass) {
 		if en == nil {
 			return nil, err
 		}
-		return nstr(en.ConfigEntryID), nil
+		return pyval.Ptr(en.ConfigEntryID), nil
 	}, true, true, false)
 	e.define("config_entry_attr", func(_ *Renderer, args []any, kwargs []pyval.Kwarg) (any, error) {
 		a, err := bind("config_entry_attr", args, kwargs, []string{"config_entry_id", "attr_name"}, pyval.Required, pyval.Required)
@@ -818,7 +803,7 @@ func registerRegistries(e *Env, h *Hass) {
 			case "source":
 				return c.Source, nil
 			case "disabled_by":
-				return nstr(c.DisabledBy), nil
+				return pyval.Ptr(c.DisabledBy), nil
 			}
 			return c.PrefDisablePolling, nil
 		}

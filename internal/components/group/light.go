@@ -63,13 +63,13 @@ func (e *LightGroup) TurnOn(ctx context.Context, params *pyval.Dict) error {
 			_ = data.Set(k, v)
 		}
 	}
-	_ = data.Set("entity_id", strList(e.ids))
+	_ = data.Set("entity_id", pyval.StrList(e.ids))
 	return e.call(ctx, light.Domain, entity.ServiceTurnOn, data)
 }
 
 // TurnOff implements entity.TurnOffer.
 func (e *LightGroup) TurnOff(ctx context.Context, params *pyval.Dict) error {
-	data := pyval.DictOf("entity_id", strList(e.ids))
+	data := pyval.DictOf("entity_id", pyval.StrList(e.ids))
 	if t, ok := params.GetStr(light.AttrTransition); ok {
 		_ = data.Set(light.AttrTransition, t)
 	}

@@ -110,8 +110,8 @@ func (l *mqttLock) messageReceived(msg receiveMessage) error {
 func (l *mqttLock) prepareSubscribeTopics() map[string]subSpec {
 	out := map[string]subSpec{}
 	l.addSubscription(out, "state_topic", l.messageReceived, func() any {
-		return [6]any{optBool(l.AttrIsJammed), optBool(l.AttrIsLocked), optBool(l.AttrIsLocking),
-			optBool(l.AttrIsOpen), optBool(l.AttrIsOpening), optBool(l.AttrIsUnlocking)}
+		return [6]any{pyval.Ptr(l.AttrIsJammed), pyval.Ptr(l.AttrIsLocked), pyval.Ptr(l.AttrIsLocking),
+			pyval.Ptr(l.AttrIsOpen), pyval.Ptr(l.AttrIsOpening), pyval.Ptr(l.AttrIsUnlocking)}
 	})
 	return out
 }

@@ -207,7 +207,7 @@ func (p *TrustedNetworksProvider) LoginFlow(ctx *FlowContext) (LoginFlow, error)
 	}
 	users := make([][2]any, len(avail))
 	for i, u := range avail {
-		users[i] = [2]any{u.ID, nstr(u.Name())}
+		users[i] = [2]any{u.ID, pyval.Ptr(u.Name())}
 	}
 	return func(f *flow.Flow) flow.Handler {
 		return &trustedLoginFlow{f: f, p: p, ip: ctx.IPAddress, users: users}

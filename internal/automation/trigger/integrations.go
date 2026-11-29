@@ -125,7 +125,7 @@ func (wt *webhookTriggers) attach(_ *Env, config *pyval.Dict, action Action, inf
 	}
 	var methods []string
 	if v, ok := config.GetStr("allowed_methods"); ok {
-		methods = strList(v)
+		methods = pyval.Strings(v)
 	}
 	wt.mu.Lock()
 	defer wt.mu.Unlock()

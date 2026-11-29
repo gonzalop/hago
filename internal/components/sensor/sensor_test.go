@@ -180,7 +180,7 @@ func TestStoredData(t *testing.T) {
 		r := ExtraStoredDataFromDict(in.(*pyval.Dict))
 		var got any
 		if r != nil {
-			got = encode(pyval.NewList(r.NativeValue, pyAny(r.NativeUnitOfMeasurement)))
+			got = encode(pyval.NewList(r.NativeValue, pyval.Ptr(r.NativeUnitOfMeasurement)))
 		}
 		want, _ := pyval.FromJSON(c[1])
 		gb, _ := pyval.Orjson(got)

@@ -15,13 +15,6 @@ type ExtraStoredData struct {
 	NativeValue             *float64
 }
 
-func optF(f *float64) any {
-	if f == nil {
-		return nil
-	}
-	return *f
-}
-
 // AsDict implements entity.ExtraStoredData (dataclasses.asdict).
 func (d *ExtraStoredData) AsDict() *pyval.Dict {
 	var u any
@@ -29,11 +22,11 @@ func (d *ExtraStoredData) AsDict() *pyval.Dict {
 		u = *d.NativeUnitOfMeasurement
 	}
 	return pyval.DictOf(
-		"native_max_value", optF(d.NativeMaxValue),
-		"native_min_value", optF(d.NativeMinValue),
-		"native_step", optF(d.NativeStep),
+		"native_max_value", pyval.Ptr(d.NativeMaxValue),
+		"native_min_value", pyval.Ptr(d.NativeMinValue),
+		"native_step", pyval.Ptr(d.NativeStep),
 		"native_unit_of_measurement", u,
-		"native_value", optF(d.NativeValue),
+		"native_value", pyval.Ptr(d.NativeValue),
 	)
 }
 

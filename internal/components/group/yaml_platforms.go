@@ -157,7 +157,7 @@ func AddPlatform(ctx context.Context, m *entity.Manager, domain string, cfg *pyv
 		}
 	}
 	entsRaw, _ := cfg.GetStr(confEntities)
-	ids := optStrs(entsRaw)
+	ids := pyval.Strings(entsRaw)
 	allRaw, _ := cfg.GetStr(confAll)
 	isAll := allRaw == true
 

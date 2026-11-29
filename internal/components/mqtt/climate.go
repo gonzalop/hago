@@ -499,26 +499,26 @@ func (c *mqttClimate) prepareSubscribeTopics() map[string]subSpec {
 	add := func(key string, cb func(receiveMessage) error, track func() any) {
 		c.addSubscription(out, key, cb, track)
 	}
-	add("action_topic", c.actionReceived, func() any { return ptrAny(c.AttrHVACAction) })
+	add("action_topic", c.actionReceived, func() any { return pyval.Ptr(c.AttrHVACAction) })
 	add("current_humidity_topic", c.floatReceived("current_humidity_template", "current humidity",
-		func(v *float64) { c.AttrCurrentHumidity = ptrAny(v) }), func() any { return c.AttrCurrentHumidity })
+		func(v *float64) { c.AttrCurrentHumidity = pyval.Ptr(v) }), func() any { return c.AttrCurrentHumidity })
 	add("target_humidity_state_topic", c.floatReceived("target_humidity_state_template", "target humidity",
-		func(v *float64) { c.AttrTargetHumidity = ptrAny(v) }), func() any { return c.AttrTargetHumidity })
+		func(v *float64) { c.AttrTargetHumidity = pyval.Ptr(v) }), func() any { return c.AttrTargetHumidity })
 	add("mode_state_topic", c.modeReceived("mode_state_template", "modes", modePtr(&c.AttrHVACMode)),
-		func() any { return ptrAny(c.AttrHVACMode) })
+		func() any { return pyval.Ptr(c.AttrHVACMode) })
 	add("fan_mode_state_topic", c.modeReceived("fan_mode_state_template", "fan_modes", modePtr(&c.AttrFanMode)),
-		func() any { return ptrAny(c.AttrFanMode) })
+		func() any { return pyval.Ptr(c.AttrFanMode) })
 	add("swing_horizontal_mode_state_topic", c.modeReceived("swing_horizontal_mode_state_template",
 		"swing_horizontal_modes", modePtr(&c.AttrSwingHorizontalMode)),
-		func() any { return ptrAny(c.AttrSwingHorizontalMode) })
+		func() any { return pyval.Ptr(c.AttrSwingHorizontalMode) })
 	add("swing_mode_state_topic", c.modeReceived("swing_mode_state_template", "swing_modes", modePtr(&c.AttrSwingMode)),
-		func() any { return ptrAny(c.AttrSwingMode) })
-	add("preset_mode_state_topic", c.presetReceived, func() any { return ptrAny(c.AttrPresetMode) })
+		func() any { return pyval.Ptr(c.AttrSwingMode) })
+	add("preset_mode_state_topic", c.presetReceived, func() any { return pyval.Ptr(c.AttrPresetMode) })
 	add("current_temperature_topic", c.floatReceived("current_temperature_template", "current temperature",
-		func(v *float64) { c.AttrNativeCurrentTemperature = v }), func() any { return ptrAny(c.AttrNativeCurrentTemperature) })
+		func(v *float64) { c.AttrNativeCurrentTemperature = v }), func() any { return pyval.Ptr(c.AttrNativeCurrentTemperature) })
 	setpoints := func() any {
-		return pyval.Tuple{ptrAny(c.AttrNativeTargetTemperature), ptrAny(c.AttrNativeTargetTemperatureLow),
-			ptrAny(c.AttrNativeTargetTemperatureHigh)}
+		return pyval.Tuple{pyval.Ptr(c.AttrNativeTargetTemperature), pyval.Ptr(c.AttrNativeTargetTemperatureLow),
+			pyval.Ptr(c.AttrNativeTargetTemperatureHigh)}
 	}
 	add("temperature_state_topic", c.floatReceived("temperature_state_template", "target temperature",
 		func(v *float64) {

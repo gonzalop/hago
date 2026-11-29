@@ -29,13 +29,6 @@ func dictOrEmpty(d *pyval.Dict) *pyval.Dict {
 	return d
 }
 
-func dictOrNone(d *pyval.Dict) any {
-	if d == nil {
-		return nil
-	}
-	return d
-}
-
 // entityPartial is EntityEntry.as_partial_dict.
 func entityPartial(e *registry.EntityEntry) *pyval.Dict {
 	orig := e.OriginalName
@@ -43,14 +36,14 @@ func entityPartial(e *registry.EntityEntry) *pyval.Dict {
 		orig = e.OriginalNameUnprefixed
 	}
 	return pyval.DictOf(
-		"area_id", nullable(e.AreaID), "categories", dictOrEmpty(e.Categories),
-		"config_entry_id", nullable(e.ConfigEntryID), "config_subentry_id", nullable(e.ConfigSubentryID),
-		"created_at", core.Timestamp(e.CreatedAt), "device_id", nullable(e.DeviceID),
-		"disabled_by", nullable(e.DisabledBy), "entity_category", nullable(e.EntityCategory),
-		"entity_id", e.EntityID, "hidden_by", nullable(e.HiddenBy), "icon", nullable(e.Icon), "id", e.ID,
-		"labels", strsList(e.Labels), "modified_at", core.Timestamp(e.ModifiedAt), "name", nullable(e.Name),
-		"next_name_part", nullable(e.NextNamePart()), "options", dictOrEmpty(e.Options), "original_name", nullable(orig),
-		"platform", e.Platform, "translation_key", nullable(e.TranslationKey), "unique_id", e.UniqueID,
+		"area_id", pyval.Ptr(e.AreaID), "categories", dictOrEmpty(e.Categories),
+		"config_entry_id", pyval.Ptr(e.ConfigEntryID), "config_subentry_id", pyval.Ptr(e.ConfigSubentryID),
+		"created_at", core.Timestamp(e.CreatedAt), "device_id", pyval.Ptr(e.DeviceID),
+		"disabled_by", pyval.Ptr(e.DisabledBy), "entity_category", pyval.Ptr(e.EntityCategory),
+		"entity_id", e.EntityID, "hidden_by", pyval.Ptr(e.HiddenBy), "icon", pyval.Ptr(e.Icon), "id", e.ID,
+		"labels", pyval.StrList(e.Labels), "modified_at", core.Timestamp(e.ModifiedAt), "name", pyval.Ptr(e.Name),
+		"next_name_part", pyval.Ptr(e.NextNamePart()), "options", dictOrEmpty(e.Options), "original_name", pyval.Ptr(orig),
+		"platform", e.Platform, "translation_key", pyval.Ptr(e.TranslationKey), "unique_id", e.UniqueID,
 	)
 }
 
@@ -59,13 +52,13 @@ func entityExtended(e *registry.EntityEntry) *pyval.Dict {
 	d := entityPartial(e)
 	al := pyval.NewList()
 	for _, a := range e.Aliases {
-		al.Items = append(al.Items, nullable(a))
+		al.Items = append(al.Items, pyval.Ptr(a))
 	}
 	_ = d.Set("aliases", al)
-	_ = d.Set("capabilities", dictOrNone(e.Capabilities))
-	_ = d.Set("device_class", nullable(e.DeviceClass))
-	_ = d.Set("original_device_class", nullable(e.OriginalDeviceClass))
-	_ = d.Set("original_icon", nullable(e.OriginalIcon))
+	_ = d.Set("capabilities", e.Capabilities.OrNone())
+	_ = d.Set("device_class", pyval.Ptr(e.DeviceClass))
+	_ = d.Set("original_device_class", pyval.Ptr(e.OriginalDeviceClass))
+	_ = d.Set("original_icon", pyval.Ptr(e.OriginalIcon))
 	return d
 }
 
@@ -80,7 +73,7 @@ func entityDisplay(e *registry.EntityEntry) *pyval.Dict {
 			_ = d.Set(kv.key, *kv.val)
 		}
 	}
-	_ = d.Set("lb", strsList(e.Labels))
+	_ = d.Set("lb", pyval.StrList(e.Labels))
 	for _, kv := range []struct {
 		key string
 		val *string
@@ -208,14 +201,6 @@ func entityNameParts(v any) (any, error) {
 		}
 	}
 	return l, nil
-}
-
-// entityIDParts is settings.entity_id_parts: None until set.
-func entityIDParts(parts []string) any {
-	if parts == nil {
-		return nil
-	}
-	return strsList(parts)
 }
 
 // rawResultList is the hand-built result message of the device and entity
@@ -356,7 +341,7 @@ func (c *Component) registerDeviceEntity(ws *wsapi.API) {
 		{Type: "config/entity_registry/get_entries", Fields: []schema.Field{F(Req("entity_ids"), entity.EntityIDs)},
 			Handler: func(conn *wsapi.Conn, m *wsapi.Msg) error {
 				out := pyval.NewDict()
-				for _, id := range strs(m.Get("entity_ids")) {
+				for _, id := range pyval.Strings(m.Get("entity_ids")) {
 					var v any
 					if e := er.Get(id); e != nil && e.EntityID == id {
 						v = entityExtended(e)
@@ -391,7 +376,7 @@ func (c *Component) registerDeviceEntity(ws *wsapi.API) {
 			overrides, _ := m.Get("overrides").(*pyval.Dict)
 			out := pyval.NewDict()
 			var reserved []string
-			for _, id := range strs(m.Get("entity_ids")) {
+			for _, id := range pyval.Strings(m.Get("entity_ids")) {
 				e := er.Get(id)
 				if e == nil || e.EntityID != id {
 					_ = out.Set(id, nil)
@@ -415,16 +400,16 @@ func (c *Component) registerDeviceEntity(ws *wsapi.API) {
 			return nil
 		}},
 		{Type: "config/entity_registry/settings/get", Handler: func(conn *wsapi.Conn, m *wsapi.Msg) error {
-			conn.SendResult(m.ID, pyval.DictOf("entity_id_parts", entityIDParts(er.EntityIDParts())))
+			conn.SendResult(m.ID, pyval.DictOf("entity_id_parts", pyval.OptStrList(er.EntityIDParts())))
 			return nil
 		}},
 		{Type: "config/entity_registry/settings/update", Admin: true, Fields: []schema.Field{
 			F(Opt("entity_id_parts"), entityNameParts),
 		}, Handler: func(conn *wsapi.Conn, m *wsapi.Msg) error {
 			if m.Has("entity_id_parts") {
-				er.UpdateSettings(strs(m.Get("entity_id_parts")))
+				er.UpdateSettings(pyval.Strings(m.Get("entity_id_parts")))
 			}
-			conn.SendResult(m.ID, pyval.DictOf("entity_id_parts", entityIDParts(er.EntityIDParts())))
+			conn.SendResult(m.ID, pyval.DictOf("entity_id_parts", pyval.OptStrList(er.EntityIDParts())))
 			return nil
 		}},
 	}

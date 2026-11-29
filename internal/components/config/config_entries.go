@@ -69,14 +69,14 @@ func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries
 	ws.Register(&wsapi.Command{Type: "config_entries/get", Async: true, Fields: []schema.Field{
 		schema.F(schema.Optional("type_filter"), typeFilter), schema.F(schema.Optional("domain"), schema.Str),
 	}, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
-		out := combinedMatchingEntries(context.Background(), ce, proxy, listOfStrings(m.Get("type_filter")), m.Str("domain"))
+		out := combinedMatchingEntries(context.Background(), ce, proxy, pyval.Strings(m.Get("type_filter")), m.Str("domain"))
 		c.SendResult(m.ID, out)
 		return nil
 	}})
 	ws.Register(&wsapi.Command{Type: "config_entries/subscribe", Async: true, Fields: []schema.Field{
 		schema.F(schema.Optional("type_filter"), typeFilter),
 	}, Handler: func(c *wsapi.Conn, m *wsapi.Msg) error {
-		filter := listOfStrings(m.Get("type_filter"))
+		filter := pyval.Strings(m.Get("type_filter"))
 		current := combinedMatchingEntries(context.Background(), ce, proxy, filter, "")
 		unsubNative := ce.Subscribe(func(change configentries.Change, e *configentries.Entry) {
 			if len(filter) > 0 {
@@ -393,20 +393,6 @@ func registerConfigEntries(ws *wsapi.API, srv *httpapi.Server, ce *configentries
 		}
 	}
 	return nil
-}
-
-func listOfStrings(v any) []string {
-	l, _ := v.(*pyval.List)
-	if l == nil {
-		return nil
-	}
-	out := make([]string, 0, len(l.Items))
-	for _, x := range l.Items {
-		if s, ok := x.(string); ok {
-			out = append(out, s)
-		}
-	}
-	return out
 }
 
 func combinedMatchingEntries(ctx context.Context, ce *configentries.Manager, proxy SidecarProxy, filter []string, domain string) *pyval.List {

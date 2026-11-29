@@ -85,7 +85,7 @@ func (e *ButtonGroup) Press(ctx context.Context) error {
 // forward calls a member domain's service on the members, blocking, in
 // the entity's context.
 func (m *member) forward(ctx context.Context, domain, service string) error {
-	return m.call(ctx, domain, service, pyval.DictOf("entity_id", strList(m.ids)))
+	return m.call(ctx, domain, service, pyval.DictOf("entity_id", pyval.StrList(m.ids)))
 }
 
 // SwitchGroup is group/switch.py's SwitchGroup.
@@ -301,7 +301,7 @@ func (e *NotifyGroup) AddedToHass(ctx context.Context) error {
 
 // SendMessage implements notify.Sender.
 func (e *NotifyGroup) SendMessage(ctx context.Context, message string, title *string) error {
-	data := pyval.DictOf(notify.AttrMessage, message, "entity_id", strList(e.ids))
+	data := pyval.DictOf(notify.AttrMessage, message, "entity_id", pyval.StrList(e.ids))
 	var hasTitle bool
 	e.Mutate(func() {
 		hasTitle = e.Attr.SupportedFeatures != nil && (*e.Attr.SupportedFeatures)&notify.FeatureTitle != 0

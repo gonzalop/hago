@@ -107,9 +107,9 @@ func (f *configFlow) stepReconfigure(in *pyval.Dict) (*flow.Result, error) {
 func (f *configFlow) showForm(stepID string, defaults *pyval.Dict, requireToken bool, errCode string) *flow.Result {
 	defURL := strFromDict(defaults, ConfURL)
 	defVerify := boolFromDict(defaults, ConfVerifySSL, true)
-	defInc := toPyList(strSliceFromDict(defaults, ConfIncludeDomains))
-	defExc := toPyList(strSliceFromDict(defaults, ConfExcludeDomains))
-	defFwd := toPyList(strSliceFromDict(defaults, ConfForwardEvents))
+	defInc := pyval.StrList(strSliceFromDict(defaults, ConfIncludeDomains))
+	defExc := pyval.StrList(strSliceFromDict(defaults, ConfExcludeDomains))
+	defFwd := pyval.StrList(strSliceFromDict(defaults, ConfForwardEvents))
 
 	tokenKey := schema.Default(ConfToken, "")
 	if requireToken {
@@ -173,18 +173,10 @@ func buildEntryData(url, token string, verifySSL bool, inc, exc, fwd []string) *
 	_ = d.Set(ConfURL, url)
 	_ = d.Set(ConfToken, token)
 	_ = d.Set(ConfVerifySSL, verifySSL)
-	_ = d.Set(ConfIncludeDomains, toPyList(inc))
-	_ = d.Set(ConfExcludeDomains, toPyList(exc))
-	_ = d.Set(ConfForwardEvents, toPyList(fwd))
+	_ = d.Set(ConfIncludeDomains, pyval.StrList(inc))
+	_ = d.Set(ConfExcludeDomains, pyval.StrList(exc))
+	_ = d.Set(ConfForwardEvents, pyval.StrList(fwd))
 	return d
-}
-
-func toPyList(ss []string) *pyval.List {
-	l := pyval.NewList()
-	for _, s := range ss {
-		l.Items = append(l.Items, s)
-	}
-	return l
 }
 
 func strFromDict(d *pyval.Dict, key string) string {

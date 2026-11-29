@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/gonzalop/hago/internal/core"
+	"github.com/gonzalop/hago/internal/pyval"
 	"github.com/gonzalop/hago/internal/units"
 )
 
@@ -342,20 +343,6 @@ func (r *Recorder) metadata(ctx context.Context, db querier, f metaFilter) (map[
 	return out, rows.Err()
 }
 
-func strArg(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
-
-func boolArg(b *bool) any {
-	if b == nil {
-		return nil
-	}
-	return *b
-}
-
 func eqStr(a, b *string) bool { return a == b || (a != nil && b != nil && *a == *b) }
 
 // updateOrAddMeta is StatisticsMetaManager.update_or_add: the metadata
@@ -366,7 +353,7 @@ func (r *Recorder) updateOrAddMeta(ctx context.Context, tx *sql.Tx, m StatisticM
 	if !ok {
 		res, err := tx.ExecContext(ctx, "INSERT INTO statistics_meta (statistic_id, source, unit_of_measurement, unit_class, "+
 			"has_mean, has_sum, name, mean_type) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-			m.StatisticID, m.Source, strArg(m.Unit), strArg(m.UnitClass), boolArg(m.HasMean), m.HasSum, strArg(m.Name),
+			m.StatisticID, m.Source, pyval.Ptr(m.Unit), pyval.Ptr(m.UnitClass), pyval.Ptr(m.HasMean), m.HasSum, pyval.Ptr(m.Name),
 			int(m.MeanType))
 		if err != nil {
 			return 0, false, err
@@ -380,17 +367,10 @@ func (r *Recorder) updateOrAddMeta(ctx context.Context, tx *sql.Tx, m StatisticM
 	}
 	if _, err := tx.ExecContext(ctx, "UPDATE statistics_meta SET mean_type = ?, has_sum = ?, name = ?, unit_class = ?, "+
 		"unit_of_measurement = ? WHERE statistics_meta.statistic_id = ?",
-		int(m.MeanType), m.HasSum, strArg(m.Name), strArg(m.UnitClass), strArg(m.Unit), m.StatisticID); err != nil {
+		int(m.MeanType), m.HasSum, pyval.Ptr(m.Name), pyval.Ptr(m.UnitClass), pyval.Ptr(m.Unit), m.StatisticID); err != nil {
 		return 0, false, err
 	}
 	return o.ID, true, nil
-}
-
-func floatArg(f *float64) any {
-	if f == nil {
-		return nil
-	}
-	return *f
 }
 
 const insertStatisticsCols = " (created, created_ts, metadata_id, start, start_ts, mean, mean_weight, min, max, " +
@@ -403,8 +383,8 @@ func insertStatistics(ctx context.Context, tx *sql.Tx, table string, metadataID 
 		lastReset = ts(*s.LastReset)
 	}
 	_, err := tx.ExecContext(ctx, "INSERT INTO "+table+insertStatisticsCols, now, metadataID, ts(s.Start),
-		floatArg(s.Mean), floatArg(s.MeanWeight), floatArg(s.Min), floatArg(s.Max), lastReset, floatArg(s.State),
-		floatArg(s.Sum))
+		pyval.Ptr(s.Mean), pyval.Ptr(s.MeanWeight), pyval.Ptr(s.Min), pyval.Ptr(s.Max), lastReset, pyval.Ptr(s.State),
+		pyval.Ptr(s.Sum))
 	return err
 }
 
@@ -665,9 +645,9 @@ func (r *Recorder) compileHourly(tx *sql.Tx, start time.Time) error {
 	now := ts(r.o.Now())
 	for _, id := range order {
 		s := summary[id]
-		if _, err := tx.ExecContext(ctx, "INSERT INTO statistics"+insertStatisticsCols, now, id, startTS, floatArg(nullF(s.mean)),
-			floatArg(nullF(s.meanWeight)), floatArg(nullF(s.min)), floatArg(nullF(s.max)), floatArg(nullF(s.lastReset)),
-			floatArg(nullF(s.state)), floatArg(nullF(s.sum))); err != nil {
+		if _, err := tx.ExecContext(ctx, "INSERT INTO statistics"+insertStatisticsCols, now, id, startTS, pyval.Ptr(nullF(s.mean)),
+			pyval.Ptr(nullF(s.meanWeight)), pyval.Ptr(nullF(s.min)), pyval.Ptr(nullF(s.max)), pyval.Ptr(nullF(s.lastReset)),
+			pyval.Ptr(nullF(s.state)), pyval.Ptr(nullF(s.sum))); err != nil {
 			return err
 		}
 	}

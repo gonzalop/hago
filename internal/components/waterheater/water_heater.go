@@ -321,24 +321,6 @@ func (e *Entity) showTemp(w WaterHeater, t *float64) any {
 	return displayTemp(e.systemUnit(), number{*t, false}, w.NativeTemperatureUnit(), w.Precision())
 }
 
-func optList(items []string) any {
-	if items == nil {
-		return nil
-	}
-	l := pyval.NewList()
-	for _, s := range items {
-		l.Items = append(l.Items, s)
-	}
-	return l
-}
-
-func optStr(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
-
 // CapabilityAttributes implements entity.Entity.
 func (e *Entity) CapabilityAttributes() *pyval.Dict {
 	w := e.self()
@@ -354,7 +336,7 @@ func (e *Entity) CapabilityAttributes() *pyval.Dict {
 		_ = d.Set(AttrTargetTempStep, *s)
 	}
 	if sf&FeatureOperationMode != 0 {
-		_ = d.Set(AttrOperationList, optList(w.OperationList()))
+		_ = d.Set(AttrOperationList, pyval.OptStrList(w.OperationList()))
 	}
 	return d
 }
@@ -370,7 +352,7 @@ func (e *Entity) StateAttributes() *pyval.Dict {
 	)
 	sf := features(w)
 	if sf&FeatureOperationMode != 0 {
-		_ = d.Set(AttrOperationMode, optStr(w.CurrentOperation()))
+		_ = d.Set(AttrOperationMode, pyval.Ptr(w.CurrentOperation()))
 	}
 	if sf&FeatureAwayMode != 0 {
 		away := entity.StateOff

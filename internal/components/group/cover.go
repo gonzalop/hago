@@ -72,7 +72,7 @@ func sortedIDs(m map[string]bool) *pyval.List {
 		ids = append(ids, id)
 	}
 	slices.Sort(ids)
-	return strList(ids)
+	return pyval.StrList(ids)
 }
 
 func (e *CoverGroup) forwardTo(ctx context.Context, set map[string]bool, service string, extra ...any) error {

@@ -44,21 +44,6 @@ func strEq(a, b *string) bool {
 	return *a == *b
 }
 
-func nullable(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
-
-func strList(items []string) *pyval.List {
-	l := &pyval.List{Items: make([]any, len(items))}
-	for i, s := range items {
-		l.Items[i] = s
-	}
-	return l
-}
-
 // sameSet reports whether a and b hold the same strings, ignoring order
 // (Python set equality).
 func sameSet(a, b []string) bool {

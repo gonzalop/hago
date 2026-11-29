@@ -55,8 +55,8 @@ func (u *DatabaseUsage) ToDict() *pyval.Dict {
 	_ = d.Set("generated_at", u.GeneratedAt)
 	_ = d.Set("duration", u.Duration)
 	_ = d.Set("total_bytes", u.TotalBytes)
-	_ = d.Set("free_bytes", optInt64(u.FreeBytes))
-	_ = d.Set("wal_bytes", optInt64(u.WALBytes))
+	_ = d.Set("free_bytes", pyval.Ptr(u.FreeBytes))
+	_ = d.Set("wal_bytes", pyval.Ptr(u.WALBytes))
 	if u.Tables == nil {
 		_ = d.Set("tables", nil)
 	} else {
@@ -72,40 +72,26 @@ func (u *DatabaseUsage) ToDict() *pyval.Dict {
 	entities := make([]any, len(u.Entities))
 	for i, e := range u.Entities {
 		ed := pyval.NewDict()
-		_ = ed.Set("entity_id", optStr(e.EntityID))
+		_ = ed.Set("entity_id", pyval.Ptr(e.EntityID))
 		_ = ed.Set("states", e.States)
-		_ = ed.Set("states_bytes", optInt64(e.StatesBytes))
-		_ = ed.Set("attributes_bytes", optInt64(e.AttributesBytes))
+		_ = ed.Set("states_bytes", pyval.Ptr(e.StatesBytes))
+		_ = ed.Set("attributes_bytes", pyval.Ptr(e.AttributesBytes))
 		entities[i] = ed
 	}
 	_ = d.Set("entities", pyval.NewList(entities...))
 	stats := make([]any, len(u.Statistics))
 	for i, s := range u.Statistics {
 		sd := pyval.NewDict()
-		_ = sd.Set("statistic_id", optStr(s.StatisticID))
-		_ = sd.Set("source", optStr(s.Source))
+		_ = sd.Set("statistic_id", pyval.Ptr(s.StatisticID))
+		_ = sd.Set("source", pyval.Ptr(s.Source))
 		_ = sd.Set("statistics", s.Statistics)
 		_ = sd.Set("statistics_short_term", s.StatisticsShortTerm)
-		_ = sd.Set("statistics_bytes", optInt64(s.StatisticsBytes))
-		_ = sd.Set("statistics_short_term_bytes", optInt64(s.StatisticsShortTermBytes))
+		_ = sd.Set("statistics_bytes", pyval.Ptr(s.StatisticsBytes))
+		_ = sd.Set("statistics_short_term_bytes", pyval.Ptr(s.StatisticsShortTermBytes))
 		stats[i] = sd
 	}
 	_ = d.Set("statistics", pyval.NewList(stats...))
 	return d
-}
-
-func optInt64(p *int64) any {
-	if p == nil {
-		return nil
-	}
-	return *p
-}
-
-func optStr(p *string) any {
-	if p == nil {
-		return nil
-	}
-	return *p
 }
 
 const sqliteDBStatQuery = `SELECT m.tbl_name, SUM(d.pgsize)

@@ -103,7 +103,7 @@ func (t *mqttText) prepareSubscribeTopics() map[string]subSpec {
 	out := map[string]subSpec{}
 	t.addSubscription(out, "state_topic", t.stateReceived, func() any {
 		v, _ := t.AttrNativeValue.Get()
-		return nilStrAny(v)
+		return pyval.Ptr(v)
 	})
 	return out
 }

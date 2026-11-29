@@ -84,7 +84,7 @@ type Subentry struct {
 
 func (s *Subentry) asDict() *pyval.Dict {
 	return pyval.DictOf("data", s.Data.Copy(), "subentry_id", s.ID, "subentry_type", s.Type, "title", s.Title,
-		"unique_id", nstr(s.UniqueID))
+		"unique_id", pyval.Ptr(s.UniqueID))
 }
 
 // Entry is a ConfigEntry. Its fields are read through methods; they change
@@ -248,7 +248,7 @@ func (e *Entry) asDictLocked() *pyval.Dict {
 	return pyval.DictOf(
 		"created_at", core.IsoFormat(e.createdAt),
 		"data", e.data.Copy(),
-		"disabled_by", nstr(e.disabledBy),
+		"disabled_by", pyval.Ptr(e.disabledBy),
 		"discovery_keys", e.discoveryKeys.Copy(),
 		"domain", e.Domain,
 		"entry_id", e.EntryID,
@@ -300,10 +300,10 @@ func (e *Entry) jsonLocked() *pyval.Dict {
 		"supported_subentry_types", subTypes,
 		"pref_disable_new_entities", e.prefDisableNewEntities,
 		"pref_disable_polling", e.prefDisablePolling,
-		"disabled_by", nstr(e.disabledBy),
-		"reason", nstr(e.reason),
-		"error_reason_translation_domain", nstr(e.errDomain),
-		"error_reason_translation_key", nstr(e.errKey),
+		"disabled_by", pyval.Ptr(e.disabledBy),
+		"reason", pyval.Ptr(e.reason),
+		"error_reason_translation_domain", pyval.Ptr(e.errDomain),
+		"error_reason_translation_key", pyval.Ptr(e.errKey),
 		"error_reason_translation_placeholders", dictOrNone(e.errPlaceholders),
 		"num_subentries", int64(len(e.subentries)),
 	)
@@ -318,13 +318,6 @@ func (e *Entry) SupportsUnload() bool {
 
 // JSON is the entry as the API sends it (as_json_fragment).
 func (e *Entry) JSON() *pyval.Dict { e.m.mu.Lock(); defer e.m.mu.Unlock(); return e.jsonLocked() }
-
-func nstr(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
 
 func dictOrNone(d *pyval.Dict) any {
 	if d == nil {

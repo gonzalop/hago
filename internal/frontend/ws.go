@@ -160,24 +160,12 @@ func (f *Frontend) wsGetThemes(c *wsapi.Conn, m *wsapi.Msg) error {
 	return nil
 }
 
-func strs(v any) []string {
-	l, _ := v.(*pyval.List)
-	if l == nil {
-		return nil
-	}
-	out := make([]string, 0, len(l.Items))
-	for _, x := range l.Items {
-		out = append(out, x.(string))
-	}
-	return out
-}
-
 func (f *Frontend) wsGetTranslations(c *wsapi.Conn, m *wsapi.Msg) error {
 	category := m.Str("category")
 	var comps []string
 	switch {
 	case m.Has("integration"):
-		comps = strs(m.Get("integration"))
+		comps = pyval.Strings(m.Get("integration"))
 	case m.Get("config_flow") == true:
 		// shortcut: the domains hago has flows for (HA: every integration
 		// with config_flow in its manifest).
@@ -264,7 +252,7 @@ func translations(domain, category string) [][2]any {
 
 func (f *Frontend) wsGetIcons(c *wsapi.Conn, m *wsapi.Msg) error {
 	category := m.Str("category")
-	comps := strs(m.Get("integration"))
+	comps := pyval.Strings(m.Get("integration"))
 	if len(comps) == 0 {
 		comps = f.topLevel()
 		if category == "triggers" || category == "conditions" {

@@ -395,7 +395,7 @@ func (p *processor) humanify(rows []*row, parents map[string][]byte) *pyval.List
 			if isCont {
 				continue
 			}
-			data = pyval.DictOf("state", strOrNone(r.state), "entity_id", strOrNone(r.entityID))
+			data = pyval.DictOf("state", pyval.Ptr(r.state), "entity_id", pyval.Ptr(r.entityID))
 			if p.includeName {
 				_ = data.Set("name", p.entityName(entityID))
 			}
@@ -473,7 +473,7 @@ func (p *processor) humanify(rows []*row, parents map[string][]byte) *pyval.List
 // augment is ContextAugmenter.augment.
 func (p *processor) augment(data *pyval.Dict, c *row) {
 	if c.entityID != nil && *c.entityID != "" {
-		_ = data.Set("context_state", strOrNone(c.state))
+		_ = data.Set("context_state", pyval.Ptr(c.state))
 		_ = data.Set("context_entity_id", *c.entityID)
 		if p.includeName {
 			_ = data.Set("context_entity_id_name", p.entityName(*c.entityID))
@@ -519,13 +519,6 @@ func (p *processor) augment(data *pyval.Dict, c *row) {
 func get(d *pyval.Dict, k string) any {
 	v, _ := d.GetStr(k)
 	return v
-}
-
-func strOrNone(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
 }
 
 func domainOf(entityID string) string {

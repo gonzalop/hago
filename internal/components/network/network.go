@@ -135,24 +135,12 @@ func (n *Network) load() {
 		if v, err := n.store.Load(); err == nil {
 			if d, ok := v.(*pyval.Dict); ok {
 				if l, ok := d.GetStr("configured_adapters"); ok {
-					n.configured = strs(l)
+					n.configured = pyval.Strings(l)
 				}
 			}
 		}
 		n.configure()
 	})
-}
-
-func strs(v any) []string {
-	var out []string
-	if l, ok := v.(*pyval.List); ok {
-		for _, x := range l.Items {
-			if s, ok := x.(string); ok {
-				out = append(out, s)
-			}
-		}
-	}
-	return out
 }
 
 func (n *Network) configuredList() *pyval.List {
@@ -336,7 +324,7 @@ func Setup(h *core.Hass, srv *httpapi.Server, ws *wsapi.API) *Network {
 		l, _ := cfg.GetStr("configured_adapters")
 		n.mu.Lock()
 		defer n.mu.Unlock()
-		n.configured = strs(l)
+		n.configured = pyval.Strings(l)
 		n.configure()
 		// Saved under the lock, so the file always matches memory.
 		if err := n.store.Save(pyval.DictOf("configured_adapters", n.configuredList())); err != nil {

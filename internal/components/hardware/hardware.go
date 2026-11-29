@@ -33,10 +33,10 @@ func (b *BoardInfo) toDict() *pyval.Dict {
 		return nil
 	}
 	return pyval.DictOf(
-		"hassio_board_id", optStr(b.HassioBoardID),
+		"hassio_board_id", pyval.Ptr(b.HassioBoardID),
 		"manufacturer", b.Manufacturer,
-		"model", optStr(b.Model),
-		"revision", optStr(b.Revision),
+		"model", pyval.Ptr(b.Model),
+		"revision", pyval.Ptr(b.Revision),
 	)
 }
 
@@ -56,9 +56,9 @@ func (u *USBInfo) toDict() *pyval.Dict {
 	return pyval.DictOf(
 		"vid", u.VID,
 		"pid", u.PID,
-		"serial_number", optStr(u.SerialNumber),
-		"manufacturer", optStr(u.Manufacturer),
-		"description", optStr(u.Description),
+		"serial_number", pyval.Ptr(u.SerialNumber),
+		"manufacturer", pyval.Ptr(u.Manufacturer),
+		"description", pyval.Ptr(u.Description),
 	)
 }
 
@@ -89,19 +89,12 @@ func (h Info) toDict() *pyval.Dict {
 		dongle = h.Dongle.toDict()
 	}
 	return pyval.DictOf(
-		"name", optStr(h.Name),
+		"name", pyval.Ptr(h.Name),
 		"board", board,
 		"config_entries", ce,
 		"dongle", dongle,
-		"url", optStr(h.URL),
+		"url", pyval.Ptr(h.URL),
 	)
-}
-
-func optStr(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
 }
 
 // SystemStatus is a hardware/subscribe_system_status event payload.

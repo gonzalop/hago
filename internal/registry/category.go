@@ -255,7 +255,7 @@ func (cr *CategoryRegistry) dataToSave() any {
 			l.Items = append(l.Items, pyval.DictOf(
 				"category_id", e.CategoryID,
 				"created_at", isoTime(e.CreatedAt),
-				"icon", nullable(e.Icon),
+				"icon", pyval.Ptr(e.Icon),
 				"modified_at", isoTime(e.ModifiedAt),
 				"name", e.Name,
 			))

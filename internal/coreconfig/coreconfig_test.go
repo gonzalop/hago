@@ -146,8 +146,8 @@ func TestGolden(t *testing.T) {
 				ph = i.TranslationPlaceholders
 			}
 			issues = append(issues, pyJSON(t, pyval.DictOf(
-				"issue_id", i.IssueID, "is_fixable", *i.IsFixable, "learn_more_url", strOrNone(i.LearnMoreURL),
-				"severity", strOrNone(i.Severity), "translation_key", strOrNone(i.TranslationKey),
+				"issue_id", i.IssueID, "is_fixable", *i.IsFixable, "learn_more_url", pyval.Ptr(i.LearnMoreURL),
+				"severity", pyval.Ptr(i.Severity), "translation_key", pyval.Ptr(i.TranslationKey),
 				"translation_placeholders", ph)))
 		}
 		if issues == nil {

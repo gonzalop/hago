@@ -58,19 +58,6 @@ func (lb *logbook) parseTime(s string) (time.Time, bool, error) {
 	return dt.Instant().UTC(), true, nil
 }
 
-func strList(v any) []string {
-	l, _ := v.(*pyval.List)
-	if l == nil {
-		return nil
-	}
-	out := make([]string, 0, len(l.Items))
-	for _, x := range l.Items {
-		s, _ := x.(string)
-		out = append(out, s)
-	}
-	return out
-}
-
 // startEnd parses a command's start_time and end_time (end zero: none);
 // false when an error was sent.
 func (lb *logbook) startEnd(c *wsapi.Conn, m *wsapi.Msg) (start, end time.Time, ok bool, err error) {
@@ -107,8 +94,8 @@ func (lb *logbook) handleGetEvents(c *wsapi.Conn, m *wsapi.Msg) error {
 		c.SendResult(m.ID, pyval.NewList())
 		return nil
 	}
-	deviceIDs := strList(m.Get("device_ids"))
-	entityIDs := strList(m.Get("entity_ids"))
+	deviceIDs := pyval.Strings(m.Get("device_ids"))
+	entityIDs := pyval.Strings(m.Get("entity_ids"))
 	if len(entityIDs) > 0 {
 		if entityIDs = lb.filterEntities(entityIDs); len(entityIDs) == 0 && len(deviceIDs) == 0 {
 			c.SendResult(m.ID, pyval.NewList())
@@ -269,8 +256,8 @@ func (lb *logbook) handleStream(c *wsapi.Conn, m *wsapi.Msg) error {
 			return nil
 		}
 	}
-	deviceIDs := strList(m.Get("device_ids"))
-	entityIDs := strList(m.Get("entity_ids"))
+	deviceIDs := pyval.Strings(m.Get("device_ids"))
+	entityIDs := pyval.Strings(m.Get("entity_ids"))
 	if len(entityIDs) > 0 {
 		if entityIDs = lb.filterEntities(entityIDs); len(entityIDs) == 0 && len(deviceIDs) == 0 {
 			// _async_send_empty_response

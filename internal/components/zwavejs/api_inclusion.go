@@ -147,21 +147,14 @@ func (l *deviceAddedListeners) dispatch(dev *registry.DeviceEntry) {
 	}
 }
 
-func optStr(s *string) any {
-	if s == nil {
-		return nil
-	}
-	return *s
-}
-
 // deviceRegisteredEvent is the "device registered" event of add_node and
 // subscribe_new_devices.
 func deviceRegisteredEvent(dev *registry.DeviceEntry) *pyval.Dict {
 	return pyval.DictOf("event", "device registered", "device", pyval.DictOf(
-		"name", optStr(dev.Name),
+		"name", pyval.Ptr(dev.Name),
 		"id", dev.ID,
-		"manufacturer", optStr(dev.Manufacturer),
-		"model", optStr(dev.Model),
+		"manufacturer", pyval.Ptr(dev.Manufacturer),
+		"model", pyval.Ptr(dev.Model),
 	))
 }
 

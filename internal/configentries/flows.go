@@ -777,7 +777,7 @@ func (cf *ConfigFlow) CreateEntry(o ConfigEntryOpts) (*flow.Result, error) {
 	r.SetExtra("options", opts)
 	subs := pyval.NewList()
 	for _, s := range o.Subentries {
-		subs.Items = append(subs.Items, pyval.DictOf("data", dictOrEmpty(s.Data), "subentry_type", s.Type, "title", s.Title, "unique_id", nstr(s.UniqueID)))
+		subs.Items = append(subs.Items, pyval.DictOf("data", dictOrEmpty(s.Data), "subentry_type", s.Type, "title", s.Title, "unique_id", pyval.Ptr(s.UniqueID)))
 	}
 	r.SetExtra("subentries", subs)
 	r.SetExtra("version", int64(cf.Version))
@@ -990,7 +990,7 @@ func (sf *SubentryFlow) CreateEntry(title string, data *pyval.Dict, uniqueID *st
 		return nil, fmt.Errorf("Source is %s, expected %s", s, SourceUser)
 	}
 	r := sf.Flow.CreateEntry(flow.EntryOpts{Title: &title, Data: data})
-	r.SetExtra("unique_id", nstr(uniqueID))
+	r.SetExtra("unique_id", pyval.Ptr(uniqueID))
 	return r, nil
 }
 

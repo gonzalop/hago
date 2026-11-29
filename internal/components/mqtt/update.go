@@ -156,11 +156,11 @@ func (u *mqttUpdate) prepareSubscribeTopics() map[string]subSpec {
 	out := map[string]subSpec{}
 	u.addSubscription(out, "state_topic", u.stateReceived, func() any {
 		ip, _ := u.AttrInProgress.Get()
-		return [8]any{pyStrPtr(u.Attr.EntityPicture), optBool(ip), pyStrPtr(u.AttrInstalledVersion),
-			pyStrPtr(u.AttrLatestVersion), pyStrPtr(u.AttrTitle), pyStrPtr(u.AttrReleaseSummary),
-			pyStrPtr(u.AttrReleaseURL), u.AttrUpdatePercentage}
+		return [8]any{pyval.Ptr(u.Attr.EntityPicture), pyval.Ptr(ip), pyval.Ptr(u.AttrInstalledVersion),
+			pyval.Ptr(u.AttrLatestVersion), pyval.Ptr(u.AttrTitle), pyval.Ptr(u.AttrReleaseSummary),
+			pyval.Ptr(u.AttrReleaseURL), u.AttrUpdatePercentage}
 	})
-	u.addSubscription(out, "latest_version_topic", u.latestReceived, func() any { return pyStrPtr(u.AttrLatestVersion) })
+	u.addSubscription(out, "latest_version_topic", u.latestReceived, func() any { return pyval.Ptr(u.AttrLatestVersion) })
 	return out
 }
 
