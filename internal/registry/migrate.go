@@ -747,299 +747,202 @@ func (r *Registries) migrateEntities(oldMajor, oldMinor int, oldData any) (any, 
 	if delRaw, ok := d.GetStr("deleted_entities"); ok {
 		deleted, _ = delRaw.(*pyval.List)
 	}
-	if oldMajor == 1 {
-		if oldMinor < 2 {
-			for _, it := range entities.Items {
-				ent, ok := it.(*pyval.Dict)
-				if !ok {
-					continue
-				}
-				setDefault(ent, "area_id", nil)
-				setDefault(ent, "capabilities", pyval.NewDict())
-				setDefault(ent, "config_entry_id", nil)
-				setDefault(ent, "device_class", nil)
-				setDefault(ent, "device_id", nil)
-				setDefault(ent, "disabled_by", nil)
-				setDefault(ent, "entity_category", nil)
-				setDefault(ent, "icon", nil)
-				setDefault(ent, "name", nil)
-				setDefault(ent, "original_icon", nil)
-				setDefault(ent, "original_name", nil)
-				setDefault(ent, "supported_features", int64(0))
-				setDefault(ent, "unit_of_measurement", nil)
+	if oldMajor != 1 {
+		return d, nil
+	}
+	if oldMinor < 2 {
+		forEachDict(entities, func(ent *pyval.Dict) {
+			setDefault(ent, "area_id", nil)
+			setDefault(ent, "capabilities", pyval.NewDict())
+			setDefault(ent, "config_entry_id", nil)
+			setDefault(ent, "device_class", nil)
+			setDefault(ent, "device_id", nil)
+			setDefault(ent, "disabled_by", nil)
+			setDefault(ent, "entity_category", nil)
+			setDefault(ent, "icon", nil)
+			setDefault(ent, "name", nil)
+			setDefault(ent, "original_icon", nil)
+			setDefault(ent, "original_name", nil)
+			setDefault(ent, "supported_features", int64(0))
+			setDefault(ent, "unit_of_measurement", nil)
+		})
+	}
+	if oldMinor < 3 {
+		forEachDict(entities, func(ent *pyval.Dict) {
+			ent.Set("original_device_class", ent.Value("device_class"))
+			ent.Set("device_class", nil)
+		})
+	}
+	if oldMinor < 4 {
+		forEachDict(entities, func(ent *pyval.Dict) { ent.Set("id", randomUUIDHex()) })
+	}
+	if oldMinor < 5 {
+		forEachDict(entities, func(ent *pyval.Dict) { ent.Set("options", pyval.NewDict()) })
+	}
+	if oldMinor < 6 {
+		forEachDict(entities, func(ent *pyval.Dict) { ent.Set("hidden_by", nil) })
+	}
+	if oldMinor < 7 {
+		forEachDict(entities, func(ent *pyval.Dict) { ent.Set("has_entity_name", false) })
+	}
+	if oldMinor < 8 {
+		forEachDict(entities, func(ent *pyval.Dict) {
+			dom, _, _ := strings.Cut(ent.Str("entity_id"), ".")
+			if dom != "binary_sensor" && dom != "cover" {
+				ent.Set("device_class", nil)
 			}
-		}
-		if oldMinor < 3 {
-			for _, it := range entities.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					dc, _ := ent.GetStr("device_class")
-					ent.Set("original_device_class", dc)
-					ent.Set("device_class", nil)
-				}
-			}
-		}
-		if oldMinor < 4 {
-			for _, it := range entities.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					ent.Set("id", randomUUIDHex())
-				}
-			}
-		}
-		if oldMinor < 5 {
-			for _, it := range entities.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					ent.Set("options", pyval.NewDict())
-				}
-			}
-		}
-		if oldMinor < 6 {
-			for _, it := range entities.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					ent.Set("hidden_by", nil)
-				}
-			}
-		}
-		if oldMinor < 7 {
-			for _, it := range entities.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					ent.Set("has_entity_name", false)
-				}
-			}
-		}
-		if oldMinor < 8 {
-			for _, it := range entities.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					eid, _ := ent.StrOK("entity_id")
-					dom, _, _ := strings.Cut(eid, ".")
-					if dom == "binary_sensor" || dom == "cover" {
-						continue
-					}
-					ent.Set("device_class", nil)
-				}
-			}
-		}
-		if oldMinor < 9 {
-			for _, it := range entities.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					ent.Set("translation_key", nil)
-				}
-			}
-		}
-		if oldMinor < 10 {
-			for _, it := range entities.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					ent.Set("aliases", pyval.NewList())
-				}
-			}
-		}
-		if oldMinor < 11 {
-			if deleted == nil {
-				deleted = pyval.NewList()
-			}
-			d.Set("deleted_entities", deleted)
-		}
+		})
+	}
+	if oldMinor < 9 {
+		forEachDict(entities, func(ent *pyval.Dict) { ent.Set("translation_key", nil) })
+	}
+	if oldMinor < 10 {
+		forEachDict(entities, func(ent *pyval.Dict) { ent.Set("aliases", pyval.NewList()) })
+	}
+	if oldMinor < 11 {
 		if deleted == nil {
 			deleted = pyval.NewList()
 		}
-		if oldMinor < 12 {
-			for _, it := range entities.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					ent.Set("previous_unique_id", nil)
-				}
-			}
+		d.Set("deleted_entities", deleted)
+	}
+	if deleted == nil {
+		deleted = pyval.NewList()
+	}
+	if oldMinor < 12 {
+		forEachDict(entities, func(ent *pyval.Dict) { ent.Set("previous_unique_id", nil) })
+	}
+	if oldMinor < 13 {
+		forEachDict(entities, func(ent *pyval.Dict) { ent.Set("labels", pyval.NewList()) })
+	}
+	if oldMinor < 14 {
+		forEachDict(entities, func(ent *pyval.Dict) { ent.Set("categories", pyval.NewDict()) })
+	}
+	if oldMinor < 15 {
+		setTimestamps := func(ent *pyval.Dict) {
+			ent.Set("created_at", migrationEpochISO)
+			ent.Set("modified_at", migrationEpochISO)
 		}
-		if oldMinor < 13 {
-			for _, it := range entities.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					ent.Set("labels", pyval.NewList())
-				}
-			}
-		}
-		if oldMinor < 14 {
-			for _, it := range entities.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					ent.Set("categories", pyval.NewDict())
-				}
-			}
-		}
-		if oldMinor < 15 {
-			for _, it := range entities.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					ent.Set("created_at", migrationEpochISO)
-					ent.Set("modified_at", migrationEpochISO)
-				}
-			}
-			for _, it := range deleted.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					ent.Set("created_at", migrationEpochISO)
-					ent.Set("modified_at", migrationEpochISO)
-				}
-			}
-		}
-		if oldMinor < 16 {
-			for _, it := range entities.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					ent.Set("config_subentry_id", nil)
-				}
-			}
-			for _, it := range deleted.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					ent.Set("config_subentry_id", nil)
-				}
-			}
-		}
-		if oldMinor < 17 {
-			for _, it := range entities.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					ent.Set("suggested_object_id", nil)
-				}
-			}
-		}
-		if oldMinor < 18 {
-			for _, it := range deleted.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					ent.Set("aliases", pyval.NewList())
-					ent.Set("area_id", nil)
-					ent.Set("categories", pyval.NewDict())
-					ent.Set("device_class", nil)
-					ent.Set("disabled_by", nil)
-					ent.Set("hidden_by", nil)
-					ent.Set("icon", nil)
-					ent.Set("labels", pyval.NewList())
-					ent.Set("name", nil)
-					ent.Set("options", pyval.NewDict())
-				}
-			}
-		}
-		if oldMinor < 19 {
-			undef := oldMinor < 18
-			for _, it := range deleted.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					ent.Set("disabled_by_undefined", undef)
-					ent.Set("hidden_by_undefined", undef)
-					ent.Set("options_undefined", undef)
-				}
-			}
-		}
-		if oldMinor < 20 {
-			for _, it := range entities.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					origName, _ := ent.GetStr("original_name")
-					ent.Set("object_id_base", origName)
-				}
-			}
-		}
-		if oldMinor == 21 {
-			for _, it := range entities.Items {
-				ent, ok := it.(*pyval.Dict)
-				if !ok {
-					continue
-				}
-				oldName, _ := ent.GetStr("name")
-				nameV2, _ := ent.GetStr("name_v2")
-				ent.Delete("name_v2")
-				if nameV2 != oldName {
-					if devID, ok := ent.StrOK("device_id"); ok && devID != "" && r.Devices != nil {
-						if dev := r.Devices.Get(devID); dev != nil {
-							devName := ""
-							if dev.NameByUser != nil && *dev.NameByUser != "" {
-								devName = *dev.NameByUser
-							} else if dev.Name != nil {
-								devName = *dev.Name
-							}
-							if devName != "" {
-								if ns, ok := nameV2.(string); ok {
-									nameV2 = devName + " " + ns
-								}
-							}
-						}
-					}
-				}
-				ent.Set("name", nameV2)
-			}
-		}
-		if oldMinor < 22 {
-			prependNil := func(ent *pyval.Dict) {
-				items := []any{nil}
-				if al, ok := ent.GetStr("aliases"); ok {
-					if list, ok := al.(*pyval.List); ok {
-						items = append(items, list.Items...)
-					}
-				}
-				ent.Set("aliases_v2", pyval.NewList(items...))
-			}
-			for _, it := range entities.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					prependNil(ent)
-				}
-			}
-			for _, it := range deleted.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					prependNil(ent)
-				}
-			}
-		}
-		if oldMinor < 23 {
-			d.Set("settings", pyval.DictOf("entity_id_parts", nil))
-		}
-		if oldMinor < 24 {
-			for _, it := range entities.Items {
-				ent, ok := it.(*pyval.Dict)
-				if !ok {
-					continue
-				}
-				ent.Set("compat_name", nil)
-				name, ok := ent.StrOK("name")
-				if !ok || name == "" {
-					continue
-				}
-				devID, ok := ent.StrOK("device_id")
-				if !ok || devID == "" || r.Devices == nil {
-					continue
-				}
-				dev := r.Devices.Get(devID)
-				if dev == nil {
-					continue
-				}
-				devName := ""
-				if dev.NameByUser != nil && *dev.NameByUser != "" {
-					devName = *dev.NameByUser
-				} else if dev.Name != nil {
-					devName = *dev.Name
-				}
-				if devName == "" {
-					continue
-				}
-				areaID, _ := ent.GetStr("area_id")
-				if areaID == nil {
-					if stripped, matched := stripPrefixFromEntityName(name, devName); matched {
-						ent.Set("name", stripped)
-						continue
-					}
-				}
-				ent.Set("compat_name", name)
-				if optsRaw, ok := ent.GetStr("options"); ok {
-					if opts, ok := optsRaw.(*pyval.Dict); ok {
-						if convRaw, ok := opts.GetStr("conversation"); ok {
-							if conv, ok := convRaw.(*pyval.Dict); ok {
-								if expose, _ := conv.GetStr("should_expose"); pyval.Truthy(expose) {
-									if alRaw, ok := ent.GetStr("aliases_v2"); ok {
-										if al, ok := alRaw.(*pyval.List); ok && len(al.Items) > 0 && al.Items[0] == nil {
-											al.Items[0] = name
-										}
-									}
-								}
-							}
-						}
+		forEachDict(entities, setTimestamps)
+		forEachDict(deleted, setTimestamps)
+	}
+	if oldMinor < 16 {
+		setSubentry := func(ent *pyval.Dict) { ent.Set("config_subentry_id", nil) }
+		forEachDict(entities, setSubentry)
+		forEachDict(deleted, setSubentry)
+	}
+	if oldMinor < 17 {
+		forEachDict(entities, func(ent *pyval.Dict) { ent.Set("suggested_object_id", nil) })
+	}
+	if oldMinor < 18 {
+		forEachDict(deleted, func(ent *pyval.Dict) {
+			ent.Set("aliases", pyval.NewList())
+			ent.Set("area_id", nil)
+			ent.Set("categories", pyval.NewDict())
+			ent.Set("device_class", nil)
+			ent.Set("disabled_by", nil)
+			ent.Set("hidden_by", nil)
+			ent.Set("icon", nil)
+			ent.Set("labels", pyval.NewList())
+			ent.Set("name", nil)
+			ent.Set("options", pyval.NewDict())
+		})
+	}
+	if oldMinor < 19 {
+		undef := oldMinor < 18
+		forEachDict(deleted, func(ent *pyval.Dict) {
+			ent.Set("disabled_by_undefined", undef)
+			ent.Set("hidden_by_undefined", undef)
+			ent.Set("options_undefined", undef)
+		})
+	}
+	if oldMinor < 20 {
+		forEachDict(entities, func(ent *pyval.Dict) { ent.Set("object_id_base", ent.Value("original_name")) })
+	}
+	if oldMinor == 21 {
+		forEachDict(entities, func(ent *pyval.Dict) {
+			oldName := ent.Value("name")
+			nameV2 := ent.Value("name_v2")
+			ent.Delete("name_v2")
+			if nameV2 != oldName {
+				if devName := r.entityDeviceName(ent); devName != "" {
+					if ns, ok := nameV2.(string); ok {
+						nameV2 = devName + " " + ns
 					}
 				}
 			}
-			for _, it := range deleted.Items {
-				if ent, ok := it.(*pyval.Dict); ok {
-					ent.Set("name", nil)
-				}
+			ent.Set("name", nameV2)
+		})
+	}
+	if oldMinor < 22 {
+		prependNil := func(ent *pyval.Dict) {
+			items := []any{nil}
+			if list, ok := ent.Value("aliases").(*pyval.List); ok {
+				items = append(items, list.Items...)
 			}
+			ent.Set("aliases_v2", pyval.NewList(items...))
 		}
+		forEachDict(entities, prependNil)
+		forEachDict(deleted, prependNil)
+	}
+	if oldMinor < 23 {
+		d.Set("settings", pyval.DictOf("entity_id_parts", nil))
+	}
+	if oldMinor < 24 {
+		forEachDict(entities, r.migrateEntityCompatName)
+		forEachDict(deleted, func(ent *pyval.Dict) { ent.Set("name", nil) })
 	}
 	return d, nil
+}
+
+func forEachDict(list *pyval.List, fn func(*pyval.Dict)) {
+	for _, it := range list.Items {
+		if d, ok := it.(*pyval.Dict); ok {
+			fn(d)
+		}
+	}
+}
+
+func (r *Registries) entityDeviceName(ent *pyval.Dict) string {
+	devID, ok := ent.StrOK("device_id")
+	if !ok || devID == "" || r.Devices == nil {
+		return ""
+	}
+	dev := r.Devices.Get(devID)
+	if dev == nil {
+		return ""
+	}
+	if dev.NameByUser != nil && *dev.NameByUser != "" {
+		return *dev.NameByUser
+	}
+	return pyval.Deref(dev.Name, "")
+}
+
+func (r *Registries) migrateEntityCompatName(ent *pyval.Dict) {
+	ent.Set("compat_name", nil)
+	name, ok := ent.StrOK("name")
+	if !ok || name == "" {
+		return
+	}
+	devName := r.entityDeviceName(ent)
+	if devName == "" {
+		return
+	}
+	if ent.Value("area_id") == nil {
+		if stripped, matched := stripPrefixFromEntityName(name, devName); matched {
+			ent.Set("name", stripped)
+			return
+		}
+	}
+	ent.Set("compat_name", name)
+	opts, ok := ent.DictOK("options")
+	if !ok {
+		return
+	}
+	conv, ok := opts.DictOK("conversation")
+	if !ok || !pyval.Truthy(conv.Value("should_expose")) {
+		return
+	}
+	if al, ok := ent.Value("aliases_v2").(*pyval.List); ok && len(al.Items) > 0 && al.Items[0] == nil {
+		al.Items[0] = name
+	}
 }

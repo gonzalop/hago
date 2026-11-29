@@ -272,89 +272,14 @@ func resolve(schemas *schemas, bp *blueprint.DomainBlueprints, raw any) (resolve
 	var bpPath string
 	if d, ok := v.(*pyval.Dict); ok {
 		if blueprint.IsBlueprintInstanceConfig(d) && bp != nil {
-			bpInputs, err := bp.InputsFromConfig(d)
+			d, bpPath, err = resolveBlueprintSection(bp, d)
 			if err != nil {
 				return resolvedSection{}, err
 			}
-			if ub, ok := bpInputs.ConfigWithInputs.GetStr(blueprint.ConfUseBlueprint); ok {
-				if ubd, ok := ub.(*pyval.Dict); ok {
-					p, _ := ubd.GetStr("path")
-					bpPath, _ = p.(string)
-				}
-			}
-			sub, err := bpInputs.Substitute()
-			if err != nil {
-				return resolvedSection{}, err
-			}
-			d = sub
-			v = sub
-
-			var foundPlatforms []string
-			for _, p := range Platforms {
-				if _, ok := d.GetStr(p); ok {
-					foundPlatforms = append(foundPlatforms, p)
-				}
-			}
-			if len(foundPlatforms) > 1 {
-				return resolvedSection{}, schema.Errorf("more than one platform defined per blueprint")
-			}
-			if len(foundPlatforms) == 1 {
-				platform := foundPlatforms[0]
-				for _, prop := range []string{"name", "unique_id"} {
-					if propVal, ok := d.GetStr(prop); ok {
-						d.Delete(prop)
-						pc, _ := d.GetStr(platform)
-						switch x := pc.(type) {
-						case *pyval.Dict:
-							_ = x.Set(prop, propVal)
-						case *pyval.List:
-							if len(x.Items) > 1 {
-								return resolvedSection{}, schema.Errorf("more than one " + platform + " entity defined in blueprint")
-							}
-							if len(x.Items) == 1 {
-								if ec, ok := x.Items[0].(*pyval.Dict); ok {
-									_ = ec.Set(prop, propVal)
-								}
-							}
-						}
-					}
-				}
-				if _, hasTriggers := d.GetStr("triggers"); !hasTriggers {
-					if sectionVars, ok := d.GetStr("variables"); ok {
-						d.Delete("variables")
-						pc, _ := d.GetStr(platform)
-						entities := []any{pc}
-						if l, ok := pc.(*pyval.List); ok {
-							entities = l.Items
-						}
-						for _, e := range entities {
-							if ec, ok := e.(*pyval.Dict); ok {
-								mergeSectionVariables(ec, sectionVars)
-							}
-						}
-					}
-				}
-			}
-		} else {
-			_, hasTriggers := d.GetStr("triggers")
-			if sectionVars, ok := d.GetStr("variables"); ok && !hasTriggers {
-				d.Delete("variables")
-				for _, p := range Platforms {
-					pc, ok := d.GetStr(p)
-					if !ok {
-						continue
-					}
-					entities := []any{pc}
-					if l, ok := pc.(*pyval.List); ok {
-						entities = l.Items
-					}
-					for _, e := range entities {
-						if ec, ok := e.(*pyval.Dict); ok {
-							mergeSectionVariables(ec, sectionVars)
-						}
-					}
-				}
-			}
+			v = d
+		} else if sectionVars, ok := d.GetStr("variables"); ok && !d.HasStr("triggers") {
+			d.Delete("variables")
+			mergePlatformVariables(d, Platforms, sectionVars)
 		}
 	}
 	out, err := schemas.section(v)
@@ -362,6 +287,84 @@ func resolve(schemas *schemas, bp *blueprint.DomainBlueprints, raw any) (resolve
 		return resolvedSection{}, err
 	}
 	return resolvedSection{conf: out.(*pyval.Dict), blueprintPath: bpPath}, nil
+}
+
+func resolveBlueprintSection(bp *blueprint.DomainBlueprints, d *pyval.Dict) (*pyval.Dict, string, error) {
+	bpInputs, err := bp.InputsFromConfig(d)
+	if err != nil {
+		return nil, "", err
+	}
+	var bpPath string
+	if ubd, ok := bpInputs.ConfigWithInputs.DictOK(blueprint.ConfUseBlueprint); ok {
+		bpPath = ubd.Str("path")
+	}
+	sub, err := bpInputs.Substitute()
+	if err != nil {
+		return nil, "", err
+	}
+	var foundPlatforms []string
+	for _, p := range Platforms {
+		if sub.HasStr(p) {
+			foundPlatforms = append(foundPlatforms, p)
+		}
+	}
+	if len(foundPlatforms) > 1 {
+		return nil, "", schema.Errorf("more than one platform defined per blueprint")
+	}
+	if len(foundPlatforms) != 1 {
+		return sub, bpPath, nil
+	}
+	platform := foundPlatforms[0]
+	if err := applyBlueprintProps(sub, platform); err != nil {
+		return nil, "", err
+	}
+	if sectionVars, ok := sub.GetStr("variables"); ok && !sub.HasStr("triggers") {
+		sub.Delete("variables")
+		mergePlatformVariables(sub, []string{platform}, sectionVars)
+	}
+	return sub, bpPath, nil
+}
+
+func applyBlueprintProps(d *pyval.Dict, platform string) error {
+	for _, prop := range []string{"name", "unique_id"} {
+		propVal, ok := d.GetStr(prop)
+		if !ok {
+			continue
+		}
+		d.Delete(prop)
+		switch x := d.Value(platform).(type) {
+		case *pyval.Dict:
+			_ = x.Set(prop, propVal)
+		case *pyval.List:
+			if len(x.Items) > 1 {
+				return schema.Errorf("more than one " + platform + " entity defined in blueprint")
+			}
+			if len(x.Items) == 1 {
+				if ec, ok := x.Items[0].(*pyval.Dict); ok {
+					_ = ec.Set(prop, propVal)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func mergePlatformVariables(d *pyval.Dict, platforms []string, sectionVars any) {
+	for _, p := range platforms {
+		pc, ok := d.GetStr(p)
+		if !ok {
+			continue
+		}
+		entities := []any{pc}
+		if l, ok := pc.(*pyval.List); ok {
+			entities = l.Items
+		}
+		for _, e := range entities {
+			if ec, ok := e.(*pyval.Dict); ok {
+				mergeSectionVariables(ec, sectionVars)
+			}
+		}
+	}
 }
 
 // mergeSectionVariables is _merge_section_variables.

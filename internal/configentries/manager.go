@@ -1014,73 +1014,45 @@ func migrateConfigEntries(oldMajor, oldMinor int, oldData any) (any, error) {
 	if !ok {
 		return d, nil
 	}
-	if oldMajor == 1 {
+	if oldMajor != 1 {
+		return d, nil
+	}
+	setIfAbsent := func(entry *pyval.Dict, key string, val any) {
+		if !entry.HasStr(key) {
+			_ = entry.Set(key, val)
+		}
+	}
+	for _, item := range entries.Items {
+		entry, ok := item.(*pyval.Dict)
+		if !ok {
+			continue
+		}
 		if oldMinor < 2 {
-			for _, item := range entries.Items {
-				entry, ok := item.(*pyval.Dict)
-				if !ok {
-					continue
-				}
-				prefDisableNew, hasPref := entry.GetStr("pref_disable_new_entities")
-				if !hasPref || prefDisableNew == nil {
-					if sysRaw, ok := entry.GetStr("system_options"); ok {
-						if sysOpts, ok := sysRaw.(*pyval.Dict); ok {
-							if v, ok := sysOpts.GetStr("disable_new_entities"); ok {
-								prefDisableNew = v
-							}
-						}
+			prefDisableNew, hasPref := entry.GetStr("pref_disable_new_entities")
+			if !hasPref || prefDisableNew == nil {
+				if sysOpts, ok := entry.DictOK("system_options"); ok {
+					if v, ok := sysOpts.GetStr("disable_new_entities"); ok {
+						prefDisableNew = v
 					}
 				}
-				if _, present := entry.GetStr("disabled_by"); !present {
-					_ = entry.Set("disabled_by", nil)
-				}
-				if _, present := entry.GetStr("minor_version"); !present {
-					_ = entry.Set("minor_version", int64(1))
-				}
-				if _, present := entry.GetStr("options"); !present {
-					_ = entry.Set("options", pyval.NewDict())
-				}
-				if _, present := entry.GetStr("pref_disable_new_entities"); !present {
-					_ = entry.Set("pref_disable_new_entities", prefDisableNew)
-				}
-				if _, present := entry.GetStr("pref_disable_polling"); !present {
-					_ = entry.Set("pref_disable_polling", nil)
-				}
-				if _, present := entry.GetStr("unique_id"); !present {
-					_ = entry.Set("unique_id", nil)
-				}
 			}
+			setIfAbsent(entry, "disabled_by", nil)
+			setIfAbsent(entry, "minor_version", int64(1))
+			setIfAbsent(entry, "options", pyval.NewDict())
+			setIfAbsent(entry, "pref_disable_new_entities", prefDisableNew)
+			setIfAbsent(entry, "pref_disable_polling", nil)
+			setIfAbsent(entry, "unique_id", nil)
 		}
 		if oldMinor < 3 {
 			const epochISO = "1970-01-01T00:00:00+00:00"
-			for _, item := range entries.Items {
-				entry, ok := item.(*pyval.Dict)
-				if !ok {
-					continue
-				}
-				_ = entry.Set("created_at", epochISO)
-				_ = entry.Set("modified_at", epochISO)
-			}
+			_ = entry.Set("created_at", epochISO)
+			_ = entry.Set("modified_at", epochISO)
 		}
 		if oldMinor < 4 {
-			for _, item := range entries.Items {
-				entry, ok := item.(*pyval.Dict)
-				if !ok {
-					continue
-				}
-				_ = entry.Set("discovery_keys", pyval.NewDict())
-			}
+			_ = entry.Set("discovery_keys", pyval.NewDict())
 		}
 		if oldMinor < 5 {
-			for _, item := range entries.Items {
-				entry, ok := item.(*pyval.Dict)
-				if !ok {
-					continue
-				}
-				if _, present := entry.GetStr("subentries"); !present {
-					_ = entry.Set("subentries", pyval.NewDict())
-				}
-			}
+			setIfAbsent(entry, "subentries", pyval.NewDict())
 		}
 	}
 	return d, nil

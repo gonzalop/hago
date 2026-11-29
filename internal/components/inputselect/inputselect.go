@@ -216,45 +216,45 @@ func (e *InputSelect) UpdateConfig(config *pyval.Dict) {
 	entity.Apply(e, func() { e.applyConfig(config) })
 }
 
+func migrateStorage(oldMajor, oldMinor int, oldData any) (any, error) {
+	if oldMajor != 1 || oldMinor >= 2 {
+		return oldData, nil
+	}
+	d, ok := oldData.(*pyval.Dict)
+	if !ok {
+		return oldData, nil
+	}
+	items, ok := d.Value("items").(*pyval.List)
+	if !ok {
+		return oldData, nil
+	}
+	for _, it := range items.Items {
+		item, ok := it.(*pyval.Dict)
+		if !ok {
+			continue
+		}
+		opts, ok := item.Value("options").(*pyval.List)
+		if !ok {
+			continue
+		}
+		seen := make(map[string]bool, len(opts.Items))
+		dedup := make([]any, 0, len(opts.Items))
+		for _, o := range opts.Items {
+			s := pyval.Str(o)
+			if !seen[s] {
+				seen[s] = true
+				dedup = append(dedup, o)
+			}
+		}
+		_ = item.Set("options", pyval.NewList(dedup...))
+	}
+	return oldData, nil
+}
+
 // Setup sets up the component (async_setup).
 func Setup(env collection.Env) (*collection.Collection, error) {
 	hooks := collection.SchemaHooks(schema.All(schema.NewDict(schema.PreventExtra, storageFields...).Validate, validate))
-	migrate := func(oldMajor, oldMinor int, oldData any) (any, error) {
-		if oldMajor == 1 && oldMinor < 2 {
-			if d, ok := oldData.(*pyval.Dict); ok {
-				if itemsRaw, ok := d.GetStr("items"); ok {
-					if items, ok := itemsRaw.(*pyval.List); ok {
-						for _, it := range items.Items {
-							item, ok := it.(*pyval.Dict)
-							if !ok {
-								continue
-							}
-							optsRaw, ok := item.GetStr("options")
-							if !ok {
-								continue
-							}
-							opts, ok := optsRaw.(*pyval.List)
-							if !ok {
-								continue
-							}
-							seen := map[string]bool{}
-							dedup := make([]any, 0, len(opts.Items))
-							for _, o := range opts.Items {
-								s := pyval.Str(o)
-								if !seen[s] {
-									seen[s] = true
-									dedup = append(dedup, o)
-								}
-							}
-							_ = item.Set("options", pyval.NewList(dedup...))
-						}
-					}
-				}
-			}
-		}
-		return oldData, nil
-	}
-	comp, coll, err := collection.SetupHelper(env, collection.Helper{Domain: Domain, Minor: 2, Migrate: migrate, Hooks: hooks, Fields: storageFields,
+	comp, coll, err := collection.SetupHelper(env, collection.Helper{Domain: Domain, Minor: 2, Migrate: migrateStorage, Hooks: hooks, Fields: storageFields,
 		Item: yamlItem(env.Entities.Hass().Log), Create: newInputSelect})
 	if comp == nil {
 		return nil, err
