@@ -121,6 +121,10 @@ func (wh *Webhooks) handle(r *http.Request, webhookID, from string) *recorder {
 		wh.log.Debug(string(content))
 		return rec
 	}
+	if remote := httpapi.Info(r).Remote; hk.localOnly && !(remote.IsValid() && httpapi.IsLocal(remote)) {
+		wh.log.Warn("Received remote request for local webhook " + webhookID)
+		return rec
+	}
 	if !slices.Contains(hk.methods, r.Method) {
 		if r.Method == http.MethodHead {
 			// Lets websites check that the URL exists.
@@ -129,10 +133,6 @@ func (wh *Webhooks) handle(r *http.Request, webhookID, from string) *recorder {
 		wh.log.Warn(fmt.Sprintf("Webhook %s only supports %s methods but %s was received from %s",
 			webhookID, strings.Join(hk.methods, ","), r.Method, from))
 		rec.status = http.StatusMethodNotAllowed
-		return rec
-	}
-	if remote := httpapi.Info(r).Remote; hk.localOnly && !(remote.IsValid() && httpapi.IsLocal(remote)) {
-		wh.log.Warn("Received remote request for local webhook " + webhookID)
 		return rec
 	}
 	if err := hk.handler(rec, r, webhookID); err != nil {

@@ -205,6 +205,7 @@ func Setup(o Options) (*MobileApp, error) {
 
 	if o.Hass != nil {
 		m.store = storage.New(o.Hass, storageVersion, storageMinorVersion, storageKey, storage.Options{
+			Private: true,
 			Migrate: func(oldMajor, oldMinor int, oldData any) (any, error) {
 				if d, ok := oldData.(*pyval.Dict); ok && oldMajor == 1 && oldMinor < 2 {
 					if _, present := d.GetStr(dataLiveActivityTokens); !present {

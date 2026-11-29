@@ -1,7 +1,6 @@
 package wsapi
 
 import (
-	"context"
 	"errors"
 	"sort"
 	"sync"
@@ -188,7 +187,7 @@ func handleCallService(c *Conn, m *Msg) error {
 	data, _ := m.Get("service_data").(*pyval.Dict)
 	target, _ := m.Get("target").(*pyval.Dict)
 	rr, _ := m.Get("return_response").(bool)
-	resp, err := c.Hass.Services.Call(context.Background(), domain, service, data,
+	resp, err := c.Hass.Services.Call(c.RunContext(), domain, service, data,
 		core.CallOptions{Blocking: true, Context: ctx, Target: target, ReturnResponse: rr})
 	if err == nil {
 		res := pyval.DictOf("context", ctx)
@@ -584,7 +583,7 @@ func (a *API) handleManifestList(c *Conn, m *Msg) error {
 			continue
 		}
 		if a.manifestFallback != nil {
-			if mf, ok, err := a.manifestFallback(context.Background(), d); err == nil && ok && mf != nil {
+			if mf, ok, err := a.manifestFallback(c.RunContext(), d); err == nil && ok && mf != nil {
 				out.Items = append(out.Items, mf)
 				continue
 			}
@@ -600,7 +599,7 @@ func (a *API) handleManifestGet(c *Conn, m *Msg) error {
 	mf, ok := manifest(domain)
 	if !ok && a.manifestFallback != nil {
 		var err error
-		mf, ok, err = a.manifestFallback(context.Background(), domain)
+		mf, ok, err = a.manifestFallback(c.RunContext(), domain)
 		if err != nil {
 			c.Log.Debug("Sidecar manifest fallback failed", "domain", domain, "error", err)
 			ok = false
@@ -668,7 +667,7 @@ func (a *API) handleIntegrationDescriptions(c *Conn, m *Msg) error {
 		return err
 	}
 	if a.customIntegrationDescriptions != nil {
-		if custom, cerr := a.customIntegrationDescriptions(context.Background()); cerr == nil && custom != nil {
+		if custom, cerr := a.customIntegrationDescriptions(c.RunContext()); cerr == nil && custom != nil {
 			if base, ok := v.(*pyval.Dict); ok {
 				coreFlows, _ := base.GetStr("core")
 				v = pyval.DictOf("core", coreFlows, "custom", custom)

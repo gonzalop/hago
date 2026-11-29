@@ -25,6 +25,8 @@ import (
 const (
 	// maxPendingMsg is MAX_PENDING_MSG: a client this far behind is dropped.
 	maxPendingMsg = 4096
+	// maxPendingBytes caps total buffered outgoing bytes per connection.
+	maxPendingBytes = 16 << 20
 	// pendingMsgPeak and pendingMsgPeakTime: a client staying over the peak
 	// for that long is dropped.
 	pendingMsgPeak     = 1024
@@ -56,6 +58,7 @@ type socket struct {
 
 	mu         sync.Mutex
 	queue      [][]byte
+	queueBytes int
 	closing    bool
 	held       bool // the reader is handling a frame; replies wait for it
 	ready      chan struct{}
@@ -106,12 +109,22 @@ func (a *API) serve(w http.ResponseWriter, r *http.Request) error {
 	if msg := handshakeError(r); msg != "" {
 		return &httpapi.StatusError{Code: http.StatusBadRequest, Text: msg}
 	}
-	ws, err := websocket.Accept(w, r, &websocket.AcceptOptions{InsecureSkipVerify: true})
+	var originPatterns []string
+	if a.http != nil {
+		for _, o := range a.http.CORSOrigins() {
+			if o = strings.TrimRight(strings.TrimSpace(o), "/"); o != "" {
+				originPatterns = append(originPatterns, o)
+			}
+		}
+	}
+	ws, err := websocket.Accept(w, r, &websocket.AcceptOptions{OriginPatterns: originPatterns})
 	if err != nil {
 		a.log.Debug("websocket accept failed", "err", err)
 		return nil
 	}
-	ws.SetReadLimit(maxMsgSize)
+	// Cap pre-auth reads before buffering a full 4 MiB frame; +1 preserves the
+	// explicit >MaxUnauthenticatedBodySize check in authPhase.
+	ws.SetReadLimit(httpapi.MaxUnauthenticatedBodySize + 1)
 	ctx, cancel := context.WithCancel(context.WithoutCancel(r.Context()))
 	s := &socket{api: a, ws: ws, ctx: ctx, stop: cancel, ready: make(chan struct{}, 1),
 		log: a.log.With("connid", fmt.Sprintf("%p", ws))}
@@ -128,6 +141,7 @@ func (s *socket) handle(r *http.Request) {
 	conn, err := s.authPhase(r)
 	var writerDone chan struct{}
 	if err == nil {
+		s.ws.SetReadLimit(maxMsgSize)
 		writerDone = make(chan struct{})
 		go func() {
 			defer close(writerDone)
@@ -330,11 +344,17 @@ func (s *socket) send(b []byte) {
 		return
 	}
 	s.queue = append(s.queue, b)
+	s.queueBytes += len(b)
 	n := len(s.queue)
-	if n >= maxPendingMsg {
+	qb := s.queueBytes
+	if n >= maxPendingMsg || qb > maxPendingBytes {
 		s.mu.Unlock()
-		s.log.Error(fmt.Sprintf("Client unable to keep up with pending messages. Reached %d pending messages. "+
-			"The system's load is too high or an integration is misbehaving; Last message was: %s", maxPendingMsg, b))
+		if n >= maxPendingMsg {
+			s.log.Error(fmt.Sprintf("Client unable to keep up with pending messages. Reached %d pending messages. "+
+				"The system's load is too high or an integration is misbehaving; Last message was: %s", maxPendingMsg, b))
+		} else {
+			s.log.Error(fmt.Sprintf("Client unable to keep up with pending messages. Reached %d pending bytes (limit %d).", qb, maxPendingBytes))
+		}
 		s.cancel()
 		return
 	}
@@ -405,6 +425,7 @@ func (s *socket) writer() {
 			batch = nil
 		} else {
 			s.queue = nil
+			s.queueBytes = 0
 		}
 		s.mu.Unlock()
 		if closing {

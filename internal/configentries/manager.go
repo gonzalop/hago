@@ -141,6 +141,7 @@ func New(h *core.Hass, o Options) *Manager {
 	}
 	so := o.Store
 	so.ReadOnly = so.ReadOnly || o.ReadOnly
+	so.Private = true
 	if so.Migrate == nil {
 		so.Migrate = migrateConfigEntries
 	}

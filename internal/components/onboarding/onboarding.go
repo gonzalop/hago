@@ -238,6 +238,9 @@ func (o *Onboarding) Setup(opt Options) error {
 		{URL: "/api/onboarding/integration/wait", Name: "api:onboarding:integration:wait", NoAuth: true,
 			MaxBodySize: httpapi.MaxUnauthenticatedBodySize,
 			Methods: map[string]httpapi.HandlerFunc{"POST": func(w http.ResponseWriter, r *http.Request) error {
+				if o.IsOnboarded() {
+					return &httpapi.StatusError{Code: http.StatusUnauthorized}
+				}
 				d, err := httpapi.ReadJSON(w, r, o.log, waitSchema, false)
 				if d == nil {
 					return err
@@ -301,7 +304,12 @@ func (o *Onboarding) user(w http.ResponseWriter, r *http.Request, opt Options) e
 	}
 	str := func(k string) string { v, _ := d.GetStr(k); return v.(string) }
 	o.mu.Lock()
-	defer o.mu.Unlock()
+	locked := true
+	defer func() {
+		if locked {
+			o.mu.Unlock()
+		}
+	}()
 	if o.doneLocked(StepUser) {
 		return httpapi.JSONMessage(w, r, http.StatusForbidden, "User step already done", "")
 	}
@@ -351,7 +359,9 @@ func (o *Onboarding) user(w http.ResponseWriter, r *http.Request, opt Options) e
 	if err != nil {
 		return err
 	}
-	defer after()
+	locked = false
+	o.mu.Unlock()
+	after()
 	return httpapi.JSON(w, r, http.StatusOK, pyval.DictOf("auth_code", opt.AuthComp.CreateAuthCode(str("client_id"), cred)))
 }
 
@@ -367,16 +377,11 @@ func (o *Onboarding) integration(w http.ResponseWriter, r *http.Request, opt Opt
 		return httpapi.JSONMessage(w, r, http.StatusForbidden, "Refresh token not available", "")
 	}
 	o.mu.Lock()
-	if o.doneLocked(StepIntegration) {
-		o.mu.Unlock()
+	done := o.doneLocked(StepIntegration)
+	o.mu.Unlock()
+	if done {
 		return httpapi.JSONMessage(w, r, http.StatusForbidden, "Integration step already done", "")
 	}
-	after, err := o.markDoneLocked(StepIntegration)
-	o.mu.Unlock()
-	if err != nil {
-		return err
-	}
-	after()
 	clientID, _ := d.GetStr("client_id")
 	redirect, _ := d.GetStr("redirect_uri")
 	ri := httpapi.Info(r)
@@ -387,6 +392,17 @@ func (o *Onboarding) integration(w http.ResponseWriter, r *http.Request, opt Opt
 	if rt == nil || rt.Credential == nil {
 		return httpapi.JSONMessage(w, r, http.StatusForbidden, "Credentials for user not available", "")
 	}
+	o.mu.Lock()
+	if o.doneLocked(StepIntegration) {
+		o.mu.Unlock()
+		return httpapi.JSONMessage(w, r, http.StatusForbidden, "Integration step already done", "")
+	}
+	after, err := o.markDoneLocked(StepIntegration)
+	o.mu.Unlock()
+	if err != nil {
+		return err
+	}
+	after()
 	return httpapi.JSON(w, r, http.StatusOK, pyval.DictOf("auth_code", opt.AuthComp.CreateAuthCode(clientID.(string), rt.Credential)))
 }
 

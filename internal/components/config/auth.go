@@ -192,6 +192,8 @@ func (c *Component) authUpdate(conn *wsapi.Conn, m *wsapi.Msg) error {
 	case u.SystemGenerated:
 		conn.SendError(m.ID, "cannot_modify_system_generated", "Unable to update system generated users.")
 		return nil
+	case u.IsOwner() && !conn.User.IsOwner():
+		return &core.Unauthorized{Context: conn.Context()}
 	case u.IsOwner() && m.Has("is_active") && !m.Get("is_active").(bool):
 		conn.SendError(m.ID, "cannot_deactivate_owner", "Unable to deactivate owner.")
 		return nil

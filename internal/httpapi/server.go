@@ -117,6 +117,11 @@ func NewServer(h *core.Hass, conf *ServerConfig, o Options) *Server {
 // Handler returns the full handler (middlewares and routes).
 func (s *Server) Handler() http.Handler { return s.handler }
 
+// CORSOrigins returns a copy of the configured cors_allowed_origins.
+func (s *Server) CORSOrigins() []string {
+	return append([]string(nil), s.corsOrigins...)
+}
+
 // Port returns the configured port.
 func (s *Server) Port() int { return s.conf.ServerPort }
 

@@ -20,6 +20,9 @@ import (
 // own token has to send its reply before the socket closes.
 const authCloseDelay = 2 * time.Second
 
+// maxAsyncPerConn bounds concurrent Async: true command goroutines per connection.
+const maxAsyncPerConn = 64
+
 // redactKeys is REDACT_KEYS.
 var redactKeys = map[string]bool{
 	"access_token": true, "password": true, "api_password": true, "current_password": true,
@@ -46,12 +49,31 @@ type Conn struct {
 	deferring int
 	revoked   bool // the token was revoked while a command deferred the close
 	closed    bool
+	asyncSem  chan struct{}
 
 	lastID int64 // only touched by the reader goroutine
 }
 
 // Context returns a new context for the connection's user.
 func (c *Conn) Context() *core.Context { return core.NewContext(c.User.ID, "") }
+
+// RunContext returns a Go context cancelled when the underlying socket closes.
+func (c *Conn) RunContext() context.Context {
+	if c.sock != nil && c.sock.ctx != nil {
+		return c.sock.ctx
+	}
+	return context.Background()
+}
+
+func (c *Conn) asyncSemaphore() chan struct{} {
+	c.mu.Lock()
+	if c.asyncSem == nil {
+		c.asyncSem = make(chan struct{}, maxAsyncPerConn)
+	}
+	sem := c.asyncSem
+	c.mu.Unlock()
+	return sem
+}
 
 // Send queues a message: *pyval.Dict or pre-encoded JSON bytes.
 func (c *Conn) Send(msg any) {
@@ -267,7 +289,15 @@ func (c *Conn) dispatch(cmd *Command, id int64, d *pyval.Dict) error {
 	if !cmd.Async {
 		return c.run(cmd, msg)
 	}
+	sem := c.asyncSemaphore()
+	select {
+	case sem <- struct{}{}:
+	default:
+		c.SendError(id, "too_many_requests", "Too many concurrent async commands.")
+		return nil
+	}
 	go func() {
+		defer func() { <-sem }()
 		if err := c.run(cmd, msg); err != nil {
 			c.handleException(d, err)
 		}
