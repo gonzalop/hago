@@ -18,6 +18,7 @@ import (
 	"io"
 	"log/slog"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -91,6 +92,8 @@ type SelfUpdate struct {
 	entity        *hagoUpdateEntity
 	hass          *core.Hass
 	releaseURL    string
+	allowedHosts  map[string]bool
+	allowHTTP     bool
 	client        *http.Client
 	checkInterval time.Duration
 	allowApply    bool
@@ -124,10 +127,14 @@ func Setup(o Options) (*SelfUpdate, error) {
 	if releaseURL == "" {
 		releaseURL = DefaultReleaseURL
 	}
-	client := o.HTTPClient
-	if client == nil {
+	var client *http.Client
+	if o.HTTPClient == nil {
 		client = &http.Client{Timeout: 30 * time.Second}
+	} else {
+		copied := *o.HTTPClient
+		client = &copied
 	}
+	allowedHosts, allowHTTP := allowedReleaseHosts(releaseURL)
 	interval := o.CheckInterval
 	if interval <= 0 {
 		interval = DefaultCheckInterval
@@ -166,6 +173,8 @@ func Setup(o Options) (*SelfUpdate, error) {
 	s := &SelfUpdate{
 		hass:          o.Hass,
 		releaseURL:    releaseURL,
+		allowedHosts:  allowedHosts,
+		allowHTTP:     allowHTTP,
 		client:        client,
 		checkInterval: interval,
 		allowApply:    o.AllowApply,
@@ -178,6 +187,19 @@ func Setup(o Options) (*SelfUpdate, error) {
 		goos:          goos,
 		goarch:        goarch,
 		stopCh:        make(chan struct{}),
+	}
+	origRedirect := client.CheckRedirect
+	client.CheckRedirect = func(req *http.Request, via []*http.Request) error {
+		if len(via) >= 10 {
+			return errors.New("stopped after 10 redirects")
+		}
+		if err := s.validateDownloadURL(req.URL.String()); err != nil {
+			return err
+		}
+		if origRedirect != nil {
+			return origRedirect(req, via)
+		}
+		return nil
 	}
 
 	canApply, reason := s.CanSelfApply()
@@ -475,6 +497,9 @@ func (s *SelfUpdate) fetchExpectedSHA256(ctx context.Context, assets []releaseAs
 	if csAsset == nil {
 		return "", fmt.Errorf("missing SHA-256 checksum asset for %s", targetName)
 	}
+	if err := s.validateDownloadURL(csAsset.BrowserDownloadURL); err != nil {
+		return "", err
+	}
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, csAsset.BrowserDownloadURL, nil)
 	if err != nil {
@@ -521,6 +546,9 @@ func isHex(s string) bool {
 }
 
 func (s *SelfUpdate) downloadWithProgress(ctx context.Context, rawURL string, totalSize int64) ([]byte, error) {
+	if err := s.validateDownloadURL(rawURL); err != nil {
+		return nil, err
+	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
 	if err != nil {
 		return nil, err
@@ -616,6 +644,49 @@ func archAliases(goarch string) []string {
 	}
 }
 
+func allowedReleaseHosts(releaseURL string) (map[string]bool, bool) {
+	hosts := make(map[string]bool)
+	u, err := url.Parse(releaseURL)
+	if err != nil {
+		return hosts, false
+	}
+	h := strings.ToLower(u.Hostname())
+	if h != "" {
+		hosts[h] = true
+	}
+	if h == "api.github.com" || h == "github.com" {
+		hosts["api.github.com"] = true
+		hosts["github.com"] = true
+		hosts["objects.githubusercontent.com"] = true
+		hosts["release-assets.githubusercontent.com"] = true
+	}
+	return hosts, strings.EqualFold(u.Scheme, "http")
+}
+
+func (s *SelfUpdate) validateDownloadURL(rawURL string) error {
+	u, err := url.Parse(rawURL)
+	if err != nil {
+		return fmt.Errorf("invalid release download URL: %w", err)
+	}
+	switch strings.ToLower(u.Scheme) {
+	case "https":
+	case "http":
+		if !s.allowHTTP {
+			return fmt.Errorf("release download URL must use https: %s", rawURL)
+		}
+	default:
+		return fmt.Errorf("disallowed release download URL scheme %q", u.Scheme)
+	}
+	if u.User != nil {
+		return fmt.Errorf("release download URL must not contain userinfo")
+	}
+	host := strings.ToLower(u.Hostname())
+	if host == "" || !s.allowedHosts[host] {
+		return fmt.Errorf("disallowed release download host %q", host)
+	}
+	return nil
+}
+
 func extractBinaryFromTarGz(data []byte, goos string) ([]byte, error) {
 	gz, err := gzip.NewReader(bytes.NewReader(data))
 	if err != nil {
@@ -627,7 +698,8 @@ func extractBinaryFromTarGz(data []byte, goos string) ([]byte, error) {
 	if goos == "windows" {
 		wantName = "hago.exe"
 	}
-	tr := tar.NewReader(gz)
+	const maxArchiveBytes = maxBinaryBytes + 16<<20
+	tr := tar.NewReader(io.LimitReader(gz, maxArchiveBytes))
 	for {
 		hdr, err := tr.Next()
 		if err == io.EOF {
@@ -640,7 +712,14 @@ func extractBinaryFromTarGz(data []byte, goos string) ([]byte, error) {
 			continue
 		}
 		if filepath.Base(hdr.Name) == wantName {
-			return io.ReadAll(io.LimitReader(tr, maxBinaryBytes))
+			b, err := io.ReadAll(io.LimitReader(tr, maxBinaryBytes+1))
+			if err != nil {
+				return nil, fmt.Errorf("reading release binary: %w", err)
+			}
+			if len(b) > maxBinaryBytes {
+				return nil, fmt.Errorf("release binary exceeds %d bytes", maxBinaryBytes)
+			}
+			return b, nil
 		}
 	}
 	return nil, fmt.Errorf("release archive did not contain %s binary", wantName)

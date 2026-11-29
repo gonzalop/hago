@@ -4,9 +4,13 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"fmt"
 	"io"
 	"log/slog"
+	"net"
 	"net/http"
+	"net/netip"
+	"net/url"
 	"sort"
 	"strings"
 	"time"
@@ -352,6 +356,20 @@ func (m *MobileApp) sendCloudNotification(ctx context.Context, deviceName string
 		}
 	}
 
+	client := m.o.PushHTTPClient
+	if client == nil {
+		if err := validateCloudPushURL(pushURL); err != nil {
+			m.log.Debug("Rejected cloud push URL", "device", deviceName, "url", pushURL, "err", err)
+			return &core.TranslatedError{
+				Tr: core.Translation{
+					Domain:       Domain,
+					Key:          "error_sending_notification",
+					Placeholders: map[string]string{"device_name": deviceName},
+				},
+			}
+		}
+		client = defaultCloudPushClient
+	}
 	reqCtx, cancel := context.WithTimeout(ctx, cloudPushTimeout)
 	defer cancel()
 
@@ -367,10 +385,6 @@ func (m *MobileApp) sendCloudNotification(ctx context.Context, deviceName string
 	}
 	req.Header.Set("Content-Type", "application/json")
 
-	client := m.o.PushHTTPClient
-	if client == nil {
-		client = &http.Client{Timeout: cloudPushTimeout}
-	}
 	resp, err := client.Do(req)
 	if err != nil {
 		if errors.Is(err, context.DeadlineExceeded) || errors.Is(reqCtx.Err(), context.DeadlineExceeded) {
@@ -503,4 +517,97 @@ func appDataSupportsPush(appData *pyval.Dict) bool {
 	_, hasURL := appData.GetStr(attrPushURL)
 	_, hasWS := appData.GetStr(attrPushWSChannel)
 	return (hasToken && hasURL) || hasWS
+}
+
+var (
+	cgnatPrefix  = netip.MustParsePrefix("100.64.0.0/10")
+	thisNet4Pref = netip.MustParsePrefix("0.0.0.0/8")
+
+	defaultCloudPushClient = newCloudPushClient()
+)
+
+func newCloudPushClient() *http.Client {
+	base, ok := http.DefaultTransport.(*http.Transport)
+	var tr *http.Transport
+	if ok {
+		tr = base.Clone()
+	} else {
+		tr = &http.Transport{}
+	}
+	tr.DialContext = safePublicDialContext
+	return &http.Client{
+		Timeout:   cloudPushTimeout,
+		Transport: tr,
+		CheckRedirect: func(*http.Request, []*http.Request) error {
+			return errors.New("redirects are not allowed for cloud push")
+		},
+	}
+}
+
+func validateCloudPushURL(raw string) error {
+	u, err := url.Parse(raw)
+	if err != nil {
+		return fmt.Errorf("invalid push_url: %w", err)
+	}
+	if !strings.EqualFold(u.Scheme, "https") {
+		return fmt.Errorf("push_url must use https scheme")
+	}
+	if u.Hostname() == "" {
+		return fmt.Errorf("push_url missing host")
+	}
+	if u.User != nil {
+		return fmt.Errorf("push_url must not contain userinfo")
+	}
+	return nil
+}
+
+func isPublicPushIP(ip net.IP) bool {
+	addr, ok := netip.AddrFromSlice(ip)
+	if !ok {
+		return false
+	}
+	addr = addr.Unmap()
+	if !addr.IsValid() ||
+		addr.IsLoopback() ||
+		addr.IsPrivate() ||
+		addr.IsLinkLocalUnicast() ||
+		addr.IsLinkLocalMulticast() ||
+		addr.IsMulticast() ||
+		addr.IsUnspecified() ||
+		addr.IsInterfaceLocalMulticast() {
+		return false
+	}
+	if addr.Is4() && (cgnatPrefix.Contains(addr) || thisNet4Pref.Contains(addr)) {
+		return false
+	}
+	return true
+}
+
+func safePublicDialContext(ctx context.Context, network, addr string) (net.Conn, error) {
+	host, port, err := net.SplitHostPort(addr)
+	if err != nil {
+		return nil, err
+	}
+	ips, err := net.DefaultResolver.LookupIPAddr(ctx, host)
+	if err != nil {
+		return nil, err
+	}
+	if len(ips) == 0 {
+		return nil, fmt.Errorf("no IP addresses resolved for %q", host)
+	}
+	for _, ipAddr := range ips {
+		if !isPublicPushIP(ipAddr.IP) {
+			return nil, fmt.Errorf("refusing cloud push connection to non-public address %s", ipAddr.IP)
+		}
+	}
+	dialer := &net.Dialer{Timeout: cloudPushTimeout, KeepAlive: 30 * time.Second}
+	var lastErr error
+	for _, ipAddr := range ips {
+		conn, dialErr := dialer.DialContext(ctx, network, net.JoinHostPort(ipAddr.IP.String(), port))
+		if dialErr == nil {
+			return conn, nil
+		}
+		lastErr = dialErr
+	}
+	return nil, lastErr
 }

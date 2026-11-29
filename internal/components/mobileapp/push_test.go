@@ -6,6 +6,7 @@ import (
 	"errors"
 	"io"
 	"log/slog"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"sync"
@@ -212,5 +213,81 @@ func TestCloudNotificationHTTP(t *testing.T) {
 	var trErr *core.TranslatedError
 	if !errors.As(err, &trErr) || trErr.Tr.Key != "rate_limit_exceeded_sending_notification" {
 		t.Fatalf("got err = %v, want rate_limit_exceeded_sending_notification TranslatedError", err)
+	}
+}
+
+func TestCloudPushSSRFGuards(t *testing.T) {
+	if err := validateCloudPushURL("https://mobile-apps.home-assistant.io/api/sendPushNotification"); err != nil {
+		t.Fatalf("valid https URL rejected: %v", err)
+	}
+	for _, bad := range []string{
+		"http://mobile-apps.home-assistant.io/api/sendPushNotification",
+		"file:///etc/passwd",
+		"https://user:pass@mobile-apps.home-assistant.io/push",
+		"https:///no-host",
+	} {
+		if err := validateCloudPushURL(bad); err == nil {
+			t.Errorf("validateCloudPushURL(%q) = nil, want error", bad)
+		}
+	}
+
+	nonPublic := []string{
+		"127.0.0.1",
+		"::1",
+		"10.0.0.1",
+		"172.16.0.1",
+		"192.168.1.1",
+		"169.254.169.254",
+		"fe80::1",
+		"fc00::1",
+		"100.64.0.1",
+		"0.0.0.0",
+		"::",
+		"::ffff:127.0.0.1",
+		"::ffff:169.254.169.254",
+	}
+	for _, s := range nonPublic {
+		if isPublicPushIP(net.ParseIP(s)) {
+			t.Errorf("isPublicPushIP(%s) = true, want false", s)
+		}
+	}
+	for _, s := range []string{"1.1.1.1", "8.8.8.8", "2606:4700:4700::1111"} {
+		if !isPublicPushIP(net.ParseIP(s)) {
+			t.Errorf("isPublicPushIP(%s) = false, want true", s)
+		}
+	}
+
+	// Default client must reject redirects.
+	req, _ := http.NewRequest(http.MethodPost, "https://example.com/redirect", nil)
+	if err := defaultCloudPushClient.CheckRedirect(req, []*http.Request{req}); err == nil {
+		t.Fatal("expected defaultCloudPushClient to reject redirects")
+	}
+
+	// Default client (PushHTTPClient == nil) must refuse local HTTPS server (loopback SSRF).
+	var hits atomic.Int32
+	tlsSrv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		hits.Add(1)
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer tlsSrv.Close()
+
+	m := &MobileApp{
+		o:   Options{AllowCloudPush: true},
+		log: slog.New(slog.NewTextHandler(io.Discard, nil)),
+	}
+	reg := pyval.DictOf(
+		attrAppID, "io.homeassistant.companion",
+		attrAppVersion, "2025.6.0",
+		confWebhook, "wh-ssrf",
+		attrAppData, pyval.DictOf(
+			attrPushToken, "tok",
+			attrPushURL, tlsSrv.URL,
+		),
+	)
+	if err := m.sendCloudNotification(context.Background(), "Pixel", reg, pyval.DictOf("message", "hi")); err == nil {
+		t.Fatal("expected loopback push_url to be rejected")
+	}
+	if hits.Load() != 0 {
+		t.Fatalf("loopback server was hit %d times, want 0", hits.Load())
 	}
 }

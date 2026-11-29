@@ -28,6 +28,11 @@ import (
 	"github.com/gonzalop/hago/internal/template"
 )
 
+const (
+	maxRestResponseBytes = 16 << 20
+	maxRestDrainBytes    = 1 << 20
+)
+
 var xmlMIMETypes = []string{
 	"application/rss+xml",
 	"application/xhtml+xml",
@@ -339,7 +344,7 @@ func (r *Data) Update(ctx context.Context, env *template.Env, log *slog.Logger) 
 	}
 	if resp.StatusCode == http.StatusUnauthorized && authType == "digest" && username != "" && password != "" {
 		challenge := resp.Header.Get("WWW-Authenticate")
-		_, _ = io.Copy(io.Discard, resp.Body)
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, maxRestDrainBytes))
 		_ = resp.Body.Close()
 		if authHdr, ok := r.buildDigestAuth(challenge, method, reqURL.RequestURI(), username, password); ok {
 			resp, err = doReq(authHdr)
@@ -355,8 +360,15 @@ func (r *Data) Update(ctx context.Context, env *template.Env, log *slog.Logger) 
 	}
 	defer func() { _ = resp.Body.Close() }()
 
-	rawBytes, err := io.ReadAll(resp.Body)
+	rawBytes, err := io.ReadAll(io.LimitReader(resp.Body, maxRestResponseBytes+1))
 	if err != nil {
+		if log != nil {
+			log.Error("Error reading response", "resource", resource, "error", err)
+		}
+		return r.setFailure(err)
+	}
+	if len(rawBytes) > maxRestResponseBytes {
+		err := fmt.Errorf("response body exceeds %d bytes", maxRestResponseBytes)
 		if log != nil {
 			log.Error("Error reading response", "resource", resource, "error", err)
 		}

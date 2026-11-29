@@ -995,7 +995,7 @@ func TestMobileAppPushAndNotify(t *testing.T) {
 	savedTS := in.Hass.States.Get(notifyEntID).State
 	in.Stop(context.Background())
 
-	in2, err := Start(Options{ConfigDir: d.dir, HTTP: true, MobileAppPush: true})
+	in2, err := Start(Options{ConfigDir: d.dir, HTTP: true, MobileAppPush: true, MobileAppPushHTTPClient: cloudRelay.Client()})
 	if err != nil {
 		t.Fatalf("Start restart with MobileAppPush: %v", err)
 	}

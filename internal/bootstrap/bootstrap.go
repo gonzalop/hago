@@ -210,6 +210,8 @@ type Options struct {
 	// MobileAppPush enables outbound HTTP requests to mobile_app cloud push
 	// relays (disabled by default; local WS push still works when false).
 	MobileAppPush bool
+	// MobileAppPushHTTPClient overrides the HTTP client for mobile_app cloud push (tests).
+	MobileAppPushHTTPClient *http.Client
 	// DisableBackupScheduleJitter disables random startup jitter on scheduled
 	// automatic backups when schedule.time is unset (useful in tests).
 	DisableBackupScheduleJitter bool
@@ -771,6 +773,7 @@ func Start(o Options) (*Instance, error) {
 			InstanceID:       id,
 			ThemeColor:       func() string { return in.Frontend.ThemeColor() },
 			AllowCloudPush:   o.MobileAppPush && !o.Offline,
+			PushHTTPClient:   o.MobileAppPushHTTPClient,
 			Log:              o.Log,
 		}); err != nil {
 			in.Stop(context.Background())

@@ -12,7 +12,10 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
+	"net/netip"
+	"net/url"
 	"os"
 	"path/filepath"
 	"slices"
@@ -41,6 +44,9 @@ const DefaultContentType = "image/jpeg"
 
 // ImageTimeout is IMAGE_TIMEOUT and GET_IMAGE_TIMEOUT.
 const ImageTimeout = 10 * time.Second
+
+// MaxImageBytes caps the size of an image fetched from AttrImageURL.
+const MaxImageBytes = 32 << 20
 
 // Attributes (ImageEntityStateAttribute / ATTR_*).
 const (
@@ -121,9 +127,9 @@ type Entity struct {
 	AttrImageLastUpdated *pyval.DateTime
 	// AttrImageURL is _attr_image_url; unset is Undefined.
 	AttrImageURL entity.Opt[*string]
-	// VerifySSL controls TLS verification for URL fetches; false matches
-	// ImageEntity.__init__(..., verify_ssl=False).
-	VerifySSL bool
+	// VerifySSL controls TLS verification for URL fetches; nil or true verifies
+	// TLS certificates.
+	VerifySSL *bool
 	// Client overrides the HTTP client used to fetch AttrImageURL in tests.
 	Client *http.Client
 
@@ -235,20 +241,112 @@ func (e *Entity) AsyncImage(ctx context.Context) ([]byte, error) {
 	return e.self().Image(ctx)
 }
 
+var (
+	imageThisNet4Pref = netip.MustParsePrefix("0.0.0.0/8")
+
+	defaultImageClient  = newImageHTTPClient(true)
+	insecureImageClient = newImageHTTPClient(false)
+)
+
+func newImageHTTPClient(verifySSL bool) *http.Client {
+	base, ok := http.DefaultTransport.(*http.Transport)
+	var tr *http.Transport
+	if ok {
+		tr = base.Clone()
+	} else {
+		tr = &http.Transport{}
+	}
+	tr.DialContext = safeImageDialContext
+	if !verifySSL {
+		if tr.TLSClientConfig == nil {
+			tr.TLSClientConfig = &tls.Config{}
+		}
+		tr.TLSClientConfig.InsecureSkipVerify = true //nolint:gosec // opt-in when VerifySSL is explicitly false
+	}
+	return &http.Client{
+		Timeout:   ImageTimeout,
+		Transport: tr,
+		CheckRedirect: func(req *http.Request, via []*http.Request) error {
+			if len(via) >= 10 {
+				return errors.New("stopped after 10 redirects")
+			}
+			if !strings.EqualFold(req.URL.Scheme, "http") && !strings.EqualFold(req.URL.Scheme, "https") {
+				return fmt.Errorf("disallowed redirect scheme %q", req.URL.Scheme)
+			}
+			return nil
+		},
+	}
+}
+
+func isAllowedImageIP(ip net.IP) bool {
+	addr, ok := netip.AddrFromSlice(ip)
+	if !ok {
+		return false
+	}
+	addr = addr.Unmap()
+	if !addr.IsValid() ||
+		addr.IsLinkLocalUnicast() ||
+		addr.IsLinkLocalMulticast() ||
+		addr.IsMulticast() ||
+		addr.IsUnspecified() ||
+		addr.IsInterfaceLocalMulticast() {
+		return false
+	}
+	if addr.Is4() && imageThisNet4Pref.Contains(addr) {
+		return false
+	}
+	return true
+}
+
+func safeImageDialContext(ctx context.Context, network, addr string) (net.Conn, error) {
+	host, port, err := net.SplitHostPort(addr)
+	if err != nil {
+		return nil, err
+	}
+	ips, err := net.DefaultResolver.LookupIPAddr(ctx, host)
+	if err != nil {
+		return nil, err
+	}
+	if len(ips) == 0 {
+		return nil, fmt.Errorf("no IP addresses resolved for %q", host)
+	}
+	for _, ipAddr := range ips {
+		if !isAllowedImageIP(ipAddr.IP) {
+			return nil, fmt.Errorf("refusing image fetch from disallowed address %s", ipAddr.IP)
+		}
+	}
+	dialer := &net.Dialer{Timeout: ImageTimeout, KeepAlive: 30 * time.Second}
+	var lastErr error
+	for _, ipAddr := range ips {
+		conn, dialErr := dialer.DialContext(ctx, network, net.JoinHostPort(ipAddr.IP.String(), port))
+		if dialErr == nil {
+			return conn, nil
+		}
+		lastErr = dialErr
+	}
+	return nil, lastErr
+}
+
+func (e *Entity) verifySSL() bool {
+	return e.VerifySSL == nil || *e.VerifySSL
+}
+
 func (e *Entity) httpClient() *http.Client {
 	if e.Client != nil {
 		return e.Client
 	}
-	if e.VerifySSL {
-		return &http.Client{Timeout: ImageTimeout}
+	if e.verifySSL() {
+		return defaultImageClient
 	}
-	return &http.Client{
-		Timeout:   ImageTimeout,
-		Transport: &http.Transport{TLSClientConfig: &tls.Config{InsecureSkipVerify: true}}, //nolint:gosec // matches HA verify_ssl=False default
-	}
+	return insecureImageClient
 }
 
 func (e *Entity) loadImageFromURL(ctx context.Context, rawURL string) *Image {
+	u, err := url.Parse(rawURL)
+	if err != nil || (!strings.EqualFold(u.Scheme, "http") && !strings.EqualFold(u.Scheme, "https")) {
+		e.logError("%s: Error getting new image from %s: unsupported URL scheme", e.EntityID(), rawURL)
+		return nil
+	}
 	fctx, cancel := context.WithTimeout(ctx, ImageTimeout)
 	defer cancel()
 	req, err := http.NewRequestWithContext(fctx, http.MethodGet, rawURL, nil)
@@ -270,9 +368,13 @@ func (e *Entity) loadImageFromURL(ctx context.Context, rawURL string) *Image {
 		e.logError("%s: Error getting new image from %s: HTTP %d", e.EntityID(), rawURL, resp.StatusCode)
 		return nil
 	}
-	body, err := io.ReadAll(resp.Body)
+	body, err := io.ReadAll(io.LimitReader(resp.Body, MaxImageBytes+1))
 	if err != nil {
 		e.logError("%s: Error getting new image from %s: %s", e.EntityID(), rawURL, err)
+		return nil
+	}
+	if len(body) > MaxImageBytes {
+		e.logError("%s: Error getting new image from %s: image exceeds %d bytes", e.EntityID(), rawURL, MaxImageBytes)
 		return nil
 	}
 	ct := resp.Header.Get("Content-Type")

@@ -826,9 +826,12 @@ func (sw *Switch) doRequest(ctx context.Context, method, targetURL, body string)
 		return 0, "", err
 	}
 	defer func() { _ = resp.Body.Close() }()
-	b, err := io.ReadAll(resp.Body)
+	b, err := io.ReadAll(io.LimitReader(resp.Body, maxRestResponseBytes+1))
 	if err != nil {
 		return resp.StatusCode, "", err
+	}
+	if len(b) > maxRestResponseBytes {
+		return resp.StatusCode, "", fmt.Errorf("response body exceeds %d bytes", maxRestResponseBytes)
 	}
 	return resp.StatusCode, string(b), nil
 }
@@ -1004,7 +1007,7 @@ func registerRestNotify(hass *core.Hass, env *template.Env, conf *pyval.Dict, of
 			}
 			if resp.StatusCode == http.StatusUnauthorized && authType == "digest" && username != "" && password != "" {
 				challenge := resp.Header.Get("WWW-Authenticate")
-				_, _ = io.Copy(io.Discard, resp.Body)
+				_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, maxRestDrainBytes))
 				_ = resp.Body.Close()
 				if authHdr, ok := (&Data{}).buildDigestAuth(challenge, httpMethod, u.RequestURI(), username, password); ok {
 					req2, err2 := buildReq(authHdr)
@@ -1017,7 +1020,7 @@ func registerRestNotify(hass *core.Hass, env *template.Env, conf *pyval.Dict, of
 					}
 				}
 			}
-			_, _ = io.Copy(io.Discard, resp.Body)
+			_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, maxRestDrainBytes))
 			_ = resp.Body.Close()
 			if resp.StatusCode >= 400 && hass.Log != nil {
 				hass.Log.Error("rest notify request failed", "resource", resource, "status", resp.StatusCode)
