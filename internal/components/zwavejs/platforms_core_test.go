@@ -123,9 +123,11 @@ func (f *fakeZWaveServer) handleWS(w http.ResponseWriter, r *http.Request) {
 			f.mu.Lock()
 			f.cmds = append(f.cmds, rec)
 			f.mu.Unlock()
-			select {
-			case f.cmdCh <- rec:
-			default:
+			notify := func() {
+				select {
+				case f.cmdCh <- rec:
+				default:
+				}
 			}
 			var res any = map[string]any{}
 			if f.customHandler != nil {
@@ -138,10 +140,12 @@ func (f *fakeZWaveServer) handleWS(w http.ResponseWriter, r *http.Request) {
 							frame["message"] = fail.message
 						}
 						f.writeJSON(ctx, conn, frame)
+						notify()
 						continue
 					}
 					res = customRes
 					f.writeJSON(ctx, conn, map[string]any{"type": "result", "messageId": msgID, "success": true, "result": res})
+					notify()
 					continue
 				}
 			}
@@ -151,6 +155,7 @@ func (f *fakeZWaveServer) handleWS(w http.ResponseWriter, r *http.Request) {
 				res = map[string]any{"responded": true}
 			}
 			f.writeJSON(ctx, conn, map[string]any{"type": "result", "messageId": msgID, "success": true, "result": res})
+			notify()
 		}
 	}
 }
